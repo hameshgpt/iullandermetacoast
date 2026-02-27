@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-brand-navy font-sans;
+  }
+
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3.5 bg-brand-accent text-white font-semibold rounded-lg
+           shadow-md hover:bg-blue-700 active:scale-[0.98] transition-all duration-150 focus-visible:outline-none
+           focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3.5 border-2 border-brand-accent text-brand-accent font-semibold
+           rounded-lg hover:bg-brand-light active:scale-[0.98] transition-all duration-150 focus-visible:outline-none
+           focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2;
+  }
+
+  .section-container {
+    @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply bg-white border border-brand-border rounded-2xl shadow-sm;
+  }
+
+  .form-input {
+    @apply w-full rounded-lg border border-brand-border bg-white px-4 py-3 text-brand-navy placeholder-brand-muted
+           text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-brand-slate mb-1.5;
+  }
+
+  .section-tag {
+    @apply inline-block text-xs font-semibold tracking-widest text-brand-accent uppercase mb-3;
+  }
+}
+
+/* Calendly embed override for clean integration */
+.calendly-inline-widget {
+  min-width: 320px;
+  height: 700px;
+}
+
+@media (min-width: 640px) {
+  .calendly-inline-widget {
+    height: 750px;
+  }
+}
