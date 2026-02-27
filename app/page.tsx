@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import CalendlyWidget from '@/components/CalendlyWidget';
 
 // ---------------------------------------------------------------------------
@@ -591,7 +592,14 @@ export default function LandingPage() {
                 <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-brand-border">
                     <div className="section-container flex items-center justify-between h-16">
                         <div className="flex items-center gap-3">
-                            <img src="/mcf_logo_final_transparent.png" alt="Meta Coast Financial" className="h-16 w-auto drop-shadow-md" />
+                            <Image
+                                src="/mcf_logo_final_transparent.png"
+                                alt="Meta Coast Financial"
+                                width={240}
+                                height={64}
+                                priority
+                                className="h-16 w-auto drop-shadow-md"
+                            />
                         </div>
                         <button
                             onClick={() => scrollTo('booking')}
