@@ -17,22 +17,21 @@
     @apply bg-white text-brand-navy font-sans;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     @apply tracking-tight;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3.5 bg-brand-accent text-white font-semibold rounded-lg
-           shadow-md hover:bg-blue-700 active:scale-[0.98] transition-all duration-150 focus-visible:outline-none
-           focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center px-6 py-3.5 bg-brand-navy text-white font-semibold rounded-lg shadow-md hover:bg-brand-slate active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 border border-brand-slate;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-6 py-3.5 border-2 border-brand-accent text-brand-accent font-semibold
-           rounded-lg hover:bg-brand-light active:scale-[0.98] transition-all duration-150 focus-visible:outline-none
-           focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center px-6 py-3.5 border border-brand-accent text-brand-navy font-semibold rounded-lg hover:bg-brand-light active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2;
   }
 
   .section-container {
@@ -44,8 +43,7 @@
   }
 
   .form-input {
-    @apply w-full rounded-lg border border-brand-border bg-white px-4 py-3 text-brand-navy placeholder-brand-muted
-           text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition;
+    @apply w-full rounded-lg border border-brand-border bg-white px-4 py-3 text-brand-navy placeholder-brand-muted text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition;
   }
 
   .form-label {
