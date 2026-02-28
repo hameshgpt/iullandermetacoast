@@ -655,7 +655,7 @@ export default function LandingPage() {
                             <div className="flex flex-col gap-4 pl-1">
                                 <TrustBadge text="Designed for business owners and working professionals" />
                                 <TrustBadge text="Structured individually — no generic plans" />
-                                <TrustBadge text="An advisor will review your specific numbers" />
+                                <TrustBadge text="An advisor will review your case" />
                             </div>
                         </div>
                     </div>
