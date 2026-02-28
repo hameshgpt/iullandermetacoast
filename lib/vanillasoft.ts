@@ -15,6 +15,21 @@ export interface LeadRecord {
     attempt_count: number;
 }
 
+const REASON_MAP: Record<string, string> = {
+    'protect': 'Protect what I’ve built',
+    'reduce_taxes': 'Reduce long-term taxes',
+    'safer_growth': 'Structure safer growth',
+    'plan_income': 'Plan future income'
+};
+
+const ACCOUNT_MAP: Record<string, string> = {
+    '401k': '401(k)',
+    'ira': 'IRA',
+    'brokerage': 'Brokerage account',
+    'real_estate': 'Real estate',
+    'none': 'None currently'
+};
+
 export async function sendToVanillaSoft(lead: LeadRecord): Promise<{ success: boolean; error?: string }> {
     const webhookUrl = process.env.VANILLASOFT_WEBHOOK_URL;
 
@@ -30,8 +45,8 @@ export async function sendToVanillaSoft(lead: LeadRecord): Promise<{ success: bo
         phone_number: lead.phone,
         state: lead.state,
         age: lead.age,
-        booking_reason: lead.booking_reason,
-        investment_accounts: lead.investment_accounts.join(', '),
+        booking_reason: REASON_MAP[lead.booking_reason] || lead.booking_reason,
+        investment_accounts: lead.investment_accounts.map(a => ACCOUNT_MAP[a] || a).join(', '),
         appointment_time: lead.appointment_time || undefined,
         external_id: lead.id, // For VanillaSoft handling if they support it
     };

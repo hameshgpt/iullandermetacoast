@@ -13,7 +13,9 @@ const leadSchema = z.object({
     email: z.string().email('Invalid email address').transform(v => v.trim().toLowerCase()),
     phone: z.string().min(10, 'Phone must be at least 10 chars').transform(v => {
         // Normalize to E.164-ish (digits only) mapping standard +1
-        const digits = v.replace(/\D/g, '');
+        // Drop decimals if they copy-pasted a weird float
+        const noDecimals = v.split('.')[0];
+        const digits = noDecimals.replace(/\D/g, '');
         if (digits.length === 10) return `+1${digits}`;
         if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`;
         return v; // fallback
@@ -55,9 +57,9 @@ export async function POST(req: NextRequest) {
         const lead = parsed.data;
 
         // Idempotency Hash (24hr dupe check)
-        // Email + Phone + State + Age + Appointment Day
-        const appointmentDay = lead.appointment_time ? lead.appointment_time.split('T')[0] : 'no-appt';
-        const hashInput = `${lead.email}|${lead.phone}|${lead.state}|${lead.age}|${appointmentDay}`;
+        // Email + Phone + State + Age + Submission Day (UTC)
+        const submissionDay = new Date().toISOString().split('T')[0];
+        const hashInput = `${lead.email}|${lead.phone}|${lead.state}|${lead.age}|${submissionDay}`;
         const idempotencyKey = crypto.createHash('sha256').update(hashInput).digest('hex');
 
         // Fast-path: check if idempotency key exists

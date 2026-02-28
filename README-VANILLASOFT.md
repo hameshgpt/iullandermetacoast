@@ -64,3 +64,12 @@ Test the Cron Job locally:
 curl -X GET http://localhost:3000/api/retry-vanillasoft
 # (If CRON_SECRET is set, pass -H "Authorization: Bearer YOUR_SECRET")
 ```
+
+## Production Observability
+
+You can view near real-time statistics of queued, sent, and failed leads, as well as fetch error payloads utilizing the Admin API endpoint:
+
+```bash
+# Returns JSON counts and failed payloads
+curl -X GET "https://<your_domain>/api/admin/health?token=<YOUR_CRON_SECRET>"
+```
