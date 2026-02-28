@@ -1,110 +1,137 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { sql } from '@vercel/postgres';
+import { z } from 'zod';
+import { sendToVanillaSoft } from '@/lib/vanillasoft';
+import crypto from 'crypto';
 
 // ---------------------------------------------------------------------------
-// Types
+// Zod Schema Validation
 // ---------------------------------------------------------------------------
-interface LeadPayload {
-    first_name: string;
-    last_name: string;
-    email: string;
-    phone: string;
-    state: string;
-    age: string;
-    main_reason: string;
-    retirement_accounts: string | string[];
-    tcpa: boolean;
-    // UTMs
-    utm_source?: string;
-    utm_campaign?: string;
-    utm_content?: string;
-    utm_term?: string;
-    fbclid?: string;
-    // Meta
-    timestamp?: string;
-}
-
-const REQUIRED_FIELDS: (keyof LeadPayload)[] = [
-    'first_name',
-    'last_name',
-    'email',
-    'phone',
-    'state',
-    'age',
-    'main_reason',
-    'retirement_accounts',
-];
+const leadSchema = z.object({
+    first_name: z.string().min(1, 'First name is required'),
+    last_name: z.string().min(1, 'Last name is required'),
+    email: z.string().email('Invalid email address').transform(v => v.trim().toLowerCase()),
+    phone: z.string().min(10, 'Phone must be at least 10 chars').transform(v => {
+        // Normalize to E.164-ish (digits only) mapping standard +1
+        const digits = v.replace(/\D/g, '');
+        if (digits.length === 10) return `+1${digits}`;
+        if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`;
+        return v; // fallback
+    }),
+    state: z.string().length(2, 'State must be 2 letters').transform(v => v.toUpperCase()),
+    age: z.coerce.number().int().min(18, 'Age must be at least 18'),
+    main_reason: z.string().min(1, 'Reason required'),
+    retirement_accounts: z.union([z.string(), z.array(z.string())]).transform(v =>
+        Array.isArray(v) ? v.filter(Boolean) : v ? [v] : []
+    ),
+    tcpa: z.boolean().optional().default(true),
+    // UTMs & Source (Meta default)
+    utm_source: z.string().optional(),
+    utm_campaign: z.string().optional(),
+    utm_content: z.string().optional(),
+    utm_term: z.string().optional(),
+    fbclid: z.string().optional(),
+    source: z.string().optional().default('meta'),
+    timestamp: z.string().optional().default(() => new Date().toISOString()),
+    appointment_time: z.string().optional().nullable(),
+});
 
 // ---------------------------------------------------------------------------
-// Route handler
+// Route Handler
 // ---------------------------------------------------------------------------
 export async function POST(req: NextRequest) {
-    let body: Partial<LeadPayload>;
-
     try {
-        body = await req.json();
-    } catch {
-        return NextResponse.json({ ok: false, error: 'Invalid JSON body.' }, { status: 400 });
-    }
+        const rawBody = await req.json();
+        const parsed = leadSchema.safeParse(rawBody);
 
-    // Validate required fields
-    const missing = REQUIRED_FIELDS.filter((f) => !body[f]);
-    if (missing.length > 0) {
-        return NextResponse.json(
-            { ok: false, error: `Missing required fields: ${missing.join(', ')}` },
-            { status: 422 }
-        );
-    }
+        if (!parsed.success) {
+            return NextResponse.json({
+                ok: false,
+                error: 'Validation failed',
+                details: parsed.error.issues
+            }, { status: 400 });
+        }
 
-    // Validate email format
-    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRe.test(body.email || '')) {
-        return NextResponse.json({ ok: false, error: 'Invalid email format.' }, { status: 422 });
-    }
+        const lead = parsed.data;
 
-    const payload: LeadPayload = {
-        first_name: body.first_name!,
-        last_name: body.last_name!,
-        email: body.email!,
-        phone: body.phone!,
-        state: body.state!,
-        age: body.age!,
-        main_reason: body.main_reason!,
-        retirement_accounts: Array.isArray(body.retirement_accounts) ? body.retirement_accounts.join(', ') : body.retirement_accounts!,
-        tcpa: !!body.tcpa,
-        utm_source: body.utm_source,
-        utm_campaign: body.utm_campaign,
-        utm_content: body.utm_content,
-        utm_term: body.utm_term,
-        fbclid: body.fbclid,
-        timestamp: body.timestamp || new Date().toISOString(),
-    };
+        // Idempotency Hash (24hr dupe check)
+        // Email + Phone + State + Age + Appointment Day
+        const appointmentDay = lead.appointment_time ? lead.appointment_time.split('T')[0] : 'no-appt';
+        const hashInput = `${lead.email}|${lead.phone}|${lead.state}|${lead.age}|${appointmentDay}`;
+        const idempotencyKey = crypto.createHash('sha256').update(hashInput).digest('hex');
 
-    const webhookUrl = process.env.VANILLASOFT_WEBHOOK_URL;
+        // Fast-path: check if idempotency key exists
+        const existing = await sql`
+      SELECT id FROM leads WHERE idempotency_key = ${idempotencyKey} LIMIT 1
+    `;
 
-    if (!webhookUrl) {
-        // Dev/test fallback — log and return success
-        console.log('[/api/lead] VANILLASOFT_WEBHOOK_URL not set — logging payload:', JSON.stringify(payload, null, 2));
-        return NextResponse.json({ ok: true });
-    }
+        if ((existing.rowCount ?? 0) > 0) {
+            // Avoid duplicate creation. Already processed.
+            return NextResponse.json({ ok: true, leadId: existing.rows[0].id, forwarded: false, duplicate: true });
+        }
 
-    try {
-        const forward = await fetch(webhookUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
+        // Capture Request Metadata
+        const userAgent = req.headers.get('user-agent') || null;
+        let ip = req.headers.get('x-forwarded-for') || null;
+        if (ip && ip.includes(',')) ip = ip.split(',')[0].trim();
+
+        // Insert into 'leads' as 'queued'
+        const insertResult = await sql`
+      INSERT INTO leads (
+        first_name, last_name, email, phone, state, age, booking_reason, 
+        investment_accounts, appointment_time, source, user_agent, ip, idempotency_key, status
+      ) VALUES (
+        ${lead.first_name}, ${lead.last_name}, ${lead.email}, ${lead.phone}, ${lead.state}, ${lead.age},
+        ${lead.main_reason}, ${`{${lead.retirement_accounts.map(a => `"${a}"`).join(',')}}`}, ${lead.appointment_time || null}, ${lead.source}, 
+        ${userAgent}, ${ip}, ${idempotencyKey}, 'queued'
+      )
+      RETURNING id, first_name, last_name, email, phone, state, age, booking_reason, investment_accounts, appointment_time, status, attempt_count
+    `;
+
+        const newLead = insertResult.rows[0];
+
+        // Immediate forward attempt to VanillaSoft
+        const delivery = await sendToVanillaSoft({
+            id: newLead.id,
+            first_name: newLead.first_name,
+            last_name: newLead.last_name,
+            email: newLead.email,
+            phone: newLead.phone,
+            state: newLead.state,
+            age: newLead.age,
+            booking_reason: newLead.booking_reason,
+            investment_accounts: newLead.investment_accounts || [],
+            appointment_time: newLead.appointment_time,
+            status: newLead.status,
+            attempt_count: newLead.attempt_count
         });
 
-        if (!forward.ok) {
-            const text = await forward.text().catch(() => '');
-            console.error('[/api/lead] Webhook returned non-OK status:', forward.status, text);
-            // Return success to client even if webhook fails — don't block the user
-            return NextResponse.json({ ok: true });
-        }
-    } catch (err) {
-        console.error('[/api/lead] Webhook fetch error:', err);
-        // Same: don't block the user
-        return NextResponse.json({ ok: true });
-    }
+        const newStatus = delivery.success ? 'sent' : 'failed';
+        const nextAttemptCount = newLead.attempt_count + 1;
 
-    return NextResponse.json({ ok: true });
+        // Update DB with result
+        await sql`
+      UPDATE leads
+      SET 
+        status = ${newStatus},
+        attempt_count = ${nextAttemptCount},
+        last_attempt_at = now(),
+        last_error = ${delivery.error || null},
+        updated_at = now()
+      WHERE id = ${newLead.id}
+    `;
+
+        // DO NOT block UX -> return 200 OK regardless of VanillaSoft success
+        return NextResponse.json({
+            ok: true,
+            leadId: newLead.id,
+            forwarded: delivery.success,
+            warning: delivery.success ? undefined : 'Forwarding failed; queued for retry.'
+        });
+
+    } catch (error) {
+        console.error('[/api/lead] Route Error:', error);
+        // If we fail before DB insert, or DB goes down, bubble 500
+        return NextResponse.json({ ok: false, error: 'Internal Server Error' }, { status: 500 });
+    }
 }
