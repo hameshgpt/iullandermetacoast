@@ -40,7 +40,7 @@ export default function AfterHoursPage() {
                         onClick={() => scrollTo(calendarRef)}
                         className="btn-outline w-full py-4 bg-white"
                     >
-                        Book a 20-Minute Strategy Review
+                        Schedule a Strategy Review
                     </button>
                 </div>
 

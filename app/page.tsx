@@ -648,14 +648,14 @@ export default function LandingPage() {
                                     className="btn-outline w-full border-white/30 text-white hover:bg-white/10 text-base py-5 px-8"
                                     id="hero-cta-book"
                                 >
-                                    Schedule a 20-Minute Review
+                                    Schedule a Strategy Review
                                 </button>
                             </div>
 
                             <div className="flex flex-col gap-4 pl-1">
                                 <TrustBadge text="Designed for business owners and working professionals" />
                                 <TrustBadge text="Structured individually — no generic plans" />
-                                <TrustBadge text="Most calls take about 15–20 minutes" />
+                                <TrustBadge text="An advisor will review your specific numbers" />
                             </div>
                         </div>
                     </div>
@@ -780,7 +780,7 @@ export default function LandingPage() {
                                 onClick={() => scrollTo('booking')}
                                 className="btn-outline w-full py-4 bg-white"
                             >
-                                Schedule a 20-Minute Review
+                                Schedule a Strategy Review
                             </button>
                         </div>
                     </div>
