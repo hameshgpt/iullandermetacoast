@@ -148,7 +148,12 @@ function getUTMs(): UTMs {
 }
 
 function scrollTo(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    let el = document.getElementById(id);
+    // If they try to go to booking but it's hidden (not submitted), drop them at the form
+    if (!el && id === 'booking') {
+        el = document.getElementById('prequal');
+    }
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function formatPhone(raw: string): string {
@@ -804,23 +809,25 @@ export default function LandingPage() {
                 {/* -------------------------------------------------------------- */}
                 {/* Booking                                                         */}
                 {/* -------------------------------------------------------------- */}
-                <section id="booking" ref={calendarRef} className="py-20 bg-brand-light scroll-mt-16">
-                    <div className="section-container">
-                        <div className="max-w-3xl mx-auto">
-                            <p className="section-tag text-center">Schedule</p>
-                            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-3">
-                                Book your strategy call
-                            </h2>
-                            <p className="text-brand-muted text-center mb-2">
-                                After you schedule, you&apos;ll be taken to a confirmation page.
-                            </p>
-                            <p className="text-xs text-center text-brand-muted mb-10">
-                                Not financial advice. Eligibility varies. No obligation.
-                            </p>
-                            <CalendlyWidget url={calendlyUrl} prefill={prefill} />
+                {submitted && (
+                    <section id="booking" ref={calendarRef} className="py-20 bg-brand-light scroll-mt-16">
+                        <div className="section-container">
+                            <div className="max-w-3xl mx-auto">
+                                <p className="section-tag text-center">Schedule</p>
+                                <h2 className="text-3xl sm:text-4xl font-bold text-center mb-3">
+                                    Book your strategy call
+                                </h2>
+                                <p className="text-brand-muted text-center mb-2">
+                                    After you schedule, you&apos;ll be taken to a confirmation page.
+                                </p>
+                                <p className="text-xs text-center text-brand-muted mb-10">
+                                    Not financial advice. Eligibility varies. No obligation.
+                                </p>
+                                <CalendlyWidget url={calendlyUrl} prefill={prefill} />
+                            </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
+                )}
 
                 {/* -------------------------------------------------------------- */}
                 {/* Footer                                                          */}
