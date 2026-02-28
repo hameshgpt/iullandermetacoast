@@ -755,7 +755,7 @@ export default function LandingPage() {
                             <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-brand-border">
                                 <div className="text-brand-accent font-black text-2xl mb-2">01</div>
                                 <h3 className="font-bold mb-2">Quick Overview of Goals</h3>
-                                <p className="text-brand-muted text-sm">We'll review your current financial trajectory and what you want to achieve.</p>
+                                <p className="text-brand-muted text-sm">We&apos;ll review your current financial trajectory and what you want to achieve.</p>
                             </div>
                             <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-brand-border">
                                 <div className="text-brand-accent font-black text-2xl mb-2">02</div>
