@@ -15,10 +15,7 @@ interface FormData {
     email: string;
     phone: string;
     state: string;
-    employment_status: string;
-    income_range: string;
-    goal: string;
-    time_horizon: string;
+    age: string;
     tcpa: boolean;
 }
 
@@ -31,7 +28,7 @@ interface UTMs {
 }
 
 type Step1Errors = Partial<Record<'first_name' | 'last_name' | 'email' | 'phone', string>>;
-type Step2Errors = Partial<Record<'state' | 'employment_status' | 'income_range' | 'goal' | 'time_horizon' | 'tcpa', string>>;
+type Step2Errors = Partial<Record<'state' | 'age' | 'tcpa', string>>;
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -41,40 +38,6 @@ const US_STATES = [
     'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ',
     'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT',
     'VA', 'WA', 'WV', 'WI', 'WY',
-];
-
-const EMPLOYMENT_OPTIONS = [
-    { value: '', label: 'Select one...' },
-    { value: 'self_employed', label: 'Self-Employed / Business Owner' },
-    { value: 'trades', label: 'Skilled Trades / Contractor' },
-    { value: 'w2_employee', label: 'W-2 Employee' },
-    { value: 'professional', label: 'Licensed Professional (Doctor, Lawyer, etc.)' },
-    { value: 'other', label: 'Other' },
-];
-
-const INCOME_OPTIONS = [
-    { value: '', label: 'Select range...' },
-    { value: '75k_100k', label: '$75,000 – $100,000' },
-    { value: '100k_150k', label: '$100,000 – $150,000' },
-    { value: '150k_250k', label: '$150,000 – $250,000' },
-    { value: '250k_500k', label: '$250,000 – $500,000' },
-    { value: '500k_plus', label: '$500,000+' },
-];
-
-const GOAL_OPTIONS = [
-    { value: '', label: 'Select primary goal...' },
-    { value: 'tax_reduction', label: 'Reduce my current tax burden' },
-    { value: 'retirement_supplement', label: 'Supplement retirement savings' },
-    { value: 'cash_reserve', label: 'Build accessible cash reserves' },
-    { value: 'wealth_transfer', label: 'Long-term wealth transfer' },
-    { value: 'business_planning', label: 'Business continuity / key-person planning' },
-];
-
-const TIME_HORIZON_OPTIONS = [
-    { value: '', label: 'Select timeframe...' },
-    { value: '1_3', label: '1 – 3 years' },
-    { value: '3_7', label: '3 – 7 years' },
-    { value: '7_plus', label: '7+ years' },
 ];
 
 const HOW_IT_WORKS = [
@@ -232,8 +195,7 @@ export default function LandingPage() {
 
     const EMPTY_FORM: FormData = {
         first_name: '', last_name: '', email: '', phone: '',
-        state: '', employment_status: '', income_range: '',
-        goal: '', time_horizon: '', tcpa: false,
+        state: '', age: '', tcpa: false,
     };
 
     const [formData, setFormData] = useState<FormData>(EMPTY_FORM);
@@ -310,10 +272,9 @@ export default function LandingPage() {
     function validateStep2(): boolean {
         const errs: Step2Errors = {};
         if (!formData.state) errs.state = 'Required';
-        if (!formData.employment_status) errs.employment_status = 'Required';
-        if (!formData.income_range) errs.income_range = 'Required';
-        if (!formData.goal) errs.goal = 'Required';
-        if (!formData.time_horizon) errs.time_horizon = 'Required';
+        if (!formData.age || isNaN(Number(formData.age)) || Number(formData.age) < 18) {
+            errs.age = 'A valid age over 18 is required';
+        }
         if (!formData.tcpa) errs.tcpa = 'Please confirm your consent to continue';
         setStep2Errors(errs);
         return Object.keys(errs).length === 0;
@@ -495,55 +456,14 @@ export default function LandingPage() {
                 </div>
 
                 <div>
-                    <label htmlFor="employment_status" className="form-label">Employment Status *</label>
-                    <select
-                        id="employment_status" name="employment_status"
-                        value={formData.employment_status}
-                        onChange={(e) => { handleChange(e); clearStep2Error('employment_status'); }}
-                        className={`form-input ${step2Errors.employment_status ? 'border-red-400 focus:ring-red-400' : ''}`}
-                    >
-                        {EMPLOYMENT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                    </select>
-                    <FieldError msg={step2Errors.employment_status} />
-                </div>
-
-                <div>
-                    <label htmlFor="income_range" className="form-label">Annual Income Range *</label>
-                    <select
-                        id="income_range" name="income_range"
-                        value={formData.income_range}
-                        onChange={(e) => { handleChange(e); clearStep2Error('income_range'); }}
-                        className={`form-input ${step2Errors.income_range ? 'border-red-400 focus:ring-red-400' : ''}`}
-                    >
-                        {INCOME_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                    </select>
-                    <FieldError msg={step2Errors.income_range} />
-                </div>
-
-                <div>
-                    <label htmlFor="goal" className="form-label">Primary Goal *</label>
-                    <select
-                        id="goal" name="goal"
-                        value={formData.goal}
-                        onChange={(e) => { handleChange(e); clearStep2Error('goal'); }}
-                        className={`form-input ${step2Errors.goal ? 'border-red-400 focus:ring-red-400' : ''}`}
-                    >
-                        {GOAL_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                    </select>
-                    <FieldError msg={step2Errors.goal} />
-                </div>
-
-                <div>
-                    <label htmlFor="time_horizon" className="form-label">Time Horizon *</label>
-                    <select
-                        id="time_horizon" name="time_horizon"
-                        value={formData.time_horizon}
-                        onChange={(e) => { handleChange(e); clearStep2Error('time_horizon'); }}
-                        className={`form-input ${step2Errors.time_horizon ? 'border-red-400 focus:ring-red-400' : ''}`}
-                    >
-                        {TIME_HORIZON_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                    </select>
-                    <FieldError msg={step2Errors.time_horizon} />
+                    <label htmlFor="age" className="form-label">What&apos;s your age? *</label>
+                    <input
+                        id="age" name="age" type="number" inputMode="numeric" min="18" max="120"
+                        value={formData.age}
+                        onChange={(e) => { handleChange(e); clearStep2Error('age'); }}
+                        placeholder="e.g. 45" className={`form-input ${step2Errors.age ? 'border-red-400 focus:ring-red-400' : ''}`}
+                    />
+                    <FieldError msg={step2Errors.age} />
                 </div>
 
                 {/* TCPA */}

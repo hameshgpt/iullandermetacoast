@@ -9,10 +9,7 @@ interface LeadPayload {
     email: string;
     phone: string;
     state: string;
-    employment_status: string;
-    income_range: string;
-    goal: string;
-    time_horizon: string;
+    age: string;
     tcpa: boolean;
     // UTMs
     utm_source?: string;
@@ -30,10 +27,7 @@ const REQUIRED_FIELDS: (keyof LeadPayload)[] = [
     'email',
     'phone',
     'state',
-    'employment_status',
-    'income_range',
-    'goal',
-    'time_horizon',
+    'age',
 ];
 
 // ---------------------------------------------------------------------------
@@ -69,10 +63,7 @@ export async function POST(req: NextRequest) {
         email: body.email!,
         phone: body.phone!,
         state: body.state!,
-        employment_status: body.employment_status!,
-        income_range: body.income_range!,
-        goal: body.goal!,
-        time_horizon: body.time_horizon!,
+        age: body.age!,
         tcpa: !!body.tcpa,
         utm_source: body.utm_source,
         utm_campaign: body.utm_campaign,
