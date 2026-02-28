@@ -16,6 +16,8 @@ interface FormData {
     phone: string;
     state: string;
     age: string;
+    main_reason: string;
+    retirement_accounts: string[];
     tcpa: boolean;
 }
 
@@ -28,7 +30,7 @@ interface UTMs {
 }
 
 type Step1Errors = Partial<Record<'first_name' | 'last_name' | 'email' | 'phone', string>>;
-type Step2Errors = Partial<Record<'state' | 'age' | 'tcpa', string>>;
+type Step2Errors = Partial<Record<'state' | 'age' | 'main_reason' | 'retirement_accounts' | 'tcpa', string>>;
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -38,6 +40,22 @@ const US_STATES = [
     'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ',
     'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT',
     'VA', 'WA', 'WV', 'WI', 'WY',
+];
+
+const MAIN_REASON_OPTIONS = [
+    { value: '', label: 'Select main reason...' },
+    { value: 'protect', label: 'Protect what I’ve built' },
+    { value: 'reduce_taxes', label: 'Reduce long-term taxes' },
+    { value: 'safer_growth', label: 'Structure safer growth' },
+    { value: 'plan_income', label: 'Plan future income' },
+];
+
+const RETIREMENT_ACCOUNT_OPTIONS = [
+    { value: '401k', label: '401(k)' },
+    { value: 'ira', label: 'IRA' },
+    { value: 'brokerage', label: 'Brokerage account' },
+    { value: 'real_estate', label: 'Real estate' },
+    { value: 'none', label: 'None currently' },
 ];
 
 const HOW_IT_WORKS = [
@@ -195,7 +213,7 @@ export default function LandingPage() {
 
     const EMPTY_FORM: FormData = {
         first_name: '', last_name: '', email: '', phone: '',
-        state: '', age: '', tcpa: false,
+        state: '', age: '', main_reason: '', retirement_accounts: [], tcpa: false,
     };
 
     const [formData, setFormData] = useState<FormData>(EMPTY_FORM);
@@ -248,6 +266,24 @@ export default function LandingPage() {
         }
     }
 
+    function handleCheckboxGroupChange(name: 'retirement_accounts', value: string, checked: boolean) {
+        setFormData((prev) => {
+            let current = [...prev[name]];
+            if (checked) {
+                // If "None currently" is selected, clear everything else
+                if (value === 'none') current = ['none'];
+                else {
+                    current = current.filter((v) => v !== 'none');
+                    current.push(value);
+                }
+            } else {
+                current = current.filter((v) => v !== value);
+            }
+            return { ...prev, [name]: current };
+        });
+        clearStep2Error(name);
+    }
+
     // Clear field-level error on change
     function clearStep1Error(field: keyof Step1Errors) {
         setStep1Errors((prev) => { const n = { ...prev }; delete n[field]; return n; });
@@ -275,6 +311,8 @@ export default function LandingPage() {
         if (!formData.age || isNaN(Number(formData.age)) || Number(formData.age) < 18) {
             errs.age = 'A valid age over 18 is required';
         }
+        if (!formData.main_reason) errs.main_reason = 'Required';
+        if (formData.retirement_accounts.length === 0) errs.retirement_accounts = 'Please select at least one option';
         if (!formData.tcpa) errs.tcpa = 'Please confirm your consent to continue';
         setStep2Errors(errs);
         return Object.keys(errs).length === 0;
@@ -464,6 +502,43 @@ export default function LandingPage() {
                         placeholder="e.g. 45" className={`form-input ${step2Errors.age ? 'border-red-400 focus:ring-red-400' : ''}`}
                     />
                     <FieldError msg={step2Errors.age} />
+                </div>
+
+                <div>
+                    <label htmlFor="main_reason" className="form-label">What&apos;s the main reason you&apos;re booking this call? *</label>
+                    <select
+                        id="main_reason" name="main_reason"
+                        value={formData.main_reason}
+                        onChange={(e) => { handleChange(e); clearStep2Error('main_reason'); }}
+                        className={`form-input ${step2Errors.main_reason ? 'border-red-400 focus:ring-red-400' : ''}`}
+                    >
+                        {MAIN_REASON_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                    </select>
+                    <FieldError msg={step2Errors.main_reason} />
+                </div>
+
+                <div>
+                    <label className="form-label">Are you currently contributing to any retirement or investment accounts? *</label>
+                    <div className="space-y-3 mt-2">
+                        {RETIREMENT_ACCOUNT_OPTIONS.map((opt) => (
+                            <label key={opt.value} className="flex items-center gap-3 cursor-pointer group">
+                                <div className="relative flex items-center justify-center">
+                                    <input
+                                        type="checkbox"
+                                        name="retirement_accounts"
+                                        value={opt.value}
+                                        checked={formData.retirement_accounts.includes(opt.value)}
+                                        onChange={(e) => handleCheckboxGroupChange('retirement_accounts', opt.value, e.target.checked)}
+                                        className="w-5 h-5 rounded border-brand-border text-brand-accent focus:ring-brand-accent transition-colors"
+                                    />
+                                </div>
+                                <span className="text-sm text-brand-navy font-medium group-hover:text-brand-accent transition-colors">
+                                    {opt.label}
+                                </span>
+                            </label>
+                        ))}
+                    </div>
+                    <FieldError msg={step2Errors.retirement_accounts} />
                 </div>
 
                 {/* TCPA */}

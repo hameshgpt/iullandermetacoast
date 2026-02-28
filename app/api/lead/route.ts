@@ -10,6 +10,8 @@ interface LeadPayload {
     phone: string;
     state: string;
     age: string;
+    main_reason: string;
+    retirement_accounts: string | string[];
     tcpa: boolean;
     // UTMs
     utm_source?: string;
@@ -28,6 +30,8 @@ const REQUIRED_FIELDS: (keyof LeadPayload)[] = [
     'phone',
     'state',
     'age',
+    'main_reason',
+    'retirement_accounts',
 ];
 
 // ---------------------------------------------------------------------------
@@ -64,6 +68,8 @@ export async function POST(req: NextRequest) {
         phone: body.phone!,
         state: body.state!,
         age: body.age!,
+        main_reason: body.main_reason!,
+        retirement_accounts: Array.isArray(body.retirement_accounts) ? body.retirement_accounts.join(', ') : body.retirement_accounts!,
         tcpa: !!body.tcpa,
         utm_source: body.utm_source,
         utm_campaign: body.utm_campaign,
