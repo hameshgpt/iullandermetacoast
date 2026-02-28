@@ -493,9 +493,9 @@ export default function LandingPage() {
                     className="btn-primary w-full py-4 text-base disabled:opacity-60 disabled:cursor-not-allowed"
                     id="form-submit-btn"
                 >
-                    {submitting ? 'Submitting...' : 'Check My Eligibility'}
+                    {submitting ? 'Submitting...' : 'Continue to Calendar'}
                 </button>
-                <p className="text-center text-xs text-brand-muted">Eligibility varies. No obligation.</p>
+                <p className="text-center text-xs text-brand-muted">Secure your time on the next step. No obligation.</p>
             </form>
         );
     }
