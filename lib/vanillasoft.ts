@@ -57,13 +57,20 @@ export async function sendToVanillaSoft(lead: LeadRecord): Promise<{ success: bo
     let errorMsg = undefined;
 
     try {
+        const formParams = new URLSearchParams();
+        Object.entries(payload).forEach(([key, value]) => {
+            if (value !== undefined && value !== null) {
+                formParams.append(key, String(value));
+            }
+        });
+
         const res = await fetch(webhookUrl, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json',
+                'Content-Type': 'application/x-www-form-urlencoded',
                 ...(process.env.VANILLASOFT_API_KEY && { 'Authorization': `Bearer ${process.env.VANILLASOFT_API_KEY}` })
             },
-            body: JSON.stringify(payload),
+            body: formParams.toString(),
         });
 
         responseStatus = res.status;
