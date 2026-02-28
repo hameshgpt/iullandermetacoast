@@ -10,9 +10,15 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-    title: 'Tax-Advantaged Growth Strategy | Schedule a Strategy Call',
-    description:
-        'Discover a tax-advantaged capital strategy used by business owners and high earners. Schedule a short strategy call to see if it fits your goals.',
+    title: "Protect What You've Built | Meta Coast Financial",
+    description: "Grow it smarter. A quick strategy call to see how a tax-advantaged structure could be built right around your numbers.",
+    openGraph: {
+        title: "Protect What You've Built | Meta Coast Financial",
+        description: "Grow it smarter. A quick strategy call to see how a tax-advantaged structure could be built right around your numbers.",
+        siteName: 'Meta Coast Financial',
+        locale: 'en_US',
+        type: 'website',
+    },
     robots: { index: false, follow: false }, // set to index:true when live
 };
 
