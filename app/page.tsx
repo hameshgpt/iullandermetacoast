@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import CalendlyWidget from '@/components/CalendlyWidget';
+import { useLiveHours } from '@/hooks/useLiveHours';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -220,6 +222,9 @@ function StepIndicator({ current, total }: { current: number; total: number }) {
 // Main Page
 // ---------------------------------------------------------------------------
 export default function LandingPage() {
+    const router = useRouter();
+    const { isLiveHours, isInitialized } = useLiveHours();
+
     const EMPTY_FORM: FormData = {
         first_name: '', last_name: '', email: '', phone: '',
         state: '', employment_status: '', income_range: '',
@@ -254,6 +259,15 @@ export default function LandingPage() {
     }, []);
 
     // ---- Handlers ----
+    function handlePrimaryCTA() {
+        if (!isInitialized) return;
+        if (isLiveHours) {
+            window.location.href = 'tel:+18000000000';
+        } else {
+            router.push('/after-hours');
+        }
+    }
+
     function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
         const { name, value, type } = e.target;
         if (type === 'checkbox') {
@@ -567,20 +581,13 @@ export default function LandingPage() {
             {/* Sticky Mobile CTA Bar                                            */}
             {/* ---------------------------------------------------------------- */}
             {!submitted && (
-                <div className="fixed bottom-0 left-0 right-0 z-50 sm:hidden bg-white border-t border-brand-border px-4 py-3 flex gap-3 shadow-lg">
+                <div className="fixed bottom-0 left-0 right-0 z-50 sm:hidden bg-white border-t border-brand-border p-4 shadow-[0_-8px_30px_-15px_rgba(0,0,0,0.2)]">
                     <button
-                        onClick={() => scrollTo('prequal')}
-                        className="btn-primary flex-1 text-sm py-3"
-                        id="mobile-cta-qualify"
-                    >
-                        Check Eligibility
-                    </button>
-                    <button
-                        onClick={() => scrollTo('booking')}
-                        className="btn-outline flex-1 text-sm py-3"
+                        onClick={handlePrimaryCTA}
+                        className="btn-primary w-full text-base py-4 font-bold tracking-wide"
                         id="mobile-cta-book"
                     >
-                        Book a Call
+                        Speak With an Advisor Now
                     </button>
                 </div>
             )}
@@ -613,46 +620,37 @@ export default function LandingPage() {
                 {/* -------------------------------------------------------------- */}
                 {/* Hero                                                            */}
                 {/* -------------------------------------------------------------- */}
-                <section className="bg-gradient-to-br from-brand-navy via-brand-slate to-brand-blue text-white pt-20 pb-24 sm:pt-28 sm:pb-32">
+                <section className="bg-gradient-to-br from-brand-navy via-brand-slate to-brand-blue text-white pt-16 pb-24 sm:pt-28 sm:pb-32">
                     <div className="section-container">
                         <div className="max-w-3xl">
-                            <p className="section-tag text-blue-300">Tax-Advantaged Strategy</p>
-                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                                Build tax-advantaged capital without relying only on a 401(k).
+                            <h1 className="text-4xl sm:text-5xl lg:text-5xl font-extrabold leading-tight mb-5 text-white tracking-tight">
+                                Protect What You&apos;ve Built. <br className="hidden sm:block" /> Grow It Smarter.
                             </h1>
-                            <p className="text-lg sm:text-xl text-blue-100/90 leading-relaxed mb-10 max-w-2xl">
-                                A short strategy call to see if a tax-advantaged structure fits your goals. Not everyone qualifies.
+                            <p className="text-lg sm:text-xl text-blue-100/90 leading-relaxed mb-10 max-w-2xl font-light">
+                                A quick strategy call to see how this could be structured around your numbers.
                             </p>
 
-                            <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                            <div className="flex flex-col gap-4 mb-10 sm:max-w-md">
                                 <button
-                                    onClick={() => scrollTo('prequal')}
-                                    className="btn-primary text-base py-4 px-8 shadow-xl shadow-brand-accent/30"
-                                    id="hero-cta-qualify"
+                                    onClick={handlePrimaryCTA}
+                                    className="btn-primary w-full text-lg py-5 px-8 shadow-xl shadow-brand-accent/20 font-bold"
+                                    id="hero-cta-call"
                                 >
-                                    See If You Qualify
+                                    Speak With an Advisor Now
                                 </button>
                                 <button
                                     onClick={() => scrollTo('booking')}
-                                    className="btn-outline border-white/40 text-white hover:bg-white/10 text-base py-4 px-8"
+                                    className="btn-outline w-full border-white/30 text-white hover:bg-white/10 text-base py-5 px-8"
                                     id="hero-cta-book"
                                 >
-                                    Book a Call
+                                    Schedule a 20-Minute Review
                                 </button>
-                                <a
-                                    href="tel:+18000000000"
-                                    className="btn-outline border-white/40 text-white hover:bg-white/10 text-base py-4 px-8 inline-flex items-center justify-center gap-2"
-                                    id="hero-cta-call"
-                                >
-                                    <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                                    <span>Speak with a Capital Strategy Advisor</span>
-                                </a>
                             </div>
 
-                            <div className="flex flex-col gap-3">
-                                <TrustBadge text="Strategies for self-employed, trades, and W-2 high earners" />
-                                <TrustBadge text="No obligation — 20-minute discovery call only" />
-                                <TrustBadge text="Eligibility assessed individually; results vary" />
+                            <div className="flex flex-col gap-4 pl-1">
+                                <TrustBadge text="Designed for business owners and working professionals" />
+                                <TrustBadge text="Structured individually — no generic plans" />
+                                <TrustBadge text="Most calls take about 15–20 minutes" />
                             </div>
                         </div>
                     </div>
@@ -702,66 +700,83 @@ export default function LandingPage() {
                 </section>
 
                 {/* -------------------------------------------------------------- */}
-                {/* How It Works                                                    */}
+                {/* Section 1: Why This Approach Makes Sense                        */}
                 {/* -------------------------------------------------------------- */}
                 <section className="py-20 bg-white">
                     <div className="section-container">
-                        <p className="section-tag text-center">Process</p>
-                        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-14">How it works</h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-                            {HOW_IT_WORKS.map((item) => (
-                                <div key={item.step} className="text-center">
-                                    <div className="text-4xl font-black text-brand-border mb-4 leading-none">{item.step}</div>
-                                    <h3 className="text-lg font-bold mb-2">{item.title}</h3>
-                                    <p className="text-brand-muted text-sm leading-relaxed">{item.body}</p>
+                        <p className="section-tag text-center">Structure</p>
+                        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-14">Why This Approach Makes Sense</h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                            <div className="text-center sm:text-left">
+                                <div className="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-5 mx-auto sm:mx-0">
+                                    <svg className="w-6 h-6 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
                                 </div>
-                            ))}
+                                <h3 className="font-bold mb-2">Growth Potential</h3>
+                                <p className="text-sm text-brand-muted leading-relaxed">Tied to market performance to help outpace inflation.</p>
+                            </div>
+                            <div className="text-center sm:text-left">
+                                <div className="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-5 mx-auto sm:mx-0">
+                                    <svg className="w-6 h-6 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                                </div>
+                                <h3 className="font-bold mb-2">Downside Protection</h3>
+                                <p className="text-sm text-brand-muted leading-relaxed">Structured to protect capital during market downturns.</p>
+                            </div>
+                            <div className="text-center sm:text-left">
+                                <div className="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-5 mx-auto sm:mx-0">
+                                    <svg className="w-6 h-6 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
+                                <h3 className="font-bold mb-2">Long-Term Income</h3>
+                                <p className="text-sm text-brand-muted leading-relaxed">Designed for reliable, structured capital access.</p>
+                            </div>
+                            <div className="text-center sm:text-left">
+                                <div className="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-5 mx-auto sm:mx-0">
+                                    <svg className="w-6 h-6 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                                </div>
+                                <h3 className="font-bold mb-2">Built for Your Goals</h3>
+                                <p className="text-sm text-brand-muted leading-relaxed">Customized exactly to your individual numbers.</p>
+                            </div>
                         </div>
                     </div>
                 </section>
 
                 {/* -------------------------------------------------------------- */}
-                {/* Who It's For / Not For                                          */}
+                {/* Section 2: What Happens on the Call                             */}
                 {/* -------------------------------------------------------------- */}
                 <section className="py-20 bg-brand-light">
-                    <div className="section-container">
-                        <p className="section-tag text-center">Fit</p>
-                        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-14">
-                            Who this is — and isn&apos;t — for
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <div className="card p-8">
-                                <h3 className="font-bold text-lg mb-5 text-green-700 flex items-center gap-2">
-                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                    </svg>
-                                    Good fit
-                                </h3>
-                                <ul className="space-y-4">
-                                    {WHO_ITS_FOR.map((item) => (
-                                        <li key={item} className="flex items-start gap-3 text-sm text-brand-slate leading-relaxed">
-                                            <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-green-500 mt-2" />
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
+                    <div className="section-container text-center">
+                        <p className="section-tag">Expectations</p>
+                        <h2 className="text-3xl sm:text-4xl font-bold mb-10">What Happens on the Call</h2>
+                        <div className="max-w-3xl mx-auto flex flex-col md:flex-row gap-8 text-left mb-14">
+                            <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-brand-border">
+                                <div className="text-brand-accent font-black text-2xl mb-2">01</div>
+                                <h3 className="font-bold mb-2">Quick Overview of Goals</h3>
+                                <p className="text-brand-muted text-sm">We'll review your current financial trajectory and what you want to achieve.</p>
                             </div>
-                            <div className="card p-8">
-                                <h3 className="font-bold text-lg mb-5 text-red-600 flex items-center gap-2">
-                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                                    </svg>
-                                    Not a fit
-                                </h3>
-                                <ul className="space-y-4">
-                                    {WHO_ITS_NOT_FOR.map((item) => (
-                                        <li key={item} className="flex items-start gap-3 text-sm text-brand-slate leading-relaxed">
-                                            <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-red-400 mt-2" />
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
+                            <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-brand-border">
+                                <div className="text-brand-accent font-black text-2xl mb-2">02</div>
+                                <h3 className="font-bold mb-2">Walk Through the Structure</h3>
+                                <p className="text-brand-muted text-sm">We explain how these specific strategies actually work in practice.</p>
                             </div>
+                            <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-brand-border">
+                                <div className="text-brand-accent font-black text-2xl mb-2">03</div>
+                                <h3 className="font-bold mb-2">See If It Fits</h3>
+                                <p className="text-brand-muted text-sm">A completely objective assessment if this makes sense for your situation.</p>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-col gap-4 max-w-sm mx-auto">
+                            <button
+                                onClick={handlePrimaryCTA}
+                                className="btn-primary w-full text-lg py-4 font-bold"
+                            >
+                                Speak With an Advisor Now
+                            </button>
+                            <button
+                                onClick={() => scrollTo('booking')}
+                                className="btn-outline w-full py-4 bg-white"
+                            >
+                                Schedule a 20-Minute Review
+                            </button>
                         </div>
                     </div>
                 </section>
