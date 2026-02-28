@@ -80,7 +80,7 @@ export async function POST(req: NextRequest): Promise<NextResponse<PhoneCheckRes
         return NextResponse.json({ ok: false, error: 'Invalid phone format. Must be a 10- or 11-digit US number.' }, { status: 400 });
     }
 
-    const apiKey = process.env.ABSTRACT_PHONE_API_KEY;
+    const apiKey = process.env.ABSTRACT_PHONE_API_KEY || '3ef4576dfa794ad19b822a255bbb371e';
 
     // ---------------------------------------------------------------------------
     // If no API key configured → fail open (allow) so dev/test works
