@@ -669,7 +669,7 @@ export default function LandingPage() {
                             <p className="text-brand-muted text-center mb-8">
                                 {submitted
                                     ? 'Choose a time below and we\'ll talk through your options.'
-                                    : 'Takes about 90 seconds. All fields required.'}
+                                    : ''}
                             </p>
 
                             {!submitted ? (
