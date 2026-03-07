@@ -272,9 +272,16 @@ export default function LandingPage() {
                             </div>
 
                             <div className="w-full lg:flex-1 relative aspect-[4/3] rounded-xl overflow-hidden shadow-2xl border border-white/10 order-2 mt-2 lg:mt-0">
+                                {/* Gradient Overlay for seamless blending and text readability mapping */}
+                                <div
+                                    className="absolute inset-0 z-10 pointer-events-none"
+                                    style={{
+                                        background: 'linear-gradient(90deg, rgba(10,20,40,0.85) 0%, rgba(10,20,40,0.6) 35%, rgba(10,20,40,0.0) 70%)'
+                                    }}
+                                />
                                 <Image
-                                    src="/financial_lifestyle_hero.png"
-                                    alt="Financial Strategy Review"
+                                    src="/hero-financial-planning.webp"
+                                    alt="Couple reviewing financial documents and laptop"
                                     fill
                                     className="object-cover"
                                     priority
