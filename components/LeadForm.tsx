@@ -117,12 +117,8 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
             if (saved) {
                 const parsed = JSON.parse(saved);
                 setFormData((prev) => ({ ...prev, ...parsed }));
-                if (parsed.email && parsed.first_name) {
-                    onSuccess({ name: `${parsed.first_name} ${parsed.last_name}`, email: parsed.email });
-                }
             }
         } catch { }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
