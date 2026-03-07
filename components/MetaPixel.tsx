@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 declare global {
     interface Window {
@@ -12,11 +12,16 @@ declare global {
 }
 
 export default function MetaPixel() {
-    const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+    const pixelId = '1718356202366164';
     const pathname = usePathname();
+    const isInitialMount = useRef(true);
 
-    // Fire PageView on route changes
+    // Fire PageView on route changes, skipping initial mount to avoid double-fire
     useEffect(() => {
+        if (isInitialMount.current) {
+            isInitialMount.current = false;
+            return;
+        }
         if (typeof window !== 'undefined' && window.fbq) {
             window.fbq('track', 'PageView');
         }

@@ -10,10 +10,9 @@ export interface FormData {
     last_name: string;
     email: string;
     phone: string;
-    state: string;
     age: string;
-    main_reason: string;
-    retirement_accounts: string[];
+    primary_interest: string;
+    financial_engagement: string[];
     tcpa: boolean;
 }
 
@@ -26,31 +25,24 @@ interface UTMs {
 }
 
 type Step1Errors = Partial<Record<'first_name' | 'last_name' | 'email' | 'phone', string>>;
-type Step2Errors = Partial<Record<'state' | 'age' | 'main_reason' | 'retirement_accounts' | 'tcpa', string>>;
+type Step2Errors = Partial<Record<'age' | 'primary_interest' | 'financial_engagement' | 'tcpa', string>>;
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
-const US_STATES = [
-    'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA',
-    'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ',
-    'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT',
-    'VA', 'WA', 'WV', 'WI', 'WY',
+
+const PRIMARY_INTEREST_OPTIONS = [
+    { value: 'protect', label: 'Protecting money I\'ve already built' },
+    { value: 'safer_growth', label: 'Safer long-term growth strategies' },
+    { value: 'reduce_taxes', label: 'Reducing long-term taxes' },
+    { value: 'explore_alternatives', label: 'Exploring alternatives to traditional investing' },
 ];
 
-const MAIN_REASON_OPTIONS = [
-    { value: '', label: 'Select main reason...' },
-    { value: 'protect', label: 'Protect what I’ve built' },
-    { value: 'reduce_taxes', label: 'Reduce long-term taxes' },
-    { value: 'safer_growth', label: 'Structure safer growth' },
-    { value: 'plan_income', label: 'Plan future income' },
-];
-
-const RETIREMENT_ACCOUNT_OPTIONS = [
+const FINANCIAL_ENGAGEMENT_OPTIONS = [
     { value: '401k', label: '401(k)' },
     { value: 'ira', label: 'IRA' },
     { value: 'brokerage', label: 'Brokerage account' },
-    { value: 'real_estate', label: 'Real estate' },
+    { value: 'real_estate', label: 'Real estate investments' },
     { value: 'none', label: 'None currently' },
 ];
 
@@ -107,7 +99,7 @@ interface LeadFormProps {
 export default function LeadForm({ onSuccess }: LeadFormProps) {
     const EMPTY_FORM: FormData = {
         first_name: '', last_name: '', email: '', phone: '',
-        state: '', age: '', main_reason: '', retirement_accounts: [], tcpa: false,
+        age: '', primary_interest: '', financial_engagement: [], tcpa: false,
     };
 
     const [formData, setFormData] = useState<FormData>(EMPTY_FORM);
@@ -145,7 +137,7 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
         }
     }
 
-    function handleCheckboxGroupChange(name: 'retirement_accounts', value: string, checked: boolean) {
+    function handleCheckboxGroupChange(name: 'financial_engagement', value: string, checked: boolean) {
         setFormData((prev) => {
             let current = [...prev[name]];
             if (checked) {
@@ -182,12 +174,12 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
 
     function validateStep2(): boolean {
         const errs: Step2Errors = {};
-        if (!formData.state) errs.state = 'Required';
-        if (!formData.age || isNaN(Number(formData.age)) || Number(formData.age) < 18) {
-            errs.age = 'A valid age over 18 is required';
+        const ageNum = Number(formData.age);
+        if (!formData.age || isNaN(ageNum) || ageNum < 18 || ageNum > 75) {
+            errs.age = 'A valid age between 18 and 75 is required';
         }
-        if (!formData.main_reason) errs.main_reason = 'Required';
-        if (formData.retirement_accounts.length === 0) errs.retirement_accounts = 'Please select at least one option';
+        if (!formData.primary_interest) errs.primary_interest = 'Please select your primary interest';
+        if (formData.financial_engagement.length === 0) errs.financial_engagement = 'Please select at least one option';
         if (!formData.tcpa) errs.tcpa = 'Please confirm your consent to continue';
         setStep2Errors(errs);
         return Object.keys(errs).length === 0;
@@ -248,6 +240,11 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
             return;
         }
 
+        // Fire FormComplete event for Meta analytics
+        if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+            window.fbq('trackCustom', 'FormComplete');
+        }
+
         setSubmitting(false);
         onSuccess({ name: `${formData.first_name} ${formData.last_name}`, email: formData.email });
     }
@@ -297,7 +294,7 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
                 <div>
                     <label htmlFor="phone" className="form-label">Phone Number *</label>
                     <input
-                        id="phone" name="phone" type="tel" inputMode="tel"
+                        id="phone" name="phone" type="tel" inputMode="numeric" pattern="[0-9]*"
                         value={formData.phone}
                         onChange={(e) => { handleChange(e); clearStep1Error('phone'); }}
                         placeholder="(555) 000-0000" className={`form-input ${step1Errors.phone ? 'border-red-400 focus:ring-red-400' : ''}`}
@@ -341,24 +338,9 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
             </div>
 
             <div>
-                <label htmlFor="state" className="form-label">State of Residence *</label>
-                <select
-                    id="state" name="state"
-                    value={formData.state}
-                    onChange={(e) => { handleChange(e); clearStep2Error('state'); }}
-                    className={`form-input ${step2Errors.state ? 'border-red-400 focus:ring-red-400' : ''}`}
-                    autoComplete="address-level1"
-                >
-                    <option value="">Select state...</option>
-                    {US_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
-                </select>
-                <FieldError msg={step2Errors.state} />
-            </div>
-
-            <div>
-                <label htmlFor="age" className="form-label">What&apos;s your age? *</label>
+                <label htmlFor="age" className="form-label">What is your age? *</label>
                 <input
-                    id="age" name="age" type="number" inputMode="numeric" min="18" max="120"
+                    id="age" name="age" type="number" inputMode="numeric" min="18" max="75" pattern="[0-9]*"
                     value={formData.age}
                     onChange={(e) => { handleChange(e); clearStep2Error('age'); }}
                     placeholder="e.g. 45" className={`form-input ${step2Errors.age ? 'border-red-400 focus:ring-red-400' : ''}`}
@@ -367,30 +349,39 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
             </div>
 
             <div>
-                <label htmlFor="main_reason" className="form-label">What&apos;s the main reason you&apos;re booking this call? *</label>
-                <select
-                    id="main_reason" name="main_reason"
-                    value={formData.main_reason}
-                    onChange={(e) => { handleChange(e); clearStep2Error('main_reason'); }}
-                    className={`form-input ${step2Errors.main_reason ? 'border-red-400 focus:ring-red-400' : ''}`}
-                >
-                    {MAIN_REASON_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </select>
-                <FieldError msg={step2Errors.main_reason} />
+                <label className="form-label">What are you most interested in learning about? *</label>
+                <div className="space-y-3 mt-2">
+                    {PRIMARY_INTEREST_OPTIONS.map((opt) => (
+                        <label key={opt.value} className="flex items-start gap-3 cursor-pointer group p-3 rounded-lg border border-brand-border bg-white hover:border-brand-accent/50 transition-colors">
+                            <input
+                                type="radio"
+                                name="primary_interest"
+                                value={opt.value}
+                                checked={formData.primary_interest === opt.value}
+                                onChange={(e) => { handleChange(e); clearStep2Error('primary_interest'); }}
+                                className="mt-1 w-5 h-5 flex-shrink-0 text-brand-accent focus:ring-brand-accent"
+                            />
+                            <span className="text-brand-navy font-medium leading-tight">
+                                {opt.label}
+                            </span>
+                        </label>
+                    ))}
+                </div>
+                <FieldError msg={step2Errors.primary_interest} />
             </div>
 
             <div>
-                <label className="form-label">Are you currently contributing to any retirement or investment accounts? *</label>
+                <label className="form-label">Do you currently contribute to any of these? *</label>
                 <div className="space-y-3 mt-2">
-                    {RETIREMENT_ACCOUNT_OPTIONS.map((opt) => (
+                    {FINANCIAL_ENGAGEMENT_OPTIONS.map((opt) => (
                         <label key={opt.value} className="flex items-center gap-3 cursor-pointer group">
                             <div className="relative flex items-center justify-center">
                                 <input
                                     type="checkbox"
-                                    name="retirement_accounts"
+                                    name="financial_engagement"
                                     value={opt.value}
-                                    checked={formData.retirement_accounts.includes(opt.value)}
-                                    onChange={(e) => handleCheckboxGroupChange('retirement_accounts', opt.value, e.target.checked)}
+                                    checked={formData.financial_engagement.includes(opt.value)}
+                                    onChange={(e) => handleCheckboxGroupChange('financial_engagement', opt.value, e.target.checked)}
                                     className="w-5 h-5 rounded border-brand-border text-brand-accent focus:ring-brand-accent transition-colors"
                                 />
                             </div>
@@ -400,7 +391,7 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
                         </label>
                     ))}
                 </div>
-                <FieldError msg={step2Errors.retirement_accounts} />
+                <FieldError msg={step2Errors.financial_engagement} />
             </div>
 
             {/* TCPA */}

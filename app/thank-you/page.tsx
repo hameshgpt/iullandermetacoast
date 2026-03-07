@@ -29,8 +29,9 @@ export default function ThankYou() {
         sessionStorage.setItem(storageKey, '1');
 
         if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
-            window.fbq('trackCustom', 'Booked_Call');
-            window.fbq('track', 'Schedule');
+            const bookingEventId = 'booking_' + Date.now();
+            window.fbq('track', 'Lead', { eventID: bookingEventId });
+            window.fbq('trackCustom', 'LeadBooked');
         }
     }, []);
 

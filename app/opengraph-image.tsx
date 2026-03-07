@@ -33,30 +33,23 @@ export default async function Image() {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        marginBottom: '40px',
-                        backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                        marginBottom: '30px',
                         padding: '20px',
-                        borderRadius: '20px',
                     }}
                 >
-                    <div style={{
-                        color: 'white',
-                        fontSize: 60,
-                        fontWeight: 'bold',
-                        letterSpacing: '-0.02em',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        display: 'flex',
-                    }}>
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 16 }}>
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        </svg>
-                        Meta Coast Financial
-                    </div>
+                    {/* Satori evaluates absolute URLs at runtime seamlessly */}
+                    <img
+                        src="https://metacoastfinancial.com/mcf_logo_final_transparent.png"
+                        alt="Meta Coast"
+                        style={{ height: '140px', objectFit: 'contain' }}
+                    />
                 </div>
 
-                <h1
+                <div
                     style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
                         fontSize: 72,
                         fontFamily: 'sans-serif',
                         color: 'white',
@@ -64,13 +57,11 @@ export default async function Image() {
                         lineHeight: 1.1,
                         marginBottom: '20px',
                         letterSpacing: '-0.03em',
-                        maxWidth: '1000px',
                     }}
                 >
-                    Protect What You&apos;ve Built.
-                    <br />
-                    Grow It Smarter.
-                </h1>
+                    <span>Protect What You&apos;ve Built.</span>
+                    <span>Grow It Smarter.</span>
+                </div>
 
                 <p
                     style={{
@@ -92,7 +83,7 @@ export default async function Image() {
                     fontSize: 24,
                     fontWeight: 600
                 }}>
-                    metacoast-iullander.com
+                    metacoastfinancial.com
                 </div>
             </div>
         ),

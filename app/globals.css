@@ -43,7 +43,7 @@
   }
 
   .form-input {
-    @apply w-full rounded-lg border border-brand-border bg-white px-4 py-3 text-brand-navy placeholder-brand-muted text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition;
+    @apply w-full rounded-lg border border-brand-border bg-white px-4 py-3 min-h-[48px] text-brand-navy placeholder-brand-muted text-[16px] focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition;
   }
 
   .form-label {

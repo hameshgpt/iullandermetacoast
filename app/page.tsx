@@ -126,16 +126,52 @@ export default function LandingPage() {
     const [submitted, setSubmitted] = useState(false);
     const [prefill, setPrefill] = useState<{ name?: string; email?: string }>({});
     const calendarRef = useRef<HTMLDivElement>(null);
+    const heroRef = useRef<HTMLElement>(null);
+    const formSectionRef = useRef<HTMLElement>(null);
     const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || '';
+
+    const [isPastHero, setIsPastHero] = useState(false);
+    const [isAtFormOrBelow, setIsAtFormOrBelow] = useState(false);
+
+    useEffect(() => {
+        const heroObserver = new IntersectionObserver(
+            ([entry]) => {
+                setIsPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+            },
+            { threshold: 0 }
+        );
+
+        const formObserver = new IntersectionObserver(
+            ([entry]) => {
+                // Check if form or anything below it is in view
+                // If boundingClientRect.top <= window.innerHeight, it's on screen or above screen
+                const isVisibleOrAbove = entry.isIntersecting || entry.boundingClientRect.top <= 0;
+                setIsAtFormOrBelow(isVisibleOrAbove);
+            },
+            { threshold: 0, rootMargin: '0px' }
+        );
+
+        if (heroRef.current) heroObserver.observe(heroRef.current);
+        if (formSectionRef.current) formObserver.observe(formSectionRef.current);
+
+        return () => {
+            heroObserver.disconnect();
+            formObserver.disconnect();
+        };
+    }, []);
 
     // ---- Handlers ----
     function handlePrimaryCTA() {
         if (!isInitialized) return;
         if (isLiveHours) {
             if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
-                window.fbq('track', 'Contact');
+                const callEventId = 'call_' + Date.now();
+                window.fbq('track', 'Lead', { eventID: callEventId });
+                window.fbq('trackCustom', 'LeadCall');
             }
-            window.location.href = 'tel:+18000000000';
+            setTimeout(() => {
+                window.location.href = 'tel:+18000000000';
+            }, 150);
         } else {
             router.push('/after-hours');
         }
@@ -146,19 +182,28 @@ export default function LandingPage() {
             {/* ---------------------------------------------------------------- */}
             {/* Sticky Mobile CTA Bar                                            */}
             {/* ---------------------------------------------------------------- */}
-            {!submitted && (
-                <div className="fixed bottom-0 left-0 right-0 z-50 sm:hidden bg-white border-t border-brand-border p-4 shadow-[0_-8px_30px_-15px_rgba(0,0,0,0.2)]">
-                    <button
-                        onClick={handlePrimaryCTA}
-                        className="btn-primary w-full text-base py-4 font-bold tracking-wide"
-                        id="mobile-cta-book"
-                    >
-                        Speak With an Advisor Now
-                    </button>
+            {(!submitted && isPastHero && !isAtFormOrBelow) && (
+                <div className="fixed bottom-0 left-0 right-0 z-50 sm:hidden bg-brand-navy border-t border-brand-accent/20 px-4 pt-3 pb-5 shadow-[0_-10px_40px_-10px_rgba(0,0,0,0.5)]">
+                    <div className="flex gap-3 max-w-md mx-auto">
+                        <button
+                            onClick={handlePrimaryCTA}
+                            className="btn-primary flex-1 text-[13px] py-3 font-bold tracking-wide leading-tight shadow-md shadow-brand-accent/20"
+                            id="mobile-cta-call"
+                        >
+                            Speak With a<br />Licensed Advisor Now
+                        </button>
+                        <button
+                            onClick={() => scrollTo('booking')}
+                            className="flex-1 border border-white/20 text-white rounded-lg text-[13px] font-semibold tracking-wide flex items-center justify-center bg-white/5 hover:bg-white/10 transition-colors"
+                            id="mobile-cta-book"
+                        >
+                            Schedule a<br />Strategy Call
+                        </button>
+                    </div>
                 </div>
             )}
 
-            <div className="min-h-screen bg-white pb-20 sm:pb-0">
+            <div className="min-h-screen bg-white">
                 {/* -------------------------------------------------------------- */}
                 {/* Sticky Header                                                   */}
                 {/* -------------------------------------------------------------- */}
@@ -186,48 +231,47 @@ export default function LandingPage() {
                 {/* -------------------------------------------------------------- */}
                 {/* Hero                                                            */}
                 {/* -------------------------------------------------------------- */}
-                <section className="bg-gradient-to-br from-brand-navy via-brand-slate to-brand-blue text-white pt-16 pb-24 sm:pt-28 sm:pb-32 relative overflow-hidden">
+                <section ref={heroRef} className="bg-gradient-to-br from-brand-navy via-brand-slate to-brand-blue text-white pt-10 pb-16 sm:pt-24 sm:pb-32 relative overflow-hidden">
                     <div className="section-container relative z-10">
-                        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-                            <div className="max-w-3xl">
-                                <h1 className="text-4xl sm:text-5xl lg:text-5xl font-extrabold leading-tight mb-5 text-white tracking-tight">
+                        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
+                            <div className="w-full lg:flex-1 lg:max-w-3xl order-1">
+                                <h1 className="text-[32px] sm:text-5xl lg:text-5xl font-extrabold leading-[1.15] mb-4 text-white tracking-tight">
                                     Protect What You&apos;ve Built. <br className="hidden sm:block" /> Grow It Smarter.
                                 </h1>
-                                <p className="text-lg sm:text-xl text-blue-100/90 leading-relaxed mb-10 max-w-2xl font-light">
+                                <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed mb-8 sm:max-w-2xl font-light pr-4 sm:pr-0">
                                     Most people focus on making money. <br className="hidden sm:block" />
                                     Fewer focus on protecting it when markets change. <br className="hidden sm:block" />
                                     This short strategy call explores options designed for long-term protection and tax-efficient growth.
                                 </p>
 
-                                <div className="flex flex-col gap-4 mb-4 sm:max-w-md">
+                                <div className="flex flex-col gap-3 mb-6 sm:max-w-md w-full">
                                     <button
                                         onClick={handlePrimaryCTA}
-                                        className="btn-primary w-full text-lg py-5 px-8 shadow-xl shadow-brand-accent/20 font-bold"
+                                        className="btn-primary w-full text-lg py-4 px-8 shadow-xl shadow-brand-accent/20 font-bold"
                                         id="hero-cta-call"
                                     >
-                                        Speak With an Advisor Now
+                                        Speak With a Licensed Advisor Now
                                     </button>
                                     <button
                                         onClick={() => scrollTo('booking')}
-                                        className="btn-outline w-full border-white/30 text-white hover:bg-white/10 text-base py-5 px-8"
+                                        className="btn-outline w-full border-white/30 text-white hover:bg-white/10 text-base py-4 px-8"
                                         id="hero-cta-book"
                                     >
                                         Schedule a Strategy Review
                                     </button>
                                 </div>
-                                <div className="mb-10 text-center sm:text-left sm:max-w-md">
-                                    <p className="text-xs text-blue-200/60 font-medium tracking-wide">Licensed financial professionals | Private consultation | No obligation review</p>
-                                    <p className="text-xs text-blue-200/50 mt-1">Calls typically take about 10–15 minutes.</p>
+                                <div className="mb-8 text-center sm:text-left sm:max-w-md">
+                                    <p className="text-[11px] sm:text-xs text-blue-200/60 font-medium tracking-wide">Licensed financial professionals | Private consultation | No obligation review</p>
                                 </div>
 
-                                <div className="flex flex-col gap-4 pl-1">
+                                <div className="flex flex-col gap-3 pl-1">
                                     <TrustBadge text="Reduce exposure to market downturns" />
                                     <TrustBadge text="Structure long-term tax-efficient income" />
                                     <TrustBadge text="Protect wealth for family and future planning" />
                                 </div>
                             </div>
 
-                            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-white/10 lg:order-last order-first mb-8 lg:mb-0 hidden sm:block">
+                            <div className="w-full lg:flex-1 relative aspect-[4/3] rounded-xl overflow-hidden shadow-2xl border border-white/10 order-2 mt-2 lg:mt-0">
                                 <Image
                                     src="/financial_lifestyle_hero.png"
                                     alt="Financial Strategy Review"
@@ -244,12 +288,12 @@ export default function LandingPage() {
                 {/* -------------------------------------------------------------- */}
                 {/* Who This Is Typically For                                       */}
                 {/* -------------------------------------------------------------- */}
-                <section className="py-20 bg-white">
-                    <div className="section-container">
-                        <div className="max-w-4xl mx-auto">
+                <section className="py-16 sm:py-20 bg-white">
+                    <div className="section-container flex flex-col items-center">
+                        <div className="max-w-4xl w-full">
                             <p className="section-tag text-center">Fit</p>
-                            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-10">Who This Is Typically For</h2>
-                            <div className="grid sm:grid-cols-2 gap-6">
+                            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-10">Who This Is Typically For</h2>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                                 <div className="bg-brand-light p-6 rounded-xl border border-brand-border flex items-start gap-4">
                                     <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0 mt-1 shadow-sm">
                                         <svg className="w-5 h-5 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
@@ -294,7 +338,7 @@ export default function LandingPage() {
                 {/* -------------------------------------------------------------- */}
                 {/* Pre-Qual Form (2-step wizard)                                   */}
                 {/* -------------------------------------------------------------- */}
-                <section id="prequal" className="py-20 bg-brand-light scroll-mt-16">
+                <section id="prequal" ref={formSectionRef} className="py-16 sm:py-20 bg-brand-light scroll-mt-16">
                     <div className="section-container">
                         <div className="max-w-md mx-auto">
                             <p className="section-tag text-center">Qualification Check</p>
@@ -308,7 +352,7 @@ export default function LandingPage() {
                             </p>
 
                             {!submitted ? (
-                                <div className="card p-6 sm:p-8">
+                                <div className="card p-5 sm:p-8 shadow-sm">
                                     <LeadForm
                                         onSuccess={(prefillData) => {
                                             setSubmitted(true);
@@ -320,15 +364,10 @@ export default function LandingPage() {
                                     />
                                 </div>
                             ) : (
-                                <div className="card p-8 text-center">
-                                    <div className="w-14 h-14 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4">
-                                        <svg className="w-7 h-7 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                        </svg>
-                                    </div>
-                                    <h3 className="text-xl font-bold mb-2">Your information was received.</h3>
+                                <div className="card p-8 text-center shadow-sm">
+                                    <h3 className="text-xl font-bold mb-3 text-brand-navy">Based on your answers, this conversation could be helpful.</h3>
                                     <p className="text-brand-muted mb-6 text-sm">
-                                        Choose a time on the calendar below — the call is 20–30 minutes.
+                                        Choose a time below to speak with a licensed advisor.
                                     </p>
                                     <button
                                         onClick={() => calendarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
@@ -345,10 +384,10 @@ export default function LandingPage() {
                 {/* -------------------------------------------------------------- */}
                 {/* Section 1: Why This Approach Makes Sense                        */}
                 {/* -------------------------------------------------------------- */}
-                <section className="py-20 bg-white">
+                <section className="py-16 sm:py-20 bg-white">
                     <div className="section-container">
                         <p className="section-tag text-center">Structure</p>
-                        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-14">Why This Approach Makes Sense</h2>
+                        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-10 sm:mb-14">Why This Approach Makes Sense</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
                             <div className="text-center sm:text-left">
                                 <div className="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-5 mx-auto sm:mx-0">
@@ -385,12 +424,12 @@ export default function LandingPage() {
                 {/* -------------------------------------------------------------- */}
                 {/* Section 2: What Happens on the Call                             */}
                 {/* -------------------------------------------------------------- */}
-                <section className="py-20 bg-brand-light">
+                <section className="py-16 sm:py-20 bg-brand-light">
                     <div className="section-container text-center">
                         <p className="section-tag">Expectations</p>
-                        <h2 className="text-3xl sm:text-4xl font-bold mb-10">What Happens on the 15-Minute Call</h2>
-                        <div className="max-w-3xl mx-auto flex flex-col md:flex-row gap-8 text-left mb-14">
-                            <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-brand-border">
+                        <h2 className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-10">What Happens on the 15-Minute Call</h2>
+                        <div className="max-w-3xl mx-auto flex flex-col md:flex-row gap-5 sm:gap-8 text-left mb-10 sm:mb-14">
+                            <div className="flex-1 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-brand-border">
                                 <div className="text-brand-accent font-black text-2xl mb-2">01</div>
                                 <h3 className="font-bold mb-2">Understand Your Situation</h3>
                                 <p className="text-brand-muted text-sm">We&apos;ll review your current financial setup and what you&apos;re hoping to accomplish long-term.</p>
@@ -418,7 +457,7 @@ export default function LandingPage() {
                                 onClick={handlePrimaryCTA}
                                 className="btn-outline w-full py-4 bg-white"
                             >
-                                Speak With an Advisor Now
+                                Speak With a Licensed Advisor Now
                             </button>
                         </div>
                     </div>
@@ -427,14 +466,14 @@ export default function LandingPage() {
                 {/* -------------------------------------------------------------- */}
                 {/* FAQ                                                             */}
                 {/* -------------------------------------------------------------- */}
-                <section className="py-20 bg-white">
+                <section className="py-16 sm:py-20 bg-white">
                     <div className="section-container">
                         <div className="max-w-2xl mx-auto">
                             <p className="section-tag text-center">Questions</p>
-                            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-10">
+                            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-10">
                                 Frequently asked questions
                             </h2>
-                            <div className="card p-6 sm:p-8">
+                            <div className="card p-4 sm:p-8">
                                 {FAQS.map((faq) => <FAQItem key={faq.q} q={faq.q} a={faq.a} />)}
                             </div>
                             <p className="mt-6 text-xs text-center text-brand-muted">
