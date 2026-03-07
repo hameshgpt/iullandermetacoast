@@ -388,37 +388,37 @@ export default function LandingPage() {
                 <section className="py-20 bg-brand-light">
                     <div className="section-container text-center">
                         <p className="section-tag">Expectations</p>
-                        <h2 className="text-3xl sm:text-4xl font-bold mb-10">What Happens on the Call</h2>
+                        <h2 className="text-3xl sm:text-4xl font-bold mb-10">What Happens on the 15-Minute Call</h2>
                         <div className="max-w-3xl mx-auto flex flex-col md:flex-row gap-8 text-left mb-14">
                             <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-brand-border">
                                 <div className="text-brand-accent font-black text-2xl mb-2">01</div>
-                                <h3 className="font-bold mb-2">Quick Overview of Goals</h3>
-                                <p className="text-brand-muted text-sm">We&apos;ll review your current financial trajectory and what you want to achieve.</p>
+                                <h3 className="font-bold mb-2">Understand Your Situation</h3>
+                                <p className="text-brand-muted text-sm">We&apos;ll review your current financial setup and what you&apos;re hoping to accomplish long-term.</p>
                             </div>
                             <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-brand-border">
                                 <div className="text-brand-accent font-black text-2xl mb-2">02</div>
-                                <h3 className="font-bold mb-2">Walk Through the Structure</h3>
-                                <p className="text-brand-muted text-sm">We explain how these specific strategies actually work in practice.</p>
+                                <h3 className="font-bold mb-2">Walk Through Possible Strategies</h3>
+                                <p className="text-brand-muted text-sm">We&apos;ll show how structured protection and growth strategies can work around your numbers.</p>
                             </div>
                             <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-brand-border">
                                 <div className="text-brand-accent font-black text-2xl mb-2">03</div>
-                                <h3 className="font-bold mb-2">See If It Fits</h3>
-                                <p className="text-brand-muted text-sm">A completely objective assessment if this makes sense for your situation.</p>
+                                <h3 className="font-bold mb-2">Decide If It Makes Sense</h3>
+                                <p className="text-brand-muted text-sm">No pressure — simply determine if this approach fits your goals.</p>
                             </div>
                         </div>
 
                         <div className="flex flex-col gap-4 max-w-sm mx-auto">
                             <button
-                                onClick={handlePrimaryCTA}
+                                onClick={() => scrollTo('booking')}
                                 className="btn-primary w-full text-lg py-4 font-bold"
                             >
-                                Speak With an Advisor Now
+                                Schedule Your Strategy Call
                             </button>
                             <button
-                                onClick={() => scrollTo('booking')}
+                                onClick={handlePrimaryCTA}
                                 className="btn-outline w-full py-4 bg-white"
                             >
-                                Schedule a Strategy Review
+                                Speak With an Advisor Now
                             </button>
                         </div>
                     </div>
