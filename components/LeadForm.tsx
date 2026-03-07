@@ -10,6 +10,7 @@ export interface FormData {
     last_name: string;
     email: string;
     phone: string;
+    phone_consent: boolean;
     age: string;
     primary_interest: string;
     financial_engagement: string[];
@@ -24,7 +25,7 @@ interface UTMs {
     fbclid?: string;
 }
 
-type Step1Errors = Partial<Record<'first_name' | 'last_name' | 'email' | 'phone', string>>;
+type Step1Errors = Partial<Record<'first_name' | 'last_name' | 'email' | 'phone' | 'phone_consent', string>>;
 type Step2Errors = Partial<Record<'age' | 'primary_interest' | 'financial_engagement' | 'tcpa', string>>;
 
 // ---------------------------------------------------------------------------
@@ -98,7 +99,7 @@ interface LeadFormProps {
 
 export default function LeadForm({ onSuccess }: LeadFormProps) {
     const EMPTY_FORM: FormData = {
-        first_name: '', last_name: '', email: '', phone: '',
+        first_name: '', last_name: '', email: '', phone: '', phone_consent: false,
         age: '', primary_interest: '', financial_engagement: [], tcpa: false,
     };
 
@@ -164,6 +165,7 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
         if (!emailRe.test(formData.email)) errs.email = 'Enter a valid email address';
         const digits = formData.phone.replace(/\D/g, '');
         if (digits.length < 10) errs.phone = 'Enter a 10-digit US phone number';
+        if (!formData.phone_consent) errs.phone_consent = 'Please confirm your consent to continue';
         setStep1Errors(errs);
         return Object.keys(errs).length === 0;
     }
@@ -297,10 +299,19 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
                         autoComplete="tel-national"
                         maxLength={14}
                     />
-                    <p className="mt-1.5 text-xs text-brand-muted leading-snug">
-                        By providing your number, you consent to receive calls and texts from our licensed advisors. Msg &amp; data rates may apply. Opt out anytime.
-                    </p>
+                    <div className={`mt-3 flex items-start gap-3 p-3 rounded-lg ${step1Errors.phone_consent ? 'bg-red-50 border border-red-200' : 'bg-brand-light'}`}>
+                        <input
+                            id="phone_consent" name="phone_consent" type="checkbox"
+                            checked={formData.phone_consent}
+                            onChange={(e) => { handleChange(e); clearStep1Error('phone_consent'); }}
+                            className="mt-0.5 w-4 h-4 rounded border-brand-border text-brand-accent focus:ring-brand-accent cursor-pointer flex-shrink-0"
+                        />
+                        <label htmlFor="phone_consent" className="text-xs text-brand-muted leading-relaxed cursor-pointer">
+                            I consent to receive calls and texts from our licensed advisors. Msg &amp; data rates may apply. Opt out anytime.
+                        </label>
+                    </div>
                     <FieldError msg={step1Errors.phone} />
+                    <FieldError msg={step1Errors.phone_consent} />
                 </div>
 
                 <button type="submit" disabled={phoneChecking} className="btn-primary w-full py-4 text-base disabled:opacity-60 disabled:cursor-not-allowed">
