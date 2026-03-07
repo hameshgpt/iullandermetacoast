@@ -132,6 +132,9 @@ export default function LandingPage() {
     function handlePrimaryCTA() {
         if (!isInitialized) return;
         if (isLiveHours) {
+            if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+                window.fbq('track', 'Contact');
+            }
             window.location.href = 'tel:+18000000000';
         } else {
             router.push('/after-hours');
@@ -159,21 +162,21 @@ export default function LandingPage() {
                 {/* -------------------------------------------------------------- */}
                 {/* Sticky Header                                                   */}
                 {/* -------------------------------------------------------------- */}
-                <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-brand-border">
-                    <div className="section-container flex items-center justify-between h-16">
-                        <div className="flex items-center gap-3">
+                <header className="sticky top-0 z-[60] w-full bg-white/95 backdrop-blur-sm border-b border-brand-border">
+                    <div className="section-container flex items-center justify-between sm:justify-between justify-center h-16 w-full max-w-[100vw] overflow-hidden">
+                        <div className="flex items-center justify-center w-full sm:w-auto">
                             <Image
                                 src="/mcf_logo_final_transparent.png"
                                 alt="Meta Coast Financial"
                                 width={240}
                                 height={64}
                                 priority
-                                className="h-16 w-auto drop-shadow-md"
+                                className="h-12 sm:h-16 w-auto object-contain drop-shadow-md mx-auto sm:mx-0"
                             />
                         </div>
                         <button
                             onClick={() => scrollTo('booking')}
-                            className="btn-primary text-sm py-2.5 px-5 hidden sm:inline-flex"
+                            className="btn-primary flex-shrink-0 text-sm py-2.5 px-5 hidden sm:inline-flex"
                         >
                             Schedule a Call
                         </button>
@@ -183,37 +186,106 @@ export default function LandingPage() {
                 {/* -------------------------------------------------------------- */}
                 {/* Hero                                                            */}
                 {/* -------------------------------------------------------------- */}
-                <section className="bg-gradient-to-br from-brand-navy via-brand-slate to-brand-blue text-white pt-16 pb-24 sm:pt-28 sm:pb-32">
-                    <div className="section-container">
-                        <div className="max-w-3xl">
-                            <h1 className="text-4xl sm:text-5xl lg:text-5xl font-extrabold leading-tight mb-5 text-white tracking-tight">
-                                Protect What You&apos;ve Built. <br className="hidden sm:block" /> Grow It Smarter.
-                            </h1>
-                            <p className="text-lg sm:text-xl text-blue-100/90 leading-relaxed mb-10 max-w-2xl font-light">
-                                A quick strategy call to see how this could be structured around your numbers.
-                            </p>
+                <section className="bg-gradient-to-br from-brand-navy via-brand-slate to-brand-blue text-white pt-16 pb-24 sm:pt-28 sm:pb-32 relative overflow-hidden">
+                    <div className="section-container relative z-10">
+                        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                            <div className="max-w-3xl">
+                                <h1 className="text-4xl sm:text-5xl lg:text-5xl font-extrabold leading-tight mb-5 text-white tracking-tight">
+                                    Protect What You&apos;ve Built. <br className="hidden sm:block" /> Grow It Smarter.
+                                </h1>
+                                <p className="text-lg sm:text-xl text-blue-100/90 leading-relaxed mb-10 max-w-2xl font-light">
+                                    Most people focus on making money. <br className="hidden sm:block" />
+                                    Fewer focus on protecting it when markets change. <br className="hidden sm:block" />
+                                    This short strategy call explores options designed for long-term protection and tax-efficient growth.
+                                </p>
 
-                            <div className="flex flex-col gap-4 mb-10 sm:max-w-md">
-                                <button
-                                    onClick={handlePrimaryCTA}
-                                    className="btn-primary w-full text-lg py-5 px-8 shadow-xl shadow-brand-accent/20 font-bold"
-                                    id="hero-cta-call"
-                                >
-                                    Speak With an Advisor Now
-                                </button>
-                                <button
-                                    onClick={() => scrollTo('booking')}
-                                    className="btn-outline w-full border-white/30 text-white hover:bg-white/10 text-base py-5 px-8"
-                                    id="hero-cta-book"
-                                >
-                                    Schedule a Strategy Review
-                                </button>
+                                <div className="flex flex-col gap-4 mb-4 sm:max-w-md">
+                                    <button
+                                        onClick={handlePrimaryCTA}
+                                        className="btn-primary w-full text-lg py-5 px-8 shadow-xl shadow-brand-accent/20 font-bold"
+                                        id="hero-cta-call"
+                                    >
+                                        Speak With an Advisor Now
+                                    </button>
+                                    <button
+                                        onClick={() => scrollTo('booking')}
+                                        className="btn-outline w-full border-white/30 text-white hover:bg-white/10 text-base py-5 px-8"
+                                        id="hero-cta-book"
+                                    >
+                                        Schedule a Strategy Review
+                                    </button>
+                                </div>
+                                <div className="mb-10 text-center sm:text-left sm:max-w-md">
+                                    <p className="text-xs text-blue-200/60 font-medium tracking-wide">Licensed financial professionals | Private consultation | No obligation review</p>
+                                    <p className="text-xs text-blue-200/50 mt-1">Calls typically take about 10–15 minutes.</p>
+                                </div>
+
+                                <div className="flex flex-col gap-4 pl-1">
+                                    <TrustBadge text="Reduce exposure to market downturns" />
+                                    <TrustBadge text="Structure long-term tax-efficient income" />
+                                    <TrustBadge text="Protect wealth for family and future planning" />
+                                </div>
                             </div>
 
-                            <div className="flex flex-col gap-4 pl-1">
-                                <TrustBadge text="Designed for business owners and working professionals" />
-                                <TrustBadge text="Structured individually — no generic plans" />
-                                <TrustBadge text="An advisor will review your case" />
+                            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-white/10 lg:order-last order-first mb-8 lg:mb-0 hidden sm:block">
+                                <Image
+                                    src="/financial_lifestyle_hero.png"
+                                    alt="Financial Strategy Review"
+                                    fill
+                                    className="object-cover"
+                                    priority
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* -------------------------------------------------------------- */}
+                {/* Who This Is Typically For                                       */}
+                {/* -------------------------------------------------------------- */}
+                <section className="py-20 bg-white">
+                    <div className="section-container">
+                        <div className="max-w-4xl mx-auto">
+                            <p className="section-tag text-center">Fit</p>
+                            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-10">Who This Is Typically For</h2>
+                            <div className="grid sm:grid-cols-2 gap-6">
+                                <div className="bg-brand-light p-6 rounded-xl border border-brand-border flex items-start gap-4">
+                                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0 mt-1 shadow-sm">
+                                        <svg className="w-5 h-5 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                    </div>
+                                    <div>
+                                        <h3 className="font-bold mb-1 text-brand-navy">Business owners</h3>
+                                        <p className="text-sm text-brand-muted">Looking to diversify wealth outside of their primary business assets.</p>
+                                    </div>
+                                </div>
+                                <div className="bg-brand-light p-6 rounded-xl border border-brand-border flex items-start gap-4">
+                                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0 mt-1 shadow-sm">
+                                        <svg className="w-5 h-5 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                    </div>
+                                    <div>
+                                        <h3 className="font-bold mb-1 text-brand-navy">Working professionals earning $100k+</h3>
+                                        <p className="text-sm text-brand-muted">High earners who have maxed out traditional tax-deferred options.</p>
+                                    </div>
+                                </div>
+                                <div className="bg-brand-light p-6 rounded-xl border border-brand-border flex items-start gap-4">
+                                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0 mt-1 shadow-sm">
+                                        <svg className="w-5 h-5 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                                    </div>
+                                    <div>
+                                        <h3 className="font-bold mb-1 text-brand-navy">Families planning long-term financial stability</h3>
+                                        <p className="text-sm text-brand-muted">Looking to protect wealth across generations.</p>
+                                    </div>
+                                </div>
+                                <div className="bg-brand-light p-6 rounded-xl border border-brand-border flex items-start gap-4">
+                                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0 mt-1 shadow-sm">
+                                        <svg className="w-5 h-5 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                                    </div>
+                                    <div>
+                                        <h3 className="font-bold mb-1 text-brand-navy">Individuals</h3>
+                                        <p className="text-sm text-brand-muted">Looking for alternatives to market-only strategies.</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
