@@ -62,6 +62,7 @@ function normalizePhone(raw: string): string | null {
 // POST /api/phone-check
 // ---------------------------------------------------------------------------
 export async function POST(req: NextRequest): Promise<NextResponse<PhoneCheckResponse | { ok: false; error: string }>> {
+    console.log("Phone validation start");
     // Parse body
     let body: { phone?: string; country?: string };
     try {
