@@ -48,7 +48,7 @@ export async function sendToVanillaSoft(lead: LeadRecord): Promise<{ success: bo
         booking_reason: REASON_MAP[lead.booking_reason] || lead.booking_reason,
         investment_accounts: lead.investment_accounts.map(a => ACCOUNT_MAP[a] || a).join(', '),
         appointment_time: lead.appointment_time || undefined,
-        external_id: lead.id, // For VanillaSoft handling if they support it
+        ExternalId: lead.id, // Fixed mapping for VanillaSoft
     };
 
     let responseStatus = null;
