@@ -4,7 +4,7 @@ import { ImageResponse } from 'next/og';
 export const runtime = 'edge';
 
 // Image metadata
-export const alt = 'Protect What You\'ve Built. Grow It Smarter.';
+export const alt = 'Meta Coast Financial - Precision Protection';
 export const size = {
     width: 1200,
     height: 630,
@@ -17,7 +17,7 @@ export default async function Image() {
         (
             <div
                 style={{
-                    background: 'linear-gradient(to bottom right, #0a192f, #112240, #172a45)',
+                    background: 'linear-gradient(to bottom right, #ffffff, #FAFAFA, #F1F5F9)',
                     width: '100%',
                     height: '100%',
                     display: 'flex',
@@ -26,6 +26,7 @@ export default async function Image() {
                     justifyContent: 'center',
                     padding: '80px',
                     textAlign: 'center',
+                    borderTop: '20px solid #22A559',
                 }}
             >
                 <div
@@ -33,14 +34,14 @@ export default async function Image() {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        marginBottom: '30px',
+                        marginBottom: '40px',
                         padding: '20px',
                     }}
                 >
                     {/* Satori evaluates absolute URLs at runtime seamlessly */}
                     <img
                         src="https://metacoastfinancial.com/mcf_logo_final_transparent.png"
-                        alt="Meta Coast"
+                        alt="Meta Coast Financial"
                         style={{ height: '140px', objectFit: 'contain' }}
                     />
                 </div>
@@ -50,40 +51,41 @@ export default async function Image() {
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
-                        fontSize: 72,
+                        fontSize: 76,
                         fontFamily: 'sans-serif',
-                        color: 'white',
-                        fontWeight: 800,
+                        color: '#0F2A44',
+                        fontWeight: 900,
                         lineHeight: 1.1,
-                        marginBottom: '20px',
-                        letterSpacing: '-0.03em',
+                        marginBottom: '24px',
+                        letterSpacing: '-0.04em',
                     }}
                 >
-                    <span>Protect What You&apos;ve Built.</span>
-                    <span>Grow It Smarter.</span>
+                    <span>Precision Protection.</span>
                 </div>
 
                 <p
                     style={{
                         fontSize: 36,
                         fontFamily: 'sans-serif',
-                        color: 'rgba(255, 255, 255, 0.8)',
+                        color: 'rgba(15, 42, 68, 0.7)',
                         margin: 0,
-                        maxWidth: '800px',
+                        maxWidth: '900px',
                         lineHeight: 1.4,
+                        fontWeight: 500,
                     }}
                 >
-                    A quick strategy call to see how this could be structured around your numbers.
+                    A life insurance brokerage built around inbound client flow, policy review, and precision coverage placement.
                 </p>
 
                 <div style={{
                     position: 'absolute',
                     bottom: 40,
-                    color: 'rgba(255,255,255,0.4)',
-                    fontSize: 24,
-                    fontWeight: 600
+                    color: '#22A559',
+                    fontSize: 28,
+                    fontWeight: 700,
+                    letterSpacing: '0.05em',
                 }}>
-                    metacoastfinancial.com
+                    METACOASTFINANCIAL.COM
                 </div>
             </div>
         ),
