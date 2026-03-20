@@ -1,532 +1,372 @@
-'use client';
-
-import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import CalendlyWidget from '@/components/CalendlyWidget';
-import { useLiveHours } from '@/hooks/useLiveHours';
-import LeadForm from '@/components/LeadForm';
+import { ArrowRight, PhoneCall, ShieldCheck, Users } from "lucide-react";
+import EliteHero from './components/EliteHero';
 
-// ---------------------------------------------------------------------------
-// ---------------------------------------------------------------------------
-// Constants
-// ---------------------------------------------------------------------------
-
-const HOW_IT_WORKS = [
-    {
-        step: '01',
-        title: 'Strategy Call',
-        body: 'We spend 20–30 minutes understanding your income, goals, and tax exposure. No pressure, no pitch deck.',
-    },
-    {
-        step: '02',
-        title: 'Custom Analysis',
-        body: 'If there is a fit, we model a structure tailored to your situation — showing projected tax treatment and accumulation scenarios.',
-    },
-    {
-        step: '03',
-        title: 'Decision on Your Terms',
-        body: 'You decide if you want to move forward. Eligibility is evaluated individually and not everyone qualifies.',
-    },
-];
-
-const WHO_ITS_FOR = [
-    'W-2 earners or business owners with consistent income above $75K/year',
-    'People who feel over-exposed to market volatility inside their 401(k)',
-    'Self-employed individuals without access to employer-sponsored retirement plans',
-    'High earners who have maxed out traditional tax-deferred accounts',
-];
-
-const WHO_ITS_NOT_FOR = [
-    'People who need access to all their savings within the next 12 months',
-    'Anyone looking for a guaranteed return or risk-free investment',
-    'Those already in or nearing retirement (65+)',
-    'People with variable or unreliable income streams',
-];
-
-const FAQS = [
-    {
-        q: 'Is this a financial or tax advice service?',
-        a: 'No. Information shared on this page and during a strategy call is for educational purposes only and does not constitute financial, tax, or legal advice. Consult your own advisors before making any decisions.',
-    },
-    {
-        q: 'Does everyone who applies qualify?',
-        a: 'No. Eligibility is evaluated individually based on income, health, and financial profile. There are no guarantees of qualification or specific outcomes.',
-    },
-    {
-        q: 'Are there guaranteed returns?',
-        a: 'No guaranteed returns are promised or implied. Results vary based on individual circumstances, product design, and performance.',
-    },
-    {
-        q: 'What happens during the call?',
-        a: 'A licensed advisor will ask about your income, tax situation, and long-term goals to determine whether a tax-advantaged structure may be appropriate.',
-    },
-    {
-        q: 'Is my information kept private?',
-        a: 'Yes. Your contact information is used solely to facilitate your strategy call and is never sold to third parties.',
-    },
-];
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-function scrollTo(id: string) {
-    let el = document.getElementById(id);
-    if (!el && id === 'booking') {
-        el = document.getElementById('prequal');
-    }
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-// ---------------------------------------------------------------------------
-// Sub-components
-// ---------------------------------------------------------------------------
-function TrustBadge({ text }: { text: string }) {
+function Header() {
     return (
-        <div className="flex items-center gap-2.5 text-sm text-blue-100/80">
-            <span className="flex-shrink-0 w-5 h-5 rounded-full bg-white/10 flex items-center justify-center">
-                <svg className="w-3 h-3 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                </svg>
-            </span>
-            {text}
-        </div>
+        <header className="sticky top-0 z-[60] w-full bg-white/95 backdrop-blur-2xl border-b border-black/[0.06] shadow-[0_10px_40px_-20px_rgba(15,42,68,0.05)] transition-all h-[80px] md:h-[96px] flex items-center">
+            <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-12 w-full flex items-center justify-between">
+                <Link href="/" className="flex items-center group relative z-20">
+                    <div className="absolute inset-x-0 bottom-0 h-10 bg-white/60 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                    <Image
+                        src="/mcf_logo_final_transparent.png"
+                        alt="Meta Coast Financial"
+                        width={300}
+                        height={64}
+                        priority
+                        className="h-[44px] md:h-[56px] lg:h-[64px] w-auto object-contain transition-all duration-700 group-hover:scale-[1.02] drop-shadow-[0_2px_8px_rgba(15,42,68,0.05)] relative z-10"
+                    />
+                </Link>
+                <div className="flex items-center gap-4 md:gap-6 z-20">
+                    <nav className="hidden xl:flex items-center gap-12 font-medium text-[16px] text-[#0F2A44]/80 tracking-wide">
+                        <Link href="/" className="hover:text-[#22A559] transition-colors duration-300 relative group pb-1">
+                            Home
+                            <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#22A559] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out"></span>
+                        </Link>
+                        <Link href="/about" className="hover:text-[#22A559] transition-colors duration-300 relative group pb-1">
+                            About
+                            <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#22A559] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out"></span>
+                        </Link>
+                        <Link href="/services" className="hover:text-[#22A559] transition-colors duration-300 relative group pb-1">
+                            Services
+                            <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#22A559] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out"></span>
+                        </Link>
+                        <Link href="/careers" className="hover:text-[#22A559] transition-colors duration-300 relative group pb-1">
+                            Careers
+                            <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#22A559] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out"></span>
+                        </Link>
+                        <Link href="/get-started" className="relative overflow-hidden bg-[#22A559] text-white px-10 py-[18px] rounded-[10px] transition-all duration-500 shadow-[0_8px_20px_-5px_rgba(34,165,89,0.4),inset_0_1px_1px_rgba(255,255,255,0.2)] hover:shadow-[0_12px_25px_-5px_rgba(34,165,89,0.7),inset_0_1px_1px_rgba(255,255,255,0.3)] hover:-translate-y-[2px] hover:bg-[#1a8546] font-bold flex items-center gap-2 group">
+                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out skew-x-12"></div>
+                            <span className="relative z-10 drop-shadow-sm tracking-wide">Get Started</span>
+                        </Link>
+                    </nav>
+                    <Link href="/get-started" className="xl:hidden flex relative overflow-hidden bg-[#22A559] text-white px-5 py-2.5 rounded-lg transition-all duration-300 shadow-[0_10px_20px_-5px_rgba(34,165,89,0.4)] hover:shadow-[0_12px_25px_-5px_rgba(34,165,89,0.6)] hover:bg-[#1a8546] font-bold items-center justify-center group active:scale-95">
+                        <span className="relative z-10 text-[14px]">Get Started</span>
+                    </Link>
+                </div>
+            </div>
+        </header>
     );
 }
 
-function FAQItem({ q, a }: { q: string; a: string }) {
-    const [open, setOpen] = useState(false);
+
+
+function Authority() {
     return (
-        <div className="border-b border-brand-border last:border-0">
-            <button
-                onClick={() => setOpen(!open)}
-                className="w-full flex justify-between items-center py-5 text-left gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded"
-                aria-expanded={open}
-            >
-                <span className="font-medium text-brand-navy">{q}</span>
-                <svg
-                    className={`flex-shrink-0 w-5 h-5 text-brand-muted transition-transform ${open ? 'rotate-180' : ''}`}
-                    fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-            </button>
-            {open && <p className="pb-5 text-brand-muted text-sm leading-relaxed">{a}</p>}
-        </div>
+        <section className="py-20 md:py-32 lg:py-48 bg-gradient-to-b from-[#FAFAFA] to-[#F1F5F9] relative z-20">
+            {/* Soft top gradient mapping to hero */}
+            <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-[#03162B]/5 to-transparent mix-blend-multiply pointer-events-none"></div>
+            
+            <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-14 text-center">
+                <div className="inline-block text-[#22A559] font-black text-[15px] tracking-[0.3em] uppercase mb-8 opacity-100 drop-shadow-sm border-b-2 border-[#22A559]/30 pb-2">Corporate Authority</div>
+                <h2 className="text-[48px] sm:text-[64px] xl:text-[76px] font-black mb-10 text-[#0F2A44] tracking-tight drop-shadow-sm">Precision Protection</h2>
+                <p className="max-w-[760px] mx-auto text-[#0F2A44]/60 text-[22px] sm:text-[24px] mb-32 leading-[1.8] font-light">A life insurance brokerage built around inbound client flow, policy review, and precision coverage placement.</p>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                    {[
+                        { title: "Indexed Universal Life", desc: "Tax-advantaged growth with downside protection and flexible access to capital" },
+                        { title: "Term Life Insurance", desc: "High-capacity protection designed for defined income and liability windows" },
+                        { title: "Final Expense", desc: "Simplified coverage ensuring end-of-life obligations are handled without disruption" },
+                        { title: "Policy Review", desc: "Structured analysis of existing coverage to identify inefficiencies and optimize performance" }
+                    ].map((item, i) => (
+                        <div key={i} className="relative group bg-gradient-to-br from-[#ffffff] via-[#ffffff] to-[#f4f9f6] p-16 rounded-[2rem] border border-gray-200/80 shadow-[0_20px_50px_-15px_rgba(15,42,68,0.06),0_4px_15px_-4px_rgba(0,0,0,0.03),inset_0_3px_5px_rgba(255,255,255,1)] hover:shadow-[0_40px_80px_-15px_rgba(15,42,68,0.15),0_10px_25px_-4px_rgba(34,165,89,0.1),inset_0_3px_5px_rgba(255,255,255,1)] hover:-translate-y-4 transition-all duration-700 text-left overflow-hidden">
+                            {/* Inner Top Lighting / Accent Edge */}
+                            <div className="absolute top-0 inset-x-0 h-[4px] bg-gradient-to-r from-transparent via-[#22A559] to-transparent opacity-[0.85]"></div>
+                            
+                            {/* Accent line detail (Left side on hover) */}
+                            <div className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#22A559]/40 to-transparent scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-700"></div>
+                            
+                            {/* Directional Glow from top-left */}
+                            <div className="absolute top-0 left-0 w-48 h-48 bg-[radial-gradient(circle_at_top_left,rgba(34,165,89,0.06)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 mix-blend-multiply"></div>
+                            
+                            <div className="relative z-10 pt-4">
+                                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#0F2A44]/5 to-[#0F2A44]/[0.02] flex items-center justify-center mb-10 border border-[#0F2A44]/15 group-hover:bg-gradient-to-br group-hover:from-[#22A559]/10 group-hover:to-[#22A559]/5 group-hover:border-[#22A559]/40 transition-all duration-700 shadow-[inset_0_2px_10px_rgba(0,0,0,0.02)] group-hover:shadow-[inset_0_2px_15px_rgba(34,165,89,0.05),0_10px_20px_rgba(34,165,89,0.1)]">
+                                    <div className="text-[#0F2A44] group-hover:text-[#22A559] font-black text-3xl transition-colors duration-700 drop-shadow-sm">{`0${i+1}`}</div>
+                                </div>
+                                
+                                <div className="text-[#0F2A44] font-black text-[30px] mb-6 tracking-tight group-hover:text-[#22A559] transition-colors duration-500 drop-shadow-sm">{item.title}</div>
+                                <p className="text-[#0F2A44]/70 leading-[1.8] font-medium text-[17px] tracking-wide">{item.desc}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
     );
 }
 
-// ---------------------------------------------------------------------------
-// Main Page
-// ---------------------------------------------------------------------------
-export default function LandingPage() {
-    const router = useRouter();
-    const { isLiveHours, isInitialized } = useLiveHours();
-
-    const [submitted, setSubmitted] = useState(false);
-    const [prefill, setPrefill] = useState<{ name?: string; email?: string }>({});
-    const calendarRef = useRef<HTMLDivElement>(null);
-    const heroRef = useRef<HTMLElement>(null);
-    const formSectionRef = useRef<HTMLElement>(null);
-    const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || '';
-
-    const [isPastHero, setIsPastHero] = useState(false);
-    const [isAtFormOrBelow, setIsAtFormOrBelow] = useState(false);
-
-    useEffect(() => {
-        const heroObserver = new IntersectionObserver(
-            ([entry]) => {
-                setIsPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
-            },
-            { threshold: 0 }
-        );
-
-        const formObserver = new IntersectionObserver(
-            ([entry]) => {
-                // Check if form or anything below it is in view
-                // If boundingClientRect.top <= window.innerHeight, it's on screen or above screen
-                const isVisibleOrAbove = entry.isIntersecting || entry.boundingClientRect.top <= 0;
-                setIsAtFormOrBelow(isVisibleOrAbove);
-            },
-            { threshold: 0, rootMargin: '0px' }
-        );
-
-        if (heroRef.current) heroObserver.observe(heroRef.current);
-        if (formSectionRef.current) formObserver.observe(formSectionRef.current);
-
-        return () => {
-            heroObserver.disconnect();
-            formObserver.disconnect();
-        };
-    }, []);
-
-    // ---- Handlers ----
-    function handlePrimaryCTA() {
-        if (!isInitialized) return;
-        if (isLiveHours) {
-            if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
-                const callEventId = 'call_' + Date.now();
-                window.fbq('track', 'Lead', { eventID: callEventId });
-                window.fbq('trackCustom', 'LeadCall');
-            }
-            setTimeout(() => {
-                window.location.href = 'tel:+18000000000';
-            }, 150);
-        } else {
-            router.push('/after-hours');
-        }
-    }
-
+function Opportunity() {
     return (
-        <>
-            {/* ---------------------------------------------------------------- */}
-            {/* Sticky Mobile CTA Bar                                            */}
-            {/* ---------------------------------------------------------------- */}
-            {(!submitted && isPastHero && !isAtFormOrBelow) && (
-                <div className="fixed bottom-0 left-0 right-0 z-50 sm:hidden bg-brand-navy border-t border-brand-accent/20 px-4 pt-3 pb-5 shadow-[0_-10px_40px_-10px_rgba(0,0,0,0.5)]">
-                    <div className="flex gap-3 max-w-md mx-auto">
-                        <button
-                            onClick={handlePrimaryCTA}
-                            className="btn-primary flex-1 text-[13px] py-3 font-bold tracking-wide leading-tight shadow-md shadow-brand-accent/20"
-                            id="mobile-cta-call"
-                        >
-                            Speak With a<br />Licensed Advisor Now
-                        </button>
-                        <button
-                            onClick={() => scrollTo('booking')}
-                            className="flex-1 border border-white/20 text-white rounded-lg text-[13px] font-semibold tracking-wide flex items-center justify-center bg-white/5 hover:bg-white/10 transition-colors"
-                            id="mobile-cta-book"
-                        >
-                            Schedule a<br />Strategy Call
-                        </button>
+        <section id="opportunity" className="py-24 sm:py-40 lg:py-56 bg-gradient-to-b from-white to-[#FAFAFA] border-y border-gray-200/50 overflow-hidden relative">
+            {/* Ambient global background light */}
+            <div className="absolute right-0 top-0 w-[60%] h-full bg-[radial-gradient(ellipse_at_right,rgba(34,165,89,0.02)_0%,transparent_70%)] opacity-100 pointer-events-none mix-blend-multiply"></div>
+            
+            <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-14">
+                <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 xl:gap-32 items-center">
+                    <div className="order-2 lg:order-1 relative z-10 pr-8">
+                        <div className="inline-block text-[#22A559] font-black text-[15px] tracking-[0.3em] uppercase mb-10 opacity-100 drop-shadow-sm border-b-2 border-[#22A559]/30 pb-2">Systems & Infrastructure</div>
+                        <h2 className="text-[52px] sm:text-[72px] xl:text-[80px] leading-[1.05] font-black mb-12 text-[#0F2A44] tracking-tight drop-shadow-sm">Built for Immediate Production</h2>
+                        <p className="text-[#0F2A44]/70 mb-20 text-[24px] leading-[1.75] max-w-[580px] font-light tracking-wide border-l-[3px] border-gray-200 pl-6">Stop prospecting. We route high-intent inbound life insurance clients directly into your workflow so you can focus on conversations instead of sourcing.</p>
+                        
+                        <ul className="space-y-10 mb-24">
+                            {[
+                                "Inbound Call Routing",
+                                "High-Intent Life Insurance Clients",
+                                "CRM + Dialer Alignment",
+                                "Proven Sales Process",
+                                "Training & Leadership Support"
+                            ].map((bullet, i) => (
+                                <li key={i} className="flex items-center gap-8 group cursor-default">
+                                    <span className="flex items-center justify-center w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-[#FAFAFA] to-[#F1F5F9] border border-gray-200/80 text-[#22A559] group-hover:border-[#22A559]/60 group-hover:bg-gradient-to-br group-hover:from-[#22A559] group-hover:to-[#177b3e] group-hover:text-white transition-all duration-500 shadow-[0_6px_20px_rgba(0,0,0,0.04),inset_0_2px_4px_rgba(255,255,255,1)] group-hover:shadow-[0_15px_30px_rgba(34,165,89,0.35),inset_0_2px_4px_rgba(255,255,255,0.4)] transform group-hover:scale-110">
+                                        <svg className="w-7 h-7 drop-shadow-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
+                                    </span>
+                                    <span className="font-bold text-[#0F2A44]/90 text-[22px] tracking-tight group-hover:text-[#22A559] transition-colors duration-400 drop-shadow-sm">{bullet}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        
+                        <Link href="/careers" className="inline-flex items-center gap-5 bg-gradient-to-b from-[#0F2A44] to-[#06121D] text-white font-bold text-[20px] px-14 py-7 rounded-[1.25rem] hover:from-[#13304a] hover:to-[#081827] transition-all duration-500 shadow-[0_20px_45px_-10px_rgba(15,42,68,0.5),inset_0_1px_2px_rgba(255,255,255,0.15)] hover:shadow-[0_30px_60px_-10px_rgba(15,42,68,0.7),inset_0_1px_2px_rgba(255,255,255,0.2)] hover:-translate-y-2 border border-[#0F2A44] group">
+                            <span className="tracking-wide">View Opportunities</span>
+                            <ArrowRight className="w-6 h-6 opacity-70 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-500"/>
+                        </Link>
+                    </div>
+                    
+                    {/* The Executive System / Product Panel */}
+                    <div className="order-1 lg:order-2 relative aspect-[4/3] rounded-[3.5rem] overflow-hidden shadow-[0_50px_140px_-20px_rgba(15,42,68,0.55),0_0_0_1px_rgba(255,255,255,0.05)_inset] border border-transparent group perspective-1000">
+                        {/* Elite Dark Product Surface */}
+                        <div className="absolute inset-0 bg-gradient-to-br from-[#061424] via-[#0d2a45] to-[#02060b] z-0"></div>
+                        
+                        {/* Dramatic Inner Highlight & Edge Lighting */}
+                        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-white/40 to-transparent z-10"></div>
+                        <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-[#22A559]/30 to-transparent z-10"></div>
+                        <div className="absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-white/20 via-transparent to-transparent z-10"></div>
+                        
+                        <div className="absolute inset-0 shadow-[inset_0_0_120px_rgba(34,165,89,0.1),inset_0_4px_40px_rgba(255,255,255,0.04)] z-0 mix-blend-screen pointer-events-none"></div>
+                        
+                        {/* Advanced Technical Flow Pattern */}
+                        <svg className="absolute inset-0 w-full h-full opacity-[0.08] z-0 mix-blend-plus-lighter pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <pattern id="abstractGraph" width="100" height="100" patternUnits="userSpaceOnUse">
+                                    <path d="M 100 0 L 0 0 0 100" fill="none" stroke="currentColor" strokeWidth="1" />
+                                    <circle cx="100" cy="100" r="2" fill="currentColor" />
+                                    <path d="M 0 100 Q 50 50 100 0" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 4" />
+                                    <path d="M 50 100 L 100 50" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="2 6" />
+                                </pattern>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#abstractGraph)" className="text-[#22A559]" />
+                        </svg>
+                        
+                        {/* Directional Internal Light */}
+                        <div className="absolute top-[20%] right-[20%] w-[350px] h-[350px] bg-[radial-gradient(circle_at_center,rgba(34,165,89,0.2)_0%,transparent_60%)] -translate-x-1/2 -translate-y-1/2 blur-[40px] z-0 mix-blend-screen transition-all duration-1000 group-hover:scale-125 group-hover:opacity-100 opacity-60"></div>
+                        
+                        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-16 text-center pointer-events-none">
+                            <div className="transform transition-all duration-1000 group-hover:scale-[1.08] group-hover:-translate-y-6">
+                                {/* Glass Centerpiece Icon Container */}
+                                <div className="inline-flex items-center justify-center w-40 h-40 rounded-full bg-gradient-to-br from-white/10 to-transparent border border-white/20 mb-14 backdrop-blur-3xl shadow-[0_35px_70px_rgba(0,0,0,0.6),inset_0_2px_20px_rgba(255,255,255,0.15)] relative group-hover:from-white/15 group-hover:border-[#22A559]/60 transition-all duration-700">
+                                     <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(34,165,89,0.5)_0%,transparent_80%)] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 blur-2xl"></div>
+                                     <svg className="w-16 h-16 text-[#22A559] relative z-10 drop-shadow-[0_0_25px_rgba(34,165,89,0.9)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                                </div>
+                                <h3 className="text-[48px] font-black mb-8 tracking-tight text-white drop-shadow-2xl text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] to-[#A0AEC0]">Inbound Client Call</h3>
+                                <div className="inline-block px-6 py-3 rounded-full bg-[#22A559]/20 border border-[#22A559]/50 backdrop-blur-2xl shadow-[0_8px_25px_rgba(34,165,89,0.25),inset_0_1px_2px_rgba(255,255,255,0.2)]">
+                                    <p className="text-[#22A559] text-[17px] font-bold tracking-[0.2em] uppercase drop-shadow-[0_0_12px_rgba(34,165,89,0.8)] flex items-center gap-3">
+                                        <span className="w-2.5 h-2.5 rounded-full bg-[#22A559] animate-pulse"></span>
+                                        Routed in Real Time
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            )}
-
-            <div className="min-h-screen bg-white">
-                {/* -------------------------------------------------------------- */}
-                {/* Sticky Header                                                   */}
-                {/* -------------------------------------------------------------- */}
-                <header className="sticky top-0 z-[60] w-full bg-white/95 backdrop-blur-sm border-b border-brand-border">
-                    <div className="section-container flex items-center justify-between sm:justify-between justify-center h-16 w-full max-w-[100vw] overflow-hidden">
-                        <div className="flex items-center justify-center w-full sm:w-auto">
-                            <Image
-                                src="/mcf_logo_final_transparent.png"
-                                alt="Meta Coast Financial"
-                                width={240}
-                                height={64}
-                                priority
-                                className="h-12 sm:h-16 w-auto object-contain drop-shadow-md mx-auto sm:mx-0"
-                            />
-                        </div>
-                        <button
-                            onClick={() => scrollTo('booking')}
-                            className="btn-primary flex-shrink-0 text-sm py-2.5 px-5 hidden sm:inline-flex"
-                        >
-                            Schedule a Call
-                        </button>
-                    </div>
-                </header>
-
-                {/* -------------------------------------------------------------- */}
-                {/* Hero                                                            */}
-                {/* -------------------------------------------------------------- */}
-                <section ref={heroRef} className="bg-gradient-to-br from-brand-navy via-brand-slate to-brand-blue text-white pt-10 pb-16 sm:pt-24 sm:pb-32 relative overflow-hidden">
-                    <div className="section-container relative z-10">
-                        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
-                            <div className="w-full lg:flex-1 lg:max-w-3xl order-1">
-                                <h1 className="text-[32px] sm:text-5xl lg:text-5xl font-extrabold leading-[1.15] mb-4 text-white tracking-tight">
-                                    Protect What You&apos;ve Built. <br className="hidden sm:block" /> Grow It Smarter.
-                                </h1>
-                                <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed mb-8 sm:max-w-2xl font-light pr-4 sm:pr-0">
-                                    Most people focus on making money. <br className="hidden sm:block" />
-                                    Fewer focus on protecting it when markets change. <br className="hidden sm:block" />
-                                    This short strategy call explores options designed for long-term protection and tax-efficient growth.
-                                </p>
-
-                                <div className="flex flex-col gap-3 mb-6 sm:max-w-md w-full">
-                                    <button
-                                        onClick={handlePrimaryCTA}
-                                        className="btn-primary w-full text-lg py-4 px-8 shadow-xl shadow-brand-accent/20 font-bold"
-                                        id="hero-cta-call"
-                                    >
-                                        Speak With a Licensed Advisor Now
-                                    </button>
-                                    <button
-                                        onClick={() => scrollTo('booking')}
-                                        className="btn-outline w-full border-white/30 text-white hover:bg-white/10 text-base py-4 px-8"
-                                        id="hero-cta-book"
-                                    >
-                                        Schedule a Strategy Review
-                                    </button>
-                                </div>
-                                <div className="mb-8 text-center sm:text-left sm:max-w-md">
-                                    <p className="text-[11px] sm:text-xs text-blue-200/60 font-medium tracking-wide">Licensed financial professionals | Private consultation | No obligation review</p>
-                                </div>
-
-                                <div className="flex flex-col gap-3 pl-1">
-                                    <TrustBadge text="Reduce exposure to market downturns" />
-                                    <TrustBadge text="Structure long-term tax-efficient income" />
-                                    <TrustBadge text="Protect wealth for family and future planning" />
-                                </div>
-                            </div>
-
-                            <div className="w-full lg:flex-1 relative aspect-[4/3] rounded-xl overflow-hidden shadow-2xl border border-white/10 order-2 mt-2 lg:mt-0">
-                                {/* Gradient Overlay for seamless blending and text readability mapping */}
-                                <div
-                                    className="absolute inset-0 z-10 pointer-events-none"
-                                    style={{
-                                        background: 'linear-gradient(90deg, rgba(10,20,40,0.85) 0%, rgba(10,20,40,0.6) 35%, rgba(10,20,40,0.0) 70%)'
-                                    }}
-                                />
-                                <Image
-                                    src="/hero-financial-planning.webp"
-                                    alt="Couple reviewing financial documents and laptop"
-                                    fill
-                                    className="object-cover"
-                                    priority
-                                    sizes="(max-width: 1024px) 100vw, 50vw"
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* -------------------------------------------------------------- */}
-                {/* Who This Is Typically For                                       */}
-                {/* -------------------------------------------------------------- */}
-                <section className="py-16 sm:py-20 bg-white">
-                    <div className="section-container flex flex-col items-center">
-                        <div className="max-w-4xl w-full">
-                            <p className="section-tag text-center">Fit</p>
-                            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-10">Who This Is Typically For</h2>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                                <div className="bg-brand-light p-6 rounded-xl border border-brand-border flex items-start gap-4">
-                                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0 mt-1 shadow-sm">
-                                        <svg className="w-5 h-5 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                                    </div>
-                                    <div>
-                                        <h3 className="font-bold mb-1 text-brand-navy">Families planning long-term financial stability</h3>
-                                        <p className="text-sm text-brand-muted">Looking to protect wealth across generations.</p>
-                                    </div>
-                                </div>
-                                <div className="bg-brand-light p-6 rounded-xl border border-brand-border flex items-start gap-4">
-                                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0 mt-1 shadow-sm">
-                                        <svg className="w-5 h-5 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                                    </div>
-                                    <div>
-                                        <h3 className="font-bold mb-1 text-brand-navy">Working professionals</h3>
-                                        <p className="text-sm text-brand-muted">Plans can be structured for as little as $3 a day.</p>
-                                    </div>
-                                </div>
-                                <div className="bg-brand-light p-6 rounded-xl border border-brand-border flex items-start gap-4">
-                                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0 mt-1 shadow-sm">
-                                        <svg className="w-5 h-5 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                                    </div>
-                                    <div>
-                                        <h3 className="font-bold mb-1 text-brand-navy">Business owners</h3>
-                                        <p className="text-sm text-brand-muted">Looking to diversify wealth outside of their primary business assets.</p>
-                                    </div>
-                                </div>
-                                <div className="bg-brand-light p-6 rounded-xl border border-brand-border flex items-start gap-4">
-                                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0 mt-1 shadow-sm">
-                                        <svg className="w-5 h-5 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-                                    </div>
-                                    <div>
-                                        <h3 className="font-bold mb-1 text-brand-navy">Individuals</h3>
-                                        <p className="text-sm text-brand-muted">Looking for alternatives to market-only strategies.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* -------------------------------------------------------------- */}
-                {/* Pre-Qual Form (2-step wizard)                                   */}
-                {/* -------------------------------------------------------------- */}
-                <section id="prequal" ref={formSectionRef} className="py-16 sm:py-20 bg-brand-light scroll-mt-16">
-                    <div className="section-container">
-                        <div className="max-w-md mx-auto">
-                            <p className="section-tag text-center">Qualification Check</p>
-                            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-3">
-                                {submitted ? 'You\'re on the list.' : 'See if this strategy fits.'}
-                            </h2>
-                            <p className="text-brand-muted text-center mb-8">
-                                {submitted
-                                    ? 'Choose a time below and we\'ll talk through your options.'
-                                    : ''}
-                            </p>
-
-                            {!submitted ? (
-                                <div className="card p-5 sm:p-8 shadow-sm">
-                                    <LeadForm
-                                        onSuccess={(prefillData) => {
-                                            setSubmitted(true);
-                                            setPrefill(prefillData);
-                                            setTimeout(() => {
-                                                calendarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                                            }, 250);
-                                        }}
-                                    />
-                                </div>
-                            ) : (
-                                <div className="card p-8 text-center shadow-sm">
-                                    <h3 className="text-xl font-bold mb-3 text-brand-navy">Based on your answers, this conversation could be helpful.</h3>
-                                    <p className="text-brand-muted mb-6 text-sm">
-                                        Choose a time below to speak with a licensed advisor.
-                                    </p>
-                                    <button
-                                        onClick={() => calendarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                                        className="btn-primary"
-                                    >
-                                        Pick a Time
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                </section>
-
-                {/* -------------------------------------------------------------- */}
-                {/* Section 1: Why This Approach Makes Sense                        */}
-                {/* -------------------------------------------------------------- */}
-                <section className="py-16 sm:py-20 bg-white">
-                    <div className="section-container">
-                        <p className="section-tag text-center">Structure</p>
-                        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-10 sm:mb-14">Why This Approach Makes Sense</h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-                            <div className="text-center sm:text-left">
-                                <div className="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-5 mx-auto sm:mx-0">
-                                    <svg className="w-6 h-6 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
-                                </div>
-                                <h3 className="font-bold mb-2">Growth Potential</h3>
-                                <p className="text-sm text-brand-muted leading-relaxed">Tied to market performance to help outpace inflation.</p>
-                            </div>
-                            <div className="text-center sm:text-left">
-                                <div className="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-5 mx-auto sm:mx-0">
-                                    <svg className="w-6 h-6 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-                                </div>
-                                <h3 className="font-bold mb-2">Downside Protection</h3>
-                                <p className="text-sm text-brand-muted leading-relaxed">Structured to protect capital during market downturns.</p>
-                            </div>
-                            <div className="text-center sm:text-left">
-                                <div className="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-5 mx-auto sm:mx-0">
-                                    <svg className="w-6 h-6 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                                </div>
-                                <h3 className="font-bold mb-2">Long-Term Income</h3>
-                                <p className="text-sm text-brand-muted leading-relaxed">Designed for reliable, structured capital access.</p>
-                            </div>
-                            <div className="text-center sm:text-left">
-                                <div className="w-12 h-12 rounded-lg bg-brand-light flex items-center justify-center mb-5 mx-auto sm:mx-0">
-                                    <svg className="w-6 h-6 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-                                </div>
-                                <h3 className="font-bold mb-2">Built for Your Goals</h3>
-                                <p className="text-sm text-brand-muted leading-relaxed">Customized exactly to your individual numbers.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* -------------------------------------------------------------- */}
-                {/* Section 2: What Happens on the Call                             */}
-                {/* -------------------------------------------------------------- */}
-                <section className="py-16 sm:py-20 bg-brand-light">
-                    <div className="section-container text-center">
-                        <p className="section-tag">Expectations</p>
-                        <h2 className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-10">What Happens on the 15-Minute Call</h2>
-                        <div className="max-w-3xl mx-auto flex flex-col md:flex-row gap-5 sm:gap-8 text-left mb-10 sm:mb-14">
-                            <div className="flex-1 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-brand-border">
-                                <div className="text-brand-accent font-black text-2xl mb-2">01</div>
-                                <h3 className="font-bold mb-2">Understand Your Situation</h3>
-                                <p className="text-brand-muted text-sm">We&apos;ll review your current financial setup and what you&apos;re hoping to accomplish long-term.</p>
-                            </div>
-                            <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-brand-border">
-                                <div className="text-brand-accent font-black text-2xl mb-2">02</div>
-                                <h3 className="font-bold mb-2">Walk Through Possible Strategies</h3>
-                                <p className="text-brand-muted text-sm">We&apos;ll show how structured protection and growth strategies can work around your numbers.</p>
-                            </div>
-                            <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-brand-border">
-                                <div className="text-brand-accent font-black text-2xl mb-2">03</div>
-                                <h3 className="font-bold mb-2">Decide If It Makes Sense</h3>
-                                <p className="text-brand-muted text-sm">No pressure — simply determine if this approach fits your goals.</p>
-                            </div>
-                        </div>
-
-                        <div className="flex flex-col gap-4 max-w-sm mx-auto">
-                            <button
-                                onClick={() => scrollTo('booking')}
-                                className="btn-primary w-full text-lg py-4 font-bold"
-                            >
-                                Schedule Your Strategy Call
-                            </button>
-                            <button
-                                onClick={handlePrimaryCTA}
-                                className="btn-outline w-full py-4 bg-white"
-                            >
-                                Speak With a Licensed Advisor Now
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
-                {/* -------------------------------------------------------------- */}
-                {/* FAQ                                                             */}
-                {/* -------------------------------------------------------------- */}
-                <section className="py-16 sm:py-20 bg-white">
-                    <div className="section-container">
-                        <div className="max-w-2xl mx-auto">
-                            <p className="section-tag text-center">Questions</p>
-                            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-10">
-                                Frequently asked questions
-                            </h2>
-                            <div className="card p-4 sm:p-8">
-                                {FAQS.map((faq) => <FAQItem key={faq.q} q={faq.q} a={faq.a} />)}
-                            </div>
-                            <p className="mt-6 text-xs text-center text-brand-muted">
-                                Educational purposes only. Not financial, tax, or legal advice.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                {/* -------------------------------------------------------------- */}
-                {/* Booking                                                         */}
-                {/* -------------------------------------------------------------- */}
-                {submitted && (
-                    <section id="booking" ref={calendarRef} className="py-20 bg-brand-light scroll-mt-16">
-                        <div className="section-container">
-                            <div className="max-w-3xl mx-auto">
-                                <p className="section-tag text-center">Schedule</p>
-                                <h2 className="text-3xl sm:text-4xl font-bold text-center mb-3">
-                                    Book your strategy call
-                                </h2>
-                                <p className="text-brand-muted text-center mb-2">
-                                    After you schedule, you&apos;ll be taken to a confirmation page.
-                                </p>
-                                <p className="text-xs text-center text-brand-muted mb-10">
-                                    Not financial advice. Eligibility varies. No obligation.
-                                </p>
-                                <CalendlyWidget url={calendlyUrl} prefill={prefill} />
-                            </div>
-                        </div>
-                    </section>
-                )}
-
-                {/* -------------------------------------------------------------- */}
-                {/* Footer                                                          */}
-                {/* -------------------------------------------------------------- */}
-                <footer className="bg-brand-navy text-blue-200/60 py-10">
-                    <div className="section-container text-center text-xs leading-relaxed space-y-2">
-                        <p className="font-semibold text-white/80">Meta Coast</p>
-                        <p>
-                            This website is for informational purposes only and does not constitute financial, tax, investment, or
-                            legal advice. Results and eligibility vary by individual. No guarantees of any kind are made or implied.
-                        </p>
-                        <p className="mt-4">&copy; {new Date().getFullYear()} Meta Coast. All rights reserved.</p>
-                    </div>
-                </footer>
             </div>
-        </>
+        </section>
+    );
+}
+
+function Trust() {
+    return (
+        <section className="py-24 sm:py-40 lg:py-56 bg-gradient-to-b from-[#FAFAFA] to-white border-t border-gray-200/60 relative">
+            <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-14 text-center relative z-10">
+                <div className="inline-block text-[#22A559] font-black text-[15px] tracking-[0.3em] uppercase mb-10 opacity-100 drop-shadow-sm border-b-2 border-[#22A559]/30 pb-2">Corporate Validation</div>
+                <h2 className="text-[52px] sm:text-[72px] font-black mb-32 text-[#0F2A44] tracking-tight drop-shadow-sm">Production at Scale.</h2>
+                <div className="grid lg:grid-cols-2 gap-16 text-left max-w-[1200px] mx-auto">
+                    {[
+                        {
+                            quote: "The inbound routing system entirely shifted my focus. I am speaking with high-intent life insurance clients continuously, abandoning manual prospecting entirely.",
+                            author: "Senior Producing Agent"
+                        },
+                        {
+                            quote: "The provided sales process and CRM alignment deliver consistent results. The inbound system handles the initial lead generation with absolute precision.",
+                            author: "Managing Director, Meta Coast Financial"
+                        }
+                    ].map((testimonial, i) => (
+                        <div key={i} className="bg-gradient-to-br from-[#ffffff] via-[#ffffff] to-[#f4f9f6] p-20 sm:p-24 rounded-[3.5rem] border border-gray-200/80 shadow-[0_30px_70px_-15px_rgba(15,42,68,0.1),0_0_0_1px_rgba(255,255,255,1)_inset] hover:shadow-[0_45px_120px_-15px_rgba(15,42,68,0.2),0_0_0_1px_rgba(255,255,255,1)_inset] transition-all duration-700 hover:-translate-y-5 group relative overflow-hidden">
+                            
+                            {/* Inner gradient surface highlight */}
+                            <div className="absolute top-0 inset-x-0 h-[4px] bg-gradient-to-r from-transparent via-[#22A559]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                            
+                            <div className="relative z-10">
+                                <div className="flex text-[#22A559] mb-14 space-x-3">
+                                    {[...Array(5)].map((_, j) => (
+                                        <svg key={j} className="w-9 h-9 drop-shadow-[0_4px_12px_rgba(34,165,89,0.35)] opacity-90 group-hover:opacity-100 transition-all duration-500 group-hover:scale-110" style={{ transitionDelay: `${j * 50}ms` }} fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                                    ))}
+                                </div>
+                                <p className="text-[#0F2A44] leading-[1.75] mb-20 text-[26px] font-bold tracking-tight relative drop-shadow-sm">
+                                    <span className="absolute -top-10 -left-10 text-[100px] text-gray-200/60 select-none font-serif leading-none">&quot;</span>
+                                    {testimonial.quote}
+                                </p>
+                                <div className="flex items-center gap-8">
+                                    <div className="w-24 h-24 rounded-[1.5rem] bg-gradient-to-br from-[#f0f9f4] to-white border border-[#22A559]/40 flex items-center justify-center shadow-[inset_0_2px_15px_rgba(34,165,89,0.1),0_10px_25px_rgba(0,0,0,0.04)] group-hover:border-[#22A559] transition-all duration-500 group-hover:shadow-[inset_0_2px_20px_rgba(34,165,89,0.25),0_15px_35px_rgba(34,165,89,0.25)]">
+                                        <span className="text-[#22A559] font-black text-4xl drop-shadow-md">{testimonial.author.charAt(0)}</span>
+                                    </div>
+                                    <div>
+                                        <div className="font-black text-[#0F2A44] tracking-tight text-[24px] drop-shadow-sm">{testimonial.author}</div>
+                                        <div className="text-[16px] text-[#0F2A44]/60 font-black uppercase tracking-[0.25em] mt-3">Meta Coast Financial</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+}
+
+function FinalCTA() {
+    return (
+        <section className="py-44 sm:py-64 bg-gradient-to-b from-[#06111D] to-[#010307] text-white overflow-hidden relative border-t-[3px] border-[#12304d]">
+            {/* Cinematic Noise & Texture */}
+            <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.05] mix-blend-overlay pointer-events-none"></div>
+            
+            {/* Extremely dramatic institutional lighting */}
+            <div className="absolute top-0 left-0 w-full h-[1200px] bg-[radial-gradient(ellipse_at_top,rgba(15,42,68,1)_0%,transparent_70%)] opacity-90 mix-blend-screen pointer-events-none"></div>
+            <div className="absolute bottom-0 inset-x-0 h-[800px] bg-[radial-gradient(ellipse_at_bottom,rgba(34,165,89,0.18)_0%,transparent_60%)] mix-blend-screen pointer-events-none"></div>
+            
+            {/* Directional Edge Highlights */}
+            <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-[#22A559]/35 to-transparent shadow-[0_0_30px_rgba(34,165,89,0.3)]"></div>
+            
+            <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-14 relative z-10">
+                <div className="text-center mb-36">
+                    <div className="inline-block text-[#22A559] font-black text-[16px] tracking-[0.3em] uppercase mb-10 opacity-100 drop-shadow-sm border-b-2 border-[#22A559]/40 pb-3">Get Started</div>
+                    <h2 className="text-[58px] sm:text-[84px] font-black tracking-tight drop-shadow-[0_10px_40px_rgba(0,0,0,0.5)]">Start Here.</h2>
+                </div>
+                
+                <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 max-w-[1300px] mx-auto">
+                    {/* Client CTA Card - Premium Institutional Design */}
+                    <div className="bg-gradient-to-br from-[#0F2A44]/60 to-[#05111b]/80 backdrop-blur-3xl border border-white/10 p-20 sm:p-28 rounded-[4rem] text-center flex flex-col items-center shadow-[0_45px_130px_rgba(0,0,0,0.9),inset_0_3px_25px_rgba(255,255,255,0.06)] hover:border-white/20 transition-all duration-700 hover:-translate-y-6 hover:shadow-[0_60px_180px_rgba(0,0,0,1),inset_0_4px_40px_rgba(255,255,255,0.12)] group relative overflow-hidden">
+                        {/* Elite Highlight Top */}
+                        <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
+                        
+                        <div className="w-40 h-40 rounded-[3rem] bg-gradient-to-br from-[#22A559]/15 to-transparent flex items-center justify-center mb-16 border border-[#22A559]/40 group-hover:bg-[#22A559] group-hover:border-[#22A559] transition-all duration-700 shadow-[inset_0_0_50px_rgba(34,165,89,0.1)] group-hover:shadow-[0_0_80px_rgba(34,165,89,0.7),inset_0_3px_20px_rgba(255,255,255,0.4)] transform group-hover:scale-110 group-hover:-rotate-3">
+                             <ShieldCheck className="w-20 h-20 text-[#22A559] group-hover:text-white transition-colors duration-500 drop-shadow-lg" />
+                        </div>
+                        <h3 className="text-[52px] font-black mb-10 tracking-tight text-white drop-shadow-[0_5px_25px_rgba(0,0,0,0.6)]">Client Portal</h3>
+                        <p className="text-[#FAFAFA]/70 mb-24 max-w-lg text-[24px] leading-[1.8] font-light tracking-wide">Request a comprehensive policy review to optimize your current coverage and ensure your family is fully protected.</p>
+                        <Link href="/get-started" className="mt-auto bg-gradient-to-b from-[#22A559] to-[#156e39] text-white font-black text-[23px] w-full py-8 rounded-[1.75rem] hover:from-[#26b864] hover:to-[#1a8546] transition-all duration-700 shadow-[0_20px_50px_-10px_rgba(34,165,89,0.7),inset_0_2px_4px_rgba(255,255,255,0.3)] hover:shadow-[0_40px_90px_-10px_rgba(34,165,89,1),inset_0_3px_6px_rgba(255,255,255,0.5)] border border-[#22A559]/50 flex justify-center items-center gap-6 group/btn">
+                            <span className="tracking-wide drop-shadow-md">Start Policy Review</span>
+                            <ArrowRight className="w-8 h-8 group-hover/btn:translate-x-3 transition-transform duration-500 drop-shadow-md" />
+                        </Link>
+                    </div>
+                    
+                    {/* Agent CTA Card - Premium Institutional Design */}
+                    <div className="bg-gradient-to-br from-[#0F2A44]/60 to-[#05111b]/80 backdrop-blur-3xl border border-white/10 p-20 sm:p-28 rounded-[4rem] text-center flex flex-col items-center shadow-[0_45px_130px_rgba(0,0,0,0.9),inset_0_3px_25px_rgba(255,255,255,0.06)] hover:border-white/20 transition-all duration-700 hover:-translate-y-6 hover:shadow-[0_60px_180px_rgba(0,0,0,1),inset_0_4px_40px_rgba(255,255,255,0.12)] group relative overflow-hidden">
+                        {/* Elite Highlight Top */}
+                        <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
+                        
+                        <div className="w-40 h-40 rounded-[3rem] bg-gradient-to-br from-white/10 to-transparent flex items-center justify-center mb-16 border border-white/20 group-hover:bg-white group-hover:border-white transition-all duration-700 shadow-[inset_0_0_50px_rgba(255,255,255,0.05)] group-hover:shadow-[0_0_80px_rgba(255,255,255,0.5),inset_0_3px_20px_rgba(255,255,255,1)] transform group-hover:scale-110 group-hover:rotate-3">
+                             <Users className="w-20 h-20 text-white group-hover:text-[#0F2A44] transition-colors duration-500 drop-shadow-lg" />
+                        </div>
+                        <h3 className="text-[52px] font-black mb-10 tracking-tight text-white drop-shadow-[0_5px_25px_rgba(0,0,0,0.6)]">Agent Access</h3>
+                        <p className="text-[#FAFAFA]/70 mb-24 max-w-lg text-[24px] leading-[1.8] font-light tracking-wide">Partner with a brokerage built for producers. Get direct access to inbound clients, precise routing, and real sales support.</p>
+                        <Link href="/careers" className="mt-auto bg-gradient-to-b from-[#ffffff] to-[#e2e8f0] text-[#0F2A44] font-black text-[23px] w-full py-8 rounded-[1.75rem] hover:from-white hover:to-white transition-all duration-700 shadow-[0_20px_50px_-10px_rgba(255,255,255,0.35),inset_0_3px_6px_rgba(255,255,255,1)] hover:shadow-[0_40px_90px_-10px_rgba(255,255,255,0.6),inset_0_4px_8px_rgba(255,255,255,1)] border border-white/70 flex justify-center items-center gap-6 group/btn">
+                            <span className="tracking-wide drop-shadow-sm">View Opportunities</span>
+                            <ArrowRight className="w-8 h-8 group-hover/btn:translate-x-3 transition-transform duration-500 drop-shadow-sm" />
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+function Footer() {
+    return (
+        <footer className="bg-[#02070D] text-white/50 pt-32 md:pt-44 lg:pt-56 pb-16 md:pb-24 border-t border-white/10 relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-[800px] bg-[radial-gradient(ellipse_at_top,rgba(15,42,68,0.7)_0%,transparent_70%)] opacity-90 pointer-events-none mix-blend-screen"></div>
+            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#22A559]/30 to-transparent"></div>
+            
+            <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-14 relative z-10">
+                <div className="flex flex-col xl:flex-row justify-between items-start gap-20 md:gap-32 mb-28 md:mb-40">
+                    <div className="max-w-3xl">
+                         <Image
+                            src="/mcf_logo_final_transparent.png"
+                            alt="Meta Coast Financial Institutional Seal"
+                            width={1600}
+                            height={400}
+                            className="h-[120px] sm:h-[180px] lg:h-[280px] w-auto object-contain object-left opacity-100 mb-10 lg:mb-16 filter brightness-[3] saturate-0 drop-shadow-[0_0_50px_rgba(255,255,255,0.15)]"
+                        />
+                        <p className="text-[18px] md:text-[22px] lg:text-[26px] leading-[1.8] text-[#FAFAFA]/50 font-light tracking-wide border-l-[3px] md:border-l-[4px] border-white/10 pl-5 md:pl-8 ml-1 md:ml-2">
+                            A life insurance brokerage built around inbound client flow, policy review, and precision coverage placement.
+                        </p>
+                    </div>
+                    <div className="flex flex-wrap gap-32 xl:gap-48 pt-12">
+                        <div>
+                            <h4 className="text-white font-black mb-14 tracking-[0.3em] uppercase text-[16px] opacity-100 border-b-2 border-white/10 pb-6">Company</h4>
+                            <div className="flex flex-col gap-10 text-[21px] font-bold">
+                                <Link href="/" className="text-[#FAFAFA]/50 hover:text-white transition-colors duration-400 flex items-center gap-5 group">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-white group-hover:shadow-[0_0_12px_rgba(255,255,255,0.8)] transition-all duration-400"></span> Home
+                                </Link>
+                                <Link href="/about" className="text-[#FAFAFA]/50 hover:text-white transition-colors duration-400 flex items-center gap-5 group">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-white group-hover:shadow-[0_0_12px_rgba(255,255,255,0.8)] transition-all duration-400"></span> About
+                                </Link>
+                                <Link href="/services" className="text-[#FAFAFA]/50 hover:text-white transition-colors duration-400 flex items-center gap-5 group">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-white group-hover:shadow-[0_0_12px_rgba(255,255,255,0.8)] transition-all duration-400"></span> Services
+                                </Link>
+                                <Link href="/careers" className="text-[#FAFAFA]/50 hover:text-white transition-colors duration-400 flex items-center gap-5 group">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-[#22A559] shadow-[0_0_15px_rgba(34,165,89,0.8)] group-hover:shadow-[0_0_25px_rgba(34,165,89,1)] transition-all duration-400"></span> Careers
+                                </Link>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 className="text-white font-black mb-14 tracking-[0.3em] uppercase text-[16px] opacity-100 border-b-2 border-white/10 pb-6">Legal</h4>
+                            <div className="flex flex-col gap-10 text-[21px] font-bold">
+                                <Link href="/privacy" className="text-[#FAFAFA]/50 hover:text-white transition-colors duration-400 flex items-center gap-5 group">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-white group-hover:shadow-[0_0_12px_rgba(255,255,255,0.8)] transition-all duration-400"></span> Privacy Policy
+                                </Link>
+                                <Link href="/terms" className="text-[#FAFAFA]/50 hover:text-white transition-colors duration-400 flex items-center gap-5 group">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-white group-hover:shadow-[0_0_12px_rgba(255,255,255,0.8)] transition-all duration-400"></span> Terms of Engagement
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div className="pt-12 md:pt-20 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 text-[14px] md:text-[18px] text-[#FAFAFA]/40 font-bold tracking-[0.15em] md:tracking-widest uppercase text-center md:text-left">
+                    <p>© {new Date().getFullYear()} Meta Coast Financial. All Corporate Rights Reserved.</p>
+                    <p className="flex items-center gap-4 md:gap-6 tracking-[0.2em] md:tracking-[0.3em] text-[#FAFAFA]/60 font-black">
+                        <span className="flex h-2.5 w-2.5 md:h-3 md:w-3 relative">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22A559] opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2.5 w-2.5 md:h-3 md:w-3 bg-[#22A559] shadow-[0_0_15px_rgba(34,165,89,1)]"></span>
+                        </span>
+                        Engineered for Production
+                    </p>
+                </div>
+            </div>
+        </footer>
+    );
+}
+
+export default function HomePage() {
+    return (
+        <main className="bg-gradient-to-b from-[#FAFAFA] to-white text-[#0F2A44] font-sans antialiased selection:bg-[#22A559] selection:text-white overflow-hidden">
+            <Header />
+            <EliteHero logoSrc="/mcf_logo_final_transparent.png" />
+            <Authority />
+            <Opportunity />
+            <Trust />
+            <FinalCTA />
+            <Footer />
+        </main>
     );
 }

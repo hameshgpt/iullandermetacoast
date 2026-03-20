@@ -4,12 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useLiveHours } from '@/hooks/useLiveHours';
 
-declare global {
-    interface Window {
-        fbq: (...args: unknown[]) => void;
-    }
-}
-
 export default function ThankYou() {
     const eventFiredRef = useRef(false);
     const { isLiveHours } = useLiveHours();
@@ -27,12 +21,6 @@ export default function ThankYou() {
         if (alreadyFired || eventFiredRef.current) return;
         eventFiredRef.current = true;
         sessionStorage.setItem(storageKey, '1');
-
-        if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
-            const bookingEventId = 'booking_' + Date.now();
-            window.fbq('track', 'Lead', { eventID: bookingEventId });
-            window.fbq('trackCustom', 'LeadBooked');
-        }
     }, []);
 
     // Smart Instant Connect Logic

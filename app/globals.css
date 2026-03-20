@@ -54,15 +54,3 @@
     @apply inline-block text-xs font-semibold tracking-widest text-brand-accent uppercase mb-3;
   }
 }
-
-/* Calendly embed override for clean integration */
-.calendly-inline-widget {
-  min-width: 320px;
-  height: 700px;
-}
-
-@media (min-width: 640px) {
-  .calendly-inline-widget {
-    height: 750px;
-  }
-}

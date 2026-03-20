@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sql } from '@vercel/postgres';
 import { z } from 'zod';
-import { sendToVanillaSoft } from '@/lib/vanillasoft';
 import crypto from 'crypto';
 
 // ---------------------------------------------------------------------------
@@ -21,11 +20,7 @@ const leadSchema = z.object({
         return v; // fallback
     }),
     state: z.string().length(2, 'State must be 2 letters').transform(v => v.toUpperCase()),
-    age: z.coerce.number().int().min(18, 'Age must be at least 18'),
-    main_reason: z.string().min(1, 'Reason required'),
-    retirement_accounts: z.union([z.string(), z.array(z.string())]).transform(v =>
-        Array.isArray(v) ? v.filter(Boolean) : v ? [v] : []
-    ),
+    primary_interest: z.string().optional(),
     tcpa: z.boolean().optional().default(true),
     // UTMs & Source (Meta default)
     utm_source: z.string().optional(),
@@ -45,6 +40,13 @@ export async function POST(req: NextRequest) {
     console.log("Lead submission received");
     try {
         const rawBody = await req.json();
+        
+        // Anti-bot Honeypot pattern
+        if (rawBody.website) {
+            console.log("Bot detected by honeypot in Lead API. Dropping silently.");
+            return NextResponse.json({ ok: true, forwarded: false });
+        }
+
         const parsed = leadSchema.safeParse(rawBody);
 
         if (!parsed.success) {
@@ -59,7 +61,7 @@ export async function POST(req: NextRequest) {
 
         // Idempotency Hash (24hr dupe check)
         const submissionDay = new Date().toISOString().split('T')[0];
-        const hashInput = `${lead.email}|${lead.phone}|${lead.state}|${lead.age}|${submissionDay}`;
+        const hashInput = `${lead.email}|${lead.phone}|${lead.state}|${submissionDay}`;
         const idempotencyKey = crypto.createHash('sha256').update(hashInput).digest('hex');
 
         let newLead: any = null;
@@ -81,93 +83,34 @@ export async function POST(req: NextRequest) {
 
                 const insertResult = await sql`
                     INSERT INTO leads (
-                        first_name, last_name, email, phone, state, age, booking_reason, 
-                        investment_accounts, appointment_time, source, user_agent, ip, idempotency_key, status
+                        first_name, last_name, email, phone, state, savings_range, 
+                        appointment_time, source, user_agent, ip, idempotency_key, status
                     ) VALUES (
-                        ${lead.first_name}, ${lead.last_name}, ${lead.email}, ${lead.phone}, ${lead.state}, ${lead.age},
-                        ${lead.main_reason}, ${`{${lead.retirement_accounts.map(a => `"${a}"`).join(',')}}`}, ${lead.appointment_time || null}, ${lead.source}, 
-                        ${userAgent}, ${ip}, ${idempotencyKey}, 'queued'
+                        ${lead.first_name}, ${lead.last_name}, ${lead.email}, ${lead.phone}, ${lead.state}, ${lead.primary_interest || null},
+                        ${lead.appointment_time || null}, ${lead.source}, 
+                        ${userAgent}, ${ip}, ${idempotencyKey}, 'received'
                     )
-                    RETURNING id, first_name, last_name, email, phone, state, age, booking_reason, investment_accounts, appointment_time, status, attempt_count
+                    RETURNING id, first_name, last_name, email, phone, state, savings_range, appointment_time, status, attempt_count
                 `;
                 newLead = insertResult.rows[0];
-                console.log("Lead stored successfully in pending/queued state");
+                console.log("Lead stored successfully in database");
             }
         } catch (dbError) {
             console.error("Database insert failed:", dbError);
-            // We fail open. The db insert failed, but we still try to send to CRM.
+            // We fail open so the user UX isn't blocked on DB failure.
         }
 
         if (isDuplicate) {
             return NextResponse.json({ ok: true, leadId: newLead.id, forwarded: false, duplicate: true });
         }
 
-        console.log("CRM delivery attempt");
-        let delivery: { success: boolean; error?: string } = { success: false, error: 'Not attempted' };
-
-        try {
-            delivery = await sendToVanillaSoft({
-                id: newLead?.id || crypto.randomUUID(),
-                first_name: lead.first_name,
-                last_name: lead.last_name,
-                email: lead.email,
-                phone: lead.phone,
-                state: lead.state,
-                age: lead.age,
-                booking_reason: lead.main_reason,
-                investment_accounts: Array.isArray(lead.retirement_accounts) ? lead.retirement_accounts : [lead.retirement_accounts],
-                appointment_time: lead.appointment_time || null,
-                status: 'queued',
-                attempt_count: 0
-            });
-        } catch (error) {
-            console.error("VanillaSoft delivery failed:", error);
-
-            // The prompt requests inserting into the DB if VanillaSoft fails
-            // If the DB is working and newLead exists, we just update it.
-            // If it doesn't exist, we fallback insert it here.
-            if (!newLead) {
-                try {
-                    await sql`
-                        INSERT INTO leads (
-                            first_name, last_name, email, phone, state, age, booking_reason, 
-                            investment_accounts, status, idempotency_key
-                        ) VALUES (
-                            ${lead.first_name}, ${lead.last_name}, ${lead.email}, ${lead.phone}, ${lead.state}, ${lead.age},
-                            ${lead.main_reason}, ${`{${lead.retirement_accounts.map(a => `"${a}"`).join(',')}}`}, 'pending', ${idempotencyKey}
-                        )
-                    `;
-                    console.log("Lead stored successfully after CRM fail");
-                } catch (fallbackDbError) {
-                    console.error("Fallback DB insert also failed:", fallbackDbError);
-                }
-            }
-        }
-
-        if (newLead) {
-            try {
-                const newStatus = delivery.success ? 'sent' : 'failed';
-                const nextAttemptCount = (newLead.attempt_count || 0) + 1;
-                await sql`
-                    UPDATE leads
-                    SET 
-                        status = ${newStatus},
-                        attempt_count = ${nextAttemptCount},
-                        last_attempt_at = now(),
-                        last_error = ${delivery.error || null},
-                        updated_at = now()
-                    WHERE id = ${newLead.id}
-                `;
-            } catch (dbUpdateError) {
-                console.error("Database update failed:", dbUpdateError);
-            }
-        }
-
-        // DO NOT block UX -> return 200 OK regardless of backend success
+        // ---------------------------------------------------------------------------
+        // DO NOT block UX -> return 200 OK
+        // ---------------------------------------------------------------------------
         return NextResponse.json({
             ok: true,
             leadId: newLead?.id,
-            forwarded: delivery.success,
+            forwarded: false,
         });
 
     } catch (error) {

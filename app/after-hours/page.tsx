@@ -1,14 +1,12 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import CalendlyWidget from '@/components/CalendlyWidget';
+import { useRouter } from 'next/navigation';
 import LeadForm from '@/components/LeadForm';
 
 export default function AfterHoursPage() {
-    const calendarRef = useRef<HTMLDivElement>(null);
-    const calendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || '';
+    const router = useRouter();
     const [submitted, setSubmitted] = useState(false);
-    const [prefill, setPrefill] = useState<{ name?: string; email?: string }>({});
 
     return (
         <div className="min-h-screen bg-brand-light pb-20 sm:pb-0 flex flex-col items-center justify-center p-4 pt-12 sm:pt-24">
@@ -26,20 +24,17 @@ export default function AfterHoursPage() {
                 <p className="text-brand-muted text-lg mb-8 leading-relaxed max-w-lg mx-auto">
                     We’re available Monday–Saturday from 8am–9pm.<br className="hidden sm:block" />
                     {submitted
-                        ? 'Choose a time below to secure your call back.'
-                        : 'Secure your place in line and book your call back time below.'
+                        ? 'Request received. We will contact you soon.'
+                        : 'Secure your place in line and request a call back below.'
                     }
                 </p>
 
                 {!submitted ? (
                     <div className="text-left mt-8">
                         <LeadForm
-                            onSuccess={(prefillData) => {
+                            onSuccess={() => {
                                 setSubmitted(true);
-                                setPrefill(prefillData);
-                                setTimeout(() => {
-                                    calendarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                                }, 250);
+                                router.push('/thank-you');
                             }}
                         />
                     </div>
@@ -50,25 +45,15 @@ export default function AfterHoursPage() {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                             </svg>
                         </div>
-                        <h3 className="text-xl font-bold mb-2">Got it! You are on the list.</h3>
+                        <h3 className="text-xl font-bold mb-2">Redirecting...</h3>
                         <p className="text-sm text-brand-muted font-medium mb-6">
-                            Choose a time below, and we’ll confirm your call back immediately.
+                            Taking you to the next step.
                         </p>
-                        <button
-                            onClick={() => calendarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                            className="btn-primary"
-                        >
-                            Pick a Time
-                        </button>
                     </div>
                 )}
             </div>
 
-            {submitted && (
-                <div className="w-full max-w-3xl mt-12 bg-white rounded-2xl shadow-sm border border-brand-border p-4 sm:p-8" ref={calendarRef}>
-                    <CalendlyWidget url={calendlyUrl} prefill={prefill} />
-                </div>
-            )}
+
         </div>
     );
 }

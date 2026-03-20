@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
-import MetaPixel from '@/components/MetaPixel';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -12,11 +11,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-    title: "Protect What You've Built | Meta Coast Financial",
-    description: "Grow it smarter. A quick strategy call to see how a tax-advantaged structure could be built right around your numbers.",
+    title: "Meta Coast Financial | Life Insurance Brokerage",
+    description: "Meta Coast Financial is a life insurance brokerage specializing in policy reviews, IUL, term, and final expense, powered by a high-performance inbound system for clients and agents.",
     openGraph: {
-        title: "Protect What You've Built | Meta Coast Financial",
-        description: "Grow it smarter. A quick strategy call to see how a tax-advantaged structure could be built right around your numbers.",
+        title: "Meta Coast Financial | Life Insurance Brokerage",
+        description: "Meta Coast Financial is a life insurance brokerage specializing in policy reviews, IUL, term, and final expense, powered by a high-performance inbound system for clients and agents.",
         siteName: 'Meta Coast Financial',
         locale: 'en_US',
         type: 'website',
@@ -32,7 +31,6 @@ export default function RootLayout({
     return (
         <html lang="en" className={inter.variable}>
             <body>
-                <MetaPixel />
                 {children}
                 <Analytics />
                 <SpeedInsights />

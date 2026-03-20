@@ -27,7 +27,6 @@ npm run dev
 
 | Variable | Required | Description |
 |---|---|---|
-| `NEXT_PUBLIC_META_PIXEL_ID` | Yes (prod) | Your Meta Pixel ID from Events Manager |
 | `NEXT_PUBLIC_CALENDLY_URL` | Yes | Your Calendly scheduling link (e.g. `https://calendly.com/your-name/30min`) |
 | `VANILLASOFT_WEBHOOK_URL` | Optional | VanillaSoft inbound webhook URL. If empty, leads are logged to console. |
 
@@ -48,7 +47,7 @@ vercel --prod
 ```
 
 **Set environment variables in Vercel:**  
-Project Settings → Environment Variables → add `NEXT_PUBLIC_META_PIXEL_ID`, `NEXT_PUBLIC_CALENDLY_URL`, `VANILLASOFT_WEBHOOK_URL`.
+Project Settings → Environment Variables → add `NEXT_PUBLIC_CALENDLY_URL`, `VANILLASOFT_WEBHOOK_URL`.
 
 ---
 
@@ -63,21 +62,7 @@ To redirect users to your confirmation page after booking:
 5. Enter: `https://YOURDOMAIN.com/thank-you`
 6. Save.
 
-> Meta Pixel booking events fire on `/thank-you`. If Calendly does NOT redirect, events will not fire.
 
----
-
-## Verify Meta Events
-
-1. Go to [Meta Events Manager](https://business.facebook.com/events_manager).
-2. Select your Pixel → **Test Events** tab.
-3. Enter your live URL and click **Open Website**.
-4. Complete a test booking — you should see:
-   - `PageView` on every page load
-   - `Booked_Call` (custom) on `/thank-you`
-   - `Schedule` on `/thank-you`
-
----
 
 ## Test the Lead API
 
@@ -124,15 +109,14 @@ curl -X POST https://YOURDOMAIN.com/api/lead \
 
 ```
 app/
-  layout.tsx          # Root layout, Meta Pixel, Inter font
+  layout.tsx          # Root layout, Inter font
   globals.css         # Tailwind + design system
   page.tsx            # Landing page (all sections)
   thank-you/
-    page.tsx          # Confirmation + Pixel booking events
+    page.tsx          # Confirmation page
   api/
     lead/
       route.ts        # Lead capture API (validate → webhook)
 components/
-  MetaPixel.tsx       # Client component — fbq init + PageView
   CalendlyWidget.tsx  # Calendly inline embed with prefill
 ```
