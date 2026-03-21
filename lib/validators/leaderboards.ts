@@ -1,0 +1,36 @@
+import { z } from 'zod';
+import { dateRangeQuerySchema } from './shared';
+
+export const LEADERBOARD_MODES = ['written', 'placed', 'paidCommission', 'all'] as const;
+
+export const leaderboardQuerySchema = dateRangeQuerySchema.extend({
+  mode: z.enum(LEADERBOARD_MODES).default('written'),
+  period: z.enum(['today', 'week', 'month', 'year', 'custom']).default('month'),
+  limit: z.coerce.number().min(1).max(100).optional().default(100)
+});
+
+export type LeaderboardQueryFilters = z.infer<typeof leaderboardQuerySchema>;
+
+// Generic internal structure merged deterministically inside Node layer
+export type RawAgentMetricDto = {
+  agent_id: string;
+  metric_value: number;
+  deal_count: number;
+};
+
+export type LeaderboardRankDto = {
+  rank: number;
+  agent_id: string;
+  agent_name: string; // resolved via metadata separation
+  total_written_premium: number;
+  total_placed_premium: number;
+  total_paid_commission: number;
+  deal_count: number;
+};
+
+export type LeaderboardResponseDto = {
+  mode: string;
+  period: string;
+  filters_applied: { dateFrom?: string; dateTo?: string };
+  rankings: LeaderboardRankDto[];
+};

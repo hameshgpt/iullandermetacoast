@@ -1,0 +1,69 @@
+import { withDbSessionContext, AppUser } from '../db/with-db-session';
+import { LeaderboardQueryFilters, LeaderboardResponseDto, LeaderboardRankDto, RawAgentMetricDto } from '../validators/leaderboards';
+import { fetchWrittenMetrics, fetchPlacedMetrics, fetchPaidMetrics, fetchAgentsMetadata } from '../repositories/leaderboards.repo';
+
+export async function constructLeaderboardService(user: AppUser, filters: LeaderboardQueryFilters): Promise<LeaderboardResponseDto> {
+    return await withDbSessionContext(user, async (client) => {
+        // Mode-Driven execution fetching uniquely targeted paths.
+        let writtenData: RawAgentMetricDto[] = [];
+        let placedData: RawAgentMetricDto[] = [];
+        let paidData: RawAgentMetricDto[] = [];
+
+        if (filters.mode === 'written' || filters.mode === 'all') writtenData = await fetchWrittenMetrics(client, filters);
+        if (filters.mode === 'placed' || filters.mode === 'all') placedData = await fetchPlacedMetrics(client, filters);
+        if (filters.mode === 'paidCommission' || filters.mode === 'all') paidData = await fetchPaidMetrics(client, filters);
+
+        // Assembler Map merging uniquely by agent_id natively
+        const unifiedMap = new Map<string, Omit<LeaderboardRankDto, 'rank' | 'agent_name'>>();
+
+        const ensureAgent = (id: string) => {
+            if (!unifiedMap.has(id)) {
+                unifiedMap.set(id, { agent_id: id, total_written_premium: 0, total_placed_premium: 0, total_paid_commission: 0, deal_count: 0 });
+            }
+        };
+
+        writtenData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_written_premium += d.metric_value; r.deal_count += d.deal_count; });
+        placedData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_placed_premium += d.metric_value; r.deal_count += d.deal_count; });
+        paidData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_paid_commission += d.metric_value; r.deal_count += d.deal_count; });
+
+        // Flatten mapping safely picking keys out explicitly
+        let resultsArray = Array.from(unifiedMap.values());
+
+        // Resolve metadata prior to sorting so alphabetical Tie-Break scales over visual target explicitly
+        const agentIds = resultsArray.map(r => r.agent_id);
+        const metadata = await fetchAgentsMetadata(client, agentIds);
+
+        const mergedRankings = resultsArray.map(r => ({
+             agent_name: metadata[r.agent_id] ? `${metadata[r.agent_id].first_name} ${metadata[r.agent_id].last_name}` : 'Unknown Agent',
+             ...r
+        }));
+
+        mergedRankings.sort((a, b) => {
+            let primaryDiff = 0;
+            switch (filters.mode) {
+                case 'placed': primaryDiff = b.total_placed_premium - a.total_placed_premium; break;
+                case 'paidCommission': primaryDiff = b.total_paid_commission - a.total_paid_commission; break;
+                case 'written':
+                case 'all':
+                default:
+                    primaryDiff = b.total_written_premium - a.total_written_premium; break;
+            }
+
+            if (primaryDiff !== 0) return primaryDiff;
+            const dealDiff = b.deal_count - a.deal_count;
+            if (dealDiff !== 0) return dealDiff;
+
+            return a.agent_name.localeCompare(b.agent_name);
+        });
+
+        let finalRankings: LeaderboardRankDto[] = mergedRankings.map((r, i) => ({ rank: i + 1, ...r }));
+        if (filters.limit) finalRankings = finalRankings.slice(0, filters.limit);
+
+        return {
+            mode: filters.mode,
+            period: filters.period,
+            filters_applied: { dateFrom: filters.dateFrom, dateTo: filters.dateTo },
+            rankings: finalRankings
+        };
+    });
+}

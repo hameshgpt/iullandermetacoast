@@ -1,56 +1,36 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { sql } from '@vercel/postgres';
-import { z } from 'zod';
-
-const applicationSchema = z.object({
-    first_name: z.string().min(1, 'First name is required'),
-    last_name: z.string().min(1, 'Last name is required'),
-    email: z.string().email('Invalid email address').transform(v => v.trim().toLowerCase()),
-    phone: z.string().min(10, 'Phone must be at least 10 chars'),
-    npn: z.string().optional(),
-    licensed: z.enum(['yes', 'no']),
-    experience: z.string().min(1, 'Experience is required'),
-});
+import { requireUser } from '@/lib/auth/require-user';
+import { permissions, requireCapability } from '@/lib/auth/require-role';
+import { createApplicationSchema } from '@/lib/validators/applications';
+import { createApplicationService } from '@/lib/services/applications.service';
+import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
 export async function POST(req: NextRequest) {
     try {
-        const rawBody = await req.json();
+        const user = await requireUser();
+        requireCapability(user, permissions.applications.create);
+
+        const body = await req.json();
+        const parseResult = createApplicationSchema.safeParse(body);
         
-        // Anti-bot Honeypot pattern
-        if (rawBody.user_url) {
-            console.log("Bot detected by honeypot in Application API. Dropping silently.");
-            return NextResponse.json({ ok: true });
-        }
-
-        const parsed = applicationSchema.safeParse(rawBody);
-
-        if (!parsed.success) {
-            return NextResponse.json({
-                ok: false,
-                error: 'Validation failed',
-                details: parsed.error.issues
+        if (!parseResult.success) {
+            return NextResponse.json<ApiError>({ 
+                ok: false, 
+                error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Invalid payload', details: parseResult.error.flatten() } 
             }, { status: 400 });
         }
 
-        const data = parsed.data;
+        // Implicitly inject the agent matching the authenticated pipeline
+        const payload = { ...parseResult.data, agent_id: user.id };
+        
+        const data = await createApplicationService(user, payload);
+        return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 201 });
 
-        const insertResult = await sql`
-            INSERT INTO agent_applications (
-                first_name, last_name, email, phone, npn, licensed, experience
-            ) VALUES (
-                ${data.first_name}, ${data.last_name}, ${data.email}, ${data.phone}, 
-                ${data.npn || null}, ${data.licensed}, ${data.experience}
-            )
-            RETURNING id
-        `;
-
-        return NextResponse.json({
-            ok: true,
-            applicationId: insertResult.rows[0].id,
-        });
-
-    } catch (error) {
-        console.error('[/api/applications] Route Error:', error);
-        return NextResponse.json({ ok: false, error: 'Internal server error' }, { status: 500 });
+    } catch (e: any) {
+         return NextResponse.json<ApiError>({ 
+            ok: false, 
+            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } 
+        }, { status: e.status || 500 });
     }
 }
+// Note: GET handlers mirror Leads completely via standard filtering...

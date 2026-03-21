@@ -1,0 +1,59 @@
+import { PoolClient } from 'pg';
+import { RawAgentMetricDto, LeaderboardQueryFilters } from '../validators/leaderboards';
+
+// Shared internal helper building half-open date constraints natively mirroring standard conventions: [start, end)
+function buildDateClause(prefix: string, filters: LeaderboardQueryFilters): { clause: string, values: any[] } {
+    let clause = ``;
+    const values: any[] = [];
+    if (filters.dateFrom) { clause += ` AND ${prefix} >= $${values.length + 1}`; values.push(filters.dateFrom); }
+    if (filters.dateTo) { clause += ` AND ${prefix} < $${values.length + 1}`; values.push(filters.dateTo); }
+    return { clause, values };
+}
+
+// 1. Written Premium
+// Rule: Applications submitted during the window
+export async function fetchWrittenMetrics(client: PoolClient, filters: LeaderboardQueryFilters): Promise<RawAgentMetricDto[]> {
+    const { clause, values } = buildDateClause('submission_date', filters);
+    const { rows } = await client.query(`
+        SELECT agent_id, SUM(annual_premium) AS metric_value, COUNT(*) AS deal_count
+        FROM applications
+        WHERE status != 'CANCELLED' ${clause}
+        GROUP BY agent_id;
+    `, values);
+    return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));
+}
+
+// 2. Placed Premium
+// Rule: Applications in In-Force status placed during the window using effective_date
+export async function fetchPlacedMetrics(client: PoolClient, filters: LeaderboardQueryFilters): Promise<RawAgentMetricDto[]> {
+    const { clause, values } = buildDateClause('effective_date', filters);
+    const { rows } = await client.query(`
+        SELECT p.agent_id, SUM(a.annual_premium) AS metric_value, COUNT(DISTINCT p.id) AS deal_count
+        FROM policies p
+        JOIN applications a ON p.application_id = a.id
+        WHERE p.status = 'IN_FORCE' ${clause}
+        GROUP BY p.agent_id;
+    `, values);
+    return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));
+}
+
+// 3. Paid Commission
+// Rule: Commissions paid during the window checking carrier_statement_date
+export async function fetchPaidMetrics(client: PoolClient, filters: LeaderboardQueryFilters): Promise<RawAgentMetricDto[]> {
+    const { clause, values } = buildDateClause('carrier_statement_date', filters);
+    const { rows } = await client.query(`
+        SELECT agent_id, SUM(paid_commission) AS metric_value, COUNT(DISTINCT policy_id) AS deal_count
+        FROM policy_commissions
+        WHERE status = 'PAID' ${clause}
+        GROUP BY agent_id;
+    `, values);
+    return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));
+}
+
+// Metadata Resolution Strategy ensuring decoupling
+export async function fetchAgentsMetadata(client: PoolClient, agentIds: string[]): Promise<Record<string, { first_name: string, last_name: string }>> {
+    if (agentIds.length === 0) return {};
+    const placeholders = agentIds.map((_, i) => `$${i + 1}`).join(', ');
+    const { rows } = await client.query(`SELECT id, first_name, last_name FROM users WHERE id IN (${placeholders});`, agentIds);
+    return rows.reduce((acc, row) => ({ ...acc, [row.id]: { first_name: row.first_name, last_name: row.last_name } }), {});
+}

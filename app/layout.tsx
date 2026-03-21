@@ -23,6 +23,8 @@ export const metadata: Metadata = {
     robots: { index: false, follow: false }, // set to index:true when live
 };
 
+import { Providers } from './providers';
+
 export default function RootLayout({
     children,
 }: {
@@ -31,7 +33,9 @@ export default function RootLayout({
     return (
         <html lang="en" className={inter.variable}>
             <body>
-                {children}
+                <Providers>
+                    {children}
+                </Providers>
                 <Analytics />
                 <SpeedInsights />
             </body>

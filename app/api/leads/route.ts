@@ -1,0 +1,63 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { permissions, requireCapability, ApiErrorResponse } from '@/lib/auth/require-role';
+import { createLeadSchema, leadListQuerySchema } from '@/lib/validators/leads';
+import { createLeadService, listLeadsService } from '@/lib/services/leads.service';
+import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
+
+export async function GET(req: NextRequest) {
+    try {
+        const user = await requireUser();
+        requireCapability(user, permissions.leads.readOwn);
+
+        // Map Search Params to Zod
+        const { searchParams } = new URL(req.url);
+        const parseResult = leadListQuerySchema.safeParse(Object.fromEntries(searchParams));
+        
+        if (!parseResult.success) {
+            return NextResponse.json<ApiError>({ 
+                ok: false, 
+                error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Invalid filters', details: parseResult.error.flatten() } 
+            }, { status: 400 });
+        }
+
+        const data = await listLeadsService(user, parseResult.data);
+        return NextResponse.json<ApiSuccess<typeof data.items>>({
+            ok: true,
+            data: data.items,
+            meta: { page: parseResult.data.page, pageSize: parseResult.data.pageSize, total: data.total }
+        });
+
+    } catch (e: any) {
+        return NextResponse.json<ApiError>({ 
+            ok: false, 
+            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } 
+        }, { status: e.status || 500 });
+    }
+}
+
+export async function POST(req: NextRequest) {
+    try {
+        const user = await requireUser();
+        requireCapability(user, permissions.leads.create);
+
+        const body = await req.json();
+        const parseResult = createLeadSchema.safeParse(body);
+        
+        if (!parseResult.success) {
+            return NextResponse.json<ApiError>({ 
+                ok: false, 
+                error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Invalid payload', details: parseResult.error.flatten() } 
+            }, { status: 400 });
+        }
+
+        const data = await createLeadService(user, parseResult.data);
+        return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 201 });
+
+    } catch (e: any) {
+         return NextResponse.json<ApiError>({ 
+            ok: false, 
+            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } 
+        }, { status: e.status || 500 });
+    }
+}
