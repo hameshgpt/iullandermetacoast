@@ -32,6 +32,7 @@ export function Sidebar() {
         // Admins & Ops exclusive
         { label: 'User Management', href: '/admin/users', icon: Shield, show: isOps },
         { label: 'Lead Sources', href: '/admin/lead-sources', icon: GitMerge, show: isOps },
+        { label: 'Carriers', href: '/admin/carriers', icon: Database, show: isOps },
         { label: 'Imports Sync', href: '/carrier-imports', icon: Database, show: isOps },
         { label: 'Leaderboard', href: '/leaderboards', icon: FileText, show: isNotRecruiter },
     ];
