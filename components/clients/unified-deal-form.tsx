@@ -195,6 +195,7 @@ export function UnifiedDealForm() {
                             <option value="TERM">Term Life</option>
                             <option value="IUL">Indexed Universal Life (IUL)</option>
                             <option value="WHOLE_LIFE">Whole Life</option>
+                            <option value="FINAL_EXPENSE">Final Expense</option>
                         </select>
                     </div>
                     <div>
