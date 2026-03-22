@@ -2,7 +2,7 @@ import { chromium, Page } from 'playwright';
 import * as fs from 'fs';
 import * as path from 'path';
 
-const BASE = 'http://localhost:3001';
+const BASE = 'https://www.metacoastfinancial.com';
 const SCREENSHOTS_DIR = path.join(__dirname, '..', 'admin-smoke-screenshots');
 const agentEmail = 'admin@mcf.local';
 const testPw = 'GoLive2026!';
