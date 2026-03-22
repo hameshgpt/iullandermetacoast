@@ -36,11 +36,11 @@ export function UnifiedDealForm() {
     const carriers = carriersPayload?.data || [];
 
     // Fetch Dynamic Lead Sources
-    const { data: leadSourcesPayload } = useQuery<any[]>({
+    const { data: leadSourcesPayload } = useQuery<any>({
         queryKey: ['lead-sources'],
         queryFn: () => apiClient<any[]>('/api/lead-sources')
     });
-    const leadSources = leadSourcesPayload || [];
+    const leadSources = leadSourcesPayload?.data || [];
 
     const mutation = useMutation({
         mutationFn: async () => {
