@@ -1,16 +1,19 @@
 import { PoolClient } from 'pg';
 import { CreateApplicationInput, UpdateApplicationInput, ApplicationDto } from '../validators/applications';
 
-export async function insertApplication(client: PoolClient, data: CreateApplicationInput & { assigned_agent_id: string }): Promise<ApplicationDto> {
+export async function insertApplication(client: PoolClient, data: CreateApplicationInput & { assigned_agent_id: string, annual_premium: number, existing_annual_premium?: number }): Promise<ApplicationDto> {
     const { rows } = await client.query(
         `INSERT INTO applications 
-         (client_id, agent_id, carrier_id, product_type, annual_premium, payment_timing, scheduled_draft_date, submission_date, state_written, referred_to_underwriting, referred_to_underwriting_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, CASE WHEN $10 = true THEN NOW() ELSE NULL END) 
+         (client_id, agent_id, carrier_id, product_type, face_amount, monthly_premium, annual_premium, payment_timing, scheduled_draft_date, submission_date, state_written, referred_to_underwriting, referred_to_underwriting_at, existing_carrier_name, existing_face_amount, existing_monthly_premium, existing_annual_premium, lead_source)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, CASE WHEN $12 = true THEN NOW() ELSE NULL END, $13, $14, $15, $16, $17) 
          RETURNING *;`,
         [
-          data.client_id, data.assigned_agent_id, data.carrier_id, data.product_type, data.annual_premium, data.payment_timing, 
+          data.client_id, data.assigned_agent_id, data.carrier_id, data.product_type, 
+          data.face_amount || null, data.monthly_premium, data.annual_premium, data.payment_timing, 
           data.scheduled_draft_date || null, data.submission_date || null, data.state_written || null,
-          data.referred_to_underwriting || false
+          data.referred_to_underwriting || false,
+          data.existing_carrier_name || null, data.existing_face_amount || null, data.existing_monthly_premium || null, data.existing_annual_premium || null,
+          data.lead_source || null
         ]
     );
     return rows[0] as ApplicationDto;
@@ -48,4 +51,46 @@ export async function updateApplication(client: PoolClient, id: string, data: Up
 export async function getApplicationById(client: PoolClient, id: string): Promise<ApplicationDto | null> {
     const { rows } = await client.query(`SELECT * FROM applications WHERE id = $1`, [id]);
     return (rows[0] as ApplicationDto) || null;
+}
+
+export async function fetchApplicationsList(client: PoolClient, user: { id: string, role: string }, filters: any) {
+    const vals: any[] = [];
+    let idx = 1;
+    let whereClauses: string[] = [];
+
+    // Enforce basic RLS
+    if (user.role === 'AGENT') {
+        whereClauses.push(`agent_id = $${idx++}`);
+        vals.push(user.id);
+    } else if (filters.agentId) {
+        whereClauses.push(`agent_id = $${idx++}`);
+        vals.push(filters.agentId);
+    }
+
+    if (filters.status) {
+        whereClauses.push(`status = $${idx++}`);
+        vals.push(filters.status);
+    }
+    
+    // Explicit queue mapping logic for deep-linked Action Strips
+    if (filters.queue === 'underwriting') {
+        whereClauses.push(`referred_to_underwriting = true`);
+    } else if (filters.queue === 'postdated') {
+        whereClauses.push(`payment_timing = 'POST_DATED'`);
+    }
+
+    const whereString = whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '';
+    const offset = (filters.page - 1) * filters.pageSize;
+    
+    const { rows } = await client.query(
+        `SELECT * FROM applications ${whereString} ORDER BY created_at DESC LIMIT $${idx++} OFFSET $${idx++}`, 
+        [...vals, filters.pageSize, offset]
+    );
+
+    const { rows: countRows } = await client.query(
+        `SELECT COUNT(*)::int as total FROM applications ${whereString}`, 
+        vals
+    );
+
+    return { items: rows, total: countRows[0].total };
 }

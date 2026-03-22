@@ -9,7 +9,7 @@ export function LoadingSpinner({ className = '', size = 'md' }: { className?: st
         xl: 'h-16 w-16'
     };
     return (
-        <div className={`flex items-center justify-center ${className}`}>
+        <div className={`flex items-center justify-center ${className}`} data-testid="loading-spinner">
             <Loader2 className={`animate-spin text-blue-600 ${sizeMap[size]}`} />
         </div>
     );
@@ -17,7 +17,7 @@ export function LoadingSpinner({ className = '', size = 'md' }: { className?: st
 
 export function FullPageLoader() {
     return (
-        <div className="fixed inset-0 flex items-center justify-center bg-white/50 backdrop-blur-sm z-50">
+        <div className="fixed inset-0 flex items-center justify-center bg-white/50 backdrop-blur-sm z-50" data-testid="full-page-loader">
             <LoadingSpinner size="lg" />
         </div>
     );

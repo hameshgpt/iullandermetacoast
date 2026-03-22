@@ -28,7 +28,11 @@ export async function createPolicyService(user: AppUser, payload: CreatePolicyIn
             encrypted_policy_number: encryptedPolicyNumber,
             agent_id: application.agent_id,
             client_id: application.client_id,
-            carrier_id: application.carrier_id
+            carrier_id: application.carrier_id,
+            product_type: application.product_type,
+            face_amount: application.face_amount ? Number(application.face_amount) : null,
+            monthly_premium: Number(application.monthly_premium),
+            annual_premium: Number(application.annual_premium)
         };
         
         const record = await insertPolicy(client, repoPayload);

@@ -1,25 +1,40 @@
 'use client';
 
 import * as React from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 import { queryKeys } from '@/lib/query-keys';
 import { EntityHeader } from '@/components/ui/entity-header';
 import { DataTable, ColumnDef } from '@/components/ui/data-table';
 import { PaginationFooter } from '@/components/ui/pagination-footer';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { SidePanel } from '@/components/ui/side-panel';
 import { UploadForm } from '@/components/carrier-imports/upload-form';
 import { Plus } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
+import { Badge } from '@/components/ui/badge';
 
 export default function ImportsListPage() {
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const initialStatus = searchParams.get('status') || '';
     const [page, setPage] = React.useState(1);
     const [pageSize] = React.useState(20);
+    const [statusFilter, setStatusFilter] = React.useState(initialStatus);
     const [isCreateOpen, setIsCreateOpen] = React.useState(false);
 
-    const queryFilters = { page, pageSize };
+    React.useEffect(() => {
+        const queryParams = new URLSearchParams();
+        if (statusFilter) queryParams.set('status', statusFilter);
+        router.replace(`/carrier-imports?${queryParams.toString()}`, { scroll: false });
+    }, [statusFilter, router]);
+
+    const queryFilters = {
+        page,
+        pageSize,
+        ...(statusFilter ? { status: statusFilter } : {})
+    };
 
     const { data: response, isLoading, isError, error } = useQuery({
         queryKey: queryKeys.carrierImports.list(queryFilters),
@@ -33,14 +48,14 @@ export default function ImportsListPage() {
         { header: 'Job ID', cell: (r) => <span className="font-mono text-xs text-slate-500">{r.id.split('-')[0]}</span> },
         { header: 'Carrier', accessorKey: 'carrier', className: 'text-slate-900 font-semibold' },
         { header: 'Status', cell: (r) => (
-            <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                r.status === 'COMPLETED' ? 'bg-emerald-100 text-emerald-800' :
-                r.status === 'FAILED' ? 'bg-red-100 text-red-800' :
-                r.status === 'PROCESSING' ? 'bg-blue-100 text-blue-800' :
-                'bg-amber-100 text-amber-800'
-            }`}>
+            <Badge variant={
+                r.status === 'COMPLETED' ? 'active' :
+                r.status === 'FAILED' ? 'issue' :
+                r.status === 'PROCESSING' ? 'info' :
+                'pending'
+            }>
                 {r.status}
-            </span>
+            </Badge>
         )},
         { header: 'Rows Parsed', cell: (r) => <span className="font-mono">{r.rows_parsed}</span> },
         { header: 'Created', cell: (r) => <span className="text-slate-500 font-mono text-sm">{new Date(r.created_at).toLocaleString()}</span> }
@@ -59,7 +74,7 @@ export default function ImportsListPage() {
                 actions={
                     <button 
                         onClick={() => setIsCreateOpen(true)}
-                        className="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
+                        className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate"
                     >
                         <Plus className="mr-1.5 h-4 w-4" />
                         New Import Job
@@ -67,12 +82,32 @@ export default function ImportsListPage() {
                 }
             />
 
+            <FilterBar 
+                searchPlaceholder="Search statements..."
+                searchValue=""
+                onSearchChange={() => {}}
+                filters={[
+                    {
+                        label: 'Reconciliation Status',
+                        value: statusFilter,
+                        onChange: (val) => { setStatusFilter(val); setPage(1); },
+                        options: [
+                            { label: 'Pending Processing', value: 'PENDING' },
+                            { label: 'Processing', value: 'PROCESSING' },
+                            { label: 'Action Required', value: 'RECONCILIATION_REQUIRED' },
+                            { label: 'Cleared', value: 'CLEARED' },
+                            { label: 'Failed', value: 'FAILED' }
+                        ]
+                    }
+                ]}
+            />
+
             <DataTable 
                 data={jobs}
                 columns={columns}
                 isLoading={isLoading}
                 onRowClick={(row) => router.push(`/carrier-imports/${row.id}`)}
-                emptyTitle="No import jobs run yet."
+                emptyTitle="No import jobs found matching criteria."
             />
 
             <PaginationFooter 

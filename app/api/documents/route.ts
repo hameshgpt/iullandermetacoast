@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
         `;
 
         // 3. Strict explicitly triggered immutable logging smoothly naturally organically beautifully safely solidly 
-        await writeAuditLog(user.id, 'DOCUMENT_REGISTERED', entity_type, entity_id, null, {
+        await writeAuditLog(null, user.id, 'DOCUMENT_REGISTERED', entity_type, entity_id, null, {                       
             document_id: rows[0].id, s3_key, filename
         }, 'UI_AGENT');
 

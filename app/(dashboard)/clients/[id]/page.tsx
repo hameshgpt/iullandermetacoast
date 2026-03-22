@@ -12,9 +12,11 @@ import { DocumentsPanel } from '@/components/ui/documents-panel';
 import { ContactAttemptsPanel } from '@/components/ui/contact-attempts-panel';
 import { SidePanel } from '@/components/ui/side-panel';
 import { ClientForm } from '@/components/clients/client-form';
+import { PoliciesPanel } from '@/components/clients/policies-panel';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { ErrorState } from '@/components/ui/error-state';
-import { Pencil } from 'lucide-react';
+import { Pencil, FileText } from 'lucide-react';
+import Link from 'next/link';
 
 export default function ClientDetailPage({ params }: { params: { id: string } }) {
     const queryClient = useQueryClient();
@@ -45,13 +47,22 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                     </span>
                 }
                 actions={
-                    <button 
-                        onClick={() => setIsEditOpen(true)}
-                        className="inline-flex items-center justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 transition-colors"
-                    >
-                        <Pencil className="mr-1.5 h-4 w-4 text-slate-400" />
-                        Edit
-                    </button>
+                    <>
+                        <Link 
+                            href={`/applications/new?clientId=${clientId}`}
+                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate"
+                        >
+                            <FileText className="mr-1.5 h-4 w-4" />
+                            Create Application
+                        </Link>
+                        <button 
+                            onClick={() => setIsEditOpen(true)}
+                            className="inline-flex items-center justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 transition-colors"
+                        >
+                            <Pencil className="mr-1.5 h-4 w-4 text-slate-400" />
+                            Edit
+                        </button>
+                    </>
                 }
             />
 
@@ -68,6 +79,9 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                             <DetailField label="DOB" value={clientData.date_of_birth ? new Date(clientData.date_of_birth).toLocaleDateString() : <span className="text-slate-400 italic font-mono text-xs">ENCRYPTED/PENDING</span>} />
                         </div>
                     </DetailSection>
+
+                    {/* Policy Render Spine */}
+                    <PoliciesPanel clientId={clientData.id} />
 
                     {/* Operational Array Row */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

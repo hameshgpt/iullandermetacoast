@@ -16,6 +16,7 @@ import { LeadForm } from '@/components/leads/lead-form';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { ErrorState } from '@/components/ui/error-state';
 import { Pencil, ArrowRightCircle } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 export default function LeadDetailPage({ params }: { params: { id: string } }) {
     const queryClient = useQueryClient();
@@ -42,8 +43,12 @@ export default function LeadDetailPage({ params }: { params: { id: string } }) {
             })
         }),
         onSuccess: (res) => {
+            toast.success('Client created successfully.');
             queryClient.invalidateQueries({ queryKey: queryKeys.leads.detail(leadId) });
             router.push(`/clients/${res.data.id}`);
+        },
+        onError: (err: any) => {
+            toast.error(err.message || 'Failed to create client. Please try again.');
         }
     });
 

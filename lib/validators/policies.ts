@@ -3,16 +3,16 @@ import { paginationQuerySchema, dateRangeQuerySchema } from './shared';
 
 export const createPolicySchema = z.object({
   application_id: z.string().uuid(),
-  // Note: client_id, agent_id, and carrier_id are forcefully derived from Application_id by Service for consistency, no direct API input mapped per gold-standard
-  policy_number: z.string().min(1, 'Policy number required'), // Handled purely plaintext here, encrypted at Service boundary
+  policy_number: z.string().min(1, 'Policy number required'),
   effective_date: z.string().optional(),
-  status: z.enum(['IN_FORCE', 'CANCELLED', 'LAPSED']).default('IN_FORCE')
+  placed_date: z.string().optional(),
+  status: z.enum(['IN_FORCE', 'CANCELLED', 'LAPSED', 'DECLINED', 'CHARGEBACK', 'PENDING']).default('IN_FORCE')
 });
 
 export const updatePolicySchema = z.object({
-  // Policy number is typically immutable once bound to applications unless Admin override, skipping from standard patch
   effective_date: z.string().optional(),
-  status: z.enum(['IN_FORCE', 'CANCELLED', 'LAPSED']).optional()
+  placed_date: z.string().optional(),
+  status: z.enum(['IN_FORCE', 'CANCELLED', 'LAPSED', 'DECLINED', 'CHARGEBACK', 'PENDING']).optional()
 });
 
 export const policyListQuerySchema = paginationQuerySchema.merge(dateRangeQuerySchema).extend({
@@ -32,9 +32,13 @@ export type PolicyDto = {
   client_id: string;
   agent_id: string;
   carrier_id: string;
+  product_type: string;
+  face_amount: string | number;
+  monthly_premium: string | number;
+  annual_premium: string | number;
   status: string;
   effective_date: string | null;
+  placed_date: string | null;
   created_at: string;
   updated_at: string;
-  // encrypted_policy_number deliberately omitted from basic DTO read bounds matching DOB isolation
 };

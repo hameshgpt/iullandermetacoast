@@ -1,54 +1,117 @@
 import { PoolClient } from 'pg';
-import { DashboardQueryFilters, KpiSummaryDto, QueueSummaryDto } from '../validators/dashboards';
+import { DashboardQueryFilters, KpiSummaryDto, QueueSummaryDto, ConversionMetricsDto } from '../validators/dashboards';
 
 export async function fetchQueueSummary(client: PoolClient, agentId?: string): Promise<QueueSummaryDto> {
     const agentFilter = agentId ? `AND agent_id = $1` : ``;
     const params = agentId ? [agentId] : [];
 
-    const { rows: leadRows } = await client.query(`SELECT COUNT(*) FROM leads WHERE status = 'NEW' AND assigned_agent_id ${agentId ? '= $1' : 'IS NOT NULL'};`, params);
     const { rows: pdRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE scheduled_draft_date > NOW() ${agentFilter};`, params);
     const { rows: uwRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE referred_to_underwriting = true ${agentFilter};`, params);
-    const { rows: importRows } = await client.query(`SELECT COUNT(*) FROM carrier_imports WHERE status = 'RECONCILIATION_REQUIRED';`); // System global inherently
+    const { rows: importRows } = await client.query(`SELECT COUNT(*) FROM carrier_imports WHERE status IN ('RECONCILIATION_REQUIRED', 'FAILED');`);
 
     return {
-        pending_leads: parseInt(leadRows[0].count, 10),
         post_dated_applications: parseInt(pdRows[0].count, 10),
         underwriting_referrals: parseInt(uwRows[0].count, 10),
         reconciliation_imports: parseInt(importRows[0].count, 10)
     };
 }
 
-// KPI Core Aggregator: Maps Written/Placed dynamically over parameters.
-export async function fetchKpiSummary(client: PoolClient, filters: DashboardQueryFilters, scopedAgentId?: string): Promise<KpiSummaryDto> {
+export async function fetchRecentApplications(client: PoolClient, scopedAgentId?: string) {
+    const params = scopedAgentId ? [scopedAgentId] : [];
+    const filter = scopedAgentId ? `WHERE a.agent_id = $1` : ``;
+    const { rows } = await client.query(`
+        SELECT a.id, c.first_name, c.last_name, a.annual_premium, a.status, a.created_at, a.product_type 
+        FROM applications a 
+        JOIN clients c ON a.client_id = c.id
+        ${filter} 
+        ORDER BY a.created_at DESC LIMIT 5;
+    `, params);
+    return rows;
+}
+
+export async function fetchProductionMetrics(client: PoolClient, filters: DashboardQueryFilters, scopedAgentId?: string) {
     const paramArgs: any[] = [];
-    let clause = `WHERE 1=1 `;
     let pIdx = 1;
+    let agentFilter = '';
+    
+    if (scopedAgentId) { 
+        agentFilter = `AND agent_id = $${pIdx++} `; 
+        paramArgs.push(scopedAgentId); 
+    }
 
-    if (scopedAgentId) { clause += `AND agent_id = $${pIdx++} `; paramArgs.push(scopedAgentId); }
-    if (filters.dateFrom) { clause += `AND created_at >= $${pIdx++} `; paramArgs.push(filters.dateFrom); }
-    if (filters.dateTo) { clause += `AND created_at < $${pIdx++} `; paramArgs.push(filters.dateTo); }
+    let dateProps: { from?: number; to?: number } = {};
+    if (filters.dateFrom) { dateProps.from = pIdx++; paramArgs.push(filters.dateFrom); }
+    if (filters.dateTo) { dateProps.to = pIdx++; paramArgs.push(filters.dateTo); }
 
-    const { rows: leadRows } = await client.query(`SELECT COUNT(*) FROM leads ${clause.replace('agent_id', 'assigned_agent_id')};`, paramArgs);
-    const { rows: appRows } = await client.query(`SELECT COUNT(*), COALESCE(SUM(annual_premium), 0) AS total_premium FROM applications ${clause};`, paramArgs);
-    const { rows: placedRows } = await client.query(`SELECT COALESCE(SUM(a.annual_premium), 0) AS total_placed FROM policies p JOIN applications a ON p.application_id = a.id WHERE p.status = 'IN_FORCE' ${clause.replace('created_at', 'p.created_at').replace('agent_id', 'p.agent_id')};`, paramArgs);
-    const { rows: policyRows } = await client.query(`SELECT COALESCE(SUM(c.paid_commission), 0) AS paid_comm FROM policy_commissions c JOIN policies p ON c.policy_id = p.id ${clause.replace('created_at', 'p.created_at').replace('agent_id', 'p.agent_id')};`, paramArgs);
+    const getDateFilter = (column: string) => {
+        let f = '';
+        if (dateProps.from) f += `AND ${column} >= $${dateProps.from} `;
+        if (dateProps.to) f += `AND ${column} < $${dateProps.to} `;
+        return f;
+    };
+
+    const asignedAgentFilter = agentFilter.replace('agent_id', 'assigned_agent_id');
+    const policyAgentFilter = agentFilter.replace('agent_id', 'p.agent_id');
+
+    // Leads (For Conversion Logic)
+    const { rows: leads } = await client.query(`SELECT COUNT(*) FROM leads WHERE 1=1 ${asignedAgentFilter} ${getDateFilter('created_at')};`, paramArgs);
+    
+    // Written Production
+    const { rows: written } = await client.query(`SELECT COUNT(*) as apps_count, COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')};`, paramArgs);
+
+    // Placed Production
+    const { rows: placed } = await client.query(`SELECT COUNT(*) as policy_count, COALESCE(SUM(p.annual_premium), 0) as premium FROM policies p WHERE p.status = 'IN_FORCE' ${policyAgentFilter} ${getDateFilter('p.effective_date')};`, paramArgs);
+
+    // PIF (Policies In Force) strictly non-date bound active ledger count
+    const pifParams = scopedAgentId ? [scopedAgentId] : [];
+    const pifAgentFilter = scopedAgentId ? `AND p.agent_id = $1` : ``;
+    const { rows: pif } = await client.query(`SELECT COUNT(*) as pif_count FROM policies p WHERE p.status = 'IN_FORCE' ${pifAgentFilter};`, pifParams);
+
+    // Paid Commissions
+    const { rows: comms } = await client.query(`SELECT COALESCE(SUM(c.paid_commission), 0) as paid FROM policy_commissions c JOIN policies p ON c.policy_id = p.id WHERE c.commission_status = 'PAID' ${policyAgentFilter} ${getDateFilter('c.carrier_statement_date')};`, paramArgs);
 
     return {
-        total_leads: parseInt(leadRows[0].count, 10),
-        total_applications: parseInt(appRows[0].count, 10),
-        total_written_premium: parseFloat(appRows[0].total_premium),
-        total_placed_premium: parseFloat(placedRows[0].total_placed),
-        total_paid_commission: parseFloat(policyRows[0].paid_comm)
+        leads_count: parseInt(leads[0].count, 10),
+        written_deal_count: parseInt(written[0].apps_count, 10),
+        written_premium: parseFloat(written[0].premium),
+        placed_deal_count: parseInt(placed[0].policy_count, 10),
+        placed_premium: parseFloat(placed[0].premium),
+        paid_commission: parseFloat(comms[0].paid),
+        policies_in_force: parseInt(pif[0].pif_count, 10)
     };
 }
 
-// Groupings
 export async function fetchPremiumByCarrier(client: PoolClient, filters: DashboardQueryFilters, scopedAgentId?: string): Promise<Record<string, number>> {
-     const { rows } = await client.query(`SELECT carrier_id, SUM(annual_premium) as total FROM applications GROUP BY carrier_id;`);
+     const paramArgs: any[] = [];
+     let clause = `WHERE 1=1 `;
+     let pIdx = 1;
+     if (scopedAgentId) { clause += `AND agent_id = $${pIdx++} `; paramArgs.push(scopedAgentId); }
+     if (filters.dateFrom) { clause += `AND submission_date >= $${pIdx++} `; paramArgs.push(filters.dateFrom); }
+     if (filters.dateTo) { clause += `AND submission_date < $${pIdx++} `; paramArgs.push(filters.dateTo); }
+
+     const { rows } = await client.query(`SELECT carrier_id, SUM(annual_premium) as total FROM applications ${clause} GROUP BY carrier_id;`, paramArgs);
      return rows.reduce((acc, row) => ({ ...acc, [row.carrier_id]: parseFloat(row.total) }), {});
 }
 
-export async function fetchPremiumByAgent(client: PoolClient): Promise<Record<string, number>> {
-     const { rows } = await client.query(`SELECT agent_id, SUM(annual_premium) as total FROM applications GROUP BY agent_id;`);
-     return rows.reduce((acc, row) => ({ ...acc, [row.agent_id]: parseFloat(row.total) }), {});
+export async function fetchPremiumByAgent(client: PoolClient, filters: DashboardQueryFilters) {
+     const paramArgs: any[] = [];
+     let clause = `WHERE 1=1 `;
+     let pIdx = 1;
+     if (filters.dateFrom) { clause += `AND a.submission_date >= $${pIdx++} `; paramArgs.push(filters.dateFrom); }
+     if (filters.dateTo) { clause += `AND a.submission_date < $${pIdx++} `; paramArgs.push(filters.dateTo); }
+
+     const { rows } = await client.query(`
+        SELECT a.agent_id, u.first_name, u.last_name, SUM(a.annual_premium) as total 
+        FROM applications a
+        JOIN users u ON a.agent_id = u.id
+        ${clause} 
+        GROUP BY a.agent_id, u.first_name, u.last_name
+        ORDER BY total DESC;
+     `, paramArgs);
+     
+     return rows.map(r => ({
+         agent_id: r.agent_id,
+         agent_name: `${r.first_name} ${r.last_name}`,
+         total: parseFloat(r.total)
+     }));
 }

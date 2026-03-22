@@ -4,8 +4,8 @@ const crypto = require('crypto');
 const bcrypt = require('bcrypt');
 
 const client = new Client({
-  connectionString: 'postgresql://localhost:5432/mcf_crm_test',
-  ssl: false
+  connectionString: process.env.POSTGRES_URL_NO_SSL || process.env.POSTGRES_URL || 'postgresql://localhost:5432/mcf_crm_test',
+  ssl: (process.env.POSTGRES_URL || '').includes('localhost') ? false : process.env.POSTGRES_URL ? true : false
 });
 
 async function run() {

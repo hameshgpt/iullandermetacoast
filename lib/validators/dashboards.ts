@@ -9,24 +9,82 @@ export const dashboardQuerySchema = dateRangeQuerySchema.extend({
 export type DashboardQueryFilters = z.infer<typeof dashboardQuerySchema>;
 
 export type KpiSummaryDto = {
-  total_leads: number;
-  total_applications: number;
-  total_written_premium: number;
-  total_placed_premium: number; // In-force
-  total_paid_commission: number;
+  written_deal_count: number;
+  written_premium: number;
+  placed_deal_count: number;
+  placed_premium: number; 
+  paid_commission: number;
+  policies_in_force: number;
 };
 
 export type QueueSummaryDto = {
-  pending_leads: number;
   post_dated_applications: number;
   underwriting_referrals: number;
   reconciliation_imports: number;
 };
 
+export type ConversionMetricsDto = {
+  leads_to_apps_ratio: number;
+  apps_to_policies_ratio: number;
+};
+
+export type AgentPremiumDto = {
+  agent_id: string;
+  agent_name: string;
+  total: number;
+};
+
+export type AgentPerformanceScoreDto = {
+    agent_id: string;
+    agent_name: string;
+    placed_premium: number;
+    written_deals: number;
+    placed_deals: number;
+    conversion_rate: number;
+    active_days: number;
+    quality_score: number;
+};
+
+export type PersistencyMetricsDto = {
+    total_placed_policies: number;
+    total_placed_premium: number;
+    active_policies: number;
+    active_premium: number;
+    lapsed_cancelled_count: number;
+    persistency_rate: number;
+    premium_retention: number;
+};
+
+export type AdminMetricsDto = {
+  roster: {
+    active_agents: number;
+    inactive_agents: number;
+    managers: number;
+    recruiters: number;
+    ops_users: number;
+    new_agents_mtd: number;
+    users_list: any[];
+  };
+  recruiting: {
+    total_applicants: number;
+    contacted: number;
+    qualified: number;
+    hired: number;
+    awaiting_licensing: number;
+    contracted: number;
+    active: number;
+    total_contacted_plus_beyond: number;
+  };
+};
+
 export type DashboardResponseDto = {
   kpi_summary: KpiSummaryDto;
   queue_summary: QueueSummaryDto;
+  conversion_metrics: ConversionMetricsDto;
   premium_by_carrier: Record<string, number>;
-  premium_by_agent: Record<string, number>;
-  recent_production: any[];
+  premium_by_agent: AgentPremiumDto[];
+  recent_applications: any[];
+  performance_rankings?: AgentPerformanceScoreDto[];
+  persistency?: PersistencyMetricsDto;
+  admin_metrics?: AdminMetricsDto;
 };

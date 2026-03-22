@@ -13,7 +13,7 @@ interface EntityHeaderProps {
 
 export function EntityHeader({ title, subtitle, badge, backHref, backLabel = 'Back', actions }: EntityHeaderProps) {
     return (
-        <div className="mb-6 space-y-4">
+        <div className="mb-6 space-y-4" data-testid="entity-header">
             {backHref && (
                 <Link 
                     href={backHref}
@@ -26,7 +26,7 @@ export function EntityHeader({ title, subtitle, badge, backHref, backLabel = 'Ba
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div>
                     <div className="flex items-center gap-3">
-                        <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
+                        <h1 className="text-2xl font-bold tracking-tight text-slate-900" data-testid="entity-header-title">{title}</h1>
                         {badge && <div>{badge}</div>}
                     </div>
                     {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}

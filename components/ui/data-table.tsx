@@ -15,7 +15,9 @@ interface DataTableProps<T> {
   isLoading?: boolean;
   emptyTitle?: string;
   emptyDesc?: string;
+  emptyAction?: React.ReactNode;
   onRowClick?: (row: T) => void;
+  rowClassName?: (row: T) => string;
 }
 
 export function DataTable<T extends { id?: string | number }>({
@@ -24,19 +26,34 @@ export function DataTable<T extends { id?: string | number }>({
   isLoading,
   emptyTitle = 'No data available',
   emptyDesc,
-  onRowClick
+  emptyAction,
+  onRowClick,
+  rowClassName
 }: DataTableProps<T>) {
 
   if (isLoading) {
     return (
-      <div className="w-full h-64 border rounded-md bg-white flex items-center justify-center">
-        <LoadingSpinner />
+      <div className="w-full border border-gray-200 rounded-md bg-white shadow-sm overflow-hidden">
+        <div className="bg-gray-50/75 border-b border-gray-200 h-12 w-full flex data-table-skeleton-header">
+           {columns.map((_, i) => <div key={i} className="flex-1 px-4 py-3"><div className="h-4 bg-slate-200 rounded w-1/3" /></div>)}
+        </div>
+        <div className="divide-y divide-gray-100">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="flex items-center w-full">
+              {columns.map((_, cIdx) => (
+                <div key={cIdx} className="flex-1 px-4 py-4">
+                  <div className={`h-4 bg-slate-100 rounded animate-pulse ${cIdx === 0 ? 'w-16' : cIdx === 1 ? 'w-3/4' : 'w-1/2'}`} />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
 
   if (!data?.length) {
-    return <EmptyState title={emptyTitle} description={emptyDesc} />;
+    return <EmptyState title={emptyTitle} description={emptyDesc} action={emptyAction} />;
   }
 
   return (
@@ -59,7 +76,7 @@ export function DataTable<T extends { id?: string | number }>({
                 <tr 
                   key={rowId} 
                   onClick={() => onRowClick && onRowClick(row)}
-                  className={`transition-colors hover:bg-slate-50 ${onRowClick ? 'cursor-pointer' : ''}`}
+                  className={`transition-colors hover:bg-slate-50 ${onRowClick ? 'cursor-pointer' : ''} ${rowClassName ? rowClassName(row) : ''}`}
                 >
                   {columns.map((col, cIdx) => (
                     <td key={cIdx} className={`px-4 py-3 align-middle ${col.className || ''}`}>

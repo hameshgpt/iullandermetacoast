@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
 import { permissions, requireCapability } from '@/lib/auth/require-role';
-import { createApplicationSchema } from '@/lib/validators/applications';
-import { createApplicationService } from '@/lib/services/applications.service';
+import { createApplicationSchema, applicationListFiltersSchema } from '@/lib/validators/applications';
+import { createApplicationService, listApplicationsService } from '@/lib/services/applications.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
 export async function POST(req: NextRequest) {
@@ -33,4 +33,33 @@ export async function POST(req: NextRequest) {
         }, { status: e.status || 500 });
     }
 }
-// Note: GET handlers mirror Leads completely via standard filtering...
+
+export async function GET(req: NextRequest) {
+    try {
+        const user = await requireUser();
+        
+        // Agent, Manager, Ops, Admin
+        const { searchParams } = new URL(req.url);
+        const parseResult = applicationListFiltersSchema.safeParse(Object.fromEntries(searchParams));
+        
+        if (!parseResult.success) {
+            return NextResponse.json<ApiError>({ 
+                ok: false, 
+                error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Invalid filters', details: parseResult.error.flatten() } 
+            }, { status: 400 });
+        }
+
+        const data = await listApplicationsService(user, parseResult.data);
+        return NextResponse.json<ApiSuccess<typeof data.items>>({
+            ok: true,
+            data: data.items,
+            meta: { page: parseResult.data.page, pageSize: parseResult.data.pageSize, total: data.total }
+        });
+
+    } catch (e: any) {
+        return NextResponse.json<ApiError>({ 
+            ok: false, 
+            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } 
+        }, { status: e.status || 500 });
+    }
+}

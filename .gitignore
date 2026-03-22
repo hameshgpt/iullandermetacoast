@@ -31,3 +31,23 @@ yarn-error.log*
 
 venv/
 .vercel
+
+# proof & debug artifacts
+*.pdf
+*.zip
+MCF_*.html
+MCF_*.md
+go-live-screenshots/
+go-live-proof-manifest.json
+proof-screenshots*/
+proof-package*/
+proof_package/
+proof-manifest.json
+audit-videos/
+debug-*.png
+Phase19-Dashboards/
+MCF_Role_Dashboards/
+
+# env variants
+.env.preview
+.env.production

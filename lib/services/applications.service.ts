@@ -1,13 +1,15 @@
 import { withDbSessionContext, AppUser } from '../db/with-db-session';
-import { CreateApplicationInput, UpdateApplicationInput, ApplicationDto } from '../validators/applications';
-import { insertApplication, getApplicationById, updateApplication } from '../repositories/applications.repo';
+import { CreateApplicationInput, UpdateApplicationInput, ApplicationDto, ApplicationListFilters } from '../validators/applications';
+import { insertApplication, getApplicationById, updateApplication, fetchApplicationsList } from '../repositories/applications.repo';
 import { hasOpenUnderwritingTask, createSystemTask, cancelUnderwritingTasks } from '../repositories/tasks.repo';
 import { writeActivity } from '../activities/write-activity';
 import { writeAuditLog } from '../audit/write-audit-log';
+import { checkAndUnlockAchievements } from './achievements.service';
+import { checkAndUnlockRecords } from './records.service';
 import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
 
 export async function createApplicationService(user: AppUser, payload: CreateApplicationInput & { requested_agent_id?: string }): Promise<ApplicationDto> {
-    return await withDbSessionContext(user, async (client) => {
+    const result = await withDbSessionContext(user, async (client) => {
         
         // Strict Agent Ownership Rules
         let assignedAgentId = user.id; // AGENT default
@@ -19,7 +21,16 @@ export async function createApplicationService(user: AppUser, payload: CreateApp
              }
         }
 
-        const repoPayload = { ...payload, assigned_agent_id: assignedAgentId };
+        // Strict Computational Overrides enforcing Monthly -> Annual bounds natively
+        const annualPremium = payload.monthly_premium * 12;
+        const existingAnnualPremium = payload.existing_monthly_premium ? (payload.existing_monthly_premium * 12) : undefined;
+
+        const repoPayload = { 
+            ...payload, 
+            assigned_agent_id: assignedAgentId,
+            annual_premium: annualPremium,
+            existing_annual_premium: existingAnnualPremium
+        };
         const appRecord = await insertApplication(client, repoPayload);
 
         await writeAuditLog(client, user.id, 'APPLICATION_CREATED', 'APPLICATION', appRecord.id, null, appRecord, 'UI_AGENT');
@@ -31,10 +42,16 @@ export async function createApplicationService(user: AppUser, payload: CreateApp
 
         return appRecord;
     });
+
+    // Asynchronously trigger achievement calculations safely decoupling from core HTTP latency
+    checkAndUnlockAchievements(result.agent_id).catch(e => console.error('Achievement evaluation failed:', e));
+    checkAndUnlockRecords(result.agent_id).catch(e => console.error('Records evaluation failed:', e));
+
+    return result;
 }
 
 export async function updateApplicationService(user: AppUser, id: string, payload: UpdateApplicationInput): Promise<ApplicationDto> {
-    return await withDbSessionContext(user, async (client) => {
+    const result = await withDbSessionContext(user, async (client) => {
         const existingApp = await getApplicationById(client, id);
         if (!existingApp) throw new ApiErrorResponse('Application not found', AppErrorCodes.NOT_FOUND, 404);
 
@@ -55,6 +72,12 @@ export async function updateApplicationService(user: AppUser, id: string, payloa
 
         return updatedApp;
     });
+
+    // Asynchronously trigger achievement calculations 
+    checkAndUnlockAchievements(result.agent_id).catch(e => console.error('Achievement evaluation failed:', e));
+    checkAndUnlockRecords(result.agent_id).catch(e => console.error('Records evaluation failed:', e));
+
+    return result;
 }
 
 async function enforceUnderwritingReferralRule(client: any, user: AppUser, appRecord: ApplicationDto) {
@@ -78,4 +101,11 @@ async function enforceUnderwritingReferralRule(client: any, user: AppUser, appRe
         await writeAuditLog(client, user.id, 'TASK_CREATED_AUTOMATICALLY', 'TASK', createdTask.id, null, createdTask, 'SYSTEM_AUTOMATION');
         await writeActivity(client, user.id, 'APPLICATION', appRecord.id, 'REFERRED_TO_UNDERWRITING', 'Application submitted to carrier underwriting logic.', { taskId: createdTask.id });
     }
+}
+
+export async function listApplicationsService(user: AppUser, filters: ApplicationListFilters) {
+   return await withDbSessionContext(user, async (client) => {
+        // RLS natively applied globally in the repo via AppUser, just pass it through
+        return await fetchApplicationsList(client, user, filters);
+   });
 }

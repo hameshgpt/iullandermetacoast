@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 import { queryKeys } from '@/lib/query-keys';
@@ -9,13 +10,15 @@ import { DataTable, ColumnDef } from '@/components/ui/data-table';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { ErrorState } from '@/components/ui/error-state';
 import { Trophy, Medal } from 'lucide-react';
+import { useUser } from '@/hooks/use-user';
 
 export default function LeaderboardsPage() {
+    const { data: user } = useUser();
     const [dateRange, setDateRange] = React.useState('mtd');
 
     const { data: boardModel, isLoading, isError, error } = useQuery({
-        queryKey: queryKeys.leaderboard.global(dateRange, 'premium'),
-        queryFn: () => apiClient<any>(`/api/leaderboard?dateRange=${dateRange}&metric=premium`),
+        queryKey: queryKeys.leaderboards.rankings({ dateRange, metric: 'premium' }),
+        queryFn: () => apiClient<any>(`/api/leaderboards?dateRange=${dateRange}&metric=premium`),
     });
 
     const columns: ColumnDef<any>[] = [
@@ -33,12 +36,15 @@ export default function LeaderboardsPage() {
         { 
             header: 'Agent Name', 
             cell: (r) => (
-                <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-blue-700 to-indigo-500 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                <Link href={`/applications?agentId=${r.agent_id}`} className="flex items-center gap-3 hover:bg-slate-50 p-1.5 rounded-lg transition-colors group">
+                    <div className={`h-8 w-8 rounded-full ${r.agent_id === user?.id ? 'bg-gradient-to-tr from-emerald-600 to-teal-400 ring-2 ring-emerald-300' : 'bg-gradient-to-tr from-blue-700 to-indigo-500'} text-white flex items-center justify-center font-bold text-xs shadow-sm group-hover:shadow-md transition-shadow`}>
                         {r.agent_name.split(' ').map((n: string) => n[0]).join('')}
                     </div>
-                    <span className="font-semibold text-slate-900">{r.agent_name}</span>
-                </div>
+                    <span className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
+                        {r.agent_name}
+                        {r.agent_id === user?.id && <span className="ml-2 text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">YOU</span>}
+                    </span>
+                </Link>
             )
         },
         { 
@@ -64,7 +70,7 @@ export default function LeaderboardsPage() {
                         <span>Agency Leaderboard</span>
                     </div>
                 }
-                subtitle="Competitive stack ranking tracking Placed Premium limits globally."
+                subtitle="Competitive stack ranking by Placed Premium."
                 actions={
                     <select 
                         value={dateRange}
@@ -85,11 +91,12 @@ export default function LeaderboardsPage() {
                     columns={columns}
                     isLoading={isLoading}
                     emptyTitle="No production metrics logged for this period."
+                    rowClassName={(r: any) => r.agent_id === user?.id ? 'bg-emerald-50/60 border-l-4 border-l-emerald-500' : ''}
                 />
             </div>
             
             <div className="mt-8">
-                <p className="text-xs text-slate-400 text-center uppercase tracking-widest">Only active IN FORCE policies generate competitive scoreboard volume inherently logically cleanly intelligently dynamically accurately.</p>
+                <p className="text-xs text-slate-400 text-center uppercase tracking-widest">Ranking is based on Placed Premium (in-force annualized).</p>
             </div>
         </div>
     );

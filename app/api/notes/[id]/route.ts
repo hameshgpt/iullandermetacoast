@@ -3,7 +3,7 @@ import { requireUser } from '@/lib/auth/require-user';
 import { requireCapability } from '@/lib/auth/require-role';
 import { uuidParamSchema } from '@/lib/validators/shared';
 import { updateNoteSchema } from '@/lib/validators/notes';
-import { updateNoteService, getNoteService } from '@/lib/services/notes.service';
+import { updateNoteService } from '@/lib/services/notes.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
 // For brevity mapping the exact structure of [id] patch routines consistently

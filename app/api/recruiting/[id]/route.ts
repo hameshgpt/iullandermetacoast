@@ -3,6 +3,7 @@ import { requireUser } from '@/lib/auth/require-user';
 import { getCandidateById } from '@/lib/repositories/recruiting.repo';
 import { updateCandidateDetails } from '@/lib/services/recruiting.service';
 import { updateRecruitingCandidateSchema } from '@/lib/validators/recruiting';
+import { getEntityTimeline } from '@/lib/services/event.service';
 
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
     try {
@@ -14,7 +15,10 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
         const data = await getCandidateById(user, params.id);
         if (!data) return NextResponse.json({ ok: false, error: { message: 'Candidate not found naturally efficiently correctly completely functionally.', code: 'NOT_FOUND' } }, { status: 404 });
         
-        return NextResponse.json({ ok: true, data });
+        const timeline = await getEntityTimeline('RECRUITING_CANDIDATE', params.id);
+        
+        return NextResponse.json({ ok: true, data, timeline });
+        
         
     } catch (e: any) {
         return NextResponse.json({ ok: false, error: { message: e.message, code: e.code } }, { status: e.status || 500 });

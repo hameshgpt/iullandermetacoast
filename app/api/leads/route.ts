@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
-import { permissions, requireCapability, ApiErrorResponse } from '@/lib/auth/require-role';
+import { permissions, requireCapability } from '@/lib/auth/require-role';
 import { createLeadSchema, leadListQuerySchema } from '@/lib/validators/leads';
 import { createLeadService, listLeadsService } from '@/lib/services/leads.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';

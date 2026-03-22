@@ -2,6 +2,8 @@
 
 import * as React from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { apiClient } from '@/lib/api-client';
 import { queryKeys } from '@/lib/query-keys';
 import { EntityHeader } from '@/components/ui/entity-header';
@@ -13,6 +15,7 @@ import { CommissionForm } from '@/components/commissions/commission-form';
 import { Plus } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
 import { hasCapability, useUser } from '@/hooks/use-user';
+import { Badge } from '@/components/ui/badge';
 
 export default function CommissionsListPage() {
     const { data: user } = useUser();
@@ -22,10 +25,14 @@ export default function CommissionsListPage() {
     const [statusFilter, setStatusFilter] = React.useState('');
     const [isCreateOpen, setIsCreateOpen] = React.useState(false);
 
+    const searchParams = useSearchParams();
+    const agentIdParam = searchParams.get('agentId') || undefined;
+
     const queryFilters = {
         page,
         pageSize,
-        ...(statusFilter ? { status: statusFilter } : {})
+        ...(statusFilter ? { status: statusFilter } : {}),
+        ...(agentIdParam ? { agentId: agentIdParam } : {})
     };
 
     const { data: response, isLoading, isError, error } = useQuery({
@@ -38,17 +45,18 @@ export default function CommissionsListPage() {
 
     const columns: ColumnDef<any>[] = [
         { header: 'Status', cell: (r) => (
-            <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                r.status === 'PAID' ? 'bg-emerald-100 text-emerald-800' :
-                r.status === 'REJECTED' ? 'bg-red-100 text-red-800' :
-                'bg-blue-100 text-blue-800'
-            }`}>
-                {r.status}
-            </span>
+            <Badge variant={
+                r.commission_status === 'PAID' ? 'active' :
+                r.commission_status === 'REJECTED' ? 'issue' :
+                'info'
+            }>
+                {r.commission_status}
+            </Badge>
         )},
         { header: 'Policy Ref', cell: (r) => <span className="font-mono text-xs uppercase text-slate-600 tracking-wider font-semibold">{r.policy_id.split('-')[0]}</span> },
-        { header: 'Amount', cell: (r) => <span className={`font-mono font-medium ${r.status === 'REJECTED' ? 'text-red-700' : 'text-slate-900'}`}>${Number(r.amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
-        { header: 'Statement Date', cell: (r) => <span className="text-slate-500 text-sm font-mono">{r.statement_date ? new Date(r.statement_date).toLocaleDateString() : '—'}</span> },
+        { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-blue-600 hover:underline">{r.agent_id.split('-')[0]}</Link> },
+        { header: 'Amount', cell: (r) => <span className={`font-mono font-medium ${r.commission_status === 'REJECTED' ? 'text-red-700' : 'text-slate-900'}`}>${Number(r.paid_commission || r.estimated_commission || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'Statement Date', cell: (r) => <span className="text-slate-500 text-sm font-mono">{r.carrier_statement_date ? new Date(r.carrier_statement_date).toLocaleDateString() : '—'}</span> },
         { header: 'Logged', cell: (r) => <span className="text-slate-400 text-xs font-mono">{new Date(r.created_at).toLocaleString()}</span> }
     ];
 
@@ -57,16 +65,29 @@ export default function CommissionsListPage() {
     const commissions = response?.data?.items || [];
     const meta = response?.meta || { page: 1, pageSize: 50, total: 0 };
 
+    // Summary card calculations — field names match policy_commissions DB columns
+    const now = new Date();
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    const paidMTD = commissions
+        .filter((c: any) => c.commission_status === 'PAID' && new Date(c.carrier_statement_date || c.created_at) >= monthStart)
+        .reduce((sum: number, c: any) => sum + Number(c.paid_commission || 0), 0);
+    const pendingTotal = commissions
+        .filter((c: any) => c.commission_status === 'PENDING' || c.commission_status === 'EXPECTED')
+        .reduce((sum: number, c: any) => sum + Number(c.paid_commission || c.estimated_commission || 0), 0);
+    const totalPaid = commissions
+        .filter((c: any) => c.commission_status === 'PAID')
+        .reduce((sum: number, c: any) => sum + Number(c.paid_commission || 0), 0);
+
     return (
         <div className="w-full">
             <EntityHeader 
                 title="Commissions Ledger" 
-                subtitle="Financial tracking mapping explicit Policy statements resolving reconciliation organically."
+                subtitle={user?.role === 'AGENT' ? 'Your personal commission tracking.' : 'Financial tracking and reconciliation.'}
                 actions={
                     isOps && (
                         <button 
                             onClick={() => setIsCreateOpen(true)}
-                            className="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
+                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate"
                         >
                             <Plus className="mr-1.5 h-4 w-4" />
                             Log Manual Statement
@@ -74,6 +95,22 @@ export default function CommissionsListPage() {
                     )
                 }
             />
+
+            {/* Summary Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 mt-6">
+                <div className="bg-white rounded-xl shadow-sm border border-emerald-200 p-5">
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Paid MTD</p>
+                    <p className="text-2xl font-black text-emerald-700">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+                </div>
+                <div className="bg-white rounded-xl shadow-sm border border-amber-200 p-5">
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Pending</p>
+                    <p className="text-2xl font-black text-amber-700">${pendingTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+                </div>
+                <div className="bg-white rounded-xl shadow-sm border border-blue-200 p-5">
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Total Paid</p>
+                    <p className="text-2xl font-black text-blue-700">${totalPaid.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+                </div>
+            </div>
 
             <FilterBar 
                 searchPlaceholder="Search via Policy ID... (Not implemented in backend)"

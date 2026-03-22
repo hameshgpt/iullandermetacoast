@@ -30,6 +30,25 @@ export const permissions = {
   },
   imports: {
     manage: ['ADMIN', 'OPS'],
+  },
+  tasks: {
+    readOwn: ['AGENT', 'MANAGER', 'ADMIN', 'OPS'],
+    create:  ['AGENT', 'MANAGER', 'ADMIN', 'OPS'],
+    update:  ['AGENT', 'MANAGER', 'ADMIN', 'OPS'],
+    assign:  ['MANAGER', 'ADMIN', 'OPS'],
+  },
+  notes: {
+    readOwn: ['AGENT', 'MANAGER', 'ADMIN', 'OPS'],
+    create:  ['AGENT', 'MANAGER', 'ADMIN', 'OPS'],
+    update:  ['AGENT', 'MANAGER', 'ADMIN', 'OPS'],
+  },
+  documents: {
+    readOwn: ['AGENT', 'MANAGER', 'ADMIN', 'OPS'],
+    create:  ['AGENT', 'MANAGER', 'ADMIN', 'OPS'],
+    update:  ['MANAGER', 'ADMIN', 'OPS'],
+  },
+  recruiting: {
+    manage: ['RECRUITER', 'ADMIN'],
   }
 } as const;
 

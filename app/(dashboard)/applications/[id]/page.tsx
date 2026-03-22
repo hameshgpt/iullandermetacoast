@@ -83,12 +83,53 @@ export default function ApplicationDetailPage({ params }: { params: { id: string
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-4">
                             <DetailField label="Product Type" value={application.product_type.replace('_', ' ')} />
                             <DetailField label="Face Amount" value={<span className="font-semibold text-slate-900">${Number(application.face_amount || 0).toLocaleString()}</span>} />
-                            <DetailField label="Prepared Premium" value={<span className="text-slate-700">${Number(application.premium_amount || 0).toLocaleString()}</span>} />
+                            <DetailField label="Premium Structure" value={
+                                <div className="flex flex-col space-y-0.5 mt-0.5">
+                                    <span className="font-bold text-emerald-700 leading-none">${Number(application.monthly_premium || 0).toLocaleString()}<span className="text-xs font-medium text-emerald-600/70 ml-0.5">/mo</span></span>
+                                    <span className="text-[11px] font-semibold text-slate-500 leading-none">${Number(application.annual_premium || 0).toLocaleString()}<span className="text-[9px] font-medium text-slate-400 ml-0.5">/yr</span></span>
+                                </div>
+                            } />
                             
                             <DetailField label="Submission Date" value={application.submitted_at ? new Date(application.submitted_at).toLocaleDateString() : <span className="text-slate-400 italic">Not Submitted</span>} />
                             <DetailField label="UW Trigger Date" value={application.referred_to_underwriting_at ? new Date(application.referred_to_underwriting_at).toLocaleString() : <span className="text-slate-400 italic">Never</span>} />
                         </div>
                     </DetailSection>
+
+                    {application.existing_carrier_name && (
+                        <div className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <div className="px-5 py-3 border-b border-slate-200 bg-white flex items-center justify-between">
+                                <h3 className="text-sm font-bold text-slate-900">Coverage Replacement Analysis</h3>
+                                <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded">Context Only</span>
+                            </div>
+                            <div className="p-5 grid grid-cols-2 gap-8 relative">
+                                <div className="absolute left-1/2 top-4 bottom-4 w-px bg-slate-200 -translate-x-1/2"></div>
+                                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[10px] font-bold text-slate-400 z-10 shadow-sm">VS</div>
+                                
+                                <div className="space-y-4 pr-2">
+                                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-2">Prior Coverage</div>
+                                    <DetailField label="Carrier" value={<span className="font-medium text-slate-700">{application.existing_carrier_name}</span>} />
+                                    <DetailField label="Face Amount" value={`$${Number(application.existing_face_amount || 0).toLocaleString()}`} />
+                                    <DetailField label="Premium Estimate" value={
+                                        <div className="flex flex-col space-y-0.5">
+                                            <span className="font-semibold text-slate-700">${Number(application.existing_monthly_premium || 0).toLocaleString()}<span className="text-xs font-normal text-slate-500 ml-0.5">/mo</span></span>
+                                            <span className="text-[10px] text-slate-400">${Number(application.existing_annual_premium || 0).toLocaleString()}/yr</span>
+                                        </div>
+                                    } />
+                                </div>
+                                <div className="space-y-4 pl-2">
+                                    <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 border-b border-slate-200 pb-2">Proposed Upgrade</div>
+                                    <DetailField label="Product" value={<span className="font-semibold text-emerald-700">{application.product_type.replace('_', ' ')}</span>} />
+                                    <DetailField label="Face Amount" value={<span className="font-semibold text-emerald-700">${Number(application.face_amount || 0).toLocaleString()}</span>} />
+                                    <DetailField label="Premium Structure" value={
+                                        <div className="flex flex-col space-y-0.5">
+                                            <span className="font-bold text-emerald-700">${Number(application.monthly_premium || 0).toLocaleString()}<span className="text-xs font-medium text-emerald-600/70 ml-0.5">/mo</span></span>
+                                            <span className="text-[10px] font-semibold text-slate-500">${Number(application.annual_premium || 0).toLocaleString()}/yr</span>
+                                        </div>
+                                    } />
+                                </div>
+                            </div>
+                        </div>
+                    )}
 
                     {/* Operational Array Row */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

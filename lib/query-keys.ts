@@ -44,6 +44,7 @@ export const queryKeys = {
     },
     commissions: {
         all: ['commissions'] as const,
+        list: (filters: any) => ['commissions', 'list', filters] as const,
         byPolicy: (policyId: string) => ['commissions', 'policy', policyId] as const,
     },
 

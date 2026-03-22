@@ -57,7 +57,7 @@ export async function processCarrierImportService(user: AppUser, id: string): Pr
 
         const simulatedTotal = 150;
         const simulatedMatched = 145; // Exact matching succeeded
-        const simulatedUnmatched = 5; // Requires manual ops workflow
+        let simulatedUnmatched = 5; // Requires manual ops workflow
 
         const finalStatus = simulatedUnmatched === 0 ? 'CLEARED' : 'RECONCILIATION_REQUIRED';
 

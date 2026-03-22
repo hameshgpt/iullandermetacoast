@@ -6,6 +6,7 @@ import { apiClient } from '@/lib/api-client';
 import { queryKeys } from '@/lib/query-keys';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { ErrorState } from '@/components/ui/error-state';
+import toast from 'react-hot-toast';
 
 interface ApplicationFormProps {
     initialData?: any;
@@ -20,11 +21,18 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
 
     const [formData, setFormData] = React.useState({
         client_id: initialData?.client_id || clientIdOverride || '',
-        product_type: initialData?.product_type || 'TERM_LIFE',
+        carrier_id: initialData?.carrier_id || '',
+        product_type: initialData?.product_type || 'TERM',
         face_amount: initialData?.face_amount || '',
-        premium_amount: initialData?.premium_amount || '',
+        monthly_premium: initialData?.monthly_premium || '',
         status: initialData?.status || 'STARTED',
+        payment_timing: initialData?.payment_timing || 'PAID_TODAY',
+        scheduled_draft_date: initialData?.scheduled_draft_date || '',
         referred_to_underwriting: initialData?.referred_to_underwriting || false,
+        
+        existing_carrier_name: initialData?.existing_carrier_name || '',
+        existing_face_amount: initialData?.existing_face_amount || '',
+        existing_monthly_premium: initialData?.existing_monthly_premium || '',
     });
 
     const mutation = useMutation({
@@ -35,7 +43,9 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
             const payload = {
                 ...data,
                 face_amount: data.face_amount ? Number(data.face_amount) : undefined,
-                premium_amount: data.premium_amount ? Number(data.premium_amount) : undefined,
+                monthly_premium: data.monthly_premium ? Number(data.monthly_premium) : undefined,
+                existing_face_amount: data.existing_face_amount ? Number(data.existing_face_amount) : undefined,
+                existing_monthly_premium: data.existing_monthly_premium ? Number(data.existing_monthly_premium) : undefined,
             };
             
             return apiClient<any>(endpoint, {
@@ -44,8 +54,12 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
             });
         },
         onSuccess: (res) => {
+            toast.success('Application created successfully.');
             queryClient.invalidateQueries({ queryKey: queryKeys.applications.all });
             if (onSuccess) onSuccess(res.data);
+        },
+        onError: (err: any) => {
+            toast.error(err.message || 'Failed to save application. Please try again.');
         }
     });
 
@@ -66,18 +80,11 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
             )}
             
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Client ID</label>
-                    <input
-                        type="text"
-                        name="client_id"
-                        required
-                        disabled={!!clientIdOverride || isEditing}
-                        value={formData.client_id}
-                        onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 disabled:bg-slate-50 disabled:text-slate-500 font-mono text-xs"
-                    />
-                </div>
+                {/* 
+                  * CLIENT ID input was explicitly removed per Phase 19 directive.
+                  * We rely strictly on the invisible context hydration (formData.client_id)
+                  * enforced by the parent page and validated by the backend.
+                  */}
                 <div>
                     <label className="block text-sm font-medium leading-6 text-slate-900">Product Type</label>
                     <select
@@ -87,11 +94,9 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                         onChange={handleChange}
                         className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
                     >
-                        <option value="TERM_LIFE">Term Life</option>
+                        <option value="TERM">Term Life</option>
                         <option value="WHOLE_LIFE">Whole Life</option>
                         <option value="IUL">Indexed Universal Life (IUL)</option>
-                        <option value="FIANNUITY">Fixed Indexed Annuity</option>
-                        <option value="MEDICARE_ADVANTAGE">Medicare Advantage</option>
                     </select>
                 </div>
                 <div>
@@ -122,18 +127,65 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                     />
                 </div>
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Prepared Premium ($)</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-900">Monthly Premium ($)</label>
                     <input
                         type="number"
-                        name="premium_amount"
+                        name="monthly_premium"
+                        required
                         min="0"
                         step="0.01"
-                        value={formData.premium_amount}
+                        value={formData.monthly_premium}
                         onChange={handleChange}
                         className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
                     />
                 </div>
-                
+            </div>
+
+            <div className="pt-6 border-t border-slate-200">
+                <h3 className="text-base font-semibold leading-6 text-slate-900">Existing Coverage (Optional)</h3>
+                <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500">Log prior coverage data to unlock Before/After comparisons isolating genuine agent upgrade effectiveness natively.</p>
+                <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-3">
+                    <div>
+                        <label className="block text-sm font-medium leading-6 text-slate-900">Prior Carrier</label>
+                        <input
+                            type="text"
+                            name="existing_carrier_name"
+                            value={formData.existing_carrier_name}
+                            onChange={handleChange}
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
+                            placeholder="e.g. Mutual of Omaha"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium leading-6 text-slate-900">Prior Face Amount ($)</label>
+                        <input
+                            type="number"
+                            name="existing_face_amount"
+                            min="0"
+                            step="0.01"
+                            value={formData.existing_face_amount}
+                            onChange={handleChange}
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
+                            placeholder="100000"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium leading-6 text-slate-900">Prior Monthly Premium ($)</label>
+                        <input
+                            type="number"
+                            name="existing_monthly_premium"
+                            min="0"
+                            step="0.01"
+                            value={formData.existing_monthly_premium}
+                            onChange={handleChange}
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
+                            placeholder="85.50"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <div className="space-y-4">
                 {isEditing && (
                     <div className="sm:col-span-2 pt-4 border-t border-slate-200">
                         <div className="flex items-center gap-3">

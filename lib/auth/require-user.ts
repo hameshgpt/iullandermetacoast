@@ -12,7 +12,7 @@ export async function requireUser(): Promise<AppUser> {
     
     // Hydrate live user explicitly enforcing suspensions and session_version parity natively
     const { rows } = await sql`
-        SELECT id, role, session_version, status, password_hash
+        SELECT id, role, session_version, status, password_hash, is_active
         FROM users 
         WHERE id = ${payload.sub} 
         LIMIT 1
@@ -24,8 +24,8 @@ export async function requireUser(): Promise<AppUser> {
         throw new ApiErrorResponse('Identity not found.', AppErrorCodes.UNAUTHORIZED, 401);
     }
     
-    if (user.status !== 'ACTIVE') {
-        throw new ApiErrorResponse('Account has been suspended.', AppErrorCodes.UNAUTHORIZED, 403);
+    if (user.status !== 'ACTIVE' || user.is_active === false) {
+        throw new ApiErrorResponse('Account has been suspended or disabled.', AppErrorCodes.UNAUTHORIZED, 403);
     }
     
     if (user.password_hash === null) {

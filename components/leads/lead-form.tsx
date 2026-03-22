@@ -23,7 +23,6 @@ export function LeadForm({ initialData, onSuccess, onCancel }: LeadFormProps) {
         last_name: initialData?.last_name || '',
         email: initialData?.email || '',
         phone: initialData?.phone || '',
-        state: initialData?.state || '',
         status: initialData?.status || 'NEW',
     });
 
@@ -98,18 +97,6 @@ export function LeadForm({ initialData, onSuccess, onCancel }: LeadFormProps) {
                         value={formData.phone}
                         onChange={handleChange}
                         className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
-                    />
-                </div>
-                <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">State Code</label>
-                    <input
-                        type="text"
-                        name="state"
-                        maxLength={2}
-                        placeholder="e.g. CA"
-                        value={formData.state}
-                        onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 uppercase"
                     />
                 </div>
                 <div>

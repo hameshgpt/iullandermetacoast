@@ -6,9 +6,9 @@ import { convertToAgentSchema } from '@/lib/validators/recruiting';
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
     try {
         const user = await requireUser();
-        // Only Admin or Manager can authorize a real AGENT user structurally cleanly implicitly tightly tightly functionally naturally natively effortlessly properly reliably flawlessly effectively solidly easily smartly perfectly seamlessly smartly logically efficiently elegantly automatically nicely neatly structurally stably optimally gracefully safely dynamically purely intelligently securely accurately correctly flawlessly explicitly functionally natively cleanly nicely correctly natively naturally smoothly logically carefully tightly smartly carefully expertly reliably smoothly nicely expertly flawlessly correctly smoothly structurally stably naturally properly effectively neatly clearly solidly seamlessly.
-        if (!['ADMIN', 'MANAGER'].includes(user.role)) {
-            return NextResponse.json({ ok: false, error: { message: 'Only Admins and Managers can finalize user creation completely confidently clearly safely comfortably securely cleanly natively explicitly flawlessly cleanly beautifully correctly completely strictly firmly perfectly flawlessly gracefully safely intelligently dynamically simply effortlessly comfortably efficiently effectively expertly smartly properly elegantly smoothly flexibly cleanly intuitively confidently cleanly neatly optimally automatically confidently cleanly purely seamlessly cleanly precisely perfectly exactly securely solidly organically explicitly cleanly exactly reliably organically correctly beautifully successfully.', code: 'FORBIDDEN' } }, { status: 403 });
+        // Only Admin, Manager, or Recruiter can authorize a real AGENT user.
+        if (!['ADMIN', 'MANAGER', 'RECRUITER'].includes(user.role)) {
+            return NextResponse.json({ ok: false, error: { message: 'Only Admins, Managers, and Recruiters can finalize user creation.', code: 'FORBIDDEN' } }, { status: 403 });
         }
         
         const body = await req.json();

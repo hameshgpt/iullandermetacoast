@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
-export const recruitingCandidateStatusSchema = z.enum([
-    'NEW', 'ATTEMPTING_CONTACT', 'CONTACTED', 'INTERVIEW_SCHEDULED', 'QUALIFIED', 'NOT_INTERESTED', 'REJECTED', 'HIRED', 'CONVERTED_TO_AGENT'
+export const recruitingCandidateStageSchema = z.enum([
+    'NEW', 'CONTACTED', 'NOT_QUALIFIED', 'QUALIFIED', 'HIRED', 'AWAITING_LICENSING', 'CONTRACTED', 'ACTIVE', 'REJECTED'
 ]);
-export type RecruitingCandidateStatus = z.infer<typeof recruitingCandidateStatusSchema>;
+export type RecruitingCandidateStage = z.infer<typeof recruitingCandidateStageSchema>;
 
 export const publicRecruitingApplicationSchema = z.object({
     first_name: z.string().min(1, 'First name is required'),
@@ -23,8 +23,9 @@ export const publicRecruitingApplicationSchema = z.object({
 export type PublicRecruitingApplicationDTO = z.infer<typeof publicRecruitingApplicationSchema>;
 
 export const updateRecruitingCandidateSchema = z.object({
-    status: recruitingCandidateStatusSchema.optional(),
+    stage: recruitingCandidateStageSchema.optional(),
     assigned_recruiter_id: z.string().uuid().nullable().optional(),
+    last_contacted_at: z.string().optional(),
     notes: z.string().optional()
 });
 export type UpdateRecruitingCandidateDTO = z.infer<typeof updateRecruitingCandidateSchema>;

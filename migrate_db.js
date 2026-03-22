@@ -40,6 +40,34 @@ async function migrate() {
             );
         `);
         
+        console.log('Creating agent_achievements table...');
+        await client.query(`
+            CREATE TABLE IF NOT EXISTS agent_achievements (
+                id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                agent_id TEXT NOT NULL,
+                achievement_id TEXT NOT NULL,
+                period_key TEXT NOT NULL,
+                threshold_value DECIMAL(12, 2) NOT NULL,
+                is_viewed BOOLEAN DEFAULT false,
+                is_broadcasted BOOLEAN DEFAULT false,
+                created_at TIMESTAMPTZ DEFAULT now(),
+                UNIQUE(agent_id, achievement_id, period_key)
+            );
+        `);
+        
+        console.log('Creating performance_records table...');
+        await client.query(`
+            CREATE TABLE IF NOT EXISTS performance_records (
+                id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                record_type TEXT UNIQUE NOT NULL,
+                agent_id TEXT NOT NULL,
+                value DECIMAL(12, 2) NOT NULL,
+                period_start TIMESTAMPTZ,
+                period_end TIMESTAMPTZ,
+                achieved_at TIMESTAMPTZ DEFAULT now()
+            );
+        `);
+        
         console.log('Migration successful!');
     } catch (err) {
         console.error('Migration failed:', err);

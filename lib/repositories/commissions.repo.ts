@@ -4,7 +4,7 @@ import { UpdateCommissionInput, CommissionDto, CommissionListFilters } from '../
 // System strictly internal. API explicitly exposes PATCH/GET solely.
 export async function seedInitialCommissionBlock(client: PoolClient, policyId: string, agentId: string): Promise<CommissionDto> {
     const { rows } = await client.query(
-        `INSERT INTO policy_commissions (policy_id, agent_id, status)
+        `INSERT INTO policy_commissions (policy_id, agent_id, commission_status)
          VALUES ($1, $2, 'EXPECTED')
          RETURNING *;`,
         [policyId, agentId]
@@ -17,7 +17,7 @@ export async function updateCommission(client: PoolClient, id: string, data: Upd
     const values: any[] = [id];
     let idx = 2;
 
-    if (data.status) { updates.push(`status = $${idx++}`); values.push(data.status); }
+    if (data.status) { updates.push(`commission_status = $${idx++}`); values.push(data.status); }
     if (data.expected_commission !== undefined) { updates.push(`expected_commission = $${idx++}`); values.push(data.expected_commission); }
     if (data.paid_commission !== undefined) { updates.push(`paid_commission = $${idx++}`); values.push(data.paid_commission); }
     if (data.carrier_statement_date !== undefined) { updates.push(`carrier_statement_date = $${idx++}`); values.push(data.carrier_statement_date); }
@@ -43,7 +43,7 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
     const values: any[] = [];
     let idx = 1;
 
-    if (filters.status) { queryClause += `AND status = $${idx++} `; values.push(filters.status); }
+    if (filters.status) { queryClause += `AND commission_status = $${idx++} `; values.push(filters.status); }
     if (filters.agentId) { queryClause += `AND agent_id = $${idx++} `; values.push(filters.agentId); }
     if (filters.policyId) { queryClause += `AND policy_id = $${idx++} `; values.push(filters.policyId); }
 

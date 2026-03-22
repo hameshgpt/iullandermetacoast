@@ -2,6 +2,8 @@
 
 import * as React from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { apiClient } from '@/lib/api-client';
 import { queryKeys } from '@/lib/query-keys';
 import { EntityHeader } from '@/components/ui/entity-header';
@@ -13,6 +15,7 @@ import { PolicyForm } from '@/components/policies/policy-form';
 import { Plus } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
 import { hasCapability, useUser } from '@/hooks/use-user';
+import { Badge } from '@/components/ui/badge'; 
 
 export default function PoliciesListPage() {
     const { data: user } = useUser();
@@ -22,10 +25,14 @@ export default function PoliciesListPage() {
     const [statusFilter, setStatusFilter] = React.useState('');
     const [isCreateOpen, setIsCreateOpen] = React.useState(false);
 
+    const searchParams = useSearchParams();
+    const agentIdParam = searchParams.get('agentId') || undefined;
+
     const queryFilters = {
         page,
         pageSize,
-        ...(statusFilter ? { status: statusFilter } : {})
+        ...(statusFilter ? { status: statusFilter } : {}),
+        ...(agentIdParam ? { agentId: agentIdParam } : {})
     };
 
     const { data: response, isLoading, isError, error } = useQuery({
@@ -40,14 +47,15 @@ export default function PoliciesListPage() {
         { header: 'Carrier', accessorKey: 'carrier', className: 'text-slate-900 font-semibold' },
         { header: 'Policy No.', cell: (r) => <span className="font-mono text-xs uppercase text-slate-600 tracking-wider font-semibold">{r.policy_number}</span> },
         { header: 'Status', cell: (r) => (
-            <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                r.status === 'IN_FORCE' ? 'bg-emerald-100 text-emerald-800' :
-                r.status === 'CANCELLED' || r.status === 'LAPSED' ? 'bg-red-100 text-red-800' :
-                'bg-amber-100 text-amber-800'
-            }`}>
+            <Badge variant={
+                r.status === 'IN_FORCE' ? 'active' :
+                r.status === 'CANCELLED' || r.status === 'LAPSED' ? 'issue' :
+                'pending'
+            }>
                 {r.status}
-            </span>
+            </Badge>
         )},
+        { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-blue-600 hover:underline">{r.agent_id.split('-')[0]}</Link> },
         { header: 'Application ID', cell: (r) => <span className="font-mono text-xs text-slate-400">{r.application_id.split('-')[0]}</span> },
         { header: 'Issued', cell: (r) => <span className="text-slate-500 text-sm font-mono">{r.issue_date ? new Date(r.issue_date).toLocaleDateString() : '—'}</span> }
     ];
@@ -66,7 +74,7 @@ export default function PoliciesListPage() {
                     isOps && (
                         <button 
                             onClick={() => setIsCreateOpen(true)}
-                            className="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors"
+                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate"
                         >
                             <Plus className="mr-1.5 h-4 w-4" />
                             Provision Direct Policy

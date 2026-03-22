@@ -5,6 +5,9 @@ import { leaderboardQuerySchema } from '@/lib/validators/leaderboards';
 import { constructLeaderboardService } from '@/lib/services/leaderboards.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+const cache = new Map<string, { data: any, timestamp: number }>();
+const CACHE_TTL = 45 * 1000; // 45 seconds
+
 // Available globally without explicit restrictive RBAC. Standard Agents see the entire Leaderboard array (Public)
 export async function GET(req: NextRequest) {
     try {
@@ -21,8 +24,18 @@ export async function GET(req: NextRequest) {
             }, { status: 400 });
         }
 
+        const cacheKey = `${user.id}-${req.url}`;
+        if (cache.has(cacheKey)) {
+            const cached = cache.get(cacheKey)!;
+            if (Date.now() - cached.timestamp < CACHE_TTL) {
+                return NextResponse.json<ApiSuccess<any>>({ ok: true, data: cached.data }, { status: 200, headers: { 'X-Cache': 'HIT' } });
+            }
+        }
+
         const data = await constructLeaderboardService(user, parseResult.data);
-        return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 200 });
+        cache.set(cacheKey, { data, timestamp: Date.now() });
+
+        return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 200, headers: { 'X-Cache': 'MISS' } });
     } catch (e: any) {
         return NextResponse.json<ApiError>({ ok: false, error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } }, { status: e.status || 500 });
     }

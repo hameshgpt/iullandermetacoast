@@ -24,9 +24,13 @@ export default function LoginPage() {
             if (!res.ok || !data.ok) throw new Error(data.error?.message || 'Login failed');
             return data;
         },
-        onSuccess: () => {
+        onSuccess: (data: any) => {
             queryClient.clear();
-            router.push('/dashboard');
+            if (data?.data?.role === 'RECRUITER') {
+                router.push('/recruiting');
+            } else {
+                router.push('/dashboard');
+            }
             router.refresh();
         }
     });
@@ -37,61 +41,70 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-xl shadow-lg border border-slate-200">
-                <div className="text-center">
-                    <ShieldCheck className="mx-auto h-12 w-12 text-blue-600" />
-                    <h2 className="mt-6 text-3xl font-extrabold text-slate-900">Sign in to your account</h2>
-                    <p className="mt-2 text-sm text-slate-500">
-                        Meta Coast Financial Secure Portal
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-white to-slate-100 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+            {/* Subtle radial depth */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-navy/5 rounded-full blur-[100px] pointer-events-none opacity-40"></div>
+
+            <div className="max-w-md w-full bg-white p-10 rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-slate-300 relative z-10">
+                <div className="text-center flex flex-col items-center mb-8">
+                    <img src="/mcf_logo_final_transparent.png" alt="Meta Coast Financial" className="h-[84px] w-auto object-contain mb-10" />
+                    <p className="mb-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                        Meta Coast Financial • Internal Operations
                     </p>
+                    <h2 className="text-2xl font-black text-brand-navy tracking-tight">System Access</h2>
                 </div>
                 
-                <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+                <form className="space-y-6" onSubmit={handleSubmit}>
                     {mutation.isError && (
-                        <ErrorState message={mutation.error.message} className="py-2 px-3 text-sm" />
+                        <ErrorState message={mutation.error.message} className="py-2 px-3 text-sm rounded-lg" />
                     )}
                     
-                    <div className="rounded-md shadow-sm space-y-4">
+                    <div className="space-y-5">
                         <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-1">Email address</label>
+                            <label className="block text-xs font-bold text-slate-600 uppercase tracking-wide mb-2">Email address</label>
                             <input
                                 name="email"
                                 type="email"
                                 required
                                 value={email}
                                 onChange={e => setEmail(e.target.value)}
-                                className="appearance-none relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-500 text-slate-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm bg-white"
+                                className="appearance-none relative block w-full px-4 py-3 border border-slate-300 placeholder-slate-400 text-brand-navy font-semibold rounded focus:outline-none focus:ring-1 focus:ring-brand-navy focus:border-brand-navy transition-colors sm:text-sm bg-slate-50 focus:bg-white shadow-sm"
+                                placeholder="name@metacoastfinancial.com"
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                            <label className="block text-xs font-bold text-slate-600 uppercase tracking-wide mb-2">Password</label>
                             <input
                                 name="password"
                                 type="password"
                                 required
                                 value={password}
                                 onChange={e => setPassword(e.target.value)}
-                                className="appearance-none relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-500 text-slate-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm bg-white"
+                                className="appearance-none relative block w-full px-4 py-3 border border-slate-300 placeholder-slate-400 text-brand-navy font-semibold rounded focus:outline-none focus:ring-1 focus:ring-brand-navy focus:border-brand-navy transition-colors sm:text-sm bg-slate-50 focus:bg-white shadow-sm"
+                                placeholder="••••••••"
                             />
                         </div>
                     </div>
 
-                    <div>
+                    <div className="pt-4">
                         <button
                             type="submit"
                             disabled={mutation.isPending}
-                            className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 transition-colors"
+                            className="group relative w-full flex justify-center items-center py-3.5 px-4 border border-transparent text-sm font-bold rounded text-white bg-brand-navy hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-navy shadow-sm transition-colors duration-150 disabled:opacity-50"
                         >
                             {mutation.isPending && <LoadingSpinner size="sm" className="mr-2 text-white" />}
-                            Sign in securely
+                            Sign In Securely
                         </button>
                     </div>
                     
-                    <div className="text-center mt-4">
-                        <button type="button" onClick={() => alert('Password reset placeholder. Admin recovery requested.')} className="text-xs text-slate-400 hover:text-blue-500 transition-colors">
-                            Forgot your password? (Contact Administrator)
+                    <div className="flex flex-col items-center gap-5 mt-8 border-t border-slate-100 pt-6">
+                        <button type="button" onClick={() => alert('Password reset placeholder. Admin recovery requested.')} className="text-xs font-medium text-slate-400 hover:text-brand-navy transition-colors">
+                            Need access assistance? Contact your administrator.
                         </button>
+                        
+                        <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                            <ShieldCheck className="w-3.5 h-3.5" /> Authorized internal system • Activity monitored
+                        </div>
                     </div>
                 </form>
             </div>

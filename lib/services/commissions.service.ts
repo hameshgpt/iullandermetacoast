@@ -29,7 +29,12 @@ export async function updateCommissionService(user: AppUser, id: string, payload
 }
 
 export async function listCommissionsService(user: AppUser, filters: CommissionListFilters) {
+   // AGENT role: strict isolation — they can ONLY see their own commissions
+   const scopedFilters = user.role === 'AGENT'
+       ? { ...filters, agentId: user.id }
+       : filters;
+
    return await withDbSessionContext(user, async (client) => {
-        return await fetchCommissionsList(client, filters);
+        return await fetchCommissionsList(client, scopedFilters);
    });
 }

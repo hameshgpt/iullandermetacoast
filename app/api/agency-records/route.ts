@@ -1,0 +1,21 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { fetchAgencyRecords } from '@/lib/services/records.service';
+import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
+
+export const revalidate = 60; // Cache heavily (every 60s) natively
+
+export async function GET(req: NextRequest) {
+    try {
+        await requireUser(); // Ensure strict auth bounding natively
+        
+        const data = await fetchAgencyRecords();
+        
+        return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 200 });
+    } catch (e: any) {
+        return NextResponse.json<ApiError>({ 
+            ok: false, 
+            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } 
+        }, { status: e.status || 500 });
+    }
+}
