@@ -20,7 +20,7 @@ export async function GET(req: Request) {
                 : 'SELECT id, name FROM lead_sources WHERE is_active = true ORDER BY sort_order ASC, name ASC';
                 
             const { rows } = await client.query(query);
-            return NextResponse.json(rows);
+            return NextResponse.json({ ok: true, data: rows });
         } finally {
             client.release();
         }

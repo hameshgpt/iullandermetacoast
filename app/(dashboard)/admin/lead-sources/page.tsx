@@ -28,8 +28,8 @@ export default function AdminLeadSourcesPage() {
         try {
             const res = await fetch('/api/lead-sources?all=true');
             if (!res.ok) throw new Error('Failed to fetch lead sources');
-            const data = await res.json();
-            setSources(data || []);
+            const json = await res.json();
+            setSources(json.data || json || []);
         } catch (err: any) {
             setError(err.message);
         } finally {
