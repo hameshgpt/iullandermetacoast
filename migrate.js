@@ -1,4 +1,4 @@
-require('dotenv').config({ path: '.env.local' });
+require('dotenv').config({ path: '.env.production.local' });
 const { Client } = require('pg');
 const fs = require('fs');
 

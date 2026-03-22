@@ -1,6 +1,6 @@
 const { Client } = require('pg');
 require('dotenv').config({ path: '.env' }); // try .env
-require('dotenv').config({ path: '.env.local' });
+require('dotenv').config({ path: '.env.production.local' });
 
 async function migrate() {
     console.log('Connecting to Neon via pg...');

@@ -10,23 +10,20 @@ import { LiveWinsTicker } from '@/components/layout/live-wins-ticker';
 import { FullPageLoader } from '@/components/ui/loading-spinner';
 import { ErrorState } from '@/components/ui/error-state';
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
     const { data: user, isLoading, isError, error, refetch } = useUser();
+    const router = useRouter();
 
-    if (isLoading) return <FullPageLoader />;
-    if (isError || !user) {
-        return (
-            <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-                <div className="max-w-md w-full">
-                    <ErrorState 
-                        title="Authentication Failed" 
-                        message={error?.message || "Please log in to access the Meta Coast Financial CRM."} 
-                        retry={refetch} 
-                    />
-                </div>
-            </div>
-        );
-    }
+    useEffect(() => {
+        if (!isLoading && (isError || !user)) {
+            router.replace('/auth');
+        }
+    }, [isLoading, isError, user, router]);
+
+    if (isLoading || isError || !user) return <FullPageLoader />;
 
     return (
         <div className="flex h-screen bg-slate-50 overflow-hidden font-sans">

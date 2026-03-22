@@ -1,4 +1,4 @@
-require('dotenv').config({ path: '.env.local' });
+require('dotenv').config({ path: '.env.production.local' });
 const { Client } = require('pg');
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');

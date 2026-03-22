@@ -1,6 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     reactStrictMode: true,
+    async redirects() {
+        return [
+            { source: '/login', destination: '/auth', permanent: true },
+            { source: '/signin', destination: '/auth', permanent: true }
+        ];
+    },
     async headers() {
         return [
             {

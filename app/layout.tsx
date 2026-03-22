@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         locale: 'en_US',
         type: 'website',
     },
-    robots: { index: false, follow: false }, // set to index:true when live
+    robots: { index: true, follow: true },
 };
 
 import { Providers } from './providers';
