@@ -6,6 +6,7 @@ import { Globe2, FileSignature, Target, Banknote, ShieldCheck, Users, AlertCircl
 import { AgencyRecordsPanel } from '@/components/dashboards/agency-records-panel';
 import { LiveWinTicker } from '@/components/dashboards/live-win-ticker';
 import { TopProducerCard } from '@/components/dashboards/top-producer-card';
+import { AgentPerformanceTable, LeadSourceTable, RecruiterPerformanceTable } from '@/components/dashboards/performance-tables';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
@@ -310,6 +311,14 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                         </div>
                     </div>
                 )}
+            </section>
+
+            {/* ═══════════════ F. PHASE 23 - PERFORMANCE INTELLIGENCE ═══════════════ */}
+            <section>
+                <SectionHeading icon={Target} title="Performance Intelligence" testId="admin-performance-heading" />
+                <AgentPerformanceTable />
+                <LeadSourceTable />
+                <RecruiterPerformanceTable />
             </section>
         </div>
     );

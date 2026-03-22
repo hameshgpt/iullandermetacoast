@@ -17,7 +17,7 @@ const baseApplicationSchema = z.object({
   existing_face_amount: z.number().positive().optional(),
   existing_monthly_premium: z.number().positive().optional(),
 
-  lead_source: z.enum(['INTERNAL_CS', 'AFFILIATE_CS', 'OTHER']).optional()
+  lead_source_id: z.string().uuid().optional()
 });
 
 export const createApplicationSchema = baseApplicationSchema.superRefine((data, ctx) => {

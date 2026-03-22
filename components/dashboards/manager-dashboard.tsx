@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { AgencyRecordsPanel } from '@/components/dashboards/agency-records-panel';
 import { LiveWinTicker } from '@/components/dashboards/live-win-ticker';
 import { TopProducerCard } from '@/components/dashboards/top-producer-card';
+import { AgentPerformanceTable, RecruiterPerformanceTable } from '@/components/dashboards/performance-tables';
 import Link from 'next/link';
 
 export function ManagerDashboard({ user, data }: { user: any, data: DashboardResponseDto }) {
@@ -161,6 +162,11 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
                         )}
                     </div>
                 </div>
+            </div>
+            {/* Team Performance Intelligence */}
+            <div className="pt-8 border-t border-slate-200">
+                <AgentPerformanceTable />
+                <RecruiterPerformanceTable />
             </div>
         </div>
     );

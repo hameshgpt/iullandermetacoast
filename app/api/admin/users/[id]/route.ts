@@ -4,6 +4,8 @@ import { db } from '@/lib/db/vercel-mock';
 import bcrypt from 'bcrypt';
 import { emitSystemEvent } from '@/lib/services/event.service';
 
+export const dynamic = 'force-dynamic';
+
 export async function PATCH(req: Request, { params }: { params: { id: string } }) {
     try {
         const admin = await requireUser();
@@ -18,15 +20,16 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
         try {
             await client.query('BEGIN');
             
-            const { rows: current } = await client.query('SELECT role, is_active FROM users WHERE id = $1', [params.id]);
+            const { rows: current } = await client.query('SELECT role, (status = \'ACTIVE\') as is_active FROM users WHERE id = $1', [params.id]);
             if (!current.length) throw new Error('User not found');
             const currentUser = current[0];
 
             if (is_active !== undefined && is_active !== currentUser.is_active) {
+                const targetStatus = is_active ? 'ACTIVE' : 'SUSPENDED';
                 const disabled_reason = is_active ? null : (body.disabled_reason || 'Disabled by Admin');
                 await client.query(
-                    'UPDATE users SET is_active = $1, disabled_at = CASE WHEN $1 THEN NULL ELSE NOW() END, disabled_reason = $2 WHERE id = $3',
-                    [is_active, disabled_reason, params.id]
+                    'UPDATE users SET status = $1 WHERE id = $2',
+                    [targetStatus, params.id]
                 );
                 await emitSystemEvent({
                     event_type: is_active ? 'USER_REACTIVATED' : 'USER_DISABLED',

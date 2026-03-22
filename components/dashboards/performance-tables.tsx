@@ -1,0 +1,200 @@
+import * as React from 'react';
+import { usePerformanceMetrics } from '@/hooks/use-performance';
+import { LoadingSpinner } from '../ui/loading-spinner';
+import { ErrorState } from '../ui/error-state';
+
+export function AgentPerformanceTable() {
+    const { data, isLoading, isError } = usePerformanceMetrics();
+
+    if (isLoading) return <p className="text-gray-400 animate-pulse text-sm">Loading performance metrics...</p>;
+    if (isError) return <ErrorState message="Failed to load performance metrics" />;
+    
+    const pd = (data as any)?.data || {};
+    const performances = pd.agent_performances || [];
+
+    return (
+        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div className="px-6 py-5 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                <h3 className="text-lg font-bold text-brand-navy">Agent Performance Intelligence</h3>
+                <span className="text-xs font-semibold px-2 py-1 bg-green-100 text-green-800 rounded-full">Scoring Locked V1</span>
+            </div>
+            <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-slate-200">
+                    <thead className="bg-slate-50">
+                        <tr>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Rank</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Agent Name</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Score</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Placed / Written Premium</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Paid Commissions</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Placement Rate</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Persistency</th>
+                        </tr>
+                    </thead>
+                    <tbody className="bg-white divide-y divide-slate-200">
+                        {performances.length === 0 ? (
+                            <tr><td colSpan={7} className="px-6 py-4 text-center text-sm text-gray-400">No agent performance data found.</td></tr>
+                        ) : (
+                            performances.map((p: any, idx: number) => (
+                                <tr key={p.agent_id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-slate-900">#{idx + 1}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-brand-navy">{p.agent_name}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-amber-600">{p.composite_score}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                                    <span className="font-semibold text-green-700">${p.placed_premium.toLocaleString()}</span>
+                                    <span className="text-xs ml-1 text-slate-400">/ ${p.written_premium.toLocaleString()}</span>
+                                </td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">${p.paid_commissions.toLocaleString()}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{p.placement_rate}% <span className="text-xs text-slate-400">({p.placed_deals}/{p.written_deals})</span></td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{p.persistency_rate}%</td>
+                            </tr>
+                        )))}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+}
+
+export function LeadSourceTable() {
+    const { data, isLoading, isError } = usePerformanceMetrics();
+
+    if (isLoading) return <p className="text-gray-400 animate-pulse text-sm">Loading lead sources...</p>;
+    if (isError) return <ErrorState message="Failed to load source metrics" />;
+    
+    const pd = (data as any)?.data || {};
+    const sources = pd.lead_sources || [];
+
+    return (
+        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mt-6">
+            <div className="px-6 py-5 border-b border-slate-100 bg-slate-50">
+                <h3 className="text-lg font-bold text-brand-navy">Lead Source ROI Attribution</h3>
+            </div>
+            <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-slate-200">
+                    <thead className="bg-slate-50">
+                        <tr>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Source Code</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Apps Entered</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Placed Premium</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Paid Commissions</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Placement Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody className="bg-white divide-y divide-slate-200">
+                        {sources.length === 0 ? (
+                            <tr><td colSpan={5} className="px-6 py-4 text-center text-sm text-gray-400">No lead source metrics found.</td></tr>
+                        ) : (
+                            sources.map((s: any, idx: number) => (
+                                <tr key={s.source} className="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-brand-navy">{s.source}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{s.deal_count}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-green-700">${s.placed_premium.toLocaleString()}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">${s.paid_commissions.toLocaleString()}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{s.placement_rate}%</td>
+                            </tr>
+                        )))}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+}
+
+export function RecruiterPerformanceTable() {
+    const { data, isLoading, isError } = usePerformanceMetrics();
+
+    if (isLoading) return <p className="text-gray-400 animate-pulse text-sm">Loading recruiter metrics...</p>;
+    if (isError) return <ErrorState message="Failed to load recruiter metrics" />;
+    
+    const pd = (data as any)?.data || {};
+    const recruiters = pd.recruiter_performances || [];
+
+    return (
+        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mt-6">
+            <div className="px-6 py-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+                <h3 className="text-lg font-bold text-brand-navy">Recruiter Conversion Metrics</h3>
+            </div>
+            <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-slate-200">
+                    <thead className="bg-slate-50">
+                        <tr>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Recruiter</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Assigned</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Hired / Contracted</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Contact Rate</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Qualification Rate</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Hire Rate</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Contracted Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody className="bg-white divide-y divide-slate-200">
+                        {recruiters.length === 0 ? (
+                            <tr><td colSpan={7} className="px-6 py-4 text-center text-sm text-gray-400">No recruiter data found.</td></tr>
+                        ) : (
+                            recruiters.map((r: any, idx: number) => (
+                                <tr key={r.recruiter_id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-brand-navy">{r.recruiter_name}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{r.assigned_count}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900">{r.hired_count} <span className="text-xs text-slate-400 font-normal">/ {r.contracted_count}</span></td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{r.contact_rate}%</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{r.qualification_rate}%</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{r.hire_rate}%</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{r.contracted_rate}%</td>
+                            </tr>
+                        )))}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+}
+
+export function PersonalPerformancePace() {
+    const { data, isLoading, isError } = usePerformanceMetrics();
+
+    if (isLoading) return <div className="p-6 border rounded-xl flex justify-center"><LoadingSpinner /></div>;
+    if (isError) return null;
+
+    const pd = (data as any)?.data || {};
+    const me = pd.agent_performances?.[0]; // If AGENT, returning array of 1
+
+    if (!me) return (
+        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col items-center justify-center text-center">
+            <h3 className="text-lg font-bold text-brand-navy">Personal Performance</h3>
+            <p className="text-sm text-slate-500 mt-2">No production logged for this period. Start entering deals!</p>
+        </div>
+    );
+
+    return (
+        <div className="bg-gradient-to-br from-brand-navy to-slate-900 rounded-xl shadow border border-slate-800 p-8 text-white relative overflow-hidden">
+            <div className="absolute top-0 right-0 p-3 opacity-20">
+                <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <h3 className="text-xl font-bold text-slate-200 mb-1">My Performance Snapshot</h3>
+                    <p className="text-xs font-semibold text-brand-gold uppercase tracking-widest mb-6">Production V1 Analytics</p>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+                        <div>
+                            <p className="text-xs text-slate-400 font-medium mb-1 uppercase tracking-wide">Composite Score</p>
+                            <p className="text-4xl font-black text-white">{me.composite_score}</p>
+                        </div>
+                        <div>
+                            <p className="text-xs text-slate-400 font-medium mb-1 uppercase tracking-wide">Placed Premium</p>
+                            <p className="text-3xl font-bold text-green-400">${me.placed_premium.toLocaleString()}</p>
+                        </div>
+                        <div>
+                            <p className="text-xs text-slate-400 font-medium mb-1 uppercase tracking-wide">Paid Commissions</p>
+                            <p className="text-3xl font-bold text-white">${me.paid_commissions.toLocaleString()}</p>
+                        </div>
+                        <div>
+                            <p className="text-xs text-slate-400 font-medium mb-1 uppercase tracking-wide">Placement / Persistency</p>
+                            <p className="text-2xl font-semibold text-slate-200">{me.placement_rate}% <span className="text-slate-500 mx-1">/</span> {me.persistency_rate}%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}

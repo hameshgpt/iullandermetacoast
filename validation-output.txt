@@ -1,0 +1,47 @@
+[dotenv@17.3.1] injecting env (41) from .env.production.local -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }
+Starting Transaction for Safe Validation...
+WAIT! Let's check policy_commissions schema...
+\n=== VALIDATING AGENT SCORE ===
+[
+  {
+    "agent_id": "00000000-0000-0000-0000-000000000001",
+    "agent_name": "Alpha Agent",
+    "written_premium": 1200,
+    "placed_premium": 1200,
+    "paid_commissions": 600,
+    "written_deals": 1,
+    "placed_deals": 1,
+    "avg_premium_per_deal": 1200,
+    "placement_rate": 100,
+    "persistency_rate": 100,
+    "composite_score": 100
+  }
+]
+\n=== VALIDATING LEAD SOURCE ROLLUP ===
+[
+  {
+    "source": "AFFILIATE_CS",
+    "deal_count": 1,
+    "placed_premium": 1200,
+    "paid_commissions": 600,
+    "placement_rate": 100
+  }
+]
+\n=== VALIDATING RECRUITER ROLLUP ===
+[
+  {
+    "recruiter_id": "00000000-0000-0000-0000-000000000002",
+    "recruiter_name": "Rick Recruiter",
+    "assigned_count": 1,
+    "contacted_count": 1,
+    "qualified_count": 1,
+    "hired_count": 1,
+    "awaiting_licensing_count": 0,
+    "contracted_count": 0,
+    "contact_rate": 100,
+    "qualification_rate": 100,
+    "hire_rate": 100,
+    "contracted_rate": 0
+  }
+]
+\nRolling back transaction to preserve production state...

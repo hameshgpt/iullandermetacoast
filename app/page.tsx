@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AgentLoginButton } from '@/components/ui/agent-login-button';
 import Image from 'next/image';
 import { ArrowRight, PhoneCall, ShieldCheck, Users } from "lucide-react";
 import EliteHero from './components/EliteHero';
@@ -36,14 +37,18 @@ function Header() {
                             Careers
                             <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#22A559] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out"></span>
                         </Link>
+                        <AgentLoginButton variant="header" />
                         <Link href="/get-started" className="relative overflow-hidden bg-[#22A559] text-white px-10 py-[18px] rounded-[10px] transition-all duration-500 shadow-[0_8px_20px_-5px_rgba(34,165,89,0.4),inset_0_1px_1px_rgba(255,255,255,0.2)] hover:shadow-[0_12px_25px_-5px_rgba(34,165,89,0.7),inset_0_1px_1px_rgba(255,255,255,0.3)] hover:-translate-y-[2px] hover:bg-[#1a8546] font-bold flex items-center gap-2 group">
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out skew-x-12"></div>
                             <span className="relative z-10 drop-shadow-sm tracking-wide">Get Started</span>
                         </Link>
                     </nav>
-                    <Link href="/get-started" className="xl:hidden flex relative overflow-hidden bg-[#22A559] text-white px-5 py-2.5 rounded-lg transition-all duration-300 shadow-[0_10px_20px_-5px_rgba(34,165,89,0.4)] hover:shadow-[0_12px_25px_-5px_rgba(34,165,89,0.6)] hover:bg-[#1a8546] font-bold items-center justify-center group active:scale-95">
+                    <div className="xl:hidden flex items-center gap-3">
+                        <AgentLoginButton variant="mobile" />
+                        <Link href="/get-started" className="flex relative overflow-hidden bg-[#22A559] text-white px-5 py-2.5 rounded-lg transition-all duration-300 shadow-[0_10px_20px_-5px_rgba(34,165,89,0.4)] hover:shadow-[0_12px_25px_-5px_rgba(34,165,89,0.6)] hover:bg-[#1a8546] font-bold items-center justify-center group active:scale-95">
                         <span className="relative z-10 text-[14px]">Get Started</span>
-                    </Link>
+                        </Link>
+                    </div>
                 </div>
             </div>
         </header>
@@ -324,8 +329,9 @@ function Footer() {
                                     <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-white group-hover:shadow-[0_0_12px_rgba(255,255,255,0.8)] transition-all duration-400"></span> Services
                                 </Link>
                                 <Link href="/careers" className="text-[#FAFAFA]/50 hover:text-white transition-colors duration-400 flex items-center gap-5 group">
-                                    <span className="w-2.5 h-2.5 rounded-full bg-[#22A559] shadow-[0_0_15px_rgba(34,165,89,0.8)] group-hover:shadow-[0_0_25px_rgba(34,165,89,1)] transition-all duration-400"></span> Careers
+                                    <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-white group-hover:shadow-[0_0_12px_rgba(255,255,255,0.8)] transition-all duration-400"></span> Careers
                                 </Link>
+                                <AgentLoginButton variant="footer" />
                             </div>
                         </div>
                         <div>

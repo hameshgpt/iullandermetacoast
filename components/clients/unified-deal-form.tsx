@@ -25,7 +25,7 @@ export function UnifiedDealForm() {
         product_type: 'TERM',
         face_amount: '',
         monthly_premium: '',
-        lead_source: '',
+        lead_source_id: '',
     });
 
     // Fetch Carriers
@@ -34,6 +34,13 @@ export function UnifiedDealForm() {
         queryFn: () => apiClient<any>('/api/public/carriers')
     });
     const carriers = carriersPayload?.data || [];
+
+    // Fetch Dynamic Lead Sources
+    const { data: leadSourcesPayload } = useQuery<any[]>({
+        queryKey: ['lead-sources'],
+        queryFn: () => apiClient<any[]>('/api/lead-sources')
+    });
+    const leadSources = leadSourcesPayload || [];
 
     const mutation = useMutation({
         mutationFn: async () => {
@@ -56,7 +63,7 @@ export function UnifiedDealForm() {
                 product_type: dealData.product_type,
                 face_amount: dealData.face_amount ? Number(dealData.face_amount) : undefined,
                 monthly_premium: dealData.monthly_premium ? Number(dealData.monthly_premium) : undefined,
-                lead_source: dealData.lead_source || undefined,
+                lead_source_id: dealData.lead_source_id || undefined,
                 status: 'SUBMITTED', // High velocity inbound entry natively bypasses DRAFT
                 payment_timing: 'PAID_TODAY'
             };
@@ -206,15 +213,15 @@ export function UnifiedDealForm() {
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-900">Lead Source</label>
                         <select
-                            name="lead_source"
-                            value={dealData.lead_source}
+                            name="lead_source_id"
+                            value={dealData.lead_source_id}
                             onChange={handleDealChange}
                             className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
                         >
                             <option value="">-- Select Source --</option>
-                            <option value="INTERNAL_CS">Internal CS</option>
-                            <option value="AFFILIATE_CS">Affiliate CS</option>
-                            <option value="OTHER">Other</option>
+                            {leadSources.map((ls: any) => (
+                                <option key={ls.id} value={ls.id}>{ls.name}</option>
+                            ))}
                         </select>
                     </div>
                 </div>

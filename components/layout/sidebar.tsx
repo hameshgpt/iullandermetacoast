@@ -7,7 +7,7 @@ import { useUser, hasCapability } from '@/hooks/use-user';
 import { 
     LayoutDashboard, Users, FileText, FileSignature, 
     Briefcase, CalendarClock, Shield, Database,
-    CreditCard, Plus
+    CreditCard, Plus, GitMerge
 } from 'lucide-react';
 
 export function Sidebar() {
@@ -31,6 +31,7 @@ export function Sidebar() {
         
         // Admins & Ops exclusive
         { label: 'User Management', href: '/admin/users', icon: Shield, show: isOps },
+        { label: 'Lead Sources', href: '/admin/lead-sources', icon: GitMerge, show: isOps },
         { label: 'Imports Sync', href: '/carrier-imports', icon: Database, show: isOps },
         { label: 'Leaderboard', href: '/leaderboards', icon: FileText, show: isNotRecruiter },
     ];

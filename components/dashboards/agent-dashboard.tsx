@@ -7,6 +7,7 @@ import { DollarSign, ShieldCheck, HandCoins, Users, FileSignature, Target, Activ
 import { AgencyRecordsPanel } from '@/components/dashboards/agency-records-panel';
 import { LiveWinTicker } from '@/components/dashboards/live-win-ticker';
 import { TopProducerCard } from '@/components/dashboards/top-producer-card';
+import { PersonalPerformancePace } from '@/components/dashboards/performance-tables';
 import Link from 'next/link';
 
 export function AgentDashboard({ user, data }: { user: any, data: DashboardResponseDto }) {
@@ -19,6 +20,8 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
         <div className="space-y-8 fade-in">
             <LiveWinTicker />
             
+            <PersonalPerformancePace />
+
             <AgencyRecordsPanel />
             
             {data.premium_by_agent && data.premium_by_agent.length > 0 && (

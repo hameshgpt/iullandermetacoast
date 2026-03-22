@@ -4,6 +4,8 @@ import { sql } from '@/lib/db/vercel-mock';
 import bcrypt from 'bcrypt';
 import { emitSystemEvent } from '@/lib/services/event.service';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
     try {
         const user = await requireUser();
@@ -12,7 +14,7 @@ export async function GET() {
         }
 
         const { rows } = await sql`
-            SELECT id, first_name, last_name, email, role, is_active, created_at, last_login_at
+            SELECT id, first_name, last_name, email, role, (status = 'ACTIVE') as is_active, created_at, last_login_at
             FROM users
             ORDER BY created_at DESC
         `;
@@ -45,9 +47,9 @@ export async function POST(req: Request) {
         const defaultHash = await bcrypt.hash(password, 10);
 
         const { rows } = await sql`
-            INSERT INTO users (first_name, last_name, email, role, password_hash, status, is_active)
-            VALUES (${first_name}, ${last_name}, ${email.toLowerCase()}, ${role}, ${defaultHash}, 'ACTIVE', TRUE)
-            RETURNING id, first_name, last_name, email, role, is_active
+            INSERT INTO users (first_name, last_name, email, role, password_hash, status)
+            VALUES (${first_name}, ${last_name}, ${email.toLowerCase()}, ${role}, ${defaultHash}, 'ACTIVE')
+            RETURNING id, first_name, last_name, email, role, (status = 'ACTIVE') as is_active
         `;
 
         const newUser = rows[0];
