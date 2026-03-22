@@ -8,9 +8,9 @@ export async function PATCH(request: Request, { params }: { params: { id: string
         
         const { rows } = await sql`
             UPDATE system_notifications
-            SET is_read = TRUE
+            SET read = TRUE
             WHERE id = ${params.id} AND user_id = ${user.id}
-            RETURNING id, is_read
+            RETURNING id, read as is_read
         `;
         
         if (rows.length === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 });

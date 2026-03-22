@@ -18,7 +18,7 @@ export async function updateCommission(client: PoolClient, id: string, data: Upd
     let idx = 2;
 
     if (data.status) { updates.push(`commission_status = $${idx++}`); values.push(data.status); }
-    if (data.expected_commission !== undefined) { updates.push(`expected_commission = $${idx++}`); values.push(data.expected_commission); }
+    if (data.expected_commission !== undefined) { updates.push(`estimated_commission = $${idx++}`); values.push(data.expected_commission); }
     if (data.paid_commission !== undefined) { updates.push(`paid_commission = $${idx++}`); values.push(data.paid_commission); }
     if (data.carrier_statement_date !== undefined) { updates.push(`carrier_statement_date = $${idx++}`); values.push(data.carrier_statement_date); }
     

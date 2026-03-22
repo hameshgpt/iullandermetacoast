@@ -28,7 +28,7 @@ export async function checkAndUnlockRecords(agentId: string) {
     // 1. Calculate current agent's aggregates
     // Single Largest
     const singleMaxRes = await sql`
-        SELECT MAX(premium_amount) as max_val 
+        SELECT MAX(annual_premium) as max_val 
         FROM applications 
         WHERE agent_id = ${agentId} AND status IN ('SUBMITTED', 'APPROVED')
     `;
@@ -38,10 +38,10 @@ export async function checkAndUnlockRecords(agentId: string) {
     const monthStart = startOfMonth(now);
     const monthEnd = endOfMonth(now);
     const monthRes = await sql`
-        SELECT COALESCE(SUM(premium_amount), 0) as total_prem, COUNT(id) as total_deals
+        SELECT COALESCE(SUM(annual_premium), 0) as total_prem, COUNT(id) as total_deals
         FROM applications 
         WHERE agent_id = ${agentId} AND status IN ('SUBMITTED', 'APPROVED') 
-        AND submitted_at >= ${monthStart.toISOString()} AND submitted_at <= ${monthEnd.toISOString()}
+        AND submission_date >= ${monthStart.toISOString()} AND submission_date <= ${monthEnd.toISOString()}
     `;
     const monthPrem = Number(monthRes.rows[0]?.total_prem || 0);
     const monthDeals = Number(monthRes.rows[0]?.total_deals || 0);
@@ -50,10 +50,10 @@ export async function checkAndUnlockRecords(agentId: string) {
     const weekStart = startOfWeek(now);
     const weekEnd = endOfWeek(now);
     const weekRes = await sql`
-        SELECT COALESCE(SUM(premium_amount), 0) as total_prem, COUNT(id) as total_deals
+        SELECT COALESCE(SUM(annual_premium), 0) as total_prem, COUNT(id) as total_deals
         FROM applications 
         WHERE agent_id = ${agentId} AND status IN ('SUBMITTED', 'APPROVED') 
-        AND submitted_at >= ${weekStart.toISOString()} AND submitted_at <= ${weekEnd.toISOString()}
+        AND submission_date >= ${weekStart.toISOString()} AND submission_date <= ${weekEnd.toISOString()}
     `;
     const weekPrem = Number(weekRes.rows[0]?.total_prem || 0);
     const weekDeals = Number(weekRes.rows[0]?.total_deals || 0);
@@ -62,10 +62,10 @@ export async function checkAndUnlockRecords(agentId: string) {
     const dayStart = startOfDay(now);
     const dayEnd = endOfDay(now);
     const dayRes = await sql`
-        SELECT COALESCE(SUM(premium_amount), 0) as total_prem, COUNT(id) as total_deals
+        SELECT COALESCE(SUM(annual_premium), 0) as total_prem, COUNT(id) as total_deals
         FROM applications 
         WHERE agent_id = ${agentId} AND status IN ('SUBMITTED', 'APPROVED') 
-        AND submitted_at >= ${dayStart.toISOString()} AND submitted_at <= ${dayEnd.toISOString()}
+        AND submission_date >= ${dayStart.toISOString()} AND submission_date <= ${dayEnd.toISOString()}
     `;
     const dayPrem = Number(dayRes.rows[0]?.total_prem || 0);
     const dayDeals = Number(dayRes.rows[0]?.total_deals || 0);

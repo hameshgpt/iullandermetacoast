@@ -9,7 +9,7 @@ export async function GET() {
         const user = await requireUser();
         
         const { rows } = await sql`
-            SELECT id, type, title, message, is_read, created_at
+            SELECT id, type, title, message, read as is_read, created_at
             FROM system_notifications
             WHERE user_id = ${user.id}
             ORDER BY created_at DESC
