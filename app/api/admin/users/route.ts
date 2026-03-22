@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
 import { sql } from '@/lib/db/vercel-mock';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import { emitSystemEvent } from '@/lib/services/event.service';
 
 export const dynamic = 'force-dynamic';

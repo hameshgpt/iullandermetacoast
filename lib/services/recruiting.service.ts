@@ -3,7 +3,7 @@ import { insertCandidate, listCandidates, getCandidateById, updateCandidate } fr
 import { ConvertToAgentDTO, PublicRecruitingApplicationDTO, UpdateRecruitingCandidateDTO } from '../validators/recruiting';
 import { db } from '@vercel/postgres';
 import { writeAuditLog } from '../audit/write-audit-log';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import { emitSystemEvent } from './event.service';
 import { RecruitingGuard } from './rules.engine';
 
