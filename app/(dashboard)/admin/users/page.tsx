@@ -26,6 +26,12 @@ export default function AdminUsersPage() {
     const [role, setRole] = useState('AGENT');
     const [pwd, setPwd] = useState('');
 
+    // Reset password modal
+    const [resetUserId, setResetUserId] = useState<string | null>(null);
+    const [resetUserName, setResetUserName] = useState('');
+    const [resetNewPwd, setResetNewPwd] = useState('');
+    const [resetSubmitting, setResetSubmitting] = useState(false);
+
     useEffect(() => {
         fetchUsers();
     }, []);
@@ -78,19 +84,31 @@ export default function AdminUsersPage() {
         }
     }
 
-    async function resetPassword(id: string) {
-        const newPwd = prompt('Enter new password for this user:');
-        if (!newPwd) return;
+    function openResetModal(user: UserRow) {
+        setResetUserId(user.id);
+        setResetUserName(`${user.first_name} ${user.last_name}`);
+        setResetNewPwd('');
+        setResetSubmitting(false);
+    }
+
+    async function submitResetPassword(e: React.FormEvent) {
+        e.preventDefault();
+        if (!resetUserId || !resetNewPwd) return;
+        setResetSubmitting(true);
         try {
-            const res = await fetch(`/api/admin/users/${id}`, {
+            const res = await fetch(`/api/admin/users/${resetUserId}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ reset_password: newPwd })
+                body: JSON.stringify({ reset_password: resetNewPwd })
             });
             if (!res.ok) throw new Error('Failed to reset password');
-            alert('Password reset successfully. The user has been logged out and must re-authenticate with the new password.');
+            setResetUserId(null);
+            setResetNewPwd('');
+            alert('Password reset successfully. The user must re-authenticate with the new password.');
         } catch (err: any) {
             alert(err.message);
+        } finally {
+            setResetSubmitting(false);
         }
     }
 
@@ -98,9 +116,48 @@ export default function AdminUsersPage() {
 
     return (
         <div className="p-8 max-w-6xl mx-auto" data-testid="admin-users-page">
+            {/* Reset Password Modal */}
+            {resetUserId && (
+                <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center" onClick={() => setResetUserId(null)}>
+                    <div className="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md mx-4 relative" onClick={e => e.stopPropagation()}>
+                        <div className="absolute top-0 left-0 w-full h-1 bg-blue-500 rounded-t-xl"></div>
+                        <h3 className="text-lg font-bold text-slate-900 mb-1">Reset Password</h3>
+                        <p className="text-sm text-slate-500 mb-5">Set a new password for <strong>{resetUserName}</strong></p>
+                        <form onSubmit={submitResetPassword}>
+                            <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">New Password</label>
+                            <input
+                                autoFocus
+                                required
+                                type="text"
+                                value={resetNewPwd}
+                                onChange={e => setResetNewPwd(e.target.value)}
+                                placeholder="Enter new password"
+                                className="w-full border border-slate-300 rounded-md p-2.5 text-sm font-mono mb-4 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
+                            />
+                            <div className="flex gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => setResetUserId(null)}
+                                    className="flex-1 py-2.5 rounded-md text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    disabled={resetSubmitting || !resetNewPwd}
+                                    className="flex-1 py-2.5 rounded-md text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                                >
+                                    {resetSubmitting ? 'Resetting...' : 'Reset Password'}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
             <div className="flex justify-between items-center mb-8">
                 <div>
-                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">Identity & Access Control</h1>
+                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">Identity &amp; Access Control</h1>
                     <p className="text-sm text-slate-500 mt-1">Manage platform users, roles, and strict operational access.</p>
                 </div>
                 <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors" onClick={() => setShowCreate(!showCreate)}>
@@ -180,7 +237,7 @@ export default function AdminUsersPage() {
                                     )}
                                 </td>
                                 <td className="px-6 py-4 text-right space-x-2">
-                                    <button onClick={() => resetPassword(u.id)} className="text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded transition-colors">Reset Pwd</button>
+                                    <button onClick={() => openResetModal(u)} className="text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded transition-colors">Reset Pwd</button>
                                     <button 
                                         onClick={() => toggleStatus(u.id, u.is_active)} 
                                         className={`text-xs font-semibold px-3 py-1.5 rounded transition-colors ${u.is_active ? 'text-red-700 hover:text-red-900 bg-red-50 hover:bg-red-100' : 'text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100'}`}
