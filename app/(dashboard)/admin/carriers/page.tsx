@@ -201,7 +201,7 @@ export default function AdminCarriersPage() {
                         {carriers.length === 0 && (
                             <tr>
                                 <td colSpan={4} className="px-6 py-10 text-center text-slate-500">
-                                    No carriers configured yet. Click "+ New Carrier" to add one.
+                                    No carriers configured yet. Click &quot;+ New Carrier&quot; to add one.
                                 </td>
                             </tr>
                         )}
