@@ -50,11 +50,11 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         return f;
     };
 
-    const asignedAgentFilter = agentFilter.replace('agent_id', 'assigned_agent_id');
+    const leadsAgentFilter = agentFilter.replace('agent_id', 'sold_by_agent_id');
     const policyAgentFilter = agentFilter.replace('agent_id', 'p.agent_id');
 
     // Leads (For Conversion Logic)
-    const { rows: leads } = await client.query(`SELECT COUNT(*) FROM leads WHERE 1=1 ${asignedAgentFilter} ${getDateFilter('created_at')};`, paramArgs);
+    const { rows: leads } = await client.query(`SELECT COUNT(*) FROM leads WHERE 1=1 ${leadsAgentFilter} ${getDateFilter('created_at')};`, paramArgs);
     
     // Written Production
     const { rows: written } = await client.query(`SELECT COUNT(*) as apps_count, COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')};`, paramArgs);
