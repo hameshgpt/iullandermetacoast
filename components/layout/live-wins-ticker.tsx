@@ -18,7 +18,7 @@ export function LiveWinsTicker() {
                      setWins(data.data);
                  }
              } catch (e) {
-                 console.error("Live ticker error", e);
+                 // Silently degrade — non-critical background widget
              }
         };
 

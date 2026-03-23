@@ -26,6 +26,8 @@ export function UnifiedDealForm() {
         face_amount: '',
         monthly_premium: '',
         lead_source_id: '',
+        paid_today: 'YES',
+        scheduled_draft_date: '',
     });
 
     // Fetch Carriers
@@ -64,8 +66,9 @@ export function UnifiedDealForm() {
                 face_amount: dealData.face_amount ? Number(dealData.face_amount) : undefined,
                 monthly_premium: dealData.monthly_premium ? Number(dealData.monthly_premium) : undefined,
                 lead_source_id: dealData.lead_source_id || undefined,
-                status: 'SUBMITTED', // High velocity inbound entry natively bypasses DRAFT
-                payment_timing: 'PAID_TODAY'
+                status: 'SUBMITTED',
+                payment_timing: dealData.paid_today === 'YES' ? 'PAID_TODAY' : 'SCHEDULED',
+                scheduled_draft_date: dealData.paid_today === 'NO' && dealData.scheduled_draft_date ? dealData.scheduled_draft_date : undefined
             };
 
             const appRes = await fetch('/api/applications', {
@@ -227,6 +230,33 @@ export function UnifiedDealForm() {
                             ))}
                         </select>
                     </div>
+                    <div>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Paid Today?</label>
+                        <select
+                            name="paid_today"
+                            required
+                            value={dealData.paid_today}
+                            onChange={handleDealChange}
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
+                        >
+                            <option value="YES">Yes — Paid Today</option>
+                            <option value="NO">No — Scheduled Payment</option>
+                        </select>
+                    </div>
+                    {dealData.paid_today === 'NO' && (
+                        <div className="sm:col-span-2">
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">Scheduled Payment Date</label>
+                            <input
+                                type="date"
+                                name="scheduled_draft_date"
+                                required
+                                value={dealData.scheduled_draft_date}
+                                onChange={handleDealChange}
+                                className="mt-1 block w-full rounded-md border-amber-400 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm border-2 p-2 bg-amber-50 text-amber-900 font-medium"
+                            />
+                            <p className="mt-1 text-xs text-amber-600 font-medium">This deal will be marked as post-dated until the scheduled payment date.</p>
+                        </div>
+                    )}
                 </div>
             </div>
 

@@ -12,7 +12,7 @@ export function LiveWinTicker() {
             .then(json => {
                 if (json.ok && json.data) setWins(json.data);
             })
-            .catch(console.error);
+            .catch(() => {}); // Silently degrade
     }, []);
 
     useEffect(() => {

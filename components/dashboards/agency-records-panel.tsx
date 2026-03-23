@@ -17,7 +17,7 @@ export function AgencyRecordsPanel() {
                     setRecords(data.data);
                 }
             } catch(e) {
-                console.error("Failed to load records", e);
+                // Silently degrade — non-critical background widget
             } finally {
                 setLoading(false);
             }

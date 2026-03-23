@@ -19,7 +19,7 @@ export function AgentAchievementProvider() {
           setCelebrations(res.data);
         }
       })
-      .catch(console.error);
+      .catch(() => {}); // Silently degrade
   }, []);
 
   if (celebrations.length === 0 || currentIndex >= celebrations.length) return null;
