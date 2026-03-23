@@ -56,7 +56,7 @@ export default function LeadsListPage() {
 
     if (isError) return <ErrorState message={error.message} />;
 
-    const leads = response?.data?.items || [];
+    const leads = response?.data || [];
     const meta = response?.meta || { page: 1, pageSize: 50, total: 0 };
 
     return (

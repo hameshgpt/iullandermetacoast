@@ -55,7 +55,7 @@ export default function ClientsListPage() {
 
     if (isError) return <ErrorState message={error.message} />;
 
-    const clients = response?.data?.items || [];
+    const clients = response?.data || [];
     const meta = response?.meta || { page: 1, pageSize: 50, total: 0 };
 
     return (

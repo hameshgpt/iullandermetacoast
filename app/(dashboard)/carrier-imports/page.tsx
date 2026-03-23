@@ -63,7 +63,7 @@ export default function ImportsListPage() {
 
     if (isError) return <ErrorState message={error.message} />;
 
-    const jobs = response?.data?.items || [];
+    const jobs = response?.data || [];
     const meta = response?.meta || { page: 1, pageSize: 20, total: 0 };
 
     return (

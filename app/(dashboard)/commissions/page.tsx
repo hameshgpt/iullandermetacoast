@@ -62,7 +62,7 @@ export default function CommissionsListPage() {
 
     if (isError) return <ErrorState message={error.message} />;
 
-    const commissions = response?.data?.items || [];
+    const commissions = response?.data || [];
     const meta = response?.meta || { page: 1, pageSize: 50, total: 0 };
 
     // Summary card calculations — field names match policy_commissions DB columns

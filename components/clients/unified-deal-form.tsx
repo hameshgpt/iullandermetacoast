@@ -85,6 +85,8 @@ export function UnifiedDealForm() {
         },
         onSuccess: (data) => {
             toast.success('Deal Executed and Client Created Successfully.');
+            // Fire-and-forget: trigger achievement check for celebration animations
+            fetch('/api/achievements/check', { method: 'POST' }).catch(() => {});
             router.push(`/clients/${data.clientId}`);
         },
         onError: (err: any) => {
