@@ -56,7 +56,8 @@ export async function POST(req: NextRequest) {
         
         return NextResponse.json({ ok: true, data: { id: user.id, role: user.role } });
     } catch (e: any) {
-        return NextResponse.json({ ok: false, error: { message: 'Internal server error.', code: AppErrorCodes.INTERNAL_ERROR } }, { status: 500 });
+        console.error("Login Exception:", e);
+        return NextResponse.json({ ok: false, error: { message: `Internal server error: ${e.message}`, stack: e.stack, code: AppErrorCodes.INTERNAL_ERROR } }, { status: 500 });
     }
 }
 
