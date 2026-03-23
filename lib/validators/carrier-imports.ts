@@ -7,9 +7,7 @@ export const ROW_MATCH_STATUSES = ['PENDING', 'EXACT_MATCH', 'FUZZY_MATCH', 'MAN
 
 export const createCarrierImportSchema = z.object({
   carrier_id: z.string().uuid(),
-  file_name: z.string().min(1),
-  storage_key: z.string().min(1),
-  statement_date: z.string().optional()
+  file_name: z.string().min(1)
 });
 
 export const manualRowMatchSchema = z.object({
@@ -34,30 +32,31 @@ export type CarrierImportListFilters = z.infer<typeof carrierImportListQuerySche
 // Abstract representations of DB structs
 export type CarrierImportRowDto = {
   id: string;
-  carrier_import_id: string;
+  import_id: string;
+  carrier_id: string;
   row_hash: string;
   raw_data: Record<string, any>;
-  extracted_policy_number: string | null;
-  extracted_premium: number | null;
-  extracted_commission: number | null;
+  parsed_first_name: string | null;
+  parsed_last_name: string | null;
+  parsed_policy_number: string | null;
+  parsed_annual_premium: number | null;
+  parsed_status: string | null;
+  parsed_effective_date: string | null;
   match_status: typeof ROW_MATCH_STATUSES[number];
+  matched_application_id: string | null;
   matched_policy_id: string | null;
-  matched_commission_id: string | null;
   created_at: string;
-  updated_at: string;
 };
 
 export type CarrierImportDto = {
   id: string;
   carrier_id: string;
-  uploaded_by_user_id: string;
-  file_name: string;
-  storage_key: string;
-  statement_date: string | null;
+  uploaded_by_id: string;
+  filename: string;
   status: typeof IMPORT_STATUSES[number];
-  total_rows: number;
-  matched_rows: number;
-  unmatched_rows: number;
-  created_at: string;
-  updated_at: string;
+  total_records: number;
+  matched_records: number;
+  unmatched_records: number;
+  upload_date: string;
+  completed_at: string | null;
 };

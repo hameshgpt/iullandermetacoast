@@ -16,7 +16,7 @@ export default function RecruitingWorkspacePage() {
     const { data: user } = useQuery<{data: any}>({ queryKey: queryKeys.session });
 
     React.useEffect(() => {
-        if (user?.data?.role && !['ADMIN', 'RECRUITER'].includes(user.data.role)) {
+        if (user?.data?.role && !['ADMIN', 'RECRUITER', 'MANAGER'].includes(user.data.role)) {
             router.push('/dashboard');
         }
     }, [user, router]);

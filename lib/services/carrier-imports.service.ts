@@ -81,11 +81,11 @@ export async function manualMatchRowService(user: AppUser, rowId: string, payloa
         const updatedRow = await updateCarrierImportRowStatus(client, rowId, 'MANUAL_MATCH', payload.policy_id, null);
         await writeAuditLog(client, user.id, 'ROW_MANUALLY_MATCHED', 'CARRIER_IMPORT_ROW', rowId, row, updatedRow, 'UI_ADMIN');
         
-        await writeActivity(client, user.id, 'POLICY', payload.policy_id, 'COMMISSION_RECONCILED', `Manually anchored financial mapping from Import ${row.carrier_import_id}.`);
+        await writeActivity(client, user.id, 'POLICY', payload.policy_id, 'COMMISSION_RECONCILED', `Manually anchored financial mapping from Import ${row.import_id}.`);
 
         // Abstracted rule: 
         // decrement unmatched_rows count on the parent Import. If unmatched_rows === 0 -> Status CLEARED.
-        await evaluateParentImportCompletionStatus(client, row.carrier_import_id);
+        await evaluateParentImportCompletionStatus(client, row.import_id);
 
         return updatedRow;
     });
@@ -101,7 +101,7 @@ export async function discardRowService(user: AppUser, rowId: string, payload: D
         await writeAuditLog(client, user.id, 'ROW_DISCARDED', 'CARRIER_IMPORT_ROW', rowId, row, updatedRow, 'UI_ADMIN');
 
         // Note: Similar decrement unmatched rule -> trigger CLEARED if empty
-        await evaluateParentImportCompletionStatus(client, row.carrier_import_id);
+        await evaluateParentImportCompletionStatus(client, row.import_id);
 
         return updatedRow;
     });

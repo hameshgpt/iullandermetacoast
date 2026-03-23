@@ -57,8 +57,8 @@ export default function ImportsListPage() {
                 {r.status}
             </Badge>
         )},
-        { header: 'Rows Parsed', cell: (r) => <span className="font-mono">{r.rows_parsed}</span> },
-        { header: 'Created', cell: (r) => <span className="text-slate-500 font-mono text-sm">{new Date(r.created_at).toLocaleString()}</span> }
+        { header: 'Rows Parsed', cell: (r) => <span className="font-mono">{r.total_records}</span> },
+        { header: 'Uploaded', cell: (r) => <span className="text-slate-500 font-mono text-sm">{new Date(r.upload_date).toLocaleString()}</span> }
     ];
 
     if (isError) return <ErrorState message={error.message} />;
