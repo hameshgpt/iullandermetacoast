@@ -85,7 +85,39 @@ export default function LeaderboardsPage() {
                 }
             />
 
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mt-6">
+            {/* Ranking Banner */}
+            {(() => {
+                const myRank = ranks.find((r: any) => r.agent_id === user?.id);
+                const leader = ranks[0];
+                if (!myRank || !leader || ranks.length === 0) return null;
+                const gapToFirst = myRank.rank === 1 ? 0 : Number(leader.total_placed_premium || 0) - Number(myRank.total_placed_premium || 0);
+                return (
+                    <div className="mt-6 mb-4 bg-gradient-to-r from-slate-900 to-slate-800 rounded-xl p-5 flex items-center justify-between text-white shadow-lg border border-slate-700">
+                        <div className="flex items-center gap-4">
+                            <div className="bg-amber-500/20 p-3 rounded-lg">
+                                <Trophy className="h-7 w-7 text-amber-400" />
+                            </div>
+                            <div>
+                                <p className="text-2xl font-black tracking-tight">You are #{myRank.rank} <span className="text-slate-400 text-sm font-medium">this month</span></p>
+                                {myRank.rank > 1 && (
+                                    <p className="text-sm text-slate-400 mt-0.5">
+                                        <span className="text-amber-400 font-bold">${gapToFirst.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span> behind #1
+                                    </p>
+                                )}
+                                {myRank.rank === 1 && (
+                                    <p className="text-sm text-emerald-400 font-bold mt-0.5">You&apos;re leading the board 🏆</p>
+                                )}
+                            </div>
+                        </div>
+                        <div className="text-right">
+                            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Your Premium</p>
+                            <p className="text-xl font-black text-emerald-400">${Number(myRank.total_placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                        </div>
+                    </div>
+                );
+            })()}
+
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mt-2">
                 <DataTable 
                     data={ranks}
                     columns={columns}

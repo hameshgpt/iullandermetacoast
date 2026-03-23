@@ -68,6 +68,32 @@ export default function RecruitingWorkspacePage() {
                 </button>
             </div>
 
+            {/* Pipeline Performance Summary */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Total Candidates</p>
+                    <p className="text-xl font-black text-slate-700">{visibleCandidates.length}</p>
+                </div>
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Active Pipeline</p>
+                    <p className="text-xl font-black text-brand-navy">
+                        {uncontactedNew.length + needsContact.length + awaitingDecision.length + awaitingLicensing.length}
+                    </p>
+                </div>
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Hired / Contracted</p>
+                    <p className="text-xl font-black text-emerald-600">
+                        {visibleCandidates.filter((c: any) => c.stage === 'HIRED' || c.stage === 'CONTRACTED').length}
+                    </p>
+                </div>
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Conversion Rate</p>
+                    <p className="text-xl font-black text-slate-700">
+                        {visibleCandidates.length > 0 ? Math.round((visibleCandidates.filter((c: any) => c.stage === 'HIRED' || c.stage === 'CONTRACTED').length / visibleCandidates.length) * 100) : 0}%
+                    </p>
+                </div>
+            </div>
+
             {/* Section A - REQUIRES ACTION */}
             <div>
                 <h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2" data-testid="recruiting-action-required"><Target className="w-5 h-5 text-rose-500" /> Action Required</h3>

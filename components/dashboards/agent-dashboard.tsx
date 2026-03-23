@@ -43,31 +43,56 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                     </div>
                 </div>
             ) : (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <StatCard 
-                        title="Written Premium" 
-                        value={`$${(kpis.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
-                        icon={<DollarSign />} 
-                        accentColor="primary"
-                        trendVariant="up"
-                        description="Gross Apps Submitted"
-                    />
-                    <StatCard 
-                        title="Placed Premium" 
-                        value={`$${(kpis.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
-                        icon={<ShieldCheck />} 
-                        accentColor="secondary"
-                        trendVariant="up"
-                        description="In-Force Annualized"
-                    />
-                    <StatCard 
-                        title="Paid Commissions" 
-                        value={`$${(kpis.paid_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
-                        icon={<HandCoins />} 
-                        accentColor="success"
-                        trendVariant="up"
-                        description="Carrier Settled"
-                    />
+                <div className="space-y-6">
+                    {/* PRIMARY ROW — Money, Performance, Action */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <StatCard 
+                            title="Annual Premium" 
+                            value={`$${(kpis.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                            icon={<DollarSign />} 
+                            accentColor="primary"
+                            size="large"
+                            trendVariant="up"
+                            description="Placed In-Force"
+                        />
+                        <StatCard 
+                            title="Earnings" 
+                            value={`$${(kpis.paid_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                            icon={<HandCoins />} 
+                            accentColor="success"
+                            size="large"
+                            trendVariant="up"
+                            description="This Month"
+                        />
+                        <StatCard 
+                            title="Deals Closed" 
+                            value={kpis.placed_deal_count.toLocaleString()} 
+                            icon={<ShieldCheck />} 
+                            accentColor="secondary"
+                            size="large"
+                            description={`${kpis.written_deal_count} written`}
+                        />
+                    </div>
+
+                    {/* SECONDARY ROW — Pipeline metrics, muted */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div className="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
+                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Written Premium</p>
+                            <p className="text-lg font-bold text-slate-700">${(kpis.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                        </div>
+                        <div className="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
+                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Active Policies</p>
+                            <p className="text-lg font-bold text-slate-700">{(kpis.policies_in_force || 0).toLocaleString()}</p>
+                        </div>
+                        <div className="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
+                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Pitch Rate</p>
+                            <p className="text-lg font-bold text-slate-700">{cvs.leads_to_apps_ratio.toFixed(1)}%</p>
+                        </div>
+                        <div className="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
+                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Close Rate</p>
+                            <p className="text-lg font-bold text-slate-700">{cvs.apps_to_policies_ratio.toFixed(1)}%</p>
+                        </div>
+                    </div>
                 </div>
             )}
 
@@ -126,36 +151,6 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                 </div>
             </div>
 
-            {/* Secondary Row: Deals & Conversion */}
-            <div className="pt-4 border-t border-slate-200">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div className="col-span-1">
-                        <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">Deal Conversion Health</h3>
-                        <div className="grid grid-cols-2 gap-4">
-                            <StatCard 
-                                title="Written Deals" 
-                                value={kpis.written_deal_count.toLocaleString()} 
-                                icon={<FileSignature />} 
-                            />
-                            <StatCard 
-                                title="Placed Deals" 
-                                value={kpis.placed_deal_count.toLocaleString()} 
-                                icon={<ShieldCheck />} 
-                            />
-                            <StatCard 
-                                title="Pitch Conversion" 
-                                value={`${cvs.leads_to_apps_ratio.toFixed(1)}%`} 
-                                icon={<Target />} 
-                            />
-                            <StatCard 
-                                title="Underwriting Yield" 
-                                value={`${cvs.apps_to_policies_ratio.toFixed(1)}%`} 
-                                icon={<Activity />} 
-                            />
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     );
 }

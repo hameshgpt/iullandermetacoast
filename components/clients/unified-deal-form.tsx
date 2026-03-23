@@ -256,6 +256,28 @@ export function UnifiedDealForm() {
                 </div>
             </div>
 
+            {/* BLOCK 3: Deal Summary — Live Calculation */}
+            {dealData.monthly_premium && Number(dealData.monthly_premium) > 0 && (
+                <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl shadow-lg border border-slate-700 overflow-hidden sticky bottom-4 z-10">
+                    <div className="px-6 py-4 border-b border-slate-700/50">
+                        <h2 className="text-sm font-bold text-slate-400 uppercase tracking-widest">Deal Summary</h2>
+                    </div>
+                    <div className="px-6 py-5 grid grid-cols-2 gap-6">
+                        <div>
+                            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Annual Premium</p>
+                            <p className="text-3xl font-black text-white tracking-tight">{autoAnnual}<span className="text-slate-500 text-sm font-medium">/yr</span></p>
+                        </div>
+                        <div>
+                            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Est. Commission</p>
+                            <p className="text-3xl font-black text-emerald-400 tracking-tight">
+                                {(Number(dealData.monthly_premium) * 12 * 0.75).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })}
+                            </p>
+                            <p className="text-[10px] text-slate-500 mt-0.5">Based on 75% advance</p>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             <div className="flex items-center justify-end gap-4 pt-4">
                 <button
                     type="button"

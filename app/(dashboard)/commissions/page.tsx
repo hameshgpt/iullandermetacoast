@@ -96,11 +96,11 @@ export default function CommissionsListPage() {
                 }
             />
 
-            {/* Summary Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 mt-6">
-                <div className="bg-white rounded-xl shadow-sm border border-emerald-200 p-5">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Paid This Month</p>
-                    <p className="text-2xl font-black text-emerald-700">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+            {/* Summary Cards — Money Clarity */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 mt-6">
+                <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-xl shadow-md p-6 text-white md:col-span-1 metric-dominant">
+                    <p className="text-xs font-bold text-emerald-200 uppercase tracking-widest mb-1">Paid This Month</p>
+                    <p className="text-3xl font-black tracking-tight">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
                 </div>
                 <div className="bg-white rounded-xl shadow-sm border border-amber-200 p-5">
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Pending Payouts</p>
@@ -109,6 +109,11 @@ export default function CommissionsListPage() {
                 <div className="bg-white rounded-xl shadow-sm border border-blue-200 p-5">
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Total Earned</p>
                     <p className="text-2xl font-black text-blue-700">${totalPaid.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+                </div>
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Next Payout</p>
+                    <p className="text-lg font-bold text-slate-700">End of Month</p>
+                    <p className="text-[10px] text-slate-400 mt-0.5">Carrier settlement cycle</p>
                 </div>
             </div>
 
