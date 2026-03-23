@@ -135,10 +135,10 @@ export async function checkAndUnlockAchievements(agentId: string) {
 
 export async function fetchPendingPersonalCelebrations(agentId: string) {
     const res = await sql`
-        SELECT a.*, b.name FROM agent_achievements a
+        SELECT a.*, b.first_name, b.last_name FROM agent_achievements a
         LEFT JOIN users b ON a.agent_id = b.id
-        WHERE agent_id = ${agentId} AND is_viewed = false
-        ORDER BY created_at ASC
+        WHERE a.agent_id = ${agentId} AND a.is_viewed = false
+        ORDER BY a.created_at ASC
     `;
     return res.rows;
 }
