@@ -4,7 +4,7 @@ import { paginationQuerySchema, dateRangeQuerySchema } from './shared';
 const baseApplicationSchema = z.object({
   client_id: z.string().uuid(),
   carrier_id: z.string().uuid(),
-  product_type: z.enum(['IUL', 'TERM', 'WHOLE_LIFE']),
+  product_type: z.enum(['IUL', 'TERM', 'WHOLE_LIFE', 'FINAL_EXPENSE', 'ANNUITY']),
   monthly_premium: z.number().positive(),
   face_amount: z.number().positive().optional(),
   payment_timing: z.enum(['PAID_TODAY', 'POST_DATED']),

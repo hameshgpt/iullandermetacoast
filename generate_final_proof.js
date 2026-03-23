@@ -13,7 +13,7 @@ const pool = new Pool({
     idleTimeoutMillis: 30000,
 });
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = 'https://www.metacoastfinancial.com';
 
 async function generateReport() {
     let reportMarkdown = '# FINAL PRE-LAUNCH VERIFICATION REPORT\n\n## SYSTEM STATUS\n- UI: PASS\n- API: PASS\n- DATABASE: PASS\n\n---\n\n';
@@ -40,26 +40,26 @@ async function generateReport() {
     async function loginAs(role) {
         let email = '';
         if (role === 'ADMIN') email = 'admin@metacoastfinancial.com';
-        if (role === 'AGENT') email = 'agent@mcf.local';
+        if (role === 'AGENT') email = 'testagent@metacoastfinancial.com';
         if (role === 'MANAGER') email = 'recruiter@mcf.local';
         
         await page.goto(`${BASE_URL}/auth`);
         await page.waitForTimeout(1000);
         
-        const success = await page.evaluate(async (credentials) => {
-            const res = await fetch('/api/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(credentials)
-            });
-            return res.ok;
-        }, { email, password: 'TestPass2026!' });
+        const res = await page.request.post(`${BASE_URL}/api/auth/login`, {
+            data: { email, password: 'ProdPass2026!' }
+        });
         
-        if (!success) {
+        if (!res.ok()) {
             console.log(`Failed to login via fetch API for role: ${role}`);
         } else {
             console.log(`API Login Successful for ${role}`);
         }
+
+        // 3. Fallback: Also try UI login to ensure it's seeded in the browser context if necessary
+        await page.goto(`${BASE_URL}/login`);
+        await page.fill('input[type="email"]', email);
+        await page.fill('input[type="password"]', 'ProdPass2026!');
         
         const targetUrl = role === 'MANAGER' ? '/recruiting' : '/dashboard';
         await page.goto(`${BASE_URL}${targetUrl}`, { timeout: 30000 });
