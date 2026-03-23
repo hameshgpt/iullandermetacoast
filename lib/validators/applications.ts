@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { paginationQuerySchema, dateRangeQuerySchema } from './shared';
 
-const baseApplicationSchema = z.object({
+export const baseApplicationSchema = z.object({
   client_id: z.string().uuid(),
   carrier_id: z.string().uuid(),
   product_type: z.enum(['IUL', 'TERM', 'WHOLE_LIFE', 'FINAL_EXPENSE', 'ANNUITY']),

@@ -8,7 +8,7 @@ const PROOF_DIR = path.join(ARTIFACT_DIR, 'proofs');
 if (!fs.existsSync(PROOF_DIR)) fs.mkdirSync(PROOF_DIR);
 
 const pool = new Pool({
-    connectionString: 'postgresql://neondb_owner:npg_eD5dQhmv2kNH@ep-curly-king-aimfgfhk-pooler.c-4.us-east-1.aws.neon.tech/neondb?sslmode=require',
+    connectionString: 'postgresql://neondb_owner:REDACTED_NEON_TOKEN@REDACTED_NEON_POOLER_HOST/neondb?sslmode=require',
     max: 20,
     idleTimeoutMillis: 30000,
 });
@@ -40,8 +40,8 @@ async function generateReport() {
     async function loginAs(role) {
         let email = '';
         if (role === 'ADMIN') email = 'admin@metacoastfinancial.com';
-        if (role === 'AGENT') email = 'testagent@metacoastfinancial.com';
-        if (role === 'MANAGER') email = 'recruiter@mcf.local';
+        if (role === 'AGENT') email = 'agent@mcf.local';
+        if (role === 'MANAGER') email = 'admin@metacoastfinancial.com';
         
         await page.goto(`${BASE_URL}/auth`);
         await page.waitForTimeout(1000);
@@ -60,6 +60,8 @@ async function generateReport() {
         await page.goto(`${BASE_URL}/login`);
         await page.fill('input[type="email"]', email);
         await page.fill('input[type="password"]', 'ProdPass2026!');
+        await page.click('button[type="submit"]');
+        await page.waitForTimeout(2000);
         
         const targetUrl = role === 'MANAGER' ? '/recruiting' : '/dashboard';
         await page.goto(`${BASE_URL}${targetUrl}`, { timeout: 30000 });

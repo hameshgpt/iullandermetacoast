@@ -1,7 +1,7 @@
 const { Pool } = require('pg');
 
 const pool = new Pool({
-    connectionString: 'postgresql://neondb_owner:npg_eD5dQhmv2kNH@ep-curly-king-aimfgfhk-pooler.c-4.us-east-1.aws.neon.tech/neondb?sslmode=require',
+    connectionString: 'postgresql://neondb_owner:REDACTED_NEON_TOKEN@REDACTED_NEON_POOLER_HOST/neondb?sslmode=require',
     max: 10,
     idleTimeoutMillis: 30000,
 });
@@ -31,7 +31,6 @@ async function purge() {
             'system_events',
             'audit_logs',
             'system_notifications',
-            'page_views',
             'activities'
         ];
         
