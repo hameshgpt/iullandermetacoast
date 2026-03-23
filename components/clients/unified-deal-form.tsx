@@ -54,7 +54,7 @@ export function UnifiedDealForm() {
                 body: JSON.stringify(clientPayload)
             });
             const clientDataObj = await clientRes.json();
-            if (!clientRes.ok || !clientDataObj.ok) throw new Error(clientDataObj.error?.message || 'Failed creating Client natively.');
+            if (!clientRes.ok || !clientDataObj.ok) throw new Error(clientDataObj.error?.message || 'Failed to create client.');
             
             const newClientId = clientDataObj.data.id;
 
@@ -81,19 +81,19 @@ export function UnifiedDealForm() {
             if (!appRes.ok || !appDataObj.ok) {
                 // Return soft warning since client stored cleanly, but application failed.
                 console.error("Deal instantiation error:", appDataObj.error);
-                throw new Error('Client saved, but deal attachment interrupted. Please finish application manually.');
+                throw new Error('Client saved, but deal attachment failed. Please complete application manually.');
             }
 
             return { clientId: newClientId };
         },
         onSuccess: (data) => {
-            toast.success('Deal Executed and Client Created Successfully.');
+            toast.success('Client created and deal submitted.');
             // Fire-and-forget: trigger achievement check for celebration animations
             fetch('/api/achievements/check', { method: 'POST' }).catch(() => {});
             router.push(`/clients/${data.clientId}`);
         },
         onError: (err: any) => {
-            toast.error(err.message || 'Deal Processing Failure. Check network parameters.');
+            toast.error(err.message || 'Something went wrong. Please try again.');
         }
     });
 
@@ -108,13 +108,12 @@ export function UnifiedDealForm() {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (!dealData.carrier_id) {
-            toast.error("You must specify a Carrier to complete this deal natively.");
+            toast.error("Please select a carrier.");
             return;
         }
         mutation.mutate();
     };
 
-    // Calculate dynamic visualization natively
     const autoAnnual = dealData.monthly_premium ? (Number(dealData.monthly_premium) * 12).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : '$0.00';
     const monthlyFormatted = dealData.monthly_premium ? Number(dealData.monthly_premium).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : '$0.00';
 
@@ -127,8 +126,8 @@ export function UnifiedDealForm() {
             {/* BLOCK 1: Client Intel */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                 <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
-                    <h2 className="text-lg font-bold text-brand-navy">1. Client Details</h2>
-                    <p className="text-sm text-slate-500">Core identifying intelligence for the primary applicant.</p>
+                    <h2 className="text-lg font-bold text-brand-navy">1. Client Information</h2>
+                    <p className="text-sm text-slate-500">Enter the applicant&apos;s contact details.</p>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
@@ -148,7 +147,7 @@ export function UnifiedDealForm() {
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">State Code</label>
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">State</label>
                             <input type="text" name="state" required maxLength={2} placeholder="TX" value={clientData.state} onChange={handleClientChange}
                                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 uppercase" />
                         </div>
@@ -165,16 +164,16 @@ export function UnifiedDealForm() {
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                 <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
                     <div>
-                        <h2 className="text-lg font-bold text-brand-navy">2. Deal Architecture (Policy)</h2>
-                        <p className="text-sm text-slate-500">Record the active inbound close parameters securely.</p>
+                        <h2 className="text-lg font-bold text-brand-navy">2. Policy Details</h2>
+                        <p className="text-sm text-slate-500">Select the carrier, product, and premium details.</p>
                     </div>
                     <div className="bg-green-500/10 text-green-700 px-3 py-1.5 rounded text-sm font-bold border border-green-500/20">
-                        Placed Target: {autoAnnual}/yr
+                        Annual Premium: {autoAnnual}/yr
                     </div>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Carrier Target</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Carrier</label>
                         <select
                             name="carrier_id"
                             required
@@ -182,14 +181,14 @@ export function UnifiedDealForm() {
                             onChange={handleDealChange}
                             className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
                         >
-                            <option value="">-- Select Partner Carrier --</option>
+                            <option value="">-- Select Carrier --</option>
                             {carriers.map((c: any) => (
                                 <option key={c.id} value={c.id}>{c.name}</option>
                             ))}
                         </select>
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Product Line</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Product Type</label>
                         <select
                             name="product_type"
                             required
@@ -209,10 +208,7 @@ export function UnifiedDealForm() {
                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 text-brand-navy font-medium" />
                     </div>
                     <div>
-                        <div className="flex justify-between items-center mb-1">
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Monthly Premium ($)</label>
-                            <span className="text-xs font-bold text-slate-400">Yields: {autoAnnual}/yr</span>
-                        </div>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Monthly Premium ($)</label>
                         <input type="number" name="monthly_premium" required min="0" step="0.01" placeholder="0.00" value={dealData.monthly_premium} onChange={handleDealChange}
                                className="block w-full rounded-md border-green-500 shadow-sm focus:border-green-600 focus:ring-green-600 sm:text-sm border-2 p-2 bg-green-50 text-green-900 font-bold" />
                     </div>
@@ -275,7 +271,7 @@ export function UnifiedDealForm() {
                     className="inline-flex items-center rounded-md bg-green-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-green-500 disabled:opacity-50 transition-colors"
                 >
                     {mutation.isPending && <LoadingSpinner size="sm" className="mr-2 text-white" />}
-                    Save Client & Execute Deal
+                    Submit Deal
                 </button>
             </div>
         </form>

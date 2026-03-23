@@ -69,7 +69,7 @@ export default function PoliciesListPage() {
         <div className="w-full">
             <EntityHeader 
                 title="Policies Repository" 
-                subtitle="Issued carrier policies tracking status and origin Application assignments."
+                subtitle="Active and pending policies across all carriers."
                 actions={
                     isOps && (
                         <button 
@@ -84,7 +84,7 @@ export default function PoliciesListPage() {
             />
 
             <FilterBar 
-                searchPlaceholder="Search policies... (Not implemented in backend)"
+                searchPlaceholder="Search policies..."
                 searchValue=""
                 onSearchChange={() => {}}
                 filters={[
@@ -106,7 +106,7 @@ export default function PoliciesListPage() {
                 data={policies}
                 columns={columns}
                 isLoading={isLoading}
-                // Detail pages usually absent natively unless explicitly complex
+                // No detail page for policy list rows
             />
 
             <PaginationFooter 

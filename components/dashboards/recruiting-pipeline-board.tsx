@@ -35,7 +35,7 @@ export function RecruitingPipelineBoard({ candidates, currentUser }: { candidate
         updateStageMutation.mutate({ id, payload: { assigned_recruiter_id: currentUser?.id } });
     };
 
-    // Filter pipeline logic natively safely expertly explicitly strictly gracefully securely cleanly purely effectively expertly intelligently compactly implicitly comfortably flexibly dynamically cleanly smoothly nicely cleanly optimally completely organically safely expertly naturally properly seamlessly expertly
+    // Filter pipeline by stage
     const relevantCandidates = candidates.filter(c => STAGES.includes(c.stage));
 
     return (

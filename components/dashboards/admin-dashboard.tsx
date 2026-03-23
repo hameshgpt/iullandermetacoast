@@ -34,7 +34,7 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
         refetchInterval: 30000 // refresh SLA metrics every 30s
     });
     
-    // Fallback array if no data yet globally seamlessly securely
+    
     const exc = excQuery?.stats || { unassignedCandidates: 0, untouchedNew: 0, staleQualified: 0, staleLicensing: 0, disabledOwners: 0 };
     
     return (
@@ -42,28 +42,28 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
             
             {/* ═══════════════ A. PRODUCTION ═══════════════ */}
             <section>
-                <SectionHeading icon={Globe2} title="Production" testId="admin-production-heading" />
+                <SectionHeading icon={Globe2} title="Your Production" testId="admin-production-heading" />
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <StatCard 
-                        title="Gross Premium MTD" 
+                        title="Written Premium" 
                         value={`$${(kpis.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<FileSignature />} 
                         accentColor="secondary"
                     />
                     <StatCard 
-                        title="Placed Premium MTD" 
+                        title="Placed Premium" 
                         value={`$${(kpis.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<Target />} 
                         accentColor="primary"
                     />
                     <StatCard 
-                        title="Paid Commissions MTD" 
+                        title="Paid This Month" 
                         value={`$${(kpis.paid_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<Banknote />} 
                         accentColor="success"
                     />
                     <StatCard 
-                        title="Policies In Force (PIF)" 
+                        title="Policies In Force" 
                         value={(kpis.policies_in_force || 0).toLocaleString()} 
                         icon={<ShieldCheck />} 
                         accentColor="primary"
@@ -104,7 +104,7 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
             {/* ═══════════════ B. ROSTER / PEOPLE ═══════════════ */}
             {admin?.roster && (
                 <section>
-                    <SectionHeading icon={Building2} title="Agent Roster" testId="admin-roster-heading" />
+                    <SectionHeading icon={Building2} title="Team" testId="admin-roster-heading" />
                     <div className="grid grid-cols-2 md:grid-cols-6 gap-3 mb-5">
                         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 text-center">
                             <div className="text-2xl font-black text-emerald-600">{admin.roster.active_agents}</div>

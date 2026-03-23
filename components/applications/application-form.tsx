@@ -144,7 +144,7 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
 
             <div className="pt-6 border-t border-slate-200">
                 <h3 className="text-base font-semibold leading-6 text-slate-900">Existing Coverage (Optional)</h3>
-                <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500">Log prior coverage data to unlock Before/After comparisons isolating genuine agent upgrade effectiveness natively.</p>
+                <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500">Log prior coverage data for before/after comparison.</p>
                 <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-3">
                     <div>
                         <label className="block text-sm font-medium leading-6 text-slate-900">Prior Carrier</label>

@@ -70,7 +70,7 @@ export default function LeaderboardsPage() {
                         <span>Agency Leaderboard</span>
                     </div>
                 }
-                subtitle="Competitive stack ranking by Placed Premium."
+                subtitle="Ranked by Annual Premium Written"
                 actions={
                     <select 
                         value={dateRange}

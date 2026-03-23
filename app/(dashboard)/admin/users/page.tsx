@@ -112,7 +112,7 @@ export default function AdminUsersPage() {
         }
     }
 
-    if (loading) return <div className="p-8 text-gray-400">Loading identity matrix...</div>;
+    if (loading) return <div className="p-8 text-gray-400">Loading...</div>;
 
     return (
         <div className="p-8 max-w-6xl mx-auto" data-testid="admin-users-page">
@@ -157,11 +157,11 @@ export default function AdminUsersPage() {
 
             <div className="flex justify-between items-center mb-8">
                 <div>
-                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">Identity &amp; Access Control</h1>
-                    <p className="text-sm text-slate-500 mt-1">Manage platform users, roles, and strict operational access.</p>
+                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">Team Management</h1>
+                    <p className="text-sm text-slate-500 mt-1">Manage users, roles, and access.</p>
                 </div>
                 <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors" onClick={() => setShowCreate(!showCreate)}>
-                    {showCreate ? 'Cancel' : '+ New Identity'}
+                    {showCreate ? 'Cancel' : '+ New User'}
                 </button>
             </div>
 
@@ -170,7 +170,7 @@ export default function AdminUsersPage() {
             {showCreate && (
                 <div className="p-6 mb-8 border border-slate-200 bg-white rounded-xl shadow-sm relative overflow-hidden">
                     <div className="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
-                    <h3 className="text-lg font-bold text-slate-800 mb-4">Provision New Identity</h3>
+                    <h3 className="text-lg font-bold text-slate-800 mb-4">Add New User</h3>
                     <form onSubmit={handleCreate} className="grid grid-cols-2 gap-4 max-w-2xl">
                         <div>
                             <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">First Name</label>

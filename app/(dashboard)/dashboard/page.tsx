@@ -53,13 +53,8 @@ export default function DashboardPage() {
         <div className="py-6 max-w-6xl" data-testid="dashboard-page">
             <div className="mb-8">
                 <h1 className="text-3xl font-bold tracking-tight text-slate-900 border-b-4 border-brand-navy inline-block pb-1" data-testid="dashboard-heading">
-                    Welcome back, {user.first_name}
+                    Production Overview
                 </h1>
-                <p className="mt-2 text-slate-600">
-                    {user.role === 'AGENT' ? 'Here is your production performance and action items.' : 
-                     user.role === 'MANAGER' ? 'Review your team production metrics and blockages.' : 
-                     'Global system operations and architecture state.'}
-                </p>
             </div>
 
             {user.role === 'AGENT' && <AgentDashboard user={user} data={kpis} />}

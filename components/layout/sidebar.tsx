@@ -23,11 +23,11 @@ export function Sidebar() {
         { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, show: true },
         // Recruiting Isolation
         { label: 'Recruiting', href: '/recruiting', icon: Users, show: isRecruiter || isManager },
-        { label: 'Clients', href: '/clients', icon: Briefcase, show: isNotRecruiter },
+        { label: 'Book of Business', href: '/clients', icon: Briefcase, show: isNotRecruiter },
         
         // Operations 
         { label: 'Policies', href: '/policies', icon: Shield, show: isNotRecruiter },
-        { label: 'Commissions', href: '/commissions', icon: CreditCard, show: isNotRecruiter }, 
+        { label: 'Earnings', href: '/commissions', icon: CreditCard, show: isNotRecruiter }, 
         
         // Admins & Ops exclusive
         { label: 'User Management', href: '/admin/users', icon: Shield, show: isOps },

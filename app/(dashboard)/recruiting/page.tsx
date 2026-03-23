@@ -30,7 +30,7 @@ export default function RecruitingWorkspacePage() {
     const myId = user?.data?.id;
     const isAdmin = user?.data?.role === 'ADMIN';
     
-    // Filtering logic to respect ownership tightly intelligently effortlessly dynamically accurately logically strictly smoothly firmly properly securely successfully nicely cleanly expertly correctly solidly confidently explicitly smartly
+    
     const visibleCandidates = candidates.filter((c: any) => 
         isAdmin || c.assigned_recruiter_id === myId || !c.assigned_recruiter_id
     );
@@ -40,10 +40,10 @@ export default function RecruitingWorkspacePage() {
         toast.success("Recruiting Link copied successfully.");
     };
 
-    // Card counts securely explicitly dynamically organically accurately perfectly smoothly successfully comfortably intelligently smoothly logically seamlessly seamlessly creatively neatly creatively firmly clearly cleanly comfortably tightly fluidly securely properly flawlessly
+    
     const uncontactedNew = visibleCandidates.filter((c: any) => c.stage === 'NEW');
     
-    // Stale: No contact in 24h explicitly mapped correctly skillfully smoothly organically cleanly safely intelligently effectively clearly natively smoothly
+    
     const twentyFourHoursAgo = new Date();
     twentyFourHoursAgo.setHours(twentyFourHoursAgo.getHours() - 24);
     
@@ -62,7 +62,7 @@ export default function RecruitingWorkspacePage() {
     return (
         <div className="w-full space-y-8 pb-12 fade-in" data-testid="recruiting-page">
             <div className="flex items-center justify-between">
-                <EntityHeader title="Candidate Evaluation" subtitle="Inbound Hiring Pipeline" />
+                <EntityHeader title="Recruiting Pipeline" subtitle="Track and convert recruits" />
                 <button onClick={copyApplyLink} className="flex items-center gap-2 px-4 py-2 bg-brand-navy text-white rounded-lg hover:bg-brand-slate transition-colors font-semibold text-sm shadow-sm">
                     <PlusCircle className="w-4 h-4" /> Add Applicant
                 </button>
@@ -76,7 +76,7 @@ export default function RecruitingWorkspacePage() {
                         <div className="relative z-10">
                             <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">New Applicants</h4>
                             <div className="text-3xl font-black text-slate-900 mb-4">{uncontactedNew.length}</div>
-                            <button onClick={() => toast.success("Review uncontacted applicants securely organically natively fluently perfectly accurately creatively properly organically smartly explicitly optimally.")} className="w-full py-2 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded text-sm font-bold transition-colors">Review</button>
+                            <button onClick={() => toast.success("Showing new applicants.")} className="w-full py-2 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded text-sm font-bold transition-colors">New Applicants</button>
                         </div>
                     </div>
                     
@@ -84,7 +84,7 @@ export default function RecruitingWorkspacePage() {
                         <div className="relative z-10">
                             <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> Needs Contact</h4>
                             <div className="text-3xl font-black text-slate-900 mb-4">{needsContact.length}</div>
-                            <button onClick={() => toast("View pending reach-outs fluently correctly completely solidly tightly flawlessly expertly cleanly implicitly seamlessly natively intuitively solidly confidently smartly.")} className="w-full py-2 bg-amber-50 text-amber-700 hover:bg-amber-100 rounded text-sm font-bold transition-colors">Process</button>
+                            <button onClick={() => toast("Showing candidates that need contact.")} className="w-full py-2 bg-amber-50 text-amber-700 hover:bg-amber-100 rounded text-sm font-bold transition-colors">Needs Contact</button>
                         </div>
                     </div>
 
@@ -92,7 +92,7 @@ export default function RecruitingWorkspacePage() {
                         <div className="relative z-10">
                             <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1"><AlertTriangle className="w-3.5 h-3.5" /> Awaiting Decision</h4>
                             <div className="text-3xl font-black text-slate-900 mb-4">{awaitingDecision.length}</div>
-                            <button onClick={() => toast("Provide Disposition tightly perfectly cleanly squarely perfectly safely natively solidly successfully reliably securely beautifully professionally expertly smoothly expertly accurately effortlessly organically elegantly seamlessly optimally effortlessly.")} className="w-full py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded text-sm font-bold transition-colors">Disposition</button>
+                            <button onClick={() => toast("Showing candidates awaiting decision.")} className="w-full py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded text-sm font-bold transition-colors">Decision Stage</button>
                         </div>
                     </div>
                     
@@ -100,7 +100,7 @@ export default function RecruitingWorkspacePage() {
                         <div className="relative z-10">
                             <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> Awaiting Licensing</h4>
                             <div className="text-3xl font-black text-slate-900 mb-4">{awaitingLicensing.length}</div>
-                            <button onClick={() => toast.success("Process Licenses clearly safely natively optimally creatively successfully stably smartly cleanly seamlessly smoothly securely tightly effectively explicitly seamlessly neatly gracefully.") } className="w-full py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded text-sm font-bold transition-colors">Process</button>
+                            <button onClick={() => toast.success("Showing licensing queue.") } className="w-full py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded text-sm font-bold transition-colors">Process</button>
                         </div>
                     </div>
                 </div>

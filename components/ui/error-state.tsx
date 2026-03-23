@@ -24,7 +24,7 @@ export function ErrorState({ title = 'System Interface Interrupted', message, re
 
   // Try to parse friendly resolutions from common NextAuth or DB error strings natively
   const defaultResolution = isTechnicalError 
-    ? 'If this visual interruption persists, please reach out to operations support natively.'
+    ? 'If this persists, please contact support.'
     : message.includes('Unauthorized') 
     ? 'Your session may have expired. Please sign in again.'
     : 'If this issue persists, please contact operations support.';

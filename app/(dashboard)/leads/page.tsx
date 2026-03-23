@@ -76,7 +76,7 @@ export default function LeadsListPage() {
             />
 
             <FilterBar 
-                searchPlaceholder="Search leads... (Not implemented in backend)"
+                searchPlaceholder="Search leads..."
                 searchValue=""
                 onSearchChange={() => {}} // Disabled locally per backend boundary limits
                 filters={[

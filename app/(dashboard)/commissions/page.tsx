@@ -81,8 +81,8 @@ export default function CommissionsListPage() {
     return (
         <div className="w-full">
             <EntityHeader 
-                title="Commissions Ledger" 
-                subtitle={user?.role === 'AGENT' ? 'Your personal commission tracking.' : 'Financial tracking and reconciliation.'}
+                title="Earnings" 
+                subtitle={user?.role === 'AGENT' ? 'Your earnings and payout history.' : 'Earnings tracking and reconciliation.'}
                 actions={
                     isOps && (
                         <button 
@@ -99,21 +99,21 @@ export default function CommissionsListPage() {
             {/* Summary Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 mt-6">
                 <div className="bg-white rounded-xl shadow-sm border border-emerald-200 p-5">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Paid MTD</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Paid This Month</p>
                     <p className="text-2xl font-black text-emerald-700">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
                 </div>
                 <div className="bg-white rounded-xl shadow-sm border border-amber-200 p-5">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Pending</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Pending Payouts</p>
                     <p className="text-2xl font-black text-amber-700">${pendingTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
                 </div>
                 <div className="bg-white rounded-xl shadow-sm border border-blue-200 p-5">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Total Paid</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Total Earned</p>
                     <p className="text-2xl font-black text-blue-700">${totalPaid.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
                 </div>
             </div>
 
             <FilterBar 
-                searchPlaceholder="Search via Policy ID... (Not implemented in backend)"
+                searchPlaceholder="Search..."
                 searchValue=""
                 onSearchChange={() => {}}
                 filters={[
@@ -134,7 +134,7 @@ export default function CommissionsListPage() {
                 data={commissions}
                 columns={columns}
                 isLoading={isLoading}
-                // Detail pages absent natively for pure financial ledgers unless specifically complex
+                // No detail page for earnings rows
             />
 
             <PaginationFooter 
@@ -151,7 +151,7 @@ export default function CommissionsListPage() {
                     title="Log Manual Statement"
                 >
                     <div className="p-4 mb-4 text-sm text-blue-800 bg-blue-50 rounded-md border border-blue-200">
-                        <strong>Notice:</strong> Carrier Reconciliations handle this naturally organically. This form is explicit override logic securely tracking manual exceptions natively.
+                        <strong>Notice:</strong> Carrier reconciliations usually handle this automatically. Use this form for manual exceptions only.
                     </div>
                     <CommissionForm 
                         onSuccess={() => setIsCreateOpen(false)} 
