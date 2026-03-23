@@ -14,6 +14,7 @@ export async function GET(req: NextRequest) {
         
         return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 200 });
     } catch (e: any) {
+        console.error('[achievements/live]', e.message, e.stack?.split('\n')[1]?.trim());
         return NextResponse.json<ApiError>({ 
             ok: false, 
             error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } 
