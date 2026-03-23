@@ -155,10 +155,9 @@ export default function AdminUsersPage() {
                 </div>
             )}
 
-            <div className="flex justify-between items-center mb-8">
+            <div className="mb-8 flex items-baseline justify-between">
                 <div>
-                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">Team Management</h1>
-                    <p className="text-sm text-slate-500 mt-1">Manage users, roles, and access.</p>
+                    <h1 className="text-2xl font-black tracking-tight text-brand-navy">Users</h1>
                 </div>
                 <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors" onClick={() => setShowCreate(!showCreate)}>
                     {showCreate ? 'Cancel' : '+ New User'}

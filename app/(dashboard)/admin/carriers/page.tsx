@@ -106,10 +106,9 @@ export default function AdminCarriersPage() {
 
     return (
         <div className="p-8 max-w-5xl mx-auto" data-testid="admin-carriers-page">
-            <div className="flex justify-between items-center mb-8">
+            <div className="mb-8 flex items-baseline justify-between">
                 <div>
-                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">Carrier Management</h1>
-                    <p className="text-sm text-slate-500 mt-1">Manage approved carrier partners and agent commission schedules.</p>
+                    <h1 className="text-2xl font-black tracking-tight text-brand-navy">Carriers</h1>
                 </div>
                 <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors" onClick={() => setShowCreate(!showCreate)}>
                     {showCreate ? 'Cancel' : '+ New Carrier'}

@@ -67,7 +67,7 @@ export function UnifiedDealForm() {
                 monthly_premium: dealData.monthly_premium ? Number(dealData.monthly_premium) : undefined,
                 lead_source_id: dealData.lead_source_id || undefined,
                 status: 'SUBMITTED',
-                payment_timing: dealData.paid_today === 'YES' ? 'PAID_TODAY' : 'SCHEDULED',
+                payment_timing: dealData.paid_today === 'YES' ? 'PAID_TODAY' : 'POST_DATED',
                 scheduled_draft_date: dealData.paid_today === 'NO' && dealData.scheduled_draft_date ? dealData.scheduled_draft_date : undefined
             };
 
@@ -127,7 +127,6 @@ export function UnifiedDealForm() {
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                 <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
                     <h2 className="text-lg font-bold text-brand-navy">1. Client Information</h2>
-                    <p className="text-sm text-slate-500">Enter the applicant&apos;s contact details.</p>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
@@ -165,7 +164,6 @@ export function UnifiedDealForm() {
                 <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
                     <div>
                         <h2 className="text-lg font-bold text-brand-navy">2. Policy Details</h2>
-                        <p className="text-sm text-slate-500">Select the carrier, product, and premium details.</p>
                     </div>
                     <div className="bg-green-500/10 text-green-700 px-3 py-1.5 rounded text-sm font-bold border border-green-500/20">
                         Annual Premium: {autoAnnual}/yr

@@ -44,7 +44,6 @@ export default function NewClientPage() {
             <div className="mb-8 flex items-baseline justify-between">
                 <div>
                     <h1 className="text-2xl font-black tracking-tight text-brand-navy">Add Client & Enter Deal</h1>
-                    <p className="text-slate-500 mt-1 font-medium">Record the inbound closing data to attach a structural deal instantly.</p>
                 </div>
             </div>
 

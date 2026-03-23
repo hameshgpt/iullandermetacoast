@@ -19,7 +19,6 @@ export default function NewApplicationPage() {
                     <FileText className="w-8 h-8" />
                 </div>
                 <h2 className="text-xl font-semibold text-slate-900">Application Context Required</h2>
-                <p className="text-slate-500 max-w-sm">Applications must be created directly from a Client Profile to ensure proper contextual binding and avoid manual UUID entries.</p>
                 <Link href="/clients" className="mt-4 px-4 py-2 bg-brand-navy text-white text-sm font-semibold rounded-md shadow-sm border border-brand-slate hover:bg-brand-slate transition-colors">
                     Go to Clients
                 </Link>
