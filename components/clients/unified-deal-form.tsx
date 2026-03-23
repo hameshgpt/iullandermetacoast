@@ -46,45 +46,34 @@ export function UnifiedDealForm() {
 
     const mutation = useMutation({
         mutationFn: async () => {
-            // STEP 1: Create Client
             const clientPayload = { ...clientData, date_of_birth: clientData.date_of_birth || undefined };
-            const clientRes = await fetch('/api/clients', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(clientPayload)
-            });
-            const clientDataObj = await clientRes.json();
-            if (!clientRes.ok || !clientDataObj.ok) throw new Error(clientDataObj.error?.message || 'Failed to create client.');
-            
-            const newClientId = clientDataObj.data.id;
-
-            // STEP 2: Instantly attach the Deal (Application mapping)
             const appPayload = {
-                client_id: newClientId,
                 carrier_id: dealData.carrier_id,
                 product_type: dealData.product_type,
                 face_amount: dealData.face_amount ? Number(dealData.face_amount) : undefined,
                 monthly_premium: dealData.monthly_premium ? Number(dealData.monthly_premium) : undefined,
                 lead_source_id: dealData.lead_source_id || undefined,
-                status: 'SUBMITTED',
                 payment_timing: dealData.paid_today === 'YES' ? 'PAID_TODAY' : 'POST_DATED',
                 scheduled_draft_date: dealData.paid_today === 'NO' && dealData.scheduled_draft_date ? dealData.scheduled_draft_date : undefined
             };
 
-            const appRes = await fetch('/api/applications', {
+            const unifiedPayload = {
+                client: clientPayload,
+                application: appPayload
+            };
+
+            const res = await fetch('/api/deals', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(appPayload)
+                body: JSON.stringify(unifiedPayload)
             });
             
-            const appDataObj = await appRes.json();
-            if (!appRes.ok || !appDataObj.ok) {
-                // Return soft warning since client stored cleanly, but application failed.
-                console.error("Deal instantiation error:", appDataObj.error);
-                throw new Error('Client saved, but deal attachment failed. Please complete application manually.');
+            const dataObj = await res.json();
+            if (!res.ok || !dataObj.ok) {
+                throw new Error(dataObj.error?.message || 'Failed to submit the client and deal. Database rolled back cleanly.');
             }
 
-            return { clientId: newClientId };
+            return { clientId: dataObj.data.client.id };
         },
         onSuccess: (data) => {
             toast.success('Client created and deal submitted.');
