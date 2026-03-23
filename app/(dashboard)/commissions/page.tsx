@@ -98,7 +98,7 @@ export default function CommissionsListPage() {
 
             {/* Summary Cards — Money Clarity */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 mt-6">
-                <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-xl shadow-md p-6 text-white md:col-span-1 metric-dominant">
+                <div className="bg-emerald-600 rounded-xl shadow-md p-6 text-white md:col-span-1">
                     <p className="text-xs font-bold text-emerald-200 uppercase tracking-widest mb-1">Paid This Month</p>
                     <p className="text-3xl font-black tracking-tight">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
                 </div>

@@ -75,7 +75,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                     </div>
 
                     {/* SECONDARY ROW — Pipeline metrics, muted */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 gap-4">
                         <div className="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
                             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Written Premium</p>
                             <p className="text-lg font-bold text-slate-700">${(kpis.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
@@ -84,37 +84,29 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Active Policies</p>
                             <p className="text-lg font-bold text-slate-700">{(kpis.policies_in_force || 0).toLocaleString()}</p>
                         </div>
-                        <div className="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Pitch Rate</p>
-                            <p className="text-lg font-bold text-slate-700">{cvs.leads_to_apps_ratio.toFixed(1)}%</p>
-                        </div>
-                        <div className="bg-white rounded-xl border border-slate-200/60 p-4 shadow-sm">
-                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Close Rate</p>
-                            <p className="text-lg font-bold text-slate-700">{cvs.apps_to_policies_ratio.toFixed(1)}%</p>
-                        </div>
                     </div>
                 </div>
             )}
 
-            {/* Today's Focus */}
+            {/* Today's Production */}
             <div>
                 <h3 className="text-lg font-bold text-brand-navy mb-4 flex items-center gap-2">
                     <Activity className="w-5 h-5 text-brand-accent" />
-                    Today&apos;s Focus
+                    Today&apos;s Production
                 </h3>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <ActionCard 
-                            title="Underwriting Follow-ups"
-                            count={queues.underwriting_referrals}
-                            href="/applications?queue=underwriting"
-                            urgency={queues.underwriting_referrals > 0 ? 'high' : 'low'}
+                        <StatCard 
+                            title="Deals Closed Today"
+                            value="0"
+                            icon={<ShieldCheck />}
+                            accentColor="neutral"
                         />
-                        <ActionCard 
-                            title="Post-Dated Confirmations"
-                            count={queues.post_dated_applications}
-                            href="/applications?queue=postdated"
-                            urgency={queues.post_dated_applications > 0 ? 'medium' : 'low'}
+                        <StatCard 
+                            title="Premium Written Today"
+                            value="$0"
+                            icon={<DollarSign />}
+                            accentColor="neutral"
                         />
                     </div>
                     {/* Recent Activity */}
