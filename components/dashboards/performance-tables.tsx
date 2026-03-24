@@ -6,128 +6,171 @@ import { ErrorState } from '../ui/error-state';
 
 export function AgentPerformanceTable() {
     const { data: user } = useUser();
-    const [period, setPeriod] = React.useState('week');
-    // Poll the edge every 5 seconds for live rank movement
-    const { data, isLoading, isError } = usePerformanceMetrics(period as any, 5000);
-
+    const [period, setPeriod] = React.useState('WEEK');
+    const [data, setData] = React.useState<{ rankings: any[], currentUserContext: any } | null>(null);
     const [prevRanks, setPrevRanks] = React.useState<Record<string, number>>({});
     const [rankDiffs, setRankDiffs] = React.useState<Record<string, number | 'NEW'>>({});
+    const [isLoading, setIsLoading] = React.useState(true);
 
-    const pd = (data as any)?.data || {};
-    const performances = pd.agent_performances || [];
+    const periodMap: any = {
+        'DAY': 'today',
+        'WEEK': 'this week',
+        'MONTH': 'this month',
+        'ALL_TIME': 'all time'
+    };
+
+    const fetchLiveRankings = async () => {
+        try {
+            const res = await fetch(`/api/dashboards/leaderboard?period=${period}`);
+            if (res.ok) {
+                const json = await res.json();
+                
+                if (json.rankings) {
+                    setPrevRanks(prev => {
+                        const currentRanks: Record<string, number> = {};
+                        const newDiffs: Record<string, number | 'NEW'> = {};
+                        let hasChanges = false;
+                        
+                        json.rankings.forEach((p: any) => {
+                            currentRanks[p.agent_id] = p.rank;
+                            if (prev[p.agent_id] !== undefined) {
+                                const diff = prev[p.agent_id] - p.rank; // old minus new -> positive is an improvement
+                                if (diff !== 0) {
+                                    newDiffs[p.agent_id] = diff;
+                                    hasChanges = true;
+                                }
+                            } else if (Object.keys(prev).length > 0) {
+                                newDiffs[p.agent_id] = 'NEW';
+                                hasChanges = true;
+                            }
+                        });
+
+                        if (hasChanges) {
+                            setRankDiffs(rd => ({ ...rd, ...newDiffs }));
+                            setTimeout(() => {
+                                setRankDiffs(rd => {
+                                    const next = { ...rd };
+                                    Object.keys(newDiffs).forEach(id => delete next[id]);
+                                    return next;
+                                });
+                            }, 2000);
+                        }
+                        return currentRanks;
+                    });
+                }
+                setData(json);
+            }
+        } catch (e) {
+            console.error(e);
+        } finally {
+            setIsLoading(false);
+        }
+    };
 
     React.useEffect(() => {
-        if (!performances || performances.length === 0) return;
-        
-        const currentRanks: Record<string, number> = {};
-        const newDiffs: Record<string, number | 'NEW'> = {};
-        let hasChanges = false;
+        // Initial Fetch
+        fetchLiveRankings();
+        // Polling Engine
+        const interval = setInterval(fetchLiveRankings, 5000);
+        return () => clearInterval(interval);
+    }, [period]);
 
-        performances.forEach((p: any, idx: number) => {
-            currentRanks[p.agent_id] = idx;
-            if (prevRanks[p.agent_id] !== undefined) {
-                const diff = prevRanks[p.agent_id] - idx; // oldRank - newRank (positive means improved)
-                if (diff !== 0) {
-                    newDiffs[p.agent_id] = diff;
-                    hasChanges = true;
-                }
-            } else if (Object.keys(prevRanks).length > 0) {
-                newDiffs[p.agent_id] = 'NEW';
-                hasChanges = true;
-            }
-        });
-
-        setPrevRanks(currentRanks);
-
-        if (hasChanges) {
-            setRankDiffs(prev => ({ ...prev, ...newDiffs }));
-            
-            // Clean up highlight classes smoothly after 2 seconds
-            setTimeout(() => {
-                setRankDiffs(prev => {
-                    const next = { ...prev };
-                    Object.keys(newDiffs).forEach(id => delete next[id]);
-                    return next;
-                });
-            }, 2000);
-        }
-    }, [performances]);
+    const ctx = data?.currentUserContext;
+    const rankings = data?.rankings || [];
 
     return (
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
             <div className="px-6 py-5 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
-                <h3 className="text-lg font-bold text-brand-navy">Global Agent Leaderboard</h3>
+                <h3 className="text-lg font-bold text-brand-navy">Live Agent Leaderboard</h3>
                 <select 
                     value={period}
                     onChange={(e) => setPeriod(e.target.value)}
-                    className="ml-4 text-xs font-bold text-brand-navy uppercase tracking-widest bg-white border border-slate-200 rounded-md py-1.5 px-3 focus:outline-none focus:ring-2 focus:ring-brand-blue shadow-sm"
+                    className="ml-4 text-xs font-bold text-brand-navy uppercase tracking-widest bg-white border border-slate-200 rounded-md py-1.5 px-3 focus:outline-none focus:ring-2 focus:ring-brand-blue shadow-sm cursor-pointer"
                 >
-                    <option value="week">Weekly</option>
-                    <option value="month">Monthly</option>
-                    <option value="all_time">All-Time</option>
+                    <option value="DAY">Daily</option>
+                    <option value="WEEK">Weekly</option>
+                    <option value="MONTH">Monthly</option>
+                    <option value="ALL_TIME">All Time</option>
                 </select>
             </div>
+            
+            <div className="bg-brand-navy text-white px-6 py-4 flex items-center justify-between shadow-inner">
+                {ctx && ctx.rank ? (
+                    <div className="flex items-center gap-4">
+                        <span className="text-sm font-semibold tracking-wide">
+                            You are <span className="text-emerald-400 font-black px-1.5 bg-emerald-400/10 rounded">#{ctx.rank}</span> {periodMap[period]}
+                        </span>
+                        {ctx.gap_to_next > 0 && (
+                            <span className="text-xs font-bold text-amber-200 bg-amber-400/20 px-2.5 py-1 rounded shadow-sm">
+                                ${ctx.gap_to_next.toLocaleString()} behind #{ctx.rank - 1}
+                            </span>
+                        )}
+                        {ctx.rank === 1 && (
+                            <span className="text-xs font-bold text-yellow-300 bg-yellow-400/20 px-2.5 py-1 rounded shadow-sm border border-yellow-500/30">
+                                🏆 SYSTEM LEADER
+                            </span>
+                        )}
+                    </div>
+                ) : (
+                    <div className="text-sm font-semibold tracking-wide text-slate-300">
+                        No rank yet — close your first deal to enter.
+                    </div>
+                )}
+            </div>
+
             <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-slate-200">
                     <thead className="bg-slate-50">
                         <tr>
                             <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Rank</th>
                             <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Agent Name</th>
-                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Written / Placed Premium</th>
-                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Paid Commissions</th>
-                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Placement Rate</th>
-                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Persistency</th>
+                            <th className="px-6 py-3 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">Deals</th>
+                            <th className="px-6 py-3 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">Premium Written</th>
                         </tr>
                     </thead>
                     <tbody className="bg-white divide-y divide-slate-200">
-                        {performances.length === 0 ? (
-                            <tr><td colSpan={6} className="px-6 py-8 text-center text-sm font-bold tracking-widest uppercase text-slate-400">No production yet — closed deals map automatically to rank.</td></tr>
+                        {isLoading && rankings.length === 0 ? (
+                            <tr><td colSpan={4} className="px-6 py-8"><LoadingSpinner /></td></tr>
+                        ) : rankings.length === 0 ? (
+                            <tr><td colSpan={4} className="px-6 py-12 text-center text-sm font-bold tracking-widest uppercase text-slate-400">No production yet — close your first deal to enter rankings</td></tr>
                         ) : (
-                            performances.map((p: any, idx: number) => {
+                            rankings.map((p: any) => {
                                 const isMe = user?.id === p.agent_id;
-                                let gapToNext = null;
-                                if (isMe && idx > 0 && performances[0]) {
-                                    const diff = performances[0].written_premium - p.written_premium;
-                                    gapToNext = <span className="ml-2 text-[10px] text-amber-700 font-bold bg-amber-100/50 px-2 py-0.5 rounded border border-amber-200">${diff.toLocaleString(undefined, { maximumFractionDigits: 0 })} to reach #1</span>;
-                                } else if (isMe && idx === 0) {
-                                    gapToNext = <span className="ml-2 text-[10px] text-emerald-700 font-bold bg-emerald-100/50 px-2 py-0.5 rounded border border-emerald-200">System Leader</span>;
-                                }
-
                                 const diff = rankDiffs[p.agent_id] || 0;
                                 const isNew = diff === 'NEW';
                                 const isUp = !isNew && (diff as number) > 0;
                                 const isDown = !isNew && (diff as number) < 0;
                                 
-                                let highlightClass = isMe ? "bg-amber-50/40 border-y-2 border-amber-200" : "border-b border-white/5";
-                                
-                                if (isNew) highlightClass = "bg-indigo-50/50 border-y border-indigo-200";
-                                if (isUp) highlightClass = "bg-emerald-50/50 border-y border-emerald-200";
-                                if (isDown) highlightClass = "bg-red-50/50 border-y border-red-200";
+                                let highlightClass = isMe ? "bg-amber-50/40" : "";
+                                if (isNew) highlightClass = "bg-indigo-50/50";
+                                if (isUp) highlightClass = "bg-emerald-50/50";
+                                if (isDown) highlightClass = "bg-red-50/50";
 
                                 return (
-                                <tr key={p.agent_id} className={`${highlightClass} transition-colors duration-700`}>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-slate-800 relative">
-                                    {isMe && !isUp && !isDown && !isNew && <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-400"></div>}
-                                    #{idx + 1}
-                                    {isNew && <span className="ml-3 font-bold text-indigo-600 bg-indigo-100/50 px-1.5 py-0.5 rounded border border-indigo-200 uppercase text-[10px] tracking-widest">NEW</span>}
-                                    {isUp && <span className="ml-3 font-bold text-emerald-600 bg-emerald-100/50 px-1.5 py-0.5 rounded border border-emerald-200">↑ +{diff}</span>}
-                                    {isDown && <span className="ml-3 font-bold text-red-600 bg-red-100/50 px-1.5 py-0.5 rounded border border-red-200">↓ {Math.abs(diff as number)}</span>}
-                                </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-brand-navy">
-                                    {p.agent_name}
-                                    {isMe && <span className="ml-2 text-[9px] bg-brand-navy text-white px-2 py-[2px] rounded uppercase tracking-widest shadow-sm">You</span>}
-                                    {idx === 0 && <span className="ml-2 text-[9px] bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 px-2 py-[2px] rounded uppercase tracking-widest shadow-sm font-black inline-flex items-center gap-1">Top Producer</span>}
-                                    {gapToNext}
-                                </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
-                                    <span className="font-semibold text-slate-900">${p.written_premium.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
-                                    <span className="text-xs ml-1 text-slate-400">/ ${p.placed_premium.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
-                                </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">${p.paid_commissions.toLocaleString()}</td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{p.placement_rate}% <span className="text-xs text-slate-400">({p.placed_deals}/{p.written_deals})</span></td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{p.persistency_rate}%</td>
-                            </tr>
-                        )}))}
+                                <tr key={p.agent_id} className={`${highlightClass} transition-all duration-300 group`}>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-slate-800 relative">
+                                        {isMe && <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.5)]"></div>}
+                                        <span className="flex items-center">
+                                            #{p.rank}
+                                            {isNew && <span className="ml-3 font-bold text-indigo-600 bg-indigo-100/80 px-1.5 py-0.5 rounded text-[10px] tracking-widest shadow-sm">NEW</span>}
+                                            {isUp && <span className="ml-3 font-bold text-emerald-600 bg-emerald-100/80 px-1.5 py-0.5 rounded text-[11px] shadow-sm tracking-wider">↑ +{diff}</span>}
+                                            {isDown && <span className="ml-3 font-bold text-red-600 bg-red-100/80 px-1.5 py-0.5 rounded text-[11px] shadow-sm tracking-wider">↓ {Math.abs(diff as number)}</span>}
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-brand-navy">
+                                        {p.first_name} {p.last_name}
+                                        {isMe && <span className="ml-2 text-[9px] bg-brand-navy text-white px-2 py-[2px] rounded uppercase tracking-widest shadow-sm">You</span>}
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-600 text-right">
+                                        {p.deals_count}
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-emerald-700 text-right">
+                                        ${p.total_premium.toLocaleString()}
+                                    </td>
+                                </tr>
+                                );
+                            })
+                        )}
                     </tbody>
                 </table>
             </div>

@@ -57,3 +57,95 @@ export async function fetchAgentsMetadata(client: PoolClient, agentIds: string[]
     const { rows } = await client.query(`SELECT id, first_name, last_name FROM users WHERE id IN (${placeholders});`, agentIds);
     return rows.reduce((acc, row) => ({ ...acc, [row.id]: { first_name: row.first_name, last_name: row.last_name } }), {});
 }
+
+// 4. Live Leaderboard System (Pressure Engine)
+export type LivePeriod = 'DAY' | 'WEEK' | 'MONTH' | 'ALL_TIME';
+
+export interface LiveLeaderboardRow {
+    rank: number;
+    agent_id: string;
+    first_name: string;
+    last_name: string;
+    total_premium: number;
+    deals_count: number;
+    gap_to_next: number;
+    gap_to_first: number;
+}
+
+export interface LiveLeaderboardResponse {
+    rankings: LiveLeaderboardRow[];
+    currentUserContext: {
+        rank: number | null;
+        total: number;
+        gap_to_next: number;
+        gap_to_first: number;
+    };
+}
+
+export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod, currentUserId: string): Promise<LiveLeaderboardResponse> {
+    let dateClause = '';
+    if (period === 'DAY') dateClause = "AND a.submission_date >= current_date";
+    if (period === 'WEEK') dateClause = "AND a.submission_date >= date_trunc('week', current_date)";
+    if (period === 'MONTH') dateClause = "AND a.submission_date >= date_trunc('month', current_date)";
+
+    const { rows } = await client.query(`
+        SELECT 
+            u.id as agent_id,
+            u.first_name,
+            u.last_name,
+            COALESCE(SUM(a.annual_premium), 0) as total_premium,
+            COUNT(a.id) as deals_count
+        FROM applications a
+        JOIN users u ON u.id = a.agent_id
+        WHERE a.payment_timing = 'PAID_TODAY' AND a.status != 'CANCELLED'
+        ${dateClause}
+        GROUP BY u.id
+        ORDER BY total_premium DESC;
+    `);
+
+    const rankings: LiveLeaderboardRow[] = [];
+    let currentUserTotal = 0;
+    let currentUserRank: number | null = null;
+    let currentUserGapToNext = 0;
+    let currentUserGapToFirst = 0;
+
+    const topPremium = rows.length > 0 ? parseFloat(rows[0].total_premium) : 0;
+
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const currentPremium = parseFloat(row.total_premium);
+        const nextPremium = (i > 0) ? parseFloat(rows[i - 1].total_premium) : currentPremium;
+
+        const gap_to_next = nextPremium - currentPremium;
+        const gap_to_first = topPremium - currentPremium;
+        const rank = i + 1;
+
+        rankings.push({
+            rank,
+            agent_id: row.agent_id,
+            first_name: row.first_name,
+            last_name: row.last_name,
+            total_premium: currentPremium,
+            deals_count: parseInt(row.deals_count, 10),
+            gap_to_next,
+            gap_to_first
+        });
+
+        if (row.agent_id === currentUserId) {
+            currentUserRank = rank;
+            currentUserTotal = currentPremium;
+            currentUserGapToNext = gap_to_next;
+            currentUserGapToFirst = gap_to_first;
+        }
+    }
+
+    return {
+        rankings,
+        currentUserContext: {
+            rank: currentUserRank,
+            total: currentUserTotal,
+            gap_to_next: currentUserGapToNext,
+            gap_to_first: currentUserGapToFirst
+        }
+    };
+}
