@@ -48,31 +48,31 @@ export async function fetchLeadSourceMetrics(client: PoolClient, filters: Perfor
         ),
         app_stats AS (
             SELECT 
-                COALESCE(a.lead_source_id, (SELECT id FROM system_other)) as source_id,
+                a.lead_source_id as source_id,
                 COUNT(a.id) as deal_count
             FROM applications a
             WHERE 1=1 ${dateFilter}
-            GROUP BY COALESCE(a.lead_source_id, (SELECT id FROM system_other))
+            GROUP BY a.lead_source_id
         ),
         policy_stats AS (
             SELECT 
-                COALESCE(a.lead_source_id, (SELECT id FROM system_other)) as source_id,
+                a.lead_source_id as source_id,
                 COUNT(p.id) as placed_deals_count,
                 SUM(p.annual_premium) as placed_premium
             FROM policies p
             JOIN applications a ON p.application_id = a.id
             WHERE p.status = 'ACTIVE' ${dateFilter.replace(/a\.created_at/g, 'p.created_at')}
-            GROUP BY COALESCE(a.lead_source_id, (SELECT id FROM system_other))
+            GROUP BY a.lead_source_id
         ),
         commission_stats AS (
             SELECT 
-                COALESCE(a.lead_source_id, (SELECT id FROM system_other)) as source_id,
+                a.lead_source_id as source_id,
                 SUM(c.paid_commission) as paid_commissions
             FROM policy_commissions c
             JOIN policies p ON c.policy_id = p.id
             JOIN applications a ON p.application_id = a.id
             WHERE c.commission_status = 'PAID' ${dateFilter.replace(/a\.created_at/g, 'c.created_at')}
-            GROUP BY COALESCE(a.lead_source_id, (SELECT id FROM system_other))
+            GROUP BY a.lead_source_id
         ),
         unique_sources AS (
             SELECT source_id FROM app_stats
@@ -120,11 +120,11 @@ export async function fetchRecruiterMetrics(client: PoolClient, filters: Perform
             r.assigned_recruiter_id as recruiter_id,
             COALESCE(u.first_name || ' ' || u.last_name, 'Unknown Recruiter') as recruiter_name,
             COUNT(r.id) as assigned_count,
-            COUNT(r.id) FILTER (WHERE r.status IN ('CONTACTED', 'INTERVIEW_SCHEDULED', 'QUALIFIED', 'HIRED', 'CONVERTED_TO_AGENT')) as contacted_count,
-            COUNT(r.id) FILTER (WHERE r.status IN ('QUALIFIED', 'HIRED', 'CONVERTED_TO_AGENT')) as qualified_count,
-            COUNT(r.id) FILTER (WHERE r.status IN ('HIRED', 'CONVERTED_TO_AGENT')) as hired_count,
+            COUNT(r.id) FILTER (WHERE r.stage IN ('CONTACTED', 'INTERVIEW_SCHEDULED', 'QUALIFIED', 'HIRED', 'CONVERTED_TO_AGENT')) as contacted_count,
+            COUNT(r.id) FILTER (WHERE r.stage IN ('QUALIFIED', 'HIRED', 'CONVERTED_TO_AGENT')) as qualified_count,
+            COUNT(r.id) FILTER (WHERE r.stage IN ('HIRED', 'CONVERTED_TO_AGENT')) as hired_count,
             0 as awaiting_licensing_count,
-            COUNT(r.id) FILTER (WHERE r.status = 'CONVERTED_TO_AGENT') as contracted_count
+            COUNT(r.id) FILTER (WHERE r.stage = 'CONVERTED_TO_AGENT') as contracted_count
         FROM recruiting_candidates r
         LEFT JOIN users u ON r.assigned_recruiter_id = u.id
         WHERE r.assigned_recruiter_id IS NOT NULL ${dateFilter}

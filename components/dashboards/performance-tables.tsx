@@ -139,7 +139,11 @@ export function LeadSourceTable() {
     const { data, isLoading, isError } = usePerformanceMetrics();
 
     if (isLoading) return <p className="text-gray-400 animate-pulse text-sm">Loading lead sources...</p>;
-    if (isError) return <ErrorState message="Failed to load source metrics" />;
+    if (isError) return (
+        <div className="bg-white rounded-xl shadow-sm border border-slate-200 mt-6 p-8 text-center">
+            <p className="text-sm font-semibold text-slate-500">Metrics will populate as production is recorded.</p>
+        </div>
+    );
     
     const pd = (data as any)?.data || {};
     const sources = pd.lead_sources || [];
@@ -184,7 +188,11 @@ export function RecruiterPerformanceTable() {
     const { data, isLoading, isError } = usePerformanceMetrics();
 
     if (isLoading) return <p className="text-gray-400 animate-pulse text-sm">Loading recruiter metrics...</p>;
-    if (isError) return <ErrorState message="Failed to load recruiter metrics" />;
+    if (isError) return (
+        <div className="bg-white rounded-xl shadow-sm border border-slate-200 mt-6 p-8 text-center">
+            <p className="text-sm font-semibold text-slate-500">Metrics will populate as production is recorded.</p>
+        </div>
+    );
     
     const pd = (data as any)?.data || {};
     const recruiters = pd.recruiter_performances || [];

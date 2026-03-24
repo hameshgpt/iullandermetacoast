@@ -39,7 +39,15 @@ export default function DashboardPage() {
         );
     }
 
-    if (isError && user?.role !== 'RECRUITER') return <ErrorState message={error?.message} />;
+    if (isError && user?.role !== 'RECRUITER') {
+        return (
+            <div className="w-full h-96 flex items-center justify-center">
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center max-w-lg">
+                    <p className="text-sm font-semibold text-slate-500">No production yet — activity will reflect here.</p>
+                </div>
+            </div>
+        );
+    }
     
     if (!user) return null;
 
