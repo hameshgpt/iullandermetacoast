@@ -183,10 +183,11 @@ export function UnifiedDealForm() {
                             onChange={handleDealChange}
                             className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
                         >
-                            <option value="TERM">Term Life</option>
-                            <option value="IUL">Indexed Universal Life (IUL)</option>
+                            <option value="TERM">Term</option>
+                            <option value="IUL">IUL</option>
                             <option value="WHOLE_LIFE">Whole Life</option>
                             <option value="FINAL_EXPENSE">Final Expense</option>
+                            <option value="GUARANTEED_ISSUE">Guaranteed Issue</option>
                         </select>
                     </div>
                     <div>

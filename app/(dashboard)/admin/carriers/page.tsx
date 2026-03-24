@@ -28,8 +28,6 @@ export default function AdminCarriersPage() {
     const [agencyRate, setAgencyRate] = useState('0');
     const [advMonths, setAdvMonths] = useState('0');
     const [defAgentRate, setDefAgentRate] = useState('0');
-    const [prodType, setProdType] = useState('');
-    const [effDate, setEffDate] = useState('');
 
     // Edit form
     const [editName, setEditName] = useState('');
@@ -37,8 +35,6 @@ export default function AdminCarriersPage() {
     const [editAgencyRate, setEditAgencyRate] = useState('0');
     const [editAdvMonths, setEditAdvMonths] = useState('0');
     const [editDefAgentRate, setEditDefAgentRate] = useState('0');
-    const [editProdType, setEditProdType] = useState('');
-    const [editEffDate, setEditEffDate] = useState('');
 
     useEffect(() => {
         fetchCarriers();
@@ -68,9 +64,7 @@ export default function AdminCarriersPage() {
                     commission_rate: parseFloat(commissionRate),
                     agency_commission_rate: parseFloat(agencyRate),
                     advanceable_months: parseInt(advMonths, 10),
-                    default_agent_commission_rate: parseFloat(defAgentRate),
-                    product_type: prodType,
-                    effective_date: effDate || null
+                    default_agent_commission_rate: parseFloat(defAgentRate)
                 })
             });
             if (!res.ok) {
@@ -83,8 +77,6 @@ export default function AdminCarriersPage() {
             setAgencyRate('0');
             setAdvMonths('0');
             setDefAgentRate('0');
-            setProdType('');
-            setEffDate('');
             fetchCarriers();
         } catch (err: any) {
             alert(err.message);
@@ -102,9 +94,7 @@ export default function AdminCarriersPage() {
                     commission_rate: parseFloat(editRate),
                     agency_commission_rate: parseFloat(editAgencyRate),
                     advanceable_months: parseInt(editAdvMonths, 10),
-                    default_agent_commission_rate: parseFloat(editDefAgentRate),
-                    product_type: editProdType,
-                    effective_date: editEffDate || null
+                    default_agent_commission_rate: parseFloat(editDefAgentRate)
                 })
             });
             if (!res.ok) {
@@ -140,8 +130,6 @@ export default function AdminCarriersPage() {
         setEditAgencyRate(String(c.agency_commission_rate || 0));
         setEditAdvMonths(String(c.advanceable_months || 0));
         setEditDefAgentRate(String(c.default_agent_commission_rate || 0));
-        setEditProdType(c.product_type || '');
-        setEditEffDate(c.effective_date ? String(c.effective_date).split('T')[0] : '');
     }
 
     if (loading) return <div className="p-8 text-gray-400">Loading carrier registry...</div>;
@@ -164,14 +152,10 @@ export default function AdminCarriersPage() {
                     <div className="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
                     <h3 className="text-lg font-bold text-slate-800 mb-4">Add New Carrier Definition</h3>
                     <form onSubmit={handleCreate} className="grid grid-cols-3 gap-6 max-w-4xl">
-                        <div className="space-y-4">
+                        <div className="space-y-4 col-span-1">
                             <div>
                                 <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Carrier Name</label>
                                 <input required value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Pacific Life" className="w-full border border-slate-300 rounded-md p-2 text-sm" />
-                            </div>
-                            <div>
-                                <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Product Type</label>
-                                <input value={prodType} onChange={e => setProdType(e.target.value)} placeholder="e.g. IUL, Term" className="w-full border border-slate-300 rounded-md p-2 text-sm" />
                             </div>
                         </div>
                         <div className="space-y-4">
@@ -189,10 +173,6 @@ export default function AdminCarriersPage() {
                                 <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Advanceable Months</label>
                                 <input required type="number" min="0" max="24" value={advMonths} onChange={e => setAdvMonths(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
                             </div>
-                            <div>
-                                <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Effective Start Date</label>
-                                <input type="date" value={effDate} onChange={e => setEffDate(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
-                            </div>
                         </div>
                         <div className="col-span-3 mt-2">
                             <button type="submit" className="px-8 py-2.5 rounded-md text-white font-semibold text-sm bg-slate-900 hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]">Deploy Carrier Economics</button>
@@ -205,11 +185,10 @@ export default function AdminCarriersPage() {
                 <table className="w-full text-sm text-left min-w-[1000px]">
                     <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold tracking-wider">
                         <tr>
-                            <th className="px-5 py-4">Carrier & Product</th>
+                            <th className="px-5 py-4">Carrier</th>
                             <th className="px-5 py-4">Agency Comp</th>
                             <th className="px-5 py-4 w-32">Agent Default</th>
                             <th className="px-5 py-4">Advance</th>
-                            <th className="px-5 py-4">Effective</th>
                             <th className="px-5 py-4">Status</th>
                             <th className="px-5 py-4 text-right">Controls</th>
                         </tr>
@@ -221,13 +200,9 @@ export default function AdminCarriersPage() {
                                     {editingId === c.id ? (
                                         <div className="space-y-2">
                                             <input value={editName} onChange={e => setEditName(e.target.value)} placeholder="Name" className="border border-blue-300 rounded-md p-1.5 text-sm w-full" />
-                                            <input value={editProdType} onChange={e => setEditProdType(e.target.value)} placeholder="Type" className="border border-blue-300 rounded-md p-1.5 text-[11px] w-full" />
                                         </div>
                                     ) : (
-                                        <>
-                                            <div className="font-bold text-slate-900">{c.name}</div>
-                                            {c.product_type && <div className="text-xs text-slate-400 mt-0.5">{c.product_type}</div>}
-                                        </>
+                                        <div className="font-bold text-slate-900">{c.name}</div>
                                     )}
                                 </td>
                                 <td className="px-5 py-4">
@@ -251,13 +226,7 @@ export default function AdminCarriersPage() {
                                         <span className="text-slate-600">{c.advanceable_months || 0} mos</span>
                                     )}
                                 </td>
-                                <td className="px-5 py-4">
-                                    {editingId === c.id ? (
-                                        <input type="date" value={editEffDate} onChange={e => setEditEffDate(e.target.value)} className="border border-blue-300 rounded-md p-1.5 text-[11px]" />
-                                    ) : (
-                                        <span className="text-[11px] text-slate-500 whitespace-nowrap">{c.effective_date ? String(c.effective_date).split('T')[0] : 'N/A'}</span>
-                                    )}
-                                </td>
+
                                 <td className="px-5 py-4">
                                     {c.is_active ? (
                                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
@@ -291,7 +260,7 @@ export default function AdminCarriersPage() {
                         ))}
                         {carriers.length === 0 && (
                             <tr>
-                                <td colSpan={7} className="px-5 py-10 text-center text-slate-500">
+                                <td colSpan={6} className="px-5 py-10 text-center text-slate-500">
                                     No carriers configured. Click &quot;+ New Carrier&quot; to establish baseline economics.
                                 </td>
                             </tr>

@@ -38,6 +38,9 @@ async function purge() {
         
         await client.query(`TRUNCATE TABLE ${tablesToTruncate.join(', ')} CASCADE;`);
         
+        console.log('Purging resiliency test agents...');
+        await client.query(`DELETE FROM users WHERE email LIKE '%@test.domain'`);
+
         await client.query('COMMIT');
         console.log('Successfully purged all test data. Production is clean for launch.');
     } catch (e) {
