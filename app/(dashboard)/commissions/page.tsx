@@ -71,9 +71,6 @@ export default function CommissionsListPage() {
     const paidMTD = commissions
         .filter((c: any) => c.commission_status === 'PAID' && new Date(c.carrier_statement_date || c.created_at) >= monthStart)
         .reduce((sum: number, c: any) => sum + Number(c.paid_commission || 0), 0);
-    const pendingTotal = commissions
-        .filter((c: any) => c.commission_status === 'PENDING' || c.commission_status === 'EXPECTED')
-        .reduce((sum: number, c: any) => sum + Number(c.paid_commission || c.estimated_commission || 0), 0);
     const totalPaid = commissions
         .filter((c: any) => c.commission_status === 'PAID')
         .reduce((sum: number, c: any) => sum + Number(c.paid_commission || 0), 0);
@@ -97,23 +94,19 @@ export default function CommissionsListPage() {
             />
 
             {/* Summary Cards — Money Clarity */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 mt-6">
                 <div className="bg-emerald-600 rounded-xl shadow-md p-6 text-white md:col-span-1">
                     <p className="text-xs font-bold text-emerald-200 uppercase tracking-widest mb-1">Paid This Month</p>
                     <p className="text-3xl font-black tracking-tight">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
                 </div>
-                <div className="bg-white rounded-xl shadow-sm border border-amber-200 p-5">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Pending Payouts</p>
-                    <p className="text-2xl font-black text-amber-700">${pendingTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
-                </div>
                 <div className="bg-white rounded-xl shadow-sm border border-blue-200 p-5">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Total Earned</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Lifetime Earnings Verified</p>
                     <p className="text-2xl font-black text-blue-700">${totalPaid.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
                 </div>
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Next Payout</p>
-                    <p className="text-lg font-bold text-slate-700">End of Month</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">Carrier settlement cycle</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Next Payout Status</p>
+                    <p className="text-lg font-bold text-slate-700">Awaiting Carrier Statement</p>
+                    <p className="text-[10px] text-slate-400 mt-0.5">Automated settlement active</p>
                 </div>
             </div>
 

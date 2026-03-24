@@ -26,7 +26,6 @@ export function Sidebar() {
         { label: 'Book of Business', href: '/clients', icon: Briefcase, show: isNotRecruiter },
         
         // Operations 
-        { label: 'Policies', href: '/policies', icon: Shield, show: isNotRecruiter },
         { label: 'Earnings', href: '/commissions', icon: CreditCard, show: isNotRecruiter }, 
         
         // Admins & Ops exclusive

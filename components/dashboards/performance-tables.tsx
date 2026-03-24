@@ -1,9 +1,11 @@
 import * as React from 'react';
 import { usePerformanceMetrics } from '@/hooks/use-performance';
+import { useUser } from '@/hooks/use-user';
 import { LoadingSpinner } from '../ui/loading-spinner';
 import { ErrorState } from '../ui/error-state';
 
 export function AgentPerformanceTable() {
+    const { data: user } = useUser();
     const { data, isLoading, isError } = usePerformanceMetrics();
 
     if (isLoading) return <p className="text-gray-400 animate-pulse text-sm">Loading performance metrics...</p>;
@@ -35,10 +37,25 @@ export function AgentPerformanceTable() {
                         {performances.length === 0 ? (
                             <tr><td colSpan={7} className="px-6 py-4 text-center text-sm text-gray-400">No agent performance data found.</td></tr>
                         ) : (
-                            performances.map((p: any, idx: number) => (
-                                <tr key={p.agent_id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-slate-900">#{idx + 1}</td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-brand-navy">{p.agent_name}</td>
+                            performances.map((p: any, idx: number) => {
+                                const isMe = user?.id === p.agent_id;
+                                let gapToNext = null;
+                                if (isMe && idx > 0) {
+                                    const diff = performances[idx - 1].placed_premium - p.placed_premium;
+                                    gapToNext = <span className="ml-2 text-[10px] text-amber-700 font-bold bg-amber-100/50 px-2 py-0.5 rounded border border-amber-200">${diff.toLocaleString()} to pass {performances[idx - 1].agent_name.split(' ')[0]}</span>;
+                                }
+
+                                return (
+                                <tr key={p.agent_id} className={isMe ? "bg-amber-50/40 border-y-2 border-amber-200 relative group" : "border-b border-white/5 hover:bg-slate-50 transition-colors group"}>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-slate-800">
+                                    {isMe && <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-400"></div>}
+                                    #{idx + 1}
+                                </td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-brand-navy">
+                                    {p.agent_name}
+                                    {isMe && <span className="ml-2 text-[9px] bg-brand-navy text-white px-2 py-[2px] rounded uppercase tracking-widest shadow-sm">You</span>}
+                                    {gapToNext}
+                                </td>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-amber-600">{p.composite_score}</td>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
                                     <span className="font-semibold text-green-700">${p.placed_premium.toLocaleString()}</span>
@@ -48,7 +65,7 @@ export function AgentPerformanceTable() {
                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{p.placement_rate}% <span className="text-xs text-slate-400">({p.placed_deals}/{p.written_deals})</span></td>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{p.persistency_rate}%</td>
                             </tr>
-                        )))}
+                        )}))}
                     </tbody>
                 </table>
             </div>

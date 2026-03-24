@@ -7,12 +7,19 @@ export async function insertPolicy(
 ): Promise<PolicyDto> {
     const { rows } = await client.query(
         `INSERT INTO policies 
-         (application_id, agent_id, client_id, carrier_id, policy_number, product_type, face_amount, monthly_premium, annual_premium, effective_date, placed_date, status)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) 
-         RETURNING id, application_id, client_id, agent_id, carrier_id, product_type, face_amount, monthly_premium, annual_premium, status, effective_date, placed_date, created_at, updated_at;`,
-        [data.application_id, data.agent_id, data.client_id, data.carrier_id, data.encrypted_policy_number, data.product_type, data.face_amount, data.monthly_premium, data.annual_premium, data.effective_date || null, data.placed_date || null, data.status]
+         (application_id, agent_id, client_id, carrier_id, policy_number, annual_premium, monthly_premium, effective_date, status)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) 
+         RETURNING id, application_id, client_id, agent_id, carrier_id, monthly_premium, annual_premium, status, effective_date, created_at, updated_at;`,
+        [data.application_id, data.agent_id, data.client_id, data.carrier_id, data.encrypted_policy_number, data.annual_premium, data.monthly_premium, data.effective_date || null, data.status]
     );
-    return rows[0] as PolicyDto;
+
+    // After insert, we must return the full DTO to the service layer. We simulate the join manually here for simplicity:
+    return {
+        ...rows[0],
+        product_type: data.product_type,
+        face_amount: data.face_amount,
+        placed_date: null
+    } as PolicyDto;
 }
 
 export async function updatePolicy(client: PoolClient, id: string, data: UpdatePolicyInput): Promise<PolicyDto> {
@@ -32,22 +39,27 @@ export async function updatePolicy(client: PoolClient, id: string, data: UpdateP
         }
     }
     if (data.effective_date) { updates.push(`effective_date = $${idx++}`); values.push(data.effective_date); }
-    if (data.placed_date) { updates.push(`placed_date = $${idx++}`); values.push(data.placed_date); }
 
     updates.push(`updated_at = NOW()`);
     
     const { rows } = await client.query(
         `UPDATE policies SET ${updates.join(', ')} WHERE id = $1 
-         RETURNING id, application_id, client_id, agent_id, carrier_id, product_type, face_amount, monthly_premium, annual_premium, status, effective_date, placed_date, created_at, updated_at;`, 
+         RETURNING id, application_id, client_id, agent_id, carrier_id, monthly_premium, annual_premium, status, effective_date, created_at, updated_at;`, 
         values
     );
-    return rows[0] as PolicyDto;
+
+    const fullPol = await getPolicyById(client, id);
+    return fullPol as PolicyDto;
 }
 
 export async function getPolicyById(client: PoolClient, id: string): Promise<PolicyDto | null> {
     const { rows } = await client.query(
-        `SELECT id, application_id, client_id, agent_id, carrier_id, product_type, face_amount, monthly_premium, annual_premium, status, effective_date, placed_date, created_at, updated_at 
-         FROM policies WHERE id = $1`, [id]
+        `SELECT p.id, p.application_id, p.client_id, p.agent_id, p.carrier_id, 
+                a.product_type, a.face_amount, 
+                p.monthly_premium, p.annual_premium, p.status, p.effective_date, p.created_at, p.updated_at 
+         FROM policies p
+         LEFT JOIN applications a ON a.id = p.application_id
+         WHERE p.id = $1`, [id]
     );
     return (rows[0] as PolicyDto) || null;
 }
@@ -59,18 +71,22 @@ export async function fetchPoliciesList(client: PoolClient, filters: PolicyListF
     const values: any[] = [];
     let idx = 1;
 
-    if (filters.status) { queryClause += `AND status = $${idx++} `; values.push(filters.status); }
-    if (filters.agentId) { queryClause += `AND agent_id = $${idx++} `; values.push(filters.agentId); }
-    if (filters.clientId) { queryClause += `AND client_id = $${idx++} `; values.push(filters.clientId); }
-    if (filters.applicationId) { queryClause += `AND application_id = $${idx++} `; values.push(filters.applicationId); }
+    if (filters.status) { queryClause += `AND p.status = $${idx++} `; values.push(filters.status); }
+    if (filters.agentId) { queryClause += `AND p.agent_id = $${idx++} `; values.push(filters.agentId); }
+    if (filters.clientId) { queryClause += `AND p.client_id = $${idx++} `; values.push(filters.clientId); }
+    if (filters.applicationId) { queryClause += `AND p.application_id = $${idx++} `; values.push(filters.applicationId); }
 
     values.push(filters.pageSize, offset);
 
     const { rows } = await client.query(
-        `SELECT id, application_id, client_id, agent_id, carrier_id, product_type, face_amount, monthly_premium, annual_premium, status, effective_date, placed_date, created_at, updated_at, COUNT(*) OVER() AS __total_count 
-         FROM policies 
+        `SELECT p.id, p.application_id, p.client_id, p.agent_id, p.carrier_id, 
+                a.product_type, a.face_amount, 
+                p.monthly_premium, p.annual_premium, p.status, p.effective_date, p.created_at, p.updated_at, 
+                COUNT(*) OVER() AS __total_count 
+         FROM policies p
+         LEFT JOIN applications a ON a.id = p.application_id
          ${queryClause}
-         ORDER BY created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'}
+         ORDER BY p.created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'}
          LIMIT $${idx} OFFSET $${idx + 1}`, values
     );
     const total = rows.length > 0 ? parseInt(rows[0].__total_count, 10) : 0;

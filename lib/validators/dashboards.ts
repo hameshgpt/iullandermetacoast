@@ -15,6 +15,9 @@ export type KpiSummaryDto = {
   placed_premium: number; 
   paid_commission: number;
   policies_in_force: number;
+  largest_single_premium: number;
+  best_day_premium: number;
+  best_month_premium: number;
 };
 
 export type QueueSummaryDto = {

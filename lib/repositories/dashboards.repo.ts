@@ -50,11 +50,10 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         return f;
     };
 
-    const leadsAgentFilter = agentFilter.replace('agent_id', 'sold_by_agent_id');
     const policyAgentFilter = agentFilter.replace('agent_id', 'p.agent_id');
 
-    // Leads (For Conversion Logic)
-    const { rows: leads } = await client.query(`SELECT COUNT(*) FROM leads WHERE 1=1 ${leadsAgentFilter} ${getDateFilter('created_at')};`, paramArgs);
+    // Leads (Decoupled from agent mapping logic completely because leads are global intake arrays, preventing crash)
+    const { rows: leads } = await client.query(`SELECT COUNT(*) FROM leads WHERE 1=1 ${getDateFilter('created_at')};`, dateProps.from || dateProps.to ? paramArgs.filter(a => typeof a !== 'string') : []);
     
     // Written Production
     const { rows: written } = await client.query(`SELECT COUNT(*) as apps_count, COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')};`, paramArgs);
@@ -70,6 +69,11 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     // Paid Commissions
     const { rows: comms } = await client.query(`SELECT COALESCE(SUM(c.paid_commission), 0) as paid FROM policy_commissions c JOIN policies p ON c.policy_id = p.id WHERE c.commission_status = 'PAID' ${policyAgentFilter} ${getDateFilter('c.carrier_statement_date')};`, paramArgs);
 
+    // Performance Records (Largest Premium, Best Day, Best Month)
+    const { rows: largestPremium } = await client.query(`SELECT COALESCE(MAX(annual_premium), 0) as max_prem FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')};`, paramArgs);
+    const { rows: bestDay } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as daily_sum FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE(submission_date) ORDER BY daily_sum DESC LIMIT 1;`, paramArgs);
+    const { rows: bestMonth } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as monthly_sum FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_sum DESC LIMIT 1;`, paramArgs);
+
     return {
         leads_count: parseInt(leads[0].count, 10),
         written_deal_count: parseInt(written[0].apps_count, 10),
@@ -77,7 +81,10 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         placed_deal_count: parseInt(placed[0].policy_count, 10),
         placed_premium: parseFloat(placed[0].premium),
         paid_commission: parseFloat(comms[0].paid),
-        policies_in_force: parseInt(pif[0].pif_count, 10)
+        policies_in_force: parseInt(pif[0].pif_count, 10),
+        largest_single_premium: parseFloat(largestPremium[0]?.max_prem || 0),
+        best_day_premium: parseFloat(bestDay[0]?.daily_sum || 0),
+        best_month_premium: parseFloat(bestMonth[0]?.monthly_sum || 0)
     };
 }
 

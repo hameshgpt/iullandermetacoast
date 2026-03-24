@@ -33,7 +33,11 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
                  getPersistencyMetrics(user)
              ]);
         } else if (boundedAgentId) {
-             persistency = await getPersistencyMetrics(user, boundedAgentId);
+             [premium_by_agent, performance_rankings, persistency] = await Promise.all([
+                 fetchPremiumByAgent(client, filters),
+                 getAgentPerformanceRankings(user, filters.dateFrom ? new Date(filters.dateFrom).getTime() : undefined, filters.dateTo ? new Date(filters.dateTo).getTime() : undefined),
+                 getPersistencyMetrics(user, boundedAgentId)
+             ]);
         }
 
         if (user.role === 'ADMIN' && !boundedAgentId) {
@@ -94,7 +98,10 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
             placed_deal_count: prod.placed_deal_count,
             placed_premium: prod.placed_premium,
             paid_commission: prod.paid_commission,
-            policies_in_force: prod.policies_in_force
+            policies_in_force: prod.policies_in_force,
+            largest_single_premium: prod.largest_single_premium,
+            best_day_premium: prod.best_day_premium,
+            best_month_premium: prod.best_month_premium
         };
 
         const conversion_metrics = {
