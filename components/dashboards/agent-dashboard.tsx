@@ -33,6 +33,40 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
         <div className="space-y-8 fade-in">
             <LiveWinTicker />
             
+            {/* ACHIEVEMENT BANNER & MILESTONE (Dynamic Surfacing) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-5 shadow flex items-center gap-4 text-white transform transition-all hover:scale-[1.01]">
+                    <div className="p-3 bg-white/20 rounded-full backdrop-blur-sm">
+                        <Trophy className="w-8 h-8 text-yellow-300" />
+                    </div>
+                    <div>
+                        <h4 className="text-[10px] font-bold uppercase tracking-widest text-indigo-100 mb-0.5">Recent Achievement</h4>
+                        <p className="text-sm font-bold">First Deal Placed • Fast Start Bonus</p>
+                    </div>
+                </div>
+
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-center">
+                    <div className="flex justify-between items-end mb-2">
+                        <div>
+                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Next Milestone</p>
+                            <p className="text-sm font-bold text-slate-800">$100k Producer Club</p>
+                        </div>
+                        <p className="text-sm font-bold text-indigo-600">{Math.min(100, Math.round(((kpis.written_premium || 0) / 100000) * 100))}%</p>
+                    </div>
+                    <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                        <div 
+                            className="h-full bg-indigo-500 rounded-full transition-all duration-1000 relative overflow-hidden" 
+                            style={{ width: `${Math.min(100, ((kpis.written_premium || 0) / 100000) * 100)}%` }}
+                        >
+                            <div className="absolute inset-0 bg-white/20 w-full animate-pulse"></div>
+                        </div>
+                    </div>
+                    <p className="text-[10px] font-bold text-slate-400 mt-2 text-right">
+                        ${(100000 - (kpis.written_premium || 0) > 0 ? 100000 - (kpis.written_premium || 0) : 0).toLocaleString()} AP remaining
+                    </p>
+                </div>
+            </div>
+
             <PersonalPerformancePace />
 
             {/* PERFORMANCE KPIs */}

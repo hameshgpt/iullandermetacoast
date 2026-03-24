@@ -127,7 +127,7 @@ export default function CommissionsListPage() {
                     <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                         <DollarSign className="w-24 h-24" />
                     </div>
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Paid This Month</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Est. Earnings This Month</p>
                     <p className="text-5xl font-black tracking-tighter text-emerald-600 z-10">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                 </div>
                 
