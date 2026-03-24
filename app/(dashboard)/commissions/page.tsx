@@ -12,7 +12,7 @@ import { FilterBar } from '@/components/ui/filter-bar';
 import { PaginationFooter } from '@/components/ui/pagination-footer';
 import { SidePanel } from '@/components/ui/side-panel';
 import { CommissionForm } from '@/components/commissions/commission-form';
-import { Plus } from 'lucide-react';
+import { Plus, Trophy, DollarSign, Activity } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
 import { hasCapability, useUser } from '@/hooks/use-user';
 import { Badge } from '@/components/ui/badge';
@@ -35,12 +35,20 @@ export default function CommissionsListPage() {
         ...(agentIdParam ? { agentId: agentIdParam } : {})
     };
 
+    // Parallel fetch for Earnings Table
     const { data: response, isLoading, isError, error } = useQuery({
         queryKey: queryKeys.commissions.list(queryFilters),
         queryFn: () => {
             const params = new URLSearchParams(queryFilters as any);
             return apiClient<any>(`/api/commissions?${params.toString()}`);
         }
+    });
+
+    // Parallel fetch for Dashboard KPIs (Rank & Total AP Written)
+    const { data: dashboardResp } = useQuery({
+        queryKey: queryKeys.dashboards.summary({ userId: user?.id, role: user?.role }),
+        queryFn: () => apiClient<any>(`/api/dashboards?dateRange=mtd`),
+        enabled: !!user
     });
 
     const columns: ColumnDef<any>[] = [
@@ -54,8 +62,8 @@ export default function CommissionsListPage() {
             </Badge>
         )},
         { header: 'Policy Ref', cell: (r) => <span className="font-mono text-xs uppercase text-slate-600 tracking-wider font-semibold">{r.policy_id.split('-')[0]}</span> },
-        { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-blue-600 hover:underline">{r.agent_id.split('-')[0]}</Link> },
-        { header: 'Amount', cell: (r) => <span className={`font-mono font-medium ${r.commission_status === 'REJECTED' ? 'text-red-700' : 'text-slate-900'}`}>${Number(r.paid_commission || r.estimated_commission || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-brand-navy font-bold hover:underline">{r.agent_id.split('-')[0]}</Link> },
+        { header: 'Amount', cell: (r) => <span className={`font-mono text-base font-bold ${r.commission_status === 'REJECTED' ? 'text-red-700' : 'text-slate-900'}`}>${Number(r.paid_commission || r.estimated_commission || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Statement Date', cell: (r) => <span className="text-slate-500 text-sm font-mono">{r.carrier_statement_date ? new Date(r.carrier_statement_date).toLocaleDateString() : '—'}</span> },
         { header: 'Logged', cell: (r) => <span className="text-slate-400 text-xs font-mono">{new Date(r.created_at).toLocaleString()}</span> }
     ];
@@ -65,21 +73,41 @@ export default function CommissionsListPage() {
     const commissions = response?.data || [];
     const meta = response?.meta || { page: 1, pageSize: 50, total: 0 };
 
-    // Summary card calculations — field names match policy_commissions DB columns
+    // DB Driven Verified Earnings (Paid Only)
     const now = new Date();
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
     const paidMTD = commissions
         .filter((c: any) => c.commission_status === 'PAID' && new Date(c.carrier_statement_date || c.created_at) >= monthStart)
         .reduce((sum: number, c: any) => sum + Number(c.paid_commission || 0), 0);
-    const totalPaid = commissions
-        .filter((c: any) => c.commission_status === 'PAID')
-        .reduce((sum: number, c: any) => sum + Number(c.paid_commission || 0), 0);
+
+    // Dynamic Dashboard Injection
+    let apWritten = 0;
+    let rankDisplay = 'Unranked';
+    let gapToNext = '';
+
+    if (dashboardResp?.data) {
+        const kpis = dashboardResp.data.kpi_summary;
+        apWritten = kpis.written_premium || 0;
+
+        const rankings = dashboardResp.data.performance_rankings || [];
+        const myRankIdx = rankings.findIndex((r: any) => r.agent_id === user?.id);
+        
+        if (myRankIdx !== -1) {
+            rankDisplay = `#${myRankIdx + 1}`;
+            if (myRankIdx > 0 && rankings[myRankIdx - 1]) {
+                const diff = rankings[myRankIdx - 1].placed_premium - (kpis.placed_premium || 0);
+                gapToNext = `$${diff.toLocaleString(undefined, { maximumFractionDigits: 0 })} behind #${myRankIdx}`;
+            } else if (myRankIdx === 0) {
+                gapToNext = 'System Leader';
+            }
+        }
+    }
 
     return (
         <div className="w-full">
             <EntityHeader 
-                title="Earnings" 
-                subtitle={user?.role === 'AGENT' ? 'Your earnings and payout history.' : 'Earnings tracking and reconciliation.'}
+                title={user?.role === 'AGENT' ? 'My Earnings' : 'Verified Payouts'} 
+                subtitle={user?.role === 'AGENT' ? 'Strict performance yields and verified statement deposits.' : 'Earnings tracking and reconciliation.'}
                 actions={
                     isOps && (
                         <button 
@@ -93,25 +121,36 @@ export default function CommissionsListPage() {
                 }
             />
 
-            {/* Summary Cards — Money Clarity */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 mt-6">
-                <div className="bg-emerald-600 rounded-xl shadow-md p-6 text-white md:col-span-1">
-                    <p className="text-xs font-bold text-emerald-200 uppercase tracking-widest mb-1">Paid This Month</p>
-                    <p className="text-3xl font-black tracking-tight">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+            {/* Top Row Restructuring: Paid MTD, AP Written, Rank */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-6">
+                <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
+                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                        <DollarSign className="w-24 h-24" />
+                    </div>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Paid This Month</p>
+                    <p className="text-5xl font-black tracking-tighter text-emerald-600 z-10">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                 </div>
-                <div className="bg-white rounded-xl shadow-sm border border-blue-200 p-5">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Lifetime Earnings Verified</p>
-                    <p className="text-2xl font-black text-blue-700">${totalPaid.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+                
+                <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
+                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                        <Activity className="w-24 h-24" />
+                    </div>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Total Written (MTD)</p>
+                    <p className="text-4xl font-black tracking-tighter text-slate-800 z-10">${apWritten.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                 </div>
-                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Next Payout Status</p>
-                    <p className="text-lg font-bold text-slate-700">Awaiting Carrier Statement</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">Automated settlement active</p>
+
+                <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
+                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                        <Trophy className="w-24 h-24" />
+                    </div>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Current Rank</p>
+                    <p className="text-4xl font-black tracking-tighter text-amber-500 z-10">{rankDisplay}</p>
+                    {gapToNext && <p className="text-sm font-bold text-slate-400 mt-2 z-10">{gapToNext}</p>}
                 </div>
             </div>
 
             <FilterBar 
-                searchPlaceholder="Search..."
+                searchPlaceholder="Search entries..."
                 searchValue=""
                 onSearchChange={() => {}}
                 filters={[
@@ -120,9 +159,8 @@ export default function CommissionsListPage() {
                         value: statusFilter,
                         onChange: (val) => { setStatusFilter(val); setPage(1); },
                         options: [
-                            { label: 'Pending', value: 'PENDING' },
                             { label: 'Confirmed Paid', value: 'PAID' },
-                            { label: 'Rejected / Chargeback', value: 'REJECTED' }
+                            { label: 'Chargeback', value: 'REJECTED' }
                         ]
                     }
                 ]}
@@ -132,7 +170,8 @@ export default function CommissionsListPage() {
                 data={commissions}
                 columns={columns}
                 isLoading={isLoading}
-                // No detail page for earnings rows
+                emptyTitle="No earnings yet"
+                emptyDesc="Close your first deal to start tracking production"
             />
 
             <PaginationFooter 
@@ -149,7 +188,7 @@ export default function CommissionsListPage() {
                     title="Log Manual Statement"
                 >
                     <div className="p-4 mb-4 text-sm text-blue-800 bg-blue-50 rounded-md border border-blue-200">
-                        <strong>Notice:</strong> Carrier reconciliations usually handle this automatically. Use this form for manual exceptions only.
+                        <strong>Notice:</strong> Carrier reconciliations automatically sync this ledger. Manual inputs are for edge-case exceptions only.
                     </div>
                     <CommissionForm 
                         onSuccess={() => setIsCreateOpen(false)} 
