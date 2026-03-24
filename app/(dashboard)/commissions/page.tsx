@@ -82,21 +82,21 @@ export default function CommissionsListPage() {
 
     // Dynamic Dashboard Injection
     let apWritten = 0;
-    let rankDisplay = 'Unranked';
-    let gapToNext = '';
+    let rankDisplay = 'No Rank Yet';
+    let gapToNext = 'Close your first deal to enter rankings';
 
     if (dashboardResp?.data) {
         const kpis = dashboardResp.data.kpi_summary;
         apWritten = kpis.written_premium || 0;
 
-        const rankings = dashboardResp.data.performance_rankings || [];
+        const rankings = dashboardResp.data.premium_by_agent || [];
         const myRankIdx = rankings.findIndex((r: any) => r.agent_id === user?.id);
         
-        if (myRankIdx !== -1) {
+        if (myRankIdx !== -1 && (kpis.written_deal_count > 0 || kpis.placed_deal_count > 0)) {
             rankDisplay = `#${myRankIdx + 1}`;
-            if (myRankIdx > 0 && rankings[myRankIdx - 1]) {
-                const diff = rankings[myRankIdx - 1].placed_premium - (kpis.placed_premium || 0);
-                gapToNext = `$${diff.toLocaleString(undefined, { maximumFractionDigits: 0 })} behind #${myRankIdx}`;
+            if (myRankIdx > 0 && rankings[0]) {
+                const diff = rankings[0].total - rankings[myRankIdx].total;
+                gapToNext = `$${diff.toLocaleString(undefined, { maximumFractionDigits: 0 })} behind #${1} (${rankings[0].agent_name})`;
             } else if (myRankIdx === 0) {
                 gapToNext = 'System Leader';
             }

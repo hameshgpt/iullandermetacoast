@@ -17,8 +17,7 @@ export function AgentPerformanceTable() {
     return (
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
             <div className="px-6 py-5 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
-                <h3 className="text-lg font-bold text-brand-navy">Agent Performance Intelligence</h3>
-                <span className="text-xs font-semibold px-2 py-1 bg-green-100 text-green-800 rounded-full">Scoring Locked V1</span>
+                <h3 className="text-lg font-bold text-brand-navy">Agent Leaderboard — Annual Premium</h3>
             </div>
             <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-slate-200">
@@ -26,8 +25,7 @@ export function AgentPerformanceTable() {
                         <tr>
                             <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Rank</th>
                             <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Agent Name</th>
-                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Score</th>
-                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Placed / Written Premium</th>
+                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Written / Placed Premium</th>
                             <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Paid Commissions</th>
                             <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Placement Rate</th>
                             <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Persistency</th>
@@ -35,14 +33,16 @@ export function AgentPerformanceTable() {
                     </thead>
                     <tbody className="bg-white divide-y divide-slate-200">
                         {performances.length === 0 ? (
-                            <tr><td colSpan={7} className="px-6 py-4 text-center text-sm text-gray-400">No agent performance data found.</td></tr>
+                            <tr><td colSpan={6} className="px-6 py-8 text-center text-sm font-bold tracking-widest uppercase text-slate-400">Close your first deal to enter rankings</td></tr>
                         ) : (
                             performances.map((p: any, idx: number) => {
                                 const isMe = user?.id === p.agent_id;
                                 let gapToNext = null;
-                                if (isMe && idx > 0) {
-                                    const diff = performances[idx - 1].placed_premium - p.placed_premium;
-                                    gapToNext = <span className="ml-2 text-[10px] text-amber-700 font-bold bg-amber-100/50 px-2 py-0.5 rounded border border-amber-200">${diff.toLocaleString()} to pass {performances[idx - 1].agent_name.split(' ')[0]}</span>;
+                                if (isMe && idx > 0 && performances[0]) {
+                                    const diff = performances[0].written_premium - p.written_premium;
+                                    gapToNext = <span className="ml-2 text-[10px] text-amber-700 font-bold bg-amber-100/50 px-2 py-0.5 rounded border border-amber-200">${diff.toLocaleString(undefined, { maximumFractionDigits: 0 })} to reach #1</span>;
+                                } else if (isMe && idx === 0) {
+                                    gapToNext = <span className="ml-2 text-[10px] text-emerald-700 font-bold bg-emerald-100/50 px-2 py-0.5 rounded border border-emerald-200">System Leader</span>;
                                 }
 
                                 return (
@@ -56,10 +56,9 @@ export function AgentPerformanceTable() {
                                     {isMe && <span className="ml-2 text-[9px] bg-brand-navy text-white px-2 py-[2px] rounded uppercase tracking-widest shadow-sm">You</span>}
                                     {gapToNext}
                                 </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-amber-600">{p.composite_score}</td>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
-                                    <span className="font-semibold text-green-700">${p.placed_premium.toLocaleString()}</span>
-                                    <span className="text-xs ml-1 text-slate-400">/ ${p.written_premium.toLocaleString()}</span>
+                                    <span className="font-semibold text-slate-900">${p.written_premium.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
+                                    <span className="text-xs ml-1 text-slate-400">/ ${p.placed_premium.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">${p.paid_commissions.toLocaleString()}</td>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{p.placement_rate}% <span className="text-xs text-slate-400">({p.placed_deals}/{p.written_deals})</span></td>

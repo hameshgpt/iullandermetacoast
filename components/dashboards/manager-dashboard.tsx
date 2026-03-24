@@ -112,11 +112,11 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
                 <div>
                     <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">Top Performers</h3>
                     <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
-                        {(!data.performance_rankings || data.performance_rankings.length === 0) ? (
+                        {topPerformers.length === 0 ? (
                             <div className="p-8 text-center text-slate-500 font-medium">No performance data tracked yet.</div>
                         ) : (
                             <div className="divide-y divide-slate-100">
-                                {data.performance_rankings.slice(0, 5).map((agent, i) => (
+                                {topPerformers.map((agent, i) => (
                                     <Link key={agent.agent_id} href={`/applications?agentId=${agent.agent_id}`} className="block p-4 hover:bg-slate-50 transition-colors">
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-4">
@@ -125,10 +125,10 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
                                                 </div>
                                                 <div>
                                                     <p className="font-semibold text-slate-900 hover:text-blue-600 hover:underline">{agent.agent_name}</p>
-                                                    <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Score: {agent.quality_score} | Vol: ${agent.placed_premium.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                                                    <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Top Tier Producer</p>
                                                 </div>
                                             </div>
-                                            <p className="font-mono font-bold text-emerald-700">{agent.conversion_rate}% <span className="text-[10px] text-slate-400 font-sans tracking-tight block text-right mt-0.5">Yield</span></p>
+                                            <p className="font-mono font-bold text-emerald-700">${agent.total.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                                         </div>
                                     </Link>
                                 ))}

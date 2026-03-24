@@ -267,7 +267,7 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                     />
                 </div>
 
-                <h4 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-3 mt-4">Legacy Operational Queues</h4>
+                <h4 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-3 mt-4">System Escalation Queues</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 border-t border-slate-100 pt-4">
                     <ActionCard 
                         title="Unreconciled Imports"
@@ -303,11 +303,11 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                 <div className="mt-4">
                     <AgencyRecordsPanel />
                 </div>
-                {data.performance_rankings && data.performance_rankings.length > 0 && (
+                {data.premium_by_agent && data.premium_by_agent.length > 0 && (
                     <div className="mt-4">
                         <h4 className="text-sm font-bold text-brand-navy uppercase tracking-widest mb-3 flex items-center gap-2"><Target className="w-4 h-4 text-emerald-500" /> Top Producer This Week</h4>
                         <div className="max-w-md">
-                            <TopProducerCard agent={data.performance_rankings[0]} title="Agency Champion" />
+                            <TopProducerCard agent={data.premium_by_agent[0]} title="Agency Champion" />
                         </div>
                     </div>
                 )}

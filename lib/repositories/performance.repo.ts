@@ -250,15 +250,5 @@ export async function fetchAgentPerformanceMetrics(client: PoolClient, filters: 
 
     if (rawMetrics.length === 0) return [];
 
-    const max_placed_premium = Math.max(...rawMetrics.map(m => m.placed_premium));
-    const max_paid_commissions = Math.max(...rawMetrics.map(m => m.paid_commissions));
-
-    return rawMetrics.map(m => {
-        const norm_premium = normalize(m.placed_premium, max_placed_premium);
-        const norm_commissions = normalize(m.paid_commissions, max_paid_commissions);
-
-        const score = (norm_premium * 0.40) + (norm_commissions * 0.20) + (m.placement_rate * 0.20) + (m.persistency_rate * 0.20);
-        m.composite_score = parseFloat(score.toFixed(2));
-        return m;
-    }).sort((a, b) => b.composite_score - a.composite_score);
+    return rawMetrics.sort((a, b) => b.written_premium - a.written_premium);
 }

@@ -2,6 +2,7 @@ import { Trophy } from 'lucide-react';
 
 export function TopProducerCard({ agent, title = "Top Producer" }: { agent: any, title?: string }) {
     if (!agent) return null;
+    const agentName = agent.agent_name || (agent.first_name ? `${agent.first_name} ${agent.last_name}` : 'Unknown Agent');
     return (
         <div className="bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl p-[1px] shadow-sm transform hover:scale-[1.01] transition-transform">
             <div className="bg-white rounded-[11px] p-5 h-full flex flex-col relative overflow-hidden">
@@ -14,13 +15,10 @@ export function TopProducerCard({ agent, title = "Top Producer" }: { agent: any,
                 
                 <div className="flex-1 flex flex-col justify-center">
                     <div className="text-xl font-black text-slate-800 tracking-tight leading-none mb-1 line-clamp-1">
-                        {agent.agent_name}
+                        {agentName}
                     </div>
-                    <div className="text-xs font-bold text-slate-500 mb-2">
-                        {agent.quality_score ? `Quality Score: ${agent.quality_score}` : 'In Performance'}
-                    </div>
-                    <div className="inline-flex items-center px-2 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-md border border-amber-200/50 w-fit">
-                        ${Number(agent.placed_premium || agent.total || 0).toLocaleString()} Placed Vol
+                    <div className="inline-flex items-center px-2 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-md border border-amber-200/50 w-fit mt-2">
+                        ${Number(agent.total || agent.written_premium || agent.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })} Annual Premium
                     </div>
                 </div>
             </div>
