@@ -237,7 +237,6 @@ export function UnifiedDealForm() {
                                 onChange={handleDealChange}
                                 className="mt-1 block w-full rounded-md border-amber-400 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm border-2 p-2 bg-amber-50 text-amber-900 font-medium"
                             />
-                            <p className="mt-1 text-xs text-amber-600 font-medium">This deal will be marked as post-dated until the scheduled payment date.</p>
                         </div>
                     )}
                 </div>
@@ -251,15 +250,14 @@ export function UnifiedDealForm() {
                     </div>
                     <div className="px-6 py-5 grid grid-cols-2 gap-6">
                         <div>
-                            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Annual Premium</p>
-                            <p className="text-3xl font-black text-white tracking-tight">{autoAnnual}<span className="text-slate-500 text-sm font-medium">/yr</span></p>
+                            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Annual Premium</p>
+                            <p className="text-3xl font-extrabold text-white tracking-tight">{autoAnnual}<span className="text-slate-500 text-sm font-medium">/yr</span></p>
                         </div>
                         <div>
-                            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Est. Commission</p>
-                            <p className="text-3xl font-black text-emerald-400 tracking-tight">
+                            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Est. Commission</p>
+                            <p className="text-3xl font-extrabold text-emerald-400 tracking-tight">
                                 {(Number(dealData.monthly_premium) * 12 * 0.75).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })}
                             </p>
-                            <p className="text-[10px] text-slate-500 mt-0.5">Based on 75% advance</p>
                         </div>
                     </div>
                 </div>

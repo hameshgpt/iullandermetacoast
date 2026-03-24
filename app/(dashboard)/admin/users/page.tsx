@@ -159,7 +159,7 @@ export default function AdminUsersPage() {
                 <div>
                     <h1 className="text-2xl font-black tracking-tight text-brand-navy">Users</h1>
                 </div>
-                <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors" onClick={() => setShowCreate(!showCreate)}>
+                <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]" onClick={() => setShowCreate(!showCreate)}>
                     {showCreate ? 'Cancel' : '+ New User'}
                 </button>
             </div>
@@ -198,7 +198,7 @@ export default function AdminUsersPage() {
                             <input required type="text" value={pwd} onChange={e => setPwd(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm font-mono" placeholder="Set a strong temporary password" />
                         </div>
                         <div className="col-span-2 mt-2">
-                            <button type="submit" className="w-full py-2.5 rounded-md text-white font-semibold text-sm bg-slate-900 hover:bg-slate-800 transition-colors">Execute Provisioning</button>
+                            <button type="submit" className="w-full py-2.5 rounded-md text-white font-semibold text-sm bg-slate-900 hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]">Execute Provisioning</button>
                         </div>
                     </form>
                 </div>

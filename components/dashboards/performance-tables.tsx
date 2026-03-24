@@ -81,7 +81,7 @@ export function AgentPerformanceTable() {
                     </thead>
                     <tbody className="bg-white divide-y divide-slate-200">
                         {performances.length === 0 ? (
-                            <tr><td colSpan={6} className="px-6 py-8 text-center text-sm font-bold tracking-widest uppercase text-slate-400">Close your first deal to enter rankings</td></tr>
+                            <tr><td colSpan={6} className="px-6 py-8 text-center text-sm font-bold tracking-widest uppercase text-slate-400">No production yet — closed deals map automatically to rank.</td></tr>
                         ) : (
                             performances.map((p: any, idx: number) => {
                                 const isMe = user?.id === p.agent_id;
@@ -98,7 +98,7 @@ export function AgentPerformanceTable() {
                                 const isUp = !isNew && (diff as number) > 0;
                                 const isDown = !isNew && (diff as number) < 0;
                                 
-                                let highlightClass = isMe ? "bg-amber-50/40 border-y-2 border-amber-200" : "border-b border-white/5 hover:bg-slate-50";
+                                let highlightClass = isMe ? "bg-amber-50/40 border-y-2 border-amber-200" : "border-b border-white/5";
                                 
                                 if (isNew) highlightClass = "bg-indigo-50/50 border-y border-indigo-200";
                                 if (isUp) highlightClass = "bg-emerald-50/50 border-y border-emerald-200";

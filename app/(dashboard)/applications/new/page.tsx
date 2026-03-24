@@ -19,7 +19,7 @@ export default function NewApplicationPage() {
                     <FileText className="w-8 h-8" />
                 </div>
                 <h2 className="text-xl font-semibold text-slate-900">Application Context Required</h2>
-                <Link href="/clients" className="mt-4 px-4 py-2 bg-brand-navy text-white text-sm font-semibold rounded-md shadow-sm border border-brand-slate hover:bg-brand-slate transition-colors">
+                <Link href="/clients" className="mt-4 px-4 py-2 bg-brand-navy text-white text-sm font-semibold rounded-md shadow-sm border border-brand-slate hover:bg-brand-slate transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]">
                     Go to Clients
                 </Link>
             </div>

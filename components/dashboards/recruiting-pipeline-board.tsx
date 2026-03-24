@@ -100,7 +100,7 @@ export function RecruitingPipelineBoard({ candidates, currentUser }: { candidate
                                         </button>
 
                                         {!c.assigned_recruiter_id && (
-                                            <button onClick={() => assignToMe(c.id)} className="col-span-2 flex items-center justify-center gap-1.5 px-2 py-1.5 bg-brand-navy text-white hover:bg-brand-slate rounded text-xs font-bold transition-colors">
+                                            <button onClick={() => assignToMe(c.id)} className="col-span-2 flex items-center justify-center gap-1.5 px-2 py-1.5 bg-brand-navy text-white hover:bg-brand-slate rounded text-xs font-bold transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]">
                                                 <UserPlus className="w-3 h-3" /> Claim
                                             </button>
                                         )}

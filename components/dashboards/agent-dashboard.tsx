@@ -49,7 +49,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                         <Trophy className="w-8 h-8 text-yellow-300" />
                     </div>
                     <div>
-                        <h4 className="text-[10px] font-bold uppercase tracking-widest text-indigo-100 mb-0.5">Recent Achievement</h4>
+                        <h4 className="text-xs font-bold uppercase tracking-widest text-indigo-100 mb-0.5">Recent Achievement</h4>
                         <p className="text-sm font-bold">First Deal Placed • Fast Start Bonus</p>
                     </div>
                 </div>
@@ -57,7 +57,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-center">
                     <div className="flex justify-between items-end mb-2">
                         <div>
-                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Next Milestone</p>
+                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-0.5">Next Milestone</p>
                             <p className="text-sm font-bold text-slate-800">$100k Producer Club</p>
                         </div>
                         <p className="text-sm font-bold text-indigo-600">{Math.min(100, Math.round(((kpis.written_premium || 0) / 100000) * 100))}%</p>
@@ -70,7 +70,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                             <div className="absolute inset-0 bg-white/20 w-full animate-pulse"></div>
                         </div>
                     </div>
-                    <p className="text-[10px] font-bold text-slate-400 mt-2 text-right">
+                    <p className="text-xs font-bold text-slate-400 mt-2 text-right">
                         ${(100000 - (kpis.written_premium || 0) > 0 ? 100000 - (kpis.written_premium || 0) : 0).toLocaleString()} AP remaining
                     </p>
                 </div>
@@ -126,21 +126,21 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between shadow-sm">
                                 <div>
-                                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Largest Single Premium</p>
+                                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Largest Single Premium</p>
                                     <p className="text-lg font-bold text-brand-navy">${(kpis.largest_single_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                                 </div>
                                 <Star className="w-8 h-8 text-amber-300 opacity-30" />
                             </div>
                             <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between shadow-sm">
                                 <div>
-                                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Best Day (Premium)</p>
+                                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Best Day (Premium)</p>
                                     <p className="text-lg font-bold text-brand-navy">${(kpis.best_day_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                                 </div>
                                 <Activity className="w-8 h-8 text-emerald-400 opacity-20" />
                             </div>
                             <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between shadow-sm">
                                 <div>
-                                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Best Month (Premium)</p>
+                                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Best Month (Premium)</p>
                                     <p className="text-lg font-bold text-brand-navy">${(kpis.best_month_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                                 </div>
                                 <Crown className="w-8 h-8 text-indigo-400 opacity-20" />
@@ -186,18 +186,18 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                     {/* THIRD SECTION: PRESSURE MATRIX */}
                     <div className="bg-brand-navy rounded-xl p-6 text-white shadow relative overflow-hidden flex flex-col justify-center mt-6">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500 rounded-full blur-3xl opacity-20 -mr-20 -mt-20 pointer-events-none"></div>
-                        <h3 className="text-xs font-black text-indigo-300 uppercase tracking-widest mb-6 z-10 w-full relative">Your Position This Week</h3>
+                        <h3 className="text-xs font-extrabold text-indigo-300 uppercase tracking-widest mb-6 z-10 w-full relative">Your Position This Week</h3>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 z-10 relative">
                            <div>
-                               <p className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Rank</p>
-                               <p className="text-4xl font-black text-white">{myRankString}</p>
+                               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Rank</p>
+                               <p className="text-4xl font-extrabold text-white">{myRankString}</p>
                            </div>
                            <div>
-                               <p className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Gap to Next ({(myRankIdx > 0 && rankings[myRankIdx - 1]) ? '#' + myRankIdx : 'N/A'})</p>
+                               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Gap to Next ({(myRankIdx > 0 && rankings[myRankIdx - 1]) ? '#' + myRankIdx : 'N/A'})</p>
                                <p className="text-3xl font-bold text-rose-400">{gapToNextNum}</p>
                            </div>
                            <div>
-                               <p className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Gap to #1 (System Leader)</p>
+                               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Gap to #1 (System Leader)</p>
                                <p className="text-3xl font-bold text-amber-500">{gapToLeader}</p>
                            </div>
                         </div>
@@ -215,7 +215,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                                           </div>
                                           <div>
                                               <p className="text-sm font-bold text-slate-800">+${deal.annual_premium?.toLocaleString() || 0} deal submitted</p>
-                                              <p className="text-[10px] font-semibold text-slate-400">{deal.first_name} {deal.last_name} • {deal.status}</p>
+                                              <p className="text-xs font-semibold text-slate-400">{deal.first_name} {deal.last_name} • {deal.status}</p>
                                           </div>
                                      </div>
                                      <span className="text-xs font-bold text-slate-400">{new Date(deal.created_at).toLocaleDateString()}</span>

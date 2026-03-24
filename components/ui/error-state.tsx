@@ -53,7 +53,7 @@ export function ErrorState({ title = 'System Interface Interrupted', message, re
         {retry && (
             <button
             onClick={retry}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-700 transition-colors shadow-sm w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-700 transition-colors shadow-sm w-full sm:w-auto transform duration-200 hover:shadow-md active:scale-[0.98]"
             >
             <RefreshCw className="h-4 w-4" />
             Retry Operations

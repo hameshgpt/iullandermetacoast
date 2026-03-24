@@ -112,7 +112,7 @@ export default function CommissionsListPage() {
                     isOps && (
                         <button 
                             onClick={() => setIsCreateOpen(true)}
-                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate"
+                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate transform duration-200 hover:shadow-md active:scale-[0.98]"
                         >
                             <Plus className="mr-1.5 h-4 w-4" />
                             Log Manual Statement
@@ -128,7 +128,7 @@ export default function CommissionsListPage() {
                         <DollarSign className="w-24 h-24" />
                     </div>
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Verified Earnings</p>
-                    <p className="text-5xl font-black tracking-tighter text-emerald-600 z-10">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+                    <p className="text-5xl font-extrabold tracking-tighter text-emerald-600 z-10">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                 </div>
                 
                 <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
@@ -136,7 +136,7 @@ export default function CommissionsListPage() {
                         <Activity className="w-24 h-24" />
                     </div>
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Estimated Earnings</p>
-                    <p className="text-4xl font-black tracking-tighter text-slate-800 z-10">${(dashboardResp?.data?.kpi_summary?.estimated_earnings || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${(dashboardResp?.data?.kpi_summary?.estimated_earnings || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                 </div>
 
                 <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
@@ -144,7 +144,7 @@ export default function CommissionsListPage() {
                         <Clock className="w-24 h-24" />
                     </div>
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Post-Dated</p>
-                    <p className="text-4xl font-black tracking-tighter text-amber-500 z-10">${(dashboardResp?.data?.kpi_summary?.post_dated_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    <p className="text-4xl font-extrabold tracking-tighter text-amber-500 z-10">${(dashboardResp?.data?.kpi_summary?.post_dated_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                 </div>
             </div>
 

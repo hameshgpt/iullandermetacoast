@@ -50,7 +50,7 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                     <>
                         <Link 
                             href={`/applications/new?clientId=${clientId}`}
-                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate"
+                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate transform duration-200 hover:shadow-md active:scale-[0.98]"
                         >
                             <FileText className="mr-1.5 h-4 w-4" />
                             Create Application

@@ -110,7 +110,7 @@ export default function AdminLeadSourcesPage() {
                 <div>
                     <h1 className="text-2xl font-black tracking-tight text-brand-navy">Lead Sources</h1>
                 </div>
-                <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors" onClick={() => setShowCreate(!showCreate)}>
+                <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]" onClick={() => setShowCreate(!showCreate)}>
                     {showCreate ? 'Cancel' : '+ New Source'}
                 </button>
             </div>
@@ -131,7 +131,7 @@ export default function AdminLeadSourcesPage() {
                             <input required type="number" value={sortOrder} onChange={e => setSortOrder(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
                         </div>
                         <div className="col-span-2 mt-2">
-                            <button type="submit" className="w-full py-2.5 rounded-md text-white font-semibold text-sm bg-slate-900 hover:bg-slate-800 transition-colors">Deploy Channel</button>
+                            <button type="submit" className="w-full py-2.5 rounded-md text-white font-semibold text-sm bg-slate-900 hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]">Deploy Channel</button>
                         </div>
                     </form>
                 </div>

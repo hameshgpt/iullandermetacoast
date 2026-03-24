@@ -90,7 +90,7 @@ export default function LoginPage() {
                         <button
                             type="submit"
                             disabled={mutation.isPending}
-                            className="group relative w-full flex justify-center items-center py-3.5 px-4 border border-transparent text-sm font-bold rounded text-white bg-brand-navy hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-navy shadow-sm transition-colors duration-150 disabled:opacity-50"
+                            className="group relative w-full flex justify-center items-center py-3.5 px-4 border border-transparent text-sm font-bold rounded text-white bg-brand-navy hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-navy shadow-sm transition-colors duration-150 disabled:opacity-50 transform duration-200 hover:shadow-md active:scale-[0.98]"
                         >
                             {mutation.isPending && <LoadingSpinner size="sm" className="mr-2 text-white" />}
                             Sign In Securely

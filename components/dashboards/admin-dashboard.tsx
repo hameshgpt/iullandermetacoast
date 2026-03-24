@@ -18,7 +18,7 @@ function SectionHeading({ icon: Icon, title, testId }: { icon: any, title: strin
             <div className="p-2 rounded-lg bg-brand-navy/5">
                 <Icon className="w-5 h-5 text-brand-navy" />
             </div>
-            <h3 className="text-lg font-black text-brand-navy tracking-tight uppercase">{title}</h3>
+            <h3 className="text-lg font-extrabold text-brand-navy tracking-tight uppercase">{title}</h3>
             <div className="flex-1 h-px bg-slate-200 ml-2" />
         </div>
     );
@@ -87,14 +87,14 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                     <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex items-center justify-between">
                         <div>
                             <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Lifetime Policy Persistency</p>
-                            <p className="text-xl font-black text-brand-navy">{data.persistency?.persistency_rate.toFixed(1)}%</p>
+                            <p className="text-xl font-extrabold text-brand-navy">{data.persistency?.persistency_rate.toFixed(1)}%</p>
                         </div>
                         <TrendingUp className="w-8 h-8 text-brand-light" />
                     </div>
                     <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex items-center justify-between">
                         <div>
                             <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Premium Retention</p>
-                            <p className="text-xl font-black text-emerald-600">{data.persistency?.premium_retention.toFixed(1)}%</p>
+                            <p className="text-xl font-extrabold text-emerald-600">{data.persistency?.premium_retention.toFixed(1)}%</p>
                         </div>
                         <Banknote className="w-8 h-8 text-emerald-50" />
                     </div>
@@ -107,28 +107,28 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                     <SectionHeading icon={Building2} title="Team" testId="admin-roster-heading" />
                     <div className="grid grid-cols-2 md:grid-cols-6 gap-3 mb-5">
                         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 text-center">
-                            <div className="text-2xl font-black text-emerald-600">{admin.roster.active_agents}</div>
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Active Agents</div>
+                            <div className="text-2xl font-extrabold text-emerald-600">{admin.roster.active_agents}</div>
+                            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Active Agents</div>
                         </div>
                         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 text-center">
-                            <div className="text-2xl font-black text-slate-400">{admin.roster.inactive_agents}</div>
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Inactive</div>
+                            <div className="text-2xl font-extrabold text-slate-400">{admin.roster.inactive_agents}</div>
+                            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Inactive</div>
                         </div>
                         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 text-center">
-                            <div className="text-2xl font-black text-indigo-600">{admin.roster.recruiters}</div>
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Recruiters</div>
+                            <div className="text-2xl font-extrabold text-indigo-600">{admin.roster.recruiters}</div>
+                            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Recruiters</div>
                         </div>
                         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 text-center">
-                            <div className="text-2xl font-black text-blue-600">{admin.roster.managers}</div>
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Managers</div>
+                            <div className="text-2xl font-extrabold text-blue-600">{admin.roster.managers}</div>
+                            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Managers</div>
                         </div>
                         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 text-center">
-                            <div className="text-2xl font-black text-slate-600">{admin.roster.ops_users}</div>
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Ops / Admin</div>
+                            <div className="text-2xl font-extrabold text-slate-600">{admin.roster.ops_users}</div>
+                            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Ops / Admin</div>
                         </div>
                         <div className="bg-white rounded-xl border border-brand-blue/30 shadow-sm p-4 text-center bg-gradient-to-br from-white to-blue-50/30">
-                            <div className="text-2xl font-black text-brand-navy">+{admin.roster.new_agents_mtd}</div>
-                            <div className="text-[10px] font-bold text-brand-blue uppercase tracking-wider mt-1">New This Month</div>
+                            <div className="text-2xl font-extrabold text-brand-navy">+{admin.roster.new_agents_mtd}</div>
+                            <div className="text-xs font-bold text-brand-blue uppercase tracking-wider mt-1">New This Month</div>
                         </div>
                     </div>
                      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
@@ -152,7 +152,7 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                                                 <Badge variant={u.status === 'ACTIVE' ? 'active' : 'issue'}>{u.status}</Badge>
                                             </td>
                                             <td className="px-6 py-4 text-slate-500">{u.manager_name}</td>
-                                            <td className="px-6 py-4 text-right font-mono text-[10px] text-slate-400">{new Date(u.created_at).toLocaleDateString()}</td>
+                                            <td className="px-6 py-4 text-right font-mono text-xs text-slate-400">{new Date(u.created_at).toLocaleDateString()}</td>
                                         </tr>
                                     ))}
                                     {admin.roster.users_list.length === 0 && (
@@ -174,28 +174,28 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                          <div className="grid grid-cols-2 md:grid-cols-6 gap-4 text-center divide-x divide-slate-100 mb-6">
                              <div>
-                                 <div className="text-2xl font-black text-slate-800">{admin.recruiting.total_applicants.toLocaleString()}</div>
-                                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Total Applicants</div>
+                                 <div className="text-2xl font-extrabold text-slate-800">{admin.recruiting.total_applicants.toLocaleString()}</div>
+                                 <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Total Applicants</div>
                              </div>
                              <div>
-                                 <div className="text-2xl font-black text-blue-600">{admin.recruiting.total_contacted_plus_beyond.toLocaleString()}</div>
-                                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Contacted</div>
+                                 <div className="text-2xl font-extrabold text-blue-600">{admin.recruiting.total_contacted_plus_beyond.toLocaleString()}</div>
+                                 <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Contacted</div>
                              </div>
                              <div>
-                                 <div className="text-2xl font-black text-purple-600">{admin.recruiting.qualified.toLocaleString()}</div>
-                                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Qualified</div>
+                                 <div className="text-2xl font-extrabold text-purple-600">{admin.recruiting.qualified.toLocaleString()}</div>
+                                 <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Qualified</div>
                              </div>
                              <div>
-                                 <div className="text-2xl font-black text-pink-600">{admin.recruiting.hired.toLocaleString()}</div>
-                                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Hired</div>
+                                 <div className="text-2xl font-extrabold text-pink-600">{admin.recruiting.hired.toLocaleString()}</div>
+                                 <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Hired</div>
                              </div>
                              <div>
-                                 <div className="text-2xl font-black text-amber-600">{admin.recruiting.awaiting_licensing.toLocaleString()}</div>
-                                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Awaiting Licensing</div>
+                                 <div className="text-2xl font-extrabold text-amber-600">{admin.recruiting.awaiting_licensing.toLocaleString()}</div>
+                                 <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Awaiting Licensing</div>
                              </div>
                              <div>
-                                 <div className="text-2xl font-black text-emerald-600">{(admin.recruiting.contracted + admin.recruiting.active).toLocaleString()}</div>
-                                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Contracted</div>
+                                 <div className="text-2xl font-extrabold text-emerald-600">{(admin.recruiting.contracted + admin.recruiting.active).toLocaleString()}</div>
+                                 <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Contracted</div>
                              </div>
                          </div>
 

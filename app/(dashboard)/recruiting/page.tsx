@@ -63,7 +63,7 @@ export default function RecruitingWorkspacePage() {
         <div className="w-full space-y-8 pb-12 fade-in" data-testid="recruiting-page">
             <div className="flex items-center justify-between">
                 <EntityHeader title="Recruiting Pipeline" subtitle="Track and convert recruits" />
-                <button onClick={copyApplyLink} className="flex items-center gap-2 px-4 py-2 bg-brand-navy text-white rounded-lg hover:bg-brand-slate transition-colors font-semibold text-sm shadow-sm">
+                <button onClick={copyApplyLink} className="flex items-center gap-2 px-4 py-2 bg-brand-navy text-white rounded-lg hover:bg-brand-slate transition-colors font-semibold text-sm shadow-sm transform duration-200 hover:shadow-md active:scale-[0.98]">
                     <PlusCircle className="w-4 h-4" /> Add Applicant
                 </button>
             </div>
@@ -158,7 +158,7 @@ export default function RecruitingWorkspacePage() {
                             <div className="text-center py-16">
                                 <h3 className="text-lg font-bold text-slate-700 mb-2">Your Pipeline is Empty</h3>
                                 <p className="text-slate-500 mb-6 text-sm max-w-sm mx-auto">You currently have no candidates assigned to you. Click the button below to acquire an inbound recruit lead.</p>
-                                <button onClick={copyApplyLink} className="px-6 py-3 bg-brand-navy text-white rounded-lg hover:bg-brand-slate transition-colors font-semibold shadow-sm inline-flex items-center gap-2">
+                                <button onClick={copyApplyLink} className="px-6 py-3 bg-brand-navy text-white rounded-lg hover:bg-brand-slate transition-colors font-semibold shadow-sm inline-flex items-center gap-2 transform duration-200 hover:shadow-md active:scale-[0.98]">
                                     <PlusCircle className="w-5 h-5" /> Import Applicants
                                 </button>
                             </div>

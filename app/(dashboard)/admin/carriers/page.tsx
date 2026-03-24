@@ -152,7 +152,7 @@ export default function AdminCarriersPage() {
                 <div>
                     <h1 className="text-2xl font-black tracking-tight text-brand-navy">Carriers & Economics</h1>
                 </div>
-                <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors" onClick={() => setShowCreate(!showCreate)}>
+                <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]" onClick={() => setShowCreate(!showCreate)}>
                     {showCreate ? 'Cancel' : '+ New Carrier'}
                 </button>
             </div>
@@ -195,7 +195,7 @@ export default function AdminCarriersPage() {
                             </div>
                         </div>
                         <div className="col-span-3 mt-2">
-                            <button type="submit" className="px-8 py-2.5 rounded-md text-white font-semibold text-sm bg-slate-900 hover:bg-slate-800 transition-colors">Deploy Carrier Economics</button>
+                            <button type="submit" className="px-8 py-2.5 rounded-md text-white font-semibold text-sm bg-slate-900 hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]">Deploy Carrier Economics</button>
                         </div>
                     </form>
                 </div>

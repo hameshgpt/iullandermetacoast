@@ -84,7 +84,7 @@ export default function ApplicationsListPage() {
                 actions={
                     <button 
                         onClick={() => setIsCreateOpen(true)}
-                        className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate"
+                        className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate transform duration-200 hover:shadow-md active:scale-[0.98]"
                     >
                         <Plus className="mr-1.5 h-4 w-4" />
                         Log Closed Deal
@@ -130,7 +130,7 @@ export default function ApplicationsListPage() {
                 emptyAction={
                     <button 
                         onClick={() => setIsCreateOpen(true)} 
-                        className="px-4 py-2 bg-brand-navy text-white rounded-md text-sm font-semibold hover:bg-brand-slate transition-colors shadow-sm flex items-center gap-2"
+                        className="px-4 py-2 bg-brand-navy text-white rounded-md text-sm font-semibold hover:bg-brand-slate transition-colors shadow-sm flex items-center gap-2 transform duration-200 hover:shadow-md active:scale-[0.98]"
                     >
                         <Plus className="w-4 h-4" /> Log Closed Deal
                     </button>
