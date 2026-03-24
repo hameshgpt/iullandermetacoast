@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { dateRangeQuerySchema } from './shared';
 
 export const performanceQuerySchema = dateRangeQuerySchema.extend({
-  period: z.enum(['today', 'week', 'month', 'custom']).optional(),
+  period: z.enum(['today', 'week', 'month', 'custom', 'all_time']).optional(),
   agentId: z.string().uuid().optional(),
 });
 export type PerformanceQueryFilters = z.infer<typeof performanceQuerySchema>;

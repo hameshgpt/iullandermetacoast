@@ -6,11 +6,12 @@ import { ErrorState } from '../ui/error-state';
 
 export function AgentPerformanceTable() {
     const { data: user } = useUser();
+    const [period, setPeriod] = React.useState('week');
     // Poll the edge every 5 seconds for live rank movement
-    const { data, isLoading, isError } = usePerformanceMetrics('month', 5000);
+    const { data, isLoading, isError } = usePerformanceMetrics(period as any, 5000);
 
     const [prevRanks, setPrevRanks] = React.useState<Record<string, number>>({});
-    const [rankDiffs, setRankDiffs] = React.useState<Record<string, number>>({});
+    const [rankDiffs, setRankDiffs] = React.useState<Record<string, number | 'NEW'>>({});
 
     const pd = (data as any)?.data || {};
     const performances = pd.agent_performances || [];
@@ -19,7 +20,7 @@ export function AgentPerformanceTable() {
         if (!performances || performances.length === 0) return;
         
         const currentRanks: Record<string, number> = {};
-        const newDiffs: Record<string, number> = {};
+        const newDiffs: Record<string, number | 'NEW'> = {};
         let hasChanges = false;
 
         performances.forEach((p: any, idx: number) => {
@@ -30,6 +31,9 @@ export function AgentPerformanceTable() {
                     newDiffs[p.agent_id] = diff;
                     hasChanges = true;
                 }
+            } else if (Object.keys(prevRanks).length > 0) {
+                newDiffs[p.agent_id] = 'NEW';
+                hasChanges = true;
             }
         });
 
@@ -52,7 +56,16 @@ export function AgentPerformanceTable() {
     return (
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
             <div className="px-6 py-5 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
-                <h3 className="text-lg font-bold text-brand-navy">Agent Leaderboard — Annual Premium</h3>
+                <h3 className="text-lg font-bold text-brand-navy">Global Agent Leaderboard</h3>
+                <select 
+                    value={period}
+                    onChange={(e) => setPeriod(e.target.value)}
+                    className="ml-4 text-xs font-bold text-brand-navy uppercase tracking-widest bg-white border border-slate-200 rounded-md py-1.5 px-3 focus:outline-none focus:ring-2 focus:ring-brand-blue shadow-sm"
+                >
+                    <option value="week">Weekly</option>
+                    <option value="month">Monthly</option>
+                    <option value="all_time">All-Time</option>
+                </select>
             </div>
             <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-slate-200">
@@ -81,25 +94,29 @@ export function AgentPerformanceTable() {
                                 }
 
                                 const diff = rankDiffs[p.agent_id] || 0;
-                                const isUp = diff > 0;
-                                const isDown = diff < 0;
+                                const isNew = diff === 'NEW';
+                                const isUp = !isNew && (diff as number) > 0;
+                                const isDown = !isNew && (diff as number) < 0;
                                 
                                 let highlightClass = isMe ? "bg-amber-50/40 border-y-2 border-amber-200" : "border-b border-white/5 hover:bg-slate-50";
                                 
+                                if (isNew) highlightClass = "bg-indigo-50/50 border-y border-indigo-200";
                                 if (isUp) highlightClass = "bg-emerald-50/50 border-y border-emerald-200";
                                 if (isDown) highlightClass = "bg-red-50/50 border-y border-red-200";
 
                                 return (
                                 <tr key={p.agent_id} className={`${highlightClass} transition-colors duration-700`}>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-slate-800">
-                                    {isMe && !isUp && !isDown && <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-400"></div>}
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-slate-800 relative">
+                                    {isMe && !isUp && !isDown && !isNew && <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-400"></div>}
                                     #{idx + 1}
+                                    {isNew && <span className="ml-3 font-bold text-indigo-600 bg-indigo-100/50 px-1.5 py-0.5 rounded border border-indigo-200 uppercase text-[10px] tracking-widest">NEW</span>}
                                     {isUp && <span className="ml-3 font-bold text-emerald-600 bg-emerald-100/50 px-1.5 py-0.5 rounded border border-emerald-200">↑ +{diff}</span>}
-                                    {isDown && <span className="ml-3 font-bold text-red-600 bg-red-100/50 px-1.5 py-0.5 rounded border border-red-200">↓ {diff}</span>}
+                                    {isDown && <span className="ml-3 font-bold text-red-600 bg-red-100/50 px-1.5 py-0.5 rounded border border-red-200">↓ {Math.abs(diff as number)}</span>}
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-brand-navy">
                                     {p.agent_name}
                                     {isMe && <span className="ml-2 text-[9px] bg-brand-navy text-white px-2 py-[2px] rounded uppercase tracking-widest shadow-sm">You</span>}
+                                    {idx === 0 && <span className="ml-2 text-[9px] bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 px-2 py-[2px] rounded uppercase tracking-widest shadow-sm font-black inline-flex items-center gap-1">Top Producer</span>}
                                     {gapToNext}
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">

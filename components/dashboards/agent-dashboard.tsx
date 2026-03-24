@@ -19,13 +19,22 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
 
     const myRankIdx = rankings.findIndex((r: any) => r.agent_id === user.id);
     
+    let gapToLeader = 'System Leader';
+    let gapToNextNum = '$0';
+
     if (myRankIdx !== -1 && (kpis.written_deal_count > 0 || kpis.placed_deal_count > 0)) {
         myRankString = `#${myRankIdx + 1}`;
         if (myRankIdx > 0 && rankings[myRankIdx - 1]) {
-            const diff = rankings[myRankIdx - 1].total - rankings[myRankIdx].total;
-            gapToNext = `$${diff.toLocaleString(undefined, { maximumFractionDigits: 0 })} to surpass ${rankings[myRankIdx - 1].agent_name.split(' ')[0]}`;
+            const diffNext = rankings[myRankIdx - 1].total - rankings[myRankIdx].total;
+            gapToNextNum = `$${diffNext.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+            gapToNext = `${gapToNextNum} to surpass ${rankings[myRankIdx - 1].agent_name.split(' ')[0]}`;
         } else if (myRankIdx === 0) {
             gapToNext = 'System Leader';
+        }
+
+        if (myRankIdx > 0 && rankings[0]) {
+            const diffLeader = rankings[0].total - rankings[myRankIdx].total;
+            gapToLeader = `$${diffLeader.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
         }
     }
 
@@ -173,6 +182,55 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                                 </Link>
                             ))}
                         </div>
+                    </div>
+                    {/* THIRD SECTION: PRESSURE MATRIX */}
+                    <div className="bg-brand-navy rounded-xl p-6 text-white shadow relative overflow-hidden flex flex-col justify-center mt-6">
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500 rounded-full blur-3xl opacity-20 -mr-20 -mt-20 pointer-events-none"></div>
+                        <h3 className="text-xs font-black text-indigo-300 uppercase tracking-widest mb-6 z-10 w-full relative">Your Position This Week</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 z-10 relative">
+                           <div>
+                               <p className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Rank</p>
+                               <p className="text-4xl font-black text-white">{myRankString}</p>
+                           </div>
+                           <div>
+                               <p className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Gap to Next ({(myRankIdx > 0 && rankings[myRankIdx - 1]) ? '#' + myRankIdx : 'N/A'})</p>
+                               <p className="text-3xl font-bold text-rose-400">{gapToNextNum}</p>
+                           </div>
+                           <div>
+                               <p className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Gap to #1 (System Leader)</p>
+                               <p className="text-3xl font-bold text-amber-500">{gapToLeader}</p>
+                           </div>
+                        </div>
+                    </div>
+
+                    {/* FOURTH SECTION: MOMENTUM FEED */}
+                    <div className="mt-8">
+                       <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest pl-1 mb-3">Live Momentum Feed</h3>
+                       <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden divide-y divide-slate-100">
+                            {recents.slice(0, 3).map((deal: any, i: number) => (
+                                <div key={i} className="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+                                     <div className="flex items-center gap-3">
+                                          <div className={`w-8 h-8 rounded-full flex items-center justify-center ${i === 0 ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-500'}`}>
+                                              <DollarSign className="w-4 h-4" />
+                                          </div>
+                                          <div>
+                                              <p className="text-sm font-bold text-slate-800">+${deal.annual_premium?.toLocaleString() || 0} deal submitted</p>
+                                              <p className="text-[10px] font-semibold text-slate-400">{deal.first_name} {deal.last_name} • {deal.status}</p>
+                                          </div>
+                                     </div>
+                                     <span className="text-xs font-bold text-slate-400">{new Date(deal.created_at).toLocaleDateString()}</span>
+                                </div>
+                            ))}
+                            <div className="p-4 flex items-center justify-between bg-indigo-50/50">
+                                 <div className="flex items-center gap-3">
+                                      <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600">
+                                          <Trophy className="w-4 h-4" />
+                                      </div>
+                                      <p className="text-sm font-bold text-indigo-900">Entering active rank tracking for {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric'})}</p>
+                                 </div>
+                                 <span className="text-xs font-bold text-indigo-400">System</span>
+                            </div>
+                       </div>
                     </div>
                 </div>
             )}

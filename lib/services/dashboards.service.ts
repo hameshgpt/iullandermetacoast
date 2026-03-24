@@ -98,6 +98,8 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
             placed_deal_count: prod.placed_deal_count,
             placed_premium: prod.placed_premium,
             paid_commission: prod.paid_commission,
+            post_dated_premium: prod.post_dated_premium,
+            estimated_earnings: prod.estimated_earnings,
             policies_in_force: prod.policies_in_force,
             largest_single_premium: prod.largest_single_premium,
             best_day_premium: prod.best_day_premium,

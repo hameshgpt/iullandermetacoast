@@ -12,7 +12,7 @@ import { FilterBar } from '@/components/ui/filter-bar';
 import { PaginationFooter } from '@/components/ui/pagination-footer';
 import { SidePanel } from '@/components/ui/side-panel';
 import { CommissionForm } from '@/components/commissions/commission-form';
-import { Plus, Trophy, DollarSign, Activity } from 'lucide-react';
+import { Plus, Trophy, DollarSign, Activity, Clock } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
 import { hasCapability, useUser } from '@/hooks/use-user';
 import { Badge } from '@/components/ui/badge';
@@ -121,13 +121,13 @@ export default function CommissionsListPage() {
                 }
             />
 
-            {/* Top Row Restructuring: Paid MTD, AP Written, Rank */}
+            {/* Top Row Restructuring: Verified, Estimated, Post-Dated */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-6">
                 <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
                     <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                         <DollarSign className="w-24 h-24" />
                     </div>
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Est. Earnings This Month</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Verified Earnings</p>
                     <p className="text-5xl font-black tracking-tighter text-emerald-600 z-10">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                 </div>
                 
@@ -135,17 +135,16 @@ export default function CommissionsListPage() {
                     <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                         <Activity className="w-24 h-24" />
                     </div>
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Total Written (MTD)</p>
-                    <p className="text-4xl font-black tracking-tighter text-slate-800 z-10">${apWritten.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Estimated Earnings</p>
+                    <p className="text-4xl font-black tracking-tighter text-slate-800 z-10">${(dashboardResp?.data?.kpi_summary?.estimated_earnings || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                 </div>
 
                 <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
                     <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                        <Trophy className="w-24 h-24" />
+                        <Clock className="w-24 h-24" />
                     </div>
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Current Rank</p>
-                    <p className="text-4xl font-black tracking-tighter text-amber-500 z-10">{rankDisplay}</p>
-                    {gapToNext && <p className="text-sm font-bold text-slate-400 mt-2 z-10">{gapToNext}</p>}
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Post-Dated</p>
+                    <p className="text-4xl font-black tracking-tighter text-amber-500 z-10">${(dashboardResp?.data?.kpi_summary?.post_dated_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                 </div>
             </div>
 

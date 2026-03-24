@@ -6,7 +6,7 @@ function buildDateRangeFilter(column: string, filters: PerformanceQueryFilters, 
     let filterStr = '';
     const newParamArgs = [...paramArgs];
 
-    if (filters.period) {
+    if (filters.period && filters.period !== 'all_time' && filters.period !== 'custom') {
         const now = new Date();
         let fromDate = new Date();
         if (filters.period === 'today') {
@@ -21,10 +21,8 @@ function buildDateRangeFilter(column: string, filters: PerformanceQueryFilters, 
             fromDate.setHours(0, 0, 0, 0);
         }
         
-        if (filters.period !== 'custom') {
-            filterStr += `AND ${column} >= $${pIdx++} `;
-            newParamArgs.push(fromDate.toISOString());
-        }
+        filterStr += `AND ${column} >= $${pIdx++} `;
+        newParamArgs.push(fromDate.toISOString());
     }
 
     if (filters.period === 'custom' || (!filters.period && (filters.dateFrom || filters.dateTo))) {

@@ -14,6 +14,8 @@ export type KpiSummaryDto = {
   placed_deal_count: number;
   placed_premium: number; 
   paid_commission: number;
+  post_dated_premium: number;
+  estimated_earnings: number;
   policies_in_force: number;
   largest_single_premium: number;
   best_day_premium: number;

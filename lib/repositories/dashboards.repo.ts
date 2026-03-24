@@ -55,8 +55,11 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     // Leads (Decoupled from agent mapping logic completely because leads are global intake arrays, preventing crash)
     const { rows: leads } = await client.query(`SELECT COUNT(*) FROM leads WHERE 1=1 ${getDateFilter('created_at')};`, dateProps.from || dateProps.to ? paramArgs.filter(a => typeof a !== 'string') : []);
     
-    // Written Production
-    const { rows: written } = await client.query(`SELECT COUNT(*) as apps_count, COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')};`, paramArgs);
+    // Written Production (Active and Eligible Only)
+    const { rows: written } = await client.query(`SELECT COUNT(*) as apps_count, COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')} AND (payment_timing = 'PAID_TODAY' OR scheduled_draft_date <= NOW());`, paramArgs);
+
+    // Post-Dated Production (Hidden from Live Tracking)
+    const { rows: postDated } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')} AND payment_timing = 'POST_DATED' AND (scheduled_draft_date IS NULL OR scheduled_draft_date > NOW());`, paramArgs);
 
     // Placed Production
     const { rows: placed } = await client.query(`SELECT COUNT(*) as policy_count, COALESCE(SUM(p.annual_premium), 0) as premium FROM policies p WHERE p.status = 'IN_FORCE' ${policyAgentFilter} ${getDateFilter('p.effective_date')};`, paramArgs);
@@ -81,6 +84,8 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         placed_deal_count: parseInt(placed[0].policy_count, 10),
         placed_premium: parseFloat(placed[0].premium),
         paid_commission: parseFloat(comms[0].paid),
+        post_dated_premium: parseFloat(postDated[0].premium),
+        estimated_earnings: parseFloat(written[0].premium) * 0.85, // Native 85% advanced estimate
         policies_in_force: parseInt(pif[0].pif_count, 10),
         largest_single_premium: parseFloat(largestPremium[0]?.max_prem || 0),
         best_day_premium: parseFloat(bestDay[0]?.daily_sum || 0),
@@ -102,7 +107,7 @@ export async function fetchPremiumByCarrier(client: PoolClient, filters: Dashboa
 
 export async function fetchPremiumByAgent(client: PoolClient, filters: DashboardQueryFilters) {
      const paramArgs: any[] = [];
-     let clause = `WHERE 1=1 `;
+     let clause = `WHERE 1=1 AND (a.payment_timing = 'PAID_TODAY' OR a.scheduled_draft_date <= NOW()) `;
      let pIdx = 1;
      if (filters.dateFrom) { clause += `AND a.submission_date >= $${pIdx++} `; paramArgs.push(filters.dateFrom); }
      if (filters.dateTo) { clause += `AND a.submission_date < $${pIdx++} `; paramArgs.push(filters.dateTo); }
