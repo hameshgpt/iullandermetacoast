@@ -37,7 +37,7 @@ async function simulate() {
             VALUES ($1, $2, $4, 'IUL', 'SUBMITTED', 10000, 'POST_DATED', '2026-10-10', $3)
         `, [app1Id, agent1Id, carrierId, client1Id]);
 
-        let lb = await pool.query(`SELECT COUNT(*) FROM applications WHERE payment_timing = 'PAID_TODAY' AND agent_id = $1`, [agent1Id]);
+        let lb = await pool.query(`SELECT COUNT(*) FROM applications WHERE is_eligible_for_ranking = true AND agent_id = $1`, [agent1Id]);
         console.log(`\nTEST 4: Scheduled Deal Ignored`);
         console.log(`Agent1 Cleared Production: ${lb.rows[0].count} (Expected: 0)`);
 
@@ -47,11 +47,11 @@ async function simulate() {
         // Constraint 5: Cleared deal DOES affect Leaderboard
         const app2Id = 'bbb' + crypto.randomUUID().slice(3);
         await pool.query(`
-            INSERT INTO applications (id, agent_id, client_id, product_type, status, annual_premium, payment_timing, carrier_id)
-            VALUES ($1, $2, $4, 'WHOLE_LIFE', 'SUBMITTED', 5000, 'PAID_TODAY', $3)
+            INSERT INTO applications (id, agent_id, client_id, product_type, status, annual_premium, payment_timing, is_eligible_for_ranking, carrier_id)
+            VALUES ($1, $2, $4, 'WHOLE_LIFE', 'SUBMITTED', 5000, 'PAID_TODAY', true, $3)
         `, [app2Id, agent2Id, carrierId, client2Id]);
 
-        lb = await pool.query(`SELECT COUNT(*) FROM applications WHERE payment_timing = 'PAID_TODAY' AND agent_id = $1`, [agent2Id]);
+        lb = await pool.query(`SELECT COUNT(*) FROM applications WHERE is_eligible_for_ranking = true AND agent_id = $1`, [agent2Id]);
         console.log(`\nTEST 5: Paid Today Accepted`);
         console.log(`Agent2 Cleared Production: ${lb.rows[0].count} (Expected: 1)`);
 

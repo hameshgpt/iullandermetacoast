@@ -29,7 +29,8 @@ export async function createApplicationService(user: AppUser, payload: CreateApp
             ...payload, 
             assigned_agent_id: assignedAgentId,
             annual_premium: annualPremium,
-            existing_annual_premium: existingAnnualPremium
+            existing_annual_premium: existingAnnualPremium,
+            is_eligible_for_ranking: payload.payment_timing === 'PAID_TODAY'
         };
         const appRecord = await insertApplication(client, repoPayload);
 

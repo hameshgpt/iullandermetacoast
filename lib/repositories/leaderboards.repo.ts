@@ -97,7 +97,7 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
             COUNT(a.id) as deals_count
         FROM applications a
         JOIN users u ON u.id = a.agent_id
-        WHERE a.payment_timing = 'PAID_TODAY' AND a.status != 'CANCELLED'
+        WHERE a.is_eligible_for_ranking = true AND a.status != 'CANCELLED'
         ${dateClause}
         GROUP BY u.id
         ORDER BY total_premium DESC;

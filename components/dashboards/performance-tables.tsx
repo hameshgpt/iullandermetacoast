@@ -11,6 +11,7 @@ export function AgentPerformanceTable() {
     const [prevRanks, setPrevRanks] = React.useState<Record<string, number>>({});
     const [rankDiffs, setRankDiffs] = React.useState<Record<string, number | 'NEW'>>({});
     const [isLoading, setIsLoading] = React.useState(true);
+    const fetchingRef = React.useRef(false);
 
     const periodMap: any = {
         'DAY': 'today',
@@ -20,6 +21,8 @@ export function AgentPerformanceTable() {
     };
 
     const fetchLiveRankings = async () => {
+        if (fetchingRef.current) return;
+        fetchingRef.current = true;
         try {
             const res = await fetch(`/api/dashboards/leaderboard?period=${period}`);
             if (res.ok) {
@@ -53,7 +56,7 @@ export function AgentPerformanceTable() {
                                     Object.keys(newDiffs).forEach(id => delete next[id]);
                                     return next;
                                 });
-                            }, 2000);
+                            }, 1500); // Subtle 1.5s highlight
                         }
                         return currentRanks;
                     });
@@ -64,6 +67,7 @@ export function AgentPerformanceTable() {
             console.error(e);
         } finally {
             setIsLoading(false);
+            fetchingRef.current = false;
         }
     };
 
@@ -147,14 +151,14 @@ export function AgentPerformanceTable() {
                                 if (isDown) highlightClass = "bg-red-50/50";
 
                                 return (
-                                <tr key={p.agent_id} className={`${highlightClass} transition-all duration-300 group`}>
+                                <tr key={p.agent_id} className={`${highlightClass} transition-colors duration-500 group`}>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-slate-800 relative">
                                         {isMe && <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.5)]"></div>}
                                         <span className="flex items-center">
                                             #{p.rank}
-                                            {isNew && <span className="ml-3 font-bold text-indigo-600 bg-indigo-100/80 px-1.5 py-0.5 rounded text-[10px] tracking-widest shadow-sm">NEW</span>}
+                                            {isNew && <span className="ml-3 font-bold text-indigo-600 bg-indigo-100/80 px-2 py-0.5 rounded text-[10px] tracking-widest shadow-sm">Entered leaderboard</span>}
                                             {isUp && <span className="ml-3 font-bold text-emerald-600 bg-emerald-100/80 px-1.5 py-0.5 rounded text-[11px] shadow-sm tracking-wider">↑ +{diff}</span>}
-                                            {isDown && <span className="ml-3 font-bold text-red-600 bg-red-100/80 px-1.5 py-0.5 rounded text-[11px] shadow-sm tracking-wider">↓ {Math.abs(diff as number)}</span>}
+                                            {isDown && <span className="ml-3 font-bold text-red-600 bg-red-100/80 px-1.5 py-0.5 rounded text-[11px] shadow-sm tracking-wider">↓ {diff as number}</span>}
                                         </span>
                                     </td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-brand-navy">
