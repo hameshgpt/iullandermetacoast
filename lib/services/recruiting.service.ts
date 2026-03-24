@@ -1,7 +1,7 @@
 import { AppUser } from '../db/with-db-session';
 import { insertCandidate, listCandidates, getCandidateById, updateCandidate } from '../repositories/recruiting.repo';
 import { ConvertToAgentDTO, PublicRecruitingApplicationDTO, UpdateRecruitingCandidateDTO } from '../validators/recruiting';
-import { db } from '@vercel/postgres';
+import { db, sql } from '@/lib/db/vercel-mock';
 import { writeAuditLog } from '../audit/write-audit-log';
 import bcrypt from 'bcryptjs';
 import { emitSystemEvent } from './event.service';
