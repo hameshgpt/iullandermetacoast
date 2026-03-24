@@ -1,7 +1,7 @@
 import { Pool } from 'pg';
 
 const pool = new Pool({
-    connectionString: process.env.POSTGRES_URL || process.env.DATABASE_URL || process.env.POSTGRES_URL_NO_SSL,
+    connectionString: process.env.POSTGRES_URL?.trim() || process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL_NO_SSL?.trim(),
     ssl: { rejectUnauthorized: false }
 });
 
