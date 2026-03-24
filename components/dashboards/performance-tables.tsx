@@ -6,13 +6,48 @@ import { ErrorState } from '../ui/error-state';
 
 export function AgentPerformanceTable() {
     const { data: user } = useUser();
-    const { data, isLoading, isError } = usePerformanceMetrics();
+    // Poll the edge every 5 seconds for live rank movement
+    const { data, isLoading, isError } = usePerformanceMetrics('month', 5000);
 
-    if (isLoading) return <p className="text-gray-400 animate-pulse text-sm">Loading performance metrics...</p>;
-    if (isError) return <ErrorState message="Failed to load performance metrics" />;
-    
+    const [prevRanks, setPrevRanks] = React.useState<Record<string, number>>({});
+    const [rankDiffs, setRankDiffs] = React.useState<Record<string, number>>({});
+
     const pd = (data as any)?.data || {};
     const performances = pd.agent_performances || [];
+
+    React.useEffect(() => {
+        if (!performances || performances.length === 0) return;
+        
+        const currentRanks: Record<string, number> = {};
+        const newDiffs: Record<string, number> = {};
+        let hasChanges = false;
+
+        performances.forEach((p: any, idx: number) => {
+            currentRanks[p.agent_id] = idx;
+            if (prevRanks[p.agent_id] !== undefined) {
+                const diff = prevRanks[p.agent_id] - idx; // oldRank - newRank (positive means improved)
+                if (diff !== 0) {
+                    newDiffs[p.agent_id] = diff;
+                    hasChanges = true;
+                }
+            }
+        });
+
+        setPrevRanks(currentRanks);
+
+        if (hasChanges) {
+            setRankDiffs(prev => ({ ...prev, ...newDiffs }));
+            
+            // Clean up highlight classes smoothly after 2 seconds
+            setTimeout(() => {
+                setRankDiffs(prev => {
+                    const next = { ...prev };
+                    Object.keys(newDiffs).forEach(id => delete next[id]);
+                    return next;
+                });
+            }, 2000);
+        }
+    }, [performances]);
 
     return (
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
@@ -45,11 +80,22 @@ export function AgentPerformanceTable() {
                                     gapToNext = <span className="ml-2 text-[10px] text-emerald-700 font-bold bg-emerald-100/50 px-2 py-0.5 rounded border border-emerald-200">System Leader</span>;
                                 }
 
+                                const diff = rankDiffs[p.agent_id] || 0;
+                                const isUp = diff > 0;
+                                const isDown = diff < 0;
+                                
+                                let highlightClass = isMe ? "bg-amber-50/40 border-y-2 border-amber-200" : "border-b border-white/5 hover:bg-slate-50";
+                                
+                                if (isUp) highlightClass = "bg-emerald-50/50 border-y border-emerald-200";
+                                if (isDown) highlightClass = "bg-red-50/50 border-y border-red-200";
+
                                 return (
-                                <tr key={p.agent_id} className={isMe ? "bg-amber-50/40 border-y-2 border-amber-200 relative group" : "border-b border-white/5 hover:bg-slate-50 transition-colors group"}>
+                                <tr key={p.agent_id} className={`${highlightClass} transition-colors duration-700`}>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-slate-800">
-                                    {isMe && <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-400"></div>}
+                                    {isMe && !isUp && !isDown && <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-400"></div>}
                                     #{idx + 1}
+                                    {isUp && <span className="ml-3 font-bold text-emerald-600 bg-emerald-100/50 px-1.5 py-0.5 rounded border border-emerald-200">↑ +{diff}</span>}
+                                    {isDown && <span className="ml-3 font-bold text-red-600 bg-red-100/50 px-1.5 py-0.5 rounded border border-red-200">↓ {diff}</span>}
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-brand-navy">
                                     {p.agent_name}
