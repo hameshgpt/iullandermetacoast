@@ -6,7 +6,6 @@ type CarrierRow = {
     id: string;
     name: string;
     is_active: boolean;
-    commission_rate: number;
     agency_commission_rate: number;
     advanceable_months: number;
     default_agent_commission_rate: number;
@@ -24,14 +23,12 @@ export default function AdminCarriersPage() {
 
     // Create form
     const [name, setName] = useState('');
-    const [commissionRate, setCommissionRate] = useState('0');
     const [agencyRate, setAgencyRate] = useState('0');
     const [advMonths, setAdvMonths] = useState('0');
     const [defAgentRate, setDefAgentRate] = useState('0');
 
     // Edit form
     const [editName, setEditName] = useState('');
-    const [editRate, setEditRate] = useState('0');
     const [editAgencyRate, setEditAgencyRate] = useState('0');
     const [editAdvMonths, setEditAdvMonths] = useState('0');
     const [editDefAgentRate, setEditDefAgentRate] = useState('0');
@@ -61,7 +58,6 @@ export default function AdminCarriersPage() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ 
                     name, 
-                    commission_rate: parseFloat(commissionRate),
                     agency_commission_rate: parseFloat(agencyRate),
                     advanceable_months: parseInt(advMonths, 10),
                     default_agent_commission_rate: parseFloat(defAgentRate)
@@ -73,7 +69,6 @@ export default function AdminCarriersPage() {
             }
             setShowCreate(false);
             setName('');
-            setCommissionRate('0');
             setAgencyRate('0');
             setAdvMonths('0');
             setDefAgentRate('0');
@@ -91,7 +86,6 @@ export default function AdminCarriersPage() {
                 body: JSON.stringify({ 
                     id, 
                     name: editName, 
-                    commission_rate: parseFloat(editRate),
                     agency_commission_rate: parseFloat(editAgencyRate),
                     advanceable_months: parseInt(editAdvMonths, 10),
                     default_agent_commission_rate: parseFloat(editDefAgentRate)
@@ -126,7 +120,6 @@ export default function AdminCarriersPage() {
     function startEditing(c: CarrierRow) {
         setEditingId(c.id);
         setEditName(c.name);
-        setEditRate(String(c.commission_rate || 0));
         setEditAgencyRate(String(c.agency_commission_rate || 0));
         setEditAdvMonths(String(c.advanceable_months || 0));
         setEditDefAgentRate(String(c.default_agent_commission_rate || 0));

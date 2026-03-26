@@ -90,7 +90,7 @@ export default function ApplicationDetailPage({ params }: { params: { id: string
                                 </div>
                             } />
                             
-                            <DetailField label="Submission Date" value={application.submitted_at ? new Date(application.submitted_at).toLocaleDateString() : <span className="text-slate-400 italic">Not Submitted</span>} />
+                            <DetailField label="Submission Date" value={application.submission_date ? new Date(application.submission_date).toLocaleDateString() : <span className="text-slate-400 italic">Not Submitted</span>} />
                             <DetailField label="UW Trigger Date" value={application.referred_to_underwriting_at ? new Date(application.referred_to_underwriting_at).toLocaleString() : <span className="text-slate-400 italic">Never</span>} />
                         </div>
                     </DetailSection>

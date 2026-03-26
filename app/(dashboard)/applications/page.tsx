@@ -67,8 +67,8 @@ export default function ApplicationsListPage() {
         { header: 'Underwriting', cell: (r) => r.referred_to_underwriting ? <Badge variant="info">Referred</Badge> : <span className="text-slate-300">-</span> },
         { header: 'Product', accessorKey: 'product_type', className: 'text-slate-600 font-medium' },
         { header: 'Face Amount', cell: (r) => <span className="text-slate-700">${Number(r.face_amount || 0).toLocaleString()}</span> },
-        { header: 'Target Premium', cell: (r) => <span className="text-slate-700 text-sm">${Number(r.premium_amount || 0).toLocaleString()}</span> },
-        { header: 'Submitted', cell: (r) => <span className="text-slate-500 font-mono text-xs">{r.submitted_at ? new Date(r.submitted_at).toLocaleDateString() : 'N/A'}</span> }
+        { header: 'Target Premium', cell: (r) => <span className="text-slate-700 text-sm">${Number(r.annual_premium || 0).toLocaleString()}</span> },
+        { header: 'Submitted', cell: (r) => <span className="text-slate-500 font-mono text-xs">{r.submission_date ? new Date(r.submission_date).toLocaleDateString() : 'N/A'}</span> }
     ];
 
     if (isError) return <ErrorState message={error.message} />;

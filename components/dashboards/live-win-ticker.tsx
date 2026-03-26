@@ -7,7 +7,7 @@ export function LiveWinTicker() {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     useEffect(() => {
-        fetch('/api/achievements/live')
+        fetch('/api/dashboards/wins')
             .then(res => res.json())
             .then(json => {
                 if (json.ok && json.data) setWins(json.data);

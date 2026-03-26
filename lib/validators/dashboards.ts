@@ -19,7 +19,11 @@ export type KpiSummaryDto = {
   policies_in_force: number;
   largest_single_premium: number;
   best_day_premium: number;
+  best_week_premium: number;
   best_month_premium: number;
+  most_deals_day: number;
+  most_deals_week: number;
+  most_deals_month: number;
 };
 
 export type QueueSummaryDto = {
@@ -89,6 +93,8 @@ export type DashboardResponseDto = {
   premium_by_carrier: Record<string, number>;
   premium_by_agent: AgentPremiumDto[];
   recent_applications: any[];
+  recent_wins?: any[];
+  latest_achievements?: any[];
   performance_rankings?: AgentPerformanceScoreDto[];
   persistency?: PersistencyMetricsDto;
   admin_metrics?: AdminMetricsDto;

@@ -106,6 +106,13 @@ export function UnifiedDealForm() {
     const autoAnnual = dealData.monthly_premium ? (Number(dealData.monthly_premium) * 12).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : '$0.00';
     const monthlyFormatted = dealData.monthly_premium ? Number(dealData.monthly_premium).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : '$0.00';
 
+    const selectedCarrier = carriers.find((c: any) => c.id === dealData.carrier_id);
+    const agencyRate = selectedCarrier?.agency_commission_rate ? Number(selectedCarrier.agency_commission_rate) / 100 : 0;
+    const agentSplit = selectedCarrier?.default_agent_commission_rate ? Number(selectedCarrier.default_agent_commission_rate) / 100 : 0;
+    const advanceMonths = selectedCarrier?.advanceable_months ? Number(selectedCarrier.advanceable_months) : 0;
+    const annualPremiumNum = Number(dealData.monthly_premium || 0) * 12;
+    const estCommission = annualPremiumNum * agencyRate * agentSplit * (advanceMonths / 12);
+
     return (
         <form onSubmit={handleSubmit} className="space-y-8 pb-10">
             {mutation.isError && (
@@ -257,7 +264,7 @@ export function UnifiedDealForm() {
                         <div>
                             <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Est. Commission</p>
                             <p className="text-3xl font-extrabold text-emerald-400 tracking-tight">
-                                {(Number(dealData.monthly_premium) * 12 * 0.75).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })}
+                                {estCommission.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })}
                             </p>
                         </div>
                     </div>

@@ -7,6 +7,9 @@ import { AgencyRecordsPanel } from '@/components/dashboards/agency-records-panel
 import { LiveWinTicker } from '@/components/dashboards/live-win-ticker';
 import { TopProducerCard } from '@/components/dashboards/top-producer-card';
 import { PersonalPerformancePace } from '@/components/dashboards/performance-tables';
+import { MilestonesPanel } from '@/components/dashboards/milestones-panel';
+import { RecordChasePanel } from '@/components/dashboards/record-chase-panel';
+import { RecentWinsFeed } from '@/components/dashboards/recent-wins-feed';
 import Link from 'next/link';
 
 export function AgentDashboard({ user, data }: { user: any, data: DashboardResponseDto }) {
@@ -42,39 +45,8 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
         <div className="space-y-8 fade-in">
             <LiveWinTicker />
             
-            {/* ACHIEVEMENT BANNER & MILESTONE (Dynamic Surfacing) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-5 shadow flex items-center gap-4 text-white transform transition-all hover:scale-[1.01]">
-                    <div className="p-3 bg-white/20 rounded-full backdrop-blur-sm">
-                        <Trophy className="w-8 h-8 text-yellow-300" />
-                    </div>
-                    <div>
-                        <h4 className="text-xs font-bold uppercase tracking-widest text-indigo-100 mb-0.5">Recent Achievement</h4>
-                        <p className="text-sm font-bold">First Deal Placed • Fast Start Bonus</p>
-                    </div>
-                </div>
-
-                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-center">
-                    <div className="flex justify-between items-end mb-2">
-                        <div>
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-0.5">Next Milestone</p>
-                            <p className="text-sm font-bold text-slate-800">$100k Producer Club</p>
-                        </div>
-                        <p className="text-sm font-bold text-indigo-600">{Math.min(100, Math.round(((kpis.written_premium || 0) / 100000) * 100))}%</p>
-                    </div>
-                    <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
-                        <div 
-                            className="h-full bg-indigo-500 rounded-full transition-all duration-1000 relative overflow-hidden" 
-                            style={{ width: `${Math.min(100, ((kpis.written_premium || 0) / 100000) * 100)}%` }}
-                        >
-                            <div className="absolute inset-0 bg-white/20 w-full animate-pulse"></div>
-                        </div>
-                    </div>
-                    <p className="text-xs font-bold text-slate-400 mt-2 text-right">
-                        ${(100000 - (kpis.written_premium || 0) > 0 ? 100000 - (kpis.written_premium || 0) : 0).toLocaleString()} AP remaining
-                    </p>
-                </div>
-            </div>
+            {/* MILESTONES */}
+            <MilestonesPanel />
 
             <PersonalPerformancePace />
 
@@ -123,29 +95,41 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                     {/* SECONDARY ROW — Personal Bests */}
                     <div>
                         <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 pl-1">Personal Records</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between shadow-sm">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between shadow-sm lg:col-span-2">
                                 <div>
                                     <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Largest Single Premium</p>
                                     <p className="text-lg font-bold text-brand-navy">${(kpis.largest_single_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                                 </div>
                                 <Star className="w-8 h-8 text-amber-300 opacity-30" />
                             </div>
-                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between shadow-sm">
-                                <div>
-                                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Best Day (Premium)</p>
-                                    <p className="text-lg font-bold text-brand-navy">${(kpis.best_day_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
-                                </div>
-                                <Activity className="w-8 h-8 text-emerald-400 opacity-20" />
+                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col shadow-sm">
+                                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Best Day (Premium)</p>
+                                <p className="text-lg font-bold text-brand-navy">${(kpis.best_day_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                             </div>
-                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between shadow-sm">
-                                <div>
-                                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Best Month (Premium)</p>
-                                    <p className="text-lg font-bold text-brand-navy">${(kpis.best_month_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
-                                </div>
-                                <Crown className="w-8 h-8 text-indigo-400 opacity-20" />
+                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col shadow-sm">
+                                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Best Week (Premium)</p>
+                                <p className="text-lg font-bold text-brand-navy">${(kpis.best_week_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                            </div>
+                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col shadow-sm">
+                                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Best Month (Premium)</p>
+                                <p className="text-lg font-bold text-brand-navy">${(kpis.best_month_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                            </div>
+                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col shadow-sm">
+                                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Most Deals (Day)</p>
+                                <p className="text-lg font-bold text-brand-navy">{kpis.most_deals_day || 0}</p>
+                            </div>
+                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col shadow-sm">
+                                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Most Deals (Week)</p>
+                                <p className="text-lg font-bold text-brand-navy">{kpis.most_deals_week || 0}</p>
+                            </div>
+                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col shadow-sm">
+                                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Most Deals (Month)</p>
+                                <p className="text-lg font-bold text-brand-navy">{kpis.most_deals_month || 0}</p>
                             </div>
                         </div>
+
+                        <RecordChasePanel kpis={kpis} />
                     </div>
                 </div>
             )}
@@ -187,7 +171,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                     <div className="bg-brand-navy rounded-xl p-6 text-white shadow relative overflow-hidden flex flex-col justify-center mt-6">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500 rounded-full blur-3xl opacity-20 -mr-20 -mt-20 pointer-events-none"></div>
                         <h3 className="text-xs font-extrabold text-indigo-300 uppercase tracking-widest mb-6 z-10 w-full relative">Your Position This Week</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 z-10 relative">
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 z-10 relative">
                            <div>
                                <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Rank</p>
                                <p className="text-4xl font-extrabold text-white">{myRankString}</p>
@@ -200,36 +184,18 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                                <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Gap to #1 (System Leader)</p>
                                <p className="text-3xl font-bold text-amber-500">{gapToLeader}</p>
                            </div>
+                           <div>
+                               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Best Rank Month</p>
+                               <p className="text-2xl font-bold text-indigo-300 mt-2">N/A</p>
+                           </div>
                         </div>
                     </div>
 
-                    {/* FOURTH SECTION: MOMENTUM FEED */}
+                    {/* FOURTH SECTION: RECENT WINS FEED */}
                     <div className="mt-8">
-                       <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest pl-1 mb-3">Live Momentum Feed</h3>
-                       <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden divide-y divide-slate-100">
-                            {recents.slice(0, 3).map((deal: any, i: number) => (
-                                <div key={i} className="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
-                                     <div className="flex items-center gap-3">
-                                          <div className={`w-8 h-8 rounded-full flex items-center justify-center ${i === 0 ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-500'}`}>
-                                              <DollarSign className="w-4 h-4" />
-                                          </div>
-                                          <div>
-                                              <p className="text-sm font-bold text-slate-800">+${deal.annual_premium?.toLocaleString() || 0} deal submitted</p>
-                                              <p className="text-xs font-semibold text-slate-400">{deal.first_name} {deal.last_name} • {deal.status}</p>
-                                          </div>
-                                     </div>
-                                     <span className="text-xs font-bold text-slate-400">{new Date(deal.created_at).toLocaleDateString()}</span>
-                                </div>
-                            ))}
-                            <div className="p-4 flex items-center justify-between bg-indigo-50/50">
-                                 <div className="flex items-center gap-3">
-                                      <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600">
-                                          <Trophy className="w-4 h-4" />
-                                      </div>
-                                      <p className="text-sm font-bold text-indigo-900">Entering active rank tracking for {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric'})}</p>
-                                 </div>
-                                 <span className="text-xs font-bold text-indigo-400">System</span>
-                            </div>
+                       <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest pl-1 mb-3">Recent Wins</h3>
+                       <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                            <RecentWinsFeed />
                        </div>
                     </div>
                 </div>

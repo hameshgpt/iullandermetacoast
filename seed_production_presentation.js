@@ -44,7 +44,7 @@ async function run() {
         if (carrierRes.rows.length === 0) {
             console.log('   => Injecting temporary Carrier...');
             const cid = crypto.randomUUID();
-            await pool.query(`INSERT INTO carriers (id, name, commission_rate, default_agent_commission_rate, product_type) VALUES ($1, 'Mutual of Omaha', 110.00, 85.00, 'IUL')`, [cid]);
+            await pool.query(`INSERT INTO carriers (id, name, agency_commission_rate, default_agent_commission_rate, product_type) VALUES ($1, 'Mutual of Omaha', 110.00, 85.00, 'IUL')`, [cid]);
             carrierRes.rows.push({ id: cid });
         }
         const carrierId = carrierRes.rows[0].id;

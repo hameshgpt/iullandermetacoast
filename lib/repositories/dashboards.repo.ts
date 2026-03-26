@@ -75,7 +75,12 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     // Performance Records (Largest Premium, Best Day, Best Month)
     const { rows: largestPremium } = await client.query(`SELECT COALESCE(MAX(annual_premium), 0) as max_prem FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')};`, paramArgs);
     const { rows: bestDay } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as daily_sum FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE(submission_date) ORDER BY daily_sum DESC LIMIT 1;`, paramArgs);
+    const { rows: bestWeek } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as weekly_sum FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE_TRUNC('week', submission_date) ORDER BY weekly_sum DESC LIMIT 1;`, paramArgs);
     const { rows: bestMonth } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as monthly_sum FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_sum DESC LIMIT 1;`, paramArgs);
+
+    const { rows: mostDealsDay } = await client.query(`SELECT COUNT(id) as daily_count FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE(submission_date) ORDER BY daily_count DESC LIMIT 1;`, paramArgs);
+    const { rows: mostDealsWeek } = await client.query(`SELECT COUNT(id) as weekly_count FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE_TRUNC('week', submission_date) ORDER BY weekly_count DESC LIMIT 1;`, paramArgs);
+    const { rows: mostDealsMonth } = await client.query(`SELECT COUNT(id) as monthly_count FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_count DESC LIMIT 1;`, paramArgs);
 
     return {
         leads_count: parseInt(leads[0].count, 10),
@@ -89,7 +94,11 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         policies_in_force: parseInt(pif[0].pif_count, 10),
         largest_single_premium: parseFloat(largestPremium[0]?.max_prem || 0),
         best_day_premium: parseFloat(bestDay[0]?.daily_sum || 0),
-        best_month_premium: parseFloat(bestMonth[0]?.monthly_sum || 0)
+        best_week_premium: parseFloat(bestWeek[0]?.weekly_sum || 0),
+        best_month_premium: parseFloat(bestMonth[0]?.monthly_sum || 0),
+        most_deals_day: parseInt(mostDealsDay[0]?.daily_count || 0, 10),
+        most_deals_week: parseInt(mostDealsWeek[0]?.weekly_count || 0, 10),
+        most_deals_month: parseInt(mostDealsMonth[0]?.monthly_count || 0, 10)
     };
 }
 

@@ -103,7 +103,11 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
             policies_in_force: prod.policies_in_force,
             largest_single_premium: prod.largest_single_premium,
             best_day_premium: prod.best_day_premium,
-            best_month_premium: prod.best_month_premium
+            best_week_premium: prod.best_week_premium,
+            best_month_premium: prod.best_month_premium,
+            most_deals_day: prod.most_deals_day,
+            most_deals_week: prod.most_deals_week,
+            most_deals_month: prod.most_deals_month
         };
 
         const conversion_metrics = {
