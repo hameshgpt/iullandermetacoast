@@ -1,16 +1,103 @@
 import { PoolClient } from 'pg';
 import { UpdateCommissionInput, CommissionDto, CommissionListFilters } from '../validators/commissions';
+import { CompensationResult } from '../services/compensation.engine';
 
-// System strictly internal. API explicitly exposes PATCH/GET solely.
-export async function seedInitialCommissionBlock(client: PoolClient, policyId: string, agentId: string): Promise<CommissionDto> {
+// ═══════════════════════════════════════════════════════
+// INSERT — Fully hydrated commission from engine output
+// ═══════════════════════════════════════════════════════
+
+export async function insertHydratedCommission(
+    client: PoolClient,
+    data: {
+        policy_id: string;
+        agent_id: string;
+        estimated_annual_premium: number;
+    } & CompensationResult
+): Promise<CommissionDto> {
     const { rows } = await client.query(
-        `INSERT INTO policy_commissions (policy_id, agent_id, commission_status)
-         VALUES ($1, $2, 'EXPECTED')
+        `INSERT INTO policy_commissions 
+         (policy_id, agent_id, estimated_annual_premium, commission_status, comp_status,
+          matched_schedule_id, agency_comp_percent, agency_gross_commission,
+          agent_commission_percent, agent_advance_months, agent_commission_amount,
+          agency_net_override_spread, estimated_commission, calculated_at, calculation_version)
+         VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, $9, $10, $11, $10, NOW(), 1)
          RETURNING *;`,
-        [policyId, agentId]
+        [
+            data.policy_id,
+            data.agent_id,
+            data.estimated_annual_premium,
+            data.comp_status,
+            data.matched_schedule_id,
+            data.agency_comp_percent,
+            data.agency_gross_commission,
+            data.agent_commission_percent,
+            data.agent_advance_months,
+            data.agent_commission_amount,
+            data.agency_net_override_spread,
+        ]
     );
     return rows[0] as CommissionDto;
 }
+
+// ═══════════════════════════════════════════════════════
+// UPDATE — Recalculation path (premium/carrier/product change)
+// ═══════════════════════════════════════════════════════
+
+export async function updateCommissionCompensation(
+    client: PoolClient,
+    id: string,
+    data: {
+        estimated_annual_premium: number;
+    } & CompensationResult
+): Promise<CommissionDto> {
+    const { rows } = await client.query(
+        `UPDATE policy_commissions SET
+            estimated_annual_premium = $2,
+            comp_status = $3,
+            matched_schedule_id = $4,
+            agency_comp_percent = $5,
+            agency_gross_commission = $6,
+            agent_commission_percent = $7,
+            agent_advance_months = $8,
+            agent_commission_amount = $9,
+            estimated_commission = $9,
+            agency_net_override_spread = $10,
+            calculated_at = NOW(),
+            calculation_version = COALESCE(calculation_version, 0) + 1,
+            updated_at = NOW()
+         WHERE id = $1
+         RETURNING *;`,
+        [
+            id,
+            data.estimated_annual_premium,
+            data.comp_status,
+            data.matched_schedule_id,
+            data.agency_comp_percent,
+            data.agency_gross_commission,
+            data.agent_commission_percent,
+            data.agent_advance_months,
+            data.agent_commission_amount,
+            data.agency_net_override_spread,
+        ]
+    );
+    return rows[0] as CommissionDto;
+}
+
+// ═══════════════════════════════════════════════════════
+// GET BY POLICY — for recalculation lookups
+// ═══════════════════════════════════════════════════════
+
+export async function getCommissionByPolicyId(client: PoolClient, policyId: string): Promise<CommissionDto | null> {
+    const { rows } = await client.query(
+        `SELECT * FROM policy_commissions WHERE policy_id = $1 LIMIT 1`,
+        [policyId]
+    );
+    return (rows[0] as CommissionDto) || null;
+}
+
+// ═══════════════════════════════════════════════════════
+// EXISTING OPERATIONS — preserved
+// ═══════════════════════════════════════════════════════
 
 export async function updateCommission(client: PoolClient, id: string, data: UpdateCommissionInput): Promise<CommissionDto> {
     const updates: string[] = [];
@@ -24,7 +111,6 @@ export async function updateCommission(client: PoolClient, id: string, data: Upd
     
     updates.push(`updated_at = NOW()`);
     
-    // Safety guard falling back if patch is empty
     if (updates.length === 1) throw new Error("No fields provided for Commission update.");
 
     const { rows } = await client.query(`UPDATE policy_commissions SET ${updates.join(', ')} WHERE id = $1 RETURNING *;`, values);
@@ -44,6 +130,7 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
     let idx = 1;
 
     if (filters.status) { queryClause += `AND commission_status = $${idx++} `; values.push(filters.status); }
+    if (filters.compStatus) { queryClause += `AND comp_status = $${idx++} `; values.push(filters.compStatus); }
     if (filters.agentId) { queryClause += `AND agent_id = $${idx++} `; values.push(filters.agentId); }
     if (filters.policyId) { queryClause += `AND policy_id = $${idx++} `; values.push(filters.policyId); }
 

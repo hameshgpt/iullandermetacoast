@@ -51,22 +51,28 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                         accentColor="secondary"
                     />
                     <StatCard 
-                        title="Placed Premium" 
-                        value={`$${(kpis.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
-                        icon={<Target />} 
+                        title="Agency Gross (Calculated)" 
+                        value={`$${(kpis.total_agency_gross || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                        icon={<Globe2 />} 
                         accentColor="primary"
                     />
                     <StatCard 
-                        title="Paid This Month" 
-                        value={`$${(kpis.paid_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                        title="Total Agent Commissions" 
+                        value={`$${(kpis.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                        icon={<FileSignature />} 
+                        accentColor="secondary"
+                    />
+                    <StatCard 
+                        title="Net Agency Override" 
+                        value={`$${(kpis.total_agency_override || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<Banknote />} 
                         accentColor="success"
                     />
                     <StatCard 
-                        title="Policies In Force" 
-                        value={(kpis.policies_in_force || 0).toLocaleString()} 
+                        title="Paid This Month (Settled)" 
+                        value={`$${(kpis.paid_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<ShieldCheck />} 
-                        accentColor="primary"
+                        accentColor="neutral"
                     />
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
@@ -280,6 +286,12 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                         count={data.queue_summary.underwriting_referrals}
                         href="/policies?queue=underwriting"
                         urgency={data.queue_summary.underwriting_referrals > 10 ? 'medium' : 'low'}
+                    />
+                    <ActionCard 
+                        title="Needs Comp Review"
+                        count={data.queue_summary.needs_review_commissions || 0}
+                        href="/admin/compensation?queue=NEEDS_REVIEW"
+                        urgency={(data.queue_summary.needs_review_commissions || 0) > 0 ? 'high' : 'low'}
                     />
                     <ActionCard 
                         title="Post-Dated Action"

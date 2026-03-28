@@ -36,7 +36,7 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
             )}
             
             {/* Top Row: Team Production Overview */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <StatCard 
                     title="Team Written Premium" 
                     value={`$${(kpis.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
@@ -46,18 +46,26 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
                     description="Gross MTD"
                 />
                 <StatCard 
-                    title="Team Placed Premium" 
-                    value={`$${(kpis.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
-                    icon={<ShieldCheck />} 
+                    title="Team Calculated Commission" 
+                    value={`$${(kpis.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                    icon={<FileSignature />} 
                     accentColor="secondary"
                     trendVariant="up"
-                    description="In-Force Annualized"
+                    description="Earned Potential"
+                />
+                <StatCard 
+                    title="Agency Override Spread" 
+                    value={`$${(kpis.total_agency_override || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                    icon={<Activity />} 
+                    accentColor="primary"
+                    trendVariant="up"
+                    description="Net Margin"
                 />
                 <StatCard 
                     title="Team Paid Commissions" 
                     value={`$${(kpis.paid_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                     icon={<Banknote />} 
-                    accentColor="success"
+                    accentColor="neutral"
                     trendVariant="up"
                     description="Carrier Settled"
                 />

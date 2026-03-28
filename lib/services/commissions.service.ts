@@ -1,5 +1,5 @@
 import { withDbSessionContext, AppUser } from '../db/with-db-session';
-import { UpdateCommissionInput, CommissionListFilters, CommissionDto } from '../validators/commissions';
+import { UpdateCommissionInput, CommissionListFilters, CommissionDto, scrubCommissionForAgent } from '../validators/commissions';
 import { updateCommission, getCommissionById, fetchCommissionsList } from '../repositories/commissions.repo';
 import { writeActivity } from '../activities/write-activity';
 import { writeAuditLog } from '../audit/write-audit-log';
@@ -35,6 +35,12 @@ export async function listCommissionsService(user: AppUser, filters: CommissionL
        : filters;
 
    return await withDbSessionContext(user, async (client) => {
-        return await fetchCommissionsList(client, scopedFilters);
+        const results = await fetchCommissionsList(client, scopedFilters);
+        
+        if (user.role === 'AGENT') {
+            results.items = results.items.map(item => scrubCommissionForAgent(item) as CommissionDto);
+        }
+        
+        return results;
    });
 }

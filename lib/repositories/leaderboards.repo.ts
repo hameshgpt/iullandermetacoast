@@ -67,6 +67,7 @@ export interface LiveLeaderboardRow {
     first_name: string;
     last_name: string;
     total_premium: number;
+    total_commission: number;
     deals_count: number;
     gap_to_next: number;
     gap_to_first: number;
@@ -94,9 +95,12 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
             u.first_name,
             u.last_name,
             COALESCE(SUM(a.annual_premium), 0) as total_premium,
+            COALESCE(SUM(pc.agent_commission_amount), 0) as total_commission,
             COUNT(a.id) as deals_count
         FROM applications a
         JOIN users u ON u.id = a.agent_id
+        LEFT JOIN policies p ON p.application_id = a.id
+        LEFT JOIN policy_commissions pc ON pc.policy_id = p.id
         WHERE a.is_eligible_for_ranking = true AND a.status != 'CANCELLED'
         ${dateClause}
         GROUP BY u.id
@@ -114,6 +118,7 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
     for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
         const currentPremium = parseFloat(row.total_premium);
+        const currentCommission = parseFloat(row.total_commission || "0");
         const nextPremium = (i > 0) ? parseFloat(rows[i - 1].total_premium) : currentPremium;
 
         const gap_to_next = nextPremium - currentPremium;
@@ -126,6 +131,7 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
             first_name: row.first_name,
             last_name: row.last_name,
             total_premium: currentPremium,
+            total_commission: currentCommission,
             deals_count: parseInt(row.deals_count, 10),
             gap_to_next,
             gap_to_first

@@ -2,13 +2,72 @@ import { withDbSessionContext, AppUser } from '../db/with-db-session';
 import { CreatePolicyInput, UpdatePolicyInput, PolicyListFilters, PolicyDto } from '../validators/policies';
 import { insertPolicy, updatePolicy, getPolicyById, fetchPoliciesList } from '../repositories/policies.repo';
 import { getApplicationById } from '../repositories/applications.repo';
-import { seedInitialCommissionBlock } from '../repositories/commissions.repo';
+import { insertHydratedCommission, getCommissionByPolicyId, updateCommissionCompensation } from '../repositories/commissions.repo';
+import { calculateCompensation, calculateAgeFromDob, CompensationInput } from './compensation.engine';
+import { decryptString } from '../security/crypto';
 import { encryptString } from '../security/crypto';
 import { writeActivity } from '../activities/write-activity';
 import { writeAuditLog } from '../audit/write-audit-log';
 import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
 
-// Admin/Ops only
+// ═══════════════════════════════════════════════════════
+// HELPER: Gather inputs for the compensation engine
+// ═══════════════════════════════════════════════════════
+
+async function gatherCompensationInputs(
+    client: any,
+    application: any,
+    annualPremium: number,
+    policyRecord?: any
+): Promise<CompensationInput> {
+    // Get agent's contract level
+    const { rows: agentRows } = await client.query(
+        `SELECT contract_level FROM users WHERE id = $1`,
+        [application.agent_id]
+    );
+    const agentContractLevel = agentRows[0]?.contract_level ? Number(agentRows[0].contract_level) : 100;
+
+    // Get client DOB for age calculation
+    const { rows: clientRows } = await client.query(
+        `SELECT encrypted_dob, date_of_birth FROM clients WHERE id = $1`,
+        [application.client_id]
+    );
+    let clientAge: number | null = null;
+    const clientRecord = clientRows[0];
+    if (clientRecord) {
+        if (clientRecord.encrypted_dob) {
+            try {
+                const decryptedDob = decryptString(clientRecord.encrypted_dob);
+                clientAge = calculateAgeFromDob(decryptedDob);
+            } catch { /* fallback to null */ }
+        } else if (clientRecord.date_of_birth) {
+            clientAge = calculateAgeFromDob(clientRecord.date_of_birth);
+        }
+    }
+
+    let businessDate: Date | null = null;
+    if (policyRecord && policyRecord.effective_date) {
+        businessDate = new Date(policyRecord.effective_date);
+    } else if (application && application.submission_date) {
+        businessDate = new Date(application.submission_date);
+    }
+
+    return {
+        carrier_id: application.carrier_id,
+        product_type: application.product_type,
+        annual_premium: annualPremium,
+        agent_contract_level: agentContractLevel,
+        client_age: clientAge,
+        term_years: application.term_years || null,
+        product_variant: application.product_variant || null,
+        business_date: businessDate
+    };
+}
+
+// ═══════════════════════════════════════════════════════
+// CREATE POLICY — Admin/Ops only
+// ═══════════════════════════════════════════════════════
+
 export async function createPolicyService(user: AppUser, payload: CreatePolicyInput): Promise<PolicyDto> {
     return await withDbSessionContext(user, async (client) => {
         if (!['ADMIN', 'OPS'].includes(user.role)) {
@@ -37,18 +96,47 @@ export async function createPolicyService(user: AppUser, payload: CreatePolicyIn
         
         const record = await insertPolicy(client, repoPayload);
 
-        // Seed correlated Commission layer
-        const seed = await seedInitialCommissionBlock(client, record.id, application.agent_id);
+        // ═══════════════════════════════════════════════════
+        // COMPENSATION ENGINE — replaces static seed
+        // ═══════════════════════════════════════════════════
+        const compInput = await gatherCompensationInputs(client, application, Number(application.annual_premium), record);
+        const compResult = await calculateCompensation(client, compInput);
 
+        const commission = await insertHydratedCommission(client, {
+            policy_id: record.id,
+            agent_id: application.agent_id,
+            estimated_annual_premium: Number(application.annual_premium),
+            ...compResult,
+        });
+
+        // Audit trail — full transparency
         await writeAuditLog(client, user.id, 'POLICY_CREATED', 'POLICY', record.id, null, { ...record, encrypted_policy_number: true }, 'UI_ADMIN');
-        await writeAuditLog(client, user.id, 'COMMISSION_SEEDED', 'COMMISSION', seed.id, null, seed, 'SYSTEM_AUTOMATION');
+        
+        const compEventKey = compResult.comp_status === 'NEEDS_REVIEW' ? 'COMPENSATION_NEEDS_REVIEW' : 'COMMISSION_CALCULATED';
+        await writeAuditLog(client, user.id, compEventKey, 'COMMISSION', commission.id, null, {
+            comp_status: compResult.comp_status,
+            matched_schedule_id: compResult.matched_schedule_id,
+            agency_comp_percent: compResult.agency_comp_percent,
+            agency_gross_commission: compResult.agency_gross_commission,
+            agent_commission_amount: compResult.agent_commission_amount,
+            agency_net_override_spread: compResult.agency_net_override_spread,
+            review_reason: compResult.review_reason,
+        }, 'SYSTEM_AUTOMATION');
         
         await writeActivity(client, user.id, 'APPLICATION', application.id, 'POLICY_BOUND', `Application securely bound to newly issued Policy.`);
         await writeActivity(client, user.id, 'POLICY', record.id, 'CREATED', `Internal Policy Tracking instantiated dynamically.`);
+        
+        if (compResult.comp_status === 'NEEDS_REVIEW') {
+            await writeActivity(client, user.id, 'POLICY', record.id, 'COMP_NEEDS_REVIEW', `Compensation flagged for review: ${compResult.review_reason}`);
+        }
 
         return record;
     });
 }
+
+// ═══════════════════════════════════════════════════════
+// UPDATE POLICY — Controlled recalculation
+// ═══════════════════════════════════════════════════════
 
 export async function updatePolicyService(user: AppUser, id: string, payload: UpdatePolicyInput): Promise<PolicyDto> {
     return await withDbSessionContext(user, async (client) => {
@@ -62,9 +150,50 @@ export async function updatePolicyService(user: AppUser, id: string, payload: Up
         const updatedPolicy = await updatePolicy(client, id, payload);
 
         await writeAuditLog(client, user.id, 'POLICY_UPDATED', 'POLICY', id, existingPolicy, updatedPolicy, 'UI_ADMIN');
-        // Activity Log for significant structural changes
+        
         if (payload.status) {
             await writeActivity(client, user.id, 'POLICY', id, 'STATUS_UPDATED', `Policy Status transitioned to ${payload.status}`);
+        }
+
+        // ═══════════════════════════════════════════════════
+        // RECALCULATION GUARD
+        // Only recalculate if:
+        //   1. Premium or force_recalc explicitly triggered
+        //   2. Policy is NOT yet locked (lock post-issue)
+        // ═══════════════════════════════════════════════════
+        // Explicitly tie to the strict schema statuses. PENDING is unlocked.
+        const issuedStatuses = ['IN_FORCE', 'CANCELLED', 'LAPSED', 'DECLINED', 'CHARGEBACK'];
+        const premiumChanged = payload.annual_premium !== undefined && Number(payload.annual_premium) !== Number(existingPolicy.annual_premium);
+        const forceRecalc = payload.force_recalc === true && ['ADMIN', 'OPS'].includes(user.role);
+        const policyIsLocked = issuedStatuses.includes(existingPolicy.status);
+
+        if (policyIsLocked && premiumChanged && !forceRecalc) {
+             throw new ApiErrorResponse('Policy is locked to standard flow. Admin override force_recalc required to alter premium computation.', AppErrorCodes.FORBIDDEN, 403);
+        }
+
+        if ((premiumChanged || forceRecalc) && (!policyIsLocked || forceRecalc)) {
+            const application = existingPolicy.application_id 
+                ? await getApplicationById(client, existingPolicy.application_id)
+                : null;
+
+            if (application) {
+                const effectivePremium = payload.annual_premium ? Number(payload.annual_premium) : Number(existingPolicy.annual_premium);
+                const compInput = await gatherCompensationInputs(client, application, effectivePremium, existingPolicy);
+                const compResult = await calculateCompensation(client, compInput);
+
+                const existingCommission = await getCommissionByPolicyId(client, id);
+                if (existingCommission) {
+                    await updateCommissionCompensation(client, existingCommission.id, {
+                        estimated_annual_premium: effectivePremium,
+                        ...compResult,
+                    });
+
+                    const recalcEventKey = compResult.comp_status === 'NEEDS_REVIEW' ? 'COMPENSATION_NEEDS_REVIEW' : 'COMMISSION_RECALCULATED';
+                    await writeAuditLog(client, user.id, recalcEventKey, 'COMMISSION', existingCommission.id, existingCommission, compResult, forceRecalc ? 'UI_ADMIN' : 'SYSTEM_AUTOMATION');
+                    await writeActivity(client, user.id, 'POLICY', id, 'COMP_RECALCULATED', 
+                        `Compensation recalculated: ${forceRecalc ? 'Admin forced' : 'Premium change detected'}`);
+                }
+            }
         }
 
         return updatedPolicy;

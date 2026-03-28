@@ -7,6 +7,8 @@ export const baseApplicationSchema = z.object({
   product_type: z.enum(['IUL', 'TERM', 'WHOLE_LIFE', 'FINAL_EXPENSE', 'ANNUITY']),
   monthly_premium: z.number().positive(),
   face_amount: z.number().positive().optional(),
+  term_years: z.number().int().optional(),
+  product_variant: z.enum(['STANDARD', 'GRADED', 'GUARANTEED_ISSUE']).optional(),
   payment_timing: z.enum(['PAID_TODAY', 'POST_DATED']),
   scheduled_draft_date: z.string().optional(),
   submission_date: z.string().optional(),
@@ -26,6 +28,12 @@ export const createApplicationSchema = baseApplicationSchema.superRefine((data, 
   }
   if (data.payment_timing === 'PAID_TODAY' && data.scheduled_draft_date) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'PAID_TODAY applications must strictly clear scheduled_draft_date.' });
+  }
+  if (data.product_type !== 'TERM' && data.term_years !== undefined) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'term_years must be null/omitted for non-TERM products.' });
+  }
+  if (!['FINAL_EXPENSE', 'WHOLE_LIFE', 'GUARANTEED_ISSUE'].includes(data.product_type) && data.product_variant !== undefined) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'product_variant must be null/omitted for this product type.' });
   }
 });
 
@@ -59,6 +67,9 @@ export type ApplicationDto = {
   state_written: string | null;
   referred_to_underwriting: boolean;
   referred_to_underwriting_at: string | null;
+  
+  term_years: number | null;
+  product_variant: string | null;
   
   existing_carrier_name: string | null;
   existing_face_amount: string | number | null;

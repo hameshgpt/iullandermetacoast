@@ -15,7 +15,11 @@ export type KpiSummaryDto = {
   placed_premium: number; 
   paid_commission: number;
   post_dated_premium: number;
-  estimated_earnings: number;
+  estimated_earnings: number; // Stays for backward compatibility (maps to total_agent_commission)
+  total_agent_commission: number; // The brand new exact field representing purely exact math
+  total_agency_gross: number;
+  total_agency_override: number;
+  needs_review_commissions: number;
   policies_in_force: number;
   largest_single_premium: number;
   best_day_premium: number;
@@ -30,6 +34,7 @@ export type QueueSummaryDto = {
   post_dated_applications: number;
   underwriting_referrals: number;
   reconciliation_imports: number;
+  needs_review_commissions: number;
 };
 
 export type ConversionMetricsDto = {

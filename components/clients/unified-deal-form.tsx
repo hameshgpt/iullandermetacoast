@@ -28,6 +28,8 @@ export function UnifiedDealForm() {
         lead_source_id: '',
         paid_today: 'YES',
         scheduled_draft_date: '',
+        term_years: '',
+        product_variant: ''
     });
 
     // Fetch Carriers
@@ -52,6 +54,8 @@ export function UnifiedDealForm() {
                 product_type: dealData.product_type,
                 face_amount: dealData.face_amount ? Number(dealData.face_amount) : undefined,
                 monthly_premium: dealData.monthly_premium ? Number(dealData.monthly_premium) : undefined,
+                term_years: dealData.product_type === 'TERM' && dealData.term_years ? Number(dealData.term_years) : undefined,
+                product_variant: ['FINAL_EXPENSE', 'WHOLE_LIFE', 'GUARANTEED_ISSUE'].includes(dealData.product_type) && dealData.product_variant ? dealData.product_variant : undefined,
                 lead_source_id: dealData.lead_source_id || undefined,
                 payment_timing: dealData.paid_today === 'YES' ? 'PAID_TODAY' : 'POST_DATED',
                 scheduled_draft_date: dealData.paid_today === 'NO' && dealData.scheduled_draft_date ? dealData.scheduled_draft_date : undefined
@@ -91,7 +95,17 @@ export function UnifiedDealForm() {
     };
 
     const handleDealChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        setDealData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+        const { name, value } = e.target;
+        if (name === 'product_type') {
+            setDealData(prev => ({
+                ...prev,
+                [name]: value,
+                term_years: value === 'TERM' ? prev.term_years : '',
+                product_variant: ['FINAL_EXPENSE', 'WHOLE_LIFE', 'GUARANTEED_ISSUE'].includes(value) ? prev.product_variant : ''
+            }));
+        } else {
+            setDealData(prev => ({ ...prev, [name]: value }));
+        }
     };
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -197,6 +211,41 @@ export function UnifiedDealForm() {
                             <option value="GUARANTEED_ISSUE">Guaranteed Issue</option>
                         </select>
                     </div>
+                    {dealData.product_type === 'TERM' && (
+                        <div>
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">Term Length (Years)</label>
+                            <select
+                                name="term_years"
+                                required
+                                value={dealData.term_years}
+                                onChange={handleDealChange}
+                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
+                            >
+                                <option value="">-- Select Term --</option>
+                                <option value="10">10 Years</option>
+                                <option value="15">15 Years</option>
+                                <option value="20">20 Years</option>
+                                <option value="30">30 Years</option>
+                            </select>
+                        </div>
+                    )}
+                    {['FINAL_EXPENSE', 'WHOLE_LIFE', 'GUARANTEED_ISSUE'].includes(dealData.product_type) && (
+                        <div>
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">Product Variant</label>
+                            <select
+                                name="product_variant"
+                                required
+                                value={dealData.product_variant}
+                                onChange={handleDealChange}
+                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
+                            >
+                                <option value="">-- Select Variant --</option>
+                                <option value="STANDARD">Standard</option>
+                                <option value="GRADED">Graded</option>
+                                <option value="GUARANTEED_ISSUE">Guaranteed Issue</option>
+                            </select>
+                        </div>
+                    )}
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-900">Face Amount ($)</label>
                         <input type="number" name="face_amount" min="0" step="1000" placeholder="250000" value={dealData.face_amount} onChange={handleDealChange}

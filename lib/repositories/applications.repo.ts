@@ -4,12 +4,12 @@ import { CreateApplicationInput, UpdateApplicationInput, ApplicationDto } from '
 export async function insertApplication(client: PoolClient, data: CreateApplicationInput & { assigned_agent_id: string, annual_premium: number, existing_annual_premium?: number, is_eligible_for_ranking?: boolean }): Promise<ApplicationDto> {
     const { rows } = await client.query(
         `INSERT INTO applications 
-         (client_id, agent_id, carrier_id, product_type, face_amount, monthly_premium, annual_premium, payment_timing, scheduled_draft_date, submission_date, state_written, referred_to_underwriting, referred_to_underwriting_at, existing_carrier_name, existing_face_amount, existing_monthly_premium, existing_annual_premium, lead_source_id, is_eligible_for_ranking)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, CASE WHEN $12 = true THEN NOW() ELSE NULL END, $13, $14, $15, $16, $17, $18) 
+         (client_id, agent_id, carrier_id, product_type, face_amount, term_years, product_variant, monthly_premium, annual_premium, payment_timing, scheduled_draft_date, submission_date, state_written, referred_to_underwriting, referred_to_underwriting_at, existing_carrier_name, existing_face_amount, existing_monthly_premium, existing_annual_premium, lead_source_id, is_eligible_for_ranking)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, CASE WHEN $14 = true THEN NOW() ELSE NULL END, $15, $16, $17, $18, $19, $20) 
          RETURNING *;`,
         [
           data.client_id, data.assigned_agent_id, data.carrier_id, data.product_type, 
-          data.face_amount || null, data.monthly_premium, data.annual_premium, data.payment_timing, 
+          data.face_amount || null, data.term_years || null, data.product_variant || null, data.monthly_premium, data.annual_premium, data.payment_timing, 
           data.scheduled_draft_date || null, data.submission_date || null, data.state_written || null,
           data.referred_to_underwriting || false,
           data.existing_carrier_name || null, data.existing_face_amount || null, data.existing_monthly_premium || null, data.existing_annual_premium || null,

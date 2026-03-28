@@ -8,11 +8,15 @@ export async function fetchQueueSummary(client: PoolClient, agentId?: string): P
     const { rows: pdRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE scheduled_draft_date > NOW() ${agentFilter};`, params);
     const { rows: uwRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE referred_to_underwriting = true ${agentFilter};`, params);
     const { rows: importRows } = await client.query(`SELECT COUNT(*) FROM carrier_imports WHERE status IN ('RECONCILIATION_REQUIRED', 'FAILED');`);
+    
+    // Add Needs Review Queue mapping, conditionally applying the standard scope filter if requested
+    const { rows: nrRows } = await client.query(`SELECT COUNT(*) FROM policy_commissions WHERE comp_status = 'NEEDS_REVIEW' ${agentFilter};`, params);
 
     return {
         post_dated_applications: parseInt(pdRows[0].count, 10),
         underwriting_referrals: parseInt(uwRows[0].count, 10),
-        reconciliation_imports: parseInt(importRows[0].count, 10)
+        reconciliation_imports: parseInt(importRows[0].count, 10),
+        needs_review_commissions: parseInt(nrRows[0].count, 10)
     };
 }
 
@@ -82,6 +86,20 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     const { rows: mostDealsWeek } = await client.query(`SELECT COUNT(id) as weekly_count FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE_TRUNC('week', submission_date) ORDER BY weekly_count DESC LIMIT 1;`, paramArgs);
     const { rows: mostDealsMonth } = await client.query(`SELECT COUNT(id) as monthly_count FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_count DESC LIMIT 1;`, paramArgs);
 
+    // Earned Commissions Block (Mirrors the exact "Written Pipeline" definition for inclusion, mapped precisely to exact commission values instead of 85% shim)
+    const { rows: comps } = await client.query(`
+        SELECT COALESCE(SUM(pc.agent_commission_amount), 0) as agent_comm,
+               COALESCE(SUM(pc.agency_gross_commission), 0) as agency_gross,
+               COALESCE(SUM(pc.agency_net_override_spread), 0) as agency_override
+        FROM applications a
+        JOIN policies p ON a.id = p.application_id
+        JOIN policy_commissions pc ON p.id = pc.policy_id
+        WHERE 1=1 AND pc.comp_status = 'CALCULATED'
+        ${agentFilter.replace('agent_id', 'a.agent_id')} 
+        ${getDateFilter('a.submission_date')} 
+        AND (a.payment_timing = 'PAID_TODAY' OR a.scheduled_draft_date <= NOW());
+    `, paramArgs);
+
     return {
         leads_count: parseInt(leads[0].count, 10),
         written_deal_count: parseInt(written[0].apps_count, 10),
@@ -90,7 +108,10 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         placed_premium: parseFloat(placed[0].premium),
         paid_commission: parseFloat(comms[0].paid),
         post_dated_premium: parseFloat(postDated[0].premium),
-        estimated_earnings: parseFloat(written[0].premium) * 0.85, // Native 85% advanced estimate
+        estimated_earnings: parseFloat(comps[0].agent_comm), // Kept for backward compat safely mapped to real payout
+        total_agent_commission: parseFloat(comps[0].agent_comm), // Exact definitive tracking column
+        total_agency_gross: parseFloat(comps[0].agency_gross),
+        total_agency_override: parseFloat(comps[0].agency_override),
         policies_in_force: parseInt(pif[0].pif_count, 10),
         largest_single_premium: parseFloat(largestPremium[0]?.max_prem || 0),
         best_day_premium: parseFloat(bestDay[0]?.daily_sum || 0),

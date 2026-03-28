@@ -2,7 +2,7 @@ import * as React from 'react';
 import { StatCard } from '@/components/ui/stat-card';
 import { Badge } from '@/components/ui/badge';
 import { DashboardResponseDto } from '@/lib/validators/dashboards';
-import { DollarSign, ShieldCheck, Trophy, Crown, Target, Activity, Star } from 'lucide-react';
+import { DollarSign, ShieldCheck, Trophy, Crown, Target, Activity, Star, FileSignature } from 'lucide-react';
 import { AgencyRecordsPanel } from '@/components/dashboards/agency-records-panel';
 import { LiveWinTicker } from '@/components/dashboards/live-win-ticker';
 import { TopProducerCard } from '@/components/dashboards/top-producer-card';
@@ -65,7 +65,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
             ) : (
                 <div className="space-y-6">
                     {/* PRIMARY ROW — Top Level Reality */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                         <StatCard 
                             title="Annual Premium Written" 
                             value={`$${(kpis.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
@@ -73,6 +73,14 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                             accentColor="primary"
                             size="large"
                             description={`${(kpis.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })} Placed In-Force`}
+                        />
+                        <StatCard 
+                            title="Calculated Commission" 
+                            value={`$${(kpis.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                            icon={<FileSignature />} 
+                            accentColor="success"
+                            size="large"
+                            description={`${(kpis.placed_deal_count)} deals tracked`}
                         />
                         <StatCard 
                             title="Deals Closed" 
