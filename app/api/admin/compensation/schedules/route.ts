@@ -16,6 +16,7 @@ export async function GET(req: Request) {
 
     const { searchParams } = new URL(req.url);
     const mappingId = searchParams.get('mapping_id');
+    const carrierId = searchParams.get('carrierId');
     const activeOnly = searchParams.get('active_only') === 'true';
 
     const client = await pool.connect();
@@ -33,6 +34,10 @@ export async function GET(req: Request) {
         if (mappingId) {
             q += ` AND s.carrier_product_mapping_id = $${pidx++}`;
             params.push(mappingId);
+        }
+        if (carrierId) {
+            q += ` AND c.id = $${pidx++}`;
+            params.push(carrierId);
         }
         if (activeOnly) {
             q += ` AND (s.effective_end_date IS NULL OR s.effective_end_date >= CURRENT_DATE)`;

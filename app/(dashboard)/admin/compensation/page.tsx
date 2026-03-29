@@ -15,6 +15,7 @@ export default function AdminCompensationPage() {
     const queryClient = useQueryClient();
     const searchParams = useSearchParams();
     const highlightId = searchParams?.get('highlight') || null;
+    const carrierId = searchParams?.get('carrierId') || null;
     const initialTab = searchParams?.get('queue') === 'NEEDS_REVIEW' ? 'queue' : 'mappings';
     const [activeTab, setActiveTab] = useState<'mappings' | 'schedules' | 'queue'>(initialTab);
 
@@ -83,7 +84,7 @@ export default function AdminCompensationPage() {
     useEffect(() => {
         if (activeTab === 'mappings') fetchMappings();
         if (activeTab === 'schedules') fetchSchedules();
-    }, [activeTab]);
+    }, [activeTab, carrierId]);
 
     async function fetchCarriers() {
         const res = await fetch('/api/carriers?all=true');
@@ -94,14 +95,16 @@ export default function AdminCompensationPage() {
 
     async function fetchMappings() {
         setLoadingMappings(true);
-        const res = await fetch('/api/admin/compensation/mappings');
+        const url = `/api/admin/compensation/mappings${carrierId ? `?carrierId=${carrierId}` : ''}`;
+        const res = await fetch(url);
         if (res.ok) setMappings(await res.json());
         setLoadingMappings(false);
     }
 
     async function fetchSchedules() {
         setLoadingSchedules(true);
-        const res = await fetch('/api/admin/compensation/schedules?active_only=true');
+        const url = `/api/admin/compensation/schedules?active_only=true${carrierId ? `&carrierId=${carrierId}` : ''}`;
+        const res = await fetch(url);
         if (res.ok) setSchedules(await res.json());
         setLoadingSchedules(false);
     };
@@ -231,12 +234,34 @@ export default function AdminCompensationPage() {
                 </div>
             </div>
 
+            {carrierId && activeTab !== 'queue' && (
+                <div className="mb-6 p-4 bg-indigo-50 border border-indigo-200 rounded-lg flex justify-between items-center text-indigo-900 shadow-sm animate-in fade-in slide-in-from-top-2">
+                    <div className="flex items-center gap-3">
+                        <div className="bg-indigo-600 text-white p-1.5 rounded shadow-sm">
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
+                        </div>
+                        <div>
+                           <span className="font-bold mr-1">Carrier Filter Active:</span> 
+                           Viewing focused matrices for <span className="font-black text-indigo-700 underline underline-offset-2 ml-1">{carriers.find(c => c.id === carrierId)?.name || 'Loading...'}</span>
+                        </div>
+                    </div>
+                    <button className="text-xs font-bold text-indigo-700 bg-white border border-indigo-200 hover:bg-indigo-100 px-4 py-2 rounded transition shadow-sm uppercase tracking-wider" onClick={() => {
+                        const params = new URLSearchParams(window.location.search);
+                        params.delete('carrierId');
+                        window.location.search = params.toString();
+                    }}>Clear Filter</button>
+                </div>
+            )}
+
             {/* MAPPINGS TAB */}
             {activeTab === 'mappings' && (
                 <div>
                     <div className="flex justify-between items-center mb-6">
                         <p className="text-sm text-slate-500">Maps generic CRM application product types to specific internal Carrier logic matrices.</p>
-                        <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors" onClick={() => setShowMappingCreate(!showMappingCreate)}>
+                        <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors" onClick={() => {
+                            if (!showMappingCreate && carrierId) setMapCarrierId(carrierId);
+                            setShowMappingCreate(!showMappingCreate);
+                        }}>
                             {showMappingCreate ? 'Cancel' : '+ Bind Product Mapping'}
                         </button>
                     </div>

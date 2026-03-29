@@ -16,12 +16,24 @@ export async function GET(req: Request) {
 
     const client = await pool.connect();
     try {
-        const { rows } = await client.query(`
+        const url = new URL(req.url);
+        const carrierId = url.searchParams.get('carrierId');
+        
+        let queryStr = `
             SELECT m.*, c.name as carrier_name
             FROM carrier_product_mappings m
             JOIN carriers c ON m.carrier_id = c.id
-            ORDER BY c.name ASC, m.crm_product_type ASC;
-        `);
+        `;
+        const values: any[] = [];
+        
+        if (carrierId) {
+            queryStr += ` WHERE m.carrier_id = $1`;
+            values.push(carrierId);
+        }
+        
+        queryStr += ` ORDER BY c.name ASC, m.crm_product_type ASC;`;
+
+        const { rows } = await client.query(queryStr, values);
         return NextResponse.json(rows);
     } catch (e: any) {
         return NextResponse.json({ error: e.message }, { status: 500 });

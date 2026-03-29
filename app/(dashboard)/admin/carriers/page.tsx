@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 type CarrierRow = {
     id: string;
@@ -12,6 +13,8 @@ type CarrierRow = {
     product_type: string;
     effective_date: string;
     created_at: string;
+    mapping_count?: number;
+    schedule_count?: number;
 };
 
 export default function AdminCarriersPage() {
@@ -179,11 +182,11 @@ export default function AdminCarriersPage() {
                     <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold tracking-wider">
                         <tr>
                             <th className="px-5 py-4">Carrier</th>
-                            <th className="px-5 py-4">Agency Comp</th>
-                            <th className="px-5 py-4 w-32">Agent Default</th>
-                            <th className="px-5 py-4">Advance</th>
                             <th className="px-5 py-4">Status</th>
-                            <th className="px-5 py-4 text-right">Controls</th>
+                            <th className="px-5 py-4 text-center bg-indigo-50/50 text-indigo-800 rounded-tl-lg">Mappings</th>
+                            <th className="px-5 py-4 text-center bg-indigo-50/50 text-indigo-800">Schedules</th>
+                            <th className="px-5 py-4 text-center bg-indigo-50/50 text-indigo-800 border-r border-indigo-100/50 rounded-tr-lg">Matrices</th>
+                            <th className="px-5 py-4 text-right text-slate-400">Baseline Defaults</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -199,28 +202,6 @@ export default function AdminCarriersPage() {
                                     )}
                                 </td>
                                 <td className="px-5 py-4">
-                                    {editingId === c.id ? (
-                                        <input type="number" step="0.01" value={editAgencyRate} onChange={e => setEditAgencyRate(e.target.value)} className="border border-blue-300 rounded-md p-1.5 text-sm w-20" />
-                                    ) : (
-                                        <span className="font-mono text-slate-700">{c.agency_commission_rate || 0}%</span>
-                                    )}
-                                </td>
-                                <td className="px-5 py-4">
-                                    {editingId === c.id ? (
-                                        <input type="number" step="0.01" value={editDefAgentRate} onChange={e => setEditDefAgentRate(e.target.value)} className="border border-blue-300 rounded-md p-1.5 text-sm w-20" />
-                                    ) : (
-                                        <span className="font-mono text-emerald-700">{c.default_agent_commission_rate || 0}%</span>
-                                    )}
-                                </td>
-                                <td className="px-5 py-4">
-                                    {editingId === c.id ? (
-                                        <input type="number" value={editAdvMonths} onChange={e => setEditAdvMonths(e.target.value)} className="border border-blue-300 rounded-md p-1.5 text-sm w-16" />
-                                    ) : (
-                                        <span className="text-slate-600">{c.advanceable_months || 0} mos</span>
-                                    )}
-                                </td>
-
-                                <td className="px-5 py-4">
                                     {c.is_active ? (
                                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
                                             <div className="w-1.5 h-1.5 rounded-full bg-teal-500"></div> Active
@@ -231,22 +212,55 @@ export default function AdminCarriersPage() {
                                         </span>
                                     )}
                                 </td>
-                                <td className="px-5 py-4 text-right space-x-2 whitespace-nowrap">
+                                
+                                <td className="px-5 py-4 text-center bg-indigo-50/10">
+                                    <Link href={`/admin/compensation?activeTab=mappings&carrierId=${c.id}`} className={`font-mono font-bold text-sm hover:underline ${c.mapping_count && c.mapping_count > 0 ? 'text-indigo-700' : 'text-rose-500 bg-rose-50 px-2 py-1 rounded'}`}>
+                                        {c.mapping_count || 0}
+                                    </Link>
+                                </td>
+                                
+                                <td className="px-5 py-4 text-center bg-indigo-50/10">
+                                    <Link href={`/admin/compensation?activeTab=schedules&carrierId=${c.id}`} className={`font-mono font-bold text-sm hover:underline ${c.schedule_count && c.schedule_count > 0 ? 'text-indigo-700' : 'text-slate-400'}`}>
+                                        {c.schedule_count || 0}
+                                    </Link>
+                                </td>
+
+                                <td className="px-5 py-4 text-center bg-indigo-50/10 border-r border-indigo-50/50">
+                                    <Link href={`/admin/compensation?carrierId=${c.id}`} className="inline-block px-3 py-1.5 bg-white border border-indigo-200 hover:border-indigo-400 hover:bg-indigo-50 text-indigo-700 rounded text-xs font-bold shadow-sm transition-colors uppercase tracking-wider">
+                                        Manage
+                                    </Link>
+                                </td>
+
+                                <td className="px-5 py-4 text-right">
                                     {editingId === c.id ? (
-                                        <>
-                                            <button onClick={() => handleEdit(c.id)} className="text-xs font-semibold px-3 py-1.5 rounded text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-sm">Save</button>
-                                            <button onClick={() => setEditingId(null)} className="text-xs font-semibold px-3 py-1.5 rounded text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors border border-slate-200">Cancel</button>
-                                        </>
+                                        <div className="flex flex-col items-end gap-2 bg-slate-50 p-3 rounded-md border border-slate-200 shadow-inner">
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-[10px] uppercase font-bold text-slate-400 w-16 text-right">Agency:</span>
+                                                <input type="number" step="0.01" value={editAgencyRate} onChange={e => setEditAgencyRate(e.target.value)} className="border border-blue-300 rounded p-1 text-xs w-16" />
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-[10px] uppercase font-bold text-slate-400 w-16 text-right">Agent:</span>
+                                                <input type="number" step="0.01" value={editDefAgentRate} onChange={e => setEditDefAgentRate(e.target.value)} className="border border-blue-300 rounded p-1 text-xs w-16" />
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-[10px] uppercase font-bold text-slate-400 w-16 text-right">Advance:</span>
+                                                <input type="number" value={editAdvMonths} onChange={e => setEditAdvMonths(e.target.value)} className="border border-blue-300 rounded p-1 text-xs w-16" />
+                                            </div>
+                                            <div className="flex gap-2 mt-2 w-full justify-end border-t border-slate-200 pt-2">
+                                                <button onClick={() => handleEdit(c.id)} className="text-xs font-bold px-3 py-1 rounded text-white bg-blue-600 hover:bg-blue-700">Save</button>
+                                                <button onClick={() => setEditingId(null)} className="text-xs font-bold px-3 py-1 rounded text-slate-500 hover:bg-slate-200">Cancel</button>
+                                            </div>
+                                        </div>
                                     ) : (
-                                        <>
-                                            <button onClick={() => startEditing(c)} className="text-xs font-semibold px-3 py-1.5 rounded text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors opacity-0 group-hover:opacity-100">Edit</button>
-                                            <button 
-                                                onClick={() => toggleStatus(c.id, c.is_active)}
-                                                className={`text-xs font-semibold px-3 py-1.5 rounded transition-colors ${c.is_active ? 'text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200' : 'text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100'}`}
-                                            >
-                                                {c.is_active ? 'Hide' : 'Restore'}
-                                            </button>
-                                        </>
+                                        <div className="space-y-1 group/defaults w-full flex flex-col items-end">
+                                            <div className="text-xs font-mono text-slate-500">Agency: {c.agency_commission_rate || 0}%</div>
+                                            <div className="text-xs font-mono text-slate-500">Agent: {c.default_agent_commission_rate || 0}%</div>
+                                            <div className="text-[10px] text-slate-400 uppercase tracking-widest">{c.advanceable_months || 0}M Adv</div>
+                                            <div className="pt-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
+                                                <button onClick={() => toggleStatus(c.id, c.is_active)} className="text-[10px] font-bold text-slate-400 hover:text-slate-600">{c.is_active ? 'Hide' : 'Restore'}</button>
+                                                <button onClick={() => startEditing(c)} className="text-[10px] font-bold text-blue-600 hover:text-blue-800 ml-2 border-b border-blue-200">Edit Defaults</button>
+                                            </div>
+                                        </div>
                                     )}
                                 </td>
                             </tr>
