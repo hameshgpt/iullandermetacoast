@@ -26,7 +26,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     if (isLoading || isError || !user) return <FullPageLoader />;
 
     return (
-        <div className="flex h-screen bg-slate-50 overflow-hidden font-sans">
+        <div className="flex h-screen dashboard-shell overflow-hidden font-sans">
             <GlobalCommandBar />
             <AgentAchievementProvider />
             <Sidebar />
