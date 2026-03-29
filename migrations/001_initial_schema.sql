@@ -387,8 +387,19 @@ ALTER TABLE ONLY public.carrier_imports FORCE ROW LEVEL SECURITY;
 CREATE TABLE public.carriers (
     id uuid DEFAULT gen_random_uuid() NOT NULL,
     name character varying(255) NOT NULL,
-    is_active boolean DEFAULT true
+    is_active boolean DEFAULT true,
+    advanceable_months integer DEFAULT 0,
+    agency_commission_rate numeric DEFAULT 0,
+    default_agent_commission_rate numeric DEFAULT 0,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    -- Legacy Columns
+    effective_date date,
+    product_type text
 );
+
+COMMENT ON COLUMN public.carriers.effective_date IS 'Deprecated: Superseded by carrier_product_mappings.';
+COMMENT ON COLUMN public.carriers.product_type IS 'Deprecated: Superseded by carrier_product_mappings.';
 
 ALTER TABLE ONLY public.carriers FORCE ROW LEVEL SECURITY;
 
