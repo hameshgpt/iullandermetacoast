@@ -17,11 +17,15 @@ import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { ErrorState } from '@/components/ui/error-state';
 import { Pencil, FileText } from 'lucide-react';
 import Link from 'next/link';
+import { useUser } from '@/hooks/use-user';
 
 export default function ClientDetailPage({ params }: { params: { id: string } }) {
     const queryClient = useQueryClient();
     const clientId = params.id;
     const [isEditOpen, setIsEditOpen] = React.useState(false);
+    
+    const { data: user } = useUser();
+    const isOperationalRole = user?.role === 'ADMIN' || user?.role === 'MANAGER';
 
     const { data: clientModel, isLoading, isError, error } = useQuery({
         queryKey: queryKeys.clients.detail(clientId),
@@ -68,7 +72,7 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
 
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
                 
-                <div className="xl:col-span-2 space-y-6">
+                <div className={`space-y-6 ${isOperationalRole ? 'xl:col-span-2' : 'xl:col-span-3 max-w-5xl mx-auto'}`}>
                     <DetailSection title="Client Properties">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-4">
                             <DetailField label="First Name" value={clientData.first_name} />
@@ -84,17 +88,21 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                     <PoliciesPanel clientId={clientData.id} />
 
                     {/* Operational Array Row */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <TasksPanel entityType="CLIENT" entityId={clientData.id} />
-                        <DocumentsPanel entityType="CLIENT" entityId={clientData.id} />
-                    </div>
+                    {isOperationalRole && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <TasksPanel entityType="CLIENT" entityId={clientData.id} />
+                            <DocumentsPanel entityType="CLIENT" entityId={clientData.id} />
+                        </div>
+                    )}
                 </div>
 
                 {/* Right Timeline Interaction Vertical Spine */}
-                <div className="space-y-6">
-                    <ContactAttemptsPanel entityType="client_id" entityId={clientData.id} />
-                    <NotesPanel entityType="CLIENT" entityId={clientData.id} />
-                </div>
+                {isOperationalRole && (
+                    <div className="space-y-6">
+                        <ContactAttemptsPanel entityType="client_id" entityId={clientData.id} />
+                        <NotesPanel entityType="CLIENT" entityId={clientData.id} />
+                    </div>
+                )}
 
             </div>
 
