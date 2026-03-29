@@ -1,30 +1,40 @@
 import { withDbSessionContext, AppUser } from '../db/with-db-session';
 import { LeaderboardQueryFilters, LeaderboardResponseDto, LeaderboardRankDto, RawAgentMetricDto } from '../validators/leaderboards';
-import { fetchWrittenMetrics, fetchPlacedMetrics, fetchPaidMetrics, fetchAgentsMetadata } from '../repositories/leaderboards.repo';
+import { fetchWrittenMetrics, fetchPlacedMetrics, fetchPaidMetrics, fetchFinancialLeaderboardMetrics, fetchAgentsMetadata } from '../repositories/leaderboards.repo';
 
 export async function constructLeaderboardService(user: AppUser, filters: LeaderboardQueryFilters): Promise<LeaderboardResponseDto> {
+    if (filters.mode === 'override' && !['ADMIN', 'OPS'].includes(user.role)) {
+        throw { status: 403, code: 'FORBIDDEN', message: 'Net Override visibility is restricted to Admin & Operations.' };
+    }
+
     return await withDbSessionContext(user, async (client) => {
         // Mode-Driven execution fetching uniquely targeted paths.
         let writtenData: RawAgentMetricDto[] = [];
         let placedData: RawAgentMetricDto[] = [];
         let paidData: RawAgentMetricDto[] = [];
+        let commissionData: RawAgentMetricDto[] = [];
+        let overrideData: RawAgentMetricDto[] = [];
 
         if (filters.mode === 'written' || filters.mode === 'all') writtenData = await fetchWrittenMetrics(client, filters);
         if (filters.mode === 'placed' || filters.mode === 'all') placedData = await fetchPlacedMetrics(client, filters);
         if (filters.mode === 'paidCommission' || filters.mode === 'all') paidData = await fetchPaidMetrics(client, filters);
+        if (filters.mode === 'commission' || filters.mode === 'all') commissionData = await fetchFinancialLeaderboardMetrics(client, filters, 'commission');
+        if (filters.mode === 'override' || filters.mode === 'all') overrideData = await fetchFinancialLeaderboardMetrics(client, filters, 'override');
 
         // Assembler Map merging uniquely by agent_id natively
         const unifiedMap = new Map<string, Omit<LeaderboardRankDto, 'rank' | 'agent_name'>>();
 
         const ensureAgent = (id: string) => {
             if (!unifiedMap.has(id)) {
-                unifiedMap.set(id, { agent_id: id, total_written_premium: 0, total_placed_premium: 0, total_paid_commission: 0, deal_count: 0 });
+                unifiedMap.set(id, { agent_id: id, total_written_premium: 0, total_placed_premium: 0, total_paid_commission: 0, total_commission: 0, total_override: 0, deal_count: 0 });
             }
         };
 
         writtenData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_written_premium += d.metric_value; r.deal_count += d.deal_count; });
         placedData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_placed_premium += d.metric_value; r.deal_count += d.deal_count; });
         paidData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_paid_commission += d.metric_value; r.deal_count += d.deal_count; });
+        commissionData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_commission += d.metric_value; r.deal_count += d.deal_count; });
+        overrideData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_override += d.metric_value; r.deal_count += d.deal_count; });
 
         // Flatten mapping safely picking keys out explicitly
         let resultsArray = Array.from(unifiedMap.values());
@@ -43,6 +53,8 @@ export async function constructLeaderboardService(user: AppUser, filters: Leader
             switch (filters.mode) {
                 case 'placed': primaryDiff = b.total_placed_premium - a.total_placed_premium; break;
                 case 'paidCommission': primaryDiff = b.total_paid_commission - a.total_paid_commission; break;
+                case 'commission': primaryDiff = b.total_commission - a.total_commission; break;
+                case 'override': primaryDiff = b.total_override - a.total_override; break;
                 case 'written':
                 case 'all':
                 default:

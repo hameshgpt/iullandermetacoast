@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
-import { db } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 import { emitSystemEvent } from '@/lib/services/event.service';
+
+export const dynamic = 'force-dynamic';
+
 
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
     try {
@@ -10,7 +13,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
             return NextResponse.json({ ok: false, error: { message: 'Forbidden', code: 'FORBIDDEN' } }, { status: 403 });
         }
 
-        const client = await db.connect();
+        const client = await pool.connect();
         try {
             const { rows } = await client.query(
                 'SELECT id, sla_status, is_locked, owner_user_id, stage FROM recruiting_candidates WHERE id = $1',
@@ -45,7 +48,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
                 event_type: 'SLA_RESOLVED',
                 entity_type: 'RECRUITING_CANDIDATE',
                 entity_id: params.id,
-                actor_user_id: user.id,
+                user_id: user.id,
                 payload: { previous_status: candidate.sla_status, resolved_by: user.role }
             });
 

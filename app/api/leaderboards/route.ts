@@ -5,6 +5,9 @@ import { leaderboardQuerySchema } from '@/lib/validators/leaderboards';
 import { constructLeaderboardService } from '@/lib/services/leaderboards.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 const cache = new Map<string, { data: any, timestamp: number }>();
 const CACHE_TTL = 45 * 1000; // 45 seconds
 

@@ -63,7 +63,7 @@ export default function CommissionsListPage() {
         )},
         { header: 'Policy Ref', cell: (r) => <span className="font-mono text-xs uppercase text-slate-600 tracking-wider font-semibold">{r.policy_id.split('-')[0]}</span> },
         { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-brand-navy font-bold hover:underline">{r.agent_id.split('-')[0]}</Link> },
-        { header: 'Amount', cell: (r) => <span className={`font-mono text-base font-bold ${r.commission_status === 'REJECTED' ? 'text-red-700' : 'text-slate-900'}`}>${Number(r.paid_commission || r.estimated_commission || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'Amount', cell: (r) => <span className={`font-mono text-base font-bold ${r.commission_status === 'REJECTED' ? 'text-red-700' : 'text-slate-900'}`}>${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Statement Date', cell: (r) => <span className="text-slate-500 text-sm font-mono">{r.carrier_statement_date ? new Date(r.carrier_statement_date).toLocaleDateString() : '—'}</span> },
         { header: 'Logged', cell: (r) => <span className="text-slate-400 text-xs font-mono">{new Date(r.created_at).toLocaleString()}</span> }
     ];
@@ -136,7 +136,7 @@ export default function CommissionsListPage() {
                         <Activity className="w-24 h-24" />
                     </div>
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Estimated Earnings</p>
-                    <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${(dashboardResp?.data?.kpi_summary?.estimated_earnings || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${(dashboardResp?.data?.kpi_summary?.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                 </div>
 
                 <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">

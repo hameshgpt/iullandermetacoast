@@ -138,6 +138,21 @@ export async function calculateCompensation(
   input: CompensationInput
 ): Promise<CompensationResult> {
   
+  // Step 0: Base Input Validity
+  if (input.annual_premium < 0 || input.agent_contract_level < 0 || (input.client_age !== null && input.client_age < 0)) {
+    return {
+      comp_status: 'NEEDS_REVIEW',
+      matched_schedule_id: null,
+      agency_comp_percent: null,
+      agency_gross_commission: null,
+      agent_commission_percent: AGENT_COMMISSION_PERCENT,
+      agent_advance_months: AGENT_ADVANCE_MONTHS,
+      agent_commission_amount: null,
+      agency_net_override_spread: null,
+      review_reason: 'INVALID_INPUT_COMBINATION',
+    };
+  }
+
   // Step 1: Resolve the carrier-product mapping
   const mapping = await resolveCarrierProductMapping(
     client, 
@@ -156,7 +171,7 @@ export async function calculateCompensation(
       agent_advance_months: AGENT_ADVANCE_MONTHS,
       agent_commission_amount: null,
       agency_net_override_spread: null,
-      review_reason: `No carrier-product mapping found for carrier ${input.carrier_id} / product ${input.product_type}`,
+      review_reason: 'NO_MAPPING',
     };
   }
 
@@ -182,7 +197,7 @@ export async function calculateCompensation(
       agent_advance_months: AGENT_ADVANCE_MONTHS,
       agent_commission_amount: null,
       agency_net_override_spread: null,
-      review_reason: `Ambiguous match: ${matches.length} schedules matched for mapping ${mapping.schedule_product_code}, contract level ${input.agent_contract_level}. Manual review required.`,
+      review_reason: 'AMBIGUOUS_SCHEDULE_MATCH',
     };
   }
 
@@ -197,7 +212,7 @@ export async function calculateCompensation(
       agent_advance_months: AGENT_ADVANCE_MONTHS,
       agent_commission_amount: null,
       agency_net_override_spread: null,
-      review_reason: `No schedule match found for mapping ${mapping.schedule_product_code}, level ${input.agent_contract_level}, age ${input.client_age}, term ${input.term_years}, variant ${input.product_variant}`,
+      review_reason: 'NO_SCHEDULE_MATCH',
     };
   }
 

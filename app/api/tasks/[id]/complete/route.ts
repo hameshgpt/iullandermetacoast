@@ -3,8 +3,11 @@ import { requireUser } from '@/lib/auth/require-user';
 import { permissions, requireCapability } from '@/lib/auth/require-role';
 import { uuidParamSchema } from '@/lib/validators/shared';
 import { completeTaskSchema } from '@/lib/validators/tasks';
-import { completeTaskService } from '@/lib/services/tasks.service';
+import { updateTaskStatusService } from '@/lib/services/tasks.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
+
+export const dynamic = 'force-dynamic';
+
 
 // Explicit workflow separation for Task Completion
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
@@ -28,7 +31,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
             }, { status: 400 });
         }
 
-        const data = await completeTaskService(user, idParse.data.id, parseResult.data);
+        const data = await updateTaskStatusService(user, idParse.data.id, { status: 'DONE' });
         return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 200 });
 
     } catch (e: any) {

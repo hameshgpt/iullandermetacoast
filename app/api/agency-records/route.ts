@@ -3,6 +3,9 @@ import { requireUser } from '@/lib/auth/require-user';
 import { fetchAgencyRecords } from '@/lib/services/records.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 60; // Cache heavily (every 60s) natively
 
 export async function GET(req: NextRequest) {

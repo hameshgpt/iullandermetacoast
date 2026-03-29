@@ -5,6 +5,9 @@ import { uuidParamSchema } from '@/lib/validators/shared';
 import { processCarrierImportService } from '@/lib/services/carrier-imports.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
     try {
         const user = await requireUser();

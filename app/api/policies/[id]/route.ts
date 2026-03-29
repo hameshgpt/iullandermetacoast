@@ -6,6 +6,9 @@ import { updatePolicySchema } from '@/lib/validators/policies';
 import { updatePolicyService, getPolicyService } from '@/lib/services/policies.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
     try {
         const user = await requireUser();

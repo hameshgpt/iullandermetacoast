@@ -6,6 +6,9 @@ import { discardRowSchema } from '@/lib/validators/carrier-imports';
 import { discardRowService } from '@/lib/services/carrier-imports.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 // Handles rejecting unmatched/erroneous strings explicitly logging the rejection motive.
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
     try {

@@ -3,6 +3,9 @@ import { requireUser } from '@/lib/auth/require-user';
 import { fetchPublicLiveWins } from '@/lib/services/achievements.service';
 import { AppErrorCodes, ApiSuccess, ApiError } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export const revalidate = 30; // 30 second global edge cache for the live ticker
 
 // Global public broadcast feed

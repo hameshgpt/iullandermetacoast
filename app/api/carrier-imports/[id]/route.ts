@@ -5,6 +5,9 @@ import { uuidParamSchema } from '@/lib/validators/shared';
 import { getCarrierImportService } from '@/lib/services/carrier-imports.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 // No PATCH exposed explicitly for Carrier Imports headers. Mutations handled tightly via `/process`
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
     try {

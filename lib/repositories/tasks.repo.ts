@@ -1,107 +1,84 @@
 import { PoolClient } from 'pg';
-import { CreateTaskInput, UpdateTaskInput, TaskDto, TaskListFilters } from '../validators/tasks';
+import { CreateTaskInput, TaskDto } from '../validators/tasks';
 
-export type SystemTaskDto = {
-    id: string;
-    assigned_to_user_id: string;
-    status: string;
-    priority: string;
-    description: string;
-    task_origin: string;
-};
-
-// --- SYSTEM TASK ACTIONS ---
-export async function createSystemTask(
-    client: PoolClient, 
-    data: { assigned_to_user_id: string, related_entity_type: string, related_entity_id: string, priority: string, description: string, due_date: string, origin: string }
-): Promise<SystemTaskDto> {
-    const { rows } = await client.query(
-        `INSERT INTO tasks 
-         (assigned_to_user_id, related_entity_type, related_entity_id, priority, description, due_date, created_by_system, task_origin)
-         VALUES ($1, $2, $3, $4, $5, $6, true, $7)
-         RETURNING id, assigned_to_user_id, status, priority, description, task_origin;`,
-        [data.assigned_to_user_id, data.related_entity_type, data.related_entity_id, data.priority, data.description, data.due_date, data.origin]
-    );
-    return rows[0] as SystemTaskDto;
+export async function insertTask(client: PoolClient, creatorId: string, payload: CreateTaskInput): Promise<TaskDto> {
+    const { rows } = await client.query(`
+        INSERT INTO system_tasks (
+            task_type, linked_entity_type, linked_entity_id, title, description,
+            priority, assigned_to_user_id, created_by_user_id
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        RETURNING *
+    `, [
+        payload.task_type, payload.linked_entity_type || null, payload.linked_entity_id || null, 
+        payload.title, payload.description || null, payload.priority, payload.assigned_to_user_id || null, creatorId
+    ]);
+    return rows[0];
 }
 
-export async function hasOpenUnderwritingTask(client: PoolClient, applicationId: string): Promise<boolean> {
-    const { rows } = await client.query(
-        `SELECT id FROM tasks 
-         WHERE related_entity_type = 'APPLICATION' 
-           AND related_entity_id = $1 
-           AND status IN ('OPEN', 'IN_PROGRESS')
-           AND task_origin = 'UNDERWRITING_REFERRAL'
-         LIMIT 1`, [applicationId]
-    );
-    return rows.length > 0;
+export async function updateTaskStatus(client: PoolClient, taskId: string, status: string): Promise<TaskDto> {
+    const isDone = status === 'DONE';
+    const { rows } = await client.query(`
+        UPDATE system_tasks 
+        SET status = $1, 
+            completed_at = ${isDone ? 'NOW()' : 'NULL'},
+            updated_at = NOW()
+        WHERE id = $2
+        RETURNING *
+    `, [status, taskId]);
+    return rows[0];
 }
 
-export async function cancelUnderwritingTasks(client: PoolClient, applicationId: string): Promise<number> {
-    const { rowCount } = await client.query(
-        `UPDATE tasks SET status = 'CANCELLED', updated_at = NOW()
-         WHERE related_entity_type = 'APPLICATION' 
-           AND related_entity_id = $1 
-           AND status IN ('OPEN', 'IN_PROGRESS')
-           AND task_origin = 'UNDERWRITING_REFERRAL'`, 
-        [applicationId]
-    );
-    return rowCount || 0;
+export async function updateTaskAssignee(client: PoolClient, taskId: string, assigneeId: string | null): Promise<TaskDto> {
+    const { rows } = await client.query(`
+        UPDATE system_tasks 
+        SET assigned_to_user_id = $1, 
+            updated_at = NOW()
+        WHERE id = $2
+        RETURNING *
+    `, [assigneeId, taskId]);
+    return rows[0];
 }
 
-// --- MANUAL TASK CRUD ACTIONS ---
-export async function insertTask(client: PoolClient, data: CreateTaskInput): Promise<TaskDto> {
-    const { rows } = await client.query(
-        `INSERT INTO tasks 
-         (assigned_to_user_id, related_entity_type, related_entity_id, priority, description, due_date, created_by_system, task_origin)
-         VALUES ($1, $2, $3, $4, $5, $6, false, 'MANUAL_ENTRY')
-         RETURNING *;`,
-        [data.assigned_to_user_id, data.related_entity_type || null, data.related_entity_id || null, data.priority, data.description, data.due_date || null]
-    );
-    return rows[0] as TaskDto;
+export async function getTaskById(client: PoolClient, taskId: string): Promise<TaskDto | null> {
+    const { rows } = await client.query(`SELECT * FROM system_tasks WHERE id = $1`, [taskId]);
+    return rows[0] || null;
 }
 
-export async function updateTask(client: PoolClient, id: string, data: UpdateTaskInput): Promise<TaskDto> {
-    const updates: string[] = [];
-    const values: any[] = [id];
-    let idx = 2;
-
-    if (data.status) { updates.push(`status = $${idx++}`); values.push(data.status); }
-    if (data.priority) { updates.push(`priority = $${idx++}`); values.push(data.priority); }
-    if (data.description) { updates.push(`description = $${idx++}`); values.push(data.description); }
-    if (data.due_date) { updates.push(`due_date = $${idx++}`); values.push(data.due_date); }
-
-    updates.push(`updated_at = NOW()`);
+export async function fetchAllRelevantTasks(client: PoolClient, userId: string, role: string, filterAssigneeId?: string | null): Promise<TaskDto[]> {
+    // Admins and Ops see everything. Managers see everything. (Given their org context limit, for V1 we open to all Ops/Admin/Manager)
+    // Assigned users always see their own tasks.
+    const isManagement = ['ADMIN', 'OPS', 'MANAGER'].includes(role);
     
-    const { rows } = await client.query(
-        `UPDATE tasks SET ${updates.join(', ')} WHERE id = $1 RETURNING *`, values
-    );
-    return rows[0] as TaskDto;
-}
+    // Hard boundary restricting Agents strictly to exactly assigned vectors
+    if (!isManagement) {
+        const { rows } = await client.query(`
+            SELECT t.*, 
+                   a.first_name || ' ' || a.last_name as assigned_user_name,
+                   c.first_name || ' ' || c.last_name as creator_user_name
+            FROM system_tasks t
+            LEFT JOIN users a ON t.assigned_to_user_id = a.id
+            LEFT JOIN users c ON t.created_by_user_id = c.id
+            WHERE t.assigned_to_user_id = $1
+            ORDER BY t.created_at DESC
+        `, [userId]);
+        return rows;
+    }
 
-export async function completeTaskRecord(client: PoolClient, id: string, notes: string | null): Promise<TaskDto> {
-    const { rows } = await client.query(
-        `UPDATE tasks 
-         SET status = 'COMPLETED', completed_at = NOW(), completion_notes = COALESCE($2, completion_notes), updated_at = NOW()
-         WHERE id = $1 RETURNING *;`,
-        [id, notes]
-    );
-    return rows[0] as TaskDto;
-}
-
-export async function getTaskById(client: PoolClient, id: string): Promise<TaskDto | null> {
-    const { rows } = await client.query(`SELECT * FROM tasks WHERE id = $1`, [id]);
-    return (rows[0] as TaskDto) || null;
-}
-
-export async function fetchTasksList(client: PoolClient, filters: TaskListFilters): Promise<{ items: TaskDto[], total: number }> {
-    const offset = (filters.page - 1) * filters.pageSize;
-    const { rows } = await client.query(
-        `SELECT *, COUNT(*) OVER() AS __total_count FROM tasks 
-         ORDER BY (CASE WHEN due_date IS NULL THEN 1 ELSE 0 END), due_date ASC, created_at DESC
-         LIMIT $1 OFFSET $2`, [filters.pageSize, offset]
-    );
-    // Explicit dynamic counts omitted for brevity matching pagination patterns
-    const total = rows.length > 0 ? parseInt(rows[0].__total_count, 10) : 0;
-    return { items: rows as TaskDto[], total }; 
+    // Dynamically bind optional filter cleanly preventing sql injection natively explicitly cleanly cleanly
+    const queryStr = `
+        SELECT t.*, 
+               a.first_name || ' ' || a.last_name as assigned_user_name,
+               c.first_name || ' ' || c.last_name as creator_user_name
+        FROM system_tasks t
+        LEFT JOIN users a ON t.assigned_to_user_id = a.id
+        LEFT JOIN users c ON t.created_by_user_id = c.id
+        ${filterAssigneeId ? 'WHERE t.assigned_to_user_id = $1' : ''}
+        ORDER BY t.status = 'DONE' ASC, t.created_at DESC
+        LIMIT 200
+    `;
+    const queryParams = filterAssigneeId ? [filterAssigneeId] : [];
+    
+    const { rows } = await client.query(queryStr, queryParams);
+    
+    return rows;
 }

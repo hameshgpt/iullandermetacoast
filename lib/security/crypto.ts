@@ -1,11 +1,18 @@
 import crypto from 'crypto';
 
-// Warning: Production requires a strict rotation-safe external KMS or ENV master key.
-const ENCRYPTION_KEY = process.env.ENCRYPTION_KEY || '01234567890123456789012345678901'; // 32 bytes fallback
+function getEncryptionKey(): string {
+    const isProduction = process.env.NODE_ENV === 'production';
+    const fallbackKey = !isProduction ? '01234567890123456789012345678901' : undefined;
+    const key = process.env.ENCRYPTION_KEY || fallbackKey;
+    if (!key) throw new Error('ENCRYPTION_KEY must be defined in the production environment.');
+    return key as string;
+}
+
 const ALGORITHM = 'aes-256-gcm';
 
 export function encryptString(text: string): string {
     const iv = crypto.randomBytes(12);
+    const ENCRYPTION_KEY = getEncryptionKey();
     const cipher = crypto.createCipheriv(ALGORITHM, Buffer.from(ENCRYPTION_KEY), iv);
     
     let encrypted = cipher.update(text, 'utf8', 'hex');
@@ -19,6 +26,7 @@ export function decryptString(encryptedText: string): string {
     const [ivHex, authTagHex, contentHex] = encryptedText.split(':');
     if (!ivHex || !authTagHex || !contentHex) throw new Error('Invalid encrypted payload structure');
 
+    const ENCRYPTION_KEY = getEncryptionKey();
     const decipher = crypto.createDecipheriv(ALGORITHM, Buffer.from(ENCRYPTION_KEY), Buffer.from(ivHex, 'hex'));
     decipher.setAuthTag(Buffer.from(authTagHex, 'hex'));
     

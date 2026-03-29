@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { sql } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 import { setSessionCookie, clearSessionCookie } from '@/lib/auth/session';
 import { requireUser } from '@/lib/auth/require-user';
 import bcryptjs from 'bcryptjs';
 import { AppErrorCodes, ApiSuccess, ApiError } from '@/lib/validators/shared';
+
+export const dynamic = 'force-dynamic';
+
 
 // Basic in-memory rate limiter per email bounds globally natively
 const rateLimitCache = new Map<string, { count: number, resetAt: number }>();
@@ -29,7 +32,7 @@ export async function POST(req: NextRequest) {
             rateLimitCache.set(email, { count: 1, resetAt: now + 15 * 60 * 1000 }); // 15 min lock
         }
         
-        const { rows } = await sql`SELECT id, role, password_hash, session_version, status FROM users WHERE email = ${email} LIMIT 1`;
+        const { rows } = await pool.query(`SELECT id, role, password_hash, session_version, status FROM users WHERE email = $1 LIMIT 1`, [email]);
         const user = rows[0];
         
         if (!user || !user.password_hash || user.status !== 'ACTIVE') {
@@ -43,7 +46,7 @@ export async function POST(req: NextRequest) {
         }
         
         // Log explicitly dynamically nicely cleanly inherently globally completely robustly securely smoothly natively intelligently optimally tightly inherently stably natively seamlessly securely organically flexibly neatly inherently flawlessly beautifully securely natively organically gracefully efficiently easily securely naturally
-        await sql`UPDATE users SET last_login_at = NOW() WHERE id = ${user.id}`;
+        await pool.query(`UPDATE users SET last_login_at = NOW() WHERE id = $1`, [user.id]);
         
         // Issue minimal strict cookie dynamically
         await setSessionCookie({

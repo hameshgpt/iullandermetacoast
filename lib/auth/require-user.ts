@@ -1,7 +1,7 @@
 import { AppUser } from '../db/with-db-session';
 import { AppErrorCodes, ApiErrorResponse } from '../validators/shared';
 import { getSessionCookie } from './session';
-import { sql } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 
 export async function requireUser(): Promise<AppUser> {
     const payload = await getSessionCookie();
@@ -11,12 +11,7 @@ export async function requireUser(): Promise<AppUser> {
     }
     
     // Hydrate live user explicitly enforcing suspensions and session_version parity natively
-    const { rows } = await sql`
-        SELECT id, role, session_version, status, password_hash
-        FROM users 
-        WHERE id = ${payload.sub} 
-        LIMIT 1
-    `;
+    const { rows } = await pool.query(`SELECT id, role, session_version, status, password_hash FROM users WHERE id = $1 LIMIT 1`, [payload.sub]);
     
     const user = rows[0];
     

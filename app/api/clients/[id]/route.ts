@@ -6,6 +6,9 @@ import { updateClientSchema } from '@/lib/validators/clients';
 import { getClientService, updateClientService } from '@/lib/services/clients.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
     try {
         const user = await requireUser();

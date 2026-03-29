@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
-import { sql } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,13 +19,13 @@ export async function GET() {
             disabledOwners: 0
         };
 
-        const { rows } = await sql`
+        const { rows } = await pool.query(`
             SELECT 
                 id, stage, assigned_recruiter_id, updated_at, created_at,
                 (SELECT (status = 'ACTIVE') FROM users WHERE id = c.assigned_recruiter_id) as owner_active
             FROM recruiting_candidates c
             WHERE status != 'CONVERTED_TO_AGENT' AND stage != 'REJECTED' AND stage != 'ACTIVE'
-        `;
+        `);
 
         rows.forEach(row => {
             const daysSinceCreated = (Date.now() - new Date(row.created_at).getTime()) / (1000 * 60 * 60 * 24);

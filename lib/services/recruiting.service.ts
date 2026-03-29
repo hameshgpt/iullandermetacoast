@@ -1,7 +1,7 @@
 import { AppUser } from '../db/with-db-session';
 import { insertCandidate, listCandidates, getCandidateById, updateCandidate } from '../repositories/recruiting.repo';
 import { ConvertToAgentDTO, PublicRecruitingApplicationDTO, UpdateRecruitingCandidateDTO } from '../validators/recruiting';
-import { db, sql } from '@/lib/db/vercel-mock';
+import { pool as db } from '../db/pool';
 import { writeAuditLog } from '../audit/write-audit-log';
 import bcrypt from 'bcryptjs';
 import { emitSystemEvent } from './event.service';
@@ -14,7 +14,7 @@ export async function ingestPublicApplication(dto: PublicRecruitingApplicationDT
         event_type: 'CANDIDATE_CREATED',
         entity_type: 'RECRUITING_CANDIDATE',
         entity_id: candidate.id,
-        actor_user_id: null,
+        user_id: null,
         payload: { source: dto.source }
     });
     
@@ -61,7 +61,7 @@ export async function updateCandidateDetails(user: AppUser, id: string, dto: Upd
             event_type: 'CANDIDATE_STAGE_CHANGED',
             entity_type: 'RECRUITING_CANDIDATE',
             entity_id: id,
-            actor_user_id: user.id,
+            user_id: user.id,
             payload: { from: oldCandidate.stage, to: dto.stage }
         });
     }
@@ -72,7 +72,7 @@ export async function updateCandidateDetails(user: AppUser, id: string, dto: Upd
             event_type: 'CANDIDATE_ASSIGNED',
             entity_type: 'RECRUITING_CANDIDATE',
             entity_id: id,
-            actor_user_id: user.id,
+            user_id: user.id,
             payload: { assigned_to: dto.assigned_recruiter_id }
         });
     }
@@ -83,7 +83,7 @@ export async function updateCandidateDetails(user: AppUser, id: string, dto: Upd
             event_type: 'CANDIDATE_MARKED_CONTACTED',
             entity_type: 'RECRUITING_CANDIDATE',
             entity_id: id,
-            actor_user_id: user.id
+            user_id: user.id
         });
     }
     

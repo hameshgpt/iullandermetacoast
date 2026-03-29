@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
 import { getPersistencyMetrics } from '@/lib/services/persistency.service';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(request: Request) {
     try {
         const user = await requireUser();

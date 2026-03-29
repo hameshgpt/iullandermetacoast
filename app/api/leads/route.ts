@@ -5,6 +5,9 @@ import { createLeadSchema, leadListQuerySchema } from '@/lib/validators/leads';
 import { createLeadService, listLeadsService } from '@/lib/services/leads.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: NextRequest) {
     try {
         const user = await requireUser();

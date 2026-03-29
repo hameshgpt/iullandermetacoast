@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { sql } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 import { z } from 'zod';
 import crypto from 'crypto';
 
@@ -69,9 +69,9 @@ export async function POST(req: NextRequest) {
 
         // Database checks and insert
         try {
-            const existing = await sql`
-                SELECT id FROM leads WHERE idempotency_key = ${idempotencyKey} LIMIT 1
-            `;
+            const existing = await pool.query(`
+                SELECT id FROM leads WHERE idempotency_key = $1 LIMIT 1
+            `, [idempotencyKey]);
 
             if ((existing.rowCount ?? 0) > 0) {
                 isDuplicate = true;
@@ -81,17 +81,17 @@ export async function POST(req: NextRequest) {
                 let ip = req.headers.get('x-forwarded-for') || null;
                 if (ip && ip.includes(',')) ip = ip.split(',')[0].trim();
 
-                const insertResult = await sql`
+                const insertResult = await pool.query(`
                     INSERT INTO leads (
                         first_name, last_name, email, phone, state, savings_range, 
                         appointment_time, source, user_agent, ip, idempotency_key, status
                     ) VALUES (
-                        ${lead.first_name}, ${lead.last_name}, ${lead.email}, ${lead.phone}, ${lead.state}, ${lead.primary_interest || null},
-                        ${lead.appointment_time || null}, ${lead.source}, 
-                        ${userAgent}, ${ip}, ${idempotencyKey}, 'received'
+                        $1, $2, $3, $4, $5, $6,
+                        $7, $8, 
+                        $9, $10, $11, 'received'
                     )
                     RETURNING id, first_name, last_name, email, phone, state, savings_range, appointment_time, status, attempt_count
-                `;
+                `, [lead.first_name, lead.last_name, lead.email, lead.phone, lead.state, lead.primary_interest || null, lead.appointment_time || null, lead.source, userAgent, ip, idempotencyKey]);
                 newLead = insertResult.rows[0];
                 console.log("Lead stored successfully in database");
             }

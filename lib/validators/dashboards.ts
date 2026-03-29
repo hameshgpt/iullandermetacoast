@@ -15,10 +15,10 @@ export type KpiSummaryDto = {
   placed_premium: number; 
   paid_commission: number;
   post_dated_premium: number;
-  estimated_earnings: number; // Stays for backward compatibility (maps to total_agent_commission)
   total_agent_commission: number; // The brand new exact field representing purely exact math
-  total_agency_gross: number;
-  total_agency_override: number;
+  total_agency_gross_commission?: number;
+  total_agency_override?: number;
+  profit_margin_pct?: number;
   needs_review_commissions: number;
   policies_in_force: number;
   largest_single_premium: number;
@@ -79,6 +79,13 @@ export type AdminMetricsDto = {
     new_agents_mtd: number;
     users_list: any[];
   };
+  top_profit_drivers?: {
+    agent_id: string;
+    agent_name: string;
+    total_premium: number;
+    agent_commission: number;
+    net_override: number;
+  }[];
   recruiting: {
     total_applicants: number;
     contacted: number;
@@ -89,6 +96,40 @@ export type AdminMetricsDto = {
     active: number;
     total_contacted_plus_beyond: number;
   };
+  anomaly_metrics?: {
+    queue_health: {
+      active_needs_review: number;
+      resolved_last_7_days: number;
+      oldest_pending_date: string | null;
+      avg_resolution_hours: number | null;
+    };
+    failure_breakdown: {
+      reason: string;
+      carrier_name: string;
+      crm_product_type: string;
+      count: number;
+      pct: number;
+    }[];
+    margin_anomalies: {
+      zero_gross: number;
+      zero_agent_comm: number;
+      negative_spread: number;
+    };
+    recent_resolutions: {
+      policy_id: string;
+      agent_name: string;
+      carrier_name: string;
+      previous_reason: string;
+      resolved_by: string;
+      resolved_at: string;
+    }[];
+  };
+  alerts?: {
+      type: 'CRITICAL' | 'WARNING' | 'INFO';
+      message: string;
+      count?: number;
+      link_target: string;
+  }[];
 };
 
 export type DashboardResponseDto = {

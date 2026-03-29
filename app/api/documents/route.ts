@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
-import { sql } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 import { AppErrorCodes } from '@/lib/validators/shared';
 import { writeAuditLog } from '@/lib/audit/write-audit-log';
+
+export const dynamic = 'force-dynamic';
+
 
 const ALLOWED_MIME_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
 const MAX_FILE_SIZE = 15 * 1024 * 1024; // 15MB
@@ -23,21 +26,21 @@ export async function POST(req: NextRequest) {
         // STUB: Execute entity_type and entity_id verification natively.
 
         // 2. Database Insert correctly cleanly
-        const { rows } = await sql`
+        const { rows } = await pool.query(`
             INSERT INTO documents (entity_type, entity_id, s3_key, filename, mime_type, byte_size, uploaded_by_user_id)
-            VALUES (${entity_type}, ${entity_id}, ${s3_key}, ${filename}, ${mime_type}, ${byte_size}, ${user.id})
+            VALUES ($1, $2, $3, $4, $5, $6, $7)
             RETURNING id
-        `;
+        `, [entity_type, entity_id, s3_key, filename, mime_type, byte_size, user.id]);
 
         // 3. Strict explicitly triggered immutable logging smoothly naturally organically beautifully safely solidly 
         await writeAuditLog(null, user.id, 'DOCUMENT_REGISTERED', entity_type, entity_id, null, {                       
             document_id: rows[0].id, s3_key, filename
         }, 'UI_AGENT');
 
-        await sql`
+        await pool.query(`
             INSERT INTO activities (user_id, entity_type, entity_id, activity_type, description, metadata)
-            VALUES (${user.id}, ${entity_type}, ${entity_id}, 'DOCUMENT_UPLOADED', 'Uploaded physical file securely: ' || ${filename}, ${JSON.stringify({ s3_key })})
-        `;
+            VALUES ($1, $2, $3, 'DOCUMENT_UPLOADED', 'Uploaded physical file securely: ' || $4, $5)
+        `, [user.id, entity_type, entity_id, filename, JSON.stringify({ s3_key })]);
 
         return NextResponse.json({ ok: true, data: { id: rows[0].id } });
     } catch (e: any) {

@@ -1,6 +1,6 @@
 export type AchievementIntensity = 'small' | 'medium' | 'large';
 export type AchievementPeriod = 'LIFETIME' | 'DAY' | 'WEEK' | 'MONTH';
-export type AchievementType = 'CAREER_WRITTEN' | 'PERIOD_WRITTEN' | 'LEADERBOARD';
+export type AchievementType = 'CAREER_WRITTEN' | 'PERIOD_WRITTEN' | 'LEADERBOARD_WRITTEN' | 'CAREER_COMMISSION' | 'PERIOD_COMMISSION' | 'LEADERBOARD_COMMISSION';
 
 export interface AchievementDef {
   id: string;
@@ -14,22 +14,28 @@ export interface AchievementDef {
 }
 
 export const ACHIEVEMENTS: AchievementDef[] = [
-  // Career Milestones (Lifetime, highly celebrated, public)
-  { id: 'career_10k', name: 'First 10k Written!', description: 'Reached $10,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 10000, period: 'LIFETIME', intensity: 'medium', isPublic: true },
-  { id: 'career_50k', name: 'First 50k Written!', description: 'Reached $50,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 50000, period: 'LIFETIME', intensity: 'large', isPublic: true },
-  { id: 'career_100k', name: '$100k Club!', description: 'Reached $100,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 100000, period: 'LIFETIME', intensity: 'large', isPublic: true },
-  { id: 'career_250k', name: '$250k Producer!', description: 'Reached $250,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 250000, period: 'LIFETIME', intensity: 'large', isPublic: true },
-  { id: 'career_500k', name: 'Half-Million Mark!', description: 'Reached $500,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 500000, period: 'LIFETIME', intensity: 'large', isPublic: true },
-  { id: 'career_750k', name: '$750k Producer!', description: 'Reached $750,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 750000, period: 'LIFETIME', intensity: 'large', isPublic: true },
-  { id: 'career_1m', name: 'Million Dollar Producer!', description: 'Reached $1,000,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 1000000, period: 'LIFETIME', intensity: 'large', isPublic: true },
-
-  // Recurring Production Milestones
+  // 1. Daily Wins (WRITTEN PREMIUM)
   { id: 'period_5k_day', name: 'Daily 5k!', description: 'Wrote $5,000 in a single day.', type: 'PERIOD_WRITTEN', threshold: 5000, period: 'DAY', intensity: 'small', isPublic: true },
-  { id: 'period_20k_week', name: 'Weekly 20k!', description: 'Wrote $20,000 in a single week.', type: 'PERIOD_WRITTEN', threshold: 20000, period: 'WEEK', intensity: 'medium', isPublic: true },
-  { id: 'period_50k_month', name: '50k Month!', description: 'Wrote $50,000 in a single month.', type: 'PERIOD_WRITTEN', threshold: 50000, period: 'MONTH', intensity: 'large', isPublic: true },
-  { id: 'period_100k_month', name: '100k Month!', description: 'Wrote $100,000 in a single month.', type: 'PERIOD_WRITTEN', threshold: 100000, period: 'MONTH', intensity: 'large', isPublic: true },
-  { id: 'period_150k_month', name: '150k Month!', description: 'Wrote $150,000 in a single month.', type: 'PERIOD_WRITTEN', threshold: 150000, period: 'MONTH', intensity: 'large', isPublic: true },
+  { id: 'period_10k_day', name: 'Daily 10k!', description: 'Wrote $10,000 in a single day.', type: 'PERIOD_WRITTEN', threshold: 10000, period: 'DAY', intensity: 'medium', isPublic: true },
 
-  // Competitive
-  { id: 'leader_1_month', name: 'Number One!', description: 'Took over #1 on the global leaderboard for the month.', type: 'LEADERBOARD', threshold: 1, period: 'MONTH', intensity: 'large', isPublic: true }
+  // 2. Weekly Performance (WRITTEN PREMIUM)
+  { id: 'period_7_5k_week', name: 'Baseline Beaten!', description: 'Wrote $7,500 in a single week.', type: 'PERIOD_WRITTEN', threshold: 7500, period: 'WEEK', intensity: 'small', isPublic: true },
+  { id: 'period_10k_week', name: 'Weekly 10k!', description: 'Wrote $10,000 in a single week.', type: 'PERIOD_WRITTEN', threshold: 10000, period: 'WEEK', intensity: 'medium', isPublic: true },
+  { id: 'period_15k_week', name: 'Weekly 15k!', description: 'Wrote $15,000 in a single week.', type: 'PERIOD_WRITTEN', threshold: 15000, period: 'WEEK', intensity: 'large', isPublic: true },
+
+  // 3. Career Milestones (WRITTEN PREMIUM)
+  { id: 'career_written_10k', name: 'First 10k Written!', description: 'Reached $10,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 10000, period: 'LIFETIME', intensity: 'medium', isPublic: true },
+  { id: 'career_written_20k', name: 'First 20k Written!', description: 'Reached $20,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 20000, period: 'LIFETIME', intensity: 'medium', isPublic: true },
+  { id: 'career_written_50k', name: 'First 50k Written!', description: 'Reached $50,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 50000, period: 'LIFETIME', intensity: 'large', isPublic: true },
+  { id: 'career_written_100k', name: '$100k Club!', description: 'Reached $100,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 100000, period: 'LIFETIME', intensity: 'large', isPublic: true },
+  { id: 'career_written_250k', name: '$250k Producer!', description: 'Reached $250,000 in career written premium.', type: 'CAREER_WRITTEN', threshold: 250000, period: 'LIFETIME', intensity: 'large', isPublic: true },
+  
+  // 4. Financial Achievements (COMMISSION EARNED)
+  { id: 'career_comm_first', name: 'First Commission!', description: 'Earned your first paid commission.', type: 'CAREER_COMMISSION', threshold: 1, period: 'LIFETIME', intensity: 'large', isPublic: true },
+  { id: 'period_comm_5k_month', name: '5k Commission Month!', description: 'Generated $5,000 in earned commission this month.', type: 'PERIOD_COMMISSION', threshold: 5000, period: 'MONTH', intensity: 'medium', isPublic: true },
+  { id: 'period_comm_10k_month', name: '10k Commission Month!', description: 'Generated $10,000 in earned commission this month.', type: 'PERIOD_COMMISSION', threshold: 10000, period: 'MONTH', intensity: 'large', isPublic: true },
+  
+  // 5. Leaderboard Achievements
+  { id: 'leader_1_written_month', name: '#1 Written Premium!', description: 'Took over #1 for Written Premium this month.', type: 'LEADERBOARD_WRITTEN', threshold: 1, period: 'MONTH', intensity: 'large', isPublic: true },
+  { id: 'leader_1_comm_month', name: '#1 Commission Earned!', description: 'Took over #1 for Commission Earned this month.', type: 'LEADERBOARD_COMMISSION', threshold: 1, period: 'MONTH', intensity: 'large', isPublic: true }
 ];

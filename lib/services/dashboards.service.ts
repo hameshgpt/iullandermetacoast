@@ -1,6 +1,6 @@
 import { withDbSessionContext, AppUser } from '../db/with-db-session';
 import { DashboardQueryFilters, DashboardResponseDto } from '../validators/dashboards';
-import { fetchProductionMetrics, fetchQueueSummary, fetchPremiumByCarrier, fetchPremiumByAgent, fetchRecentApplications } from '../repositories/dashboards.repo';
+import { fetchProductionMetrics, fetchQueueSummary, fetchPremiumByCarrier, fetchPremiumByAgent, fetchRecentApplications, fetchTopProfitDrivers, fetchQueueAnomalyMetrics } from '../repositories/dashboards.repo';
 import { getAgentPerformanceRankings } from './performance.service';
 import { getPersistencyMetrics } from './persistency.service';
 
@@ -14,12 +14,10 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
             boundedAgentId = filters.targetUserId; 
         }
 
-        const [prod, queue_summary, premium_by_carrier, recent_applications] = await Promise.all([
-             fetchProductionMetrics(client, filters, boundedAgentId),
-             fetchQueueSummary(client, boundedAgentId),
-             fetchPremiumByCarrier(client, filters, boundedAgentId),
-             fetchRecentApplications(client, boundedAgentId)
-        ]);
+        const prod = await fetchProductionMetrics(client, filters, boundedAgentId);
+        const queue_summary = await fetchQueueSummary(client, boundedAgentId);
+        const premium_by_carrier = await fetchPremiumByCarrier(client, filters, boundedAgentId);
+        const recent_applications = await fetchRecentApplications(client, boundedAgentId);
         
         let premium_by_agent: any[] = [];
         let performance_rankings: any[] = [];
@@ -27,20 +25,16 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
         let admin_metrics = undefined;
         
         if (user.role !== 'AGENT' && !boundedAgentId) {
-             [premium_by_agent, performance_rankings, persistency] = await Promise.all([
-                 fetchPremiumByAgent(client, filters),
-                 getAgentPerformanceRankings(user, filters.dateFrom ? new Date(filters.dateFrom).getTime() : undefined, filters.dateTo ? new Date(filters.dateTo).getTime() : undefined),
-                 getPersistencyMetrics(user)
-             ]);
+             premium_by_agent = await fetchPremiumByAgent(client, filters);
+             performance_rankings = await getAgentPerformanceRankings(user, filters.dateFrom ? new Date(filters.dateFrom).getTime() : undefined, filters.dateTo ? new Date(filters.dateTo).getTime() : undefined);
+             persistency = await getPersistencyMetrics(user);
         } else if (boundedAgentId) {
-             [premium_by_agent, performance_rankings, persistency] = await Promise.all([
-                 fetchPremiumByAgent(client, filters),
-                 getAgentPerformanceRankings(user, filters.dateFrom ? new Date(filters.dateFrom).getTime() : undefined, filters.dateTo ? new Date(filters.dateTo).getTime() : undefined),
-                 getPersistencyMetrics(user, boundedAgentId)
-             ]);
+             premium_by_agent = await fetchPremiumByAgent(client, filters);
+             performance_rankings = await getAgentPerformanceRankings(user, filters.dateFrom ? new Date(filters.dateFrom).getTime() : undefined, filters.dateTo ? new Date(filters.dateTo).getTime() : undefined);
+             persistency = await getPersistencyMetrics(user, boundedAgentId);
         }
 
-        if (user.role === 'ADMIN' && !boundedAgentId) {
+        if (['ADMIN', 'OPS'].includes(user.role) && !boundedAgentId) {
             const usersRes = await client.query(`
                 SELECT u.id, u.first_name, u.last_name, u.role, u.status, u.created_at, m.first_name as manager_first, m.last_name as manager_last 
                 FROM users u
@@ -89,7 +83,80 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
                 total_contacted_plus_beyond: allPastNew
             };
 
-            admin_metrics = { roster, recruiting };
+            const profitDrivers = await fetchTopProfitDrivers(client, filters);
+            const anomaly_metrics = await fetchQueueAnomalyMetrics(client);
+
+            // --- Alert Generation Logic ---
+            const QUEUE_WARNING_THRESHOLD = 1;
+            const QUEUE_CRITICAL_THRESHOLD = 5;
+            const RESOLUTION_SLA_HOURS = 48;
+
+            const computed_alerts: any[] = [];
+
+            // 1. Margin Anomalies (Highest Priority - Critical)
+            if (anomaly_metrics.margin_anomalies.negative_spread > 0) {
+                computed_alerts.push({
+                    type: 'CRITICAL',
+                    message: `${anomaly_metrics.margin_anomalies.negative_spread} policies have critical negative net override.`,
+                    count: anomaly_metrics.margin_anomalies.negative_spread,
+                    link_target: '/admin/compensation'
+                });
+            }
+            if (anomaly_metrics.margin_anomalies.zero_gross > 0) {
+                computed_alerts.push({
+                    type: 'CRITICAL',
+                    message: `${anomaly_metrics.margin_anomalies.zero_gross} policies calculated with $0.00 Agency Gross Commission.`,
+                    count: anomaly_metrics.margin_anomalies.zero_gross,
+                    link_target: '/admin/compensation'
+                });
+            }
+            if (anomaly_metrics.margin_anomalies.zero_agent_comm > 0) {
+                computed_alerts.push({
+                    type: 'CRITICAL',
+                    message: `${anomaly_metrics.margin_anomalies.zero_agent_comm} policies calculated with $0.00 Agent Commission.`,
+                    count: anomaly_metrics.margin_anomalies.zero_agent_comm,
+                    link_target: '/admin/compensation'
+                });
+            }
+
+            // 2. Queue Volume Anomalies (Critical supersedes Warning)
+            const activeQueue = anomaly_metrics.queue_health.active_needs_review;
+            if (activeQueue >= QUEUE_CRITICAL_THRESHOLD) {
+                computed_alerts.push({
+                    type: 'CRITICAL',
+                    message: `${activeQueue} compensation reviews are critically pending resolution.`,
+                    count: activeQueue,
+                    link_target: '/admin/compensation?tab=queue'
+                });
+            } else if (activeQueue >= QUEUE_WARNING_THRESHOLD) {
+                computed_alerts.push({
+                    type: 'WARNING',
+                    message: `${activeQueue} compensation reviews are pending.`,
+                    count: activeQueue,
+                    link_target: '/admin/compensation?tab=queue'
+                });
+            }
+
+            // 3. Queue SLA Anomalies
+            if (anomaly_metrics.queue_health.avg_resolution_hours !== null && anomaly_metrics.queue_health.avg_resolution_hours > RESOLUTION_SLA_HOURS) {
+                computed_alerts.push({
+                    type: 'WARNING',
+                    message: `Average compensation resolution time (${anomaly_metrics.queue_health.avg_resolution_hours.toFixed(1)} hrs) exceeds the ${RESOLUTION_SLA_HOURS}-hour SLA.`,
+                    link_target: '/admin/compensation?tab=queue'
+                });
+            }
+
+            // 4. Priority Derivation
+            const severityOrder = { CRITICAL: 0, WARNING: 1, INFO: 2 };
+            computed_alerts.sort((a, b) => severityOrder[a.type as keyof typeof severityOrder] - severityOrder[b.type as keyof typeof severityOrder]);
+
+            admin_metrics = { 
+                roster, 
+                recruiting, 
+                top_profit_drivers: profitDrivers, 
+                anomaly_metrics,
+                alerts: computed_alerts
+            };
         }
 
         const kpi_summary = {
@@ -99,10 +166,10 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
             placed_premium: prod.placed_premium,
             paid_commission: prod.paid_commission,
             post_dated_premium: prod.post_dated_premium,
-            estimated_earnings: prod.estimated_earnings,
             total_agent_commission: prod.total_agent_commission,
-            total_agency_gross: prod.total_agency_gross,
-            total_agency_override: prod.total_agency_override,
+            total_agency_gross_commission: user.role === 'AGENT' ? undefined : prod.total_agency_gross_commission,
+            total_agency_override: user.role === 'AGENT' ? undefined : prod.total_agency_override,
+            profit_margin_pct: user.role === 'AGENT' ? undefined : prod.profit_margin_pct,
             needs_review_commissions: queue_summary.needs_review_commissions,
             policies_in_force: prod.policies_in_force,
             largest_single_premium: prod.largest_single_premium,

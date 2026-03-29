@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { sql } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 import { runGlobalSlaSweep } from '@/lib/services/sla.engine';
 
 export const dynamic = 'force-dynamic';

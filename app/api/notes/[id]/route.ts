@@ -6,6 +6,9 @@ import { updateNoteSchema } from '@/lib/validators/notes';
 import { updateNoteService } from '@/lib/services/notes.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 // For brevity mapping the exact structure of [id] patch routines consistently
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
     try {

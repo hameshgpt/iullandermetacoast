@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
-import { db } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 import bcrypt from 'bcryptjs';
 import { emitSystemEvent } from '@/lib/services/event.service';
 
@@ -16,7 +16,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
         const body = await req.json();
         const { is_active, role, reset_password } = body;
         
-        const client = await db.connect();
+        const client = await pool.connect();
         try {
             await client.query('BEGIN');
             
@@ -35,7 +35,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
                     event_type: is_active ? 'USER_REACTIVATED' : 'USER_DISABLED',
                     entity_type: 'USER',
                     entity_id: params.id,
-                    actor_user_id: admin.id,
+                    user_id: admin.id,
                     payload: { reason: disabled_reason }
                 }, client);
             }
@@ -48,7 +48,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
                         event_type: 'USER_ROLE_CHANGED',
                         entity_type: 'USER',
                         entity_id: params.id,
-                        actor_user_id: admin.id,
+                        user_id: admin.id,
                         payload: { from: currentUser.role, to: role }
                     }, client);
                 }

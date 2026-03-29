@@ -19,8 +19,8 @@ export async function insertHydratedCommission(
          (policy_id, agent_id, estimated_annual_premium, commission_status, comp_status,
           matched_schedule_id, agency_comp_percent, agency_gross_commission,
           agent_commission_percent, agent_advance_months, agent_commission_amount,
-          agency_net_override_spread, estimated_commission, calculated_at, calculation_version)
-         VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, $9, $10, $11, $10, NOW(), 1)
+          agency_net_override_spread, calculated_at, calculation_version)
+         VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, $9, $10, $11, NOW(), 1)
          RETURNING *;`,
         [
             data.policy_id,
@@ -60,7 +60,6 @@ export async function updateCommissionCompensation(
             agent_commission_percent = $7,
             agent_advance_months = $8,
             agent_commission_amount = $9,
-            estimated_commission = $9,
             agency_net_override_spread = $10,
             calculated_at = NOW(),
             calculation_version = COALESCE(calculation_version, 0) + 1,
@@ -105,7 +104,7 @@ export async function updateCommission(client: PoolClient, id: string, data: Upd
     let idx = 2;
 
     if (data.status) { updates.push(`commission_status = $${idx++}`); values.push(data.status); }
-    if (data.expected_commission !== undefined) { updates.push(`estimated_commission = $${idx++}`); values.push(data.expected_commission); }
+    if (data.agent_commission_amount !== undefined) { updates.push(`agent_commission_amount = $${idx++}`); values.push(data.agent_commission_amount); }
     if (data.paid_commission !== undefined) { updates.push(`paid_commission = $${idx++}`); values.push(data.paid_commission); }
     if (data.carrier_statement_date !== undefined) { updates.push(`carrier_statement_date = $${idx++}`); values.push(data.carrier_statement_date); }
     

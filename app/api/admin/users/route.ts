@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
-import { sql } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 import bcrypt from 'bcryptjs';
 import { emitSystemEvent } from '@/lib/services/event.service';
 
@@ -13,11 +13,11 @@ export async function GET() {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
         }
 
-        const { rows } = await sql`
+        const { rows } = await pool.query(`
             SELECT id, first_name, last_name, email, role, (status = 'ACTIVE') as is_active, created_at, last_login_at
             FROM users
             ORDER BY created_at DESC
-        `;
+        `);
         return NextResponse.json({ users: rows });
     } catch (e: any) {
         return NextResponse.json({ error: e.message }, { status: e.status || 500 });
@@ -46,11 +46,11 @@ export async function POST(req: Request) {
 
         const defaultHash = await bcrypt.hash(password, 10);
 
-        const { rows } = await sql`
+        const { rows } = await pool.query(`
             INSERT INTO users (first_name, last_name, email, role, password_hash, status)
-            VALUES (${first_name}, ${last_name}, ${email.toLowerCase()}, ${role}, ${defaultHash}, 'ACTIVE')
+            VALUES ($1, $2, $3, $4, $5, 'ACTIVE')
             RETURNING id, first_name, last_name, email, role, (status = 'ACTIVE') as is_active
-        `;
+        `, [first_name, last_name, email.toLowerCase(), role, defaultHash]);
 
         const newUser = rows[0];
 
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
             event_type: 'USER_CREATED',
             entity_type: 'USER',
             entity_id: newUser.id,
-            actor_user_id: admin.id,
+            user_id: admin.id,
             payload: { role: newUser.role }
         });
 

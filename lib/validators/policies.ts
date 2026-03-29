@@ -15,6 +15,7 @@ export const updatePolicySchema = z.object({
   status: z.enum(['IN_FORCE', 'CANCELLED', 'LAPSED', 'DECLINED', 'CHARGEBACK', 'PENDING']).optional(),
   annual_premium: z.number().nonnegative().optional(),
   force_recalc: z.boolean().optional(),
+  recalc_reason: z.string().optional(),
 });
 
 export const policyListQuerySchema = paginationQuerySchema.merge(dateRangeQuerySchema).extend({

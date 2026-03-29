@@ -1,10 +1,9 @@
 import { NextResponse } from 'next/server';
-import { sql } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
-    // Simple token protection based on the CRON_SECRET or a custom ADMIN_TOKEN
     const secret = process.env.CRON_SECRET || process.env.ADMIN_TOKEN;
     const url = new URL(request.url);
     const token = url.searchParams.get('token');
@@ -14,41 +13,54 @@ export async function GET(request: Request) {
     }
 
     try {
-        // 1. Group leads by status
-        const statsQuery = await sql`
-      SELECT status, count(*)::int as count 
-      FROM leads 
-      GROUP BY status
-    `;
+        const checks = await Promise.all([
+            // 1. Compensation queue / NEEDS_REVIEW health
+            pool.query(`SELECT count(*)::int as count FROM policy_commissions WHERE comp_status = 'NEEDS_REVIEW'`),
+            // 2. Zero gross anomaly checks
+            pool.query(`SELECT count(*)::int as count FROM policy_commissions WHERE comp_status = 'CALCULATED' AND (agency_gross_commission <= 0 OR agency_gross_commission IS NULL)`),
+            // 3. Negative spread anomaly checks
+            pool.query(`SELECT count(*)::int as count FROM policy_commissions WHERE comp_status = 'CALCULATED' AND agency_net_override_spread < 0`),
+            // 4. Automation failure checks (system events)
+            pool.query(`SELECT count(*)::int as count FROM system_events WHERE event_type LIKE '%FAIL%' OR event_type LIKE '%ERROR%' OR event_type = 'SLA_BREACHED'`),
+            // 5. Notification delivery failure checks (stale unread over 7 days implies ignored or stuck)
+            pool.query(`SELECT count(*)::int as count FROM system_notifications WHERE is_read = false AND created_at < NOW() - INTERVAL '7 days'`)
+        ]);
 
-        // 2. Fetch recent failed leads for observability
-        const failedQuery = await sql`
-      SELECT id, email, phone, last_error, attempt_count, updated_at
-      FROM leads
-      WHERE status = 'failed'
-      ORDER BY updated_at DESC
-      LIMIT 100
-    `;
+        const needsReviewCount = checks[0].rows[0].count;
+        const zeroGrossCount = checks[1].rows[0].count;
+        const negativeSpreadCount = checks[2].rows[0].count;
+        const automationFailures = checks[3].rows[0].count;
+        const staleNotifications = checks[4].rows[0].count;
 
-        // 3. Fetch recently successful leads just to confirm activity
-        const recentSentQuery = await sql`
-      SELECT id, email, updated_at
-      FROM leads
-      WHERE status = 'sent'
-      ORDER BY updated_at DESC
-      LIMIT 10
-    `;
+        const isHealthy = needsReviewCount < 50 && zeroGrossCount === 0 && negativeSpreadCount === 0 && automationFailures < 10;
 
         return NextResponse.json({
             ok: true,
             timestamp: new Date().toISOString(),
-            summary: statsQuery.rows,
-            recent_failures: failedQuery.rows,
-            recent_successes: recentSentQuery.rows,
+            status: isHealthy ? 'HEALTHY' : 'WARNING',
+            components: {
+                compensation_queue: {
+                    status: needsReviewCount > 100 ? 'CRITICAL' : (needsReviewCount > 20 ? 'WARNING' : 'HEALTHY'),
+                    needs_review_count: needsReviewCount
+                },
+                anomaly_detection: {
+                    status: (zeroGrossCount > 0 || negativeSpreadCount > 0) ? 'CRITICAL' : 'HEALTHY',
+                    zero_gross_commissions: zeroGrossCount,
+                    negative_spread_anomalies: negativeSpreadCount
+                },
+                system_automation: {
+                    status: automationFailures > 10 ? 'CRITICAL' : 'HEALTHY',
+                    recent_failures_or_breaches: automationFailures
+                },
+                notifications: {
+                    status: staleNotifications > 50 ? 'WARNING' : 'HEALTHY',
+                    stale_undelivered_warnings: staleNotifications
+                }
+            }
         });
 
     } catch (error) {
         console.error('[/api/admin/health] Error grabbing DB stats:', error);
-        return NextResponse.json({ ok: false, error: 'Database observability query failed' }, { status: 500 });
+        return NextResponse.json({ ok: false, status: 'DOWN', error: 'Database observability query failed' }, { status: 500 });
     }
 }

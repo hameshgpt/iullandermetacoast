@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Search, Menu } from 'lucide-react';
 import { AppUser } from '@/lib/db/with-db-session';
-import { NotificationBell } from '@/components/ui/notification-bell';
+import { NotificationsMenu } from '@/components/ui/notifications-menu';
 
 export function Topbar({ user }: { user: AppUser }) {
     const handleSearchClick = () => {
@@ -27,7 +27,7 @@ export function Topbar({ user }: { user: AppUser }) {
             </div>
             
             <div className="flex items-center gap-5">
-                <NotificationBell />
+                <NotificationsMenu />
                 <div className="hidden sm:flex items-center gap-3">
                     <div className="flex flex-col items-end">
                         <span className="text-sm font-bold text-slate-800 leading-none">

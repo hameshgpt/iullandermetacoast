@@ -34,9 +34,9 @@ export function CommissionForm({ initialData, policyIdOverride, onSuccess, onCan
             const method = isEditing ? 'PATCH' : 'POST';
             
             const payload = {
-                ...data,
-                amount: data.amount ? Number(data.amount) : undefined,
-                statement_date: data.statement_date ? new Date(data.statement_date).toISOString() : undefined,
+                status: data.status,
+                paid_commission: data.amount ? Number(data.amount) : undefined,
+                carrier_statement_date: data.statement_date ? new Date(data.statement_date).toISOString() : undefined,
             };
             
             return apiClient<any>(endpoint, { method, body: JSON.stringify(payload) });

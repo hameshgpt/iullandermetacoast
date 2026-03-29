@@ -6,6 +6,9 @@ import { createNoteSchema, noteListQuerySchema } from '@/lib/validators/notes';
 import { createNoteService, listNotesService } from '@/lib/services/notes.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: NextRequest) {
     try {
         const user = await requireUser();

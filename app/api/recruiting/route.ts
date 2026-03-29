@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
 import { fetchCandidates } from '@/lib/services/recruiting.service';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: NextRequest) {
     try {
         const user = await requireUser();

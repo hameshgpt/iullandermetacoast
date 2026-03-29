@@ -5,6 +5,9 @@ import { updateCandidateDetails } from '@/lib/services/recruiting.service';
 import { updateRecruitingCandidateSchema } from '@/lib/validators/recruiting';
 import { getEntityTimeline } from '@/lib/services/event.service';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
     try {
         const user = await requireUser();

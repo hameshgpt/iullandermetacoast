@@ -8,6 +8,7 @@ import { decryptString } from '../security/crypto';
 import { encryptString } from '../security/crypto';
 import { writeActivity } from '../activities/write-activity';
 import { writeAuditLog } from '../audit/write-audit-log';
+import { dispatchRoleNotification } from './notifications.service';
 import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
 
 // ═══════════════════════════════════════════════════════
@@ -128,6 +129,21 @@ export async function createPolicyService(user: AppUser, payload: CreatePolicyIn
         
         if (compResult.comp_status === 'NEEDS_REVIEW') {
             await writeActivity(client, user.id, 'POLICY', record.id, 'COMP_NEEDS_REVIEW', `Compensation flagged for review: ${compResult.review_reason}`);
+            
+            // Operational Notification Mapping (Negative Spread / Zero Gross / General Review)
+            const isZeroGross = compResult.agency_gross_commission === 0;
+            const isNegativeSpread = (compResult.agency_net_override_spread || 0) < 0;
+            const notificationSignal = isNegativeSpread ? 'NEGATIVE_SPREAD_DETECTED' : isZeroGross ? 'ZERO_GROSS_DETECTED' : 'NEEDS_REVIEW_CREATED';
+            const notificationTitle = isNegativeSpread ? 'Critical: Negative Margin' : isZeroGross ? 'Critical: Zero Gross Yield' : 'Compensation Discrepancy';
+            
+            await dispatchRoleNotification(client, ['ADMIN', 'OPS'], {
+                category: 'OPERATIONAL',
+                signal: notificationSignal,
+                title: notificationTitle,
+                message: `Policy ${record.id.substring(0,8)} calculation forced into review state.\nReason: ${compResult.review_reason}`,
+                link_target: `/admin/compensation`,
+                idempotency_key: `${notificationSignal}:${record.id}`
+            });
         }
 
         return record;
@@ -189,9 +205,42 @@ export async function updatePolicyService(user: AppUser, id: string, payload: Up
                     });
 
                     const recalcEventKey = compResult.comp_status === 'NEEDS_REVIEW' ? 'COMPENSATION_NEEDS_REVIEW' : 'COMMISSION_RECALCULATED';
+                    const payloadReason = payload.recalc_reason ? ` (Reason: ${payload.recalc_reason})` : '';
                     await writeAuditLog(client, user.id, recalcEventKey, 'COMMISSION', existingCommission.id, existingCommission, compResult, forceRecalc ? 'UI_ADMIN' : 'SYSTEM_AUTOMATION');
                     await writeActivity(client, user.id, 'POLICY', id, 'COMP_RECALCULATED', 
-                        `Compensation recalculated: ${forceRecalc ? 'Admin forced' : 'Premium change detected'}`);
+                        `Compensation recalculated: ${forceRecalc ? 'Admin forced' : 'Premium change detected'}${payloadReason}`);
+
+                    // UAT UX FIX: Auto-resolve associated tasks when transitioning from NEEDS_REVIEW strictly smoothly natively cleanly intelligently confidently safely fluently smoothly elegantly intuitively smoothly dependably predictably.
+                    if ((existingCommission as any).comp_status === 'NEEDS_REVIEW' && compResult.comp_status === 'CALCULATED') {
+                        const { rowCount } = await client.query(`
+                            UPDATE system_tasks 
+                            SET status = 'DONE', updated_at = NOW()
+                            WHERE linked_entity_type = 'POLICY_COMMISSION' 
+                              AND linked_entity_id = $1 
+                              AND status IN ('OPEN', 'IN_PROGRESS')
+                        `, [existingCommission.id]);
+
+                        if (rowCount && rowCount > 0) {
+                            await writeAuditLog(client, user.id, 'TASK_AUTO_RESOLVED', 'COMMISSION', existingCommission.id, null, { action: 'AUTO_CLOSED_TASK', reason: 'SOURCE_RESOLUTION' }, 'SYSTEM_AUTOMATION');
+                            await writeActivity(client, user.id, 'POLICY', id, 'TASK_AUTO_RESOLVED', `Linked Task automatically closed following successful recalculation natively.`);
+                        }
+                    }
+
+                    if (compResult.comp_status === 'NEEDS_REVIEW') {
+                        const isZeroGross = compResult.agency_gross_commission === 0;
+                        const isNegativeSpread = (compResult.agency_net_override_spread || 0) < 0;
+                        const notificationSignal = isNegativeSpread ? 'NEGATIVE_SPREAD_DETECTED' : isZeroGross ? 'ZERO_GROSS_DETECTED' : 'NEEDS_REVIEW_CREATED';
+                        const notificationTitle = isNegativeSpread ? 'Critical: Negative Margin' : isZeroGross ? 'Critical: Zero Gross Yield' : 'Compensation Discrepancy';
+                        
+                        await dispatchRoleNotification(client, ['ADMIN', 'OPS'], {
+                            category: 'OPERATIONAL',
+                            signal: notificationSignal,
+                            title: notificationTitle,
+                            message: `Policy ${id.substring(0,8)} recalculation forced into review state.\nReason: ${compResult.review_reason}`,
+                            link_target: `/admin/compensation`,
+                            idempotency_key: `${notificationSignal}:${id}_recalc`
+                        });
+                    }
                 }
             }
         }

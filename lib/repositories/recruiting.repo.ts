@@ -1,4 +1,4 @@
-import { sql, db } from '@/lib/db/vercel-mock';
+import { pool as db } from '@/lib/db/pool';
 import { PublicRecruitingApplicationDTO, UpdateRecruitingCandidateDTO } from '../validators/recruiting';
 import { AppUser } from '../db/with-db-session';
 import { calculateSlaCondition } from '../services/sla.engine';
@@ -7,7 +7,7 @@ export async function insertCandidate(dto: PublicRecruitingApplicationDTO) {
     const emailNorm = dto.email.toLowerCase().trim();
     const phoneNorm = dto.phone.replace(/[^\d]/g, '');
 
-    const { rows } = await sql`
+    const { rows } = await pool.query(`
         INSERT INTO recruiting_candidates (
             first_name, last_name, email, phone, 
             email_normalized, phone_normalized,
@@ -15,13 +15,13 @@ export async function insertCandidate(dto: PublicRecruitingApplicationDTO) {
             years_experience, current_agency, interested_products,
             source, notes, stage
         ) VALUES (
-            ${dto.first_name}, ${dto.last_name}, ${dto.email}, ${dto.phone},
-            ${emailNorm}, ${phoneNorm},
-            ${dto.city || null}, ${dto.state || null}, ${dto.licensed_states || null}, ${dto.npn_number || null},
-            ${dto.years_experience || null}, ${dto.current_agency || null}, ${dto.interested_products || null},
-            ${dto.source}, ${dto.notes || null}, 'NEW'
+            $1, $2, $3, $4,
+            $5, $6,
+            $7, $8, $9, $10,
+            $11, $12, $13,
+            $14, $15, 'NEW'
         ) RETURNING *
-    `;
+    `, [dto.first_name, dto.last_name, dto.email, dto.phone, emailNorm, phoneNorm, dto.city || null, dto.state || null, dto.licensed_states || null, dto.npn_number || null, dto.years_experience || null, dto.current_agency || null, dto.interested_products || null, dto.source, dto.notes || null]);
     return rows[0];
 }
 
@@ -58,12 +58,12 @@ export async function listCandidates(user: AppUser, offset: number, limit: numbe
 }
 
 export async function getCandidateById(user: AppUser, id: string) {
-    const { rows } = await sql`
+    const { rows } = await pool.query(`
         SELECT c.*, u.first_name as recruiter_first_name, u.last_name as recruiter_last_name
         FROM recruiting_candidates c
         LEFT JOIN users u ON c.assigned_recruiter_id = u.id
-        WHERE c.id = ${id} LIMIT 1
-    `;
+        WHERE c.id = $1 LIMIT 1
+    `, [id]);
     const candidate = rows[0];
     if (!candidate) return null;
 
@@ -74,11 +74,11 @@ export async function getCandidateById(user: AppUser, id: string) {
         if (evaluation.status !== candidate.sla_status || evaluation.escalation !== candidate.escalation_level) {
             const isBreach = evaluation.status === 'BREACHED';
             // Fire and forget update to keep read fast, or await securely. We'll await for safety.
-            await sql`
+            await pool.query(`
                 UPDATE recruiting_candidates 
-                SET sla_status = ${evaluation.status}, escalation_level = ${evaluation.escalation}, is_locked = CASE WHEN ${isBreach ? true : false} THEN TRUE ELSE is_locked END
-                WHERE id = ${id}
-            `;
+                SET sla_status = $1, escalation_level = $2, is_locked = CASE WHEN $3 THEN TRUE ELSE is_locked END
+                WHERE id = $4
+            `, [evaluation.status, evaluation.escalation, isBreach ? true : false, id]);
             candidate.sla_status = evaluation.status;
             candidate.escalation_level = evaluation.escalation;
             candidate.is_locked = isBreach ? true : candidate.is_locked;
@@ -91,16 +91,14 @@ export async function getCandidateById(user: AppUser, id: string) {
 }
 
 export async function updateCandidate(user: AppUser, id: string, dto: UpdateRecruitingCandidateDTO) {
-    const updates = [];
-    if (dto.stage !== undefined) updates.push(sql`stage = ${dto.stage}`);
-    if (dto.assigned_recruiter_id !== undefined) updates.push(sql`assigned_recruiter_id = ${dto.assigned_recruiter_id}`);
-    if (dto.last_contacted_at !== undefined) updates.push(sql`last_contacted_at = ${dto.last_contacted_at}`);
-    if (dto.notes !== undefined) updates.push(sql`notes = ${dto.notes}`);
-    
-    if (updates.length > 0) updates.push(sql`updated_at = NOW()`);
+    let hasUpdates = false;
+    if (dto.stage !== undefined) hasUpdates = true;
+    if (dto.assigned_recruiter_id !== undefined) hasUpdates = true;
+    if (dto.last_contacted_at !== undefined) hasUpdates = true;
+    if (dto.notes !== undefined) hasUpdates = true;
     
     // Combine cleanly
-    if (updates.length === 0) return await getCandidateById(user, id);
+    if (!hasUpdates) return await getCandidateById(user, id);
 
     let queryText = 'UPDATE recruiting_candidates SET ';
     const vals: any[] = [];

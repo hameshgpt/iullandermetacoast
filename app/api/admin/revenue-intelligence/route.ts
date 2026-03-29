@@ -1,0 +1,38 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { requireCapability } from '@/lib/auth/require-role';
+import { revenueQuerySchema } from '@/lib/validators/revenue';
+import { fetchRevenueIntelligence } from '@/lib/repositories/revenue.repo';
+import { withDbSessionContext } from '@/lib/db/with-db-session';
+import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
+
+export const dynamic = 'force-dynamic';
+
+
+export async function GET(req: NextRequest) {
+    try {
+        const user = await requireUser();
+        requireCapability(user, ['ADMIN', 'OPS']);
+
+        const { searchParams } = new URL(req.url);
+        const parseResult = revenueQuerySchema.safeParse(Object.fromEntries(searchParams));
+        
+        if (!parseResult.success) {
+            return NextResponse.json<ApiError>({ 
+                ok: false, 
+                error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Invalid filters', details: parseResult.error.flatten() } 
+            }, { status: 400 });
+        }
+
+        const data = await withDbSessionContext(user, async (client) => {
+            return await fetchRevenueIntelligence(client, parseResult.data);
+        });
+
+        return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 200 });
+    } catch (e: any) {
+        return NextResponse.json<ApiError>({ 
+            ok: false, 
+            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } 
+        }, { status: e.status || 500 });
+    }
+}

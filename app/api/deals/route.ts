@@ -5,6 +5,9 @@ import { createUnifiedDealSchema } from '@/lib/validators/deals';
 import { createUnifiedDealService } from '@/lib/services/deals.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function POST(req: NextRequest) {
     try {
         const user = await requireUser();

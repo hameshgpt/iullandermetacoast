@@ -5,7 +5,7 @@ import { paginationQuerySchema, dateRangeQuerySchema } from './shared';
 // Standard schema maps updating the financial metadata cleanly.
 export const updateCommissionSchema = z.object({
   status: z.enum(['PENDING', 'PAID', 'CHARGEBACK', 'PARTIAL']).optional(),
-  expected_commission: z.number().nonnegative().optional(),
+  agent_commission_amount: z.number().nonnegative().optional(),
   paid_commission: z.number().nonnegative().optional(),
   carrier_statement_date: z.string().optional()
 });
@@ -25,7 +25,6 @@ export type CommissionDto = {
   policy_id: string;
   agent_id: string;
   commission_status: string;
-  estimated_commission: number | string | null;
   paid_commission: number | string | null;
   carrier_statement_date: string | null;
   

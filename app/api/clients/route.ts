@@ -5,6 +5,9 @@ import { createClientSchema, clientListQuerySchema } from '@/lib/validators/clie
 import { createClientService, listClientsService } from '@/lib/services/clients.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: NextRequest) {
     try {
         const user = await requireUser();

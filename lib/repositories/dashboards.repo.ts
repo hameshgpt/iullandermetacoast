@@ -1,5 +1,6 @@
 import { PoolClient } from 'pg';
 import { DashboardQueryFilters, KpiSummaryDto, QueueSummaryDto, ConversionMetricsDto } from '../validators/dashboards';
+import { buildEligibleAgentClause } from './common.sql';
 
 export async function fetchQueueSummary(client: PoolClient, agentId?: string): Promise<QueueSummaryDto> {
     const agentFilter = agentId ? `AND agent_id = $1` : ``;
@@ -60,7 +61,7 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     const { rows: leads } = await client.query(`SELECT COUNT(*) FROM leads WHERE 1=1 ${getDateFilter('created_at')};`, dateProps.from || dateProps.to ? paramArgs.filter(a => typeof a !== 'string') : []);
     
     // Written Production (Active and Eligible Only)
-    const { rows: written } = await client.query(`SELECT COUNT(*) as apps_count, COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')} AND (payment_timing = 'PAID_TODAY' OR scheduled_draft_date <= NOW());`, paramArgs);
+    const { rows: written } = await client.query(`SELECT COUNT(*) as apps_count, COALESCE(SUM(annual_premium), 0) as premium FROM applications a WHERE 1=1 ${agentFilter.replace('agent_id', 'a.agent_id')} ${getDateFilter('a.submission_date')} AND ${buildEligibleAgentClause('a')};`, paramArgs);
 
     // Post-Dated Production (Hidden from Live Tracking)
     const { rows: postDated } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')} AND payment_timing = 'POST_DATED' AND (scheduled_draft_date IS NULL OR scheduled_draft_date > NOW());`, paramArgs);
@@ -89,7 +90,7 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     // Earned Commissions Block (Mirrors the exact "Written Pipeline" definition for inclusion, mapped precisely to exact commission values instead of 85% shim)
     const { rows: comps } = await client.query(`
         SELECT COALESCE(SUM(pc.agent_commission_amount), 0) as agent_comm,
-               COALESCE(SUM(pc.agency_gross_commission), 0) as agency_gross,
+               COALESCE(SUM(pc.agency_gross_commission), 0) as agency_gross_commission,
                COALESCE(SUM(pc.agency_net_override_spread), 0) as agency_override
         FROM applications a
         JOIN policies p ON a.id = p.application_id
@@ -97,9 +98,12 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         WHERE 1=1 AND pc.comp_status = 'CALCULATED'
         ${agentFilter.replace('agent_id', 'a.agent_id')} 
         ${getDateFilter('a.submission_date')} 
-        AND (a.payment_timing = 'PAID_TODAY' OR a.scheduled_draft_date <= NOW());
+        AND ${buildEligibleAgentClause('a')};
     `, paramArgs);
 
+    const gross = parseFloat(comps[0].agency_gross_commission || "0");
+    const override = parseFloat(comps[0].agency_override);
+    
     return {
         leads_count: parseInt(leads[0].count, 10),
         written_deal_count: parseInt(written[0].apps_count, 10),
@@ -108,10 +112,10 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         placed_premium: parseFloat(placed[0].premium),
         paid_commission: parseFloat(comms[0].paid),
         post_dated_premium: parseFloat(postDated[0].premium),
-        estimated_earnings: parseFloat(comps[0].agent_comm), // Kept for backward compat safely mapped to real payout
         total_agent_commission: parseFloat(comps[0].agent_comm), // Exact definitive tracking column
-        total_agency_gross: parseFloat(comps[0].agency_gross),
-        total_agency_override: parseFloat(comps[0].agency_override),
+        total_agency_gross_commission: gross,
+        total_agency_override: override,
+        profit_margin_pct: gross > 0 ? (override / gross) * 100 : 0,
         policies_in_force: parseInt(pif[0].pif_count, 10),
         largest_single_premium: parseFloat(largestPremium[0]?.max_prem || 0),
         best_day_premium: parseFloat(bestDay[0]?.daily_sum || 0),
@@ -137,7 +141,7 @@ export async function fetchPremiumByCarrier(client: PoolClient, filters: Dashboa
 
 export async function fetchPremiumByAgent(client: PoolClient, filters: DashboardQueryFilters) {
      const paramArgs: any[] = [];
-     let clause = `WHERE 1=1 AND (a.payment_timing = 'PAID_TODAY' OR a.scheduled_draft_date <= NOW()) `;
+     let clause = `WHERE 1=1 AND ${buildEligibleAgentClause('a')} `;
      let pIdx = 1;
      if (filters.dateFrom) { clause += `AND a.submission_date >= $${pIdx++} `; paramArgs.push(filters.dateFrom); }
      if (filters.dateTo) { clause += `AND a.submission_date < $${pIdx++} `; paramArgs.push(filters.dateTo); }
@@ -156,4 +160,135 @@ export async function fetchPremiumByAgent(client: PoolClient, filters: Dashboard
          agent_name: `${r.first_name} ${r.last_name}`,
          total: parseFloat(r.total)
      }));
+}
+
+export async function fetchTopProfitDrivers(client: PoolClient, filters: DashboardQueryFilters) {
+     const paramArgs: any[] = [];
+     let clause = `WHERE 1=1 AND pc.comp_status = 'CALCULATED' AND ${buildEligibleAgentClause('a')} `;
+     let pIdx = 1;
+     if (filters.dateFrom) { clause += `AND a.submission_date >= $${pIdx++} `; paramArgs.push(filters.dateFrom); }
+     if (filters.dateTo) { clause += `AND a.submission_date < $${pIdx++} `; paramArgs.push(filters.dateTo); }
+
+     const { rows } = await client.query(`
+        SELECT 
+            u.id as agent_id, 
+            u.first_name, 
+            u.last_name, 
+            COALESCE(SUM(a.annual_premium), 0) as total_premium,
+            COALESCE(SUM(pc.agent_commission_amount), 0) as agent_commission,
+            COALESCE(SUM(pc.agency_net_override_spread), 0) as net_override
+        FROM applications a
+        JOIN users u ON a.agent_id = u.id
+        JOIN policies p ON a.id = p.application_id
+        JOIN policy_commissions pc ON p.id = pc.policy_id
+        ${clause} 
+        GROUP BY u.id, u.first_name, u.last_name
+        ORDER BY net_override DESC
+        LIMIT 10;
+     `, paramArgs);
+     
+     return rows.map(r => ({
+         agent_id: r.agent_id,
+         agent_name: `${r.first_name} ${r.last_name}`,
+         total_premium: parseFloat(r.total_premium),
+         agent_commission: parseFloat(r.agent_commission),
+         net_override: parseFloat(r.net_override)
+     }));
+}
+
+export async function fetchQueueAnomalyMetrics(client: PoolClient) {
+    // 1. Queue Health (Resolution Time from Audit Log pairing)
+    // Find the pairing of NEEDS_REVIEW creation and COMMISSION_RECALCULATED
+    const { rows: avgRes } = await client.query(`
+        SELECT COALESCE(AVG(EXTRACT(EPOCH FROM (r.created_at - n.created_at))/3600), 0) as avg_resolution_hours
+        FROM audit_logs r
+        JOIN audit_logs n ON r.record_id = n.record_id AND r.table_name = 'COMMISSION' AND n.table_name = 'COMMISSION' AND n.action = 'COMPENSATION_NEEDS_REVIEW'
+        WHERE r.action = 'COMMISSION_RECALCULATED'
+    `);
+    
+    const { rows: activeNr } = await client.query(`SELECT COUNT(*) as count FROM policy_commissions WHERE comp_status = 'NEEDS_REVIEW'`);
+    const { rows: resolved7d } = await client.query(`
+        SELECT COUNT(DISTINCT record_id) as count 
+        FROM audit_logs 
+        WHERE action = 'COMMISSION_RECALCULATED' AND table_name = 'COMMISSION' AND created_at >= NOW() - INTERVAL '7 days'
+    `);
+    const { rows: oldPending } = await client.query(`SELECT MIN(created_at) as oldest_date FROM policy_commissions WHERE comp_status = 'NEEDS_REVIEW'`);
+
+    // 2. Failure Breakdown
+    const { rows: breakdownRows } = await client.query(`
+        SELECT 
+            COALESCE(pc.review_reason, 'UNKNOWN') as reason,
+            c.name as carrier_name,
+            a.product_type as crm_product_type,
+            COUNT(*) as count
+        FROM policy_commissions pc
+        JOIN policies p ON pc.policy_id = p.id
+        JOIN applications a ON p.application_id = a.id
+        JOIN carriers c ON a.carrier_id = c.id
+        WHERE pc.comp_status = 'NEEDS_REVIEW'
+        GROUP BY pc.review_reason, c.name, a.product_type
+        ORDER BY count DESC
+    `);
+    const totalNr = parseInt(activeNr[0].count, 10);
+    const failure_breakdown = breakdownRows.map(r => ({
+        reason: r.reason,
+        carrier_name: r.carrier_name,
+        crm_product_type: r.crm_product_type,
+        count: parseInt(r.count, 10),
+        pct: totalNr > 0 ? (parseInt(r.count, 10) / totalNr) * 100 : 0
+    }));
+
+    // 3. Margin Anomalies
+    const { rows: anomalies } = await client.query(`
+        SELECT 
+            COALESCE(SUM(CASE WHEN agency_gross_commission = 0 THEN 1 ELSE 0 END), 0) as zero_gross,
+            COALESCE(SUM(CASE WHEN agent_commission_amount = 0 THEN 1 ELSE 0 END), 0) as zero_agent_comm,
+            COALESCE(SUM(CASE WHEN agency_net_override_spread < 0 THEN 1 ELSE 0 END), 0) as negative_spread
+        FROM policy_commissions
+        WHERE comp_status = 'CALCULATED'
+    `);
+
+    // 4. Resolution Activity (Extracting from audit log)
+    const { rows: resolutions } = await client.query(`
+        SELECT 
+            p.id as policy_id, 
+            u.first_name as agent_first, u.last_name as agent_last, 
+            c.name as carrier_name, 
+            COALESCE(al.old_data->>'review_reason', 'UNKNOWN') as previous_reason,
+            au.first_name as resolver_first, au.last_name as resolver_last,
+            al.created_at as resolved_at
+        FROM audit_logs al
+        JOIN policy_commissions pc ON al.record_id = pc.id AND al.table_name = 'COMMISSION'
+        JOIN policies p ON pc.policy_id = p.id
+        JOIN applications a ON p.application_id = a.id
+        JOIN users u ON a.agent_id = u.id
+        JOIN carriers c ON a.carrier_id = c.id
+        LEFT JOIN users au ON al.user_id = au.id
+        WHERE al.action = 'COMMISSION_RECALCULATED'
+        ORDER BY al.created_at DESC
+        LIMIT 5
+    `);
+
+    return {
+        queue_health: {
+            active_needs_review: parseInt(activeNr[0].count, 10),
+            resolved_last_7_days: parseInt(resolved7d[0].count, 10),
+            oldest_pending_date: oldPending[0].oldest_date || null,
+            avg_resolution_hours: avgRes[0] ? parseFloat(avgRes[0].avg_resolution_hours) : null
+        },
+        failure_breakdown,
+        margin_anomalies: {
+            zero_gross: parseInt(anomalies[0].zero_gross || '0', 10),
+            zero_agent_comm: parseInt(anomalies[0].zero_agent_comm || '0', 10),
+            negative_spread: parseInt(anomalies[0].negative_spread || '0', 10)
+        },
+        recent_resolutions: resolutions.map(r => ({
+            policy_id: r.policy_id,
+            agent_name: `${r.agent_first} ${r.agent_last}`,
+            carrier_name: r.carrier_name,
+            previous_reason: r.previous_reason,
+            resolved_by: r.resolver_first ? `${r.resolver_first} ${r.resolver_last}` : 'SYSTEM',
+            resolved_at: r.resolved_at
+        }))
+    };
 }

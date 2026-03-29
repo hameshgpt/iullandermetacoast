@@ -1,4 +1,4 @@
-import { sql, db } from '../db/vercel-mock';
+import { pool as db, pool } from '@/lib/db/pool';
 
 // 1. Strict Event Enum
 export type SystemEventType = 
@@ -27,7 +27,7 @@ export interface EmitEventDTO {
     event_type: SystemEventType;
     entity_type: EntityType;
     entity_id: string;
-    actor_user_id: string | null; // Nullable if system gen
+    user_id: string | null; // Nullable if system gen
     payload?: any;
 }
 
@@ -36,11 +36,11 @@ export interface EmitEventDTO {
  */
 export async function emitSystemEvent(dto: EmitEventDTO, clientTx?: any) {
     const query = `
-        INSERT INTO system_events (event_type, entity_type, entity_id, actor_user_id, payload)
+        INSERT INTO system_events (event_type, entity_type, entity_id, user_id, payload)
         VALUES ($1, $2, $3, $4, $5)
         RETURNING *
     `;
-    const vals = [dto.event_type, dto.entity_type, dto.entity_id, dto.actor_user_id, dto.payload ? JSON.stringify(dto.payload) : null];
+    const vals = [dto.event_type, dto.entity_type, dto.entity_id, dto.user_id, dto.payload ? JSON.stringify(dto.payload) : null];
     
     // Support running inside an existing transaction, or standalone
     let resultRow;
@@ -72,12 +72,12 @@ export async function emitSystemEvent(dto: EmitEventDTO, clientTx?: any) {
  * Fetch timeline for a specific entity.
  */
 export async function getEntityTimeline(entity_type: EntityType, entity_id: string) {
-    const { rows } = await sql`
+    const { rows } = await pool.query(`
         SELECT e.*, u.first_name as actor_first_name, u.last_name as actor_last_name, u.role as actor_role
         FROM system_events e
-        LEFT JOIN users u ON e.actor_user_id = u.id
-        WHERE e.entity_type = ${entity_type} AND e.entity_id = ${entity_id}
+        LEFT JOIN users u ON e.user_id = u.id
+        WHERE e.entity_type = $1 AND e.entity_id = $2
         ORDER BY e.created_at DESC
-    `;
+    `, [entity_type, entity_id]);
     return rows;
 }

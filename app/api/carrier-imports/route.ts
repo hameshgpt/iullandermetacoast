@@ -6,6 +6,9 @@ import { createCarrierImportSchema, carrierImportListQuerySchema } from '@/lib/v
 import { createCarrierImportService, listCarrierImportsService } from '@/lib/services/carrier-imports.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: NextRequest) {
     try {
         const user = await requireUser();

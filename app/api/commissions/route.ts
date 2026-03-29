@@ -5,6 +5,9 @@ import { commissionListQuerySchema } from '@/lib/validators/commissions';
 import { listCommissionsService } from '@/lib/services/commissions.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 // Commissions completely lack a POST creation endpoint natively. 
 // Standard rules explicitly determine commissions map directly back from Policy creations.
 export async function GET(req: NextRequest) {

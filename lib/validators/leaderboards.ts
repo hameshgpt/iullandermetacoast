@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { dateRangeQuerySchema } from './shared';
 
-export const LEADERBOARD_MODES = ['written', 'placed', 'paidCommission', 'all'] as const;
+export const LEADERBOARD_MODES = ['written', 'placed', 'paidCommission', 'commission', 'override', 'all'] as const;
 
 export const leaderboardQuerySchema = dateRangeQuerySchema.extend({
   mode: z.enum(LEADERBOARD_MODES).default('written'),
@@ -25,6 +25,8 @@ export type LeaderboardRankDto = {
   total_written_premium: number;
   total_placed_premium: number;
   total_paid_commission: number;
+  total_commission: number;
+  total_override: number;
   deal_count: number;
 };
 

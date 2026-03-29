@@ -6,6 +6,9 @@ import { updateLeadSchema } from '@/lib/validators/leads';
 import { getLeadService } from '@/lib/services/leads.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 // Note: Complete implementation expects an updateLeadService binding.
 
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {

@@ -4,6 +4,9 @@ import { pool } from '@/lib/db/pool';
 import { createScheduleSchema, updateScheduleSchema } from '@/lib/validators/compensation-admin';
 import { writeAuditLog } from '@/lib/audit/write-audit-log';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: Request) {
     let user;
     try { user = await requireUser(); } catch(e) { return NextResponse.json({ error: 'Unauthorized' }, { status: 401 }); }

@@ -8,6 +8,9 @@ import { getCommissionById } from '@/lib/repositories/commissions.repo';
 import { withDbSessionContext } from '@/lib/db/with-db-session';
 import { ApiSuccess, ApiError, AppErrorCodes, ApiErrorResponse } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
     try {
         const user = await requireUser();

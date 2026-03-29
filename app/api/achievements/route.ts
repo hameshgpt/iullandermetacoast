@@ -3,6 +3,9 @@ import { requireUser } from '@/lib/auth/require-user';
 import { fetchPendingPersonalCelebrations, markCelebrationsViewed } from '@/lib/services/achievements.service';
 import { ApiErrorResponse, AppErrorCodes, ApiSuccess, ApiError } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 // Get currently unviewed personal celebrations for the active user
 export async function GET(req: NextRequest) {
     try {

@@ -3,6 +3,9 @@ import { requireUser } from '@/lib/auth/require-user';
 import { getPerformanceDashboardData } from '@/lib/services/performance.service';
 import { ApiErrorResponse, ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: NextRequest) {
     try {
         const user = await requireUser();

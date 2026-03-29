@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { sql } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
 // Explicitly mark this route as dynamic native resolving
@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
     try {
-        const { rows } = await sql`SELECT id, name, agency_commission_rate, advanceable_months, default_agent_commission_rate FROM carriers WHERE is_active = true ORDER BY name ASC`;
+        const { rows } = await pool.query(`SELECT id, name, agency_commission_rate, advanceable_months, default_agent_commission_rate FROM carriers WHERE is_active = true ORDER BY name ASC`);
         return NextResponse.json<ApiSuccess<typeof rows>>({
             ok: true,
             data: rows

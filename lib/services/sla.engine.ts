@@ -43,7 +43,7 @@ export function calculateSlaCondition(
     return { status: 'HEALTHY', escalation: 'NONE', hoursInStage };
 }
 
-import { db } from '../db/vercel-mock';
+import { pool as db } from '../db/pool';
 
 /**
  * Runs a full DB sweep for strict CRON evaluation.
@@ -84,7 +84,7 @@ export async function runGlobalSlaSweep() {
                      event_type: 'SLA_BREACHED',
                      entity_type: 'RECRUITING_CANDIDATE',
                      entity_id: record.id,
-                     actor_user_id: null,
+                     user_id: null,
                      payload: { from_status: record.sla_status, to_status: evaluation.status, escalation: evaluation.escalation, hours: evaluation.hoursInStage }
                  }, client);
                  

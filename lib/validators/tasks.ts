@@ -1,48 +1,66 @@
 import { z } from 'zod';
-import { paginationQuerySchema, dateRangeQuerySchema } from './shared';
 
-export const createTaskSchema = z.object({
-  assigned_to_user_id: z.string().uuid(),
-  related_entity_type: z.enum(['LEAD', 'CLIENT', 'APPLICATION', 'POLICY']).optional(),
-  related_entity_id: z.string().uuid().optional(),
-  priority: z.enum(['LOW', 'MEDIUM', 'HIGH', 'URGENT']).default('MEDIUM'),
-  description: z.string().min(1, 'Task description required'),
-  due_date: z.string().datetime().optional()
+export const TaskTypeEnum = z.enum(['COMP_REVIEW', 'PACING_INTERVENTION', 'MARGIN_REVIEW', 'MANUAL_FOLLOWUP']);
+export const TaskStatusEnum = z.enum(['OPEN', 'IN_PROGRESS', 'DONE']);
+export const TaskPriorityEnum = z.enum(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']);
+
+export const CreateTaskSchema = z.object({
+    task_type: TaskTypeEnum,
+    linked_entity_type: z.string().optional(),
+    linked_entity_id: z.string().optional(),
+    title: z.string().min(1, 'Title mapping strictly required'),
+    description: z.string().optional(),
+    priority: TaskPriorityEnum.default('MEDIUM'),
+    assigned_to_user_id: z.string().uuid().optional().nullable()
 });
 
-export const updateTaskSchema = createTaskSchema.partial().extend({
-  status: z.enum(['OPEN', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED']).optional()
+export const taskListQuerySchema = z.object({
+    page: z.coerce.number().min(1).default(1),
+    pageSize: z.coerce.number().min(1).max(100).default(50),
+    assigned_to_user_id: z.string().uuid().optional(),
+    status: TaskStatusEnum.optional()
+});
+
+export const UpdateTaskStatusSchema = z.object({
+    status: TaskStatusEnum
+});
+
+export const updateTaskSchema = z.object({
+    title: z.string().min(1, 'Title mapping strictly required').optional(),
+    description: z.string().optional(),
+    priority: TaskPriorityEnum.optional(),
+    status: TaskStatusEnum.optional()
 });
 
 export const completeTaskSchema = z.object({
-  completion_notes: z.string().optional()
+    resolution_notes: z.string().optional()
 });
 
-export const taskListQuerySchema = paginationQuerySchema.merge(dateRangeQuerySchema).extend({
-  status: z.string().optional(),
-  assignedToUserId: z.string().uuid().optional(),
-  relatedEntityType: z.string().optional(),
-  relatedEntityId: z.string().uuid().optional()
+
+export const AssignTaskSchema = z.object({
+    assigned_to_user_id: z.string().uuid().nullable()
 });
 
-export type CreateTaskInput = z.infer<typeof createTaskSchema>;
-export type UpdateTaskInput = z.infer<typeof updateTaskSchema>;
-export type CompleteTaskInput = z.infer<typeof completeTaskSchema>;
-export type TaskListFilters = z.infer<typeof taskListQuerySchema>;
+export type CreateTaskInput = z.infer<typeof CreateTaskSchema>;
+export type UpdateTaskStatusInput = z.infer<typeof UpdateTaskStatusSchema>;
+export type AssignTaskInput = z.infer<typeof AssignTaskSchema>;
 
-export type TaskDto = {
-  id: string;
-  assigned_to_user_id: string;
-  related_entity_type: string | null;
-  related_entity_id: string | null;
-  status: string;
-  priority: string;
-  description: string;
-  due_date: string | null;
-  created_by_system: boolean;
-  task_origin: string | null;
-  completed_at: string | null;
-  completion_notes: string | null;
-  created_at: string;
-  updated_at: string;
-};
+export interface TaskDto {
+    id: string;
+    task_type: z.infer<typeof TaskTypeEnum>;
+    linked_entity_type: string | null;
+    linked_entity_id: string | null;
+    title: string;
+    description: string | null;
+    priority: z.infer<typeof TaskPriorityEnum>;
+    status: z.infer<typeof TaskStatusEnum>;
+    metadata: any;
+    assigned_to_user_id: string | null;
+    created_by_user_id: string;
+    assigned_user_name?: string;
+    creator_user_name?: string;
+    due_at: string | null;
+    completed_at: string | null;
+    created_at: string;
+    updated_at: string;
+}

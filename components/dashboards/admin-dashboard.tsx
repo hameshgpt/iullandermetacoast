@@ -40,39 +40,83 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
     return (
         <div className="space-y-10 fade-in pb-12" data-testid="admin-command-center">
             
+            {/* ═══════════════ 0. ACTIVE ALERTS ═══════════════ */}
+            {admin?.alerts !== undefined && (
+                <section className="mb-8">
+                    <SectionHeading icon={AlertCircle} title="Active Alerts" testId="admin-alerts-heading" />
+                    {admin.alerts.length === 0 ? (
+                        <div className="bg-brand-navy/5 border border-slate-200 rounded-xl p-5 text-center shadow-sm">
+                            <ShieldCheck className="w-8 h-8 text-emerald-500 mx-auto mb-2" />
+                            <h4 className="text-brand-navy font-bold text-sm uppercase tracking-wider">System Nominal</h4>
+                            <p className="text-slate-500 text-xs mt-1">All pipelines operational. No active anomalies.</p>
+                        </div>
+                    ) : (
+                        <div className="flex flex-col gap-2">
+                            {admin.alerts.map((alert: any, idx: number) => {
+                                const isCritical = alert.type === 'CRITICAL';
+                                return (
+                                    <Link key={idx} href={alert.link_target} className="block group">
+                                        <div className={`p-4 rounded-xl border flex items-center justify-between shadow-sm transition-all group-hover:shadow-md ${isCritical ? 'bg-rose-50 border-rose-200 group-hover:bg-rose-100' : 'bg-amber-50 border-amber-200 group-hover:bg-amber-100'}`}>
+                                            <div className="flex items-center gap-3">
+                                                <div className={`p-2 rounded-lg ${isCritical ? 'bg-rose-100/50' : 'bg-amber-100/50'}`}>
+                                                    <AlertCircle className={`w-5 h-5 ${isCritical ? 'text-rose-600' : 'text-amber-600'}`} />
+                                                </div>
+                                                <div>
+                                                    <p className={`text-xs font-bold uppercase tracking-wider mb-0.5 ${isCritical ? 'text-rose-700' : 'text-amber-700'}`}>{alert.type}</p>
+                                                    <p className="text-brand-navy font-semibold text-sm">{alert.message}</p>
+                                                </div>
+                                            </div>
+                                            <div className="text-slate-400 group-hover:text-brand-navy transition-colors">
+                                                <Target className="w-5 h-5" />
+                                            </div>
+                                        </div>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    )}
+                </section>
+            )}
+
             {/* ═══════════════ A. PRODUCTION ═══════════════ */}
             <section>
                 <SectionHeading icon={Globe2} title="Your Production" testId="admin-production-heading" />
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                     <StatCard 
-                        title="Written Premium" 
+                        title="Written Premium (Pipeline)" 
                         value={`$${(kpis.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<FileSignature />} 
                         accentColor="secondary"
                     />
                     <StatCard 
-                        title="Agency Gross (Calculated)" 
-                        value={`$${(kpis.total_agency_gross || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                        title="Calculated Agent Comm." 
+                        value={`$${(kpis.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                        icon={<Users />} 
+                        accentColor="secondary"
+                    />
+                    <StatCard 
+                        title="Paid Agent Comm. (Settled)" 
+                        value={`$${(kpis.paid_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                        icon={<ShieldCheck />} 
+                        accentColor="neutral"
+                    />
+                    <StatCard 
+                        title="Calculated Agency Gross" 
+                        value={`$${(kpis.total_agency_gross_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<Globe2 />} 
                         accentColor="primary"
                     />
                     <StatCard 
-                        title="Total Agent Commissions" 
-                        value={`$${(kpis.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
-                        icon={<FileSignature />} 
-                        accentColor="secondary"
-                    />
-                    <StatCard 
-                        title="Net Agency Override" 
+                        title="Calculated Net Override" 
                         value={`$${(kpis.total_agency_override || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<Banknote />} 
                         accentColor="success"
                     />
                     <StatCard 
-                        title="Paid This Month (Settled)" 
-                        value={`$${(kpis.paid_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
-                        icon={<ShieldCheck />} 
-                        accentColor="neutral"
+                        title="Calculated Profit Margin %" 
+                        value={`${kpis.profit_margin_pct?.toFixed(1) || '0.0'}%`} 
+                        icon={<TrendingUp />} 
+                        accentColor="success"
                     />
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
@@ -105,7 +149,159 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                         <Banknote className="w-8 h-8 text-emerald-50" />
                     </div>
                 </div>
+                {admin?.top_profit_drivers && admin.top_profit_drivers.length > 0 && (
+                    <div className="mt-8">
+                        <SectionHeading icon={TrendingUp} title="Top Profit Drivers" testId="admin-profit-drivers-heading" />
+                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-sm text-left align-middle text-slate-600">
+                                    <thead className="text-xs text-slate-500 uppercase text-left bg-slate-50 border-b border-slate-200">
+                                        <tr>
+                                            <th className="px-6 py-3 font-semibold">Agent Name</th>
+                                            <th className="px-6 py-3 font-semibold text-right">Total Premium</th>
+                                            <th className="px-6 py-3 font-semibold text-right">Agent Commission</th>
+                                            <th className="px-6 py-3 font-semibold text-right text-emerald-700">Net Override</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-slate-100 font-mono text-xs">
+                                        {admin.top_profit_drivers.map((driver) => (
+                                            <tr key={driver.agent_id} className="hover:bg-slate-50 transition-colors">
+                                                <td className="px-6 py-4 font-semibold text-brand-navy font-sans text-sm">{driver.agent_name}</td>
+                                                <td className="px-6 py-4 text-right">${driver.total_premium.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                                                <td className="px-6 py-4 text-right">${driver.agent_commission.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                                                <td className="px-6 py-4 text-right font-bold text-emerald-700">${driver.net_override.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                )}
             </section>
+
+            {/* ═══════════════ A.5. ANOMALIES & CONTROL ═══════════════ */}
+            {admin?.anomaly_metrics && (
+                <section>
+                    <SectionHeading icon={AlertCircle} title="Anomaly & Control Operations" testId="admin-anomalies-heading" />
+                    
+                    {/* 1. Queue Health KPIs */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+                        <div className="bg-white rounded-xl shadow-sm border border-rose-200 p-4">
+                            <p className="text-xs font-bold text-rose-600 uppercase tracking-wider mb-1">Active Needs Review</p>
+                            <p className="text-2xl font-extrabold text-slate-900">{admin.anomaly_metrics.queue_health.active_needs_review.toLocaleString()}</p>
+                        </div>
+                        <div className="bg-white rounded-xl shadow-sm border border-emerald-200 p-4">
+                            <p className="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1">Resolved (7 Days)</p>
+                            <p className="text-2xl font-extrabold text-slate-900">{admin.anomaly_metrics.queue_health.resolved_last_7_days.toLocaleString()}</p>
+                        </div>
+                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Oldest Pending</p>
+                            <p className="text-sm font-bold text-slate-900 mt-2">
+                                {admin.anomaly_metrics.queue_health.oldest_pending_date 
+                                    ? new Date(admin.anomaly_metrics.queue_health.oldest_pending_date).toLocaleDateString() 
+                                    : 'None'}
+                            </p>
+                        </div>
+                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Avg Resolution Time</p>
+                            <p className="text-2xl font-extrabold text-slate-900">
+                                {admin.anomaly_metrics.queue_health.avg_resolution_hours !== null 
+                                    ? `${admin.anomaly_metrics.queue_health.avg_resolution_hours.toFixed(1)} hrs` 
+                                    : 'N/A'}
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* 2. Breakdown and Margin Anomalies */}
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
+                        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200">
+                            <div className="px-5 py-4 border-b border-slate-100 bg-slate-50 rounded-t-xl">
+                                <h4 className="text-xs font-bold text-slate-600 uppercase tracking-wider">Failure Breakdown</h4>
+                            </div>
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-sm text-left align-middle text-slate-600">
+                                    <thead className="text-[10px] text-slate-400 uppercase bg-white border-b border-slate-100">
+                                        <tr>
+                                            <th className="px-5 py-3">Reason</th>
+                                            <th className="px-5 py-3">Carrier</th>
+                                            <th className="px-5 py-3">CRM Product</th>
+                                            <th className="px-5 py-3 text-right">Count</th>
+                                            <th className="px-5 py-3 text-right">%</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-slate-50">
+                                        {admin.anomaly_metrics.failure_breakdown.map((row: any, i: number) => (
+                                            <tr key={i} className="hover:bg-slate-50 transition-colors">
+                                                <td className="px-5 py-3 font-mono text-[10px] text-rose-600 font-bold">{row.reason}</td>
+                                                <td className="px-5 py-3 font-semibold text-slate-700">{row.carrier_name}</td>
+                                                <td className="px-5 py-3 font-mono text-[10px]">{row.crm_product_type}</td>
+                                                <td className="px-5 py-3 text-right font-bold">{row.count}</td>
+                                                <td className="px-5 py-3 text-right text-slate-400">{row.pct.toFixed(1)}%</td>
+                                            </tr>
+                                        ))}
+                                        {admin.anomaly_metrics.failure_breakdown.length === 0 && (
+                                            <tr><td colSpan={5} className="px-5 py-6 text-center text-slate-400 italic">No failures detected.</td></tr>
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                             <h4 className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-4">Margin Anomalies</h4>
+                             <div className="space-y-3">
+                                <div className="flex justify-between items-center p-3 rounded bg-amber-50/50 border border-amber-100">
+                                    <span className="text-xs font-semibold text-slate-700">Zero Gross Comm.</span>
+                                    <span className="font-mono font-bold text-amber-700">{admin.anomaly_metrics.margin_anomalies.zero_gross}</span>
+                                </div>
+                                <div className="flex justify-between items-center p-3 rounded bg-amber-50/50 border border-amber-100">
+                                    <span className="text-xs font-semibold text-slate-700">Zero Agent Comm.</span>
+                                    <span className="font-mono font-bold text-amber-700">{admin.anomaly_metrics.margin_anomalies.zero_agent_comm}</span>
+                                </div>
+                                <div className="flex justify-between items-center p-3 rounded bg-rose-50 border border-rose-100">
+                                    <span className="text-xs font-semibold text-slate-700">Negative Net Spread</span>
+                                    <span className="font-mono font-bold text-rose-700">{admin.anomaly_metrics.margin_anomalies.negative_spread}</span>
+                                </div>
+                             </div>
+                        </div>
+                    </div>
+
+                    {/* 3. Recent Resolutions */}
+                    <div className="bg-white rounded-xl shadow-sm border border-slate-200 mb-8">
+                         <div className="px-5 py-4 border-b border-slate-100 bg-slate-50 rounded-t-xl">
+                             <h4 className="text-xs font-bold text-slate-600 uppercase tracking-wider">Recent Resolutions</h4>
+                         </div>
+                         <div className="overflow-x-auto">
+                             <table className="w-full text-sm text-left align-middle text-slate-600">
+                                 <thead className="text-[10px] text-slate-400 uppercase bg-white border-b border-slate-100">
+                                     <tr>
+                                         <th className="px-5 py-3">Resolved By</th>
+                                         <th className="px-5 py-3">Resolved At</th>
+                                         <th className="px-5 py-3">Previous Reason</th>
+                                         <th className="px-5 py-3">Carrier</th>
+                                         <th className="px-5 py-3">Agent</th>
+                                     </tr>
+                                 </thead>
+                                 <tbody className="divide-y divide-slate-50">
+                                     {admin.anomaly_metrics.recent_resolutions.map((res: any, i: number) => (
+                                         <tr key={i} className="hover:bg-slate-50 transition-colors">
+                                             <td className="px-5 py-3 font-semibold text-brand-navy">{res.resolved_by}</td>
+                                             <td className="px-5 py-3 font-mono text-[10px] text-slate-500">{new Date(res.resolved_at).toLocaleString()}</td>
+                                             <td className="px-5 py-3 font-mono text-[10px] text-rose-600">{res.previous_reason}</td>
+                                             <td className="px-5 py-3 font-semibold">{res.carrier_name}</td>
+                                             <td className="px-5 py-3">{res.agent_name}</td>
+                                         </tr>
+                                     ))}
+                                     {admin.anomaly_metrics.recent_resolutions.length === 0 && (
+                                         <tr><td colSpan={5} className="px-5 py-6 text-center text-slate-400 italic">No recent resolutions.</td></tr>
+                                     )}
+                                 </tbody>
+                             </table>
+                         </div>
+                    </div>
+                </section>
+            )}
 
             {/* ═══════════════ B. ROSTER / PEOPLE ═══════════════ */}
             {admin?.roster && (

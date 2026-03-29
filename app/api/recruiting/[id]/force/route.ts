@@ -1,7 +1,10 @@
 import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
-import { sql } from '@/lib/db/vercel-mock';
+import { pool } from '@/lib/db/pool';
 import { emitSystemEvent } from '@/lib/services/event.service';
+
+export const dynamic = 'force-dynamic';
+
 
 export async function POST(request: Request, { params }: { params: { id: string } }) {
     try {
@@ -44,8 +47,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
         `;
         bindings.push(params.id);
         
-        const rawPool = (sql as any).pool || sql;
-        const result = await rawPool.query(queryStr, bindings);
+        const result = await pool.query(queryStr, bindings);
 
         if (result.rowCount === 0) return NextResponse.json({ error: 'Candidate not found' }, { status: 404 });
 
@@ -53,7 +55,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
             event_type: 'ADMIN_OVERRIDE',
             entity_type: 'RECRUITING_CANDIDATE',
             entity_id: params.id,
-            actor_user_id: user.id,
+            user_id: user.id,
             payload: { override_type: queryType, details: dto.payload }
         });
 

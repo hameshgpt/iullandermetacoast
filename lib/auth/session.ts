@@ -1,19 +1,24 @@
 import { jwtVerify, SignJWT } from 'jose';
 import { cookies } from 'next/headers';
 
-const secretKey = process.env.JWT_SECRET || 'mcf-fallback-secure-secret-key-prod-0123';
-const key = new TextEncoder().encode(secretKey);
+function getSecretKey(): Uint8Array {
+    const isProduction = process.env.NODE_ENV === 'production';
+    const fallbackSecret = !isProduction ? 'mcf-fallback-secure-secret-key-prod-0123' : undefined;
+    const secretKey = process.env.JWT_SECRET || fallbackSecret;
+    if (!secretKey) throw new Error('JWT_SECRET must be defined in the production environment.');
+    return new TextEncoder().encode(secretKey);
+}
 
 export async function encrypt(payload: any) {
   return await new SignJWT(payload)
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('1d') // Strict expiration strategy
-    .sign(key);
+    .sign(getSecretKey());
 }
 
 export async function decrypt(input: string): Promise<any> {
-    const { payload } = await jwtVerify(input, key, { algorithms: ['HS256'] });
+    const { payload } = await jwtVerify(input, getSecretKey(), { algorithms: ['HS256'] });
     return payload;
 }
 

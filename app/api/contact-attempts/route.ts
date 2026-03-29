@@ -6,6 +6,9 @@ import { createContactAttemptSchema, contactAttemptListQuerySchema } from '@/lib
 import { createContactAttemptService, listContactAttemptsService } from '@/lib/services/contact-attempts.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function GET(req: NextRequest) {
     try {
         const user = await requireUser();

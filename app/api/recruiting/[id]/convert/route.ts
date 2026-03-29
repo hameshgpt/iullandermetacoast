@@ -3,6 +3,9 @@ import { requireUser } from '@/lib/auth/require-user';
 import { convertCandidateToAgent } from '@/lib/services/recruiting.service';
 import { convertToAgentSchema } from '@/lib/validators/recruiting';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
     try {
         const user = await requireUser();

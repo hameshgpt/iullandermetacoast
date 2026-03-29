@@ -5,6 +5,9 @@ import { createApplicationSchema, applicationListFiltersSchema } from '@/lib/val
 import { createApplicationService, listApplicationsService } from '@/lib/services/applications.service';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
 
+export const dynamic = 'force-dynamic';
+
+
 export async function POST(req: NextRequest) {
     try {
         const user = await requireUser();

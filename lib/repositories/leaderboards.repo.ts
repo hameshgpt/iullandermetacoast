@@ -1,5 +1,6 @@
 import { PoolClient } from 'pg';
 import { RawAgentMetricDto, LeaderboardQueryFilters } from '../validators/leaderboards';
+import { buildEligibleAgentClause } from './common.sql';
 
 // Shared internal helper building half-open date constraints natively mirroring standard conventions: [start, end)
 function buildDateClause(prefix: string, filters: LeaderboardQueryFilters): { clause: string, values: any[] } {
@@ -44,8 +45,31 @@ export async function fetchPaidMetrics(client: PoolClient, filters: LeaderboardQ
     const { rows } = await client.query(`
         SELECT agent_id, SUM(paid_commission) AS metric_value, COUNT(DISTINCT policy_id) AS deal_count
         FROM policy_commissions
-        WHERE status = 'PAID' ${clause}
+        WHERE commission_status = 'PAID' ${clause}
         GROUP BY agent_id;
+    `, values);
+    return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));
+}
+
+// 4. Financial Analytics (Phase 3 Engine)
+// Rule: Calculated margins based strictly on the business date cascade hierarchy
+export async function fetchFinancialLeaderboardMetrics(client: PoolClient, filters: LeaderboardQueryFilters, metricType: 'commission' | 'override'): Promise<RawAgentMetricDto[]> {
+    const businessDateColumn = `COALESCE(p.effective_date, a.submission_date, pc.created_at)`;
+    const { clause, values } = buildDateClause(businessDateColumn, filters);
+    
+    const metricColumn = metricType === 'commission' ? 'pc.agent_commission_amount' : 'pc.agency_net_override_spread';
+
+    const { rows } = await client.query(`
+        SELECT 
+            u.id as agent_id, 
+            COALESCE(SUM(${metricColumn}), 0) AS metric_value, 
+            COUNT(DISTINCT pc.policy_id) AS deal_count
+        FROM policy_commissions pc
+        JOIN policies p ON pc.policy_id = p.id
+        JOIN applications a ON p.application_id = a.id
+        JOIN users u ON a.agent_id = u.id
+        WHERE pc.comp_status = 'CALCULATED' AND ${buildEligibleAgentClause('a')} ${clause}
+        GROUP BY u.id;
     `, values);
     return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));
 }
@@ -101,7 +125,7 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
         JOIN users u ON u.id = a.agent_id
         LEFT JOIN policies p ON p.application_id = a.id
         LEFT JOIN policy_commissions pc ON pc.policy_id = p.id
-        WHERE a.is_eligible_for_ranking = true AND a.status != 'CANCELLED'
+        WHERE ${buildEligibleAgentClause('a')}
         ${dateClause}
         GROUP BY u.id
         ORDER BY total_premium DESC;

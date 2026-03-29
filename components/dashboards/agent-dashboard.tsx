@@ -75,7 +75,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                             description={`${(kpis.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })} Placed In-Force`}
                         />
                         <StatCard 
-                            title="Calculated Commission" 
+                            title="Projected Earnings" 
                             value={`$${(kpis.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                             icon={<FileSignature />} 
                             accentColor="success"
@@ -96,7 +96,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                             icon={<Trophy />} 
                             accentColor="neutral"
                             size="large"
-                            description={gapToNext || 'System Wide Leaderboard'}
+                            description={gapToNext || 'Live Written Leaderboard'}
                         />
                     </div>
 
@@ -175,39 +175,40 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                             ))}
                         </div>
                     </div>
-                    {/* THIRD SECTION: PRESSURE MATRIX */}
-                    <div className="bg-brand-navy rounded-xl p-6 text-white shadow relative overflow-hidden flex flex-col justify-center mt-6">
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500 rounded-full blur-3xl opacity-20 -mr-20 -mt-20 pointer-events-none"></div>
-                        <h3 className="text-xs font-extrabold text-indigo-300 uppercase tracking-widest mb-6 z-10 w-full relative">Your Position This Week</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 z-10 relative">
-                           <div>
-                               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Rank</p>
-                               <p className="text-4xl font-extrabold text-white">{myRankString}</p>
-                           </div>
-                           <div>
-                               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Gap to Next ({(myRankIdx > 0 && rankings[myRankIdx - 1]) ? '#' + myRankIdx : 'N/A'})</p>
-                               <p className="text-3xl font-bold text-rose-400">{gapToNextNum}</p>
-                           </div>
-                           <div>
-                               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Gap to #1 (System Leader)</p>
-                               <p className="text-3xl font-bold text-amber-500">{gapToLeader}</p>
-                           </div>
-                           <div>
-                               <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Best Rank Month</p>
-                               <p className="text-2xl font-bold text-indigo-300 mt-2">N/A</p>
-                           </div>
-                        </div>
-                    </div>
-
-                    {/* FOURTH SECTION: RECENT WINS FEED */}
-                    <div className="mt-8">
-                       <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest pl-1 mb-3">Recent Wins</h3>
-                       <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                            <RecentWinsFeed />
-                       </div>
-                    </div>
                 </div>
             )}
+            
+            {/* THIRD SECTION: PRESSURE MATRIX */}
+            <div className="bg-brand-navy rounded-xl p-6 text-white shadow relative overflow-hidden flex flex-col justify-center mt-6">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500 rounded-full blur-3xl opacity-20 -mr-20 -mt-20 pointer-events-none"></div>
+                <h3 className="text-xs font-extrabold text-indigo-300 uppercase tracking-widest mb-6 z-10 w-full relative">Your Live Written Leaderboard Position</h3>
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6 z-10 relative">
+                   <div>
+                       <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Rank</p>
+                       <p className="text-4xl font-extrabold text-white">{myRankString}</p>
+                   </div>
+                   <div>
+                       <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Gap to Next ({(myRankIdx > 0 && rankings[myRankIdx - 1]) ? '#' + myRankIdx : 'N/A'})</p>
+                       <p className="text-3xl font-bold text-rose-400">{gapToNextNum}</p>
+                   </div>
+                   <div>
+                       <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Gap to #1 (System Leader)</p>
+                       <p className="text-3xl font-bold text-amber-500">{gapToLeader}</p>
+                   </div>
+                   <div>
+                       <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Best Rank Month</p>
+                       <p className="text-2xl font-bold text-indigo-300 mt-2">N/A</p>
+                   </div>
+                </div>
+            </div>
+
+            {/* FOURTH SECTION: RECENT WINS FEED */}
+            <div className="mt-8">
+               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest pl-1 mb-3">Recent Wins</h3>
+               <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <RecentWinsFeed />
+               </div>
+            </div>
         </div>
     );
 }
