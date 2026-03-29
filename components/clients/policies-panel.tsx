@@ -37,14 +37,23 @@ export function PoliciesPanel({ clientId }: { clientId: string }) {
 
             <div className="divide-y divide-slate-100 flex-1">
                 {policies.length === 0 ? (
-                    <div className="p-8 text-center flex flex-col items-center justify-center space-y-3">
-                        <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center">
-                            <FileText className="w-5 h-5 text-slate-400" />
+                    <div className="p-10 text-center flex flex-col items-center justify-center space-y-4 bg-slate-50/30">
+                        <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-slate-200 ring-1 ring-slate-100/50">
+                            <FileText className="w-6 h-6 text-slate-400" />
                         </div>
-                        <p className="text-sm text-slate-500">No placed policies found for this client.</p>
-                        <Link href={`/applications/new?clientId=${clientId}`} className="text-sm font-semibold text-blue-600 hover:text-blue-700">
-                            Start Application Workflow &rarr;
-                        </Link>
+                        <div>
+                            <h4 className="text-base font-bold text-slate-900 tracking-tight">No Policies Found</h4>
+                            <p className="text-sm text-slate-500 max-w-sm mx-auto mt-1">This client does not currently have any active or pending coverage attached to their profile.</p>
+                        </div>
+                        <div className="pt-2">
+                            <Link 
+                                href={`/applications/new?clientId=${clientId}`} 
+                                className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors transform duration-200"
+                            >
+                                <FileText className="mr-2 h-4 w-4" />
+                                Create Application
+                            </Link>
+                        </div>
                     </div>
                 ) : (
                     policies.map((pol: PolicyDto) => (
