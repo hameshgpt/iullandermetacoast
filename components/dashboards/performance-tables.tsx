@@ -3,6 +3,7 @@ import { usePerformanceMetrics } from '@/hooks/use-performance';
 import { useUser } from '@/hooks/use-user';
 import { LoadingSpinner } from '../ui/loading-spinner';
 import { ErrorState } from '../ui/error-state';
+import { TrendingUp, TrendingDown } from 'lucide-react';
 
 export function AgentPerformanceTable() {
     const { data: user } = useUser();
@@ -83,8 +84,8 @@ export function AgentPerformanceTable() {
     const rankings = data?.rankings || [];
 
     return (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-            <div className="px-6 py-5 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+        <div className="bg-white rounded-md shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] border border-slate-200 overflow-hidden">
+            <div className="px-6 py-5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
                 <h3 className="text-lg font-bold text-brand-navy">Live Agent Leaderboard</h3>
                 <select 
                     value={period}
@@ -98,38 +99,38 @@ export function AgentPerformanceTable() {
                 </select>
             </div>
             
-            <div className="bg-brand-navy text-white px-6 py-4 flex items-center justify-between shadow-inner">
+            <div className="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between">
                 {ctx && ctx.rank ? (
                     <div className="flex items-center gap-4">
-                        <span className="text-sm font-semibold tracking-wide">
-                            You are <span className="text-emerald-400 font-black px-1.5 bg-emerald-400/10 rounded">#{ctx.rank}</span> {periodMap[period]}
+                        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest flex items-center">
+                            Your Active Rank <span className="text-brand-navy font-black px-2 py-0.5 bg-slate-50 border border-slate-200 shadow-sm rounded ml-2 text-xs">#{ctx.rank}</span>
                         </span>
                         {ctx.gap_to_next > 0 && (
-                            <span className="text-xs font-bold text-amber-200 bg-amber-400/20 px-2.5 py-1 rounded shadow-sm">
-                                ${ctx.gap_to_next.toLocaleString()} behind #{ctx.rank - 1}
+                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                                <span className="text-amber-600 bg-amber-50 px-1 py-0.5 rounded border border-amber-100">+${ctx.gap_to_next.toLocaleString()}</span> to pass #{ctx.rank - 1}
                             </span>
                         )}
                         {ctx.rank === 1 && (
-                            <span className="text-xs font-bold text-yellow-300 bg-yellow-400/20 px-2.5 py-1 rounded shadow-sm border border-yellow-500/30">
-                                🏆 SYSTEM LEADER
+                            <span className="text-[10px] font-black text-brand-gold bg-brand-gold/10 px-2 py-0.5 rounded shadow-sm border border-brand-gold/20 uppercase tracking-widest">
+                                Institutional Leader
                             </span>
                         )}
                     </div>
                 ) : (
-                    <div className="text-sm font-semibold tracking-wide text-slate-300">
-                        No rank yet — close your first deal to enter.
+                    <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                        No rank active — waiting for telemetry
                     </div>
                 )}
             </div>
 
             <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-200">
-                    <thead className="bg-slate-50">
+                <table className="min-w-full text-sm text-left align-middle text-slate-700 border-collapse">
+                    <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                         <tr>
-                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Rank</th>
-                            <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Agent Name</th>
-                            <th className="px-6 py-3 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">Deals</th>
-                            <th className="px-6 py-3 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">Premium Written</th>
+                            <th className="px-6 py-4 text-left">Rank</th>
+                            <th className="px-6 py-4 text-left">Agent Name</th>
+                            <th className="px-6 py-4 text-right">Deals</th>
+                            <th className="px-6 py-4 text-right text-brand-navy">Premium Written</th>
                         </tr>
                     </thead>
                     <tbody className="bg-white divide-y divide-slate-200">
@@ -145,30 +146,30 @@ export function AgentPerformanceTable() {
                                 const isUp = !isNew && (diff as number) > 0;
                                 const isDown = !isNew && (diff as number) < 0;
                                 
-                                let highlightClass = isMe ? "bg-amber-50/40" : "";
-                                if (isNew) highlightClass = "bg-indigo-50/50";
-                                if (isUp) highlightClass = "bg-emerald-50/50";
-                                if (isDown) highlightClass = "bg-red-50/50";
+                                let highlightClass = isMe ? "bg-slate-50/80 shadow-inner" : "";
+                                if (isNew) highlightClass = "bg-brand-navy/5 border-l-2 border-brand-navy";
+                                if (isUp) highlightClass = "bg-emerald-50 border-l-2 border-emerald-500";
+                                if (isDown) highlightClass = "bg-rose-50 border-l-2 border-rose-500";
 
                                 return (
-                                <tr key={p.agent_id} className={`${highlightClass} transition-colors duration-500 group`}>
+                                <tr key={p.agent_id} className={`${highlightClass} hover:bg-slate-50/40 transition-colors duration-500 border-b border-slate-100 last:border-0`}>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-slate-800 relative">
-                                        {isMe && <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.5)]"></div>}
+                                        {isMe && <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-navy shadow-[0_0_8px_rgba(15,23,42,0.3)]"></div>}
                                         <span className="flex items-center">
                                             #{p.rank}
-                                            {isNew && <span className="ml-3 font-bold text-indigo-600 bg-indigo-100/80 px-2 py-0.5 rounded text-[10px] tracking-widest shadow-sm">Entered leaderboard</span>}
-                                            {isUp && <span className="ml-3 font-bold text-emerald-600 bg-emerald-100/80 px-1.5 py-0.5 rounded text-[11px] shadow-sm tracking-wider">↑ +{diff}</span>}
-                                            {isDown && <span className="ml-3 font-bold text-red-600 bg-red-100/80 px-1.5 py-0.5 rounded text-[11px] shadow-sm tracking-wider">↓ {diff as number}</span>}
+                                            {isNew && <span className="ml-3 font-bold text-brand-navy bg-brand-navy/5 border border-brand-navy/20 px-2 py-0.5 rounded text-[10px] tracking-widest shadow-sm uppercase">Active</span>}
+                                            {isUp && <span className="ml-3 font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded text-[10px] shadow-sm tracking-widest uppercase flex items-center"><TrendingUp className="w-3 h-3 mr-0.5"/> {diff}</span>}
+                                            {isDown && <span className="ml-3 font-bold text-rose-700 bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded text-[10px] shadow-sm tracking-widest uppercase flex items-center"><TrendingDown className="w-3 h-3 mr-0.5"/> {Math.abs(diff as number)}</span>}
                                         </span>
                                     </td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-brand-navy">
                                         {p.first_name} {p.last_name}
-                                        {isMe && <span className="ml-2 text-[9px] bg-brand-navy text-white px-2 py-[2px] rounded uppercase tracking-widest shadow-sm">You</span>}
+                                        {isMe && <span className="ml-2 text-[9px] bg-white border border-slate-300 text-slate-500 px-2 py-0.5 rounded shadow-sm uppercase tracking-widest">You</span>}
                                     </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-600 text-right">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-500 text-right">
                                         {p.deals_count}
                                     </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-emerald-700 text-right">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-black text-brand-navy border-l border-slate-50 text-right">
                                         ${p.total_premium.toLocaleString()}
                                     </td>
                                 </tr>

@@ -37,7 +37,19 @@ export default function RootLayout({
                 <Providers>
                     {children}
                 </Providers>
-                <Toaster position="top-right" />
+                <Toaster 
+                    position="bottom-right" 
+                    toastOptions={{
+                        className: '!bg-slate-900 !text-white !text-sm !font-bold !tracking-wide !shadow-xl !rounded-lg !px-4 !py-3 !border !border-slate-800',
+                        success: {
+                            iconTheme: { primary: '#10b981', secondary: '#0f172a' }
+                        },
+                        error: {
+                            className: '!bg-rose-50 !text-rose-800 !border-rose-200 !shadow-lg',
+                            iconTheme: { primary: '#e11d48', secondary: '#fff' }
+                        }
+                    }} 
+                />
                 <Analytics />
                 <SpeedInsights />
             </body>

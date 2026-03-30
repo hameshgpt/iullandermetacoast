@@ -52,12 +52,12 @@ export function NotesPanel({ entityType, entityId }: NotesPanelProps) {
     };
 
     if (isLoading) return <div className="p-4 border rounded-md"><LoadingSpinner /></div>;
-    if (isError) return <ErrorState message={error.message} />;
+    if (isError) return <ErrorState message={error.message} compact />;
 
     const notes = response?.data?.items || [];
 
     return (
-        <div className="bg-white border text-sm border-slate-200 rounded-lg overflow-hidden flex flex-col h-[600px] shadow-sm">
+        <div className="bg-white border text-sm border-slate-200 rounded-lg overflow-hidden flex flex-col max-h-[500px] shadow-sm">
             <div className="p-4 bg-slate-50 border-b border-slate-200 font-bold text-brand-navy flex items-center justify-between">
                 <span>Activity Timeline ({notes.length})</span>
             </div>

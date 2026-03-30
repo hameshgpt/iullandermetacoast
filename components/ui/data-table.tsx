@@ -33,11 +33,11 @@ export function DataTable<T extends { id?: string | number }>({
 
   if (isLoading) {
     return (
-      <div className="w-full border border-gray-200 rounded-md bg-white shadow-sm overflow-hidden">
-        <div className="bg-gray-50/75 border-b border-gray-200 h-12 w-full flex data-table-skeleton-header">
+      <div className="w-full border border-slate-200 rounded-md bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] overflow-hidden">
+        <div className="bg-slate-50 border-b border-slate-200 h-11 w-full flex data-table-skeleton-header">
            {columns.map((_, i) => <div key={i} className="flex-1 px-4 py-3"><div className="h-4 bg-slate-200 rounded w-1/3" /></div>)}
         </div>
-        <div className="divide-y divide-gray-100">
+        <div className="divide-y divide-slate-100">
           {[1, 2, 3].map((i) => (
             <div key={i} className="flex items-center w-full">
               {columns.map((_, cIdx) => (
@@ -57,10 +57,10 @@ export function DataTable<T extends { id?: string | number }>({
   }
 
   return (
-    <div className="w-full overflow-hidden border border-gray-200 rounded-md bg-white shadow-sm">
+    <div className="w-full overflow-hidden border border-slate-200 rounded-md bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.02)]">
       <div className="overflow-x-auto">
-        <table className="w-full text-sm text-left align-middle text-gray-700">
-          <thead className="bg-gray-50/75 border-b border-gray-200 text-gray-500 font-semibold uppercase tracking-wider text-xs">
+        <table className="w-full text-sm text-left align-middle text-slate-700">
+          <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-medium uppercase tracking-wider text-xs">
             <tr>
               {columns.map((col, idx) => (
                 <th key={idx} className={`px-4 py-3 h-12 align-middle font-semibold ${col.className || ''}`}>
@@ -69,7 +69,7 @@ export function DataTable<T extends { id?: string | number }>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-slate-100">
             {data.map((row, rIdx) => {
               const rowId = row.id ?? rIdx;
               return (

@@ -17,7 +17,7 @@ export function EntityHeader({ title, subtitle, badge, backHref, backLabel = 'Ba
             {backHref && (
                 <Link 
                     href={backHref}
-                    className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-blue-600 transition-colors"
+                    className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-brand-slate transition-colors"
                 >
                     <ArrowLeft className="mr-1.5 h-4 w-4" />
                     {backLabel}
@@ -26,10 +26,10 @@ export function EntityHeader({ title, subtitle, badge, backHref, backLabel = 'Ba
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div>
                     <div className="flex items-center gap-3">
-                        <h1 className="text-2xl font-bold tracking-tight text-slate-900" data-testid="entity-header-title">{title}</h1>
+                        <h1 className="text-2xl font-bold tracking-tight text-brand-navy" data-testid="entity-header-title">{title}</h1>
                         {badge && <div>{badge}</div>}
                     </div>
-                    {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+                    {subtitle && <p className="mt-1 text-sm font-medium text-slate-500">{subtitle}</p>}
                 </div>
                 {actions && (
                     <div className="flex items-center gap-3 self-start">

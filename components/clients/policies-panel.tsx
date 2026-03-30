@@ -17,7 +17,7 @@ export function PoliciesPanel({ clientId }: { clientId: string }) {
 
     if (isLoading) {
         return (
-            <div className="w-full bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col min-h-[200px] justify-center items-center">
+            <div className="w-full bg-white rounded-xl shadow-sm border border-slate-200 p-8 flex justify-center items-center">
                 <LoadingSpinner size="md" />
             </div>
         );
@@ -37,23 +37,20 @@ export function PoliciesPanel({ clientId }: { clientId: string }) {
 
             <div className="divide-y divide-slate-100 flex-1">
                 {policies.length === 0 ? (
-                    <div className="p-10 text-center flex flex-col items-center justify-center space-y-4 bg-slate-50/30">
-                        <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-slate-200 ring-1 ring-slate-100/50">
-                            <FileText className="w-6 h-6 text-slate-400" />
+                    <div className="p-4 bg-slate-50 flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                            <div className="h-8 w-8 rounded bg-white border border-slate-200 flex items-center justify-center shadow-sm">
+                                <FileText className="w-4 h-4 text-slate-400" />
+                            </div>
+                            <span className="text-sm font-semibold text-slate-600">No active policies found.</span>
                         </div>
-                        <div>
-                            <h4 className="text-base font-bold text-slate-900 tracking-tight">No Policies Found</h4>
-                            <p className="text-sm text-slate-500 max-w-sm mx-auto mt-1">This client does not currently have any active or pending coverage attached to their profile.</p>
-                        </div>
-                        <div className="pt-2">
-                            <Link 
-                                href={`/applications/new?clientId=${clientId}`} 
-                                className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors transform duration-200"
-                            >
-                                <FileText className="mr-2 h-4 w-4" />
-                                Create Application
-                            </Link>
-                        </div>
+                        <Link 
+                            href={`/applications/new?clientId=${clientId}`} 
+                            className="inline-flex items-center justify-center rounded-md bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-brand-navy shadow-sm hover:bg-slate-50 transition-colors"
+                        >
+                            <FileText className="mr-1.5 h-3 w-3" />
+                            Create Application
+                        </Link>
                     </div>
                 ) : (
                     policies.map((pol: PolicyDto) => (

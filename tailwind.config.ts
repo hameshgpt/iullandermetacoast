@@ -11,16 +11,16 @@ module.exports = {
             },
             colors: {
                 brand: {
-                    navy: '#060E1A',      /* Darker, deeper navy base */
-                    slate: '#122238',     /* Secondary navy for slightly lighter elements */
-                    blue: '#1A3359',      /* Accent navy background */
-                    accent: '#94A3B8',    /* Metallic Silver Accent (replaces bright blue) */
-                    light: '#F8FAFC',     /* Lightest silver-gray for backgrounds */
-                    muted: '#64748B',     /* Slate gray for muted text */
-                    border: '#CBD5E1',    /* Silver border */
+                    navy: '#0A111C',      /* Deep institutional navy */
+                    slate: '#162032',     /* Muted structural navy */
+                    blue: '#1A2942',      /* Accent navy background */
+                    accent: '#059669',    /* Restrained emerald green for accents */
+                    light: '#F8FAFC',     /* Clean white/light surface base */
+                    muted: '#64748B',     /* Professional muted text */
+                    border: '#E2E8F0',    /* Subtle structural border */
                 },
                 silver: {
-                    light: '#E2E8F0',     /* Highlight silver */
+                    light: '#F1F5F9',     /* Highlight silver */
                     DEFAULT: '#94A3B8',   /* Base metallic */
                     dark: '#475569',      /* Engraved shadow silver */
                 },

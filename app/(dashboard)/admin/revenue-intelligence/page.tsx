@@ -9,15 +9,15 @@ import { Banknote, TrendingUp, TrendingDown, Target, Building2, Package, Users }
 import { LoadingPulse } from '@/components/ui/loading-pulse';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
+import { PageHeader } from '@/components/ui/page-header';
 
 function SectionHeading({ icon: Icon, title }: { icon: any, title: string }) {
     return (
-        <div className="flex items-center gap-3 mb-5">
-            <div className="p-2 rounded-lg bg-brand-navy/5">
-                <Icon className="w-5 h-5 text-brand-navy" />
+        <div className="flex items-center justify-between mb-5 px-1">
+            <div className="flex items-center gap-2.5">
+                <Icon className="w-4 h-4 text-slate-400" />
+                <h3 className="text-[11px] font-black text-slate-800 tracking-widest uppercase">{title}</h3>
             </div>
-            <h3 className="text-lg font-extrabold text-brand-navy tracking-tight uppercase">{title}</h3>
-            <div className="flex-1 h-px bg-slate-200 ml-2" />
         </div>
     );
 }
@@ -48,35 +48,33 @@ export default function RevenueIntelligencePage() {
     const renderTrendIndicator = (delta: number, isPercent = false, inverse = false) => {
         const isPositive = delta > 0;
         const isNegative = delta < 0;
-        let colorClass = 'text-slate-400';
+        let colorClass = 'text-slate-500 bg-slate-100 border-slate-200';
         let Icon = Target;
         
         if (isPositive) {
-            colorClass = inverse ? 'text-rose-600' : 'text-emerald-600';
+            colorClass = inverse ? 'text-rose-700 bg-rose-50 border-rose-200' : 'text-emerald-700 bg-emerald-50 border-emerald-200';
             Icon = TrendingUp;
         } else if (isNegative) {
-            colorClass = inverse ? 'text-emerald-600' : 'text-rose-600';
+            colorClass = inverse ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-rose-700 bg-rose-50 border-rose-200';
             Icon = TrendingDown;
         }
 
         const valueStr = isPercent ? `${Math.abs(delta).toFixed(1)}%` : `$${Math.abs(delta).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 
         return (
-            <div className={`flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider ${colorClass}`}>
+            <div className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded border text-[10px] font-bold uppercase tracking-widest shadow-sm ${colorClass}`}>
                 <Icon className="w-3 h-3" />
-                <span>{isPositive ? '+' : isNegative ? '-' : ''}{valueStr} vs prior month</span>
+                <span>{isPositive ? '+' : isNegative ? '-' : ''}{valueStr} vs prior</span>
             </div>
         );
     };
 
     return (
-        <div className="py-6 max-w-7xl mx-auto space-y-10 fade-in" data-testid="revenue-intelligence-page">
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900 border-b-4 border-brand-navy inline-block pb-1">
-                    Revenue Intelligence
-                </h1>
-                <p className="text-sm text-slate-500 mt-2 font-medium">Business financial distribution, profitability tracking, and margin analysis.</p>
-            </div>
+        <div className="pt-6 pb-12 max-w-7xl mx-auto space-y-6 fade-in" data-testid="revenue-intelligence-page">
+            <PageHeader
+                title="Revenue Intelligence"
+                description="Business financial distribution, profitability tracking, and margin analysis."
+            />
 
             {/* KPIs & Trend Block */}
             <section>
@@ -133,29 +131,29 @@ export default function RevenueIntelligencePage() {
                 {/* Carrier Table */}
                 <section>
                     <SectionHeading icon={Building2} title="Carrier Margins" />
-                    <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div className="bg-white rounded-md shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] border border-slate-200 overflow-hidden">
                         <div className="overflow-x-auto">
-                            <table className="w-full text-sm text-left align-middle text-slate-600">
-                                <thead className="text-[10px] text-slate-400 uppercase bg-slate-50 border-b border-slate-100">
+                            <table className="w-full text-sm text-left align-middle text-slate-700">
+                                <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                                     <tr>
-                                        <th className="px-5 py-3">Carrier</th>
-                                        <th className="px-5 py-3 text-right">Written Premium</th>
-                                        <th className="px-5 py-3 text-right">Agency Gross</th>
-                                        <th className="px-5 py-3 text-right text-brand-navy">Net Override</th>
-                                        <th className="px-5 py-3 text-right text-emerald-600">Margin</th>
+                                        <th className="px-6 py-4">Carrier</th>
+                                        <th className="px-6 py-4 text-right">Written Premium</th>
+                                        <th className="px-6 py-4 text-right">Agency Gross</th>
+                                        <th className="px-6 py-4 text-right text-brand-navy">Net Override</th>
+                                        <th className="px-6 py-4 text-right text-emerald-600">Margin</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-50">
+                                <tbody className="divide-y divide-slate-100">
                                     {carriers.map((c: any) => (
-                                        <tr key={c.carrier_id} className="hover:bg-slate-50 transition-colors">
-                                            <td className="px-5 py-3 font-semibold text-slate-900">{c.carrier_name}</td>
-                                            <td className="px-5 py-3 text-right font-mono text-xs text-slate-500">$\{(c.premium || 0).toLocaleString()}</td>
-                                            <td className="px-5 py-3 text-right font-mono text-xs">${(c.agency_gross_commission || 0).toLocaleString()}</td>
-                                            <td className="px-5 py-3 text-right font-mono text-xs font-bold text-brand-navy">$\{(c.net_override || 0).toLocaleString()}</td>
-                                            <td className="px-5 py-3 text-right font-mono text-xs font-bold text-emerald-600">{(c.margin_pct || 0).toFixed(1)}%</td>
+                                        <tr key={c.carrier_id} className="hover:bg-slate-50/60 transition-colors border-b border-slate-100 last:border-0">
+                                            <td className="px-6 py-4 font-bold text-slate-900">{c.carrier_name}</td>
+                                            <td className="px-6 py-4 text-right font-mono text-xs font-semibold text-slate-500">${(c.premium || 0).toLocaleString()}</td>
+                                            <td className="px-6 py-4 text-right font-mono text-xs border-l border-slate-50 font-bold">${(c.agency_gross_commission || 0).toLocaleString()}</td>
+                                            <td className="px-6 py-4 text-right font-mono text-xs font-bold text-brand-navy bg-slate-50/50">${(c.net_override || 0).toLocaleString()}</td>
+                                            <td className="px-6 py-4 text-right font-mono text-[10px] font-black tracking-widest text-emerald-600 border-l border-slate-50 border-r border-slate-50">{(c.margin_pct || 0).toFixed(1)}%</td>
                                         </tr>
                                     ))}
-                                    {carriers.length === 0 && <tr><td colSpan={5} className="px-5 py-6"><EmptyState title="No Carriers" description="No active carrier data available for this range." /></td></tr>}
+                                    {carriers.length === 0 && <tr><td colSpan={5} className="px-6 py-8"><EmptyState title="No Carriers" description="No active carrier data available for this range." /></td></tr>}
                                 </tbody>
                             </table>
                         </div>
@@ -165,29 +163,29 @@ export default function RevenueIntelligencePage() {
                 {/* Products Table */}
                 <section>
                     <SectionHeading icon={Package} title="Product Margins" />
-                    <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div className="bg-white rounded-md shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] border border-slate-200 overflow-hidden">
                         <div className="overflow-x-auto">
-                            <table className="w-full text-sm text-left align-middle text-slate-600">
-                                <thead className="text-[10px] text-slate-400 uppercase bg-slate-50 border-b border-slate-100">
+                            <table className="w-full text-sm text-left align-middle text-slate-700">
+                                <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                                     <tr>
-                                        <th className="px-5 py-3">CRM Product</th>
-                                        <th className="px-5 py-3 text-right">Written Premium</th>
-                                        <th className="px-5 py-3 text-right">Agent Comm.</th>
-                                        <th className="px-5 py-3 text-right text-brand-navy">Net Override</th>
-                                        <th className="px-5 py-3 text-right text-emerald-600">Margin</th>
+                                        <th className="px-6 py-4">CRM Product</th>
+                                        <th className="px-6 py-4 text-right">Written Premium</th>
+                                        <th className="px-6 py-4 text-right">Agent Comm.</th>
+                                        <th className="px-6 py-4 text-right text-brand-navy">Net Override</th>
+                                        <th className="px-6 py-4 text-right text-emerald-600">Margin</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-50">
+                                <tbody className="divide-y divide-slate-100">
                                     {products.map((p: any) => (
-                                        <tr key={p.crm_product_type} className="hover:bg-slate-50 transition-colors">
-                                            <td className="px-5 py-3 font-mono text-xs font-bold text-slate-900">{p.crm_product_type}</td>
-                                            <td className="px-5 py-3 text-right font-mono text-xs text-slate-500">$\{(p.premium || 0).toLocaleString()}</td>
-                                            <td className="px-5 py-3 text-right font-mono text-xs">$\{(p.agent_commission || 0).toLocaleString()}</td>
-                                            <td className="px-5 py-3 text-right font-mono text-xs font-bold text-brand-navy">$\{(p.net_override || 0).toLocaleString()}</td>
-                                            <td className="px-5 py-3 text-right font-mono text-xs font-bold text-emerald-600">{(p.margin_pct || 0).toFixed(1)}%</td>
+                                        <tr key={p.crm_product_type} className="hover:bg-slate-50/60 transition-colors border-b border-slate-100 last:border-0">
+                                            <td className="px-6 py-4 font-mono text-[10px] uppercase font-black tracking-widest text-slate-800">{p.crm_product_type}</td>
+                                            <td className="px-6 py-4 text-right font-mono text-xs font-semibold text-slate-500">${(p.premium || 0).toLocaleString()}</td>
+                                            <td className="px-6 py-4 text-right font-mono text-xs border-l border-slate-50 font-bold">${(p.agent_commission || 0).toLocaleString()}</td>
+                                            <td className="px-6 py-4 text-right font-mono text-xs font-bold text-brand-navy bg-slate-50/50">${(p.net_override || 0).toLocaleString()}</td>
+                                            <td className="px-6 py-4 text-right font-mono text-[10px] font-black tracking-widest text-emerald-600 border-l border-slate-50 border-r border-slate-50">{(p.margin_pct || 0).toFixed(1)}%</td>
                                         </tr>
                                     ))}
-                                    {products.length === 0 && <tr><td colSpan={5} className="px-5 py-6"><EmptyState title="No Products" description="No active product data available for this range." /></td></tr>}
+                                    {products.length === 0 && <tr><td colSpan={5} className="px-6 py-8"><EmptyState title="No Products" description="No active product data available for this range." /></td></tr>}
                                 </tbody>
                             </table>
                         </div>
@@ -198,29 +196,29 @@ export default function RevenueIntelligencePage() {
             {/* Agent Table */}
             <section>
                 <SectionHeading icon={Users} title="Agent Profitability Ledger" />
-                <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div className="bg-white rounded-md shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] border border-slate-200 overflow-hidden">
                     <div className="overflow-x-auto">
-                        <table className="w-full text-sm text-left align-middle text-slate-600">
-                            <thead className="text-[10px] text-slate-400 uppercase bg-slate-50 border-b border-slate-100">
+                        <table className="w-full text-sm text-left align-middle text-slate-700">
+                            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                                 <tr>
-                                    <th className="px-5 py-3">Agent</th>
-                                    <th className="px-5 py-3 text-right">Written Premium</th>
-                                    <th className="px-5 py-3 text-right">Agent Comm.</th>
-                                    <th className="px-5 py-3 text-right text-brand-navy">Net Override</th>
-                                    <th className="px-5 py-3 text-right text-emerald-600">Margin</th>
+                                    <th className="px-6 py-4">Agent</th>
+                                    <th className="px-6 py-4 text-right">Written Premium</th>
+                                    <th className="px-6 py-4 text-right">Agent Comm.</th>
+                                    <th className="px-6 py-4 text-right text-brand-navy">Net Override</th>
+                                    <th className="px-6 py-4 text-right text-emerald-600">Margin</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-50">
+                            <tbody className="divide-y divide-slate-100">
                                 {agents.map((ag: any) => (
-                                    <tr key={ag.agent_id} className="hover:bg-slate-50 transition-colors">
-                                        <td className="px-5 py-4 font-semibold text-brand-navy">{ag.agent_name}</td>
-                                        <td className="px-5 py-4 text-right font-mono text-xs text-slate-500">$\{(ag.premium || 0).toLocaleString()}</td>
-                                        <td className="px-5 py-4 text-right font-mono text-xs">$\{(ag.agent_commission || 0).toLocaleString()}</td>
-                                        <td className="px-5 py-4 text-right font-mono text-xs font-bold text-brand-navy">$\{(ag.net_override || 0).toLocaleString()}</td>
-                                        <td className="px-5 py-4 text-right font-mono text-xs font-bold text-emerald-600">{(ag.margin_pct || 0).toFixed(1)}%</td>
+                                    <tr key={ag.agent_id} className="hover:bg-slate-50/60 transition-colors border-b border-slate-100 last:border-0">
+                                        <td className="px-6 py-4 font-bold text-slate-900">{ag.agent_name}</td>
+                                        <td className="px-6 py-4 text-right font-mono text-xs font-semibold text-slate-500">${(ag.premium || 0).toLocaleString()}</td>
+                                        <td className="px-6 py-4 text-right font-mono text-xs border-l border-slate-50 font-bold">${(ag.agent_commission || 0).toLocaleString()}</td>
+                                        <td className="px-6 py-4 text-right font-mono text-xs font-bold text-brand-navy border-l border-slate-50 bg-slate-50/50">${(ag.net_override || 0).toLocaleString()}</td>
+                                        <td className="px-6 py-4 text-right font-mono text-[10px] font-black tracking-widest text-emerald-600 border-l border-slate-50 border-r border-slate-50">{(ag.margin_pct || 0).toFixed(1)}%</td>
                                     </tr>
                                 ))}
-                                {agents.length === 0 && <tr><td colSpan={5} className="px-5 py-6"><EmptyState title="No Agents" description="No active agent ledger data available for this range." /></td></tr>}
+                                {agents.length === 0 && <tr><td colSpan={5} className="px-6 py-8"><EmptyState title="No Agents" description="No active agent ledger data available for this range." /></td></tr>}
                             </tbody>
                         </table>
                     </div>

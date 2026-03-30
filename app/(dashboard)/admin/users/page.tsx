@@ -31,9 +31,18 @@ export default function AdminUsersPage() {
     const [resetUserName, setResetUserName] = useState('');
     const [resetNewPwd, setResetNewPwd] = useState('');
     const [resetSubmitting, setResetSubmitting] = useState(false);
+    const [highlightId, setHighlightId] = useState<string | null>(null);
 
     useEffect(() => {
         fetchUsers();
+        if (typeof window !== 'undefined') {
+            const params = new URLSearchParams(window.location.search);
+            const hId = params.get('highlight');
+            if (hId) {
+                setHighlightId(hId);
+                setTimeout(() => setHighlightId(null), 4000);
+            }
+        }
     }, []);
 
     async function fetchUsers() {
@@ -159,7 +168,7 @@ export default function AdminUsersPage() {
                 <div>
                     <h1 className="text-2xl font-black tracking-tight text-brand-navy">Users</h1>
                 </div>
-                <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]" onClick={() => setShowCreate(!showCreate)}>
+                <button className="bg-slate-900 text-white px-4 py-2 rounded font-bold text-[11px] uppercase tracking-widest hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]" onClick={() => setShowCreate(!showCreate)}>
                     {showCreate ? 'Cancel' : '+ New User'}
                 </button>
             </div>
@@ -198,7 +207,7 @@ export default function AdminUsersPage() {
                             <input required type="text" value={pwd} onChange={e => setPwd(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm font-mono" placeholder="Set a strong temporary password" />
                         </div>
                         <div className="col-span-2 mt-2">
-                            <button type="submit" className="w-full py-2.5 rounded-md text-white font-semibold text-sm bg-slate-900 hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]">Execute Provisioning</button>
+                            <button type="submit" className="w-full py-2.5 rounded text-white font-bold text-[12px] uppercase tracking-widest bg-slate-900 hover:bg-slate-800 transition-colors shadow-sm">Execute Provisioning</button>
                         </div>
                     </form>
                 </div>
@@ -215,8 +224,10 @@ export default function AdminUsersPage() {
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                        {users.map(u => (
-                            <tr key={u.id} className="hover:bg-slate-50/50 transition-colors">
+                        {users.map(u => {
+                            const isHighlighted = highlightId === u.id;
+                            return (
+                            <tr key={u.id} className={`${isHighlighted ? 'bg-amber-50/60 shadow-inner border-l-4 border-amber-400' : 'hover:bg-slate-50/50'} transition-all duration-700`}>
                                 <td className="px-6 py-4">
                                     <div className="font-bold text-slate-900">{u.first_name} {u.last_name}</div>
                                     <div className="text-xs text-slate-500 font-medium">{u.email}</div>
@@ -236,16 +247,17 @@ export default function AdminUsersPage() {
                                     )}
                                 </td>
                                 <td className="px-6 py-4 text-right space-x-2">
-                                    <button onClick={() => openResetModal(u)} className="text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded transition-colors">Reset Pwd</button>
+                                    <button onClick={() => openResetModal(u)} className="text-[10px] font-bold uppercase tracking-widest text-slate-600 hover:text-brand-navy bg-white border border-slate-200 hover:border-brand-navy/30 px-3 py-1.5 rounded shadow-sm transition-colors">Reset Pwd</button>
                                     <button 
                                         onClick={() => toggleStatus(u.id, u.is_active)} 
-                                        className={`text-xs font-semibold px-3 py-1.5 rounded transition-colors ${u.is_active ? 'text-red-700 hover:text-red-900 bg-red-50 hover:bg-red-100' : 'text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100'}`}
+                                        className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded shadow-sm transition-colors border ${u.is_active ? 'text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border-red-200' : 'text-teal-700 hover:text-teal-800 bg-teal-50 hover:bg-teal-100 border-teal-200'}`}
                                     >
                                         {u.is_active ? 'Disable' : 'Reactivate'}
                                     </button>
                                 </td>
                             </tr>
-                        ))}
+                            );
+                        })}
                     </tbody>
                 </table>
             </div>

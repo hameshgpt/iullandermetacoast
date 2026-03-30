@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { LoadingPulse } from '@/components/ui/loading-pulse';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
+import { PageHeader } from '@/components/ui/page-header';
 
 export default function WorkloadBalancingPage() {
     const { data: response, isLoading } = useQuery({
@@ -42,29 +43,24 @@ export default function WorkloadBalancingPage() {
     };
 
     return (
-        <div className="p-8 max-w-6xl mx-auto space-y-8 fade-in">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4">
-                <div>
-                    <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                        <Activity className="w-6 h-6 text-brand-navy" /> Workload & SLA Matrix
-                    </h1>
-                    <p className="text-sm font-semibold text-slate-500 mt-1 max-w-2xl">
-                        Monitor operational bottlenecks, tracking assignment throughputs strictly enforcing response thresholds actively natively.
-                    </p>
-                </div>
-
-                {recUser && (
-                    <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3 flex items-center gap-4 max-w-sm shadow-sm md:-mb-2">
-                        <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
-                            <Zap className="w-4 h-4 text-emerald-600" />
+        <div className="pt-6 pb-12 px-8 max-w-6xl mx-auto space-y-6 fade-in">
+            <PageHeader
+                title="Workload & SLA Matrix"
+                description="Monitor operational bottlenecks, tracking assignment throughputs strictly enforcing response thresholds actively natively."
+                actions={
+                    recUser && (
+                        <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3 flex items-center gap-4 max-w-sm shadow-sm md:-mb-2 shrink-0">
+                            <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+                                <Zap className="w-4 h-4 text-emerald-600" />
+                            </div>
+                            <div className="text-left">
+                                <p className="text-[10px] uppercase font-black tracking-widest text-emerald-600 mb-0.5">Optimal Assignment</p>
+                                <p className="text-sm font-bold text-slate-900 leading-tight">Assign next to <span className="text-emerald-800">{recUser.user_name}</span></p>
+                            </div>
                         </div>
-                        <div>
-                            <p className="text-[10px] uppercase font-black tracking-widest text-emerald-600 mb-0.5">Optimal Assignment</p>
-                            <p className="text-sm font-bold text-slate-900 leading-tight">Assign next to <span className="text-emerald-800">{recUser.user_name}</span></p>
-                        </div>
-                    </div>
-                )}
-            </div>
+                    )
+                }
+            />
 
             {/* SLA GLOBAL METRICS */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -101,12 +97,12 @@ export default function WorkloadBalancingPage() {
             </div>
 
             {/* ASSIGNEE WORKLOAD TABLE */}
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div className="px-6 py-5 border-b border-slate-100 bg-slate-50/50 flex flex-col md:flex-row items-center justify-between gap-4">
-                    <h2 className="text-sm font-black uppercase tracking-widest text-slate-800">Assignee Throughput</h2>
+            <div className="bg-white rounded-md shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] border border-slate-200 overflow-hidden">
+                <div className="px-6 py-5 border-b border-slate-200 bg-slate-50 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-800">Assignee Throughput</h2>
                     
                     {slas.needs_review_older_than_48h > 0 && (
-                        <div className="bg-rose-50 border border-rose-200 text-rose-800 px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-2">
+                        <div className="bg-rose-50 border border-rose-200 text-rose-800 px-3 py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-2">
                             <ShieldAlert className="w-3.5 h-3.5" /> 
                             {slas.needs_review_older_than_48h} NEEDS_REVIEW Items &gt; 48H Stale
                         </div>
@@ -114,8 +110,8 @@ export default function WorkloadBalancingPage() {
                 </div>
 
                 <div className="overflow-x-auto">
-                    <table className="w-full text-sm text-left align-middle text-slate-600 border-collapse">
-                        <thead className="text-[10px] text-slate-400 uppercase bg-slate-50 border-b border-slate-100">
+                    <table className="w-full text-sm text-left align-middle text-slate-700 border-collapse">
+                        <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-medium uppercase tracking-wider text-xs">
                             <tr>
                                 <th className="px-6 py-4 font-black">Operator</th>
                                 <th className="px-6 py-4 font-black text-center border-l border-slate-100">Open</th>

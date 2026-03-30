@@ -36,7 +36,7 @@ export function BulkActionBar({ selectedIds, onClearSelection, isTaskMode, onAss
 
     return (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 fade-in will-change-transform">
-            <div className="bg-slate-900 shadow-2xl rounded-full border border-slate-700 p-2 flex items-center justify-between gap-6 overflow-hidden">
+            <div className="bg-slate-900 shadow-xl rounded-full border border-slate-700 p-2 flex items-center justify-between gap-6 overflow-hidden">
                 
                 <div className="flex items-center gap-3 pl-4">
                     <div className="flex -space-x-1.5 shrink-0">

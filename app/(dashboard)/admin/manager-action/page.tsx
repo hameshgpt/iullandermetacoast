@@ -10,8 +10,9 @@ import { AssignTaskDialog } from '@/components/ui/assign-task-dialog';
 import { StatCard } from '@/components/ui/stat-card';
 import { BulkActionBar } from '@/components/ui/bulk-action-bar';
 import { Badge } from '@/components/ui/badge';
-import { LoadingPulse } from '@/components/ui/loading-pulse';
 import { ErrorState } from '@/components/ui/error-state';
+import { LoadingPulse } from '@/components/ui/loading-pulse';
+import { PageHeader } from '@/components/ui/page-header';
 import { TriangleAlert, TrendingUp, TrendingDown, Users, CheckCircle2, Search, ArrowRight, ShieldAlert, BadgeDollarSign } from 'lucide-react';
 
 export default function ManagerActionPage() {
@@ -50,46 +51,46 @@ export default function ManagerActionPage() {
         switch (signal) {
             case 'COMP_REVIEW':
                 return (
-                    <Link href={`/admin/compensation`} className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-900 transition-colors uppercase tracking-wider">
-                        Resolve Queues <ArrowRight className="w-3 h-3" />
+                    <Link href={`/admin/compensation`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:border-amber-400 text-amber-700 hover:text-amber-800 text-xs font-bold rounded-md shadow-sm transition-colors uppercase tracking-wider">
+                        Resolve Queues <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                 );
             case 'CRITICAL_UNDER':
                 return (
-                    <Link href={`/admin/users?highlight=${agentId}`} className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-800 transition-colors uppercase tracking-wider">
-                        Investigate Agent <ArrowRight className="w-3 h-3" />
+                    <Link href={`/admin/users?highlight=${agentId}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-md shadow-sm transition-colors uppercase tracking-wider">
+                        Investigate Agent <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                 );
             case 'WEAK_MARGIN':
                 return (
-                    <Link href={`/admin/revenue-intelligence`} className="inline-flex items-center gap-1 text-xs font-bold text-orange-600 hover:text-orange-800 transition-colors uppercase tracking-wider">
-                        Check Revenue <ArrowRight className="w-3 h-3" />
+                    <Link href={`/admin/revenue-intelligence`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:border-orange-400 text-orange-700 text-xs font-bold rounded-md shadow-sm transition-colors uppercase tracking-wider">
+                        Check Revenue <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                 );
             case 'STRONG_PERFORMER':
                 return (
-                    <Link href={`/admin/leaderboard`} className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-800 transition-colors uppercase tracking-wider">
-                        View Lead Board <ArrowRight className="w-3 h-3" />
+                    <Link href={`/admin/leaderboard`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:border-emerald-400 text-emerald-700 text-xs font-bold rounded-md shadow-sm transition-colors uppercase tracking-wider">
+                        View Lead Board <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                 );
             case 'BEHIND_PACE':
             default:
                 return (
-                    <Link href={`/admin/users?highlight=${agentId}`} className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-brand-navy transition-colors uppercase tracking-wider">
-                        Investigate Agent <Search className="w-3 h-3" />
+                    <Link href={`/admin/users?highlight=${agentId}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:border-brand-navy hover:text-brand-navy text-slate-600 text-xs font-bold rounded-md shadow-sm transition-colors uppercase tracking-wider">
+                        Investigate Agent <Search className="w-3.5 h-3.5" />
                     </Link>
                 );
         }
     };
 
     const renderSecondaryAction = (signal: string, ag: any) => {
-        if (signal === 'CRITICAL_UNDER' || signal === 'WEAK_MARGIN') {
+        if (signal === 'CRITICAL_UNDER' || signal === 'WEAK_MARGIN' || signal === 'BEHIND_PACE') {
             return (
                 <button 
                     onClick={() => setAssignTarget({ id: ag.agent_id, name: ag.agent_name, signal: ag.active_signal })} 
-                    className="ml-4 inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 hover:text-brand-navy transition-colors uppercase tracking-wider"
+                    className="ml-3 inline-flex items-center px-3 py-1.5 border border-dashed border-slate-300 hover:border-brand-navy text-[10px] font-bold text-slate-500 hover:text-brand-navy bg-slate-50 hover:bg-white rounded-md transition-colors uppercase tracking-wider"
                 >
-                    Assign
+                    Assign Task
                 </button>
             );
         }
@@ -97,22 +98,18 @@ export default function ManagerActionPage() {
     };
 
     return (
-        <div className="py-6 max-w-7xl mx-auto space-y-10 fade-in" data-testid="manager-action-page">
-            <div className="mb-8 border-b-4 border-brand-navy inline-block pb-1">
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-                    Manager Action Layer
-                </h1>
-                <p className="text-sm text-slate-500 mt-2 font-medium">Deterministic operational directives compiled from Pacing and Anomaly layers.</p>
-            </div>
+        <div className="pt-6 pb-12 max-w-7xl mx-auto space-y-6 fade-in" data-testid="manager-action-page">
+            <PageHeader
+                title="Manager Action Layer"
+                description="Deterministic operational directives compiled from Pacing and Anomaly layers."
+            />
 
             {/* Team Operator Summary */}
             <section>
-                <div className="flex items-center gap-3 mb-5">
-                    <div className="p-2 rounded-lg bg-brand-navy/5">
-                        <Users className="w-5 h-5 text-brand-navy" />
+                <div className="flex items-center justify-between mb-5">
+                    <div className="flex items-center gap-3">
+                        <h3 className="text-sm font-black text-brand-navy tracking-widest uppercase">Operational Velocity</h3>
                     </div>
-                    <h3 className="text-lg font-extrabold text-brand-navy tracking-tight uppercase">Operational Velocity</h3>
-                    <div className="flex-1 h-px bg-slate-200 ml-2" />
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -153,23 +150,21 @@ export default function ManagerActionPage() {
 
             {/* Manager Decision Table */}
             <section>
-                <div className="flex items-center gap-3 mb-5">
-                    <div className="p-2 rounded-lg bg-brand-navy/5">
-                        <CheckCircle2 className="w-5 h-5 text-brand-navy" />
+                <div className="flex items-center justify-between mb-5 px-1">
+                    <div className="flex items-center gap-3">
+                        <h3 className="text-sm font-black text-brand-navy tracking-widest uppercase">Action Requirements Queue</h3>
                     </div>
-                    <h3 className="text-lg font-extrabold text-brand-navy tracking-tight uppercase">Action Table</h3>
-                    <div className="flex-1 h-px bg-slate-200 ml-2" />
                 </div>
 
-                <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
                     <div className="overflow-x-auto">
-                        <table className="w-full text-sm text-left align-middle text-slate-600 border-collapse">
-                            <thead className="text-[10px] text-slate-400 uppercase bg-slate-50 border-b border-slate-100">
+                        <table className="w-full text-sm text-left align-middle text-slate-700 border-collapse">
+                            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                                 <tr>
-                                    <th className="px-5 py-4 w-12">
+                                    <th className="px-6 py-4 w-12">
                                         <input 
                                             type="checkbox" 
-                                            className="rounded border-slate-300 text-brand-navy focus:ring-brand-navy/20 cursor-pointer"
+                                            className="rounded border-slate-300 text-brand-navy focus:ring-brand-navy shadow-sm cursor-pointer"
                                             checked={actionableAgents.length > 0 && selectedIds.length === actionableAgents.length}
                                             onChange={() => {
                                                 if (selectedIds.length === actionableAgents.length) setSelectedIds([]);
@@ -177,68 +172,70 @@ export default function ManagerActionPage() {
                                             }}
                                         />
                                     </th>
-                                    <th className="px-5 py-4 w-1/6">Producer</th>
-                                    <th className="px-5 py-4 w-32 border-l border-slate-100 bg-slate-50/50">Current Comm</th>
-                                    <th className="px-5 py-4 w-32 bg-slate-50/50 text-brand-navy">Net Margin</th>
-                                    <th className="px-5 py-4 w-32 border-l border-slate-100">Pace %</th>
-                                    <th className="px-5 py-4 w-32 border-r border-slate-100">Projected</th>
-                                    <th className="px-5 py-4 w-2/5">Platform Signal</th>
-                                    <th className="px-5 py-4 text-right w-48">Next Action</th>
+                                    <th className="px-6 py-4 w-1/6">Producer</th>
+                                    <th className="px-6 py-4 w-32 border-l border-slate-100 text-right">Current Comm</th>
+                                    <th className="px-6 py-4 w-32 border-l border-slate-100 text-right text-brand-navy">Net Margin</th>
+                                    <th className="px-6 py-4 w-32 border-l border-slate-100 text-right">Pace %</th>
+                                    <th className="px-6 py-4 w-32 border-l border-slate-100 text-right">Projected</th>
+                                    <th className="px-6 py-4 w-2/5 border-l border-slate-100 pl-8">System Signal</th>
+                                    <th className="px-6 py-4 text-right w-48">Decision Space</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-50">
+                            <tbody className="divide-y divide-slate-100">
                                 {agentPacing.map((ag: any) => {
                                     const isTargeted = targetUserId === ag.agent_id;
-                                    const isCriticalOrBlocked = ag.active_signal === 'CRITICAL_UNDER' || ag.active_signal === 'COMP_REVIEW' || ag.active_signal === 'WEAK_MARGIN';
+                                    const isCriticalOrBlocked = ag.active_signal === 'CRITICAL_UNDER' || ag.active_signal === 'WEAK_MARGIN';
                                     const isActionable = ['CRITICAL_UNDER', 'WEAK_MARGIN', 'BEHIND_PACE'].includes(ag.active_signal);
                                     return (
-                                        <tr key={ag.agent_id} className={`hover:bg-slate-50 transition-colors ${
-                                            isTargeted ? 'bg-amber-50 shadow-inner' : isCriticalOrBlocked ? 'bg-orange-50/20' : ''
+                                        <tr key={ag.agent_id} className={`hover:bg-slate-50/60 transition-colors ${
+                                            isTargeted ? 'bg-amber-50 shadow-inner' : isCriticalOrBlocked ? 'bg-orange-50/10' : ''
                                         } ${selectedIds.includes(ag.agent_id) ? 'bg-brand-navy/5' : ''}`}>
-                                            <td className="px-5 py-5">
+                                            <td className="px-6 py-4">
                                                 {isActionable && (
                                                     <input 
                                                         type="checkbox" 
-                                                        className="rounded border-slate-300 text-brand-navy focus:ring-brand-navy/20 cursor-pointer"
+                                                        className="rounded border-slate-300 text-brand-navy focus:ring-brand-navy shadow-sm cursor-pointer"
                                                         checked={selectedIds.includes(ag.agent_id)}
                                                         onChange={() => setSelectedIds(prev => prev.includes(ag.agent_id) ? prev.filter(x => x !== ag.agent_id) : [...prev, ag.agent_id])}
                                                     />
                                                 )}
                                             </td>
-                                            <td className="px-5 py-5 font-bold text-slate-900 whitespace-nowrap">{ag.agent_name}</td>
+                                            <td className="px-6 py-4 font-bold text-slate-900 whitespace-nowrap">{ag.agent_name}</td>
                                             
-                                            <td className="px-5 py-5 font-mono text-xs border-l border-slate-50 bg-slate-50/30 font-semibold text-slate-700">
+                                            <td className="px-6 py-4 font-mono text-xs border-l border-slate-100 font-medium text-slate-500 text-right">
                                                 ${(ag.current_commission || 0).toLocaleString()}
                                             </td>
-                                            <td className="px-5 py-5 font-mono text-xs font-bold text-brand-navy bg-slate-50/30">
+                                            <td className="px-6 py-4 font-mono text-xs font-bold text-brand-navy border-l border-slate-100 text-right">
                                                 ${(ag.current_override || 0).toLocaleString()}
                                             </td>
                                             
-                                            <td className="px-5 py-5 font-mono text-xs font-bold border-l border-slate-50">
+                                            <td className="px-6 py-4 font-mono text-xs font-bold border-l border-slate-100 text-right">
                                                 {ag.pace_percentage > 0 ? ag.pace_percentage.toFixed(0) : 0}%
                                             </td>
-                                            <td className="px-5 py-5 font-mono text-xs font-bold border-r border-slate-50">
+                                            <td className="px-6 py-4 font-mono text-xs font-bold border-l border-slate-100 text-right">
                                                 ${(ag.projected_finish || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}
                                             </td>
                                             
-                                            <td className="px-5 py-5">
+                                            <td className="px-6 py-4 border-l border-slate-100 pl-8">
                                                 <Badge statusType="signal" statusValue={ag.active_signal} />
                                                 {ag.unresolved_comp_issues > 0 && ag.active_signal !== 'COMP_REVIEW' && (
-                                                    <span className="ml-2 inline-flex items-center text-[10px] px-1.5 py-0.5 rounded text-amber-600 bg-amber-50">
-                                                        +{ag.unresolved_comp_issues} review(s)
+                                                    <span className="ml-2 inline-flex items-center text-[10px] px-1.5 py-0.5 rounded text-amber-600 bg-amber-50 font-bold border border-amber-200 shadow-sm uppercase tracking-wider">
+                                                        +{ag.unresolved_comp_issues} review{ag.unresolved_comp_issues > 1 ? 's': ''}
                                                     </span>
                                                 )}
                                             </td>
                                             
-                                            <td className="px-5 py-5 text-right whitespace-nowrap align-middle">
-                                                {renderActionRoute(ag.active_signal, ag.agent_id)}
-                                                {renderSecondaryAction(ag.active_signal, ag)}
+                                            <td className="px-6 py-4 text-right whitespace-nowrap align-middle">
+                                                <div className="flex items-center justify-end">
+                                                    {renderActionRoute(ag.active_signal, ag.agent_id)}
+                                                    {renderSecondaryAction(ag.active_signal, ag)}
+                                                </div>
                                             </td>
                                         </tr>
                                     )
                                 })}
                                 {agentPacing.length === 0 && (
-                                    <tr><td colSpan={8} className="px-5 py-12 text-center text-slate-400 uppercase tracking-widest text-[10px] font-bold">No Producer Pacing Telemetry Active</td></tr>
+                                    <tr><td colSpan={8} className="px-6 py-12 text-center text-slate-400 uppercase tracking-widest text-[10px] font-bold">No Producer Pacing Telemetry Active</td></tr>
                                 )}
                             </tbody>
                         </table>

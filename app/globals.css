@@ -27,11 +27,11 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3.5 bg-brand-navy text-white font-semibold rounded-lg shadow-md hover:bg-brand-slate active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 border border-brand-slate;
+    @apply inline-flex items-center justify-center px-6 py-3.5 bg-brand-navy text-white font-medium rounded-md hover:bg-brand-slate transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-accent focus-visible:ring-offset-1 border border-transparent;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-6 py-3.5 border border-brand-accent text-brand-navy font-semibold rounded-lg hover:bg-brand-light active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center px-6 py-3.5 border border-brand-border text-brand-navy font-medium rounded-md hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-accent focus-visible:ring-offset-1;
   }
 
   .section-container {
@@ -39,11 +39,11 @@
   }
 
   .card {
-    @apply bg-white border border-brand-border rounded-2xl shadow-sm;
+    @apply bg-white border border-brand-border rounded-lg shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_1px_2px_-1px_rgba(0,0,0,0.03)];
   }
 
   .form-input {
-    @apply w-full rounded-lg border border-brand-border bg-white px-4 py-3 min-h-[48px] text-brand-navy placeholder-brand-muted text-[16px] focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition;
+    @apply w-full rounded-md border border-brand-border bg-white px-3 py-2 text-brand-navy placeholder-brand-muted text-sm focus:outline-none focus:ring-1 focus:ring-brand-accent focus:border-brand-accent transition-colors;
   }
 
   .form-label {
@@ -60,34 +60,32 @@
 
   /* Button press feedback */
   .press-effect {
-    @apply active:scale-[0.97] active:opacity-90 transition-all duration-100;
+    @apply active:opacity-95 transition-opacity duration-100;
   }
 }
 
-/* Global button micro-interaction */
+/* Global micro-interaction */
 button,
 [role="button"],
 a[href] {
-  transition: transform 100ms ease, opacity 100ms ease, box-shadow 200ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
 }
 
 button:active,
 [role="button"]:active {
-  transform: scale(0.97);
-  opacity: 0.92;
+  opacity: 0.95;
 }
 
 /* Card hover elevation */
 [data-testid="stat-card"],
 .card,
 .bg-white.rounded-xl {
-  transition: box-shadow 200ms ease, transform 200ms ease;
+  transition: border-color 150ms ease;
 }
 
 [data-testid="stat-card"]:hover,
 .bg-white.rounded-xl.shadow-sm:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
-  transform: translateY(-1px);
+  border-color: var(--tw-colors-slate-300, #cbd5e1);
 }
 
 /* Fade-in animation */
@@ -109,7 +107,7 @@ button:active,
 
 /* Dashboard body tone */
 .dashboard-shell {
-  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  background-color: #F8FAFC; /* Clean white/light base */
   min-height: 100vh;
 }
 

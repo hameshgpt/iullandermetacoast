@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { LoadingPulse } from '@/components/ui/loading-pulse';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
+import { PageHeader } from '@/components/ui/page-header';
 
 export default function AdminCompensationPage() {
     const queryClient = useQueryClient();
@@ -207,11 +208,39 @@ export default function AdminCompensationPage() {
         }
     }
 
+    const carrierName = carriers.find(c => c.id === carrierId)?.name;
+
     return (
         <div className="p-8 max-w-[1400px] mx-auto fade-in">
-            <div className="mb-8 border-b border-slate-200">
-                <h1 className="text-2xl font-black tracking-tight text-brand-navy mb-4">Compensation Maintenance</h1>
-                <div className="flex gap-6">
+            <PageHeader
+                title={
+                    <div className="flex items-center gap-3">
+                        <span>Compensation Controls</span>
+                        {carrierId && carrierName && (
+                            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-navy/10 border border-brand-navy/20 text-brand-navy text-sm font-bold tracking-wide shadow-sm">
+                                <div className="w-1.5 h-1.5 rounded-full bg-brand-navy"></div>
+                                {carrierName} Scope Active
+                            </span>
+                        )}
+                    </div>
+                }
+                description={
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
+                        <span className="text-slate-500">Manage carrier bindings, commission matrices, and resolve boundary conflicts.</span>
+                        {carrierId && (
+                            <button className="text-xs font-bold text-slate-500 hover:text-slate-800 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-400 transition-colors" onClick={() => {
+                                const params = new URLSearchParams(window.location.search);
+                                params.delete('carrierId');
+                                window.location.search = params.toString();
+                            }}>
+                                Clear Carrier Filter
+                            </button>
+                        )}
+                    </div>
+                }
+            />
+            <div className="mb-6 border-b border-slate-200">
+                <div className="flex gap-8">
                     <button 
                         className={`pb-3 font-semibold text-sm transition-all border-b-2 ${activeTab === 'mappings' ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
                         onClick={() => setActiveTab('mappings')}
@@ -219,7 +248,7 @@ export default function AdminCompensationPage() {
                         Carrier Mappings
                     </button>
                     <button 
-                        className={`pb-3 font-semibold text-sm transition-all border-b-2 ${activeTab === 'schedules' ? 'border-indigo-600 text-indigo-700' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                        className={`pb-3 font-semibold text-sm transition-all border-b-2 ${activeTab === 'schedules' ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
                         onClick={() => setActiveTab('schedules')}
                     >
                         Schedule Matrices
@@ -234,80 +263,65 @@ export default function AdminCompensationPage() {
                 </div>
             </div>
 
-            {carrierId && activeTab !== 'queue' && (
-                <div className="mb-6 p-4 bg-indigo-50 border border-indigo-200 rounded-lg flex justify-between items-center text-indigo-900 shadow-sm animate-in fade-in slide-in-from-top-2">
-                    <div className="flex items-center gap-3">
-                        <div className="bg-indigo-600 text-white p-1.5 rounded shadow-sm">
-                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
-                        </div>
-                        <div>
-                           <span className="font-bold mr-1">Carrier Filter Active:</span> 
-                           Viewing focused matrices for <span className="font-black text-indigo-700 underline underline-offset-2 ml-1">{carriers.find(c => c.id === carrierId)?.name || 'Loading...'}</span>
-                        </div>
-                    </div>
-                    <button className="text-xs font-bold text-indigo-700 bg-white border border-indigo-200 hover:bg-indigo-100 px-4 py-2 rounded transition shadow-sm uppercase tracking-wider" onClick={() => {
-                        const params = new URLSearchParams(window.location.search);
-                        params.delete('carrierId');
-                        window.location.search = params.toString();
-                    }}>Clear Filter</button>
-                </div>
-            )}
-
             {/* MAPPINGS TAB */}
             {activeTab === 'mappings' && (
                 <div>
                     <div className="flex justify-between items-center mb-6">
                         <p className="text-sm text-slate-500">Maps generic CRM application product types to specific internal Carrier logic matrices.</p>
-                        <button className="bg-slate-900 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-slate-800 transition-colors" onClick={() => {
+                        <button className="bg-brand-navy text-white px-5 py-2.5 rounded-md font-bold text-sm shadow-sm hover:hover:bg-brand-slate transition-colors" onClick={() => {
                             if (!showMappingCreate && carrierId) setMapCarrierId(carrierId);
                             setShowMappingCreate(!showMappingCreate);
                         }}>
-                            {showMappingCreate ? 'Cancel' : '+ Bind Product Mapping'}
+                            {showMappingCreate ? 'Close Form' : '+ Bind Product Mapping'}
                         </button>
                     </div>
 
                     {showMappingCreate && (
-                        <div className="p-6 mb-8 border border-slate-200 bg-white rounded-xl shadow-sm relative overflow-hidden">
-                            <div className="absolute top-0 left-0 w-1 h-full bg-slate-900"></div>
-                            <h3 className="text-lg font-bold text-slate-800 mb-4">New Carrier Binding</h3>
-                            <form onSubmit={handleCreateMapping} className="grid grid-cols-3 gap-6">
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-500 mb-1">Carrier</label>
-                                    <select required value={mapCarrierId} onChange={e => setMapCarrierId(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm">
-                                        <option value="">-- Select --</option>
-                                        {carriers.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                                    </select>
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-500 mb-1">CRM Product Type</label>
-                                    <input required value={mapCrmType} onChange={e => setMapCrmType(e.target.value)} placeholder="e.g. TERM" className="w-full border border-slate-300 rounded-md p-2 text-sm" />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-500 mb-1">Carrier System Code</label>
-                                    <input required value={mapSystemCode} onChange={e => setMapSystemCode(e.target.value)} placeholder="e.g. T-100-BASE" className="w-full border border-slate-300 rounded-md p-2 text-sm" />
-                                </div>
-                                <div className="col-span-3">
-                                    <button type="submit" className="px-6 py-2 rounded-md text-white font-semibold text-sm bg-slate-900 hover:bg-slate-800">Save Binding</button>
-                                </div>
-                            </form>
+                        <div className="mb-8 border border-slate-200 bg-white rounded-xl shadow-sm overflow-hidden animate-in fade-in slide-in-from-top-2">
+                            <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                                <h3 className="text-lg font-bold text-brand-navy">New Carrier Binding</h3>
+                            </div>
+                            <div className="p-6">
+                                <form onSubmit={handleCreateMapping} className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                                    <div>
+                                        <label className="block text-sm font-semibold leading-6 text-slate-900">Carrier</label>
+                                        <select required value={mapCarrierId} onChange={e => setMapCarrierId(e.target.value)} className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white">
+                                            <option value="">-- Select --</option>
+                                            {carriers.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-semibold leading-6 text-slate-900">CRM Product Type</label>
+                                        <input required value={mapCrmType} onChange={e => setMapCrmType(e.target.value)} placeholder="e.g. TERM" className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-semibold leading-6 text-slate-900">Carrier System Code</label>
+                                        <input required value={mapSystemCode} onChange={e => setMapSystemCode(e.target.value)} placeholder="e.g. T-100-BASE" className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                    </div>
+                                    <div className="sm:col-span-3 flex justify-end gap-3 pt-6 border-t border-slate-100 mt-2">
+                                        <button type="button" onClick={() => setShowMappingCreate(false)} className="rounded-md bg-white px-5 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 transition-colors">Cancel</button>
+                                        <button type="submit" className="inline-flex items-center rounded-md bg-brand-navy px-5 py-2 text-sm font-bold text-white shadow-sm hover:hover:bg-brand-slate transition-colors">Save Binding</button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
                     )}
 
-                    <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                        <table className="w-full text-sm text-left">
-                            <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold tracking-wider">
+                    <div className="bg-white rounded-md shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] border border-slate-200 overflow-hidden">
+                        <table className="w-full text-sm text-left align-middle text-slate-700">
+                            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                                 <tr>
-                                    <th className="px-5 py-4">Carrier</th>
-                                    <th className="px-5 py-4">CRM Product Type (Standardized)</th>
-                                    <th className="px-5 py-4">Engine Matrix Key</th>
+                                    <th className="px-6 py-4">Carrier</th>
+                                    <th className="px-6 py-4">CRM Product Type <span className="text-slate-400 font-medium lowercase ml-1">(Standardized)</span></th>
+                                    <th className="px-6 py-4">Engine Matrix Key</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100">
                                 {mappings.map(m => (
-                                    <tr key={m.id} className="hover:bg-slate-50">
-                                        <td className="px-5 py-3 font-bold text-slate-900">{m.carrier_name}</td>
-                                        <td className="px-5 py-3 font-mono text-sm text-slate-600">{m.crm_product_type}</td>
-                                        <td className="px-5 py-3 font-mono text-emerald-700">{m.schedule_product_code}</td>
+                                    <tr key={m.id} className="hover:bg-slate-50 transition-colors">
+                                        <td className="px-6 py-4 font-bold text-slate-900">{m.carrier_name}</td>
+                                        <td className="px-6 py-4 font-mono text-sm text-slate-600">{m.crm_product_type}</td>
+                                        <td className="px-6 py-4 font-mono text-brand-navy font-semibold">{m.schedule_product_code}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -321,105 +335,117 @@ export default function AdminCompensationPage() {
                 <div>
                     <div className="flex justify-between items-center mb-6">
                         <p className="text-sm text-slate-500">Additively manage Active Commission Grid Rows. (Overlaps strictly prohibited)</p>
-                        <button className="bg-indigo-600 text-white px-4 py-2 rounded-md font-semibold text-sm hover:bg-indigo-700 transition-colors" onClick={() => setShowScheduleCreate(!showScheduleCreate)}>
-                            {showScheduleCreate ? 'Cancel' : '+ Deploy Matrix Row'}
+                        <button className="bg-brand-navy text-white px-5 py-2.5 rounded-md font-bold text-sm shadow-sm hover:hover:bg-brand-slate transition-colors" onClick={() => setShowScheduleCreate(!showScheduleCreate)}>
+                            {showScheduleCreate ? 'Close Form' : '+ Deploy Matrix Row'}
                         </button>
                     </div>
 
                     {showScheduleCreate && (
-                        <div className="p-6 mb-8 border border-indigo-200 bg-white rounded-xl shadow-sm relative overflow-hidden">
-                            <div className="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
-                            <h3 className="text-lg font-bold text-slate-800 mb-4 text-indigo-900">Push Matrix Update</h3>
-                            <form onSubmit={handleCreateSchedule} className="grid grid-cols-4 gap-4">
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-500 mb-1">Mapping Assignment</label>
-                                    <select required value={schedMappingId} onChange={e => setSchedMappingId(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm bg-slate-50">
-                                        <option value="">-- Select Mapping --</option>
-                                        {mappings.map(m => <option key={m.id} value={m.id}>{m.carrier_name} - {m.schedule_product_code}</option>)}
-                                    </select>
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-500 mb-1">Contract Level %</label>
-                                    <input required type="number" min="0" max="250" value={schedContractLevel} onChange={e => setSchedContractLevel(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-500 mb-1">Agency Grid Comp %</label>
-                                    <input required type="number" step="0.01" min="0" max="250" value={schedAgencyPerc} onChange={e => setSchedAgencyPerc(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-500 mb-1">Agent Advance Mos</label>
-                                    <input required type="number" min="0" max="18" value={schedAdvMonths} onChange={e => setSchedAdvMonths(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
-                                </div>
+                        <div className="mb-8 border border-slate-200 bg-white rounded-xl shadow-sm overflow-hidden animate-in fade-in slide-in-from-top-2">
+                            <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                                <h3 className="text-lg font-bold text-brand-navy">Push Matrix Engine Update</h3>
+                            </div>
+                            <div className="p-6">
+                                <form onSubmit={handleCreateSchedule} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    <div className="lg:col-span-4 grid grid-cols-1 lg:grid-cols-4 gap-6 pb-6 border-b border-slate-100">
+                                        <div>
+                                            <label className="block text-sm font-semibold leading-6 text-slate-900">Mapping Assignment</label>
+                                            <select required value={schedMappingId} onChange={e => setSchedMappingId(e.target.value)} className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white">
+                                                <option value="">-- Select Mapping --</option>
+                                                {mappings.map(m => <option key={m.id} value={m.id}>{m.carrier_name} - {m.schedule_product_code}</option>)}
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-semibold leading-6 text-slate-900">Contract Level %</label>
+                                            <input required type="number" min="0" max="250" value={schedContractLevel} onChange={e => setSchedContractLevel(e.target.value)} className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-semibold leading-6 text-slate-900">Agency Grid Comp %</label>
+                                            <input required type="number" step="0.01" min="0" max="250" value={schedAgencyPerc} onChange={e => setSchedAgencyPerc(e.target.value)} className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-semibold leading-6 text-slate-900">Agent Adv Mos</label>
+                                            <input required type="number" min="0" max="18" value={schedAdvMonths} onChange={e => setSchedAdvMonths(e.target.value)} className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                        </div>
+                                    </div>
 
-                                {/* Precision Conditions */}
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-500 mb-1">Term Length (Optional)</label>
-                                    <input type="number" placeholder="e.g. 20" value={schedTerm} onChange={e => setSchedTerm(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
-                                </div>
-                                <div className="col-span-2 grid grid-cols-2 gap-2">
-                                    <div>
-                                        <label className="block text-xs font-semibold text-slate-500 mb-1">Min Age</label>
-                                        <input type="number" placeholder="0" value={schedAgeMin} onChange={e => setSchedAgeMin(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
+                                    {/* Precision Conditions */}
+                                    <div className="lg:col-span-4 grid grid-cols-1 lg:grid-cols-4 gap-6 pb-6 border-b border-slate-100 mt-2">
+                                        <div>
+                                            <label className="block text-sm font-semibold leading-6 text-slate-900 flex items-center gap-2">Term Length <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Optional</span></label>
+                                            <input type="number" placeholder="e.g. 20" value={schedTerm} onChange={e => setSchedTerm(e.target.value)} className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                        </div>
+                                        <div className="col-span-1 grid grid-cols-2 gap-3">
+                                            <div>
+                                                <label className="block text-sm font-semibold leading-6 text-slate-900">Min Age</label>
+                                                <input type="number" placeholder="0" value={schedAgeMin} onChange={e => setSchedAgeMin(e.target.value)} className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                            </div>
+                                            <div>
+                                                <label className="block text-sm font-semibold leading-6 text-slate-900">Max Age</label>
+                                                <input type="number" placeholder="100" value={schedAgeMax} onChange={e => setSchedAgeMax(e.target.value)} className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                            </div>
+                                        </div>
+                                        <div className="col-span-2">
+                                            <label className="block text-sm font-semibold leading-6 text-slate-900">Product Variant Code</label>
+                                            <input placeholder="e.g. STANDARD" value={schedVariant} onChange={e => setSchedVariant(e.target.value)} className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 uppercase" />
+                                        </div>
                                     </div>
-                                    <div>
-                                        <label className="block text-xs font-semibold text-slate-500 mb-1">Max Age</label>
-                                        <input type="number" placeholder="100" value={schedAgeMax} onChange={e => setSchedAgeMax(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
-                                    </div>
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-semibold text-slate-500 mb-1">Product Variant Code</label>
-                                    <input placeholder="e.g. STANDARD" value={schedVariant} onChange={e => setSchedVariant(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm uppercase" />
-                                </div>
 
-                                {/* Versioning */}
-                                <div className="col-span-4 border-t border-slate-200 mt-2 pt-4 flex gap-4 items-end">
-                                    <div className="w-1/4">
-                                        <label className="block text-xs font-bold text-slate-700 mb-1">Effective Start Date (Blank = Immediate)</label>
-                                        <input type="date" value={schedStartDate} onChange={e => setSchedStartDate(e.target.value)} className="w-full border border-indigo-300 rounded-md p-2 text-sm bg-indigo-50" />
+                                    {/* Versioning */}
+                                    <div className="lg:col-span-4 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-2">
+                                        <div className="w-full lg:w-1/3">
+                                            <label className="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-widest">Effective Start Date (Blank = Immediate)</label>
+                                            <input type="date" value={schedStartDate} onChange={e => setSchedStartDate(e.target.value)} className="block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                        </div>
+                                        <div className="flex-1 flex flex-col justify-end pb-2">
+                                             <p className="text-xs text-slate-400 font-medium">If this exact block overlaps, the previous condition key is correctly end-dated automatically by the engine.</p>
+                                        </div>
+                                        <div className="flex justify-end gap-3 shrink-0">
+                                            <button type="button" onClick={() => setShowScheduleCreate(false)} className="rounded-md bg-white px-5 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 transition-colors">Cancel</button>
+                                            <button type="submit" className="inline-flex items-center rounded-md bg-brand-navy px-5 py-2 text-sm font-bold text-white shadow-sm hover:hover:bg-brand-slate transition-colors">Deploy Matrix Logic</button>
+                                        </div>
                                     </div>
-                                    <button type="submit" className="px-6 py-2 rounded-md text-white font-semibold text-sm bg-indigo-600 hover:bg-indigo-700">Deploy Version</button>
-                                    <p className="text-xs text-slate-400 font-medium ml-4 pb-2">If this identical key exists, system will reject unless previous is end-dated.</p>
-                                </div>
-                            </form>
+                                </form>
+                            </div>
                         </div>
                     )}
 
-                    <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                        <table className="w-full text-sm text-left">
-                            <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold tracking-wider">
+                    <div className="bg-white rounded-md shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] border border-slate-200 overflow-hidden">
+                        <table className="w-full text-sm text-left align-middle text-slate-700">
+                            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                                 <tr>
-                                    <th className="px-5 py-4">Matrix Block</th>
-                                    <th className="px-5 py-4">Contract Lvl</th>
-                                    <th className="px-5 py-4">Conditions</th>
-                                    <th className="px-5 py-4">Output Comp</th>
-                                    <th className="px-5 py-4">Active Bound</th>
-                                    <th className="px-5 py-4 w-20"></th>
+                                    <th className="px-6 py-4">Matrix Block</th>
+                                    <th className="px-6 py-4">Contract Lvl</th>
+                                    <th className="px-6 py-4">Conditions</th>
+                                    <th className="px-6 py-4">Output Comp</th>
+                                    <th className="px-6 py-4">Active Bound</th>
+                                    <th className="px-6 py-4 w-24"></th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100">
                                 {schedules.map(s => (
-                                    <tr key={s.id} className="hover:bg-indigo-50/30 group">
-                                        <td className="px-5 py-3">
+                                    <tr key={s.id} className="hover:bg-slate-50 transition-colors group">
+                                        <td className="px-6 py-4">
                                             <div className="font-bold text-slate-900 text-xs uppercase">{s.carrier_name}</div>
                                             <div className="text-xs font-mono text-slate-500">{s.schedule_product_code}</div>
                                         </td>
-                                        <td className="px-5 py-3 font-extrabold text-brand-navy">{s.contract_level}%</td>
-                                        <td className="px-5 py-3 text-xs space-y-1 font-mono text-slate-600">
+                                        <td className="px-6 py-4 font-extrabold text-brand-navy">{s.contract_level}%</td>
+                                        <td className="px-6 py-4 text-xs space-y-1 font-mono text-slate-600">
                                             {s.term_years && <div className="bg-slate-100 px-2 py-0.5 rounded inline-block mr-1">T{s.term_years}</div>}
                                             {s.min_age !== null && <div className="bg-slate-100 px-2 py-0.5 rounded inline-block mr-1">Age {s.min_age}-{s.max_age}</div>}
                                             {s.product_variant && <div className="bg-slate-100 px-2 py-0.5 rounded inline-block mr-1">{s.product_variant}</div>}
                                             {!s.term_years && s.min_age === null && !s.product_variant && <span className="text-slate-400 italic">Universal Base</span>}
                                         </td>
-                                        <td className="px-5 py-3">
+                                        <td className="px-6 py-4">
                                             <div className="font-bold text-emerald-700">{s.agency_comp_percent}% Gross</div>
-                                            <div className="text-xs text-slate-500">{s.advance_months}M Adv</div>
+                                            <div className="text-[10px] uppercase font-bold text-slate-500 tracking-widest">{s.advance_months} MO ADV</div>
                                         </td>
-                                        <td className="px-5 py-3">
+                                        <td className="px-6 py-4">
                                             <div className="text-xs font-bold text-slate-500">Since {new Date(s.effective_start_date).toLocaleDateString()}</div>
                                             {s.effective_end_date && <div className="text-xs text-rose-500">Until {new Date(s.effective_end_date).toLocaleDateString()}</div>}
                                         </td>
-                                        <td className="px-5 py-3 text-right">
-                                            <button onClick={() => handleRetireSchedule(s.id)} className="text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">Retire</button>
+                                        <td className="px-6 py-4 text-right">
+                                            <button onClick={() => handleRetireSchedule(s.id)} className="text-[10px] uppercase tracking-wider font-bold text-rose-600 bg-rose-50 border border-rose-200 hover:bg-rose-100 px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">Retire</button>
                                         </td>
                                     </tr>
                                 ))}
@@ -455,8 +481,8 @@ export default function AdminCompensationPage() {
                         <div className="space-y-4">
                             {queueItems.map((q: any) => (
                                 <div id={`row-${q.commission_id}`} key={q.commission_id} className={`bg-white border ${
-                                    highlightId === q.commission_id ? 'border-amber-400 ring-2 ring-amber-400/20 bg-amber-50 shadow-inner' : selectedIds.includes(q.commission_id) ? 'border-brand-navy ring-1 ring-brand-navy/20 bg-brand-light/20' : 'border-rose-200'
-                                } rounded-xl shadow-sm overflow-hidden flex flex-col md:flex-row transition-all`}>
+                                    highlightId === q.commission_id ? 'border-amber-400 ring-2 ring-amber-400/20 bg-amber-50 shadow-inner' : selectedIds.includes(q.commission_id) ? 'border-brand-navy ring-1 ring-brand-navy/20 bg-brand-light/20' : 'border-slate-200'
+                                } rounded-md shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] overflow-hidden flex flex-col md:flex-row transition-all`}>
                                     <div className="p-5 flex-1 border-r border-slate-100 flex gap-4">
                                         <div className="mt-1">
                                             <input 

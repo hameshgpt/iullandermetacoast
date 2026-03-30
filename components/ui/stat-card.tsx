@@ -18,10 +18,10 @@ export function StatCard({ title, value, icon, description, trendVariant = 'neut
     };
 
     const accentStyles = {
-        primary: 'border-t-4 border-t-brand-navy',
-        secondary: 'border-t-4 border-t-brand-slate',
-        success: 'border-t-4 border-t-emerald-600',
-        neutral: ''
+        primary: 'border-t-2 border-t-brand-navy shadow-sm',
+        secondary: 'border-t-2 border-t-brand-slate shadow-sm',
+        success: 'border-t-2 border-t-brand-accent shadow-sm',
+        neutral: 'shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_1px_2px_-1px_rgba(0,0,0,0.03)]'
     };
 
     const iconColors = {
@@ -34,14 +34,14 @@ export function StatCard({ title, value, icon, description, trendVariant = 'neut
     const isLarge = size === 'large';
 
     return (
-        <div className={`bg-white rounded-xl shadow-sm border border-slate-200/60 ${isLarge ? 'p-6' : 'p-5'} flex flex-col gap-4 relative overflow-hidden group hover:shadow-md transition-all ${accentStyles[accentColor]}`} data-testid="stat-card">
+        <div className={`bg-white rounded-md border border-slate-200 ${isLarge ? 'p-6' : 'p-5'} flex flex-col gap-3 relative transition-colors hover:border-slate-300 ${accentStyles[accentColor]}`} data-testid="stat-card">
             <div className="flex items-start justify-between">
                 <span className={`${isLarge ? 'text-sm font-semibold' : 'text-sm font-medium'} text-slate-600`}>{title}</span>
                 {icon && <span className={`transition-colors ${iconColors[accentColor]}`}>{icon}</span>}
             </div>
             
             <div className="flex items-baseline gap-2">
-                <div className={`${isLarge ? 'text-4xl' : 'text-3xl'} font-bold tracking-tight text-slate-900`}>{value}</div>
+                <div className={`${isLarge ? 'text-3xl' : 'text-2xl'} font-semibold tracking-tight text-slate-900`}>{value}</div>
             </div>
 
             {description && (

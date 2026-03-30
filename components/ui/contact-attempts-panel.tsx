@@ -51,7 +51,7 @@ export function ContactAttemptsPanel({ entityType, entityId }: ContactAttemptsPa
     };
 
     if (isLoading) return <div className="p-4 border rounded-md"><LoadingSpinner /></div>;
-    if (isError) return <ErrorState message={error.message} />;
+    if (isError) return <ErrorState message={error.message} compact />;
 
     const attempts = response?.data?.items || [];
 
@@ -62,7 +62,7 @@ export function ContactAttemptsPanel({ entityType, entityId }: ContactAttemptsPa
     };
 
     return (
-        <div className="bg-white border text-sm border-slate-200 rounded-lg overflow-hidden flex flex-col h-[500px]">
+        <div className="bg-white border text-sm border-slate-200 rounded-lg overflow-hidden flex flex-col max-h-[500px]">
             <div className="p-3 bg-slate-50 border-b border-slate-200 font-semibold text-slate-800 flex items-center justify-between">
                 <span>Contact Attempts ({attempts.length})</span>
             </div>

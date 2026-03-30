@@ -95,7 +95,7 @@ export function AssignTaskDialog({ isOpen, onClose, defaultPriority = 'HIGH', ta
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm fade-in">
-            <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
+            <div className="bg-white rounded-lg shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden">
                 <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50">
                     <div className="flex items-center gap-2">
                         {isSuccess ? <CheckCircle2 className="w-5 h-5 text-emerald-600" /> : <ShieldAlert className="w-5 h-5 text-brand-navy" />}
@@ -121,10 +121,10 @@ export function AssignTaskDialog({ isOpen, onClose, defaultPriority = 'HIGH', ta
                 ) : (
                 <div className="p-6 space-y-5">
                     <div>
-                        <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Investigation Subject</label>
+                        <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Investigation Subject</label>
                         <input 
                             type="text" 
-                            className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-navy/20"
+                            className="block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 font-medium placeholder:text-slate-400"
                             value={title}
                             onChange={e => setTitle(e.target.value)}
                             placeholder="Enter task header..."
@@ -133,9 +133,9 @@ export function AssignTaskDialog({ isOpen, onClose, defaultPriority = 'HIGH', ta
                     </div>
                     
                     <div>
-                        <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Required Context (Optional)</label>
+                        <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Required Context (Optional)</label>
                         <textarea 
-                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 min-h-[100px] resize-none"
+                            className="block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 min-h-[80px] resize-none placeholder:text-slate-400"
                             value={description}
                             onChange={e => setDescription(e.target.value)}
                             placeholder="Briefly isolate the anomaly boundaries requiring human verification..."
@@ -143,14 +143,14 @@ export function AssignTaskDialog({ isOpen, onClose, defaultPriority = 'HIGH', ta
                     </div>
 
                     <div>
-                        <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Designate Owner</label>
-                        <div className="flex items-center gap-5 mb-4 p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                            <label className="flex items-center gap-2 text-sm font-bold text-slate-800 cursor-pointer">
-                                <input type="radio" className="w-4 h-4 text-brand-navy focus:ring-brand-navy" checked={assigneeMode === 'SELF'} onChange={() => setAssigneeMode('SELF')} />
+                        <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Designate Owner</label>
+                        <div className="flex items-center gap-5 mb-4 p-3 bg-slate-50 border border-slate-200 rounded-md">
+                            <label className="flex items-center gap-2 text-sm font-bold text-slate-800 cursor-pointer hover:text-brand-navy transition-colors">
+                                <input type="radio" className="w-4 h-4 text-brand-navy focus:ring-brand-navy border-slate-300" checked={assigneeMode === 'SELF'} onChange={() => setAssigneeMode('SELF')} />
                                 Assign to Me <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">(Default)</span>
                             </label>
-                            <label className="flex items-center gap-2 text-sm font-bold text-slate-800 cursor-pointer">
-                                <input type="radio" className="w-4 h-4 text-brand-navy focus:ring-brand-navy" checked={assigneeMode === 'OTHER'} onChange={() => setAssigneeMode('OTHER')} />
+                            <label className="flex items-center gap-2 text-sm font-bold text-slate-800 cursor-pointer hover:text-brand-navy transition-colors">
+                                <input type="radio" className="w-4 h-4 text-brand-navy focus:ring-brand-navy border-slate-300" checked={assigneeMode === 'OTHER'} onChange={() => setAssigneeMode('OTHER')} />
                                 Other Operator
                             </label>
                         </div>
@@ -160,7 +160,7 @@ export function AssignTaskDialog({ isOpen, onClose, defaultPriority = 'HIGH', ta
                                 <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                                 <input 
                                     type="text" 
-                                    className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-navy/20"
+                                    className="block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 pl-9 text-slate-900 font-mono placeholder:text-slate-400"
                                     value={assignedTo}
                                     onChange={e => setAssignedTo(e.target.value)}
                                     placeholder="Paste target Admin/Ops USER_ID UUID here..."
@@ -181,14 +181,14 @@ export function AssignTaskDialog({ isOpen, onClose, defaultPriority = 'HIGH', ta
                         <button 
                             disabled={createTaskMutation.isPending}
                             onClick={onClose}
-                            className="px-4 py-2 bg-white border border-slate-200 text-slate-600 font-bold text-xs rounded-lg hover:bg-slate-50 transition-colors"
+                            className="px-4 py-2 bg-white border border-slate-200 text-slate-600 font-semibold text-xs rounded-md hover:bg-slate-50 transition-colors"
                         >
                             Cancel
                         </button>
                         <button 
                             disabled={createTaskMutation.isPending || title.trim() === ''}
                             onClick={() => createTaskMutation.mutate()}
-                            className="px-6 py-2 bg-brand-navy text-white font-bold text-xs rounded-lg hover:bg-slate-800 transition-colors disabled:opacity-50 inline-flex items-center gap-2"
+                            className="px-6 py-2 bg-brand-navy text-white font-semibold text-xs rounded-md hover:bg-slate-800 transition-colors disabled:opacity-50 inline-flex items-center gap-2"
                         >
                             {createTaskMutation.isPending && <Loader2 className="w-3 h-3 animate-spin"/>}
                             Issue Assignment

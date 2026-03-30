@@ -74,91 +74,106 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
     };
 
     return (
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6 pb-4">
             {mutation.isError && (
-                <ErrorState message={mutation.error.message} className="mb-4 py-3 px-4" />
+                <ErrorState message={mutation.error.message} className="mb-6" compact />
             )}
             
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                {/* 
-                  * CLIENT ID input was explicitly removed per Phase 19 directive.
-                  * We rely strictly on the invisible context hydration (formData.client_id)
-                  * enforced by the parent page and validated by the backend.
-                  */}
-                <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Product Type</label>
-                    <select
-                        name="product_type"
-                        required
-                        value={formData.product_type}
-                        onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
-                    >
-                        <option value="TERM">Term Life</option>
-                        <option value="WHOLE_LIFE">Whole Life</option>
-                        <option value="IUL">Indexed Universal Life (IUL)</option>
-                        <option value="FINAL_EXPENSE">Final Expense</option>
-                    </select>
+            {/* BLOCK 1: Policy Details */}
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                    <h2 className="text-lg font-bold text-brand-navy">1. Policy Details</h2>
                 </div>
-                <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Status</label>
-                    <select
-                        name="status"
-                        required
-                        value={formData.status}
-                        onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
-                    >
-                        <option value="STARTED">Started</option>
-                        <option value="SUBMITTED">Submitted</option>
-                        <option value="APPROVED">Approved</option>
-                        <option value="DECLINED">Declined</option>
-                    </select>
-                </div>
-                <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Face Amount ($)</label>
-                    <input
-                        type="number"
-                        name="face_amount"
-                        min="0"
-                        step="0.01"
-                        value={formData.face_amount}
-                        onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
-                    />
-                </div>
-                <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Monthly Premium ($)</label>
-                    <input
-                        type="number"
-                        name="monthly_premium"
-                        required
-                        min="0"
-                        step="0.01"
-                        value={formData.monthly_premium}
-                        onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
-                    />
+                <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <div>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Product Type</label>
+                        <select
+                            name="product_type"
+                            required
+                            value={formData.product_type}
+                            onChange={handleChange}
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                        >
+                            <option value="TERM">Term Life</option>
+                            <option value="WHOLE_LIFE">Whole Life</option>
+                            <option value="IUL">Indexed Universal Life (IUL)</option>
+                            <option value="FINAL_EXPENSE">Final Expense</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Status</label>
+                        <select
+                            name="status"
+                            required
+                            value={formData.status}
+                            onChange={handleChange}
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                        >
+                            <option value="STARTED">Started</option>
+                            <option value="SUBMITTED">Submitted</option>
+                            <option value="APPROVED">Approved</option>
+                            <option value="DECLINED">Declined</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
-            <div className="pt-6 border-t border-slate-200">
-                <h3 className="text-base font-semibold leading-6 text-slate-900">Existing Coverage (Optional)</h3>
-                <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500">Log prior coverage data for before/after comparison.</p>
-                <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {/* BLOCK 2: Financials */}
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                    <h2 className="text-lg font-bold text-brand-navy">2. Financials</h2>
+                </div>
+                <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label className="block text-sm font-medium leading-6 text-slate-900">Prior Carrier</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Face Amount ($)</label>
+                        <input
+                            type="number"
+                            name="face_amount"
+                            min="0"
+                            step="0.01"
+                            value={formData.face_amount}
+                            onChange={handleChange}
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Monthly Premium ($)</label>
+                        <input
+                            type="number"
+                            name="monthly_premium"
+                            required
+                            min="0"
+                            step="0.01"
+                            value={formData.monthly_premium}
+                            onChange={handleChange}
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 bg-brand-navy/5 text-brand-navy font-bold"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            {/* BLOCK 3: Prior Coverage Analysis */}
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h2 className="text-lg font-bold text-brand-navy">3. Prior Coverage Analysis</h2>
+                    </div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 shadow-sm">Optional</span>
+                </div>
+                <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+                    <div>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Prior Carrier</label>
                         <input
                             type="text"
                             name="existing_carrier_name"
                             value={formData.existing_carrier_name}
                             onChange={handleChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900"
                             placeholder="e.g. Mutual of Omaha"
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium leading-6 text-slate-900">Prior Face Amount ($)</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Prior Face Amount ($)</label>
                         <input
                             type="number"
                             name="existing_face_amount"
@@ -166,12 +181,12 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                             step="0.01"
                             value={formData.existing_face_amount}
                             onChange={handleChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900"
                             placeholder="100000"
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium leading-6 text-slate-900">Prior Monthly Premium ($)</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Prior Monthly Premium ($)</label>
                         <input
                             type="number"
                             name="existing_monthly_premium"
@@ -179,41 +194,48 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                             step="0.01"
                             value={formData.existing_monthly_premium}
                             onChange={handleChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900"
                             placeholder="85.50"
                         />
                     </div>
                 </div>
             </div>
 
-            <div className="space-y-4">
-                {isEditing && (
-                    <div className="sm:col-span-2 pt-4 border-t border-slate-200">
-                        <div className="flex items-center gap-3">
-                            <input
-                                id="referred_to_underwriting"
-                                name="referred_to_underwriting"
-                                type="checkbox"
-                                checked={formData.referred_to_underwriting}
-                                onChange={handleChange}
-                                className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600"
-                            />
+            {/* BLOCK 4: Administrative Workflow */}
+            {isEditing && (
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                        <h2 className="text-lg font-bold text-brand-navy">4. Administrative Workflow</h2>
+                    </div>
+                    <div className="p-6">
+                        <div className="flex items-start gap-3 bg-slate-50 border border-slate-200 rounded-md p-4 max-w-2xl">
+                            <div className="flex h-6 items-center">
+                                <input
+                                    id="referred_to_underwriting"
+                                    name="referred_to_underwriting"
+                                    type="checkbox"
+                                    checked={formData.referred_to_underwriting}
+                                    onChange={handleChange}
+                                    className="h-4 w-4 rounded border-slate-300 text-brand-navy focus:ring-brand-navy"
+                                />
+                            </div>
                             <label htmlFor="referred_to_underwriting" className="text-sm text-slate-700">
-                                <span className="font-semibold block">Refer to Underwriting</span>
-                                <span className="text-xs text-slate-500">Checking this box instantly dispatches system Task creation and logs Underwriting queue assignment securely.</span>
+                                <span className="font-bold text-slate-900 block">Refer to Underwriting</span>
+                                <span className="text-xs text-slate-500 mt-1 block leading-relaxed">Checking this box instantly dispatches system Task creation and logs Underwriting queue assignment securely.</span>
                             </label>
                         </div>
                     </div>
-                )}
-            </div>
+                </div>
+            )}
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+            {/* Footer Actions */}
+            <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-200 mt-8">
                 {onCancel && (
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={mutation.isPending}
-                        className="rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 disabled:opacity-50"
+                        className="rounded-md bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 disabled:opacity-50 hover:text-brand-navy transition-colors"
                     >
                         Cancel
                     </button>
@@ -221,10 +243,10 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                 <button
                     type="submit"
                     disabled={mutation.isPending}
-                    className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 disabled:opacity-50 transition-colors"
+                    className="inline-flex items-center rounded-md bg-brand-navy px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:hover:bg-brand-slate disabled:opacity-50 transition-colors"
                 >
                     {mutation.isPending && <LoadingSpinner size="sm" className="mr-2 text-white" />}
-                    {isEditing ? 'Save Changes' : 'Draft Application'}
+                    {isEditing ? 'Save Application Changes' : 'Draft Application'}
                 </button>
             </div>
         </form>

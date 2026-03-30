@@ -54,14 +54,14 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                     <>
                         <Link 
                             href={`/applications/new?clientId=${clientId}`}
-                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate transform duration-200 hover:shadow-md active:scale-[0.98]"
+                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm ring-1 ring-inset ring-brand-navy hover:bg-brand-slate transition-colors transform duration-200"
                         >
                             <FileText className="mr-1.5 h-4 w-4" />
                             Create Application
                         </Link>
                         <button 
                             onClick={() => setIsEditOpen(true)}
-                            className="inline-flex items-center justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 transition-colors"
+                            className="inline-flex items-center justify-center rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 hover:text-brand-navy transition-colors transform duration-200"
                         >
                             <Pencil className="mr-1.5 h-4 w-4 text-slate-400" />
                             Edit
@@ -70,40 +70,32 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                 }
             />
 
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+            <div className="max-w-5xl mx-auto space-y-6">
                 
-                <div className={`space-y-6 ${isOperationalRole ? 'xl:col-span-2' : 'xl:col-span-3 max-w-5xl mx-auto'}`}>
-                    <DetailSection title="Client Properties">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-4">
-                            <DetailField label="First Name" value={clientData.first_name} />
-                            <DetailField label="Last Name" value={clientData.last_name} />
-                            <DetailField label="Email Address" value={clientData.email} />
-                            <DetailField label="Phone Number" value={clientData.phone} />
-                            <DetailField label="Location State" value={clientData.state?.toUpperCase()} />
-                            <DetailField label="DOB" value={clientData.date_of_birth ? new Date(clientData.date_of_birth).toLocaleDateString() : <span className="text-slate-400 italic font-mono text-xs">ENCRYPTED/PENDING</span>} />
-                        </div>
-                    </DetailSection>
+                <DetailSection title="Client Properties">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-4">
+                        <DetailField label="First Name" value={clientData.first_name} />
+                        <DetailField label="Last Name" value={clientData.last_name} />
+                        <DetailField label="Email Address" value={clientData.email} />
+                        <DetailField label="Phone Number" value={clientData.phone} />
+                        <DetailField label="Location State" value={clientData.state?.toUpperCase()} />
+                        <DetailField label="DOB" value={clientData.date_of_birth ? new Date(clientData.date_of_birth).toLocaleDateString() : <span className="text-slate-400 italic font-mono text-xs">ENCRYPTED/PENDING</span>} />
+                    </div>
+                </DetailSection>
 
-                    {/* Policy Render Spine */}
-                    <PoliciesPanel clientId={clientData.id} />
+                <PoliciesPanel clientId={clientData.id} />
 
-                    {/* Operational Array Row */}
-                    {isOperationalRole && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {isOperationalRole && (
+                    <div className="mt-12 pt-8 border-t border-slate-200">
+                        <h2 className="text-sm font-bold text-slate-900 mb-6 uppercase tracking-wider">Internal Activity</h2>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                            <NotesPanel entityType="CLIENT" entityId={clientData.id} />
                             <TasksPanel entityType="CLIENT" entityId={clientData.id} />
+                            <ContactAttemptsPanel entityType="client_id" entityId={clientData.id} />
                             <DocumentsPanel entityType="CLIENT" entityId={clientData.id} />
                         </div>
-                    )}
-                </div>
-
-                {/* Right Timeline Interaction Vertical Spine */}
-                {isOperationalRole && (
-                    <div className="space-y-6">
-                        <ContactAttemptsPanel entityType="client_id" entityId={clientData.id} />
-                        <NotesPanel entityType="CLIENT" entityId={clientData.id} />
                     </div>
                 )}
-
             </div>
 
             <SidePanel 

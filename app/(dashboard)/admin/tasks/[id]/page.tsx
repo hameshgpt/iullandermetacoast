@@ -108,21 +108,21 @@ export default function TaskWorkspacePage({ params }: { params: { id: string } }
         if (task.linked_entity_type === 'POLICY_COMMISSION') {
             return (
                 <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                    <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex flex-col justify-center">
                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Queue Status</p>
                         <p className="font-mono text-sm font-bold text-slate-900">{context.comp_status}</p>
                     </div>
-                    <div className="bg-rose-50 p-4 rounded-lg border border-rose-100">
-                        <p className="text-[10px] font-bold text-rose-400 uppercase tracking-wider mb-1">Review Reason</p>
-                        <p className="font-mono text-sm font-black text-rose-800">{context.review_reason}</p>
+                    <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex flex-col justify-center">
+                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Review Reason</p>
+                        <p className="font-mono text-sm font-black text-rose-600">{context.review_reason}</p>
                     </div>
-                    <div className="bg-slate-50 p-4 rounded-lg border border-slate-100 flex flex-col justify-center">
+                    <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex flex-col justify-center">
                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Carrier Target</p>
                         <p className="font-bold text-sm text-slate-900">{context.carrier_name}</p>
                     </div>
-                    <div className="bg-emerald-50 p-4 rounded-lg border border-emerald-100 flex flex-col justify-center">
-                        <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mb-1">Mapped Premium</p>
-                        <p className="font-mono text-lg font-black text-emerald-800">${(context.mapped_premium || 0).toLocaleString()}</p>
+                    <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex flex-col justify-center">
+                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Mapped Premium</p>
+                        <p className="font-mono text-lg font-black text-slate-800">${(context.mapped_premium || 0).toLocaleString()}</p>
                     </div>
                 </div>
             );
@@ -131,19 +131,19 @@ export default function TaskWorkspacePage({ params }: { params: { id: string } }
         if (task.linked_entity_type === 'MANAGER_SIGNAL' || task.linked_entity_type === 'USER') {
             return (
                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                     <div className="bg-brand-navy/5 p-4 rounded-lg border border-brand-navy/10 flex flex-col justify-center">
-                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Agent</p>
+                     <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex flex-col justify-center">
+                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Agent</p>
                         <p className="font-bold text-sm text-brand-navy">{context.agent_name}</p>
                     </div>
-                    <div className="bg-orange-50 p-4 rounded-lg border border-orange-100 flex flex-col justify-center">
-                        <p className="text-[10px] font-bold text-orange-600 uppercase tracking-wider mb-1">Pace Percentage</p>
-                        <p className="font-mono text-lg font-black text-orange-800">{context.pace_percentage.toFixed(0)}%</p>
+                    <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex flex-col justify-center">
+                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Pace Percentage</p>
+                        <p className="font-mono text-lg font-black text-slate-800">{context.pace_percentage.toFixed(0)}%</p>
                     </div>
-                    <div className="bg-emerald-50 p-4 rounded-lg border border-emerald-100 flex flex-col justify-center">
-                        <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mb-1">Projected Finish</p>
-                        <p className="font-mono text-sm font-black text-emerald-800">${(context.projected_finish || 0).toLocaleString()}</p>
+                    <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex flex-col justify-center">
+                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Projected Finish</p>
+                        <p className="font-mono text-sm font-black text-slate-800">${(context.projected_finish || 0).toLocaleString()}</p>
                     </div>
-                    <div className="bg-slate-50 p-4 rounded-lg border border-slate-100 flex flex-col justify-center">
+                    <div className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex flex-col justify-center">
                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Deal Count</p>
                         <p className="font-mono text-sm font-bold text-slate-900">{context.deal_count}</p>
                     </div>
@@ -244,19 +244,20 @@ export default function TaskWorkspacePage({ params }: { params: { id: string } }
                             {history.length === 0 ? (
                                 <p className="text-xs text-center text-slate-400 font-bold uppercase py-8">No events traced.</p>
                             ) : (
-                                <div className="space-y-6 relative before:absolute before:inset-0 before:ml-[11px] before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 before:to-transparent">
+                                <div className="space-y-4">
                                     {history.map((h: any, i: number) => (
-                                        <div key={h.id} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                                            <div className="flex items-center justify-center w-6 h-6 rounded-full border border-white bg-slate-200 text-slate-500 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-                                                <div className="w-2 h-2 bg-brand-navy rounded-full" />
+                                        <div key={h.id} className="flex gap-4 group">
+                                            <div className="relative mt-1">
+                                                <div className="w-2 h-2 rounded-full bg-slate-300 ring-4 ring-white shadow-sm z-10 relative" />
+                                                {i !== history.length - 1 && <div className="absolute top-2 bottom-[-1rem] left-1/2 -ml-[1px] w-[2px] bg-slate-100" />}
                                             </div>
-                                            <div className="w-[calc(100%-2rem)] md:w-[calc(50%-1.5rem)] p-3 rounded-lg border border-slate-100 bg-white shadow-sm">
-                                                <div className="flex items-center justify-between space-x-2 mb-1">
+                                            <div className="flex-1 bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                                                <div className="flex items-center justify-between gap-2 mb-1">
                                                     <div className="font-bold text-slate-900 text-xs">{h.action}</div>
-                                                    <time className="font-mono text-[9px] text-slate-400">{format(new Date(h.created_at), 'MMM dd HH:mm')}</time>
+                                                    <time className="font-mono text-[9px] font-bold text-slate-400">{format(new Date(h.created_at), 'MMM dd HH:mm')}</time>
                                                 </div>
-                                                <div className="text-slate-500 text-[10px] font-bold mt-1">
-                                                    Actor: {h.first_name ? `${h.first_name} ${h.last_name}` : 'SYSTEM'}
+                                                <div className="text-slate-500 text-[10px] font-bold">
+                                                    Actor: <span className="text-brand-navy">{h.first_name ? `${h.first_name} ${h.last_name}` : 'SYSTEM'}</span>
                                                 </div>
                                             </div>
                                         </div>
