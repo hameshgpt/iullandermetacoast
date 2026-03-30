@@ -48,7 +48,8 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
                 assigned_agent_id: user.id,
                 annual_premium: annualPremium,
                 existing_annual_premium: existingAnnualPremium,
-                is_eligible_for_ranking: payload.application.payment_timing === 'PAID_TODAY'
+                is_eligible_for_ranking: payload.application.payment_timing === 'PAID_TODAY',
+                submission_date: new Date().toISOString()
             });
 
             await writeAuditLog(client, user.id, 'APPLICATION_CREATED', 'APPLICATION', appRecord.id, null, appRecord, 'UI_AGENT');
