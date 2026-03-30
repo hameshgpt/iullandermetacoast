@@ -208,9 +208,9 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient) {
     
     const { rows: activeNr } = await client.query(`SELECT COUNT(*) as count FROM policy_commissions WHERE comp_status = 'NEEDS_REVIEW'`);
     const { rows: resolved7d } = await client.query(`
-        SELECT COUNT(DISTINCT record_id) as count 
+        SELECT COUNT(DISTINCT entity_id) as count 
         FROM audit_logs 
-        WHERE action = 'COMMISSION_RECALCULATED' AND table_name = 'COMMISSION' AND created_at >= NOW() - INTERVAL '7 days'
+        WHERE action_type = 'COMMISSION_RECALCULATED' AND entity_type = 'COMMISSION' AND created_at >= NOW() - INTERVAL '7 days'
     `);
     const { rows: oldPending } = await client.query(`SELECT MIN(created_at) as oldest_date FROM policy_commissions WHERE comp_status = 'NEEDS_REVIEW'`);
 
@@ -254,17 +254,17 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient) {
             p.id as policy_id, 
             u.first_name as agent_first, u.last_name as agent_last, 
             c.name as carrier_name, 
-            COALESCE(al.old_data->>'review_reason', 'UNKNOWN') as previous_reason,
+            COALESCE(al.old_values->>'review_reason', 'UNKNOWN') as previous_reason,
             au.first_name as resolver_first, au.last_name as resolver_last,
             al.created_at as resolved_at
         FROM audit_logs al
-        JOIN policy_commissions pc ON al.record_id = pc.id AND al.table_name = 'COMMISSION'
+        JOIN policy_commissions pc ON al.entity_id = pc.id AND al.entity_type = 'COMMISSION'
         JOIN policies p ON pc.policy_id = p.id
         JOIN applications a ON p.application_id = a.id
         JOIN users u ON a.agent_id = u.id
         JOIN carriers c ON a.carrier_id = c.id
         LEFT JOIN users au ON al.user_id = au.id
-        WHERE al.action = 'COMMISSION_RECALCULATED'
+        WHERE al.action_type = 'COMMISSION_RECALCULATED'
         ORDER BY al.created_at DESC
         LIMIT 5
     `);
