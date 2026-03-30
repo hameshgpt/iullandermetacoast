@@ -202,8 +202,8 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient) {
     const { rows: avgRes } = await client.query(`
         SELECT COALESCE(AVG(EXTRACT(EPOCH FROM (r.created_at - n.created_at))/3600), 0) as avg_resolution_hours
         FROM audit_logs r
-        JOIN audit_logs n ON r.record_id = n.record_id AND r.table_name = 'COMMISSION' AND n.table_name = 'COMMISSION' AND n.action = 'COMPENSATION_NEEDS_REVIEW'
-        WHERE r.action = 'COMMISSION_RECALCULATED'
+        JOIN audit_logs n ON r.entity_id = n.entity_id AND r.entity_type = 'COMMISSION' AND n.entity_type = 'COMMISSION' AND n.action_type = 'COMPENSATION_NEEDS_REVIEW'
+        WHERE r.action_type = 'COMMISSION_RECALCULATED'
     `);
     
     const { rows: activeNr } = await client.query(`SELECT COUNT(*) as count FROM policy_commissions WHERE comp_status = 'NEEDS_REVIEW'`);
