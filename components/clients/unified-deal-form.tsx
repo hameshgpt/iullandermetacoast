@@ -260,7 +260,7 @@ export function UnifiedDealForm() {
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-900">Face Amount ($)</label>
-                        <input type="number" name="face_amount" min="0" step="1000" placeholder="250000" value={dealData.face_amount} onChange={handleDealChange}
+                        <input type="number" name="face_amount" min="0" step="1" placeholder="250000" value={dealData.face_amount} onChange={handleDealChange}
                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
                     </div>
                     <div>
