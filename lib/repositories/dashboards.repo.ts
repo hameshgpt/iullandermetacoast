@@ -217,7 +217,7 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient) {
     // 2. Failure Breakdown
     const { rows: breakdownRows } = await client.query(`
         SELECT 
-            COALESCE(pc.review_reason, 'UNKNOWN') as reason,
+            'NEEDS_COMP_REVIEW' as reason,
             c.name as carrier_name,
             a.product_type as crm_product_type,
             COUNT(*) as count
@@ -226,7 +226,7 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient) {
         JOIN applications a ON p.application_id = a.id
         JOIN carriers c ON a.carrier_id = c.id
         WHERE pc.comp_status = 'NEEDS_REVIEW'
-        GROUP BY pc.review_reason, c.name, a.product_type
+        GROUP BY c.name, a.product_type
         ORDER BY count DESC
     `);
     const totalNr = parseInt(activeNr[0].count, 10);
