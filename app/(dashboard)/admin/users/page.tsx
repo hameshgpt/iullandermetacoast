@@ -25,6 +25,7 @@ export default function AdminUsersPage() {
     const [email, setEmail] = useState('');
     const [role, setRole] = useState('AGENT');
     const [pwd, setPwd] = useState('');
+    const [createSubmitting, setCreateSubmitting] = useState(false);
 
     // Reset password modal
     const [resetUserId, setResetUserId] = useState<string | null>(null);
@@ -60,6 +61,8 @@ export default function AdminUsersPage() {
 
     async function handleCreate(e: React.FormEvent) {
         e.preventDefault();
+        if (createSubmitting) return;
+        setCreateSubmitting(true);
         try {
             const res = await fetch('/api/admin/users', {
                 method: 'POST',
@@ -75,6 +78,8 @@ export default function AdminUsersPage() {
             fetchUsers();
         } catch (err: any) {
             alert(err.message);
+        } finally {
+            setCreateSubmitting(false);
         }
     }
 
@@ -207,7 +212,9 @@ export default function AdminUsersPage() {
                             <input required type="text" value={pwd} onChange={e => setPwd(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm font-mono" placeholder="Set a strong temporary password" />
                         </div>
                         <div className="col-span-2 mt-2">
-                            <button type="submit" className="w-full py-2.5 rounded text-white font-bold text-[12px] uppercase tracking-widest bg-slate-900 hover:bg-slate-800 transition-colors shadow-sm">Execute Provisioning</button>
+                            <button type="submit" disabled={createSubmitting} className="w-full py-2.5 rounded text-white font-bold text-[12px] uppercase tracking-widest bg-slate-900 hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
+                                {createSubmitting ? 'Provisioning...' : 'Execute Provisioning'}
+                            </button>
                         </div>
                     </form>
                 </div>
