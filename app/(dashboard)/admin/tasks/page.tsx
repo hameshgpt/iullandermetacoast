@@ -117,7 +117,7 @@ export default function AdminTasksPage() {
                     <table className="w-full text-sm text-left align-middle border-collapse text-slate-700">
                         <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                             <tr>
-                                <th className="px-6 py-4 w-12 text-center">
+                                <th className="px-4 py-2.5 w-12 text-center">
                                     <input 
                                         type="checkbox" 
                                         className="rounded border-slate-300 text-brand-navy focus:ring-brand-navy/20 cursor-pointer shadow-sm"
@@ -125,11 +125,11 @@ export default function AdminTasksPage() {
                                         onChange={toggleAll}
                                     />
                                 </th>
-                                <th className="px-6 py-4 w-1/3">Subject</th>
-                                <th className="px-6 py-4">Status</th>
-                                <th className="px-6 py-4">Assigned To</th>
-                                <th className="px-6 py-4">Generated</th>
-                                <th className="px-6 py-4 text-right">Owner Action</th>
+                                <th className="px-4 py-2.5 w-1/3">Subject</th>
+                                <th className="px-4 py-2.5">Status</th>
+                                <th className="px-4 py-2.5">Assigned To</th>
+                                <th className="px-4 py-2.5">Generated</th>
+                                <th className="px-4 py-2.5 text-right">Owner Action</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-50">
@@ -143,7 +143,7 @@ export default function AdminTasksPage() {
                                 <tr id={`row-${t.id}`} key={t.id} className={`hover:bg-slate-50 transition-colors ${
                                     highlightId === t.id ? 'bg-amber-50 shadow-inner' : t.status === 'DONE' ? 'opacity-60 bg-slate-50/50' : ''
                                 } ${selectedIds.includes(t.id) ? 'bg-brand-light/30' : ''}`}>
-                                    <td className="px-6 py-4 text-center">
+                                    <td className="px-4 py-2 text-center">
                                         <div className="flex items-center gap-3">
                                             <input 
                                                 type="checkbox" 
@@ -153,7 +153,7 @@ export default function AdminTasksPage() {
                                             />
                                         </div>
                                     </td>
-                                    <td className="px-6 py-4">
+                                    <td className="px-4 py-2">
                                         <a href={`/admin/tasks/${t.id}`} className="font-bold text-brand-navy hover:underline">{t.title}</a>
                                         <p className="text-xs text-slate-500 mt-1 line-clamp-1">{t.description || 'No extended criteria.'}</p>
                                         <div className="flex gap-2 mt-2 items-center">
@@ -163,10 +163,10 @@ export default function AdminTasksPage() {
                                             )}
                                         </div>
                                     </td>
-                                    <td className="px-6 py-4">
+                                    <td className="px-4 py-2">
                                         <Badge statusType="task" statusValue={t.status} />
                                     </td>
-                                    <td className="px-6 py-4">
+                                    <td className="px-4 py-2">
                                         {t.assigned_user_name ? (
                                             <div className="flex items-center gap-2">
                                                 <div className="w-6 h-6 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center text-[10px] font-bold text-slate-600 shadow-sm">
@@ -178,10 +178,10 @@ export default function AdminTasksPage() {
                                             <span className="text-xs font-bold text-slate-400 italic">Unassigned</span>
                                         )}
                                     </td>
-                                    <td className="px-6 py-4 text-xs font-bold text-slate-500">
+                                    <td className="px-4 py-2 text-xs font-medium text-slate-400">
                                         {formatDistanceToNow(new Date(t.created_at), { addSuffix: true })}
                                     </td>
-                                    <td className="px-6 py-4 text-right">
+                                    <td className="px-4 py-2 text-right">
                                         <div className="flex items-center justify-end gap-2 isolate">
                                             {t.status === 'OPEN' && (
                                                 <button 

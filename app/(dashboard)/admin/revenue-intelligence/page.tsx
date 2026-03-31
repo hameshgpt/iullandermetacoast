@@ -136,21 +136,21 @@ export default function RevenueIntelligencePage() {
                             <table className="w-full text-sm text-left align-middle text-slate-700">
                                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                                     <tr>
-                                        <th className="px-6 py-4">Carrier</th>
-                                        <th className="px-6 py-4 text-right">Written Premium</th>
-                                        <th className="px-6 py-4 text-right">Agency Gross</th>
-                                        <th className="px-6 py-4 text-right text-brand-navy">Net Override</th>
-                                        <th className="px-6 py-4 text-right text-emerald-600">Margin</th>
+                                        <th className="px-4 py-2.5">Carrier</th>
+                                        <th className="px-4 py-2.5 text-right">Written Premium</th>
+                                        <th className="px-4 py-2.5 text-right">Agency Gross</th>
+                                        <th className="px-4 py-2.5 text-right text-brand-navy">Net Override</th>
+                                        <th className="px-4 py-2.5 text-right text-emerald-600">Margin</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100">
                                     {carriers.map((c: any) => (
                                         <tr key={c.carrier_id} className="hover:bg-slate-50/60 transition-colors border-b border-slate-100 last:border-0">
-                                            <td className="px-6 py-4 font-bold text-slate-900">{c.carrier_name}</td>
-                                            <td className="px-6 py-4 text-right font-mono text-xs font-semibold text-slate-500">${(c.premium || 0).toLocaleString()}</td>
-                                            <td className="px-6 py-4 text-right font-mono text-xs border-l border-slate-50 font-bold">${(c.agency_gross_commission || 0).toLocaleString()}</td>
-                                            <td className="px-6 py-4 text-right font-mono text-xs font-bold text-brand-navy bg-slate-50/50">${(c.net_override || 0).toLocaleString()}</td>
-                                            <td className="px-6 py-4 text-right font-mono text-[10px] font-black tracking-widest text-emerald-600 border-l border-slate-50 border-r border-slate-50">{(c.margin_pct || 0).toFixed(1)}%</td>
+                                            <td className="px-4 py-2 font-bold text-slate-900">{c.carrier_name}</td>
+                                            <td className="px-4 py-2 text-right font-mono text-[11px] font-medium text-slate-400">${(c.premium || 0).toLocaleString()}</td>
+                                            <td className="px-4 py-2 text-right font-mono text-[11px] font-medium text-slate-500 border-l border-slate-50">${(c.agency_gross_commission || 0).toLocaleString()}</td>
+                                            <td className="px-4 py-2 text-right font-mono text-xs font-bold text-brand-navy bg-slate-50/50">${(c.net_override || 0).toLocaleString()}</td>
+                                            <td className="px-4 py-2 text-right font-mono text-[10px] font-black tracking-widest text-emerald-600 border-l border-slate-50 border-r border-slate-50">{(c.margin_pct || 0).toFixed(1)}%</td>
                                         </tr>
                                     ))}
                                     {carriers.length === 0 && <tr><td colSpan={5} className="px-6 py-8"><EmptyState title="No Carriers" description="No active carrier data available for this range." /></td></tr>}
@@ -168,21 +168,21 @@ export default function RevenueIntelligencePage() {
                             <table className="w-full text-sm text-left align-middle text-slate-700">
                                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                                     <tr>
-                                        <th className="px-6 py-4">CRM Product</th>
-                                        <th className="px-6 py-4 text-right">Written Premium</th>
-                                        <th className="px-6 py-4 text-right">Agent Comm.</th>
-                                        <th className="px-6 py-4 text-right text-brand-navy">Net Override</th>
-                                        <th className="px-6 py-4 text-right text-emerald-600">Margin</th>
+                                        <th className="px-4 py-2.5">CRM Product</th>
+                                        <th className="px-4 py-2.5 text-right">Written Premium</th>
+                                        <th className="px-4 py-2.5 text-right">Agent Comm.</th>
+                                        <th className="px-4 py-2.5 text-right text-brand-navy">Net Override</th>
+                                        <th className="px-4 py-2.5 text-right text-emerald-600">Margin</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100">
                                     {products.map((p: any) => (
                                         <tr key={p.crm_product_type} className="hover:bg-slate-50/60 transition-colors border-b border-slate-100 last:border-0">
-                                            <td className="px-6 py-4 font-mono text-[10px] uppercase font-black tracking-widest text-slate-800">{p.crm_product_type}</td>
-                                            <td className="px-6 py-4 text-right font-mono text-xs font-semibold text-slate-500">${(p.premium || 0).toLocaleString()}</td>
-                                            <td className="px-6 py-4 text-right font-mono text-xs border-l border-slate-50 font-bold">${(p.agent_commission || 0).toLocaleString()}</td>
-                                            <td className="px-6 py-4 text-right font-mono text-xs font-bold text-brand-navy bg-slate-50/50">${(p.net_override || 0).toLocaleString()}</td>
-                                            <td className="px-6 py-4 text-right font-mono text-[10px] font-black tracking-widest text-emerald-600 border-l border-slate-50 border-r border-slate-50">{(p.margin_pct || 0).toFixed(1)}%</td>
+                                            <td className="px-4 py-2 font-mono text-[10px] uppercase font-black tracking-widest text-slate-800">{p.crm_product_type}</td>
+                                            <td className="px-4 py-2 text-right font-mono text-[11px] font-medium text-slate-400">${(p.premium || 0).toLocaleString()}</td>
+                                            <td className="px-4 py-2 text-right font-mono text-[11px] font-medium text-slate-500 border-l border-slate-50">${(p.agent_commission || 0).toLocaleString()}</td>
+                                            <td className="px-4 py-2 text-right font-mono text-xs font-bold text-brand-navy bg-slate-50/50">${(p.net_override || 0).toLocaleString()}</td>
+                                            <td className="px-4 py-2 text-right font-mono text-[10px] font-black tracking-widest text-emerald-600 border-l border-slate-50 border-r border-slate-50">{(p.margin_pct || 0).toFixed(1)}%</td>
                                         </tr>
                                     ))}
                                     {products.length === 0 && <tr><td colSpan={5} className="px-6 py-8"><EmptyState title="No Products" description="No active product data available for this range." /></td></tr>}
@@ -201,21 +201,21 @@ export default function RevenueIntelligencePage() {
                         <table className="w-full text-sm text-left align-middle text-slate-700">
                             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                                 <tr>
-                                    <th className="px-6 py-4">Agent</th>
-                                    <th className="px-6 py-4 text-right">Written Premium</th>
-                                    <th className="px-6 py-4 text-right">Agent Comm.</th>
-                                    <th className="px-6 py-4 text-right text-brand-navy">Net Override</th>
-                                    <th className="px-6 py-4 text-right text-emerald-600">Margin</th>
+                                    <th className="px-4 py-2.5">Agent</th>
+                                    <th className="px-4 py-2.5 text-right">Written Premium</th>
+                                    <th className="px-4 py-2.5 text-right">Agent Comm.</th>
+                                    <th className="px-4 py-2.5 text-right text-brand-navy">Net Override</th>
+                                    <th className="px-4 py-2.5 text-right text-emerald-600">Margin</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100">
                                 {agents.map((ag: any) => (
                                     <tr key={ag.agent_id} className="hover:bg-slate-50/60 transition-colors border-b border-slate-100 last:border-0">
-                                        <td className="px-6 py-4 font-bold text-slate-900">{ag.agent_name}</td>
-                                        <td className="px-6 py-4 text-right font-mono text-xs font-semibold text-slate-500">${(ag.premium || 0).toLocaleString()}</td>
-                                        <td className="px-6 py-4 text-right font-mono text-xs border-l border-slate-50 font-bold">${(ag.agent_commission || 0).toLocaleString()}</td>
-                                        <td className="px-6 py-4 text-right font-mono text-xs font-bold text-brand-navy border-l border-slate-50 bg-slate-50/50">${(ag.net_override || 0).toLocaleString()}</td>
-                                        <td className="px-6 py-4 text-right font-mono text-[10px] font-black tracking-widest text-emerald-600 border-l border-slate-50 border-r border-slate-50">{(ag.margin_pct || 0).toFixed(1)}%</td>
+                                        <td className="px-4 py-2 font-bold text-slate-900">{ag.agent_name}</td>
+                                        <td className="px-4 py-2 text-right font-mono text-[11px] font-medium text-slate-400">${(ag.premium || 0).toLocaleString()}</td>
+                                        <td className="px-4 py-2 text-right font-mono text-[11px] font-medium text-slate-500 border-l border-slate-50">${(ag.agent_commission || 0).toLocaleString()}</td>
+                                        <td className="px-4 py-2 text-right font-mono text-xs font-bold text-brand-navy border-l border-slate-50 bg-slate-50/50">${(ag.net_override || 0).toLocaleString()}</td>
+                                        <td className="px-4 py-2 text-right font-mono text-[10px] font-black tracking-widest text-emerald-600 border-l border-slate-50 border-r border-slate-50">{(ag.margin_pct || 0).toFixed(1)}%</td>
                                     </tr>
                                 ))}
                                 {agents.length === 0 && <tr><td colSpan={5} className="px-6 py-8"><EmptyState title="No Agents" description="No active agent ledger data available for this range." /></td></tr>}

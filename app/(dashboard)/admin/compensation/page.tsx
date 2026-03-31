@@ -311,17 +311,17 @@ export default function AdminCompensationPage() {
                         <table className="w-full text-sm text-left align-middle text-slate-700">
                             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                                 <tr>
-                                    <th className="px-6 py-4">Carrier</th>
-                                    <th className="px-6 py-4">CRM Product Type <span className="text-slate-400 font-medium lowercase ml-1">(Standardized)</span></th>
-                                    <th className="px-6 py-4">Engine Matrix Key</th>
+                                    <th className="px-4 py-2.5">Carrier</th>
+                                    <th className="px-4 py-2.5">CRM Product Type <span className="text-slate-400 font-medium lowercase ml-1">(Standardized)</span></th>
+                                    <th className="px-4 py-2.5">Engine Matrix Key</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100">
                                 {mappings.map(m => (
                                     <tr key={m.id} className="hover:bg-slate-50 transition-colors">
-                                        <td className="px-6 py-4 font-bold text-slate-900">{m.carrier_name}</td>
-                                        <td className="px-6 py-4 font-mono text-sm text-slate-600">{m.crm_product_type}</td>
-                                        <td className="px-6 py-4 font-mono text-brand-navy font-semibold">{m.schedule_product_code}</td>
+                                        <td className="px-4 py-2 font-bold text-slate-900">{m.carrier_name}</td>
+                                        <td className="px-4 py-2 font-mono text-sm text-slate-600">{m.crm_product_type}</td>
+                                        <td className="px-4 py-2 font-mono text-brand-navy font-semibold">{m.schedule_product_code}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -414,37 +414,37 @@ export default function AdminCompensationPage() {
                         <table className="w-full text-sm text-left align-middle text-slate-700">
                             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
                                 <tr>
-                                    <th className="px-6 py-4">Matrix Block</th>
-                                    <th className="px-6 py-4">Contract Lvl</th>
-                                    <th className="px-6 py-4">Conditions</th>
-                                    <th className="px-6 py-4">Output Comp</th>
-                                    <th className="px-6 py-4">Active Bound</th>
-                                    <th className="px-6 py-4 w-24"></th>
+                                    <th className="px-4 py-2.5">Matrix Block</th>
+                                    <th className="px-4 py-2.5">Contract Lvl</th>
+                                    <th className="px-4 py-2.5">Conditions</th>
+                                    <th className="px-4 py-2.5">Output Comp</th>
+                                    <th className="px-4 py-2.5">Active Bound</th>
+                                    <th className="px-4 py-2.5 w-24"></th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100">
                                 {schedules.map(s => (
                                     <tr key={s.id} className="hover:bg-slate-50 transition-colors group">
-                                        <td className="px-6 py-4">
+                                        <td className="px-4 py-2">
                                             <div className="font-bold text-slate-900 text-xs uppercase">{s.carrier_name}</div>
                                             <div className="text-xs font-mono text-slate-500">{s.schedule_product_code}</div>
                                         </td>
-                                        <td className="px-6 py-4 font-extrabold text-brand-navy">{s.contract_level}%</td>
-                                        <td className="px-6 py-4 text-xs space-y-1 font-mono text-slate-600">
+                                        <td className="px-4 py-2 font-extrabold text-brand-navy">{s.contract_level}%</td>
+                                        <td className="px-4 py-2 text-xs space-y-1 font-mono text-slate-600">
                                             {s.term_years && <div className="bg-slate-100 px-2 py-0.5 rounded inline-block mr-1">T{s.term_years}</div>}
                                             {s.min_age !== null && <div className="bg-slate-100 px-2 py-0.5 rounded inline-block mr-1">Age {s.min_age}-{s.max_age}</div>}
                                             {s.product_variant && <div className="bg-slate-100 px-2 py-0.5 rounded inline-block mr-1">{s.product_variant}</div>}
                                             {!s.term_years && s.min_age === null && !s.product_variant && <span className="text-slate-400 italic">Universal Base</span>}
                                         </td>
-                                        <td className="px-6 py-4">
+                                        <td className="px-4 py-2">
                                             <div className="font-bold text-emerald-700">{s.agency_comp_percent}% Gross</div>
                                             <div className="text-[10px] uppercase font-bold text-slate-500 tracking-widest">{s.advance_months} MO ADV</div>
                                         </td>
-                                        <td className="px-6 py-4">
+                                        <td className="px-4 py-2">
                                             <div className="text-xs font-bold text-slate-500">Since {new Date(s.effective_start_date).toLocaleDateString()}</div>
                                             {s.effective_end_date && <div className="text-xs text-rose-500">Until {new Date(s.effective_end_date).toLocaleDateString()}</div>}
                                         </td>
-                                        <td className="px-6 py-4 text-right">
+                                        <td className="px-4 py-2 text-right">
                                             <button onClick={() => handleRetireSchedule(s.id)} className="text-[10px] uppercase tracking-wider font-bold text-rose-600 bg-rose-50 border border-rose-200 hover:bg-rose-100 px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">Retire</button>
                                         </td>
                                     </tr>
@@ -483,7 +483,7 @@ export default function AdminCompensationPage() {
                                 <div id={`row-${q.commission_id}`} key={q.commission_id} className={`bg-white border ${
                                     highlightId === q.commission_id ? 'border-amber-400 ring-2 ring-amber-400/20 bg-amber-50 shadow-inner' : selectedIds.includes(q.commission_id) ? 'border-brand-navy ring-1 ring-brand-navy/20 bg-brand-light/20' : 'border-slate-200'
                                 } rounded-md shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] overflow-hidden flex flex-col md:flex-row transition-all`}>
-                                    <div className="p-5 flex-1 border-r border-slate-100 flex gap-4">
+                                    <div className="p-4 flex-1 border-r border-slate-100 flex gap-4">
                                         <div className="mt-1">
                                             <input 
                                                 type="checkbox" 
@@ -545,7 +545,7 @@ export default function AdminCompensationPage() {
                                     </div>
                                     </div>
                                     
-                                    <div className="p-5 bg-slate-50 w-full md:w-64 flex flex-col justify-center space-y-3">
+                                    <div className="p-4 bg-slate-50 w-full md:w-64 flex flex-col justify-center space-y-3">
                                         <p className="text-xs font-bold text-slate-500 uppercase tracking-wider text-center mb-1">Resolution Actions</p>
                                         <button 
                                             onClick={() => handleFixMapping(q)}

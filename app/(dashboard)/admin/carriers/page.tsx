@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-
+import { Badge } from '@/components/ui/badge';
 import { Pencil } from 'lucide-react';
 
 type CarrierRow = {
@@ -182,18 +182,18 @@ export default function AdminCarriersPage() {
                 <table className="w-full text-sm text-left min-w-[1000px]">
                     <thead className="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-500 font-bold tracking-wider">
                         <tr>
-                            <th className="px-6 py-4">Carrier</th>
-                            <th className="px-6 py-4">Status</th>
-                            <th className="px-6 py-4 text-center">Mappings</th>
-                            <th className="px-6 py-4 text-center">Schedules</th>
-                            <th className="px-6 py-4 text-center">Matrices</th>
-                            <th className="px-6 py-4 text-right">Baseline Defaults</th>
+                            <th className="px-4 py-2.5">Carrier</th>
+                            <th className="px-4 py-2.5">Status</th>
+                            <th className="px-4 py-2.5 text-center">Mappings</th>
+                            <th className="px-4 py-2.5 text-center">Schedules</th>
+                            <th className="px-4 py-2.5 text-center">Matrices</th>
+                            <th className="px-4 py-2.5 text-right">Baseline Defaults</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                         {carriers.map(c => (
                             <tr key={c.id} className="hover:bg-slate-50/50 transition-colors group">
-                                <td className="px-6 py-4 min-w-[200px]">
+                                <td className="px-4 py-2 min-w-[200px]">
                                     {editingId === c.id ? (
                                         <div className="space-y-2">
                                             <input value={editName} onChange={e => setEditName(e.target.value)} placeholder="Name" className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md p-1.5 text-sm w-full shadow-sm" />
@@ -202,37 +202,29 @@ export default function AdminCarriersPage() {
                                         <div className="font-bold text-slate-900">{c.name}</div>
                                     )}
                                 </td>
-                                <td className="px-6 py-4">
-                                    {c.is_active ? (
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-widest shadow-sm">
-                                            Active
-                                        </span>
-                                    ) : (
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 uppercase tracking-widest shadow-sm">
-                                            Hidden
-                                        </span>
-                                    )}
+                                <td className="px-4 py-2">
+                                    <Badge variant={c.is_active ? 'active' : 'issue'}>{c.is_active ? 'Active' : 'Hidden'}</Badge>
                                 </td>
                                 
-                                <td className="px-6 py-4 text-center">
+                                <td className="px-4 py-2 text-center">
                                     <Link href={`/admin/compensation?activeTab=mappings&carrierId=${c.id}`} className={`font-mono font-bold text-sm hover:underline ${c.mapping_count && c.mapping_count > 0 ? 'text-brand-navy' : 'text-slate-400'}`}>
                                         {c.mapping_count || 0}
                                     </Link>
                                 </td>
                                 
-                                <td className="px-6 py-4 text-center">
+                                <td className="px-4 py-2 text-center">
                                     <Link href={`/admin/compensation?activeTab=schedules&carrierId=${c.id}`} className={`font-mono font-bold text-sm hover:underline ${c.schedule_count && c.schedule_count > 0 ? 'text-brand-navy' : 'text-slate-400'}`}>
                                         {c.schedule_count || 0}
                                     </Link>
                                 </td>
 
-                                <td className="px-6 py-4 text-center">
-                                    <Link href={`/admin/compensation?carrierId=${c.id}`} className="inline-block px-3 py-1.5 bg-white border border-slate-200 hover:border-brand-navy hover:text-brand-navy text-slate-600 rounded text-xs font-bold shadow-sm transition-colors uppercase tracking-wider">
+                                <td className="px-4 py-2 text-center">
+                                    <Link href={`/admin/compensation?carrierId=${c.id}`} className="inline-block px-3 py-1.5 bg-white border border-slate-200 hover:border-brand-navy hover:text-brand-navy text-slate-600 rounded text-[10px] font-bold shadow-sm transition-colors uppercase tracking-wider">
                                         Manage
                                     </Link>
                                 </td>
 
-                                <td className="px-6 py-4 text-right">
+                                <td className="px-4 py-2 text-right">
                                     {editingId === c.id ? (
                                         <div className="flex flex-col items-end gap-2 bg-slate-50 p-4 rounded-lg border border-slate-200 shadow-sm">
                                             <div className="flex items-center gap-3">
