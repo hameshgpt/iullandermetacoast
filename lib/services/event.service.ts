@@ -36,7 +36,7 @@ export interface EmitEventDTO {
  */
 export async function emitSystemEvent(dto: EmitEventDTO, clientTx?: any) {
     const query = `
-        INSERT INTO system_events (event_type, entity_type, entity_id, user_id, payload)
+        INSERT INTO system_events (event_type, entity_type, entity_id, actor_user_id, payload)
         VALUES ($1, $2, $3, $4, $5)
         RETURNING *
     `;
@@ -75,7 +75,7 @@ export async function getEntityTimeline(entity_type: EntityType, entity_id: stri
     const { rows } = await pool.query(`
         SELECT e.*, u.first_name as actor_first_name, u.last_name as actor_last_name, u.role as actor_role
         FROM system_events e
-        LEFT JOIN users u ON e.user_id = u.id
+        LEFT JOIN users u ON e.actor_user_id = u.id
         WHERE e.entity_type = $1 AND e.entity_id = $2
         ORDER BY e.created_at DESC
     `, [entity_type, entity_id]);

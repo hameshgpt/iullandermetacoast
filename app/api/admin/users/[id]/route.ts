@@ -28,8 +28,8 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
                 const targetStatus = is_active ? 'ACTIVE' : 'SUSPENDED';
                 const disabled_reason = is_active ? null : (body.disabled_reason || 'Disabled by Admin');
                 await client.query(
-                    'UPDATE users SET status = $1 WHERE id = $2',
-                    [targetStatus, params.id]
+                    'UPDATE users SET status = $1, is_active = $2, disabled_reason = $3, disabled_at = CASE WHEN $2 THEN NULL ELSE NOW() END WHERE id = $4',
+                    [targetStatus, is_active, disabled_reason, params.id]
                 );
                 await emitSystemEvent({
                     event_type: is_active ? 'USER_REACTIVATED' : 'USER_DISABLED',
