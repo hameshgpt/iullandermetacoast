@@ -121,29 +121,29 @@ export default function CommissionsListPage() {
                 }
             />
 
-            {/* Top Row Restructuring: Verified, Estimated, Post-Dated */}
+            {/* Top Row Restructuring: Pipeline Earned, Carrier Settled, Post-Dated */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-6">
-                <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                        <DollarSign className="w-24 h-24" />
+                <div className="bg-emerald-50/30 rounded flex flex-col justify-center px-6 py-8 border border-emerald-100 shadow-md relative overflow-hidden group">
+                    <div className="absolute top-0 right-0 p-4 opacity-[0.03] group-hover:opacity-10 transition-opacity">
+                        <Activity className="w-24 h-24 text-emerald-600" />
                     </div>
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Verified Earnings</p>
-                    <p className="text-5xl font-extrabold tracking-tighter text-emerald-600 z-10">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+                    <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Pipeline Earned (MTD)</p>
+                    <p className="text-5xl font-extrabold tracking-tighter text-emerald-600 z-10">${(dashboardResp?.data?.kpi_summary?.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                 </div>
                 
                 <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
                     <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                        <Activity className="w-24 h-24" />
+                        <DollarSign className="w-24 h-24" />
                     </div>
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Estimated Earnings</p>
-                    <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${(dashboardResp?.data?.kpi_summary?.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Carrier Settled</p>
+                    <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                 </div>
 
                 <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
                     <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                         <Clock className="w-24 h-24" />
                     </div>
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10">Post-Dated</p>
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Post-Dated</p>
                     <p className="text-4xl font-extrabold tracking-tighter text-amber-500 z-10">${(dashboardResp?.data?.kpi_summary?.post_dated_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                 </div>
             </div>
@@ -158,7 +158,10 @@ export default function CommissionsListPage() {
                         value: statusFilter,
                         onChange: (val) => { setStatusFilter(val); setPage(1); },
                         options: [
-                            { label: 'Confirmed Paid', value: 'PAID' },
+                            { label: 'All Statuses', value: '' },
+                            { label: 'Pending Processing', value: 'CALCULATED' },
+                            { label: 'Under Review', value: 'NEEDS_REVIEW' },
+                            { label: 'Carrier Settled', value: 'PAID' },
                             { label: 'Chargeback', value: 'REJECTED' }
                         ]
                     }

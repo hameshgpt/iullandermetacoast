@@ -51,7 +51,7 @@ export async function updateClient(client: PoolClient, id: string, data: Partial
 export async function fetchClientsList(client: PoolClient, filters: ClientListFilters): Promise<{ items: ClientDto[], total: number }> {
     const offset = (filters.page - 1) * filters.pageSize;
     const { rows } = await client.query(
-        `SELECT id, source_lead_id, assigned_agent_id, first_name, last_name, phone, email, status, created_at, updated_at 
+        `SELECT id, source_lead_id, assigned_agent_id, first_name, last_name, phone, email, status, city, state, zip, created_at, updated_at 
          FROM clients 
          ORDER BY created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'}
          LIMIT $1 OFFSET $2`, [filters.pageSize, offset]
