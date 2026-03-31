@@ -32,8 +32,14 @@ export function ClientForm({ initialData, onSuccess, onCancel }: ClientFormProps
             const endpoint = isEditing ? `/api/clients/${initialData.id}` : '/api/clients';
             const method = isEditing ? 'PATCH' : 'POST';
             
-            // Clean up empty DOB to avoid invalid mapping securely natively
-            const payload = { ...data, date_of_birth: data.date_of_birth || undefined };
+            // Clean up empty optional fields to prevent Zod validation failures on empty strings
+            const payload = { 
+                ...data, 
+                email: data.email || undefined,
+                phone: data.phone || undefined,
+                state: data.state || undefined,
+                date_of_birth: data.date_of_birth || undefined 
+            };
             
             return apiClient<any>(endpoint, {
                 method,

@@ -35,7 +35,24 @@ export async function updateClient(client: PoolClient, id: string, data: Partial
     let idx = 2;
 
     if (data.status) { updates.push(`status = $${idx++}`); values.push(data.status); }
-    if (data.encrypted_dob) { updates.push(`encrypted_dob = $${idx++}`); values.push(data.encrypted_dob); }
+    if (data.encrypted_dob !== undefined) { updates.push(`encrypted_dob = $${idx++}`); values.push(data.encrypted_dob); }
+    if (data.first_name !== undefined) { updates.push(`first_name = $${idx++}`); values.push(data.first_name); }
+    if (data.last_name !== undefined) { updates.push(`last_name = $${idx++}`); values.push(data.last_name); }
+    if (data.phone !== undefined) { 
+        updates.push(`phone = $${idx++}`); values.push(data.phone); 
+        updates.push(`phone_normalized = $${idx++}`); values.push(data.phone?.replace(/\D/g, '') || null);
+    }
+    if (data.email !== undefined) { 
+        updates.push(`email = $${idx++}`); values.push(data.email); 
+        updates.push(`email_normalized = $${idx++}`); values.push(data.email?.toLowerCase() || null);
+    }
+    if (data.address_line_1 !== undefined) { updates.push(`address_line_1 = $${idx++}`); values.push(data.address_line_1); }
+    if (data.address_line_2 !== undefined) { updates.push(`address_line_2 = $${idx++}`); values.push(data.address_line_2); }
+    if (data.city !== undefined) { updates.push(`city = $${idx++}`); values.push(data.city); }
+    if (data.state !== undefined) { updates.push(`state = $${idx++}`); values.push(data.state); }
+    if (data.zip !== undefined) { updates.push(`zip = $${idx++}`); values.push(data.zip); }
+    if (data.assigned_agent_id !== undefined) { updates.push(`assigned_agent_id = $${idx++}`); values.push(data.assigned_agent_id); }
+    
     // Add additional properties here...
     
     updates.push(`updated_at = NOW()`);
