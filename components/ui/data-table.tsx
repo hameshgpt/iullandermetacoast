@@ -63,7 +63,7 @@ export function DataTable<T extends { id?: string | number }>({
           <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-medium uppercase tracking-wider text-xs">
             <tr>
               {columns.map((col, idx) => (
-                <th key={idx} className={`px-4 py-3 h-12 align-middle font-semibold ${col.className || ''}`}>
+                <th key={idx} className={`px-4 py-2.5 h-10 align-middle font-semibold ${col.className || ''}`}>
                   {col.header}
                 </th>
               ))}
@@ -79,7 +79,7 @@ export function DataTable<T extends { id?: string | number }>({
                   className={`transition-colors hover:bg-slate-50 ${onRowClick ? 'cursor-pointer' : ''} ${rowClassName ? rowClassName(row) : ''}`}
                 >
                   {columns.map((col, cIdx) => (
-                    <td key={cIdx} className={`px-4 py-3 align-middle ${col.className || ''}`}>
+                    <td key={cIdx} className={`px-4 py-2 align-middle ${col.className || ''}`}>
                       {col.cell ? col.cell(row) : (col.accessorKey ? String(row[col.accessorKey] || '') : '')}
                     </td>
                   ))}

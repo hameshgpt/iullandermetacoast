@@ -23,7 +23,7 @@ interface FilterBarProps {
 
 export function FilterBar({ searchPlaceholder = 'Search...', searchValue, onSearchChange, filters = [], actions }: FilterBarProps) {
     return (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full bg-slate-50 p-4 rounded-t-md border border-b-0 border-slate-200">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full bg-white px-5 py-4 border-b border-slate-200">
             <div className="flex flex-1 items-center gap-4">
                 <div className="relative max-w-sm w-full">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />

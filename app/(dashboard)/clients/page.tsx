@@ -15,17 +15,27 @@ import { Plus } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
 import { Badge } from '@/components/ui/badge';
 
+const formatPhone = (phone?: string) => {
+    if (!phone) return '-';
+    const cleaned = ('' + phone).replace(/\D/g, '');
+    const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
+    if (match) return `(${match[1]}) ${match[2]}-${match[3]}`;
+    return phone;
+};
+
 export default function ClientsListPage() {
     const router = useRouter();
     const [page, setPage] = React.useState(1);
     const [pageSize] = React.useState(50);
     const [statusFilter, setStatusFilter] = React.useState('');
+    const [searchTerm, setSearchTerm] = React.useState('');
     const [isCreateOpen, setIsCreateOpen] = React.useState(false);
 
     const queryFilters = {
         page,
         pageSize,
-        ...(statusFilter ? { status: statusFilter } : {})
+        ...(statusFilter ? { status: statusFilter } : {}),
+        ...(searchTerm ? { search: searchTerm } : {})
     };
 
     const { data: response, isLoading, isError, error } = useQuery({
@@ -37,20 +47,20 @@ export default function ClientsListPage() {
     });
 
     const columns: ColumnDef<any>[] = [
-        { header: 'Name', cell: (r) => <span className="font-semibold text-slate-900">{r.first_name} {r.last_name}</span> },
+        { header: 'Name', cell: (r) => <span className="font-bold text-slate-900 tracking-tight">{r.first_name} {r.last_name}</span> },
         { header: 'Status', cell: (r) => (
-            <Badge variant={
-                r.status === 'ACTIVE' ? 'active' :
-                r.status === 'DECEASED' ? 'issue' :
-                'neutral'
-            }>
+            <span className={`inline-flex items-center justify-center px-1.5 py-0.5 rounded-[4px] text-[10px] font-semibold uppercase tracking-wider ${
+                r.status === 'ACTIVE' ? 'bg-emerald-50 text-emerald-700/80 border border-emerald-100/50' :
+                r.status === 'DECEASED' ? 'bg-slate-100 text-slate-500 border border-slate-200' :
+                'bg-slate-50 text-slate-500 border border-slate-100'
+            }`}>
                 {r.status}
-            </Badge>
+            </span>
         )},
-        { header: 'Email', accessorKey: 'email', className: 'text-slate-500' },
-        { header: 'Phone', accessorKey: 'phone', className: 'text-slate-500' },
-        { header: 'State', accessorKey: 'state', className: 'text-slate-500 uppercase' },
-        { header: 'Source', cell: (r) => r.source_lead_id ? <span className="text-[10px] font-mono bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100">Converted</span> : <span className="text-[10px] font-mono text-slate-400">Direct</span> }
+        { header: 'Email', cell: (r) => <span className="text-xs text-slate-400">{r.email || '-'}</span> },
+        { header: 'Phone', cell: (r) => <span className="font-mono text-xs font-medium text-slate-400">{formatPhone(r.phone)}</span> },
+        { header: 'State', cell: (r) => <span className="text-xs text-slate-400 uppercase">{r.state || '-'}</span> },
+        { header: 'Source', cell: (r) => r.source_lead_id ? <span className="text-[10px] font-mono bg-blue-50/50 text-blue-600/70 px-1.5 py-0.5 rounded border border-blue-100/50">Converted</span> : <span className="text-[10px] font-mono text-slate-300/80 uppercase tracking-wider">Direct</span> }
     ];
 
     if (isError) return <ErrorState message={error.message} />;
@@ -75,9 +85,9 @@ export default function ClientsListPage() {
             />
 
             <FilterBar 
-                searchPlaceholder="Search clients..."
-                searchValue=""
-                onSearchChange={() => {}}
+                searchPlaceholder="Search clients by name, email, phone..."
+                searchValue={searchTerm}
+                onSearchChange={(val) => { setSearchTerm(val); setPage(1); }}
                 filters={[
                     {
                         label: 'Status',
