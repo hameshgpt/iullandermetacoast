@@ -34,6 +34,10 @@
         ".next/types/**/*.ts"
     ],
     "exclude": [
-        "node_modules"
+        "node_modules",
+        "scripts",
+        "run_financial_sweep.ts",
+        "test_contracts.ts",
+        "db_check.ts"
     ]
 }
