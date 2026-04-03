@@ -67,7 +67,7 @@ async function runSweep() {
         let baselinePaid = 0;
         try {
             const dashboardCurrent = await getDashboardSummaryService({ id: adminId, role: 'ADMIN', sessionVersion: 1 } as any, {});
-            baselinePaid = parseFloat(dashboardCurrent.kpi_summary.paid_commission);
+            baselinePaid = Number(dashboardCurrent.kpi_summary.paid_commission);
         } catch(e) {}
 
         const p1Id = crypto.randomUUID();
@@ -89,7 +89,7 @@ async function runSweep() {
         console.log("- Policy 2: -$150.50 Paid (Chargeback)");
         const expectedDiff = 500 - 150.50;
         console.log(`Expected Paid Diff applied to ledger: $${expectedDiff}`);
-        const actualPaid = parseFloat(dashboard.kpi_summary.paid_commission) - baselinePaid;
+        const actualPaid = Number(dashboard.kpi_summary.paid_commission) - baselinePaid;
         console.log(`Actual Paid Diff extracted from Dashboard KPI: $${actualPaid}`);
         
         const { rows: testRows } = await client.query(`SELECT paid_commission, commission_status FROM policy_commissions WHERE id IN ($1, $2)`, [p1Id, p2Id]);
