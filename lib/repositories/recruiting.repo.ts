@@ -7,7 +7,7 @@ export async function insertCandidate(dto: PublicRecruitingApplicationDTO) {
     const emailNorm = dto.email.toLowerCase().trim();
     const phoneNorm = dto.phone.replace(/[^\d]/g, '');
 
-    const { rows } = await pool.query(`
+    const { rows } = await db.query(`
         INSERT INTO recruiting_candidates (
             first_name, last_name, email, phone, 
             email_normalized, phone_normalized,
@@ -58,7 +58,7 @@ export async function listCandidates(user: AppUser, offset: number, limit: numbe
 }
 
 export async function getCandidateById(user: AppUser, id: string) {
-    const { rows } = await pool.query(`
+    const { rows } = await db.query(`
         SELECT c.*, u.first_name as recruiter_first_name, u.last_name as recruiter_last_name
         FROM recruiting_candidates c
         LEFT JOIN users u ON c.assigned_recruiter_id = u.id
@@ -74,7 +74,7 @@ export async function getCandidateById(user: AppUser, id: string) {
         if (evaluation.status !== candidate.sla_status || evaluation.escalation !== candidate.escalation_level) {
             const isBreach = evaluation.status === 'BREACHED';
             // Fire and forget update to keep read fast, or await securely. We'll await for safety.
-            await pool.query(`
+            await db.query(`
                 UPDATE recruiting_candidates 
                 SET sla_status = $1, escalation_level = $2, is_locked = CASE WHEN $3 THEN TRUE ELSE is_locked END
                 WHERE id = $4

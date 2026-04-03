@@ -13,7 +13,7 @@ async function encrypt(payload: any) {
 
 async function getRoleSession(role: string, status: string = 'ACTIVE') {
     const { stdout } = await exec(`psql "$DATABASE_URL" -t -c "SELECT id, session_version FROM users WHERE role='${role}' AND status='${status}' LIMIT 1"`);
-    const parts = stdout.trim().split('|').map(s=>s.trim());
+    const parts = stdout.trim().split('|').map((s: string) => s.trim());
     if(!parts[0]) return null;
     return await encrypt({ sub: parts[0], role, session_version: parseInt(parts[1] || '1', 10) });
 }
