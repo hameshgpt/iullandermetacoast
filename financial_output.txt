@@ -1,0 +1,22 @@
+[dotenv@17.3.1] injecting env (15) from .env.local -- tip: ⚙️  enable debug logging with { debug: true }
+=========================================
+FINANCIAL RECONCILIATION SWEEP
+=========================================
+
+--- SCENARIO 1 & 2: Historical Selection & Effective Boundaries ---
+Seed:
+- Schedule A (2024): 110% Agency
+- Schedule B (2025+): 120% Agency
+Expected Result for 2024: Matches Schedule A, Agency Gross $1100
+Actual Result for 2024: Matched A | Agency Gross: 1100
+Expected Result for 2025: Matches Schedule B, Agency Gross $1200
+Actual Result for 2025: Matched B | Agency Gross: 1200
+PASS/FAIL: PASS
+
+--- SCENARIO 3: Override / Net Override Correctness ---
+Seed: Premium=$1000, Agency=120%, Agent=35% (9mo Advance)
+Expected calculations: Gross $1200, Agent $262.50, Net Override $937.50
+Actual calculations: Gross $1200, Agent $262.5, Net Override $937.5
+PASS/FAIL: PASS
+
+--- SCENARIO 4 & 5 & 6: Reconciliations, chargebacks, and dashboard ---

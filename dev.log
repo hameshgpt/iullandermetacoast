@@ -1,0 +1,492 @@
+
+> dev
+> next dev
+
+  ▲ Next.js 14.2.29
+  - Local:        http://localhost:3000
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 1842ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2.6s (756 modules)
+ HEAD / 200 in 2720ms
+ ✓ Compiled /api/documents/[id]/presign in 500ms (964 modules)
+ GET /api/documents/968e72eb-bb50-4dc3-8f0b-d660444352f1/presign 401 in 786ms
+ GET /api/documents/968e72eb-bb50-4dc3-8f0b-d660444352f1/presign 401 in 8ms
+(node:14029) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ GET /api/documents/aa6f09ef-1e50-45af-8f73-1a6bccb304bd/presign 200 in 511ms
+ GET /api/documents/aa6f09ef-1e50-45af-8f73-1a6bccb304bd/presign 500 in 54ms
+ GET /api/documents/7e93264c-8ddd-4c85-8042-bd7006099485/presign 200 in 690ms
+ GET /api/documents/7e93264c-8ddd-4c85-8042-bd7006099485/presign 403 in 173ms
+ ✓ Compiled /api/clients in 88ms (209 modules)
+ POST /api/clients 401 in 538ms
+ ✓ Compiled /api/applications in 211ms (321 modules)
+ POST /api/applications 401 in 650ms
+ POST /api/applications 401 in 53ms
+ ✓ Compiled / in 79ms (441 modules)
+ HEAD / 200 in 157ms
+ ✓ Compiled /auth in 348ms (795 modules)
+ GET /auth 200 in 390ms
+ ✓ Compiled /api/auth/login in 117ms (570 modules)
+ POST /api/auth/login 200 in 1100ms
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 789ms (2128 modules)
+ ✓ Compiled /api/me in 236ms (2139 modules)
+ GET /clients/new 200 in 360ms
+ GET /api/me 200 in 349ms
+ GET /api/me 200 in 821ms
+ ✓ Compiled /api/lead-sources in 150ms (1299 modules)
+ ✓ Compiled (1307 modules)
+ GET /api/notifications 200 in 743ms
+ GET /api/achievements/live 200 in 742ms
+ GET /api/lead-sources 200 in 743ms
+ GET /api/achievements 200 in 744ms
+ GET /api/public/carriers 200 in 746ms
+ GET /api/achievements 200 in 95ms
+ GET /api/achievements/live 200 in 95ms
+ GET /api/notifications 200 in 121ms
+ GET /auth 200 in 53ms
+ POST /api/auth/login 200 in 466ms
+ GET /api/me 200 in 51ms
+ GET /clients/new 200 in 61ms
+ GET /api/me 200 in 51ms
+ GET /api/achievements 200 in 106ms
+ GET /api/achievements 200 in 338ms
+ GET /api/achievements/live 200 in 2514ms
+ GET /api/public/carriers 200 in 2706ms
+ GET /api/notifications 200 in 2794ms
+ GET /api/lead-sources 200 in 2910ms
+ GET /api/achievements/live 200 in 465ms
+ ✓ Compiled /api/auth/logout in 137ms (1260 modules)
+ GET /api/auth/logout? 307 in 171ms
+ GET /auth 200 in 36ms
+ GET /clients/new 200 in 41ms
+ GET /api/me 401 in 27ms
+ GET /auth 200 in 23ms
+ GET /auth 200 in 15ms
+ POST /api/auth/login 200 in 524ms
+ GET /api/me 200 in 14ms
+ GET /clients/new 200 in 19ms
+ GET /api/me 200 in 49ms
+ GET /api/achievements 200 in 113ms
+ GET /api/achievements 200 in 164ms
+ GET /api/lead-sources 200 in 469ms
+ GET /api/public/carriers 200 in 520ms
+ GET /api/notifications 200 in 523ms
+ GET /api/achievements/live 200 in 527ms
+ GET /api/achievements/live 200 in 285ms
+ GET /api/auth/logout? 307 in 6ms
+ GET /auth 200 in 16ms
+ GET /clients/new 200 in 16ms
+ GET /api/me 401 in 7ms
+ GET /auth 200 in 17ms
+ GET /auth 200 in 17ms
+ POST /api/auth/login 200 in 510ms
+ GET /api/me 200 in 8ms
+ GET /clients/new 200 in 17ms
+ GET /api/me 200 in 49ms
+ GET /api/achievements 200 in 184ms
+ GET /api/achievements 200 in 92ms
+ GET /api/public/carriers 200 in 454ms
+ GET /api/notifications 200 in 458ms
+ GET /api/achievements/live 200 in 458ms
+ GET /api/lead-sources 200 in 480ms
+ GET /api/achievements/live 200 in 167ms
+ GET /api/auth/logout? 307 in 7ms
+ GET /auth 200 in 17ms
+ GET /clients/new 200 in 16ms
+ GET /api/me 401 in 6ms
+ GET /auth 200 in 14ms
+ GET /auth 200 in 16ms
+ POST /api/auth/login 200 in 914ms
+ GET /api/me 200 in 9ms
+ GET /clients/new 200 in 16ms
+ ✓ Compiled /api/deals in 211ms (1271 modules)
+ GET /api/me 200 in 679ms
+ POST /api/deals 400 in 699ms
+ GET /api/achievements 200 in 123ms
+ GET /api/achievements 200 in 102ms
+ GET /api/public/carriers 200 in 428ms
+ GET /api/achievements/live 200 in 431ms
+ GET /api/lead-sources 200 in 429ms
+ GET /api/notifications 200 in 486ms
+ GET /api/achievements/live 200 in 90ms
+ GET /api/notifications 200 in 103ms
+ GET /clients/new 200 in 109ms
+ GET /api/me 200 in 129ms
+ POST /api/deals 400 in 129ms
+ GET /api/public/carriers 200 in 101ms
+ GET /api/notifications 200 in 105ms
+ GET /api/achievements/live 200 in 107ms
+ GET /api/achievements 200 in 112ms
+ GET /api/lead-sources 200 in 117ms
+ GET /api/achievements 200 in 90ms
+ GET /api/achievements/live 200 in 108ms
+ GET /api/notifications 200 in 158ms
+ GET /clients/new 200 in 22ms
+ POST /api/deals 400 in 54ms
+ GET /api/me 200 in 63ms
+ GET /api/lead-sources 200 in 311ms
+ GET /api/notifications 200 in 337ms
+ GET /api/public/carriers 200 in 362ms
+ GET /api/achievements/live 200 in 392ms
+ GET /api/achievements 200 in 394ms
+ GET /api/achievements 200 in 137ms
+ GET /api/achievements/live 200 in 255ms
+ GET /api/notifications 200 in 170ms
+ GET /clients/new 200 in 21ms
+ POST /api/deals 400 in 125ms
+ GET /api/me 200 in 130ms
+ GET /api/lead-sources 200 in 181ms
+ GET /api/achievements/live 200 in 185ms
+ GET /api/notifications 200 in 186ms
+ GET /api/public/carriers 200 in 191ms
+ GET /api/achievements 200 in 194ms
+ GET /api/achievements/live 200 in 107ms
+ GET /api/achievements 200 in 102ms
+ GET /api/notifications 200 in 159ms
+ POST /api/deals 400 in 146ms
+ GET /dashboard 200 in 24ms
+ GET /api/me 200 in 71ms
+ ✓ Compiled /api/dashboards in 407ms (2230 modules)
+ GET /leaderboards 200 in 459ms
+ GET /api/achievements 200 in 445ms
+ GET /api/notifications 200 in 445ms
+ GET /api/dashboards?dateRange=mtd 200 in 445ms
+ GET /api/achievements/live 200 in 445ms
+ ✓ Compiled /commissions in 461ms (2274 modules)
+ GET /api/me 200 in 550ms
+ GET /commissions 200 in 901ms
+ GET /api/me 200 in 195ms
+ GET /dashboard 200 in 21ms
+ ✓ Compiled /_not-found in 207ms (2277 modules)
+ GET /api/me 200 in 218ms
+ GET /api/auth/signout 404 in 255ms
+ GET /auth 200 in 23ms
+ POST /api/auth/login 200 in 492ms
+ ✓ Compiled /clients in 421ms (2287 modules)
+ GET /api/me 200 in 463ms
+ GET /clients 200 in 472ms
+ ✓ Compiled /api/search in 95ms (1316 modules)
+ GET /api/me 200 in 432ms
+ ✓ Compiled /api/clients in 91ms (1319 modules)
+ GET /api/search?q=TERM 200 in 616ms
+ GET /api/auth/signout 404 in 37ms
+ GET /api/notifications 200 in 220ms
+ GET /api/achievements 200 in 221ms
+ GET /api/clients?page=1&pageSize=50 200 in 220ms
+ GET /api/achievements/live 200 in 220ms
+ GET /auth 200 in 22ms
+ POST /api/auth/login 200 in 500ms
+ ✓ Compiled /admin/users in 321ms (2313 modules)
+ GET /admin/users 200 in 404ms
+ GET /api/me 200 in 397ms
+ GET /api/me 200 in 85ms
+ GET /auth 200 in 33ms
+ ✓ Compiled /_error in 439ms (2111 modules)
+ GET /favicon.ico 500 in 617ms
+ GET /favicon.ico 500 in 4ms
+ ✓ Compiled /api/auth/login in 245ms (1121 modules)
+ POST /api/auth/login 200 in 1596ms
+ ✓ Compiled /dashboard in 88ms (1180 modules)
+ GET /favicon.ico 500 in 10ms
+ ✓ Compiled /api/me in 176ms (1183 modules)
+ GET /api/me 200 in 595ms
+ ✓ Compiled /api/dashboards in 198ms (1290 modules)
+ ✓ Compiled (1303 modules)
+ GET /api/achievements/live 200 in 847ms
+ GET /api/achievements 200 in 859ms
+ GET /api/notifications 200 in 853ms
+ GET /api/achievements/live 200 in 178ms
+ GET /api/achievements 200 in 179ms
+ GET /api/notifications 200 in 188ms
+ GET /api/dashboards?dateRange=mtd 200 in 2383ms
+ ✓ Compiled /api/performance in 106ms (1305 modules)
+ ✓ Compiled (1313 modules)
+ GET /api/dashboards/wins 200 in 690ms
+ GET /api/dashboards/achievements 200 in 690ms
+ GET /api/dashboards/achievements 200 in 108ms
+ GET /api/dashboards/wins 200 in 109ms
+ GET /api/performance?period=month 200 in 855ms
+ GET /api/agency-records 200 in 854ms
+ GET /api/dashboards/wins 200 in 88ms
+ GET /api/agency-records 200 in 92ms
+ GET /api/dashboards/wins 200 in 90ms
+ GET /clients/new 200 in 143ms
+ GET /favicon.ico 500 in 8ms
+ GET /api/me 200 in 59ms
+ ✓ Compiled /api/lead-sources in 105ms (1315 modules)
+ GET /api/achievements 200 in 142ms
+ ✓ Compiled in 0ms (1317 modules)
+ ✓ Compiled in 0ms (1317 modules)
+ ✓ Compiled in 1ms (1317 modules)
+ GET /api/notifications 200 in 774ms
+ GET /api/achievements/live 200 in 773ms
+ GET /api/public/carriers 200 in 948ms
+ GET /api/achievements 200 in 875ms
+ GET /api/lead-sources 200 in 1017ms
+ GET /api/achievements/live 200 in 337ms
+ GET /api/notifications 200 in 115ms
+ GET /api/achievements/live 200 in 354ms
+ GET /api/notifications 200 in 93ms
+ GET /api/notifications 200 in 159ms
+ GET /api/achievements/live 200 in 429ms
+ GET /api/notifications 200 in 98ms
+ GET /api/notifications 200 in 104ms
+ GET /api/achievements/live 200 in 364ms
+ GET /api/notifications 200 in 95ms
+ GET /api/notifications 200 in 93ms
+ ✓ Compiled /commissions in 416ms (1312 modules)
+ GET /commissions 200 in 1048ms
+ ✓ Compiled /api/me in 110ms (1314 modules)
+ ✓ Compiled /_error in 305ms (2475 modules)
+ GET /favicon.ico 500 in 330ms
+ GET /api/me 200 in 624ms
+ ✓ Compiled /api/commissions in 109ms (1317 modules)
+ ✓ Compiled (1332 modules)
+ GET /api/achievements/live 200 in 796ms
+ GET /api/notifications 200 in 800ms
+ GET /api/achievements 200 in 842ms
+ GET /api/achievements/live 200 in 92ms
+ GET /api/achievements 200 in 89ms
+ GET /api/commissions?page=1&pageSize=50 200 in 998ms
+ GET /auth 200 in 53ms
+ GET /api/dashboards?dateRange=mtd 200 in 1800ms
+ GET /favicon.ico 500 in 8ms
+ ✓ Compiled /api/auth/login in 140ms (1335 modules)
+ POST /api/auth/login 200 in 695ms
+ GET /favicon.ico 500 in 6ms
+ GET /favicon.ico 500 in 7ms
+ GET /favicon.ico 500 in 5ms
+ GET /api/me 200 in 67ms
+ GET /api/achievements 200 in 120ms
+ GET /api/achievements 200 in 174ms
+ GET /api/achievements/live 200 in 453ms
+ GET /api/notifications 200 in 456ms
+ GET /api/achievements/live 200 in 90ms
+ GET /api/notifications 200 in 97ms
+ ✓ Compiled /admin/users in 140ms (1353 modules)
+ GET /api/dashboards?dateRange=mtd 200 in 2540ms
+ GET /admin/users 200 in 254ms
+ GET /favicon.ico 500 in 9ms
+ GET /api/me 200 in 346ms
+ GET /api/achievements 200 in 166ms
+ ✓ Compiled /api/admin/users in 159ms (1355 modules)
+ ✓ Compiled in 0ms (1355 modules)
+ ✓ Compiled in 1ms (1355 modules)
+ ✓ Compiled in 0ms (1355 modules)
+ GET /favicon.ico 500 in 8ms
+ GET /api/notifications 200 in 818ms
+ GET /api/achievements/live 200 in 822ms
+ GET /api/achievements 200 in 738ms
+ GET /api/admin/users 200 in 1024ms
+ GET /api/achievements/live 200 in 439ms
+ GET /api/admin/users 200 in 445ms
+ GET /api/notifications 200 in 94ms
+ GET /api/achievements/live 200 in 347ms
+ GET /api/notifications 200 in 155ms
+ GET /api/notifications 200 in 98ms
+ GET /api/achievements/live 200 in 427ms
+ GET /api/notifications 200 in 149ms
+ GET /api/notifications 200 in 123ms
+ GET /api/achievements/live 200 in 383ms
+ GET /api/notifications 200 in 97ms
+ GET /api/notifications 200 in 159ms
+ GET /api/achievements/live 200 in 413ms
+ GET /api/notifications 200 in 107ms
+ GET /api/notifications 200 in 94ms
+ GET /api/achievements/live 200 in 462ms
+ GET /api/notifications 200 in 105ms
+ GET /api/notifications 200 in 99ms
+ GET /api/achievements/live 200 in 428ms
+ GET /api/notifications 200 in 102ms
+ GET /api/notifications 200 in 101ms
+ GET /api/achievements/live 200 in 439ms
+ GET /api/notifications 200 in 171ms
+ GET /api/notifications 200 in 89ms
+ GET /api/achievements/live 200 in 352ms
+ GET /api/notifications 200 in 414ms
+ GET /api/notifications 200 in 99ms
+ GET /api/achievements/live 200 in 438ms
+ GET /api/notifications 200 in 367ms
+ GET /api/notifications 200 in 107ms
+ GET /api/achievements/live 200 in 382ms
+ GET /api/notifications 200 in 436ms
+ GET /api/notifications 200 in 98ms
+ GET /api/achievements/live 200 in 416ms
+ GET /api/notifications 200 in 440ms
+ GET /api/notifications 200 in 98ms
+ GET /api/achievements/live 200 in 380ms
+ GET /api/notifications 200 in 360ms
+ GET /api/notifications 200 in 183ms
+ GET /api/achievements/live 200 in 439ms
+ GET /api/notifications 200 in 447ms
+ GET /api/notifications 200 in 105ms
+ GET /api/achievements/live 200 in 415ms
+ GET /api/notifications 200 in 402ms
+ GET /api/notifications 200 in 108ms
+ GET /api/achievements/live 200 in 408ms
+ GET /api/notifications 200 in 438ms
+ GET /api/notifications 200 in 107ms
+ GET /api/achievements/live 200 in 430ms
+ GET /api/notifications 200 in 482ms
+ GET /api/notifications 200 in 105ms
+ GET /api/achievements/live 200 in 475ms
+ GET /api/notifications 200 in 431ms
+ GET /api/notifications 200 in 118ms
+ GET /api/achievements/live 200 in 451ms
+ GET /api/notifications 200 in 414ms
+ GET /api/notifications 200 in 109ms
+ GET /api/achievements/live 200 in 380ms
+ GET /api/notifications 200 in 371ms
+ GET /api/notifications 200 in 105ms
+ GET /api/achievements/live 200 in 434ms
+ GET /api/notifications 200 in 456ms
+ GET /api/notifications 200 in 106ms
+ GET /api/achievements/live 200 in 397ms
+ GET /api/notifications 200 in 433ms
+ GET /api/notifications 200 in 107ms
+ GET /api/achievements/live 200 in 420ms
+ GET /api/notifications 200 in 449ms
+ GET /api/notifications 200 in 110ms
+ GET /api/achievements/live 200 in 450ms
+ GET /api/notifications 200 in 448ms
+ GET /api/notifications 200 in 101ms
+ GET /api/achievements/live 200 in 411ms
+ GET /api/notifications 200 in 456ms
+ GET /api/notifications 200 in 107ms
+ GET /api/achievements/live 200 in 431ms
+ GET /api/notifications 200 in 372ms
+ GET /api/notifications 200 in 178ms
+ GET /api/achievements/live 200 in 471ms
+ GET /api/notifications 200 in 454ms
+ GET /api/notifications 200 in 105ms
+ GET /api/achievements/live 200 in 359ms
+ GET /api/notifications 200 in 371ms
+ GET /api/notifications 200 in 102ms
+ GET /api/achievements/live 200 in 489ms
+ GET /api/notifications 200 in 431ms
+ GET /api/notifications 200 in 109ms
+ GET /api/achievements/live 200 in 400ms
+ GET /api/notifications 200 in 472ms
+ GET /api/notifications 200 in 105ms
+ GET /api/achievements/live 200 in 446ms
+ GET /api/notifications 200 in 360ms
+ GET /api/notifications 200 in 178ms
+ GET /api/achievements/live 200 in 658ms
+ GET /api/notifications 200 in 449ms
+ GET /api/notifications 200 in 103ms
+ GET /api/achievements/live 200 in 431ms
+ GET /api/notifications 200 in 379ms
+ GET /api/notifications 200 in 103ms
+ GET /api/achievements/live 200 in 453ms
+ GET /api/notifications 200 in 461ms
+ GET /api/notifications 200 in 103ms
+ GET /api/achievements/live 200 in 97ms
+ GET /api/notifications 200 in 478ms
+ GET /api/notifications 200 in 114ms
+ GET /api/achievements/live 200 in 184ms
+ GET /api/notifications 200 in 435ms
+ GET /api/notifications 200 in 101ms
+ GET /api/achievements/live 200 in 118ms
+ GET /auth 200 in 65ms
+ POST /api/auth/login 200 in 522ms
+ GET /api/me 200 in 128ms
+ ✓ Compiled /api/dashboards in 454ms (1320 modules)
+ ✓ Compiled in 1ms (1330 modules)
+ ✓ Compiled in 0ms (1330 modules)
+ ✓ Compiled in 0ms (1330 modules)
+ POST /api/deals 400 in 1280ms
+ GET /api/achievements/live 200 in 1159ms
+ GET /api/notifications 200 in 1166ms
+ GET /api/achievements 200 in 1245ms
+ GET /api/achievements 200 in 90ms
+ GET /api/achievements/live 200 in 402ms
+ GET /api/notifications 200 in 89ms
+ GET /api/dashboards?dateRange=mtd 200 in 2663ms
+ ✓ Compiled /api/agency-records in 154ms (1332 modules)
+ ✓ Compiled (1340 modules)
+ GET /api/performance?period=month 200 in 535ms
+ GET /api/agency-records 200 in 533ms
+ GET /api/dashboards/wins 200 in 538ms
+ GET /api/dashboards/achievements 200 in 538ms
+ GET /auth 200 in 66ms
+ POST /api/auth/login 200 in 533ms
+ GET /api/me 200 in 137ms
+ GET /api/achievements 200 in 129ms
+ GET /api/achievements 200 in 99ms
+ POST /api/deals 400 in 383ms
+ GET /api/notifications 200 in 366ms
+ GET /api/achievements/live 200 in 363ms
+ GET /api/achievements/live 200 in 177ms
+ GET /api/notifications 200 in 93ms
+ GET /api/dashboards?dateRange=mtd 200 in 2089ms
+ GET /api/agency-records 200 in 116ms
+ GET /api/dashboards/achievements 200 in 120ms
+ GET /api/dashboards/wins 200 in 129ms
+ GET /api/agency-records 200 in 116ms
+ GET /api/dashboards/wins 200 in 116ms
+ GET /api/dashboards/achievements 200 in 117ms
+ POST /api/deals 400 in 53ms
+ GET /api/performance?period=month 200 in 304ms
+ GET /api/dashboards/wins 200 in 96ms
+ GET /api/dashboards/wins 200 in 148ms
+ POST /api/deals 400 in 55ms
+ POST /api/deals 400 in 54ms
+ POST /api/deals 400 in 127ms
+ POST /api/deals 400 in 56ms
+ ✓ Compiled /_not-found in 217ms (2502 modules)
+ GET /api/auth/signout 404 in 265ms
+ GET /auth 200 in 32ms
+ GET /api/notifications 200 in 439ms
+ POST /api/auth/login 200 in 532ms
+ GET /api/auth/signout 404 in 25ms
+ GET /auth 200 in 25ms
+ POST /api/auth/login 200 in 171ms
+ GET /api/notifications 200 in 89ms
+ GET /api/achievements/live 200 in 95ms
+ GET /api/notifications 200 in 368ms
+ GET /api/notifications 200 in 98ms
+ GET /api/achievements/live 200 in 96ms
+ GET /api/notifications 200 in 419ms
+ GET /api/notifications 200 in 110ms
+ GET /api/achievements/live 200 in 111ms
+ GET /api/notifications 200 in 440ms
+ GET /api/achievements/live 200 in 117ms
+ GET /api/notifications 200 in 104ms
+ GET /api/achievements/live 200 in 362ms
+ GET /api/notifications 200 in 181ms
+ GET /api/notifications 200 in 370ms
+ GET /api/achievements/live 200 in 415ms
+ GET /api/notifications 200 in 188ms
+ GET /api/notifications 200 in 118ms
+ GET /api/achievements/live 200 in 426ms
+ GET /api/notifications 200 in 108ms
+ GET /api/notifications 200 in 177ms
+ GET /api/achievements/live 200 in 451ms
+ GET /api/notifications 200 in 109ms
+ GET /api/notifications 200 in 186ms
+ GET /api/achievements/live 200 in 491ms
+ GET /api/notifications 200 in 116ms
+ GET /api/notifications 200 in 109ms
+ GET /api/achievements/live 200 in 451ms
+ GET /api/notifications 200 in 112ms
+ GET /api/notifications 200 in 107ms
+ GET /api/achievements/live 200 in 387ms
+ GET /api/notifications 200 in 110ms
+ GET /api/notifications 200 in 94ms
+ GET /api/achievements/live 200 in 450ms
+ GET /api/notifications 200 in 162ms
+ GET /api/notifications 200 in 106ms
+ GET /api/achievements/live 200 in 385ms
+ GET /api/notifications 200 in 436ms
+ GET /api/notifications 200 in 104ms

@@ -136,7 +136,7 @@ export async function POST(req: Request) {
             ]
         );
 
-        await writeAuditLog(client, user.id, 'COMP_SCHEDULE_CREATED', 'CARRIERS', rows[0].id, null, rows[0], 'UI_ADMIN');
+        await writeAuditLog(client, user.id, 'COMP_SCHEDULE_CREATED', 'COMMISSION', rows[0].id, null, rows[0], 'UI_ADMIN');
         
         await client.query('COMMIT');
         return NextResponse.json(rows[0]);
@@ -185,7 +185,7 @@ export async function PATCH(req: Request) {
             params
         );
 
-        await writeAuditLog(client, user.id, 'COMP_SCHEDULE_UPDATED', 'CARRIERS', current[0].carrier_product_mapping_id, current[0], rows[0], 'UI_ADMIN');
+        await writeAuditLog(client, user.id, 'COMP_SCHEDULE_UPDATED', 'COMMISSION', current[0].id, current[0], rows[0], 'UI_ADMIN');
         return NextResponse.json(rows[0]);
     } catch (e: any) {
         return NextResponse.json({ error: e.message }, { status: 500 });

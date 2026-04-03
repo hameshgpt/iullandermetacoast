@@ -22,6 +22,19 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
              }
         }
 
+        let hash = 0;
+        const hashStr = (payload.client.first_name + payload.client.last_name + payload.client.phone).toLowerCase();
+        for (let i = 0; i < hashStr.length; i++) { hash = ((hash << 5) - hash) + hashStr.charCodeAt(i); hash |= 0; }
+        await client.query('SELECT pg_advisory_xact_lock($1)', [hash]);
+
+        const duplicateCheck = await client.query(
+            "SELECT id FROM clients WHERE first_name = $1 AND last_name = $2 AND phone = $3 AND created_at > NOW() - INTERVAL '1 minute'",
+            [payload.client.first_name, payload.client.last_name, payload.client.phone]
+        );
+        if (duplicateCheck.rowCount !== null && duplicateCheck.rowCount > 0) {
+            throw new ApiErrorResponse('Duplicate client submission detected.', AppErrorCodes.VALIDATION_ERROR, 409);
+        }
+
         const clientRecord = await insertClient(client, { ...payload.client, assigned_agent_id: assignedAgentId, encrypted_dob: encryptedDob });
 
         if (payload.client.source_lead_id) {
@@ -45,7 +58,7 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
             appRecord = await insertApplication(client, { 
                 ...payload.application, 
                 client_id: clientRecord.id,
-                assigned_agent_id: user.id,
+                assigned_agent_id: assignedAgentId,
                 annual_premium: annualPremium,
                 existing_annual_premium: existingAnnualPremium,
                 is_eligible_for_ranking: payload.application.payment_timing === 'PAID_TODAY',

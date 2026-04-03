@@ -3,6 +3,7 @@ import { requireUser } from '@/lib/auth/require-user';
 import { pool } from '@/lib/db/pool';
 import { AppErrorCodes } from '@/lib/validators/shared';
 import { writeAuditLog } from '@/lib/audit/write-audit-log';
+import { requireCapability, permissions } from '@/lib/auth/require-role';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +14,7 @@ const MAX_FILE_SIZE = 15 * 1024 * 1024; // 15MB
 export async function POST(req: NextRequest) {
     try {
         const user = await requireUser();
+        requireCapability(user, permissions.documents.create);
         const { s3_key, filename, mime_type, byte_size, entity_type, entity_id } = await req.json();
 
         // 1. Secondary Validation Post-Upload
@@ -24,10 +26,29 @@ export async function POST(req: NextRequest) {
         }
 
         // STUB: Execute entity_type and entity_id verification natively.
+        if (user.role === 'AGENT') {
+            let authorized = false;
+            if (entity_type === 'CLIENT') {
+                const { rowCount } = await pool.query('SELECT 1 FROM clients WHERE id=$1 AND assigned_agent_id=$2', [entity_id, user.id]);
+                authorized = rowCount! > 0;
+            } else if (entity_type === 'LEAD') {
+                const { rowCount } = await pool.query('SELECT 1 FROM leads WHERE id=$1 AND assigned_agent_id=$2', [entity_id, user.id]);
+                authorized = rowCount! > 0;
+            } else if (entity_type === 'APPLICATION') {
+                const { rowCount } = await pool.query('SELECT 1 FROM applications WHERE id=$1 AND agent_id=$2', [entity_id, user.id]);
+                authorized = rowCount! > 0;
+            } else if (entity_type === 'POLICY') {
+                const { rowCount } = await pool.query('SELECT 1 FROM policies WHERE id=$1 AND owner_user_id=$2', [entity_id, user.id]);
+                authorized = rowCount! > 0;
+            }
+            if (!authorized) {
+                return NextResponse.json({ ok: false, error: { message: 'Unauthorized entity target for document upload.', code: AppErrorCodes.FORBIDDEN } }, { status: 403 });
+            }
+        }
 
         // 2. Database Insert correctly cleanly
         const { rows } = await pool.query(`
-            INSERT INTO documents (entity_type, entity_id, s3_key, filename, mime_type, byte_size, uploaded_by_user_id)
+            INSERT INTO documents (entity_type, entity_id, storage_key, filename, mime_type, file_size_bytes, uploaded_by_user_id)
             VALUES ($1, $2, $3, $4, $5, $6, $7)
             RETURNING id
         `, [entity_type, entity_id, s3_key, filename, mime_type, byte_size, user.id]);

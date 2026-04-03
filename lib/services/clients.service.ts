@@ -26,6 +26,19 @@ export async function createClientService(user: AppUser, payload: CreateClientIn
              }
         }
 
+        let hash = 0;
+        const hashStr = (payload.first_name + payload.last_name + payload.phone).toLowerCase();
+        for (let i = 0; i < hashStr.length; i++) { hash = ((hash << 5) - hash) + hashStr.charCodeAt(i); hash |= 0; }
+        await client.query('SELECT pg_advisory_xact_lock($1)', [hash]);
+
+        const duplicateCheck = await client.query(
+            "SELECT id FROM clients WHERE first_name = $1 AND last_name = $2 AND phone = $3 AND created_at > NOW() - INTERVAL '1 minute'",
+            [payload.first_name, payload.last_name, payload.phone]
+        );
+        if (duplicateCheck.rowCount !== null && duplicateCheck.rowCount > 0) {
+            throw new ApiErrorResponse('Duplicate client submission detected.', AppErrorCodes.VALIDATION_ERROR, 409);
+        }
+
         const repoPayload = { ...payload, assigned_agent_id: assignedAgentId, encrypted_dob: encryptedDob };
         const clientRecord = await insertClient(client, repoPayload);
 

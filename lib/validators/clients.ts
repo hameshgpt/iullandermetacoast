@@ -1,19 +1,21 @@
 import { z } from 'zod';
 import { paginationQuerySchema, dateRangeQuerySchema } from './shared';
 
+const emptyToNull = (val: any) => val === '' ? null : val;
+
 export const createClientSchema = z.object({
-  source_lead_id: z.string().uuid().optional(),
-  assigned_agent_id: z.string().uuid().optional(),
+  source_lead_id: z.preprocess(emptyToNull, z.string().uuid().nullable().optional()),
+  assigned_agent_id: z.preprocess(emptyToNull, z.string().uuid().nullable().optional()),
   first_name: z.string().min(1, 'First name required'),
   last_name: z.string().min(1, 'Last name required'),
-  phone: z.string().optional(),
-  email: z.string().email().optional(),
-  address_line_1: z.string().optional(),
-  address_line_2: z.string().optional(),
-  city: z.string().optional(),
-  state: z.string().length(2).optional(),
-  zip: z.string().optional(),
-  date_of_birth: z.string().optional() // Plaintext input, encrypted by service
+  phone: z.preprocess(emptyToNull, z.string().nullable().optional()),
+  email: z.preprocess(emptyToNull, z.string().email().nullable().optional()),
+  address_line_1: z.preprocess(emptyToNull, z.string().nullable().optional()),
+  address_line_2: z.preprocess(emptyToNull, z.string().nullable().optional()),
+  city: z.preprocess(emptyToNull, z.string().nullable().optional()),
+  state: z.preprocess(emptyToNull, z.string().length(2).nullable().optional()),
+  zip: z.preprocess(emptyToNull, z.string().nullable().optional()),
+  date_of_birth: z.preprocess(emptyToNull, z.string().nullable().optional()) // Plaintext input, encrypted by service
 });
 
 export const updateClientSchema = createClientSchema.partial().extend({
@@ -21,8 +23,8 @@ export const updateClientSchema = createClientSchema.partial().extend({
 });
 
 export const clientListQuerySchema = paginationQuerySchema.merge(dateRangeQuerySchema).extend({
-  status: z.string().optional(),
-  agentId: z.string().uuid().optional()
+  status: z.preprocess(emptyToNull, z.string().nullable().optional()),
+  agentId: z.preprocess(emptyToNull, z.string().uuid().nullable().optional())
 });
 
 export type CreateClientInput = z.infer<typeof createClientSchema>;

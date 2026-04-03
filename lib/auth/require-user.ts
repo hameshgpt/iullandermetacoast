@@ -20,7 +20,7 @@ export async function requireUser(): Promise<AppUser> {
     }
     
     if (user.status !== 'ACTIVE') {
-        throw new ApiErrorResponse('Account has been suspended or disabled.', AppErrorCodes.UNAUTHORIZED, 403);
+        throw new ApiErrorResponse('Account has been suspended or disabled.', AppErrorCodes.FORBIDDEN, 403);
     }
     
     if (user.password_hash === null) {

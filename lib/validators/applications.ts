@@ -1,25 +1,27 @@
 import { z } from 'zod';
 import { paginationQuerySchema, dateRangeQuerySchema } from './shared';
 
+const emptyToNull = (val: any) => val === '' ? null : val;
+
 export const baseApplicationSchema = z.object({
   client_id: z.string().uuid(),
   carrier_id: z.string().uuid(),
-  product_type: z.enum(['IUL', 'TERM', 'WHOLE_LIFE', 'FINAL_EXPENSE', 'ANNUITY']),
+  product_type: z.enum(['IUL', 'TERM', 'WHOLE_LIFE', 'FINAL_EXPENSE', 'ANNUITY', 'GUARANTEED_ISSUE']),
   monthly_premium: z.number().positive(),
   face_amount: z.number().positive().optional(),
   term_years: z.number().int().optional(),
   product_variant: z.enum(['STANDARD', 'GRADED', 'GUARANTEED_ISSUE']).optional(),
   payment_timing: z.enum(['PAID_TODAY', 'POST_DATED']),
-  scheduled_draft_date: z.string().optional(),
-  submission_date: z.string().optional(),
-  state_written: z.string().length(2).optional(),
+  scheduled_draft_date: z.preprocess(emptyToNull, z.string().nullable().optional()),
+  submission_date: z.preprocess(emptyToNull, z.string().nullable().optional()),
+  state_written: z.preprocess(emptyToNull, z.string().length(2).nullable().optional()),
   referred_to_underwriting: z.boolean().optional().default(false),
   
-  existing_carrier_name: z.string().optional(),
+  existing_carrier_name: z.preprocess(emptyToNull, z.string().nullable().optional()),
   existing_face_amount: z.number().positive().optional(),
   existing_monthly_premium: z.number().positive().optional(),
 
-  lead_source_id: z.string().uuid().optional()
+  lead_source_id: z.preprocess(emptyToNull, z.string().uuid().nullable().optional())
 });
 
 export const createApplicationSchema = baseApplicationSchema.superRefine((data, ctx) => {

@@ -69,7 +69,7 @@ export async function POST(req: Request) {
             [data.carrier_id, data.crm_product_type, data.schedule_product_code]
         );
 
-        await writeAuditLog(client, user.id, 'MAPPING_CREATED', 'CARRIERS', rows[0].id, null, rows[0], 'UI_ADMIN');
+        await writeAuditLog(client, user.id, 'MAPPING_CREATED', 'COMMISSION', rows[0].id, null, rows[0], 'UI_ADMIN');
         return NextResponse.json(rows[0]);
     } catch (e: any) {
         return NextResponse.json({ error: e.message }, { status: 500 });
@@ -98,7 +98,7 @@ export async function PATCH(req: Request) {
             [data.id, data.schedule_product_code || null]
         );
 
-        await writeAuditLog(client, user.id, 'MAPPING_UPDATED', 'CARRIERS', rows[0].id, current[0], rows[0], 'UI_ADMIN');
+        await writeAuditLog(client, user.id, 'MAPPING_UPDATED', 'COMMISSION', rows[0].id, current[0], rows[0], 'UI_ADMIN');
         return NextResponse.json(rows[0]);
     } catch (e: any) {
         return NextResponse.json({ error: e.message }, { status: 500 });

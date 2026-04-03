@@ -3,6 +3,7 @@ import { requireUser } from '@/lib/auth/require-user';
 import { bulkCreateTasksService, bulkUpdateTaskStatusService, bulkAssignTasksService } from '@/lib/services/tasks.service';
 import { CreateTaskSchema, UpdateTaskStatusSchema, AssignTaskSchema } from '@/lib/validators/tasks';
 import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
+import { requireCapability, permissions } from '@/lib/auth/require-role';
 
 // Ensures strict evaluation preventing caching edge limits
 export const dynamic = 'force-dynamic';
@@ -14,18 +15,22 @@ export async function POST(req: NextRequest) {
 
         // Dynamically routing bulk execution types isolating mutations explicitly natively
         if (payload.action === 'CREATE' && Array.isArray(payload.tasks)) {
+            requireCapability(user, permissions.tasks.create);
             const mapped = payload.tasks.map((t: any) => CreateTaskSchema.parse(t));
             const tasks = await bulkCreateTasksService(user, mapped);
             return NextResponse.json<ApiSuccess<{ tasks: any[] }>>({ ok: true, data: { tasks } }, { status: 201 });
         } 
         
         if (payload.action === 'UPDATE_STATUS' && Array.isArray(payload.task_ids) && payload.status) {
+            requireCapability(user, permissions.tasks.update);
+            // Note: Service layer handles row-level scope logic
             const parsed = UpdateTaskStatusSchema.parse({ status: payload.status });
             const tasks = await bulkUpdateTaskStatusService(user, payload.task_ids, parsed);
             return NextResponse.json<ApiSuccess<{ tasks: any[] }>>({ ok: true, data: { tasks } }, { status: 200 });
         }
         
         if (payload.action === 'ASSIGN' && Array.isArray(payload.task_ids) && payload.assigned_to_user_id !== undefined) {
+            requireCapability(user, permissions.tasks.assign);
             const parsed = AssignTaskSchema.parse({ assigned_to_user_id: payload.assigned_to_user_id });
             const tasks = await bulkAssignTasksService(user, payload.task_ids, parsed);
             return NextResponse.json<ApiSuccess<{ tasks: any[] }>>({ ok: true, data: { tasks } }, { status: 200 });

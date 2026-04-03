@@ -102,7 +102,7 @@ export default function ApplicationsListPage() {
                         value: statusFilter,
                         onChange: (val) => { setStatusFilter(val); setPage(1); },
                         options: [
-                            { label: 'Started', value: 'STARTED' },
+                            { label: 'Started', value: 'DRAFT' },
                             { label: 'Submitted', value: 'SUBMITTED' },
                             { label: 'Approved', value: 'APPROVED' },
                             { label: 'Declined', value: 'DECLINED' }
@@ -113,9 +113,12 @@ export default function ApplicationsListPage() {
                         value: productFilter,
                         onChange: (val) => { setProductFilter(val); setPage(1); },
                         options: [
-                            { label: 'Term Life', value: 'TERM_LIFE' },
+                            { label: 'Term Life', value: 'TERM' },
                             { label: 'IUL', value: 'IUL' },
-                            { label: 'Annuity', value: 'FIANNUITY' }
+                            { label: 'Whole Life', value: 'WHOLE_LIFE' },
+                            { label: 'Final Expense', value: 'FINAL_EXPENSE' },
+                            { label: 'Guaranteed Issue', value: 'GUARANTEED_ISSUE' },
+                            { label: 'Annuity', value: 'ANNUITY' }
                         ]
                     }
                 ]}
