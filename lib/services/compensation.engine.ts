@@ -37,9 +37,8 @@ export type CompensationResult = {
 // ═══════════════════════════════════════════════════════
 // CONSTANTS
 // ═══════════════════════════════════════════════════════
+// (Constants completely removed in favor of dynamic schedule resolution via Input Contract.)
 
-const AGENT_COMMISSION_PERCENT = 35;
-const AGENT_ADVANCE_MONTHS = 9;
 
 // ═══════════════════════════════════════════════════════
 // MAPPING VALIDATION
@@ -145,8 +144,8 @@ export async function calculateCompensation(
       matched_schedule_id: null,
       agency_comp_percent: null,
       agency_gross_commission: null,
-      agent_commission_percent: AGENT_COMMISSION_PERCENT,
-      agent_advance_months: AGENT_ADVANCE_MONTHS,
+      agent_commission_percent: input.agent_contract_level,
+      agent_advance_months: 0,
       agent_commission_amount: null,
       agency_net_override_spread: null,
       review_reason: 'INVALID_INPUT_COMBINATION',
@@ -167,8 +166,8 @@ export async function calculateCompensation(
       matched_schedule_id: null,
       agency_comp_percent: null,
       agency_gross_commission: null,
-      agent_commission_percent: AGENT_COMMISSION_PERCENT,
-      agent_advance_months: AGENT_ADVANCE_MONTHS,
+      agent_commission_percent: input.agent_contract_level,
+      agent_advance_months: 0,
       agent_commission_amount: null,
       agency_net_override_spread: null,
       review_reason: 'NO_MAPPING',
@@ -193,8 +192,8 @@ export async function calculateCompensation(
       matched_schedule_id: null,
       agency_comp_percent: null,
       agency_gross_commission: null,
-      agent_commission_percent: AGENT_COMMISSION_PERCENT,
-      agent_advance_months: AGENT_ADVANCE_MONTHS,
+      agent_commission_percent: input.agent_contract_level,
+      agent_advance_months: 0,
       agent_commission_amount: null,
       agency_net_override_spread: null,
       review_reason: 'AMBIGUOUS_SCHEDULE_MATCH',
@@ -208,8 +207,8 @@ export async function calculateCompensation(
       matched_schedule_id: null,
       agency_comp_percent: null,
       agency_gross_commission: null,
-      agent_commission_percent: AGENT_COMMISSION_PERCENT,
-      agent_advance_months: AGENT_ADVANCE_MONTHS,
+      agent_commission_percent: input.agent_contract_level,
+      agent_advance_months: 0,
       agent_commission_amount: null,
       agency_net_override_spread: null,
       review_reason: 'NO_SCHEDULE_MATCH',
@@ -224,9 +223,9 @@ export async function calculateCompensation(
   // Agency Gross Commission = Annual Premium × Agency Comp %
   const agencyGrossCommission = Math.round(input.annual_premium * (agencyCompPercent / 100) * 100) / 100;
 
-  // Agent Commission = Annual Premium × 35% × (9 / 12)
+  // Agent Commission = Annual Premium × Agent Contract Level % × (Advance Months / 12)
   const agentCommissionAmount = Math.round(
-    input.annual_premium * (AGENT_COMMISSION_PERCENT / 100) * (AGENT_ADVANCE_MONTHS / 12) * 100
+    input.annual_premium * (input.agent_contract_level / 100) * (advanceMonths / 12) * 100
   ) / 100;
 
   // Agency Net Override = Agency Gross - Agent Commission
@@ -237,8 +236,8 @@ export async function calculateCompensation(
     matched_schedule_id: schedule.id,
     agency_comp_percent: agencyCompPercent,
     agency_gross_commission: agencyGrossCommission,
-    agent_commission_percent: AGENT_COMMISSION_PERCENT,
-    agent_advance_months: AGENT_ADVANCE_MONTHS,
+    agent_commission_percent: input.agent_contract_level,
+    agent_advance_months: advanceMonths,
     agent_commission_amount: agentCommissionAmount,
     agency_net_override_spread: agencyNetOverrideSpread,
     review_reason: null,
