@@ -2,7 +2,7 @@ import { Header, Footer, ApplicationSection } from "../page";
 
 export const metadata = {
   title: 'Apply - Meta Coast Financial',
-  description: 'Submit your profile to join the Meta Coast Financial institutional production platform.',
+  description: 'Submit your profile to speak with our team about joining Meta Coast Financial.',
   alternates: {
     canonical: 'https://metacoastfinancial.com/apply',
   },
@@ -17,13 +17,13 @@ function ApplyHero() {
         </h1>
 
         <p className="text-white/80 text-[18px] mb-6">
-          We route high-intent inbound life insurance calls directly to you.
+          We put you in front of real inbound life insurance calls.
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-4 text-[14px]">
           <span>✔ No cold calling</span>
           <span>✔ Structured system</span>
-          <span>✔ Real production environment</span>
+          <span>✔ Built for agents who want to work</span>
         </div>
       </div>
     </section>

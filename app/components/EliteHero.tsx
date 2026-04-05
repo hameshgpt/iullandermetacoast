@@ -65,15 +65,15 @@ export default function EliteHero({
 
           {/* Headline */}
           <h1 className="max-w-4xl text-balance text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl md:text-7xl">
-            Life Insurance Brokerage.
+            Stop Prospecting.
             <span className="mt-2 block text-[#22A559]">
-              Built for Producers.
+              Start Producing.
             </span>
           </h1>
 
           {/* Supporting copy */}
           <p className="mt-7 max-w-2xl text-lg leading-8 text-white/78 sm:text-xl font-light">
-            We route high-intent inbound life insurance calls directly to you.
+            We put you in front of real inbound life insurance calls.
           </p>
 
           {/* Glass CTA rail with speed signal */}
@@ -83,7 +83,7 @@ export default function EliteHero({
                 href="/apply"
                 className="inline-flex items-center justify-center rounded-xl bg-[#22A559] px-8 py-4 text-[16px] font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1d924d] hover:shadow-[0_10px_30px_rgba(34,165,89,0.35)]"
               >
-                Start Taking Calls
+                Apply Now
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
 
@@ -116,11 +116,8 @@ export default function EliteHero({
                   <PhoneCall className="h-4 w-4 text-[#22A559]" />
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-white/45">
-                    FULLY INBOUND
-                  </div>
-                  <div className="mt-1 text-sm font-medium text-white/90">
-                    High-intent life insurance clients
+                  <div className="text-sm font-medium text-white/90">
+                    No cold calling
                   </div>
                 </div>
               </div>
@@ -132,11 +129,8 @@ export default function EliteHero({
                   <Users className="h-4 w-4 text-[#22A559]" />
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-white/45">
-                    AGENT PLATFORM
-                  </div>
-                  <div className="mt-1 text-sm font-medium text-white/90">
-                    Built for licensed producers to scale
+                  <div className="text-sm font-medium text-white/90">
+                    Structured system
                   </div>
                 </div>
               </div>
@@ -148,11 +142,8 @@ export default function EliteHero({
                   <ShieldCheck className="h-4 w-4 text-[#22A559]" />
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-white/45">
-                    FULL-SERVICE PORTAL
-                  </div>
-                  <div className="mt-1 text-sm font-medium text-white/90">
-                    Proprietary routing and placement mapping
+                  <div className="text-sm font-medium text-white/90">
+                    Built for agents who want to work
                   </div>
                 </div>
               </div>
