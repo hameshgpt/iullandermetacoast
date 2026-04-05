@@ -121,7 +121,7 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
                 
                 const compResult = await calculateCompensation(client, compInput);
                 const { comp_status: rawCompStatus, ...compRest } = compResult;
-                const finalCompStatus = rawCompStatus === 'NEEDS_REVIEW' ? 'NEEDS_REVIEW' : 'ESTIMATED';
+                const finalCompStatus = rawCompStatus === 'NEEDS_REVIEW' ? 'NEEDS_REVIEW' : 'CALCULATED';
 
                 const commission = await insertHydratedCommission(client, {
                     policy_id: policyRecord.id,
@@ -221,7 +221,7 @@ export async function agentLogSoldPolicyService(user: AppUser, payload: LogSoldP
             
             const compResult = await calculateCompensation(client, compInput);
             const { comp_status: rawCompStatus, ...compRest } = compResult;
-            const finalCompStatus = rawCompStatus === 'NEEDS_REVIEW' ? 'NEEDS_REVIEW' : 'ESTIMATED';
+            const finalCompStatus = rawCompStatus === 'NEEDS_REVIEW' ? 'NEEDS_REVIEW' : 'CALCULATED';
 
             const commission = await insertHydratedCommission(client, {
                 policy_id: policyRecord.id,
