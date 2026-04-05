@@ -13,7 +13,29 @@ export const metadata = {
   },
 };
 
-export function Header() {
+export function Header({ variant }: { variant?: 'minimal' }) {
+    if (variant === 'minimal') {
+        return (
+            <header className="sticky top-0 z-[60] w-full bg-white/95 backdrop-blur-2xl border-b border-black/[0.06] flex items-center h-[72px] md:h-[80px]">
+                <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-12 w-full flex items-center justify-between">
+                    <Link href="/" className="flex items-center group relative z-20">
+                        <Image
+                            src="/mcf_logo_final_transparent.png"
+                            alt="Meta Coast Financial"
+                            width={250}
+                            height={54}
+                            priority
+                            className="h-[36px] md:h-[48px] w-auto object-contain transition-all duration-700 relative z-10"
+                        />
+                    </Link>
+                    <div className="flex items-center z-20">
+                        <AgentLoginButton variant="header" />
+                    </div>
+                </div>
+            </header>
+        );
+    }
+
     return (
         <header className="sticky top-0 z-[60] w-full bg-white/95 backdrop-blur-2xl border-b border-black/[0.06] shadow-[0_10px_40px_-20px_rgba(15,42,68,0.05)] transition-all h-[80px] md:h-[96px] flex items-center">
             <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-12 w-full flex items-center justify-between">
@@ -299,10 +321,11 @@ export function ApplicationSection() {
                     <p className="text-[22px] text-[#0F2A44]/60 font-light tracking-wide max-w-2xl mx-auto">Submit your information to schedule a conversation.</p>
                 </div>
                 
-                <div className="max-w-2xl mx-auto mb-10 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 bg-white/60 p-6 rounded-[1.5rem] border border-gray-200 shadow-sm">
-                    <div className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#22A559]"/><span className="font-bold text-[#0F2A44] tracking-wide">Takes 2 minutes</span></div>
-                    <div className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#22A559]"/><span className="font-bold text-[#0F2A44] tracking-wide">Speak with our team</span></div>
-                    <div className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#22A559]"/><span className="font-bold text-[#0F2A44] tracking-wide">No commitment required</span></div>
+                <div className="max-w-3xl mx-auto mb-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-8 bg-white/60 p-6 rounded-[1.5rem] border border-gray-200 shadow-sm">
+                    <div className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5 text-[#22A559]"/><span className="font-bold text-[#0F2A44] tracking-wide text-[15px]">Takes 2 minutes</span></div>
+                    <div className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5 text-[#22A559]"/><span className="font-bold text-[#0F2A44] tracking-wide text-[15px]">Speak with our team</span></div>
+                    <div className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5 text-[#22A559]"/><span className="font-bold text-[#0F2A44] tracking-wide text-[15px]">No commitment</span></div>
+                    <div className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5 text-[#22A559]"/><span className="font-bold text-[#0F2A44] tracking-wide text-[15px]">Inbound calls. No cold prospecting.</span></div>
                 </div>
                 
                 <div className="max-w-3xl mx-auto bg-white p-8 sm:p-14 rounded-[2rem] md:rounded-[3rem] shadow-[0_20px_50px_-15px_rgba(15,42,68,0.05)] border border-gray-200">

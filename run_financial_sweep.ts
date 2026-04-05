@@ -1,16 +1,19 @@
 import { config } from 'dotenv';
 config({ path: '.env.local' });
-import { pool } from '@/lib/db/pool';
-import { calculateCompensation } from '@/lib/services/compensation.engine';
-import { getDashboardSummaryService } from '@/lib/services/dashboards.service';
+import { getPool } from './lib/db/pool';
+import { calculateCompensation } from './lib/services/compensation.engine';
+import { aggregateAdminMetrics } from './lib/services/dashboards.service';
+
+function log(msg: string) {
+    console.log(`[SWEEP] ${msg}`);
+}
 
 async function runSweep() {
+    log('Initiating financial sweep...');
+    const pool = await getPool();
     const client = await pool.connect();
-    
+
     try {
-        console.log("=========================================");
-        console.log("FINANCIAL RECONCILIATION SWEEP");
-        console.log("=========================================\n");
 
         // Base Setup
         const adminUserRes = await client.query(`SELECT id FROM users WHERE role='ADMIN' AND status='ACTIVE' LIMIT 1`);

@@ -73,7 +73,7 @@ export default function EliteHero({
 
           {/* Supporting copy */}
           <p className="mt-7 max-w-2xl text-lg leading-8 text-white/78 sm:text-xl font-light">
-            Access high-intent inbound clients, structured sales systems, and the infrastructure to scale your production without chasing leads.
+            We route high-intent inbound life insurance calls directly to you.
           </p>
 
           {/* Glass CTA rail with speed signal */}
