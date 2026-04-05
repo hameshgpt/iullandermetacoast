@@ -12,7 +12,7 @@ export const updateCommissionSchema = z.object({
 
 export const commissionListQuerySchema = paginationQuerySchema.merge(dateRangeQuerySchema).extend({
   status: z.string().optional(),
-  compStatus: z.enum(['CALCULATED', 'NEEDS_REVIEW', 'OVERRIDDEN']).optional(),
+  compStatus: z.enum(['CALCULATED', 'NEEDS_REVIEW', 'OVERRIDDEN', 'ESTIMATED']).optional(),
   agentId: z.string().uuid().optional(),
   policyId: z.string().uuid().optional()
 });

@@ -2,7 +2,7 @@ import { withDbSessionContext, AppUser } from '../db/with-db-session';
 import { CreateUnifiedDealInput } from '../validators/deals';
 import { insertClient } from '../repositories/clients.repo';
 import { insertApplication } from '../repositories/applications.repo';
-import { encryptString } from '../security/crypto';
+import { encryptString, decryptString } from '../security/crypto';
 import { writeActivity } from '../activities/write-activity';
 import { writeAuditLog } from '../audit/write-audit-log';
 import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
@@ -51,9 +51,12 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
 
         // APPLICATION INSERTION
         let appRecord = null;
+        let policyRecord = null;
         if (payload.application) {
             const annualPremium = payload.application.monthly_premium * 12;
             const existingAnnualPremium = payload.application.existing_monthly_premium ? payload.application.existing_monthly_premium * 12 : undefined;
+            
+            const isSold = payload.intake_type === 'SOLD';
             
             appRecord = await insertApplication(client, { 
                 ...payload.application, 
@@ -65,10 +68,174 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
                 submission_date: new Date().toISOString()
             });
 
+            if (isSold) {
+                appRecord.status = 'APPROVED';
+                await client.query(`UPDATE applications SET status = 'APPROVED' WHERE id = $1`, [appRecord.id]);
+            }
+
             await writeAuditLog(client, user.id, 'APPLICATION_CREATED', 'APPLICATION', appRecord.id, null, appRecord, 'UI_AGENT');
             await writeActivity(client, user.id, 'CLIENT', clientRecord.id, 'DEAL_ATTACHED', `New ${appRecord.product_type} deal instantiated for ${appRecord.monthly_premium}/mo.`);
+
+            if (isSold) {
+                // Inline Policy Binder for AGENT SOLD Flow
+                const { insertPolicy } = await import('../repositories/policies.repo');
+                const { insertHydratedCommission } = await import('../repositories/commissions.repo');
+                const { calculateCompensation, calculateAgeFromDob } = await import('./compensation.engine');
+
+                // Gather Compensation manually inline
+                const { rows: agentRows } = await client.query(`SELECT contract_level FROM users WHERE id = $1`, [appRecord.agent_id]);
+                const agentContractLevel = agentRows[0]?.contract_level ? Number(agentRows[0].contract_level) : 100;
+                let clientAge = null;
+                if (encryptedDob) {
+                    try { clientAge = calculateAgeFromDob(decryptString(encryptedDob)); } catch {}
+                }
+                
+                const policyEffectiveDate = payload.policy?.effective_date ? new Date(payload.policy.effective_date) : undefined;
+                const encPolicyNum = payload.policy?.policy_number ? encryptString(payload.policy.policy_number) : 'UNASSIGNED';
+
+                policyRecord = await insertPolicy(client, {
+                    application_id: appRecord.id,
+                    agent_id: appRecord.agent_id,
+                    client_id: appRecord.client_id,
+                    carrier_id: appRecord.carrier_id,
+                    product_type: appRecord.product_type,
+                    encrypted_policy_number: encPolicyNum,
+                    status: 'PENDING_OPS_VERIFICATION',
+                    effective_date: policyEffectiveDate?.toISOString(),
+                    placed_date: payload.policy?.placed_date,
+                    face_amount: appRecord.face_amount ? Number(appRecord.face_amount) : null,
+                    monthly_premium: Number(appRecord.monthly_premium),
+                    annual_premium: Number(appRecord.annual_premium)
+                });
+
+                const compInput = {
+                    carrier_id: appRecord.carrier_id,
+                    product_type: appRecord.product_type,
+                    annual_premium: Number(appRecord.annual_premium),
+                    agent_contract_level: agentContractLevel,
+                    client_age: clientAge,
+                    term_years: appRecord.term_years ? Number(appRecord.term_years) : null,
+                    product_variant: appRecord.product_variant || null,
+                    business_date: policyEffectiveDate || new Date(appRecord.submission_date || new Date())
+                };
+                
+                const compResult = await calculateCompensation(client, compInput);
+                const { comp_status: rawCompStatus, ...compRest } = compResult;
+                const finalCompStatus = rawCompStatus === 'NEEDS_REVIEW' ? 'NEEDS_REVIEW' : 'ESTIMATED';
+
+                const commission = await insertHydratedCommission(client, {
+                    policy_id: policyRecord.id,
+                    agent_id: appRecord.agent_id,
+                    estimated_annual_premium: Number(appRecord.annual_premium),
+                    ...compRest,
+                    comp_status: finalCompStatus as any
+                });
+
+                await writeAuditLog(client, user.id, 'UI_AGENT_SOLD_POLICY_CREATED', 'POLICY', policyRecord.id, null, { ...policyRecord, encrypted_policy_number: !!encPolicyNum }, 'UI_AGENT');
+                await writeAuditLog(client, user.id, 'COMMISSION_ESTIMATED_FOR_REVIEW', 'COMMISSION', commission.id, null, { comp_status: finalCompStatus, ...compRest }, 'SYSTEM_AUTOMATION');
+                await writeActivity(client, user.id, 'POLICY', policyRecord.id, 'PENDING_OPS_VERIFICATION', `Agent logged sold deal. Pending operational verification natively.`);
+            }
         }
 
-        return { client: clientRecord, application: appRecord };
+        return { client: clientRecord, application: appRecord, policy: policyRecord };
+    });
+}
+
+import { LogSoldPolicyInput } from '../validators/deals';
+import { getClientById } from '../repositories/clients.repo';
+
+export async function agentLogSoldPolicyService(user: AppUser, payload: LogSoldPolicyInput) {
+    return await withDbSessionContext(user, async (client) => {
+        const clientRecord = await getClientById(client, payload.client_id);
+        if (!clientRecord) throw new ApiErrorResponse('Client not found.', AppErrorCodes.NOT_FOUND, 404);
+
+        if (clientRecord.assigned_agent_id !== user.id && !['MANAGER', 'ADMIN', 'OPS'].includes(user.role)) {
+             throw new ApiErrorResponse('Cannot log policies for clients you do not own.', AppErrorCodes.FORBIDDEN, 403);
+        }
+
+        const annualPremium = payload.application.monthly_premium * 12;
+        const existingAnnualPremium = payload.application.existing_monthly_premium ? payload.application.existing_monthly_premium * 12 : undefined;
+        
+        const appRecord = await insertApplication(client, { 
+            ...payload.application, 
+            client_id: clientRecord.id,
+            assigned_agent_id: clientRecord.assigned_agent_id || user.id,
+            annual_premium: annualPremium,
+            existing_annual_premium: existingAnnualPremium,
+            is_eligible_for_ranking: payload.application.payment_timing === 'PAID_TODAY',
+            submission_date: new Date().toISOString()
+        });
+
+        const isSold = !!(payload.policy?.policy_number && payload.policy?.effective_date);
+
+        if (isSold) {
+            appRecord.status = 'APPROVED';
+            await client.query(`UPDATE applications SET status = 'APPROVED' WHERE id = $1`, [appRecord.id]);
+        }
+
+        await writeAuditLog(client, user.id, 'APPLICATION_CREATED', 'APPLICATION', appRecord.id, null, appRecord, 'UI_AGENT');
+        await writeActivity(client, user.id, 'CLIENT', clientRecord.id, 'DEAL_ATTACHED', `New ${appRecord.product_type} deal explicitly logged manually.`);
+
+        let policyRecord = null;
+        if (isSold) {
+            const { insertPolicy } = await import('../repositories/policies.repo');
+            const { insertHydratedCommission } = await import('../repositories/commissions.repo');
+            const { calculateCompensation, calculateAgeFromDob } = await import('./compensation.engine');
+
+            const { rows: agentRows } = await client.query(`SELECT contract_level FROM users WHERE id = $1`, [appRecord.agent_id]);
+            const agentContractLevel = agentRows[0]?.contract_level ? Number(agentRows[0].contract_level) : 100;
+            
+            let clientAge = null;
+            if ((clientRecord as any).encrypted_dob) {
+                try { clientAge = calculateAgeFromDob(decryptString((clientRecord as any).encrypted_dob)); } catch {}
+            }
+            
+            const policyEffectiveDate = payload.policy?.effective_date ? new Date(payload.policy.effective_date) : undefined;
+            const encPolicyNum = payload.policy?.policy_number ? encryptString(payload.policy.policy_number) : 'UNASSIGNED';
+
+            policyRecord = await insertPolicy(client, {
+                application_id: appRecord.id,
+                agent_id: appRecord.agent_id,
+                client_id: appRecord.client_id,
+                carrier_id: appRecord.carrier_id,
+                product_type: appRecord.product_type,
+                encrypted_policy_number: encPolicyNum,
+                status: 'PENDING_OPS_VERIFICATION',
+                effective_date: policyEffectiveDate?.toISOString(),
+                placed_date: payload.policy?.placed_date,
+                face_amount: appRecord.face_amount ? Number(appRecord.face_amount) : null,
+                monthly_premium: Number(appRecord.monthly_premium),
+                annual_premium: Number(appRecord.annual_premium)
+            });
+
+            const compInput = {
+                carrier_id: appRecord.carrier_id,
+                product_type: appRecord.product_type,
+                annual_premium: Number(appRecord.annual_premium),
+                agent_contract_level: agentContractLevel,
+                client_age: clientAge,
+                term_years: appRecord.term_years ? Number(appRecord.term_years) : null,
+                product_variant: appRecord.product_variant || null,
+                business_date: policyEffectiveDate || new Date(appRecord.submission_date || new Date())
+            };
+            
+            const compResult = await calculateCompensation(client, compInput);
+            const { comp_status: rawCompStatus, ...compRest } = compResult;
+            const finalCompStatus = rawCompStatus === 'NEEDS_REVIEW' ? 'NEEDS_REVIEW' : 'ESTIMATED';
+
+            const commission = await insertHydratedCommission(client, {
+                policy_id: policyRecord.id,
+                agent_id: appRecord.agent_id,
+                estimated_annual_premium: Number(appRecord.annual_premium),
+                ...compRest,
+                comp_status: finalCompStatus as any
+            });
+
+            await writeAuditLog(client, user.id, 'UI_AGENT_SOLD_POLICY_CREATED', 'POLICY', policyRecord.id, null, { ...policyRecord, encrypted_policy_number: !!encPolicyNum }, 'UI_AGENT');
+            await writeAuditLog(client, user.id, 'COMMISSION_ESTIMATED_FOR_REVIEW', 'COMMISSION', commission.id, null, { comp_status: finalCompStatus, ...compRest }, 'SYSTEM_AUTOMATION');
+            await writeActivity(client, user.id, 'POLICY', policyRecord.id, 'PENDING_OPS_VERIFICATION', `Agent logged sold deal independently natively.`);
+        }
+
+        return { application: appRecord, policy: policyRecord };
     });
 }

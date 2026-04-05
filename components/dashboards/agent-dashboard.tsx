@@ -65,9 +65,9 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
             ) : (
                 <div className="space-y-6">
                     {/* PRIMARY ROW — Top Level Reality */}
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
                         <StatCard 
-                            title="Annual Premium Written" 
+                            title="Written Premium" 
                             value={`$${(kpis.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                             icon={<DollarSign />} 
                             accentColor="primary"
@@ -75,20 +75,28 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                             description={`${(kpis.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })} Placed In-Force`}
                         />
                         <StatCard 
-                            title="Projected Earnings" 
+                            title="My Paid Commission" 
                             value={`$${(kpis.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                             icon={<FileSignature />} 
                             accentColor="success"
                             size="large"
-                            description={`${(kpis.placed_deal_count)} deals tracked`}
+                            description="Finalized & Placed"
                         />
                         <StatCard 
-                            title="Deals Closed" 
+                            title="My Estimated Commission" 
+                            value={`$${(kpis.estimated_pipeline_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
+                            icon={<DollarSign />} 
+                            accentColor="warning"
+                            size="large"
+                            description="Pending Verification"
+                        />
+                        <StatCard 
+                            title="Written Deals" 
                             value={kpis.written_deal_count.toLocaleString()} 
                             icon={<ShieldCheck />} 
                             accentColor="secondary"
                             size="large"
-                            description={`${kpis.placed_deal_count} fully placed & paid`}
+                            description={`${kpis.placed_deal_count} Placed Deals`}
                         />
                         <StatCard 
                             title="Current Rank" 

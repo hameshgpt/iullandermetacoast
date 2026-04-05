@@ -19,10 +19,13 @@ import { Pencil, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { useUser } from '@/hooks/use-user';
 
+import { AddPolicyForm } from '@/components/clients/add-policy-form';
+
 export default function ClientDetailPage({ params }: { params: { id: string } }) {
     const queryClient = useQueryClient();
     const clientId = params.id;
     const [isEditOpen, setIsEditOpen] = React.useState(false);
+    const [isAddPolicyOpen, setIsAddPolicyOpen] = React.useState(false);
     
     const { data: user } = useUser();
     const isOperationalRole = user?.role === 'ADMIN' || user?.role === 'MANAGER';
@@ -52,6 +55,13 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                 }
                 actions={
                     <>
+                        <button 
+                            onClick={() => setIsAddPolicyOpen(true)}
+                            className="inline-flex items-center justify-center rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-white shadow-sm ring-1 ring-inset ring-amber-500 hover:bg-amber-600 transition-colors transform duration-200"
+                        >
+                            <FileText className="mr-1.5 h-4 w-4" />
+                            Add New Policy for Client
+                        </button>
                         <Link 
                             href={`/applications/new?clientId=${clientId}`}
                             className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm ring-1 ring-inset ring-brand-navy hover:bg-brand-slate transition-colors transform duration-200"
@@ -110,6 +120,18 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                         queryClient.invalidateQueries({ queryKey: queryKeys.clients.detail(clientId) });
                     }} 
                     onCancel={() => setIsEditOpen(false)} 
+                />
+            </SidePanel>
+
+            <SidePanel 
+                isOpen={isAddPolicyOpen} 
+                onClose={() => setIsAddPolicyOpen(false)} 
+                title="Add New Policy"
+            >
+                <AddPolicyForm 
+                    clientId={clientId}
+                    onSuccess={() => setIsAddPolicyOpen(false)} 
+                    onCancel={() => setIsAddPolicyOpen(false)} 
                 />
             </SidePanel>
         </div>

@@ -6,7 +6,7 @@ interface StatCardProps {
     icon?: React.ReactNode;
     description?: React.ReactNode;
     trendVariant?: 'up' | 'down' | 'neutral';
-    accentColor?: 'primary' | 'secondary' | 'success' | 'neutral';
+    accentColor?: 'primary' | 'secondary' | 'success' | 'warning' | 'neutral';
     size?: 'default' | 'large';
 }
 
@@ -21,6 +21,7 @@ export function StatCard({ title, value, icon, description, trendVariant = 'neut
         primary: 'border-t-2 border-t-brand-navy shadow-sm',
         secondary: 'border-t-2 border-t-brand-slate shadow-sm',
         success: 'border-t-2 border-t-brand-accent shadow-sm',
+        warning: 'border-t-2 border-t-amber-500 shadow-sm bg-amber-50/20',
         neutral: 'shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_1px_2px_-1px_rgba(0,0,0,0.03)]'
     };
 
@@ -28,6 +29,7 @@ export function StatCard({ title, value, icon, description, trendVariant = 'neut
         primary: 'text-brand-navy',
         secondary: 'text-brand-slate',
         success: 'text-emerald-600',
+        warning: 'text-amber-500',
         neutral: 'text-slate-400 group-hover:text-brand-accent'
     };
 

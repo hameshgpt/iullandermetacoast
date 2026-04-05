@@ -4,6 +4,7 @@ import { baseApplicationSchema } from './applications';
 
 export const createUnifiedDealSchema = z.object({
   client: createClientSchema,
+  intake_type: z.enum(['PIPELINE', 'SOLD']).default('PIPELINE'),
   application: baseApplicationSchema.omit({ client_id: true }).superRefine((data, ctx) => {
       if (data.payment_timing === 'POST_DATED' && !data.scheduled_draft_date) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'scheduled_draft_date is strictly required for post-dated payments.' });
@@ -11,7 +12,34 @@ export const createUnifiedDealSchema = z.object({
       if (data.payment_timing === 'PAID_TODAY' && data.scheduled_draft_date) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'PAID_TODAY applications must strictly clear scheduled_draft_date.' });
       }
+  }).optional(),
+  policy: z.object({
+      policy_number: z.string().optional(),
+      effective_date: z.string().optional(),
+      placed_date: z.string().optional()
   }).optional()
+}).superRefine((data, ctx) => {
+    if (data.intake_type === 'SOLD') {
+        if (!data.application) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Application/deal details are strictly required for SOLD intake.' });
+        }
+    }
 });
 
 export type CreateUnifiedDealInput = z.infer<typeof createUnifiedDealSchema>;
+
+export const logSoldPolicySchema = z.object({
+    client_id: z.string().uuid(),
+    application: baseApplicationSchema.omit({ client_id: true }).superRefine((data, ctx) => {
+        if (data.payment_timing === 'POST_DATED' && !data.scheduled_draft_date) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'scheduled_draft_date is strictly required for post-dated payments.' });
+        }
+    }),
+    policy: z.object({
+        policy_number: z.string().optional(),
+        effective_date: z.string().optional(),
+        placed_date: z.string().optional()
+    })
+});
+
+export type LogSoldPolicyInput = z.infer<typeof logSoldPolicySchema>;

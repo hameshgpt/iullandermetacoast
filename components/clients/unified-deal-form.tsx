@@ -29,7 +29,9 @@ export function UnifiedDealForm() {
         paid_today: 'YES',
         scheduled_draft_date: '',
         term_years: '',
-        product_variant: ''
+        product_variant: '',
+        policy_number: '',
+        effective_date: ''
     });
 
     // Fetch Carriers
@@ -61,9 +63,19 @@ export function UnifiedDealForm() {
                 scheduled_draft_date: dealData.paid_today === 'NO' && dealData.scheduled_draft_date ? dealData.scheduled_draft_date : undefined
             };
 
+            const isSold = !!(dealData.policy_number && dealData.effective_date);
+            const actualIntakeType = isSold ? 'SOLD' : 'PIPELINE';
+
+            const policyPayload = isSold ? {
+                policy_number: dealData.policy_number || undefined,
+                effective_date: dealData.effective_date || undefined
+            } : undefined;
+
             const unifiedPayload = {
                 client: clientPayload,
-                application: appPayload
+                intake_type: actualIntakeType,
+                application: appPayload,
+                policy: policyPayload
             };
 
             const res = await fetch('/api/deals', {
@@ -249,6 +261,18 @@ export function UnifiedDealForm() {
                             </select>
                         </div>
                     )}
+                    <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-slate-100 mt-2">
+                         <div>
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">Policy Number (Optional for Pipeline)</label>
+                            <input type="text" name="policy_number" placeholder="Enter if Sold" value={dealData.policy_number} onChange={handleDealChange}
+                                   className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">Effective / Submit Date (Optional for Pipeline)</label>
+                            <input type="date" name="effective_date" value={dealData.effective_date} onChange={handleDealChange}
+                                   className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -322,19 +346,23 @@ export function UnifiedDealForm() {
 
             {/* Informational Earnings Summary */}
             {dealData.monthly_premium && Number(dealData.monthly_premium) > 0 && (
-                <div className="bg-emerald-50/50 rounded-xl border border-emerald-100 overflow-hidden mb-6">
+                <div className={`rounded-xl border overflow-hidden mb-6 bg-emerald-50/50 border-emerald-100`}>
                     <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
-                            <h3 className="text-sm font-bold text-emerald-800">Estimated Earnings Summary</h3>
-                            <p className="text-xs text-emerald-600 mt-0.5">Informational calculation based on current inputs</p>
+                            <h3 className="text-sm font-bold text-emerald-800">
+                                My Estimated Commission
+                            </h3>
+                            <p className="text-xs mt-0.5 text-emerald-600">
+                                Pending Verification when Sold
+                            </p>
                         </div>
                         <div className="flex items-center gap-6">
                             <div>
-                                <p className="text-[10px] font-bold text-emerald-600/70 uppercase tracking-wider">Annual Premium</p>
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600/70">Annual Premium</p>
                                 <p className="text-lg font-bold text-emerald-800">{autoAnnual}</p>
                             </div>
-                            <div className="border-l border-emerald-200 pl-6">
-                                <p className="text-[10px] font-bold text-emerald-600/70 uppercase tracking-wider">Est. Agency Commission</p>
+                            <div className="border-l pl-6 border-emerald-200">
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600/70">My Est. Comm.</p>
                                 <p className="text-lg font-bold text-emerald-700">
                                     {estCommission.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })}
                                 </p>
@@ -360,7 +388,7 @@ export function UnifiedDealForm() {
                     className="inline-flex items-center rounded-md bg-brand-navy px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:hover:bg-brand-slate disabled:opacity-50 transition-colors"
                 >
                     {mutation.isPending && <LoadingSpinner size="sm" className="mr-2 text-white" />}
-                    Create Client & Draft Deal
+                    Add Client & Policy
                 </button>
             </div>
         </form>

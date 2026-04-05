@@ -101,6 +101,17 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         AND ${buildEligibleAgentClause('a')};
     `, paramArgs);
 
+    const { rows: estComps } = await client.query(`
+        SELECT COALESCE(SUM(pc.agent_commission_amount), 0) as est_agent_comm
+        FROM applications a
+        JOIN policies p ON a.id = p.application_id
+        JOIN policy_commissions pc ON p.id = pc.policy_id
+        WHERE 1=1 AND pc.comp_status = 'ESTIMATED'
+        ${agentFilter.replace('agent_id', 'a.agent_id')} 
+        ${getDateFilter('a.submission_date')} 
+        AND ${buildEligibleAgentClause('a')};
+    `, paramArgs);
+
     const gross = parseFloat(comps[0].agency_gross_commission || "0");
     const override = parseFloat(comps[0].agency_override);
     
@@ -113,6 +124,7 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         paid_commission: parseFloat(comms[0].paid),
         post_dated_premium: parseFloat(postDated[0].premium),
         total_agent_commission: parseFloat(comps[0].agent_comm), // Exact definitive tracking column
+        estimated_pipeline_commission: parseFloat(estComps[0]?.est_agent_comm || 0),
         total_agency_gross_commission: gross,
         total_agency_override: override,
         profit_margin_pct: gross > 0 ? (override / gross) * 100 : 0,

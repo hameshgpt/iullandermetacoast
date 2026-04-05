@@ -16,6 +16,7 @@ export type KpiSummaryDto = {
   paid_commission: number;
   post_dated_premium: number;
   total_agent_commission: number; // The brand new exact field representing purely exact math
+  estimated_pipeline_commission?: number;
   total_agency_gross_commission?: number;
   total_agency_override?: number;
   profit_margin_pct?: number;
