@@ -31,10 +31,11 @@ export async function AgentLoginButton({ variant }: AgentLoginButtonProps) {
         return (
             <Link 
                 href={href} 
-                className={`flex relative overflow-hidden text-white w-10 h-10 rounded-lg transition-all duration-300 shadow-[0_4px_10px_-2px_rgba(15,42,68,0.2)] hover:shadow-[0_8px_15px_-4px_rgba(15,42,68,0.3)] font-bold items-center justify-center group active:scale-95 border border-white/20 ${isAuthenticated ? "bg-[#0F2A44] hover:bg-[#153a5c]" : "bg-[#0F2A44]/90 hover:bg-[#0F2A44]"}`}
+                className={`flex relative overflow-hidden text-white px-5 h-10 rounded-lg transition-all duration-300 shadow-[0_4px_10px_-2px_rgba(15,42,68,0.2)] hover:shadow-[0_8px_15px_-4px_rgba(15,42,68,0.3)] font-bold items-center justify-center gap-2 group active:scale-95 border border-white/20 ${isAuthenticated ? "bg-[#0F2A44] hover:bg-[#153a5c]" : "bg-[#0F2A44]/90 hover:bg-[#0F2A44]"}`}
                 title={label}
             >
                 <Icon className="w-4 h-4 relative z-10" />
+                <span className="relative z-10 text-[14px]">{label}</span>
             </Link>
         );
     }

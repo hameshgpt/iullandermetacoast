@@ -72,26 +72,40 @@ export default function EliteHero({
           </h1>
 
           {/* Supporting copy */}
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-white/78 sm:text-xl">
-            We connect high-intent clients with licensed agents through a fully inbound system, delivering structured life insurance solutions, policy review, and precise placement.
+          <p className="mt-7 max-w-2xl text-lg leading-8 text-white/78 sm:text-xl font-light">
+            Access high-intent inbound clients, structured sales systems, and the infrastructure to scale your production without chasing leads.
           </p>
 
-          {/* Glass CTA rail */}
-          <div className="mt-10 inline-flex max-w-full flex-col gap-4 rounded-2xl border border-white/12 bg-white/8 p-3 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:flex-row sm:items-center">
-            <Link
-              href="/get-started"
-              className="inline-flex items-center justify-center rounded-xl bg-[#22A559] px-6 py-4 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1d924d] hover:shadow-[0_10px_30px_rgba(34,165,89,0.35)]"
-            >
-              Client Services
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
+          {/* Glass CTA rail with speed signal */}
+          <div className="mt-10">
+            <div className="inline-flex max-w-full flex-col gap-4 rounded-2xl border border-white/12 bg-white/8 p-3 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:flex-row sm:items-center">
+              <Link
+                href="/apply"
+                className="inline-flex items-center justify-center rounded-xl bg-[#22A559] px-8 py-4 text-[16px] font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1d924d] hover:shadow-[0_10px_30px_rgba(34,165,89,0.35)]"
+              >
+                Start Taking Calls
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
 
-            <Link
-              href="#opportunity"
-              className="inline-flex items-center justify-center rounded-xl border border-white/14 bg-white/6 px-6 py-4 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/10"
-            >
-              Explore Opportunities
-            </Link>
+              <Link
+                href="#opportunity"
+                className="inline-flex items-center justify-center rounded-xl border border-white/14 bg-white/6 px-8 py-4 text-[16px] font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/10"
+              >
+                See How It Works
+              </Link>
+            </div>
+            
+            {/* Speed Signal */}
+            <div className="mt-5 flex items-center justify-start gap-4 pl-2 opacity-80">
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#22A559]"></span>
+                <span className="text-sm font-medium text-white/90">Takes 2 minutes</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#22A559]"></span>
+                <span className="text-sm font-medium text-white/90">Inbound calls. No cold prospecting.</span>
+              </div>
+            </div>
           </div>
 
           {/* Value strip */}
@@ -135,10 +149,10 @@ export default function EliteHero({
                 </div>
                 <div>
                   <div className="text-xs uppercase tracking-[0.18em] text-white/45">
-                    FULL-SERVICE BROKERAGE
+                    FULL-SERVICE PORTAL
                   </div>
                   <div className="mt-1 text-sm font-medium text-white/90">
-                    Life insurance solutions, review, and placement
+                    Proprietary routing and placement mapping
                   </div>
                 </div>
               </div>

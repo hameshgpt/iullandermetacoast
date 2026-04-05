@@ -4,7 +4,11 @@ const nextConfig = {
     async redirects() {
         return [
             { source: '/login', destination: '/auth', permanent: true },
-            { source: '/signin', destination: '/auth', permanent: true }
+            { source: '/signin', destination: '/auth', permanent: true },
+            { source: '/services', destination: '/', permanent: true },
+            { source: '/about', destination: '/', permanent: true },
+            { source: '/get-started', destination: '/apply', permanent: true },
+            { source: '/careers', destination: '/', permanent: true }
         ];
     },
     async headers() {
