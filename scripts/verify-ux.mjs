@@ -22,7 +22,7 @@ async function runVerification() {
 
     try {
         // --- 1. Agent Dashboard Verification ---
-        await page.goto('http://localhost:3000/login');
+        await page.goto('https://mcfcompanysite.vercel.app/login');
         await page.fill('input[name="email"]', 'agent@mcf.local');
         await page.fill('input[name="password"]', 'password123');
         await page.click('button[type="submit"]');
@@ -41,7 +41,7 @@ async function runVerification() {
         logs.push(`* Agent Dashboard Test: Has Written=${hasWrittenPrem}, HasEstComm=${hasEstComm}, NoAgencyGross=${noAgencyGross}, NoNetOverride=${noNetOverride}`);
 
         // --- 2. Add Client & Policy Verification (PIPELINE) ---
-        await page.goto('http://localhost:3000/clients/new');
+        await page.goto('https://mcfcompanysite.vercel.app/clients/new');
         await page.waitForFunction('document.querySelector(`select[name="carrier_id"]`) && document.querySelector(`select[name="carrier_id"]`).options.length > 1', { timeout: 15000 });
         
         await takeScreenshot(page, '2A_add_client_form.png');
@@ -77,7 +77,7 @@ async function runVerification() {
         logs.push(`* Policy Orphan Bound: ${!!pipeDb.rows[0].pol_id} (Expected: false)`);
 
         // --- 2. Add Client & Policy Verification (SOLD) ---
-        await page.goto('http://localhost:3000/clients/new');
+        await page.goto('https://mcfcompanysite.vercel.app/clients/new');
         await page.waitForFunction('document.querySelector(`select[name="carrier_id"]`) && document.querySelector(`select[name="carrier_id"]`).options.length > 1', { timeout: 15000 });
         
         await page.fill('input[name="first_name"]', 'Sold');
@@ -112,7 +112,7 @@ async function runVerification() {
 
         // --- 4. Admin/Ops Visibility Verification ---
         await context.clearCookies();
-        await page.goto('http://localhost:3000/login');
+        await page.goto('https://mcfcompanysite.vercel.app/login');
         await page.fill('input[name="email"]', 'admin@mcf.local');
         await page.fill('input[name="password"]', 'password123');
         await page.click('button[type="submit"]');
