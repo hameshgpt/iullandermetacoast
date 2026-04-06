@@ -18,7 +18,6 @@ export async function POST(req: Request) {
             event_source_url: 'https://metacoastfinancial.com/apply',
           },
         ],
-        test_event_code: 'TEST85182',
       }),
     }
   );
