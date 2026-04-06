@@ -8,6 +8,9 @@ const nextConfig = {
             { source: '/services', destination: '/', permanent: true },
             { source: '/about', destination: '/', permanent: true },
             { source: '/get-started', destination: '/apply', permanent: true },
+            { source: '/apply-now', destination: '/apply', permanent: true },
+            { source: '/join', destination: '/apply', permanent: true },
+            { source: '/career', destination: '/apply', permanent: true },
             { source: '/careers', destination: '/', permanent: true }
         ];
     },

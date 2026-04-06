@@ -33,12 +33,6 @@ export default function AgentApplicationForm() {
         // Execution concurrency blocker seamlessly flawlessly
         if (status === 'submitting') return;
         
-        // Anti-bot check
-        if (formData.user_url) {
-            console.warn("Bot detected");
-            return;
-        }
-
         setStatus('submitting');
         setErrorMessage('');
 
