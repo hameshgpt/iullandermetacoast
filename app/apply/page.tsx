@@ -1,4 +1,5 @@
 import { Header, Footer, ApplicationSection } from "../page";
+import { ApplyTracker } from "./ApplyTracker";
 
 export const metadata = {
   title: 'Apply - Meta Coast Financial',
@@ -34,6 +35,7 @@ export default function ApplyPage() {
     return (
         <main className="bg-white text-[#0F2A44] font-sans antialiased selection:bg-[#22A559] selection:text-white">
             <Header variant="minimal" />
+            <ApplyTracker />
             <ApplyHero />
             <ApplicationSection />
             <Footer />

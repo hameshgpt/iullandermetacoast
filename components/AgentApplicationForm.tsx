@@ -2,6 +2,12 @@
 
 import { useState } from 'react';
 
+declare global {
+  interface Window {
+    fbq: any;
+  }
+}
+
 export default function AgentApplicationForm() {
     const [formData, setFormData] = useState({
         first_name: '',
@@ -61,6 +67,21 @@ export default function AgentApplicationForm() {
             if (!res.ok) {
                 throw new Error(data?.error?.message || data?.error || 'Submission failed');
             }
+
+            // Only fire Lead after successful DB write from /api/public/apply
+            if (typeof window !== 'undefined' && window.fbq) {
+                window.fbq('track', 'Lead', {
+                    content_name: 'Recruiting Application',
+                    source: 'meta_tiktok_apply'
+                });
+            }
+
+            // Fire CAPI event
+            fetch('/api/meta-conversion', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ source: 'meta_tiktok_apply' })
+            }).catch(console.error);
 
             setStatus('success');
         } catch (err: any) {
