@@ -101,8 +101,8 @@ export default function AgentApplicationForm() {
     }
 
     return (
-        <form className="space-y-5 md:space-y-6" onSubmit={handleSubmit} id="apply">
-            <div className="grid sm:grid-cols-3 gap-6 md:gap-8">
+        <form className="space-y-4" onSubmit={handleSubmit} id="apply">
+            <div className="grid sm:grid-cols-3 gap-4 sm:gap-6">
                 {/* Honeypot field */}
                 <div aria-hidden="true" style={{ position: 'absolute', opacity: 0, pointerEvents: 'none', zIndex: -1 }}>
                     <label htmlFor="user_url">Website URL (Leave blank)</label>
@@ -110,48 +110,48 @@ export default function AgentApplicationForm() {
                 </div>
                 
                 <div>
-                    <label className="block text-[15px] font-bold text-[#0F2A44] uppercase tracking-wider mb-3">First Name *</label>
-                    <input required type="text" name="first_name" value={formData.first_name} onChange={handleChange} className="w-full bg-white border border-gray-200 px-4 py-3 rounded-2xl focus:border-[#22A559] outline-none transition-all text-lg font-medium shadow-sm" placeholder="Alexander" />
+                    <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">First Name *</label>
+                    <input required type="text" name="first_name" value={formData.first_name} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="Alexander" />
                 </div>
                 <div>
-                    <label className="block text-[15px] font-bold text-[#0F2A44] uppercase tracking-wider mb-3">Last Name *</label>
-                    <input required type="text" name="last_name" value={formData.last_name} onChange={handleChange} className="w-full bg-white border border-gray-200 px-4 py-3 rounded-2xl focus:border-[#22A559] outline-none transition-all text-lg font-medium shadow-sm" placeholder="Smith" />
+                    <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">Last Name *</label>
+                    <input required type="text" name="last_name" value={formData.last_name} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="Smith" />
                 </div>
                 <div>
-                    <label className="block text-[15px] font-bold text-[#0F2A44] uppercase tracking-wider mb-3">NPN (Optional)</label>
-                    <input type="text" name="npn" value={formData.npn} onChange={handleChange} className="w-full bg-white border border-gray-200 px-4 py-3 rounded-2xl focus:border-[#22A559] outline-none transition-all text-lg font-medium shadow-sm" placeholder="12345678" />
+                    <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">NPN (Optional)</label>
+                    <input type="text" name="npn" value={formData.npn} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="12345678" />
                 </div>
             </div>
-            <div className="grid sm:grid-cols-2 gap-6 md:gap-8">
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                 <div>
-                    <label className="block text-[15px] font-bold text-[#0F2A44] uppercase tracking-wider mb-3">Email Address *</label>
-                    <input required type="email" name="email" value={formData.email} onChange={handleChange} className="w-full bg-white border border-gray-200 px-4 py-3 rounded-2xl focus:border-[#22A559] outline-none transition-all text-lg font-medium shadow-sm" placeholder="alex@example.com" />
+                    <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">Email Address *</label>
+                    <input required type="email" name="email" value={formData.email} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="alex@example.com" />
                 </div>
                 <div>
-                    <label className="block text-[15px] font-bold text-[#0F2A44] uppercase tracking-wider mb-3">Phone Number *</label>
-                    <input required type="tel" name="phone" value={formData.phone} onChange={handleChange} className="w-full bg-white border border-gray-200 px-4 py-3 rounded-2xl focus:border-[#22A559] outline-none transition-all text-lg font-medium shadow-sm" placeholder="(555) 000-0000" />
+                    <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">Phone Number *</label>
+                    <input required type="tel" name="phone" value={formData.phone} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="(555) 000-0000" />
                 </div>
             </div>
             
             <div>
-                <label className="block text-[15px] font-bold text-[#0F2A44] uppercase tracking-wider mb-3">Are you currently a licensed life insurance agent? *</label>
-                <div className="grid grid-cols-2 gap-6">
-                    <label className="flex items-center justify-center p-5 border border-gray-200 bg-white shadow-sm rounded-2xl cursor-pointer hover:border-[#22A559] transition-colors relative">
+                <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">Are you currently a licensed life insurance agent? *</label>
+                <div className="grid grid-cols-2 gap-4">
+                    <label className="flex items-center justify-center p-3.5 md:p-4 border border-gray-300 bg-white shadow-sm rounded-xl cursor-pointer hover:border-[#22A559] transition-colors relative">
                         <input required type="radio" name="licensed" value="yes" onChange={handleChange} className="hidden peer" />
-                        <div className="absolute inset-0 border-2 border-transparent peer-checked:border-[#22A559] rounded-2xl pointer-events-none"></div>
-                        <span className="font-bold text-[17px] text-[#0F2A44]">Yes, I am licensed</span>
+                        <div className="absolute inset-0 border-2 border-transparent peer-checked:border-[#22A559] rounded-xl pointer-events-none"></div>
+                        <span className="font-bold text-[15px] md:text-[16px] text-[#0F2A44]">Yes, I am licensed</span>
                     </label>
-                    <label className="flex items-center justify-center p-5 border border-gray-200 bg-white shadow-sm rounded-2xl cursor-pointer hover:border-[#22A559] transition-colors relative">
+                    <label className="flex items-center justify-center p-3.5 md:p-4 border border-gray-300 bg-white shadow-sm rounded-xl cursor-pointer hover:border-[#22A559] transition-colors relative">
                         <input required type="radio" name="licensed" value="no" onChange={handleChange} className="hidden peer" />
-                        <div className="absolute inset-0 border-2 border-transparent peer-checked:border-[#22A559] rounded-2xl pointer-events-none"></div>
-                        <span className="font-bold text-[17px] text-[#0F2A44]">No, but willing</span>
+                        <div className="absolute inset-0 border-2 border-transparent peer-checked:border-[#22A559] rounded-xl pointer-events-none"></div>
+                        <span className="font-bold text-[15px] md:text-[16px] text-[#0F2A44]">No, but willing</span>
                     </label>
                 </div>
             </div>
 
             <div>
-                <label className="block text-[15px] font-bold text-[#0F2A44] uppercase tracking-wider mb-3">Experience Level *</label>
-                <select required name="experience" value={formData.experience} onChange={handleChange} className="w-full bg-white border border-gray-200 px-4 py-3 rounded-2xl focus:border-[#22A559] outline-none transition-all text-lg font-medium text-[#0F2A44] shadow-sm appearance-none">
+                <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">Experience Level *</label>
+                <select required name="experience" value={formData.experience} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium text-[#0F2A44] shadow-sm appearance-none">
                     <option value="">Select your experience</option>
                     <option value="new">New / Unlicensed</option>
                     <option value="1-3">1-3 Years</option>
@@ -161,14 +161,16 @@ export default function AgentApplicationForm() {
             </div>
             
             {status === 'error' && (
-                <div className="p-4 bg-red-50 text-red-600 border border-red-200 rounded-xl text-center font-medium">
+                <div className="p-4 bg-red-50 text-red-600 border border-red-200 rounded-xl text-center font-medium text-[15px]">
                     {errorMessage}
                 </div>
             )}
 
-            <button disabled={status === 'submitting'} type="submit" className="w-full bg-[#22A559] text-white font-bold text-[22px] py-5 md:py-6 rounded-2xl shadow-[0_15px_30px_rgba(34,165,89,0.3)] hover:shadow-[0_20px_40px_rgba(34,165,89,0.5)] hover:-translate-y-1 transition-all duration-300 mt-6 border border-[#26b864] disabled:opacity-70 disabled:cursor-not-allowed">
-                {status === 'submitting' ? 'Submitting...' : 'Apply Now'}
-            </button>
+            <div className="pt-2">
+                <button disabled={status === 'submitting'} type="submit" className="w-full bg-[#22A559] text-white font-black text-[18px] md:text-[20px] py-4 md:py-5 rounded-xl shadow-[0_10px_20px_rgba(34,165,89,0.25)] hover:shadow-[0_15px_30px_rgba(34,165,89,0.4)] hover:-translate-y-0.5 transition-all duration-300 border border-[#26b864] disabled:opacity-70 disabled:cursor-not-allowed">
+                    {status === 'submitting' ? 'Submitting...' : 'Apply Now'}
+                </button>
+            </div>
         </form>
     );
 }
