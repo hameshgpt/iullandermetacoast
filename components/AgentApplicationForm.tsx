@@ -102,7 +102,7 @@ export default function AgentApplicationForm() {
 
     return (
         <form className="space-y-4" onSubmit={handleSubmit} id="apply">
-            <div className="grid sm:grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                 {/* Honeypot field */}
                 <div aria-hidden="true" style={{ position: 'absolute', opacity: 0, pointerEvents: 'none', zIndex: -1 }}>
                     <label htmlFor="user_url">Website URL (Leave blank)</label>
@@ -116,10 +116,6 @@ export default function AgentApplicationForm() {
                 <div>
                     <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">Last Name *</label>
                     <input required type="text" name="last_name" value={formData.last_name} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="Smith" />
-                </div>
-                <div>
-                    <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">NPN (Optional)</label>
-                    <input type="text" name="npn" value={formData.npn} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="12345678" />
                 </div>
             </div>
             <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
@@ -144,7 +140,7 @@ export default function AgentApplicationForm() {
                     <label className="flex items-center justify-center p-3.5 md:p-4 border border-gray-300 bg-white shadow-sm rounded-xl cursor-pointer hover:border-[#22A559] transition-colors relative">
                         <input required type="radio" name="licensed" value="no" onChange={handleChange} className="hidden peer" />
                         <div className="absolute inset-0 border-2 border-transparent peer-checked:border-[#22A559] rounded-xl pointer-events-none"></div>
-                        <span className="font-bold text-[15px] md:text-[16px] text-[#0F2A44]">No, but willing</span>
+                        <span className="font-bold text-[15px] md:text-[16px] text-[#0F2A44]">Not licensed, but willing to learn</span>
                     </label>
                 </div>
             </div>
@@ -159,6 +155,11 @@ export default function AgentApplicationForm() {
                     <option value="5+">5+ Years (Top Producer)</option>
                 </select>
             </div>
+
+            <div>
+                <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">NPN (Optional)</label>
+                <input type="text" name="npn" value={formData.npn} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="12345678" />
+            </div>
             
             {status === 'error' && (
                 <div className="p-4 bg-red-50 text-red-600 border border-red-200 rounded-xl text-center font-medium text-[15px]">
@@ -168,7 +169,7 @@ export default function AgentApplicationForm() {
 
             <div className="pt-2">
                 <button disabled={status === 'submitting'} type="submit" className="w-full bg-[#22A559] text-white font-black text-[18px] md:text-[20px] py-4 md:py-5 rounded-xl shadow-[0_10px_20px_rgba(34,165,89,0.25)] hover:shadow-[0_15px_30px_rgba(34,165,89,0.4)] hover:-translate-y-0.5 transition-all duration-300 border border-[#26b864] disabled:opacity-70 disabled:cursor-not-allowed">
-                    {status === 'submitting' ? 'Submitting...' : 'Apply Now'}
+                    {status === 'submitting' ? 'Submitting...' : 'Apply to Learn More'}
                 </button>
             </div>
         </form>

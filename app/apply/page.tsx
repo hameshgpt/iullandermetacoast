@@ -26,13 +26,13 @@ export default function ApplyPage() {
                             Apply to Join the Team
                         </h1>
                         <p className="text-[18px] md:text-[20px] text-[#0F2A44]/70 font-medium tracking-wide mb-6">
-                            West Palm Beach in-office opportunity for licensed life insurance agents with live inbound call flow.
+                            West Palm Beach in-office opportunity with live inbound call flow for candidates seeking a serious opportunity in life insurance sales.
                         </p>
                         
                         {/* Qualification Qualifier */}
                         <div className="inline-block bg-[#0F2A44]/[0.03] border border-[#0F2A44]/10 rounded-xl px-5 py-3 mb-6">
                             <span className="text-[14px] md:text-[15px] font-bold text-[#0F2A44]/80">
-                                This opportunity is for licensed life insurance agents seeking an in-office role in West Palm Beach.
+                                Licensed agents are our primary focus, but we review every serious application.
                             </span>
                         </div>
                         
