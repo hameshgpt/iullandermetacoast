@@ -50,6 +50,8 @@ export async function updateApplicationService(user: AppUser, id: string, payloa
     const result = await withDbSessionContext(user, async (client) => {
         const existingApp = await getApplicationById(client, id);
         if (!existingApp) throw new ApiErrorResponse('Application not found', AppErrorCodes.NOT_FOUND, 404);
+        
+        await enforceAgentOwnershipScope(client, user, existingApp.agent_id);
 
         const updatedApp = await updateApplication(client, id, payload);
 
@@ -66,6 +68,19 @@ export async function updateApplicationService(user: AppUser, id: string, payloa
 }
 
 
+
+import { enforceAgentOwnershipScope } from '../auth/scope-enforcer';
+
+export async function getApplicationService(user: AppUser, id: string): Promise<ApplicationDto> {
+    return await withDbSessionContext(user, async (client) => {
+        const result = await getApplicationById(client, id);
+        if (!result) throw new ApiErrorResponse('Application unresolvable or access denied.', AppErrorCodes.NOT_FOUND, 404);
+        
+        await enforceAgentOwnershipScope(client, user, result.agent_id);
+        
+        return result;
+    });
+}
 
 export async function listApplicationsService(user: AppUser, filters: ApplicationListFilters) {
    return await withDbSessionContext(user, async (client) => {

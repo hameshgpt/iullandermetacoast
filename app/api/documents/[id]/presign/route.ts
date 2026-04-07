@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
+import { enforceAgentOwnershipScope } from '@/lib/auth/scope-enforcer';
 import { s3Client } from '@/lib/storage/s3-client';
 import { GetObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
@@ -25,24 +26,29 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
         const doc = rows[0];
 
         // Authorization Gateway (Matches presign-upload)
-        if (user.role === 'AGENT') {
-            let authorized = false;
-            if (doc.entity_type === 'CLIENT') {
-                const { rowCount } = await pool.query('SELECT 1 FROM clients WHERE id=$1 AND assigned_agent_id=$2', [doc.entity_id, user.id]);
-                authorized = rowCount! > 0;
-            } else if (doc.entity_type === 'LEAD') {
-                const { rowCount } = await pool.query('SELECT 1 FROM leads WHERE id=$1 AND assigned_agent_id=$2', [doc.entity_id, user.id]);
-                authorized = rowCount! > 0;
-            } else if (doc.entity_type === 'APPLICATION') {
-                const { rowCount } = await pool.query('SELECT 1 FROM applications WHERE id=$1 AND agent_id=$2', [doc.entity_id, user.id]);
-                authorized = rowCount! > 0;
-            } else if (doc.entity_type === 'POLICY') {
-                const { rowCount } = await pool.query('SELECT 1 FROM policies WHERE id=$1 AND owner_user_id=$2', [doc.entity_id, user.id]);
-                authorized = rowCount! > 0;
-            }
-            if (!authorized) {
-                return NextResponse.json({ ok: false, error: { message: 'Unauthorized entity target for document retrieval.', code: AppErrorCodes.FORBIDDEN } }, { status: 403 });
-            }
+        let targetAgentId = null;
+        if (doc.entity_type === 'CLIENT') {
+            const { rows } = await pool.query('SELECT assigned_agent_id FROM clients WHERE id=$1', [doc.entity_id]);
+            targetAgentId = rows[0]?.assigned_agent_id;
+        } else if (doc.entity_type === 'LEAD') {
+            const { rows } = await pool.query('SELECT assigned_agent_id FROM leads WHERE id=$1', [doc.entity_id]);
+            targetAgentId = rows[0]?.assigned_agent_id;
+        } else if (doc.entity_type === 'APPLICATION') {
+            const { rows } = await pool.query('SELECT agent_id FROM applications WHERE id=$1', [doc.entity_id]);
+            targetAgentId = rows[0]?.agent_id;
+        } else if (doc.entity_type === 'POLICY') {
+            const { rows } = await pool.query('SELECT agent_id FROM policies WHERE id=$1', [doc.entity_id]);
+            targetAgentId = rows[0]?.agent_id;
+        }
+
+        if (targetAgentId === null) {
+            return NextResponse.json({ ok: false, error: { message: 'Entity target missing or unresolvable.', code: AppErrorCodes.NOT_FOUND } }, { status: 404 });
+        }
+
+        try {
+            await enforceAgentOwnershipScope(pool as any, user, targetAgentId);
+        } catch (authError: any) {
+            return NextResponse.json({ ok: false, error: { message: authError.message || 'Unauthorized.', code: authError.code || AppErrorCodes.FORBIDDEN } }, { status: authError.status || 403 });
         }
 
         if (!process.env.AWS_S3_BUCKET_NAME) {

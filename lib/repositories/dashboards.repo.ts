@@ -6,7 +6,7 @@ export async function fetchQueueSummary(client: PoolClient, agentId?: string): P
     const agentFilter = agentId ? `AND agent_id = $1` : ``;
     const params = agentId ? [agentId] : [];
 
-    const { rows: pdRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE scheduled_draft_date > NOW() ${agentFilter};`, params);
+    const { rows: pdRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE payment_timing = 'POST_DATED' AND scheduled_draft_date IS NOT NULL AND scheduled_draft_date > CURRENT_DATE ${agentFilter};`, params);
     const { rows: uwRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE referred_to_underwriting = true ${agentFilter};`, params);
     const { rows: importRows } = await client.query(`SELECT COUNT(*) FROM carrier_imports WHERE status IN ('RECONCILIATION_REQUIRED', 'FAILED');`);
     
@@ -25,7 +25,7 @@ export async function fetchRecentApplications(client: PoolClient, scopedAgentId?
     const params = scopedAgentId ? [scopedAgentId] : [];
     const filter = scopedAgentId ? `WHERE a.agent_id = $1` : ``;
     const { rows } = await client.query(`
-        SELECT a.id, c.first_name, c.last_name, a.annual_premium, a.status, a.created_at, a.product_type 
+        SELECT a.id, c.first_name, c.last_name, a.annual_premium, a.status, a.created_at, a.product_type, a.payment_timing, a.scheduled_draft_date
         FROM applications a 
         JOIN clients c ON a.client_id = c.id
         ${filter} 
@@ -64,7 +64,7 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     const { rows: written } = await client.query(`SELECT COUNT(*) as apps_count, COALESCE(SUM(annual_premium), 0) as premium FROM applications a WHERE 1=1 ${agentFilter.replace('agent_id', 'a.agent_id')} ${getDateFilter('a.submission_date')} AND ${buildEligibleAgentClause('a')};`, paramArgs);
 
     // Post-Dated Production (Hidden from Live Tracking)
-    const { rows: postDated } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')} AND payment_timing = 'POST_DATED' AND (scheduled_draft_date IS NULL OR scheduled_draft_date > NOW());`, paramArgs);
+    const { rows: postDated } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')} AND payment_timing = 'POST_DATED' AND scheduled_draft_date IS NOT NULL AND scheduled_draft_date > CURRENT_DATE;`, paramArgs);
 
     // Placed Production
     const { rows: placed } = await client.query(`SELECT COUNT(*) as policy_count, COALESCE(SUM(p.annual_premium), 0) as premium FROM policies p WHERE p.status = 'IN_FORCE' ${policyAgentFilter} ${getDateFilter('p.effective_date')};`, paramArgs);

@@ -3,6 +3,7 @@ import { ACHIEVEMENTS, AchievementDef, AchievementPeriod } from '@/lib/constants
 import { constructLeaderboardService } from '@/lib/services/leaderboards.service';
 import { emitSystemEvent } from '@/lib/services/event.service';
 import { dispatchNotification } from '@/lib/services/notifications.service';
+import { buildEligibleAgentClause } from '@/lib/repositories/common.sql';
 import { startOfMonth, startOfWeek, startOfDay, endOfMonth, endOfWeek, endOfDay, format } from 'date-fns';
 
 export interface UnlockedAchievement {
@@ -28,8 +29,8 @@ export async function checkAndUnlockAchievements(agentId: string) {
         // Lifetime Written
         const { rows: ltWrObj } = await client.query(`
             SELECT COALESCE(SUM(annual_premium), 0) as total 
-            FROM applications 
-            WHERE agent_id = $1 AND status IN ('SUBMITTED', 'APPROVED', 'ACTIVE')
+            FROM applications a
+            WHERE a.agent_id = $1 AND ${buildEligibleAgentClause('a')} AND a.status IN ('SUBMITTED', 'APPROVED')
         `, [agentId]);
         const lifetimeWritten = Number(ltWrObj[0]?.total || 0);
 
@@ -38,9 +39,9 @@ export async function checkAndUnlockAchievements(agentId: string) {
         const monthEnd = endOfMonth(now);
         const { rows: moWrObj } = await client.query(`
             SELECT COALESCE(SUM(annual_premium), 0) as total 
-            FROM applications 
-            WHERE agent_id = $1 AND status IN ('SUBMITTED', 'APPROVED', 'ACTIVE') 
-            AND submission_date >= $2 AND submission_date <= $3
+            FROM applications a
+            WHERE a.agent_id = $1 AND ${buildEligibleAgentClause('a')} AND a.status IN ('SUBMITTED', 'APPROVED') 
+            AND a.submission_date >= $2 AND a.submission_date <= $3
         `, [agentId, monthStart.toISOString(), monthEnd.toISOString()]);
         const monthWritten = Number(moWrObj[0]?.total || 0);
 
@@ -49,9 +50,9 @@ export async function checkAndUnlockAchievements(agentId: string) {
         const weekEnd = endOfWeek(now);
         const { rows: wkWrObj } = await client.query(`
             SELECT COALESCE(SUM(annual_premium), 0) as total 
-            FROM applications 
-            WHERE agent_id = $1 AND status IN ('SUBMITTED', 'APPROVED', 'ACTIVE') 
-            AND submission_date >= $2 AND submission_date <= $3
+            FROM applications a
+            WHERE a.agent_id = $1 AND ${buildEligibleAgentClause('a')} AND a.status IN ('SUBMITTED', 'APPROVED') 
+            AND a.submission_date >= $2 AND a.submission_date <= $3
         `, [agentId, weekStart.toISOString(), weekEnd.toISOString()]);
         const weekWritten = Number(wkWrObj[0]?.total || 0);
 
@@ -60,9 +61,9 @@ export async function checkAndUnlockAchievements(agentId: string) {
         const dayEnd = endOfDay(now);
         const { rows: dyWrObj } = await client.query(`
             SELECT COALESCE(SUM(annual_premium), 0) as total 
-            FROM applications 
-            WHERE agent_id = $1 AND status IN ('SUBMITTED', 'APPROVED', 'ACTIVE') 
-            AND submission_date >= $2 AND submission_date <= $3
+            FROM applications a
+            WHERE a.agent_id = $1 AND ${buildEligibleAgentClause('a')} AND a.status IN ('SUBMITTED', 'APPROVED') 
+            AND a.submission_date >= $2 AND a.submission_date <= $3
         `, [agentId, dayStart.toISOString(), dayEnd.toISOString()]);
         const dayWritten = Number(dyWrObj[0]?.total || 0);
 

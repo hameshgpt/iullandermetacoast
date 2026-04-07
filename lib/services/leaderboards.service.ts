@@ -2,10 +2,50 @@ import { withDbSessionContext, AppUser } from '../db/with-db-session';
 import { LeaderboardQueryFilters, LeaderboardResponseDto, LeaderboardRankDto, RawAgentMetricDto } from '../validators/leaderboards';
 import { fetchWrittenMetrics, fetchPlacedMetrics, fetchPaidMetrics, fetchFinancialLeaderboardMetrics, fetchAgentsMetadata } from '../repositories/leaderboards.repo';
 
-export async function constructLeaderboardService(user: AppUser, filters: LeaderboardQueryFilters): Promise<LeaderboardResponseDto> {
-    if (filters.mode === 'override' && !['ADMIN', 'OPS'].includes(user.role)) {
+function resolvePeriodBounds(period?: string): { dateFrom?: string; dateTo?: string } {
+  const now = new Date();
+  const end = new Date(now);
+  const start = new Date(now);
+
+  if (period === 'today') {
+    start.setHours(0, 0, 0, 0);
+    end.setHours(23, 59, 59, 999);
+  } else if (period === 'week') {
+    const day = start.getDay();
+    const diff = (day + 6) % 7;
+    start.setDate(start.getDate() - diff);
+    start.setHours(0, 0, 0, 0);
+    end.setHours(23, 59, 59, 999);
+  } else if (period === 'month') {
+    start.setDate(1);
+    start.setHours(0, 0, 0, 0);
+    end.setHours(23, 59, 59, 999);
+  } else if (period === 'year') {
+    start.setMonth(0, 1);
+    start.setHours(0, 0, 0, 0);
+    end.setHours(23, 59, 59, 999);
+  } else {
+    return {};
+  }
+
+  return {
+    dateFrom: start.toISOString(),
+    dateTo: end.toISOString()
+  };
+}
+
+export async function constructLeaderboardService(user: AppUser, baseFilters: LeaderboardQueryFilters): Promise<LeaderboardResponseDto> {
+    if (baseFilters.mode === 'override' && !['ADMIN', 'OPS'].includes(user.role)) {
         throw { status: 403, code: 'FORBIDDEN', message: 'Net Override visibility is restricted to Admin & Operations.' };
     }
+
+    // Explicitly map UI period bounds accurately downwards unless custom overlaps.
+    const resolvedBounds = resolvePeriodBounds(baseFilters.period);
+    const filters = {
+        ...baseFilters,
+        dateFrom: baseFilters.dateFrom || resolvedBounds.dateFrom,
+        dateTo: baseFilters.dateTo || resolvedBounds.dateTo
+    };
 
     return await withDbSessionContext(user, async (client) => {
         // Mode-Driven execution fetching uniquely targeted paths.
@@ -30,14 +70,19 @@ export async function constructLeaderboardService(user: AppUser, filters: Leader
             }
         };
 
-        writtenData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_written_premium += d.metric_value; r.deal_count += d.deal_count; });
-        placedData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_placed_premium += d.metric_value; r.deal_count += d.deal_count; });
-        paidData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_paid_commission += d.metric_value; r.deal_count += d.deal_count; });
-        commissionData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_commission += d.metric_value; r.deal_count += d.deal_count; });
-        overrideData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_override += d.metric_value; r.deal_count += d.deal_count; });
+        writtenData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_written_premium += d.metric_value; r.deal_count = (r.deal_count || 0) + d.deal_count; });
+        placedData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_placed_premium += d.metric_value; r.deal_count = (r.deal_count || 0) + d.deal_count; });
+        paidData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_paid_commission += d.metric_value; r.deal_count = (r.deal_count || 0) + d.deal_count; });
+        commissionData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_commission += d.metric_value; r.deal_count = (r.deal_count || 0) + d.deal_count; });
+        overrideData.forEach(d => { ensureAgent(d.agent_id); const r = unifiedMap.get(d.agent_id)!; r.total_override += d.metric_value; r.deal_count = (r.deal_count || 0) + d.deal_count; });
 
         // Flatten mapping safely picking keys out explicitly
         let resultsArray = Array.from(unifiedMap.values());
+
+        // For "all" mode, deal_count gets heavily inflated. The user specification requests deletion here.
+        if (filters.mode === 'all') {
+            resultsArray.forEach(r => { delete r.deal_count; });
+        }
 
         // Resolve metadata prior to sorting so alphabetical Tie-Break scales over visual target explicitly
         const agentIds = resultsArray.map(r => r.agent_id);
@@ -62,7 +107,7 @@ export async function constructLeaderboardService(user: AppUser, filters: Leader
             }
 
             if (primaryDiff !== 0) return primaryDiff;
-            const dealDiff = b.deal_count - a.deal_count;
+            const dealDiff = (b.deal_count || 0) - (a.deal_count || 0);
             if (dealDiff !== 0) return dealDiff;
 
             return a.agent_name.localeCompare(b.agent_name);

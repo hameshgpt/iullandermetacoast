@@ -1,6 +1,20 @@
 import { PoolClient } from 'pg';
-import { UpdateCommissionInput, CommissionDto, CommissionListFilters } from '../validators/commissions';
 import { CompensationResult } from '../services/compensation.engine';
+import { UpdateCommissionInput, CommissionDto, CommissionListFilters } from '../validators/commissions';
+export const COMMISSION_INTERNAL_PROJECTION = `
+    id, policy_id, agent_id, estimated_annual_premium, estimated_commission,
+    paid_commission, commission_status, carrier_statement_date, created_at,
+    updated_at, agency_comp_percent, matched_schedule_id, agency_gross_commission,
+    agent_commission_percent, agent_advance_months, agent_commission_amount,
+    agency_net_override_spread, calculated_at, calculation_version, comp_status
+`;
+
+export const COMMISSION_PUBLIC_PROJECTION = `
+    id, policy_id, agent_id, estimated_annual_premium, estimated_commission,
+    paid_commission, commission_status, carrier_statement_date, created_at,
+    updated_at, comp_status, agent_commission_amount, agent_commission_percent,
+    agent_advance_months
+`;
 
 // ═══════════════════════════════════════════════════════
 // INSERT — Fully hydrated commission from engine output
@@ -21,7 +35,7 @@ export async function insertHydratedCommission(
           agent_commission_percent, agent_advance_months, agent_commission_amount,
           agency_net_override_spread, calculated_at, calculation_version)
          VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, $9, $10, $11, NOW(), 1)
-         RETURNING *;`,
+         RETURNING ${COMMISSION_INTERNAL_PROJECTION};`,
         [
             data.policy_id,
             data.agent_id,
@@ -65,7 +79,7 @@ export async function updateCommissionCompensation(
             calculation_version = COALESCE(calculation_version, 0) + 1,
             updated_at = NOW()
          WHERE id = $1
-         RETURNING *;`,
+         RETURNING ${COMMISSION_INTERNAL_PROJECTION};`,
         [
             id,
             data.estimated_annual_premium,
@@ -88,7 +102,7 @@ export async function updateCommissionCompensation(
 
 export async function getCommissionByPolicyId(client: PoolClient, policyId: string): Promise<CommissionDto | null> {
     const { rows } = await client.query(
-        `SELECT * FROM policy_commissions WHERE policy_id = $1 LIMIT 1`,
+        `SELECT ${COMMISSION_INTERNAL_PROJECTION} FROM policy_commissions WHERE policy_id = $1 LIMIT 1`,
         [policyId]
     );
     return (rows[0] as CommissionDto) || null;
@@ -112,12 +126,12 @@ export async function updateCommission(client: PoolClient, id: string, data: Upd
     
     if (updates.length === 1) throw new Error("No fields provided for Commission update.");
 
-    const { rows } = await client.query(`UPDATE policy_commissions SET ${updates.join(', ')} WHERE id = $1 RETURNING *;`, values);
+    const { rows } = await client.query(`UPDATE policy_commissions SET ${updates.join(', ')} WHERE id = $1 RETURNING ${COMMISSION_INTERNAL_PROJECTION};`, values);
     return rows[0] as CommissionDto;
 }
 
 export async function getCommissionById(client: PoolClient, id: string): Promise<CommissionDto | null> {
-    const { rows } = await client.query(`SELECT * FROM policy_commissions WHERE id = $1`, [id]);
+    const { rows } = await client.query(`SELECT ${COMMISSION_INTERNAL_PROJECTION} FROM policy_commissions WHERE id = $1`, [id]);
     return (rows[0] as CommissionDto) || null;
 }
 
@@ -136,9 +150,13 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
     values.push(filters.pageSize, offset);
 
     const { rows } = await client.query(
-        `SELECT *, COUNT(*) OVER() AS __total_count FROM policy_commissions ${queryClause} ORDER BY created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'} LIMIT $${idx} OFFSET $${idx + 1}`, 
+        `SELECT ${COMMISSION_INTERNAL_PROJECTION}, COUNT(*) OVER() AS __total_count FROM policy_commissions ${queryClause} ORDER BY created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'} LIMIT $${idx} OFFSET $${idx + 1}`, 
         values
     );
     const total = rows.length > 0 ? parseInt(rows[0].__total_count, 10) : 0;
-    return { items: rows as CommissionDto[], total }; 
+    const items = rows.map((r: any) => {
+        const { __total_count, ...commission } = r;
+        return commission as CommissionDto;
+    });
+    return { items, total }; 
 }

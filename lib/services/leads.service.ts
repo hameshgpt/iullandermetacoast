@@ -21,10 +21,15 @@ export async function createLeadService(user: AppUser, payload: CreateLeadInput)
     });
 }
 
+import { enforceAgentOwnershipScope } from '../auth/scope-enforcer';
+
 export async function getLeadService(user: AppUser, id: string) {
     return await withDbSessionContext(user, async (client) => {
         const lead = await getLeadById(client, id);
         if (!lead) throw new ApiErrorResponse('Lead unresolvable or access denied.', AppErrorCodes.NOT_FOUND, 404);
+        
+        await enforceAgentOwnershipScope(client, user, lead.assigned_agent_id);
+        
         return lead;
     });
 }

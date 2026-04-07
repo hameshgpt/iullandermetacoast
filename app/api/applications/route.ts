@@ -23,8 +23,11 @@ export async function POST(req: NextRequest) {
             }, { status: 400 });
         }
 
-        // Implicitly inject the agent matching the authenticated pipeline
-        const payload = { ...parseResult.data, agent_id: user.id };
+        // Transparently preserve manager intent if supplied, otherwise fallback to active user
+        const payload = { 
+            ...parseResult.data, 
+            requested_agent_id: parseResult.data.requested_agent_id ?? user.id 
+        };
         
         const data = await createApplicationService(user, payload);
         return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 201 });

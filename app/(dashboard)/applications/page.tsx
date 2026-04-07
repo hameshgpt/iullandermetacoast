@@ -15,6 +15,7 @@ import { ApplicationForm } from '@/components/applications/application-form';
 import { Plus } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
 import { Badge } from '@/components/ui/badge';
+import { getApplicationDisplayStatus, getApplicationDisplayBadgeVariant } from '@/lib/utils/application-status';
 
 export default function ApplicationsListPage() {
     const router = useRouter();
@@ -40,7 +41,7 @@ export default function ApplicationsListPage() {
         ...(statusFilter ? { status: statusFilter } : {}),
         ...(productFilter ? { product_type: productFilter } : {}),
         ...(queueParam ? { queue: queueParam } : {}),
-        ...(agentIdParam ? { agent_id: agentIdParam } : {})
+        ...(agentIdParam ? { agentId: agentIdParam } : {})
     };
 
     const { data: response, isLoading, isError, error } = useQuery({
@@ -55,13 +56,8 @@ export default function ApplicationsListPage() {
         { header: 'App ID', cell: (r) => <span className="font-mono text-xs text-slate-500">{r.id.split('-')[0]}</span> },
         { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-blue-600 hover:underline">{r.agent_id.split('-')[0]}</Link> },
         { header: 'Status', cell: (r) => (
-            <Badge variant={
-                r.status === 'APPROVED' ? 'active' :
-                r.status === 'DECLINED' ? 'issue' :
-                r.status === 'SUBMITTED' ? 'info' :
-                'pending'
-            }>
-                {r.status}
+            <Badge variant={getApplicationDisplayBadgeVariant(r)}>
+                {getApplicationDisplayStatus(r)}
             </Badge>
         )},
         { header: 'Underwriting', cell: (r) => r.referred_to_underwriting ? <Badge variant="info">Referred</Badge> : <span className="text-slate-300">-</span> },
@@ -93,9 +89,6 @@ export default function ApplicationsListPage() {
             />
 
             <FilterBar 
-                searchPlaceholder="Search via App ID / Policy Number..."
-                searchValue=""
-                onSearchChange={() => {}}
                 filters={[
                     {
                         label: 'Status',

@@ -63,6 +63,8 @@ export async function updateClientService(user: AppUser, id: string, payload: Up
     return await withDbSessionContext(user, async (client) => {
         const existingClient = await getClientById(client, id);
         if (!existingClient) throw new ApiErrorResponse('Client not found', AppErrorCodes.NOT_FOUND, 404);
+        
+        await enforceAgentOwnershipScope(client, user, existingClient.assigned_agent_id);
 
         const encryptedDob = payload.date_of_birth ? encryptString(payload.date_of_birth) : null;
         const repoPayload = { ...payload, encrypted_dob: encryptedDob };
@@ -75,10 +77,15 @@ export async function updateClientService(user: AppUser, id: string, payload: Up
     });
 }
 
+import { enforceAgentOwnershipScope } from '../auth/scope-enforcer';
+
 export async function getClientService(user: AppUser, id: string) {
     return await withDbSessionContext(user, async (client) => {
         const result = await getClientById(client, id);
         if (!result) throw new ApiErrorResponse('Client unresolvable or access denied.', AppErrorCodes.NOT_FOUND, 404);
+        
+        await enforceAgentOwnershipScope(client, user, result.assigned_agent_id);
+        
         return result;
     });
 }

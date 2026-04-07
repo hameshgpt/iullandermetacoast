@@ -1,5 +1,6 @@
 import { pool } from '@/lib/db/pool';
 import { startOfMonth, startOfWeek, startOfDay, endOfMonth, endOfWeek, endOfDay, format } from 'date-fns';
+import { buildEligibleAgentClause } from '@/lib/repositories/common.sql';
 
 export type RecordType = 
     | 'LARGE_SINGLE_PREMIUM'
@@ -30,7 +31,7 @@ export async function checkAndUnlockRecords(agentId: string) {
     const singleMaxRes = await pool.query(`
         SELECT MAX(annual_premium) as max_val 
         FROM applications 
-        WHERE agent_id = $1 AND status IN ('SUBMITTED', 'APPROVED')
+        WHERE agent_id = $1 AND ${buildEligibleAgentClause('applications')} AND status IN ('SUBMITTED', 'APPROVED')
     `, [agentId]);
     const singleMax = Number(singleMaxRes.rows[0]?.max_val || 0);
 
@@ -40,7 +41,7 @@ export async function checkAndUnlockRecords(agentId: string) {
     const monthRes = await pool.query(`
         SELECT COALESCE(SUM(annual_premium), 0) as total_prem, COUNT(id) as total_deals
         FROM applications 
-        WHERE agent_id = $1 AND status IN ('SUBMITTED', 'APPROVED') 
+        WHERE agent_id = $1 AND ${buildEligibleAgentClause('applications')} AND status IN ('SUBMITTED', 'APPROVED') 
         AND submission_date >= $2 AND submission_date <= $3
     `, [agentId, monthStart.toISOString(), monthEnd.toISOString()]);
     const monthPrem = Number(monthRes.rows[0]?.total_prem || 0);
@@ -52,7 +53,7 @@ export async function checkAndUnlockRecords(agentId: string) {
     const weekRes = await pool.query(`
         SELECT COALESCE(SUM(annual_premium), 0) as total_prem, COUNT(id) as total_deals
         FROM applications 
-        WHERE agent_id = $1 AND status IN ('SUBMITTED', 'APPROVED') 
+        WHERE agent_id = $1 AND ${buildEligibleAgentClause('applications')} AND status IN ('SUBMITTED', 'APPROVED') 
         AND submission_date >= $2 AND submission_date <= $3
     `, [agentId, weekStart.toISOString(), weekEnd.toISOString()]);
     const weekPrem = Number(weekRes.rows[0]?.total_prem || 0);
@@ -64,7 +65,7 @@ export async function checkAndUnlockRecords(agentId: string) {
     const dayRes = await pool.query(`
         SELECT COALESCE(SUM(annual_premium), 0) as total_prem, COUNT(id) as total_deals
         FROM applications 
-        WHERE agent_id = $1 AND status IN ('SUBMITTED', 'APPROVED') 
+        WHERE agent_id = $1 AND ${buildEligibleAgentClause('applications')} AND status IN ('SUBMITTED', 'APPROVED') 
         AND submission_date >= $2 AND submission_date <= $3
     `, [agentId, dayStart.toISOString(), dayEnd.toISOString()]);
     const dayPrem = Number(dayRes.rows[0]?.total_prem || 0);

@@ -174,7 +174,7 @@ async function main() {
         pLog(`===========================================\n`);
 
     } catch (e: any) {
-        console.error('Fatal execution:', e);
+        console.error('Fatal execution:', { message: e.message, code: e.code, name: e.name });
         pLog(`[ERROR] ${e.message}`);
     } finally {
         fs.writeFileSync(LOG_FILE, execLog);

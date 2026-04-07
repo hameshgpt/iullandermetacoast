@@ -27,7 +27,7 @@ export type LeaderboardRankDto = {
   total_paid_commission: number;
   total_commission: number;
   total_override: number;
-  deal_count: number;
+  deal_count?: number;
 };
 
 export type LeaderboardResponseDto = {

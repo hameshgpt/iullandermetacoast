@@ -15,8 +15,8 @@ interface FilterDropdownProps {
 
 interface FilterBarProps {
     searchPlaceholder?: string;
-    searchValue: string;
-    onSearchChange: (val: string) => void;
+    searchValue?: string;
+    onSearchChange?: (val: string) => void;
     filters?: FilterDropdownProps[];
     actions?: React.ReactNode;
 }
@@ -25,16 +25,18 @@ export function FilterBar({ searchPlaceholder = 'Search...', searchValue, onSear
     return (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full bg-white px-5 py-4 border-b border-slate-200">
             <div className="flex flex-1 items-center gap-4">
-                <div className="relative max-w-sm w-full">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                    <input
-                        type="text"
-                        value={searchValue}
-                        onChange={(e) => onSearchChange(e.target.value)}
-                        placeholder={searchPlaceholder}
-                        className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 hover:border-slate-300 rounded-md text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-accent focus:border-brand-accent transition-colors"
-                    />
-                </div>
+                {onSearchChange && (
+                    <div className="relative max-w-sm w-full">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <input
+                            type="text"
+                            value={searchValue || ''}
+                            onChange={(e) => onSearchChange(e.target.value)}
+                            placeholder={searchPlaceholder}
+                            className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 hover:border-slate-300 rounded-md text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-accent focus:border-brand-accent transition-colors"
+                        />
+                    </div>
+                )}
                 {filters.map((filter, idx) => (
                     <div key={idx} className="flex items-center gap-2">
                         <Filter className="h-4 w-4 text-slate-400" />

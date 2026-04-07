@@ -16,6 +16,7 @@ import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { ErrorState } from '@/components/ui/error-state';
 import { Pencil, User, FileText } from 'lucide-react';
 import { useUser } from '@/hooks/use-user';
+import { getApplicationDisplayStatus, getApplicationDisplayBadgeVariant } from '@/lib/utils/application-status';
 
 export default function ApplicationDetailPage({ params }: { params: { id: string } }) {
     const queryClient = useQueryClient();
@@ -50,9 +51,25 @@ export default function ApplicationDetailPage({ params }: { params: { id: string
                 backLabel="Back to Workflow"
                 badge={
                     <div className="flex items-center gap-2">
-                        <span className={`px-2.5 py-1 text-xs font-semibold rounded-full uppercase tracking-wider ${application.status === 'APPROVED' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-800'}`}>
-                            {application.status}
-                        </span>
+                        {(() => {
+                            const displayStatus = getApplicationDisplayStatus(application);
+                            const badgeVariant = getApplicationDisplayBadgeVariant(application);
+                            
+                            const badgeClass =
+                                badgeVariant === 'active'
+                                    ? 'bg-emerald-100 text-emerald-800'
+                                    : badgeVariant === 'issue'
+                                    ? 'bg-rose-100 text-rose-800'
+                                    : badgeVariant === 'info'
+                                    ? 'bg-sky-100 text-sky-800'
+                                    : 'bg-amber-100 text-amber-800';
+                            
+                            return (
+                                <span className={`px-2.5 py-1 text-xs font-semibold rounded-full uppercase tracking-wider ${badgeClass}`}>
+                                    {displayStatus}
+                                </span>
+                            );
+                        })()}
                         {application.referred_to_underwriting && (
                             <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider bg-purple-100 text-purple-700 rounded-md border border-purple-200 shadow-sm">
                                 Underwriting Active

@@ -14,12 +14,12 @@ function buildDateClause(prefix: string, filters: LeaderboardQueryFilters): { cl
 // 1. Written Premium
 // Rule: Applications submitted during the window
 export async function fetchWrittenMetrics(client: PoolClient, filters: LeaderboardQueryFilters): Promise<RawAgentMetricDto[]> {
-    const { clause, values } = buildDateClause('submission_date', filters);
+    const { clause, values } = buildDateClause('a.submission_date', filters);
     const { rows } = await client.query(`
-        SELECT agent_id, SUM(annual_premium) AS metric_value, COUNT(*) AS deal_count
-        FROM applications
-        WHERE status != 'CANCELLED' ${clause}
-        GROUP BY agent_id;
+        SELECT a.agent_id, SUM(a.annual_premium) AS metric_value, COUNT(*) AS deal_count
+        FROM applications a
+        WHERE ${buildEligibleAgentClause('a')} ${clause}
+        GROUP BY a.agent_id;
     `, values);
     return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));
 }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
+import { enforceAgentOwnershipScope } from '@/lib/auth/scope-enforcer';
 import { s3Client } from '@/lib/storage/s3-client';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
@@ -27,24 +28,29 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ ok: false, error: { message: 'File size exceeds 15MB limit.', code: AppErrorCodes.VALIDATION_ERROR } }, { status: 400 });
         }
         
-        if (user.role === 'AGENT') {
-            let authorized = false;
-            if (entity_type === 'CLIENT') {
-                const { rowCount } = await pool.query('SELECT 1 FROM clients WHERE id=$1 AND assigned_agent_id=$2', [entity_id, user.id]);
-                authorized = rowCount! > 0;
-            } else if (entity_type === 'LEAD') {
-                const { rowCount } = await pool.query('SELECT 1 FROM leads WHERE id=$1 AND assigned_agent_id=$2', [entity_id, user.id]);
-                authorized = rowCount! > 0;
-            } else if (entity_type === 'APPLICATION') {
-                const { rowCount } = await pool.query('SELECT 1 FROM applications WHERE id=$1 AND agent_id=$2', [entity_id, user.id]);
-                authorized = rowCount! > 0;
-            } else if (entity_type === 'POLICY') {
-                const { rowCount } = await pool.query('SELECT 1 FROM policies WHERE id=$1 AND owner_user_id=$2', [entity_id, user.id]);
-                authorized = rowCount! > 0;
-            }
-            if (!authorized) {
-                return NextResponse.json({ ok: false, error: { message: 'Unauthorized entity target for document presign.', code: AppErrorCodes.FORBIDDEN } }, { status: 403 });
-            }
+        let targetAgentId = null;
+        if (entity_type === 'CLIENT') {
+            const { rows } = await pool.query('SELECT assigned_agent_id FROM clients WHERE id=$1', [entity_id]);
+            targetAgentId = rows[0]?.assigned_agent_id;
+        } else if (entity_type === 'LEAD') {
+            const { rows } = await pool.query('SELECT assigned_agent_id FROM leads WHERE id=$1', [entity_id]);
+            targetAgentId = rows[0]?.assigned_agent_id;
+        } else if (entity_type === 'APPLICATION') {
+            const { rows } = await pool.query('SELECT agent_id FROM applications WHERE id=$1', [entity_id]);
+            targetAgentId = rows[0]?.agent_id;
+        } else if (entity_type === 'POLICY') {
+            const { rows } = await pool.query('SELECT agent_id FROM policies WHERE id=$1', [entity_id]);
+            targetAgentId = rows[0]?.agent_id;
+        }
+
+        if (targetAgentId === null) {
+            return NextResponse.json({ ok: false, error: { message: 'Entity target missing or unresolvable.', code: AppErrorCodes.NOT_FOUND } }, { status: 404 });
+        }
+
+        try {
+            await enforceAgentOwnershipScope(pool as any, user, targetAgentId);
+        } catch (authError: any) {
+            return NextResponse.json({ ok: false, error: { message: authError.message || 'Unauthorized.', code: authError.code || AppErrorCodes.FORBIDDEN } }, { status: authError.status || 403 });
         }
         
         const safeFilename = filename.replace(/[^a-zA-Z0-9.\-_]/g, '');

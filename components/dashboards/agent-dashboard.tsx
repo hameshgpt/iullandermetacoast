@@ -11,6 +11,7 @@ import { MilestonesPanel } from '@/components/dashboards/milestones-panel';
 import { RecordChasePanel } from '@/components/dashboards/record-chase-panel';
 import { RecentWinsFeed } from '@/components/dashboards/recent-wins-feed';
 import Link from 'next/link';
+import { getApplicationDisplayStatus, getApplicationDisplayBadgeVariant } from '@/lib/utils/application-status';
 
 export function AgentDashboard({ user, data }: { user: any, data: DashboardResponseDto }) {
     const kpis = data.kpi_summary;
@@ -173,10 +174,10 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                                     <div className="flex items-center justify-between">
                                         <div>
                                             <p className="font-bold text-slate-900 group-hover:text-brand-navy">{app.first_name} {app.last_name}</p>
-                                            <p className="text-xs font-semibold text-slate-500 mt-1">${Number(app.annual_premium || 0).toLocaleString()} • {app.product_type} • {app.status}</p>
+                                            <p className="text-xs font-semibold text-slate-500 mt-1">${Number(app.annual_premium || 0).toLocaleString()} • {app.product_type} • {getApplicationDisplayStatus(app)}</p>
                                         </div>
-                                        <Badge variant={app.status === 'APPROVED' ? 'active' : app.status === 'DECLINED' ? 'issue' : 'pending'}>
-                                            View
+                                        <Badge variant={getApplicationDisplayBadgeVariant(app)}>
+                                            {getApplicationDisplayStatus(app)}
                                         </Badge>
                                     </div>
                                 </Link>

@@ -249,10 +249,15 @@ export async function updatePolicyService(user: AppUser, id: string, payload: Up
     });
 }
 
+import { enforceAgentOwnershipScope } from '../auth/scope-enforcer';
+
 export async function getPolicyService(user: AppUser, id: string) {
     return await withDbSessionContext(user, async (client) => {
         const result = await getPolicyById(client, id);
         if (!result) throw new ApiErrorResponse('Policy unresolvable or access denied.', AppErrorCodes.NOT_FOUND, 404);
+        
+        await enforceAgentOwnershipScope(client, user, result.agent_id);
+        
         return result;
     });
 }

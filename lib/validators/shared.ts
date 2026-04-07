@@ -48,7 +48,8 @@ export class ApiErrorResponse extends Error {
 export const paginationQuerySchema = z.object({
   page: z.coerce.number().min(1).default(1),
   pageSize: z.coerce.number().min(1).max(100).default(50),
-  sortBy: z.string().optional(),
+  // Strict Closed Identifier Boundary preventing explicit symbol/sql injection through sorting keys
+  sortBy: z.string().regex(/^[a-zA-Z0-9_]+$/, 'Sort identifier must be strictly alphanumeric snake_case').optional(),
   sortDir: z.enum(['asc', 'desc']).default('desc')
 });
 

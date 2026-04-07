@@ -22,8 +22,7 @@ export async function createNoteService(user: AppUser, payload: CreateNoteInput)
 
         // Activity tracks note appending globally onto the target workflow
         await writeActivity(client, user.id, payload.entity_type as any, payload.entity_id, 'NOTE_ADDED', `Note appended to record.`);
-        // Note logging typically exists inherently on parent audit tracks, but to match robust patterns:
-        // 'NOTE' schema omitted from exact list earlier, assume standard system propagation.
+        await writeAuditLog(client, user.id, 'NOTE_CREATED', payload.entity_type as any, payload.entity_id, null, record, 'UI_AGENT');
         
         return record;
     });
@@ -41,7 +40,7 @@ export async function updateNoteService(user: AppUser, id: string, payload: Upda
         enforceManagementVisibilityRule(user, payload.visibility || existingNote.visibility);
 
         const updatedNote = await updateNote(client, id, payload);
-        // Minimal implicit updating logic mapped.
+        await writeAuditLog(client, user.id, 'NOTE_UPDATED', existingNote.entity_type as any, existingNote.entity_id, existingNote, updatedNote, 'UI_AGENT');
         return updatedNote;
     });
 }

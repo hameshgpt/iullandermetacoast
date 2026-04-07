@@ -21,7 +21,9 @@ export const baseApplicationSchema = z.object({
   existing_face_amount: z.number().positive().optional(),
   existing_monthly_premium: z.number().positive().optional(),
 
-  lead_source_id: z.preprocess(emptyToNull, z.string().uuid().nullable().optional())
+  lead_source_id: z.preprocess(emptyToNull, z.string().uuid().nullable().optional()),
+  
+  requested_agent_id: z.preprocess(emptyToNull, z.string().uuid().nullable().optional())
 });
 
 export const createApplicationSchema = baseApplicationSchema.superRefine((data, ctx) => {
@@ -39,13 +41,15 @@ export const createApplicationSchema = baseApplicationSchema.superRefine((data, 
   }
 });
 
-export const updateApplicationSchema = baseApplicationSchema.partial().extend({
-  status: z.enum(['DRAFT', 'SUBMITTED', 'PENDING_REQUIREMENTS', 'APPROVED', 'DECLINED', 'NOT_TAKEN']).optional()
+export const updateApplicationSchema = z.object({
+  status: z.enum(['DRAFT', 'SUBMITTED', 'PENDING_REQUIREMENTS', 'APPROVED', 'DECLINED', 'NOT_TAKEN']).optional(),
+  referred_to_underwriting: z.boolean().optional()
 });
 
 export const applicationListFiltersSchema = paginationQuerySchema.merge(dateRangeQuerySchema).extend({
   status: z.string().optional(),
   agentId: z.string().uuid().optional(),
+  product_type: z.string().optional(),
   queue: z.enum(['underwriting', 'postdated']).optional()
 });
 

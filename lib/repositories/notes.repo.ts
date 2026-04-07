@@ -1,6 +1,10 @@
 import { PoolClient } from 'pg';
 import { CreateNoteInput, UpdateNoteInput, NoteDto, NoteListFilters } from '../validators/notes';
 
+export const NOTE_PUBLIC_PROJECTION = `
+    id, author_user_id, entity_type, entity_id, content, visibility, created_at, updated_at
+`;
+
 export async function insertNote(
     client: PoolClient, 
     data: CreateNoteInput & { author_user_id: string }
@@ -9,7 +13,7 @@ export async function insertNote(
         `INSERT INTO notes 
          (author_user_id, entity_type, entity_id, content, visibility)
          VALUES ($1, $2, $3, $4, $5) 
-         RETURNING *;`,
+         RETURNING ${NOTE_PUBLIC_PROJECTION};`,
         [data.author_user_id, data.entity_type, data.entity_id, data.content, data.visibility]
     );
     return rows[0] as NoteDto;
@@ -26,14 +30,14 @@ export async function updateNote(client: PoolClient, id: string, data: UpdateNot
     updates.push(`updated_at = NOW()`);
     
     const { rows } = await client.query(
-        `UPDATE notes SET ${updates.join(', ')} WHERE id = $1 RETURNING *;`, 
+        `UPDATE notes SET ${updates.join(', ')} WHERE id = $1 RETURNING ${NOTE_PUBLIC_PROJECTION};`, 
         values
     );
     return rows[0] as NoteDto;
 }
 
 export async function getNoteById(client: PoolClient, id: string): Promise<NoteDto | null> {
-    const { rows } = await client.query(`SELECT * FROM notes WHERE id = $1`, [id]);
+    const { rows } = await client.query(`SELECT ${NOTE_PUBLIC_PROJECTION} FROM notes WHERE id = $1`, [id]);
     return (rows[0] as NoteDto) || null;
 }
 
@@ -44,7 +48,7 @@ export async function fetchNotesList(
     const offset = (filters.page - 1) * filters.pageSize;
     // RLS will natively implicitly filter out MANAGEMENT_ONLY items for standard agents cleanly.
     const { rows } = await client.query(
-        `SELECT *, COUNT(*) OVER() AS __total_count FROM notes 
+        `SELECT ${NOTE_PUBLIC_PROJECTION}, COUNT(*) OVER() AS __total_count FROM notes 
          WHERE entity_type = $1 AND entity_id = $2
          ORDER BY created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'}
          LIMIT $3 OFFSET $4`, 

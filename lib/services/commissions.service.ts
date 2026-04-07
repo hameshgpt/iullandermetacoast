@@ -37,7 +37,7 @@ export async function listCommissionsService(user: AppUser, filters: CommissionL
    return await withDbSessionContext(user, async (client) => {
         const results = await fetchCommissionsList(client, scopedFilters);
         
-        if (user.role === 'AGENT') {
+        if (!['ADMIN', 'OPS'].includes(user.role)) {
             results.items = results.items.map(item => scrubCommissionForAgent(item) as CommissionDto);
         }
         
