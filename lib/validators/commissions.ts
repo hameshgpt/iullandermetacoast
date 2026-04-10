@@ -28,13 +28,22 @@ export type CommissionDto = {
   paid_commission: number | string | null;
   carrier_statement_date: string | null;
   
-  // New engine fields
+  // agency_comp_percent = top agency comp percent from matched top schedule row
   agency_comp_percent?: number | string | null;
-  matched_schedule_id?: string | null;
+  // matched_agency_schedule_id = lineage pointer for agency-top schedule row
+  matched_agency_schedule_id?: string | null;
+  // matched_agent_schedule_id = lineage pointer only; not the direct payout driver
+  matched_agent_schedule_id?: string | null;
+  // agency_gross_commission = annual premium × top agency comp percent
   agency_gross_commission?: number | string | null;
+  
+  // agent_commission_percent = internal payout percent (35 / 25 / 20), not schedule contract tier percent
   agent_commission_percent?: number | string | null;
+  // agent_advance_months = fixed 9-month payout factor for internal agent compensation logic
   agent_advance_months?: number | null;
+  // agent_commission_amount = final internal agent payout amount
   agent_commission_amount?: number | string | null;
+  // agency_net_override_spread = agency gross minus internal agent payout
   agency_net_override_spread?: number | string | null;
   calculated_at?: string | null;
   calculation_version?: number | null;
@@ -45,12 +54,14 @@ export type CommissionDto = {
 
 // Strips sensitive compensation elements purely server-side
 export function scrubCommissionForAgent(commission: CommissionDto): Partial<CommissionDto> {
-    const { 
-        agency_comp_percent, 
-        matched_schedule_id, 
-        agency_gross_commission, 
-        agency_net_override_spread, 
-        ...agentSafeFields 
-    } = commission;
-    return agentSafeFields;
+  const {
+    agency_comp_percent,
+    matched_agency_schedule_id,
+    matched_agent_schedule_id,
+    agency_gross_commission,
+    agency_net_override_spread,
+    ...agentSafeFields
+  } = commission;
+
+  return agentSafeFields;
 }

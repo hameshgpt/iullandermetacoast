@@ -4,7 +4,7 @@ import { UpdateCommissionInput, CommissionDto, CommissionListFilters } from '../
 export const COMMISSION_INTERNAL_PROJECTION = `
     id, policy_id, agent_id, estimated_annual_premium, estimated_commission,
     paid_commission, commission_status, carrier_statement_date, created_at,
-    updated_at, agency_comp_percent, matched_schedule_id, agency_gross_commission,
+    updated_at, agency_comp_percent, matched_agency_schedule_id, matched_agent_schedule_id, agency_gross_commission,
     agent_commission_percent, agent_advance_months, agent_commission_amount,
     agency_net_override_spread, calculated_at, calculation_version, comp_status
 `;
@@ -31,17 +31,18 @@ export async function insertHydratedCommission(
     const { rows } = await client.query(
         `INSERT INTO policy_commissions 
          (policy_id, agent_id, estimated_annual_premium, commission_status, comp_status,
-          matched_schedule_id, agency_comp_percent, agency_gross_commission,
+          matched_agency_schedule_id, matched_agent_schedule_id, agency_comp_percent, agency_gross_commission,
           agent_commission_percent, agent_advance_months, agent_commission_amount,
           agency_net_override_spread, calculated_at, calculation_version)
-         VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, $9, $10, $11, NOW(), 1)
+         VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, $9, $10, $11, $12, NOW(), 1)
          RETURNING ${COMMISSION_INTERNAL_PROJECTION};`,
         [
             data.policy_id,
             data.agent_id,
             data.estimated_annual_premium,
             data.comp_status,
-            data.matched_schedule_id,
+            data.matched_agency_schedule_id,
+            data.matched_agent_schedule_id,
             data.agency_comp_percent,
             data.agency_gross_commission,
             data.agent_commission_percent,
@@ -68,13 +69,14 @@ export async function updateCommissionCompensation(
         `UPDATE policy_commissions SET
             estimated_annual_premium = $2,
             comp_status = $3,
-            matched_schedule_id = $4,
-            agency_comp_percent = $5,
-            agency_gross_commission = $6,
-            agent_commission_percent = $7,
-            agent_advance_months = $8,
-            agent_commission_amount = $9,
-            agency_net_override_spread = $10,
+            matched_agency_schedule_id = $4,
+            matched_agent_schedule_id = $5,
+            agency_comp_percent = $6,
+            agency_gross_commission = $7,
+            agent_commission_percent = $8,
+            agent_advance_months = $9,
+            agent_commission_amount = $10,
+            agency_net_override_spread = $11,
             calculated_at = NOW(),
             calculation_version = COALESCE(calculation_version, 0) + 1,
             updated_at = NOW()
@@ -84,7 +86,8 @@ export async function updateCommissionCompensation(
             id,
             data.estimated_annual_premium,
             data.comp_status,
-            data.matched_schedule_id,
+            data.matched_agency_schedule_id,
+            data.matched_agent_schedule_id,
             data.agency_comp_percent,
             data.agency_gross_commission,
             data.agent_commission_percent,

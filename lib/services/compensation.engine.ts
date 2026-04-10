@@ -22,9 +22,12 @@ export type CompensationInput = {
   business_date: Date | null;
 };
 
+export type PayoutClass = 'STANDARD' | 'GRADED' | 'GI' | 'UNKNOWN';
+
 export type CompensationResult = {
   comp_status: 'CALCULATED' | 'NEEDS_REVIEW';
-  matched_schedule_id: string | null;
+  matched_agency_schedule_id: string | null;
+  matched_agent_schedule_id: string | null;
   agency_comp_percent: number | null;
   agency_gross_commission: number | null;
   agent_commission_percent: number;
@@ -41,8 +44,24 @@ export type CompensationResult = {
 
 
 // ═══════════════════════════════════════════════════════
-// MAPPING VALIDATION
+// CLASSIFICATION & VALIDATION
 // ═══════════════════════════════════════════════════════
+
+export function resolvePayoutClass(productType: string, productVariant: string | null): PayoutClass {
+  // Explicit matches via normalized variant names
+  if (productVariant === 'STANDARD') return 'STANDARD';
+  if (productVariant === 'GRADED') return 'GRADED';
+  if (productVariant === 'GUARANTEED_ISSUE' || productVariant === 'GI') return 'GI';
+
+  // Fallbacks per business rules
+  if (!productVariant) {
+    if (productType === 'TERM' || productType === 'IUL') return 'STANDARD';
+    if (productType === 'FINAL_EXPENSE') return 'UNKNOWN'; // Strict: Do not guess FE
+  }
+
+  // Defensively mapped to UNKNOWN
+  return 'UNKNOWN';
+}
 
 async function resolveCarrierProductMapping(
   client: PoolClient,
@@ -66,25 +85,22 @@ async function resolveCarrierProductMapping(
 async function findMatchingSchedule(
   client: PoolClient,
   mappingId: string,
-  contractLevel: number,
   clientAge: number | null,
   termYears: number | null,
   productVariant: string | null,
   businessDate: Date | null
-): Promise<{ id: string; agency_comp_percent: number; advance_months: number }[] > {
+): Promise<{ id: string; contract_level: string; agency_comp_percent: number; advance_months: number }[] > {
   // Build query with strict precedence:
   // 1. Exact carrier_product_mapping_id
-  // 2. Exact contract_level
-  // 3. Age range match
-  // 4. Exact term_years (if applicable)
-  // 5. Exact product_variant (if applicable)
+  // 2. Age range match
+  // 3. Exact term_years (if applicable)
+  // 4. Exact product_variant (if applicable)
   
   const conditions: string[] = [
-    'carrier_product_mapping_id = $1',
-    'contract_level = $2',
+    'carrier_product_mapping_id = $1'
   ];
-  const values: any[] = [mappingId, contractLevel];
-  let idx = 3;
+  const values: any[] = [mappingId];
+  let idx = 2;
 
   // Add Dynamic Date Matching (Historical Versioning Strictness)
   const refDate = businessDate ? businessDate.toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
@@ -119,9 +135,10 @@ async function findMatchingSchedule(
   }
 
   const { rows } = await client.query(
-    `SELECT id, agency_comp_percent, advance_months
+    `SELECT id, contract_level, agency_comp_percent, advance_months
      FROM compensation_schedules
-     WHERE ${conditions.join(' AND ')}`,
+     WHERE ${conditions.join(' AND ')}
+     ORDER BY contract_level::int DESC`,
     values
   );
 
@@ -141,7 +158,8 @@ export async function calculateCompensation(
   if (input.annual_premium < 0 || input.agent_contract_level < 0 || (input.client_age !== null && input.client_age < 0)) {
     return {
       comp_status: 'NEEDS_REVIEW',
-      matched_schedule_id: null,
+      matched_agency_schedule_id: null,
+      matched_agent_schedule_id: null,
       agency_comp_percent: null,
       agency_gross_commission: null,
       agent_commission_percent: input.agent_contract_level,
@@ -163,7 +181,8 @@ export async function calculateCompensation(
     // No valid mapping → NEEDS_REVIEW, do not proceed silently
     return {
       comp_status: 'NEEDS_REVIEW',
-      matched_schedule_id: null,
+      matched_agency_schedule_id: null,
+      matched_agent_schedule_id: null,
       agency_comp_percent: null,
       agency_gross_commission: null,
       agent_commission_percent: input.agent_contract_level,
@@ -174,37 +193,22 @@ export async function calculateCompensation(
     };
   }
 
-  // Step 2: Find matching schedule with strict deterministic precedence
+  // Step 2: Find ALL valid matching schedules ordered by contract descending
   const matches = await findMatchingSchedule(
     client,
     mapping.id,
-    input.agent_contract_level,
     input.client_age,
     input.term_years,
     input.product_variant,
     input.business_date
   );
 
-  // Ambiguity guard: multiple matches → NEEDS_REVIEW
-  if (matches.length > 1) {
-    return {
-      comp_status: 'NEEDS_REVIEW',
-      matched_schedule_id: null,
-      agency_comp_percent: null,
-      agency_gross_commission: null,
-      agent_commission_percent: input.agent_contract_level,
-      agent_advance_months: 0,
-      agent_commission_amount: null,
-      agency_net_override_spread: null,
-      review_reason: 'AMBIGUOUS_SCHEDULE_MATCH',
-    };
-  }
-
   // No match → NEEDS_REVIEW
   if (matches.length === 0) {
     return {
       comp_status: 'NEEDS_REVIEW',
-      matched_schedule_id: null,
+      matched_agency_schedule_id: null,
+      matched_agent_schedule_id: null,
       agency_comp_percent: null,
       agency_gross_commission: null,
       agent_commission_percent: input.agent_contract_level,
@@ -215,17 +219,43 @@ export async function calculateCompensation(
     };
   }
 
-  // Step 3: Exactly one match — calculate
-  const schedule = matches[0];
-  const agencyCompPercent = Number(schedule.agency_comp_percent);
-  const advanceMonths = schedule.advance_months;
+  // Step 3: Determine Payout Class & Internal percentages
+  const payoutClass = resolvePayoutClass(input.product_type, input.product_variant);
+  if (payoutClass === 'UNKNOWN') {
+    return {
+      comp_status: 'NEEDS_REVIEW',
+      matched_agency_schedule_id: null,
+      matched_agent_schedule_id: null, // lineage lost early
+      agency_comp_percent: null,
+      agency_gross_commission: null,
+      agent_commission_percent: 0,
+      agent_advance_months: 0,
+      agent_commission_amount: null,
+      agency_net_override_spread: null,
+      review_reason: 'UNKNOWN_AGENT_PAYOUT_CLASS',
+    };
+  }
 
-  // Agency Gross Commission = Annual Premium × Agency Comp %
+  // Internal Payout Base
+  let internalPayoutPercent = 0;
+  if (payoutClass === 'STANDARD') internalPayoutPercent = 35;
+  if (payoutClass === 'GRADED') internalPayoutPercent = 25;
+  if (payoutClass === 'GI') internalPayoutPercent = 20;
+
+  const agentAdvanceMonths = 9;
+  const advanceFraction = 0.75; // 9 / 12
+
+  // Step 4: Parse distinct top vs sub-tier rows for lineage and top gross
+  const agencyTopSchedule = matches[0]; // Guaranteed highest level because of ORDER BY contract_level::int DESC
+  const agentSchedule = matches.find(r => Number(r.contract_level) === input.agent_contract_level);
+
+  // Agency Gross Commission = Annual Premium × Agency Top Comp %
+  const agencyCompPercent = Number(agencyTopSchedule.agency_comp_percent);
   const agencyGrossCommission = Math.round(input.annual_premium * (agencyCompPercent / 100) * 100) / 100;
 
-  // Agent Commission = Annual Premium × Agent Contract Level % × (Advance Months / 12)
+  // Agent Commission = Annual Premium × Advance Fraction × (Internal Payout % / 100)
   const agentCommissionAmount = Math.round(
-    input.annual_premium * (input.agent_contract_level / 100) * (advanceMonths / 12) * 100
+    input.annual_premium * advanceFraction * (internalPayoutPercent / 100) * 100
   ) / 100;
 
   // Agency Net Override = Agency Gross - Agent Commission
@@ -233,11 +263,12 @@ export async function calculateCompensation(
 
   return {
     comp_status: 'CALCULATED',
-    matched_schedule_id: schedule.id,
+    matched_agency_schedule_id: agencyTopSchedule.id,
+    matched_agent_schedule_id: agentSchedule?.id || null, // Keeping for lineage but unblocking if absent
     agency_comp_percent: agencyCompPercent,
     agency_gross_commission: agencyGrossCommission,
-    agent_commission_percent: input.agent_contract_level,
-    agent_advance_months: advanceMonths,
+    agent_commission_percent: internalPayoutPercent,
+    agent_advance_months: agentAdvanceMonths,
     agent_commission_amount: agentCommissionAmount,
     agency_net_override_spread: agencyNetOverrideSpread,
     review_reason: null,
@@ -264,10 +295,17 @@ export function calculateAgeFromDob(dob: string | null): number | null {
 // DRIFT RECONCILIATION HOOK
 // ═══════════════════════════════════════════════════════
 
+export type ReconciliationResult = {
+  status: 'MATCH' | 'DIVERGENT' | 'INDETERMINATE';
+  is_divergent: boolean;
+  diff?: Record<string, { stored: unknown; recalculated: unknown }>;
+  reason?: string;
+};
+
 export async function reconcileCompensationAgainstSchedule(
   client: PoolClient,
   policyId: string
-): Promise<{ is_divergent: boolean; diff?: any }> {
+): Promise<ReconciliationResult> {
   // 1. Fetch live policy logic context
   const { rows: policyRows } = await client.query(
     `SELECT p.id, p.annual_premium, a.product_type, a.carrier_id, a.term_years, a.product_variant, p.agent_id,
@@ -285,17 +323,47 @@ export async function reconcileCompensationAgainstSchedule(
   const { rows: agentRows } = await client.query(`SELECT contract_level FROM users WHERE id = $1`, [p.agent_id]);
   const contractLevel = agentRows[0]?.contract_level ? Number(agentRows[0].contract_level) : 100;
 
+  // 2a. Pre-verify Payout Class availability
+  const payoutClass = resolvePayoutClass(p.product_type, p.product_variant);
+  if (payoutClass === 'UNKNOWN') {
+    return {
+      status: 'INDETERMINATE',
+      is_divergent: false,
+      reason: 'AGENT_PAYOUT_CLASS_RECONCILIATION_UNAVAILABLE'
+    };
+  }
+
   // 3. Compute Age
+  // If DOB is encrypted, reconciliation cannot faithfully re-evaluate age-banded schedules.
+  // Return INDETERMINATE rather than forcing a false divergence or false match.
+  // If plaintext DOB exists, derive age normally.
   let age: number | null = null;
   if (p.encrypted_dob) {
-    // Note: Calling app would need crypto decrypt, but keeping static math here for architectural check
-    // We assume the stored table `policy_commissions` is what we compare against.
+    return {
+      status: 'INDETERMINATE',
+      is_divergent: false,
+      reason: 'ENCRYPTED_DOB_RECONCILIATION_UNAVAILABLE'
+    };
   } else if (p.date_of_birth) {
     age = calculateAgeFromDob(p.date_of_birth);
   }
 
-  // If age cannot be determined, we pull it from the tracked compensation row to test math purely.
-  const { rows: commRows } = await client.query(`SELECT * FROM policy_commissions WHERE policy_id = $1`, [policyId]);
+  // 4. Fetch the persisted compensation fingerprint used for comparison
+  // Only explicit fingerprint fields are selected to preserve containment discipline.
+  const { rows: commRows } = await client.query(`
+    SELECT 
+      comp_status,
+      matched_agency_schedule_id,
+      matched_agent_schedule_id,
+      agency_comp_percent,
+      agency_gross_commission,
+      agent_commission_percent,
+      agent_advance_months,
+      agent_commission_amount,
+      agency_net_override_spread,
+      calculated_at
+    FROM policy_commissions 
+    WHERE policy_id = $1`, [policyId]);
   if (!commRows.length) throw new Error("Commission record not found for reconciliation");
   const compRecord = commRows[0];
 
@@ -313,18 +381,70 @@ export async function reconcileCompensationAgainstSchedule(
 
   const currentResult = await calculateCompensation(client, input);
 
-  // 5. Compare physical spread
-  const isDivergent = 
-      Number(compRecord.agent_commission_amount) !== Number(currentResult.agent_commission_amount) ||
-      Number(compRecord.agency_gross_commission) !== Number(currentResult.agency_gross_commission) ||
-      compRecord.comp_status !== currentResult.comp_status;
+  if (currentResult.comp_status === 'NEEDS_REVIEW') {
+    if (currentResult.review_reason === 'NO_SCHEDULE_MATCH' || currentResult.review_reason === 'NO_MAPPING') {
+      return {
+        status: 'INDETERMINATE',
+        is_divergent: false,
+        reason: 'AGENCY_SCHEDULE_RECONCILIATION_UNAVAILABLE'
+      };
+    } else {
+      return {
+        status: 'INDETERMINATE',
+        is_divergent: false,
+        reason: currentResult.review_reason || 'RECONCILIATION_UNAVAILABLE'
+      };
+    }
+  }
+
+  // 5. Compare full calculation fingerprint
+  const storedFingerprint = {
+    comp_status: compRecord.comp_status ?? null,
+    matched_agency_schedule_id: compRecord.matched_agency_schedule_id ?? null,
+    matched_agent_schedule_id: compRecord.matched_agent_schedule_id ?? null,
+    agency_comp_percent: compRecord.agency_comp_percent != null ? Number(compRecord.agency_comp_percent) : null,
+    agency_gross_commission: compRecord.agency_gross_commission != null ? Number(compRecord.agency_gross_commission) : null,
+    agent_commission_percent: compRecord.agent_commission_percent != null ? Number(compRecord.agent_commission_percent) : null,
+    agent_advance_months: compRecord.agent_advance_months != null ? Number(compRecord.agent_advance_months) : null,
+    agent_commission_amount: compRecord.agent_commission_amount != null ? Number(compRecord.agent_commission_amount) : null,
+    agency_net_override_spread: compRecord.agency_net_override_spread != null ? Number(compRecord.agency_net_override_spread) : null,
+  };
+
+  const recalculatedFingerprint = {
+    comp_status: currentResult.comp_status ?? null,
+    matched_agency_schedule_id: currentResult.matched_agency_schedule_id ?? null,
+    matched_agent_schedule_id: currentResult.matched_agent_schedule_id ?? null,
+    agency_comp_percent: currentResult.agency_comp_percent != null ? Number(currentResult.agency_comp_percent) : null,
+    agency_gross_commission: currentResult.agency_gross_commission != null ? Number(currentResult.agency_gross_commission) : null,
+    agent_commission_percent: currentResult.agent_commission_percent != null ? Number(currentResult.agent_commission_percent) : null,
+    agent_advance_months: currentResult.agent_advance_months != null ? Number(currentResult.agent_advance_months) : null,
+    agent_commission_amount: currentResult.agent_commission_amount != null ? Number(currentResult.agent_commission_amount) : null,
+    agency_net_override_spread: currentResult.agency_net_override_spread != null ? Number(currentResult.agency_net_override_spread) : null,
+  };
+
+  const diff: Record<string, { stored: unknown; recalculated: unknown }> = {};
+
+  for (const key of Object.keys(storedFingerprint) as Array<keyof typeof storedFingerprint>) {
+    if (storedFingerprint[key] !== recalculatedFingerprint[key]) {
+      diff[key] = {
+        stored: storedFingerprint[key],
+        recalculated: recalculatedFingerprint[key],
+      };
+    }
+  }
+
+  const isDivergent = Object.keys(diff).length > 0;
 
   if (isDivergent) {
-     return { 
-       is_divergent: true, 
-       diff: { stored: compRecord, recalculated: currentResult } 
-     };
+    return {
+      status: 'DIVERGENT',
+      is_divergent: true,
+      diff
+    };
   }
-  
-  return { is_divergent: false };
+
+  return {
+    status: 'MATCH',
+    is_divergent: false
+  };
 }
