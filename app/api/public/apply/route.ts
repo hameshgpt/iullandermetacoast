@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
         `, [ip]);
 
         if (rows[0].attempts > 3) {
-            return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Too many submissions correctly firmly. Please wait 30 minutes.' } }, { status: 429 });
+            return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Too many submissions. Please wait 30 minutes.' } }, { status: 429 });
         }
         
         const body = await req.json();
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
         
     } catch (e: any) {
         if (e.code === '23505') {
-            return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'An application with this email or phone already exists accurately cleanly smoothly flexibly.' } }, { status: 409 });
+            return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'An application with this email or phone has already been submitted.' } }, { status: 409 });
         }
         return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: e.message } }, { status: 400 });
     }

@@ -6,19 +6,19 @@ export const recruitingCandidateStageSchema = z.enum([
 export type RecruitingCandidateStage = z.infer<typeof recruitingCandidateStageSchema>;
 
 export const publicRecruitingApplicationSchema = z.object({
-    first_name: z.string().min(1, 'First name is required'),
-    last_name: z.string().min(1, 'Last name is required'),
-    email: z.string().email('Invalid email address'),
-    phone: z.string().min(10, 'Valid 10-digit phone required'),
-    city: z.string().optional(),
-    state: z.string().length(2).optional(),
-    licensed_states: z.string().optional(),
-    npn_number: z.string().optional(),
+    first_name: z.string().trim().min(1, 'First name is required'),
+    last_name: z.string().trim().min(1, 'Last name is required'),
+    email: z.string().trim().toLowerCase().email('Invalid email address'),
+    phone: z.string().transform(v => v.replace(/\D/g, '')).refine(v => v.length >= 10, { message: 'Valid 10-digit phone required' }),
+    city: z.string().trim().transform(v => v === '' ? undefined : v).optional(),
+    state: z.string().trim().transform(v => v === '' ? undefined : v).optional(),
+    licensed_states: z.string().trim().transform(v => v === '' ? undefined : v).optional(),
+    npn_number: z.string().trim().transform(v => v === '' ? undefined : v).optional(),
     years_experience: z.coerce.number().min(0).optional(),
-    current_agency: z.string().optional(),
-    interested_products: z.string().optional(),
-    source: z.string().optional().default('WEBSITE'),
-    notes: z.string().optional()
+    current_agency: z.string().trim().transform(v => v === '' ? undefined : v).optional(),
+    interested_products: z.string().trim().transform(v => v === '' ? undefined : v).optional(),
+    source: z.string().trim().default('WEBSITE'),
+    notes: z.string().trim().transform(v => v === '' ? undefined : v).optional()
 });
 export type PublicRecruitingApplicationDTO = z.infer<typeof publicRecruitingApplicationSchema>;
 

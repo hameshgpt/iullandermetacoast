@@ -30,23 +30,28 @@ export default function AgentApplicationForm() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        // Execution concurrency blocker seamlessly flawlessly
+        // Honeypot guard (Do not fire API, no meta lead, no success UI)
+        if (formData.user_url) {
+            // Silently block with no visible change per user requirements
+            return;
+        }
+
+        // Execution concurrency blocker
         if (status === 'submitting') return;
         
         setStatus('submitting');
         setErrorMessage('');
 
         try {
-            // Dialing system alignment
+            // Normalize phone to digits natively
             const cleanPhone = formData.phone.replace(/\D/g, '');
 
-            // DTO Alignment cleanly efficiently securely natively flexibly completely smoothly
             const payload = {
-                first_name: formData.first_name,
-                last_name: formData.last_name,
-                email: formData.email,
+                first_name: formData.first_name.trim(),
+                last_name: formData.last_name.trim(),
+                email: formData.email.trim().toLowerCase(),
                 phone: cleanPhone,
-                ...(formData.npn ? { npn_number: formData.npn } : {}),
+                ...(formData.npn && formData.npn.trim() ? { npn_number: formData.npn.trim() } : {}),
                 source: 'meta_tiktok_apply',
                 notes: `Licensed: ${(formData.licensed || 'unknown').toUpperCase()} | Experience Segment: ${formData.experience || 'unknown'}`
             };
@@ -59,22 +64,23 @@ export default function AgentApplicationForm() {
 
             const data = await res.json().catch(() => null);
             if (!res.ok) {
+                // Return exact backend error which is now human readable
                 throw new Error(data?.error?.message || data?.error || 'Submission failed');
             }
 
-            // Only fire Lead after successful DB write from /api/public/apply
+            // Only fire Lead after completely successful DB write from server
             if (typeof window !== 'undefined' && window.fbq) {
                 window.fbq('track', 'Lead', {
                     content_name: 'Recruiting Application',
-                    source: 'meta_tiktok_apply'
+                    source: payload.source
                 });
             }
 
-            // Fire CAPI event
+            // Fire CAPI event implicitly connected
             fetch('/api/meta-conversion', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ source: 'meta_tiktok_apply' })
+                body: JSON.stringify({ source: payload.source })
             }).catch(console.error);
 
             setStatus('success');
