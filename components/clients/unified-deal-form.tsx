@@ -32,7 +32,6 @@ export function UnifiedDealForm() {
         product_variant: '',
         policy_number: '',
         effective_date: '',
-        effective_date: '',
         existing_carrier_name: ''
     });
 
