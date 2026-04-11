@@ -13,8 +13,8 @@ export const createUnifiedDealSchema = z.object({
       }
   }),
   policy: z.object({
-      policy_number: z.string({ required_error: 'Policy Number is strictly required.', invalid_type_error: 'Policy Number is strictly required.' }),
-      effective_date: z.string({ required_error: 'A valid Effective Date is strictly required.', invalid_type_error: 'A valid Effective Date is strictly required.' }),
+      policy_number: z.string().optional(),
+      effective_date: z.string().optional(),
       placed_date: z.string().optional()
   })
 }).superRefine((data, ctx) => {
@@ -46,8 +46,8 @@ export const logSoldPolicySchema = z.object({
         }
     }),
     policy: z.object({
-        policy_number: z.string({ required_error: 'Policy Number is strictly required.', invalid_type_error: 'Policy Number is strictly required.' }),
-        effective_date: z.string({ required_error: 'A valid Effective Date is strictly required.', invalid_type_error: 'A valid Effective Date is strictly required.' }),
+        policy_number: z.string().optional(),
+        effective_date: z.string().optional(),
         placed_date: z.string().optional()
     })
 }).superRefine((data, ctx) => {

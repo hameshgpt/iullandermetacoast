@@ -195,8 +195,18 @@ export function UnifiedDealForm() {
                 <div className="p-6 bg-slate-50 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Carrier <span className="text-red-500">*</span></label>
-                        <input type="text" name="existing_carrier_name" required placeholder="Name of previous carrier" value={dealData.existing_carrier_name} onChange={handleDealChange}
-                               className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white" />
+                        <select
+                            name="existing_carrier_name"
+                            required
+                            value={dealData.existing_carrier_name}
+                            onChange={handleDealChange}
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                        >
+                            <option value="">-- Select Previous Carrier --</option>
+                            {carriers.map((c: any) => (
+                                <option key={`prev-carrier-${c.id}`} value={c.name}>{c.name}</option>
+                            ))}
+                        </select>
                     </div>
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Policy Number <span className="text-red-500">*</span></label>
