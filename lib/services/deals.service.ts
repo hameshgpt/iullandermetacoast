@@ -8,13 +8,11 @@ import { writeAuditLog } from '../audit/write-audit-log';
 import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
 
 export async function createUnifiedDealService(user: AppUser, payload: CreateUnifiedDealInput) {
-    if (payload.intake_type === 'SOLD') {
-        if (!payload.policy?.policy_number?.trim() || !payload.policy?.effective_date?.trim() || isNaN(Date.parse(payload.policy.effective_date))) {
-             throw new ApiErrorResponse('Policy Number and valid Effective Date strictly required for SOLD intake natively.', AppErrorCodes.VALIDATION_ERROR, 400);
-        }
-        if (!payload.application?.existing_carrier_name?.trim() || !payload.application?.existing_policy_number?.trim()) {
-             throw new ApiErrorResponse('Previous Carrier and Policy Number strictly required for SOLD intake natively.', AppErrorCodes.VALIDATION_ERROR, 400);
-        }
+    if (!payload.policy?.policy_number?.trim() || !payload.policy?.effective_date?.trim() || isNaN(Date.parse(payload.policy.effective_date))) {
+         throw new ApiErrorResponse('Policy Number and valid Effective Date strictly required natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+    }
+    if (!payload.application?.existing_carrier_name?.trim() || !payload.application?.existing_policy_number?.trim()) {
+         throw new ApiErrorResponse('Previous Carrier and Policy Number strictly required natively.', AppErrorCodes.VALIDATION_ERROR, 400);
     }
 
     return await withDbSessionContext(user, async (client) => {
@@ -65,8 +63,6 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
             const annualPremium = payload.application.monthly_premium * 12;
             const existingAnnualPremium = payload.application.existing_monthly_premium ? payload.application.existing_monthly_premium * 12 : undefined;
             
-            const isSold = payload.intake_type === 'SOLD';
-            
             appRecord = await insertApplication(client, { 
                 ...payload.application, 
                 client_id: clientRecord.id,
@@ -78,16 +74,13 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
                 submission_date: new Date().toISOString()
             });
 
-            if (isSold) {
-                appRecord.status = 'APPROVED';
-                await client.query(`UPDATE applications SET status = 'APPROVED' WHERE id = $1`, [appRecord.id]);
-            }
+            appRecord.status = 'APPROVED';
+            await client.query(`UPDATE applications SET status = 'APPROVED' WHERE id = $1`, [appRecord.id]);
 
             await writeAuditLog(client, user.id, 'APPLICATION_CREATED', 'APPLICATION', appRecord.id, null, appRecord, 'UI_AGENT');
             await writeActivity(client, user.id, 'CLIENT', clientRecord.id, 'DEAL_ATTACHED', `New ${appRecord.product_type} deal instantiated for ${appRecord.monthly_premium}/mo.`);
 
-            if (isSold) {
-                // Inline Policy Binder for AGENT SOLD Flow
+            // Inline Policy Binder for AGENT SOLD Flow
                 const { insertPolicy } = await import('../repositories/policies.repo');
                 const { insertHydratedCommission } = await import('../repositories/commissions.repo');
                 const { calculateCompensation, calculateAgeFromDob } = await import('./compensation.engine');
@@ -144,7 +137,6 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
                 await writeAuditLog(client, user.id, 'UI_AGENT_SOLD_POLICY_CREATED', 'POLICY', policyRecord.id, null, { ...policyRecord, encrypted_policy_number: !!encPolicyNum }, 'UI_AGENT');
                 await writeAuditLog(client, user.id, 'COMMISSION_ESTIMATED_FOR_REVIEW', 'COMMISSION', commission.id, null, { comp_status: finalCompStatus, ...compRest }, 'SYSTEM_AUTOMATION');
                 await writeActivity(client, user.id, 'POLICY', policyRecord.id, 'PENDING_OPS_VERIFICATION', `Agent logged sold deal. Pending operational verification natively.`);
-            }
         }
 
         return { client: clientRecord, application: appRecord, policy: policyRecord };
