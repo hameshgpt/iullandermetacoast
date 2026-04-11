@@ -1,0 +1,29 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { getCurrentUser } from '@/lib/auth/session';
+import { adminPayoutTransitSchema, adminUpdatePayoutStatus } from '@/lib/services/payout_control.service';
+import { ApiErrorResponse } from '@/lib/validators/shared';
+
+export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+    try {
+        const user = await getCurrentUser(req);
+        if (!user || user.role !== 'ADMIN') {
+            return NextResponse.json({ error: 'Admin override required' }, { status: 403 });
+        }
+
+        const body = await req.json();
+        const parsed = adminPayoutTransitSchema.safeParse(body);
+
+        if (!parsed.success) {
+            return NextResponse.json({ error: 'Validation failed', details: parsed.error.issues }, { status: 400 });
+        }
+
+        const result = await adminUpdatePayoutStatus(user, params.id, parsed.data);
+        return NextResponse.json(result);
+    } catch (err: any) {
+        if (err instanceof ApiErrorResponse) {
+            return NextResponse.json({ error: err.message }, { status: err.httpStatus });
+        }
+        console.error('Manual Payout Override Exception:', err);
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}

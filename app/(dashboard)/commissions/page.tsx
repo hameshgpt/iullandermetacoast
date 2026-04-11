@@ -12,6 +12,7 @@ import { FilterBar } from '@/components/ui/filter-bar';
 import { PaginationFooter } from '@/components/ui/pagination-footer';
 import { SidePanel } from '@/components/ui/side-panel';
 import { CommissionForm } from '@/components/commissions/commission-form';
+import { AdminPayoutStatusControl } from '@/components/commissions/admin-payout-status-control';
 import { Plus, Trophy, DollarSign, Activity, Clock } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
 import { hasCapability, useUser } from '@/hooks/use-user';
@@ -52,10 +53,17 @@ export default function CommissionsListPage() {
     });
 
     const columns: ColumnDef<any>[] = [
-        { header: 'Status', cell: (r) => (
+        { header: 'Status', cell: (r) => user?.role === 'ADMIN' ? (
+            <AdminPayoutStatusControl 
+                commissionId={r.id} 
+                currentStatus={r.commission_status} 
+                currentPaid={r.paid_commission} 
+                currentDate={r.carrier_statement_date} 
+            />
+        ) : (
             <Badge variant={
                 r.commission_status === 'PAID' ? 'active' :
-                r.commission_status === 'REJECTED' ? 'issue' :
+                r.commission_status === 'REJECTED' || r.commission_status === 'CHARGEBACK' ? 'issue' :
                 'info'
             }>
                 {r.commission_status}
@@ -79,6 +87,10 @@ export default function CommissionsListPage() {
     const paidMTD = commissions
         .filter((c: any) => c.commission_status === 'PAID' && new Date(c.carrier_statement_date || c.created_at) >= monthStart)
         .reduce((sum: number, c: any) => sum + Number(c.paid_commission || 0), 0);
+        
+    const postDatedMTD = commissions
+        .filter((c: any) => c.commission_status === 'POST_DATED' && new Date(c.carrier_statement_date || c.created_at) >= monthStart)
+        .reduce((sum: number, c: any) => sum + Number(c.paid_commission || c.agent_commission_amount || 0), 0);
 
     // Dynamic Dashboard Injection
     let apWritten = 0;
@@ -144,7 +156,7 @@ export default function CommissionsListPage() {
                         <Clock className="w-24 h-24" />
                     </div>
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Post-Dated</p>
-                    <p className="text-4xl font-extrabold tracking-tighter text-amber-500 z-10">${(dashboardResp?.data?.kpi_summary?.post_dated_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    <p className="text-4xl font-extrabold tracking-tighter text-amber-500 z-10">${postDatedMTD.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                 </div>
             </div>
 

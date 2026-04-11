@@ -4,7 +4,7 @@ import { paginationQuerySchema, dateRangeQuerySchema } from './shared';
 // Commissions are strictly entirely driven off Policy bindings. They cannot be created manually outside the Service automated hooks. 
 // Standard schema maps updating the financial metadata cleanly.
 export const updateCommissionSchema = z.object({
-  status: z.enum(['PENDING', 'PAID', 'CHARGEBACK', 'PARTIAL']).optional(),
+  status: z.enum(['PENDING', 'POST_DATED', 'PAID', 'CHARGEBACK', 'PARTIAL']).optional(),
   agent_commission_amount: z.number().nonnegative().optional(),
   paid_commission: z.number().nonnegative().optional(),
   carrier_statement_date: z.string().optional()
