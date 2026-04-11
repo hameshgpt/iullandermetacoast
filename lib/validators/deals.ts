@@ -31,9 +31,6 @@ export const createUnifiedDealSchema = z.object({
     if (!data.application?.existing_carrier_name?.trim()) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Previous Carrier is strictly required.', path: ['application', 'existing_carrier_name'] });
     }
-    if (!data.application?.existing_policy_number?.trim()) {
-        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Previous Policy Number is strictly required.', path: ['application', 'existing_policy_number'] });
-    }
 });
 
 export type CreateUnifiedDealInput = z.infer<typeof createUnifiedDealSchema>;
@@ -59,9 +56,6 @@ export const logSoldPolicySchema = z.object({
     }
     if (!data.application.existing_carrier_name?.trim()) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Previous Carrier is strictly required.', path: ['application', 'existing_carrier_name'] });
-    }
-    if (!data.application.existing_policy_number?.trim()) {
-        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Previous Policy Number is strictly required.', path: ['application', 'existing_policy_number'] });
     }
 });
 

@@ -11,8 +11,8 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
     if (!payload.policy?.policy_number?.trim() || !payload.policy?.effective_date?.trim() || isNaN(Date.parse(payload.policy.effective_date))) {
          throw new ApiErrorResponse('Policy Number and valid Effective Date strictly required natively.', AppErrorCodes.VALIDATION_ERROR, 400);
     }
-    if (!payload.application?.existing_carrier_name?.trim() || !payload.application?.existing_policy_number?.trim()) {
-         throw new ApiErrorResponse('Previous Carrier and Policy Number strictly required natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+    if (!payload.application?.existing_carrier_name?.trim()) {
+         throw new ApiErrorResponse('Previous Carrier is strictly required natively.', AppErrorCodes.VALIDATION_ERROR, 400);
     }
 
     return await withDbSessionContext(user, async (client) => {
@@ -66,7 +66,6 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
             appRecord = await insertApplication(client, { 
                 ...payload.application, 
                 client_id: clientRecord.id,
-                existing_policy_number: payload.application.existing_policy_number || undefined,
                 assigned_agent_id: assignedAgentId,
                 annual_premium: annualPremium,
                 existing_annual_premium: existingAnnualPremium,
@@ -150,8 +149,8 @@ export async function agentLogSoldPolicyService(user: AppUser, payload: LogSoldP
     if (!payload.policy?.policy_number?.trim() || !payload.policy?.effective_date?.trim() || isNaN(Date.parse(payload.policy.effective_date))) {
         throw new ApiErrorResponse('Policy Number and valid Effective Date strictly required for SOLD intake natively.', AppErrorCodes.VALIDATION_ERROR, 400);
     }
-    if (!payload.application?.existing_carrier_name?.trim() || !payload.application?.existing_policy_number?.trim()) {
-        throw new ApiErrorResponse('Previous Carrier and Policy Number strictly required for SOLD intake natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+    if (!payload.application?.existing_carrier_name?.trim()) {
+        throw new ApiErrorResponse('Previous Carrier strictly required natively.', AppErrorCodes.VALIDATION_ERROR, 400);
     }
 
     return await withDbSessionContext(user, async (client) => {
@@ -169,7 +168,6 @@ export async function agentLogSoldPolicyService(user: AppUser, payload: LogSoldP
         const appRecord = await insertApplication(client, { 
             ...payload.application, 
             client_id: clientRecord.id,
-            existing_policy_number: payload.application.existing_policy_number || undefined,
             assigned_agent_id: clientRecord.assigned_agent_id || user.id,
             annual_premium: annualPremium,
             existing_annual_premium: existingAnnualPremium,

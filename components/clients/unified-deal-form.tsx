@@ -32,8 +32,8 @@ export function UnifiedDealForm() {
         product_variant: '',
         policy_number: '',
         effective_date: '',
-        existing_carrier_name: '',
-        existing_policy_number: ''
+        effective_date: '',
+        existing_carrier_name: ''
     });
 
     // Fetch Carriers
@@ -62,7 +62,6 @@ export function UnifiedDealForm() {
                 product_variant: ['FINAL_EXPENSE', 'WHOLE_LIFE', 'GUARANTEED_ISSUE'].includes(dealData.product_type) && dealData.product_variant ? dealData.product_variant : undefined,
                 lead_source_id: dealData.lead_source_id || undefined,
                 existing_carrier_name: dealData.existing_carrier_name || undefined,
-                existing_policy_number: dealData.existing_policy_number || undefined,
                 payment_timing: dealData.paid_today === 'YES' ? 'PAID_TODAY' : 'POST_DATED',
                 scheduled_draft_date: dealData.paid_today === 'NO' && dealData.scheduled_draft_date ? dealData.scheduled_draft_date : undefined
             };
@@ -192,26 +191,24 @@ export function UnifiedDealForm() {
                         </div>
                     </div>
                 </div>
-                <div className="p-6 bg-slate-50 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="p-6 bg-slate-50 border-t border-slate-200">
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Carrier <span className="text-red-500">*</span></label>
-                        <select
+                        <input
+                            type="text"
                             name="existing_carrier_name"
                             required
+                            list="carrier-suggestions"
+                            placeholder="Name of previous carrier"
                             value={dealData.existing_carrier_name}
                             onChange={handleDealChange}
                             className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
-                        >
-                            <option value="">-- Select Previous Carrier --</option>
+                        />
+                        <datalist id="carrier-suggestions">
                             {carriers.map((c: any) => (
-                                <option key={`prev-carrier-${c.id}`} value={c.name}>{c.name}</option>
+                                <option key={`prev-carrier-${c.id}`} value={c.name} />
                             ))}
-                        </select>
-                    </div>
-                    <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Policy Number <span className="text-red-500">*</span></label>
-                        <input type="text" name="existing_policy_number" required placeholder="Number of previous policy" value={dealData.existing_policy_number} onChange={handleDealChange}
-                               className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white" />
+                        </datalist>
                     </div>
                 </div>
             </div>

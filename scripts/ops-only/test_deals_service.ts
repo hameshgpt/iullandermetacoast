@@ -25,13 +25,12 @@ async function run() {
 
     const getBasePayload = (uid) => ({
         client: { first_name: `Strict${uid}`, last_name: `Sold${uid}`, phone: `+1555${uid}`, state: 'NY', date_of_birth: '1980-01-01' },
-        application: { carrier_id: mockCarrierId, product_type: 'TERM', monthly_premium: 50, payment_timing: 'PAID_TODAY', existing_carrier_name: 'PrevCarrier', existing_policy_number: 'PrevPol999' },
+        application: { carrier_id: mockCarrierId, product_type: 'TERM', monthly_premium: 50, payment_timing: 'PAID_TODAY', existing_carrier_name: 'Some Random Third Party Carrier Not In DB' },
         policy: { policy_number: `Pol${uid}`, effective_date: '2025-01-01' }
     });
 
     const testCases = [
         { name: "MISSING PREVIOUS CARRIER", override: { application: { existing_carrier_name: undefined } } },
-        { name: "MISSING PREVIOUS POLICY NUMBER", override: { application: { existing_policy_number: undefined } } },
         { name: "MISSING POLICY NUMBER", override: { policy: { policy_number: undefined } } },
         { name: "MISSING EFFECTIVE DATE", override: { policy: { effective_date: undefined } } }
     ];
@@ -62,7 +61,7 @@ async function run() {
         try {
             const res = await createUnifiedDealService(mockUser as any, parsed as any);
             console.log('\n2. EXACT PERSISTED APPLICATION ROW:');
-            const appRow = await pool.query(`SELECT existing_carrier_name, existing_policy_number FROM applications WHERE client_id = $1`, [res.client.id]);
+            const appRow = await pool.query(`SELECT existing_carrier_name FROM applications WHERE client_id = $1`, [res.client.id]);
             console.log(appRow.rows[0]);
 
             console.log('\n3. EXACT PERSISTED POLICY ROW:');
@@ -71,7 +70,6 @@ async function run() {
 
             console.log('\n4. PROOFS:');
             console.log('Previous Carrier Saved:', appRow.rows[0].existing_carrier_name);
-            console.log('Previous Policy Number Saved:', appRow.rows[0].existing_policy_number);
             console.log('Policy Number Saved (Encrypted):', polRow.rows[0].encrypted_policy_number);
             console.log('Effective Date Saved:', polRow.rows[0].effective_date);
             console.log('✅ Flow Fully Operational.');
