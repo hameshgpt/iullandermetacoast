@@ -16,8 +16,8 @@ export const baseApplicationSchema = z.object({
   submission_date: z.preprocess(emptyToNull, z.string().nullable().optional()),
   state_written: z.preprocess(emptyToNull, z.string().length(2).nullable().optional()),
   referred_to_underwriting: z.boolean().optional().default(false),
-  
   existing_carrier_name: z.preprocess(emptyToNull, z.string().nullable().optional()),
+  existing_policy_number: z.preprocess(emptyToNull, z.string().nullable().optional()),
   existing_face_amount: z.number().positive().optional(),
   existing_monthly_premium: z.number().positive().optional(),
 
@@ -76,8 +76,8 @@ export type ApplicationDto = {
   
   term_years: number | null;
   product_variant: string | null;
-  
   existing_carrier_name: string | null;
+  existing_policy_number: string | null;
   existing_face_amount: string | number | null;
   existing_monthly_premium: string | number | null;
   existing_annual_premium: string | number | null;

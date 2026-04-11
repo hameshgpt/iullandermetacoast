@@ -29,7 +29,9 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
         term_years: '',
         product_variant: '',
         policy_number: '',
-        effective_date: ''
+        effective_date: '',
+        existing_carrier_name: '',
+        existing_policy_number: ''
     });
 
     // Fetch Carriers
@@ -56,6 +58,8 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                 term_years: dealData.product_type === 'TERM' && dealData.term_years ? Number(dealData.term_years) : undefined,
                 product_variant: ['FINAL_EXPENSE', 'WHOLE_LIFE', 'GUARANTEED_ISSUE'].includes(dealData.product_type) && dealData.product_variant ? dealData.product_variant : undefined,
                 lead_source_id: dealData.lead_source_id || undefined,
+                existing_carrier_name: dealData.existing_carrier_name || undefined,
+                existing_policy_number: dealData.existing_policy_number || undefined,
                 payment_timing: dealData.paid_today === 'YES' ? 'PAID_TODAY' : 'POST_DATED',
                 scheduled_draft_date: dealData.paid_today === 'NO' && dealData.scheduled_draft_date ? dealData.scheduled_draft_date : undefined
             };
@@ -204,13 +208,23 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                 
                 <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 pb-2 border-slate-100">
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Policy Number (Optional for Pipeline)</label>
-                        <input type="text" name="policy_number" placeholder="Enter if Sold" value={dealData.policy_number} onChange={handleDealChange}
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Carrier <span className="text-red-500">*</span></label>
+                        <input type="text" name="existing_carrier_name" required placeholder="Name of previous carrier" value={dealData.existing_carrier_name} onChange={handleDealChange}
                                 className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Effective / Submit Date (Optional for Pipeline)</label>
-                        <input type="date" name="effective_date" value={dealData.effective_date} onChange={handleDealChange}
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Policy Number <span className="text-red-500">*</span></label>
+                        <input type="text" name="existing_policy_number" required placeholder="Number of previous policy" value={dealData.existing_policy_number} onChange={handleDealChange}
+                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Policy Number <span className="text-red-500">*</span></label>
+                        <input type="text" name="policy_number" required placeholder="Enter active policy number" value={dealData.policy_number} onChange={handleDealChange}
+                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Effective Date <span className="text-red-500">*</span></label>
+                        <input type="date" name="effective_date" required value={dealData.effective_date} onChange={handleDealChange}
                                 className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
                     </div>
                 </div>

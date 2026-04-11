@@ -4,12 +4,12 @@ import { paginationQuerySchema, dateRangeQuerySchema } from './shared';
 export const createNoteSchema = z.object({
   entity_type: z.enum(['LEAD', 'CLIENT', 'APPLICATION', 'POLICY']),
   entity_id: z.string().uuid(),
-  content: z.string().min(1, 'Note content cannot be empty.'),
+  body: z.string().min(1, 'Note content cannot be empty.'),
   visibility: z.enum(['PUBLIC', 'INTERNAL', 'MANAGEMENT_ONLY']).default('INTERNAL')
 });
 
 export const updateNoteSchema = z.object({
-  content: z.string().min(1).optional(),
+  body: z.string().min(1).optional(),
   visibility: z.enum(['PUBLIC', 'INTERNAL', 'MANAGEMENT_ONLY']).optional()
 });
 
@@ -27,7 +27,7 @@ export type NoteDto = {
   author_user_id: string;
   entity_type: string;
   entity_id: string;
-  content: string;
+  body: string;
   visibility: string;
   created_at: string;
   updated_at: string;

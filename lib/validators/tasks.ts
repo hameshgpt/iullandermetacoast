@@ -18,7 +18,9 @@ export const taskListQuerySchema = z.object({
     page: z.coerce.number().min(1).default(1),
     pageSize: z.coerce.number().min(1).max(100).default(50),
     assigned_to_user_id: z.string().uuid().optional(),
-    status: TaskStatusEnum.optional()
+    status: TaskStatusEnum.optional(),
+    linked_entity_type: z.string().optional(),
+    linked_entity_id: z.string().uuid().optional(),
 });
 
 export const UpdateTaskStatusSchema = z.object({

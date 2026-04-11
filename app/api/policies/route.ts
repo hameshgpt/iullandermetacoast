@@ -30,7 +30,15 @@ export async function GET(req: NextRequest) {
             meta: { page: parseResult.data.page, pageSize: parseResult.data.pageSize, total: data.total }
         });
     } catch (e: any) {
-        return NextResponse.json<ApiError>({ ok: false, error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } }, { status: e.status || 500 });
+        let errorCode = e.code || AppErrorCodes.INTERNAL_ERROR;
+        let status = e.status || 500;
+        let message = 'Something went wrong while retrieving policies. Please try again.';
+
+        if (errorCode === AppErrorCodes.VALIDATION_ERROR || errorCode === AppErrorCodes.FORBIDDEN || status === 409 || status === 404) {
+            message = e.message;
+        }
+        
+        return NextResponse.json<ApiError>({ ok: false, error: { code: errorCode, message } }, { status });
     }
 }
 
@@ -54,6 +62,14 @@ export async function POST(req: NextRequest) {
         const data = await createPolicyService(user, parseResult.data);
         return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 201 });
     } catch (e: any) {
-         return NextResponse.json<ApiError>({ ok: false, error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } }, { status: e.status || 500 });
+        let errorCode = e.code || AppErrorCodes.INTERNAL_ERROR;
+        let status = e.status || 500;
+        let message = 'Something went wrong while saving the policy. Please try again.';
+
+        if (errorCode === AppErrorCodes.VALIDATION_ERROR || errorCode === AppErrorCodes.FORBIDDEN || status === 409 || status === 404) {
+            message = e.message;
+        }
+
+        return NextResponse.json<ApiError>({ ok: false, error: { code: errorCode, message } }, { status });
     }
 }

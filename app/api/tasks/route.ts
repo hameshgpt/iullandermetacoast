@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
             }, { status: 400 });
         }
 
-        const items = await listTasksService(user, (parseResult.data as any).assigned_to_user_id || null);
+        const items = await listTasksService(user, (parseResult.data as any).assigned_to_user_id || null, parseResult.data as any);
         return NextResponse.json<ApiSuccess<typeof items>>({
             ok: true,
             data: items,

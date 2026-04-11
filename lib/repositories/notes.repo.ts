@@ -2,7 +2,7 @@ import { PoolClient } from 'pg';
 import { CreateNoteInput, UpdateNoteInput, NoteDto, NoteListFilters } from '../validators/notes';
 
 export const NOTE_PUBLIC_PROJECTION = `
-    id, author_user_id, entity_type, entity_id, content, visibility, created_at, updated_at
+    id, author_user_id, entity_type, entity_id, body, visibility, created_at, updated_at
 `;
 
 export async function insertNote(
@@ -11,10 +11,10 @@ export async function insertNote(
 ): Promise<NoteDto> {
     const { rows } = await client.query(
         `INSERT INTO notes 
-         (author_user_id, entity_type, entity_id, content, visibility)
+         (author_user_id, entity_type, entity_id, body, visibility)
          VALUES ($1, $2, $3, $4, $5) 
          RETURNING ${NOTE_PUBLIC_PROJECTION};`,
-        [data.author_user_id, data.entity_type, data.entity_id, data.content, data.visibility]
+        [data.author_user_id, data.entity_type, data.entity_id, data.body, data.visibility]
     );
     return rows[0] as NoteDto;
 }
@@ -24,7 +24,7 @@ export async function updateNote(client: PoolClient, id: string, data: UpdateNot
     const values: any[] = [id];
     let idx = 2;
 
-    if (data.content) { updates.push(`content = $${idx++}`); values.push(data.content); }
+    if (data.body) { updates.push(`body = $${idx++}`); values.push(data.body); }
     if (data.visibility) { updates.push(`visibility = $${idx++}`); values.push(data.visibility); }
     
     updates.push(`updated_at = NOW()`);

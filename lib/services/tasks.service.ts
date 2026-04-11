@@ -130,9 +130,9 @@ export async function assignTaskService(user: AppUser, taskId: string, payload: 
 // ═══════════════════════════════════════════════════════
 // LIST ALL RELEVANT TASKS
 // ═══════════════════════════════════════════════════════
-export async function listTasksService(user: AppUser, assigneeId?: string | null): Promise<TaskDto[]> {
+export async function listTasksService(user: AppUser, assigneeId?: string | null, filters?: any): Promise<TaskDto[]> {
     return await withDbSessionContext(user, async (client) => {
-        return await fetchAllRelevantTasks(client, user.id, user.role, assigneeId);
+        return await fetchAllRelevantTasks(client, user.id, user.role, assigneeId, filters);
     });
 }
 

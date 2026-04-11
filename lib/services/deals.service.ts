@@ -8,6 +8,15 @@ import { writeAuditLog } from '../audit/write-audit-log';
 import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
 
 export async function createUnifiedDealService(user: AppUser, payload: CreateUnifiedDealInput) {
+    if (payload.intake_type === 'SOLD') {
+        if (!payload.policy?.policy_number?.trim() || !payload.policy?.effective_date?.trim() || isNaN(Date.parse(payload.policy.effective_date))) {
+             throw new ApiErrorResponse('Policy Number and valid Effective Date strictly required for SOLD intake natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+        }
+        if (!payload.application?.existing_carrier_name?.trim() || !payload.application?.existing_policy_number?.trim()) {
+             throw new ApiErrorResponse('Previous Carrier and Policy Number strictly required for SOLD intake natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+        }
+    }
+
     return await withDbSessionContext(user, async (client) => {
         // CLIENT INSERTION
         if (payload.client.email) payload.client.email = payload.client.email.toLowerCase();
@@ -61,6 +70,7 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
             appRecord = await insertApplication(client, { 
                 ...payload.application, 
                 client_id: clientRecord.id,
+                existing_policy_number: payload.application.existing_policy_number || undefined,
                 assigned_agent_id: assignedAgentId,
                 annual_premium: annualPremium,
                 existing_annual_premium: existingAnnualPremium,
@@ -145,7 +155,15 @@ import { LogSoldPolicyInput } from '../validators/deals';
 import { getClientById } from '../repositories/clients.repo';
 
 export async function agentLogSoldPolicyService(user: AppUser, payload: LogSoldPolicyInput) {
+    if (!payload.policy?.policy_number?.trim() || !payload.policy?.effective_date?.trim() || isNaN(Date.parse(payload.policy.effective_date))) {
+        throw new ApiErrorResponse('Policy Number and valid Effective Date strictly required for SOLD intake natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+    }
+    if (!payload.application?.existing_carrier_name?.trim() || !payload.application?.existing_policy_number?.trim()) {
+        throw new ApiErrorResponse('Previous Carrier and Policy Number strictly required for SOLD intake natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+    }
+
     return await withDbSessionContext(user, async (client) => {
+
         const clientRecord = await getClientById(client, payload.client_id);
         if (!clientRecord) throw new ApiErrorResponse('Client not found.', AppErrorCodes.NOT_FOUND, 404);
 
@@ -159,6 +177,7 @@ export async function agentLogSoldPolicyService(user: AppUser, payload: LogSoldP
         const appRecord = await insertApplication(client, { 
             ...payload.application, 
             client_id: clientRecord.id,
+            existing_policy_number: payload.application.existing_policy_number || undefined,
             assigned_agent_id: clientRecord.assigned_agent_id || user.id,
             annual_premium: annualPremium,
             existing_annual_premium: existingAnnualPremium,
@@ -166,7 +185,7 @@ export async function agentLogSoldPolicyService(user: AppUser, payload: LogSoldP
             submission_date: new Date().toISOString()
         });
 
-        const isSold = !!(payload.policy?.policy_number && payload.policy?.effective_date);
+        const isSold = true; // explicitly forced true logically because this function IS exclusively Log Sold natively based on top-level guard block.
 
         if (isSold) {
             appRecord.status = 'APPROVED';

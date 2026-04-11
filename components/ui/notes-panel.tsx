@@ -17,8 +17,8 @@ interface NotesPanelProps {
 export function NotesPanel({ entityType, entityId }: NotesPanelProps) {
     const queryClient = useQueryClient();
     const { data: user } = useUser();
-    const [content, setContent] = React.useState('');
-    const [visibility, setVisibility] = React.useState<'PUBLIC' | 'AGENCY_INTERNAL' | 'MANAGEMENT_ONLY'>('AGENCY_INTERNAL');
+    const [body, setBody] = React.useState('');
+    const [visibility, setVisibility] = React.useState<'PUBLIC' | 'INTERNAL' | 'MANAGEMENT_ONLY'>('INTERNAL');
 
     // Exact isolation querying dynamically based on entity hooks natively
     const { data: response, isLoading, isError, error } = useQuery({
@@ -35,18 +35,18 @@ export function NotesPanel({ entityType, entityId }: NotesPanelProps) {
         }),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: queryKeys.notes.byEntity(entityType, entityId) });
-            setContent('');
-            setVisibility('AGENCY_INTERNAL');
+            setBody('');
+            setVisibility('INTERNAL');
         }
     });
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!content.trim()) return;
+        if (!body.trim()) return;
         mutation.mutate({
             entity_type: entityType,
             entity_id: entityId,
-            content,
+            body,
             visibility
         });
     };
@@ -79,7 +79,7 @@ export function NotesPanel({ entityType, entityId }: NotesPanelProps) {
                                             {new Date(note.created_at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
                                         </span>
                                     </div>
-                                    <div className="whitespace-pre-wrap text-slate-700 leading-relaxed text-sm">{note.content}</div>
+                                    <div className="whitespace-pre-wrap text-slate-700 leading-relaxed text-sm">{note.body}</div>
                                     {note.visibility === 'MANAGEMENT_ONLY' && (
                                         <span className="mt-3 inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-50 text-red-700 border border-red-100">
                                             MGT ONLY
@@ -95,8 +95,8 @@ export function NotesPanel({ entityType, entityId }: NotesPanelProps) {
             <div className="p-4 bg-slate-50 border-t border-slate-200">
                 <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                     <textarea 
-                        value={content}
-                        onChange={(e) => setContent(e.target.value)}
+                        value={body}
+                        onChange={(e) => setBody(e.target.value)}
                         placeholder="Log an activity or note..."
                         className="w-full text-sm rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy p-3 border resize-none"
                         rows={3}
@@ -108,12 +108,12 @@ export function NotesPanel({ entityType, entityId }: NotesPanelProps) {
                             className="text-xs py-1.5 px-2 border border-slate-300 rounded focus:ring-brand-navy outline-none bg-white font-medium text-slate-700 shadow-sm"
                         >
                             <option value="PUBLIC">Standard Log</option>
-                            <option value="AGENCY_INTERNAL">Agency Internal</option>
+                            <option value="INTERNAL">Agency Internal</option>
                             {isManagement && <option value="MANAGEMENT_ONLY">Management Sensitive</option>}
                         </select>
                         <button 
                             type="submit" 
-                            disabled={mutation.isPending || !content.trim()}
+                            disabled={mutation.isPending || !body.trim()}
                             className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-brand-slate disabled:opacity-50 transition-all"
                         >
                             {mutation.isPending ? <LoadingSpinner size="sm" className="mr-2" /> : <MessageSquarePlus className="w-4 h-4 mr-2" />}

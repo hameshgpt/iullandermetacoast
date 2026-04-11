@@ -27,9 +27,23 @@ export async function POST(req: NextRequest) {
         return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 201 });
 
     } catch (e: any) {
+         let errorCode = e.code || AppErrorCodes.INTERNAL_ERROR;
+         let status = e.status || 500;
+         let message = 'Something went wrong while saving the deal. Please try again.';
+
+         if (errorCode === AppErrorCodes.VALIDATION_ERROR) {
+             message = e.message;
+             status = 400;
+         } else if (errorCode === AppErrorCodes.FORBIDDEN) {
+             message = e.message;
+             status = 403;
+         } else if (status === 409) {
+             message = e.message;
+         }
+
          return NextResponse.json<ApiError>({ 
             ok: false, 
-            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } 
-        }, { status: e.status || 500 });
+            error: { code: errorCode, message } 
+        }, { status });
     }
 }

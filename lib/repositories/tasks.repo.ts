@@ -44,14 +44,14 @@ export async function getTaskById(client: PoolClient, taskId: string): Promise<T
     return rows[0] || null;
 }
 
-export async function fetchAllRelevantTasks(client: PoolClient, userId: string, role: string, filterAssigneeId?: string | null): Promise<TaskDto[]> {
+export async function fetchAllRelevantTasks(client: PoolClient, userId: string, role: string, filterAssigneeId?: string | null, filters?: any): Promise<TaskDto[]> {
     // Admins and Ops see everything. Managers see everything. (Given their org context limit, for V1 we open to all Ops/Admin/Manager)
     // Assigned users always see their own tasks.
     const isManagement = ['ADMIN', 'OPS', 'MANAGER'].includes(role);
     
     // Hard boundary restricting Agents strictly to exactly assigned vectors
     if (!isManagement) {
-        const { rows } = await client.query(`
+        let agentQueryStr = `
             SELECT t.*, 
                    a.first_name || ' ' || a.last_name as assigned_user_name,
                    c.first_name || ' ' || c.last_name as creator_user_name
@@ -59,24 +59,53 @@ export async function fetchAllRelevantTasks(client: PoolClient, userId: string, 
             LEFT JOIN users a ON t.assigned_to_user_id = a.id
             LEFT JOIN users c ON t.created_by_user_id = c.id
             WHERE t.assigned_to_user_id = $1
-            ORDER BY t.created_at DESC
-        `, [userId]);
+        `;
+        const agentParams: any[] = [userId];
+        let aIdx = 2;
+
+        if (filters?.linked_entity_type) {
+            agentQueryStr += ` AND t.linked_entity_type = $${aIdx++}`;
+            agentParams.push(filters.linked_entity_type);
+        }
+        if (filters?.linked_entity_id) {
+            agentQueryStr += ` AND t.linked_entity_id = $${aIdx++}`;
+            agentParams.push(filters.linked_entity_id);
+        }
+        
+        agentQueryStr += ` ORDER BY t.created_at DESC`;
+        const { rows } = await client.query(agentQueryStr, agentParams);
         return rows;
     }
 
     // Dynamically bind optional filter cleanly preventing sql injection natively explicitly cleanly cleanly
-    const queryStr = `
+    let queryStr = `
         SELECT t.*, 
                a.first_name || ' ' || a.last_name as assigned_user_name,
                c.first_name || ' ' || c.last_name as creator_user_name
         FROM system_tasks t
         LEFT JOIN users a ON t.assigned_to_user_id = a.id
         LEFT JOIN users c ON t.created_by_user_id = c.id
-        ${filterAssigneeId ? 'WHERE t.assigned_to_user_id = $1' : ''}
-        ORDER BY t.status = 'DONE' ASC, t.created_at DESC
-        LIMIT 200
+        WHERE 1=1
     `;
-    const queryParams = filterAssigneeId ? [filterAssigneeId] : [];
+    const queryParams: any[] = [];
+    let idx = 1;
+
+    if (filterAssigneeId) {
+        queryStr += ` AND t.assigned_to_user_id = $${idx++}`;
+        queryParams.push(filterAssigneeId);
+    }
+    
+    if (filters?.linked_entity_type) {
+        queryStr += ` AND t.linked_entity_type = $${idx++}`;
+        queryParams.push(filters.linked_entity_type);
+    }
+    
+    if (filters?.linked_entity_id) {
+        queryStr += ` AND t.linked_entity_id = $${idx++}`;
+        queryParams.push(filters.linked_entity_id);
+    }
+
+    queryStr += ` ORDER BY t.status = 'DONE' ASC, t.created_at DESC LIMIT 200`;
     
     const { rows } = await client.query(queryStr, queryParams);
     

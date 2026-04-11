@@ -20,7 +20,7 @@ export function TasksPanel({ entityType, entityId }: TasksPanelProps) {
 
     const { data: response, isLoading, isError, error } = useQuery({
         queryKey: queryKeys.tasks.byEntity(entityType, entityId),
-        queryFn: () => apiClient<any>(`/api/tasks?entityType=${entityType}&entityId=${entityId}`)
+        queryFn: () => apiClient<any>(`/api/tasks?linked_entity_type=${entityType}&linked_entity_id=${entityId}`)
     });
 
     const createMutation = useMutation({
@@ -49,8 +49,9 @@ export function TasksPanel({ entityType, entityId }: TasksPanelProps) {
         e.preventDefault();
         if (!title.trim()) return;
         createMutation.mutate({
-            entity_type: entityType,
-            entity_id: entityId,
+            linked_entity_type: entityType,
+            linked_entity_id: entityId,
+            task_type: 'MANUAL_FOLLOWUP',
             title,
             due_date: dueDate || undefined
         });

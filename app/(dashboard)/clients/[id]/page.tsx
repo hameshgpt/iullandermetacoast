@@ -101,7 +101,6 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                             <NotesPanel entityType="CLIENT" entityId={clientData.id} />
                             <TasksPanel entityType="CLIENT" entityId={clientData.id} />
-                            <ContactAttemptsPanel entityType="client_id" entityId={clientData.id} />
                             <DocumentsPanel entityType="CLIENT" entityId={clientData.id} />
                         </div>
                     </div>

@@ -7,6 +7,10 @@ export const createPolicySchema = z.object({
   effective_date: z.string().optional(),
   placed_date: z.string().optional(),
   status: z.enum(['IN_FORCE', 'CANCELLED', 'LAPSED', 'DECLINED', 'CHARGEBACK', 'PENDING', 'PENDING_OPS_VERIFICATION', 'SUBMITTED_TO_CARRIER']).default('IN_FORCE')
+}).superRefine((data, ctx) => {
+    if (data.effective_date && (data.effective_date.trim() === '' || isNaN(Date.parse(data.effective_date)))) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Provided effective date is unparseable or empty.', path: ['effective_date'] });
+    }
 });
 
 export const updatePolicySchema = z.object({
@@ -16,6 +20,10 @@ export const updatePolicySchema = z.object({
   annual_premium: z.number().nonnegative().optional(),
   force_recalc: z.boolean().optional(),
   recalc_reason: z.string().optional(),
+}).superRefine((data, ctx) => {
+    if (data.effective_date && (data.effective_date.trim() === '' || isNaN(Date.parse(data.effective_date)))) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Provided effective date is unparseable or empty.', path: ['effective_date'] });
+    }
 });
 
 export const policyListQuerySchema = paginationQuerySchema.merge(dateRangeQuerySchema).extend({

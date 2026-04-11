@@ -31,7 +31,10 @@ export function UnifiedDealForm() {
         term_years: '',
         product_variant: '',
         policy_number: '',
-        effective_date: ''
+        effective_date: '',
+        intake_type: 'PIPELINE',
+        existing_carrier_name: '',
+        existing_policy_number: ''
     });
 
     // Fetch Carriers
@@ -59,11 +62,13 @@ export function UnifiedDealForm() {
                 term_years: dealData.product_type === 'TERM' && dealData.term_years ? Number(dealData.term_years) : undefined,
                 product_variant: ['FINAL_EXPENSE', 'WHOLE_LIFE', 'GUARANTEED_ISSUE'].includes(dealData.product_type) && dealData.product_variant ? dealData.product_variant : undefined,
                 lead_source_id: dealData.lead_source_id || undefined,
+                existing_carrier_name: dealData.existing_carrier_name || undefined,
+                existing_policy_number: dealData.existing_policy_number || undefined,
                 payment_timing: dealData.paid_today === 'YES' ? 'PAID_TODAY' : 'POST_DATED',
                 scheduled_draft_date: dealData.paid_today === 'NO' && dealData.scheduled_draft_date ? dealData.scheduled_draft_date : undefined
             };
 
-            const isSold = !!(dealData.policy_number && dealData.effective_date);
+            const isSold = dealData.intake_type === 'SOLD';
             const actualIntakeType = isSold ? 'SOLD' : 'PIPELINE';
 
             const policyPayload = isSold ? {
@@ -86,7 +91,11 @@ export function UnifiedDealForm() {
             
             const dataObj = await res.json();
             if (!res.ok || !dataObj.ok) {
-                throw new Error(dataObj.error?.message || 'Failed to submit the client and deal. Database rolled back cleanly.');
+                let msg = 'Something went wrong while saving the deal. Please try again.';
+                if (res.status === 400 || res.status === 403 || res.status === 409) {
+                    msg = dataObj.error?.message || msg;
+                }
+                throw new Error(msg);
             }
 
             return { clientId: dataObj.data.client.id };
@@ -187,6 +196,20 @@ export function UnifiedDealForm() {
                         </div>
                     </div>
                 </div>
+                {dealData.intake_type === 'SOLD' && (
+                    <div className="p-6 bg-slate-50 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Carrier <span className="text-red-500">*</span></label>
+                            <input type="text" name="existing_carrier_name" required placeholder="Name of previous carrier" value={dealData.existing_carrier_name} onChange={handleDealChange}
+                                   className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Policy Number <span className="text-red-500">*</span></label>
+                            <input type="text" name="existing_policy_number" required placeholder="Number of previous policy" value={dealData.existing_policy_number} onChange={handleDealChange}
+                                   className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white" />
+                        </div>
+                    </div>
+                )}
             </div>
 
             {/* BLOCK 2: Policy Details */}
@@ -195,6 +218,19 @@ export function UnifiedDealForm() {
                     <h2 className="text-lg font-bold text-brand-navy">2. Policy Details</h2>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <div>
+                        <label className="block text-sm font-semibold leading-6 text-slate-900">Intake Strategy</label>
+                        <select
+                            name="intake_type"
+                            required
+                            value={dealData.intake_type}
+                            onChange={handleDealChange}
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-brand-navy/5 font-bold"
+                        >
+                            <option value="PIPELINE">Standard Pipeline Intake</option>
+                            <option value="SOLD">Log Direct-to-Sold</option>
+                        </select>
+                    </div>
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-900">Carrier</label>
                         <select
@@ -262,14 +298,14 @@ export function UnifiedDealForm() {
                         </div>
                     )}
                     <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-slate-100 mt-2">
-                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Policy Number (Optional for Pipeline)</label>
-                            <input type="text" name="policy_number" placeholder="Enter if Sold" value={dealData.policy_number} onChange={handleDealChange}
+                        <div>
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">Policy Number {dealData.intake_type === 'SOLD' ? <span className="text-red-500">*</span> : '(Optional)'}</label>
+                            <input type="text" name="policy_number" required={dealData.intake_type === 'SOLD'} placeholder="Enter if Sold" value={dealData.policy_number} onChange={handleDealChange}
                                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
                         </div>
                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Effective / Submit Date (Optional for Pipeline)</label>
-                            <input type="date" name="effective_date" value={dealData.effective_date} onChange={handleDealChange}
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">Effective Date {dealData.intake_type === 'SOLD' ? <span className="text-red-500">*</span> : '(Optional)'}</label>
+                            <input type="date" name="effective_date" required={dealData.intake_type === 'SOLD'} value={dealData.effective_date} onChange={handleDealChange}
                                    className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
                         </div>
                     </div>
