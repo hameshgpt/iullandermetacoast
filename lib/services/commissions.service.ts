@@ -7,8 +7,8 @@ import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
 
 export async function updateCommissionService(user: AppUser, id: string, payload: UpdateCommissionInput): Promise<CommissionDto> {
     return await withDbSessionContext(user, async (client) => {
-        // Enforce RBAC natively defensively ensuring Ops/Admin isolation globally despite valid API scopes
-        if (!['ADMIN', 'OPS'].includes(user.role)) {
+        // Enforce RBAC natively defensively ensuring Admin isolation globally despite valid API scopes
+        if (!['ADMIN'].includes(user.role)) {
             throw new ApiErrorResponse('Only operational staff can manipulate financial commission limits natively.', AppErrorCodes.FORBIDDEN, 403);
         }
 

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
 import { requireCapability } from '@/lib/auth/require-role';
 import { uuidParamSchema } from '@/lib/validators/shared';
-import { updateCommissionSchema } from '@/lib/validators/commissions';
+import { updateCommissionSchema, scrubCommissionForAgent } from '@/lib/validators/commissions';
 import { updateCommissionService } from '@/lib/services/commissions.service';
 import { getCommissionById } from '@/lib/repositories/commissions.repo';
 import { withDbSessionContext } from '@/lib/db/with-db-session';
@@ -20,11 +20,19 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
         if (!idParse.success) { return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Invalid ID' } }, { status: 400 }); }
 
         // Mapped locally avoiding full service wrapper for pure-read efficiency in Commissions generic structure.
-        const data = await withDbSessionContext(user, async (client) => {
+        let data = await withDbSessionContext(user, async (client) => {
             const result = await getCommissionById(client, idParse.data.id);
             if (!result) throw new ApiErrorResponse('Commission bound not found', AppErrorCodes.NOT_FOUND, 404);
+            
+            if (user.role === 'AGENT' && result.agent_id !== user.id) {
+                throw new ApiErrorResponse('Forbidden', AppErrorCodes.FORBIDDEN, 403);
+            }
             return result;
         });
+
+        if (!['ADMIN', 'OPS'].includes(user.role)) {
+            data = scrubCommissionForAgent(data) as any;
+        }
 
         return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 200 });
 
@@ -36,7 +44,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
     try {
         const user = await requireUser();
-        requireCapability(user, ['ADMIN', 'OPS']);
+        requireCapability(user, ['ADMIN']);
 
         const idParse = uuidParamSchema.safeParse(params);
         if (!idParse.success) { return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Invalid ID' } }, { status: 400 }); }

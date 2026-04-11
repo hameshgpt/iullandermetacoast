@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/query-keys';
+import { Clock } from 'lucide-react';
+import { format } from 'date-fns';
 
 interface AdminPayoutStatusControlProps {
     commissionId: string;
@@ -15,6 +17,9 @@ export function AdminPayoutStatusControl({ commissionId, currentStatus, currentP
     const queryClient = useQueryClient();
     const [isUpdating, setIsUpdating] = useState(false);
     const [modalConfig, setModalConfig] = useState<{isOpen: boolean, targetStatus: string}>({ isOpen: false, targetStatus: '' });
+    const [historyOpen, setHistoryOpen] = useState(false);
+    const [historyData, setHistoryData] = useState<any[] | null>(null);
+    const [loadingHistory, setLoadingHistory] = useState(false);
     
     // Modal Context State
     const [reason, setReason] = useState('');
@@ -84,14 +89,31 @@ export function AdminPayoutStatusControl({ commissionId, currentStatus, currentP
         }
     };
 
+    const fetchHistory = async () => {
+        setHistoryOpen(true);
+        if (historyData) return;
+        setLoadingHistory(true);
+        try {
+            const res = await fetch(`/api/admin/commissions/${commissionId}/history`);
+            if (res.ok) {
+                const data = await res.json();
+                setHistoryData(data.data || []);
+            }
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setLoadingHistory(false);
+        }
+    };
+
     return (
-        <div className="relative inline-block w-full max-w-[140px]">
+        <div className="relative flex items-center gap-2 w-full max-w-[170px]">
             <select 
                 title="Admin Override"
                 value={currentStatus}
                 onChange={handleSelectChange}
                 disabled={isUpdating || currentStatus === 'CHARGEBACK'}
-                className={`block w-full rounded-md border-0 py-1.5 pl-3 pr-8 text-xs font-bold ring-1 ring-inset focus:ring-2 focus:ring-inset sm:leading-6
+                className={`block w-[140px] rounded-md border-0 py-1.5 pl-3 pr-8 text-xs font-bold ring-1 ring-inset shadow-sm focus:ring-2 focus:ring-inset sm:leading-6
                     ${currentStatus === 'PAID' ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 focus:ring-emerald-600' : ''}
                     ${currentStatus === 'POST_DATED' ? 'bg-amber-50 text-amber-700 ring-amber-600/20 focus:ring-amber-600' : ''}
                     ${currentStatus === 'PENDING' ? 'bg-slate-50 text-slate-700 ring-slate-300 focus:ring-slate-500' : ''}
@@ -103,6 +125,14 @@ export function AdminPayoutStatusControl({ commissionId, currentStatus, currentP
                 <option value="PAID">PAID</option>
                 <option value="CHARGEBACK">CHARGEBACK</option>
             </select>
+            
+            <button 
+                onClick={fetchHistory}
+                title="View Audit History"
+                className="p-1.5 text-slate-400 hover:text-brand-navy hover:bg-slate-100 rounded-md transition-colors shadow-sm ring-1 ring-inset ring-slate-200"
+            >
+                <Clock className="w-4 h-4" />
+            </button>
 
             {/* Modal Enforcement */}
             {modalConfig.isOpen && (
@@ -185,6 +215,69 @@ export function AdminPayoutStatusControl({ commissionId, currentStatus, currentP
                                 `}
                             >
                                 {isUpdating ? 'Committing...' : 'Confirm Pipeline Transit'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* History Presentation Timeline Modal */}
+            {historyOpen && (
+                <div className="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+                    <div className="bg-white rounded-xl shadow-xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[85vh]">
+                        <div className="p-4 border-b bg-slate-50 flex justify-between items-center">
+                            <div>
+                                <h3 className="font-bold text-lg text-slate-900 flex items-center gap-2">
+                                    <Clock className="w-5 h-5 text-brand-navy"/> Payout Audit History
+                                </h3>
+                                <p className="text-xs text-slate-500 mt-0.5">Chronological timeline of all payout state overrides reliably.</p>
+                            </div>
+                        </div>
+                        <div className="p-4 overflow-y-auto flex-1 bg-slate-50/50">
+                            {loadingHistory ? (
+                                <p className="text-sm font-semibold text-slate-500 p-4 text-center">Loading audit log...</p>
+                            ) : historyData && historyData.length > 0 ? (
+                                <div className="space-y-4">
+                                    {historyData.map((node: any, i) => (
+                                        <div key={node.id} className="relative pl-6 pb-4 border-l-2 border-slate-200 last:border-transparent last:pb-0">
+                                            <div className="absolute w-3 h-3 bg-brand-navy rounded-full -left-[7px] top-1.5 ring-4 ring-white" />
+                                            <p className="text-xs font-bold text-slate-500 mb-1">{format(new Date(node.timestamp), "MMM d, yyyy h:mm a")}</p>
+                                            <div className="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                                                <div className="flex items-center gap-2 mb-2">
+                                                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold tracking-wider 
+                                                        ${node.new_status === 'CHARGEBACK' ? 'bg-rose-100 text-rose-700' : 
+                                                          node.new_status === 'PAID' ? 'bg-emerald-100 text-emerald-700' :
+                                                          node.new_status === 'POST_DATED' ? 'bg-amber-100 text-amber-700' :
+                                                          'bg-slate-100 text-slate-700'}
+                                                    `}>{node.new_status}</span>
+                                                    <span className="text-[11px] font-semibold text-slate-400">from {node.old_status}</span>
+                                                </div>
+                                                <p className="text-sm font-medium text-slate-900 leading-snug">
+                                                    {node.reason ? `"${node.reason}"` : <span className="italic text-slate-400">No reason provided</span>}
+                                                </p>
+                                                {node.paid_commission_update !== null && (
+                                                    <p className="text-xs font-semibold text-emerald-600 mt-2">
+                                                        Amount: ${Number(node.paid_commission_update).toFixed(2)}
+                                                    </p>
+                                                )}
+                                                <p className="text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
+                                                    <span>By {node.changed_by}</span>
+                                                    {node.is_manual_override && <span className="text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">Manual</span>}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <p className="text-sm font-semibold text-slate-500 p-4 text-center">No audit history found for this commission.</p>
+                            )}
+                        </div>
+                        <div className="p-4 border-t border-slate-100 bg-white">
+                            <button 
+                                onClick={() => setHistoryOpen(false)}
+                                className="w-full px-4 py-2 font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors"
+                            >
+                                Close Document
                             </button>
                         </div>
                     </div>
