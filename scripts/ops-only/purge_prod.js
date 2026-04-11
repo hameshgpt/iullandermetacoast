@@ -1,3 +1,4 @@
+if (process.env.NODE_ENV === "production" && process.env.CONFIRM_DANGEROUS_ACTION !== "true") { console.error("DANGEROUS ACTION ABORTED. Set CONFIRM_DANGEROUS_ACTION=true"); process.exit(1); }
 const { Pool } = require('pg');
 
 const pool = new Pool({

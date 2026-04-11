@@ -6,17 +6,17 @@ import { pool } from '@/lib/db/pool';
 
 export async function POST(req: NextRequest) {
     try {
-        const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
+        const rawIp = req.headers.get('x-forwarded-for');
+        const ip = rawIp ? rawIp.split(',')[0].trim() : '127.0.0.1';
         
-        // 1. Flush expired cleanly efficiently completely correctly flexibly safely efficiently
-        await pool.query(`DELETE FROM rate_limits WHERE reset_at < NOW()`);
-
-        // 2. Upsert tightly compactly
+        // 1. Upsert tightly compactly, decoupling performance load from sweep logic
         const { rows } = await pool.query(`
             INSERT INTO rate_limits (ip_address, attempts, reset_at)
             VALUES ($1, 1, NOW() + INTERVAL '30 minutes')
             ON CONFLICT (ip_address) 
-            DO UPDATE SET attempts = rate_limits.attempts + 1
+            DO UPDATE SET 
+                attempts = CASE WHEN rate_limits.reset_at < NOW() THEN 1 ELSE rate_limits.attempts + 1 END,
+                reset_at = CASE WHEN rate_limits.reset_at < NOW() THEN NOW() + INTERVAL '30 minutes' ELSE rate_limits.reset_at END
             RETURNING attempts
         `, [ip]);
 
@@ -34,6 +34,13 @@ export async function POST(req: NextRequest) {
         if (e.code === '23505') {
             return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'An application with this email or phone has already been submitted.' } }, { status: 409 });
         }
-        return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: e.message } }, { status: 400 });
+        
+        // Zod validation errors
+        if (e.name === 'ZodError') {
+            return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Validation failed. Please ensure all required fields are correctly formatted.' } }, { status: 400 });
+        }
+        
+        console.error('[/api/public/apply] Route Error:', e.message || e);
+        return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Internal system error processing application.' } }, { status: 500 });
     }
 }

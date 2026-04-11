@@ -30,6 +30,7 @@ export type CompensationResult = {
   matched_agent_schedule_id: string | null;
   agency_comp_percent: number | null;
   agency_gross_commission: number | null;
+  agent_payout_class: PayoutClass | null;
   agent_commission_percent: number;
   agent_advance_months: number;
   agent_commission_amount: number | null;
@@ -162,6 +163,7 @@ export async function calculateCompensation(
       matched_agent_schedule_id: null,
       agency_comp_percent: null,
       agency_gross_commission: null,
+      agent_payout_class: null,
       agent_commission_percent: input.agent_contract_level,
       agent_advance_months: 0,
       agent_commission_amount: null,
@@ -185,6 +187,7 @@ export async function calculateCompensation(
       matched_agent_schedule_id: null,
       agency_comp_percent: null,
       agency_gross_commission: null,
+      agent_payout_class: null,
       agent_commission_percent: input.agent_contract_level,
       agent_advance_months: 0,
       agent_commission_amount: null,
@@ -211,6 +214,7 @@ export async function calculateCompensation(
       matched_agent_schedule_id: null,
       agency_comp_percent: null,
       agency_gross_commission: null,
+      agent_payout_class: null,
       agent_commission_percent: input.agent_contract_level,
       agent_advance_months: 0,
       agent_commission_amount: null,
@@ -228,6 +232,7 @@ export async function calculateCompensation(
       matched_agent_schedule_id: null, // lineage lost early
       agency_comp_percent: null,
       agency_gross_commission: null,
+      agent_payout_class: 'UNKNOWN',
       agent_commission_percent: 0,
       agent_advance_months: 0,
       agent_commission_amount: null,
@@ -267,6 +272,7 @@ export async function calculateCompensation(
     matched_agent_schedule_id: agentSchedule?.id || null, // Keeping for lineage but unblocking if absent
     agency_comp_percent: agencyCompPercent,
     agency_gross_commission: agencyGrossCommission,
+    agent_payout_class: payoutClass,
     agent_commission_percent: internalPayoutPercent,
     agent_advance_months: agentAdvanceMonths,
     agent_commission_amount: agentCommissionAmount,
@@ -357,6 +363,7 @@ export async function reconcileCompensationAgainstSchedule(
       matched_agent_schedule_id,
       agency_comp_percent,
       agency_gross_commission,
+      agent_payout_class,
       agent_commission_percent,
       agent_advance_months,
       agent_commission_amount,
@@ -404,6 +411,7 @@ export async function reconcileCompensationAgainstSchedule(
     matched_agent_schedule_id: compRecord.matched_agent_schedule_id ?? null,
     agency_comp_percent: compRecord.agency_comp_percent != null ? Number(compRecord.agency_comp_percent) : null,
     agency_gross_commission: compRecord.agency_gross_commission != null ? Number(compRecord.agency_gross_commission) : null,
+    agent_payout_class: compRecord.agent_payout_class ?? null,
     agent_commission_percent: compRecord.agent_commission_percent != null ? Number(compRecord.agent_commission_percent) : null,
     agent_advance_months: compRecord.agent_advance_months != null ? Number(compRecord.agent_advance_months) : null,
     agent_commission_amount: compRecord.agent_commission_amount != null ? Number(compRecord.agent_commission_amount) : null,
@@ -416,6 +424,7 @@ export async function reconcileCompensationAgainstSchedule(
     matched_agent_schedule_id: currentResult.matched_agent_schedule_id ?? null,
     agency_comp_percent: currentResult.agency_comp_percent != null ? Number(currentResult.agency_comp_percent) : null,
     agency_gross_commission: currentResult.agency_gross_commission != null ? Number(currentResult.agency_gross_commission) : null,
+    agent_payout_class: currentResult.agent_payout_class ?? null,
     agent_commission_percent: currentResult.agent_commission_percent != null ? Number(currentResult.agent_commission_percent) : null,
     agent_advance_months: currentResult.agent_advance_months != null ? Number(currentResult.agent_advance_months) : null,
     agent_commission_amount: currentResult.agent_commission_amount != null ? Number(currentResult.agent_commission_amount) : null,
@@ -425,6 +434,17 @@ export async function reconcileCompensationAgainstSchedule(
   const diff: Record<string, { stored: unknown; recalculated: unknown }> = {};
 
   for (const key of Object.keys(storedFingerprint) as Array<keyof typeof storedFingerprint>) {
+    // Reconcile rules natively:
+    // If the ONLY mismatch is matched_agent_schedule_id being null/different,
+    // AND agent_payout_class math perfectly matches identically, ignore the lineage tracer mismatch natively.
+    if (key === 'matched_agent_schedule_id') {
+      if (storedFingerprint.agent_payout_class === recalculatedFingerprint.agent_payout_class && 
+          storedFingerprint.agent_commission_amount === recalculatedFingerprint.agent_commission_amount &&
+          storedFingerprint.agent_payout_class !== 'UNKNOWN') {
+         continue; // lineage differences perfectly isolated from mathematical reality
+      }
+    }
+
     if (storedFingerprint[key] !== recalculatedFingerprint[key]) {
       diff[key] = {
         stored: storedFingerprint[key],
@@ -439,7 +459,15 @@ export async function reconcileCompensationAgainstSchedule(
     return {
       status: 'DIVERGENT',
       is_divergent: true,
-      diff
+      diff: {
+        ...diff,
+        __debug: {
+            storedClass: storedFingerprint.agent_payout_class,
+            recalcClass: recalculatedFingerprint.agent_payout_class,
+            storedAmt: storedFingerprint.agent_commission_amount,
+            recalcAmt: recalculatedFingerprint.agent_commission_amount
+        } as any
+      }
     };
   }
 

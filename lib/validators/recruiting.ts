@@ -9,7 +9,7 @@ export const publicRecruitingApplicationSchema = z.object({
     first_name: z.string().trim().min(1, 'First name is required'),
     last_name: z.string().trim().min(1, 'Last name is required'),
     email: z.string().trim().toLowerCase().email('Invalid email address'),
-    phone: z.string().transform(v => v.replace(/\D/g, '')).refine(v => v.length >= 10, { message: 'Valid 10-digit phone required' }),
+    phone: z.string().transform(v => v.replace(/\D/g, '')).refine(v => v.length === 10 || (v.length === 11 && v.startsWith('1')), { message: 'Valid 10-digit US phone required' }),
     city: z.string().trim().transform(v => v === '' ? undefined : v).optional(),
     state: z.string().trim().transform(v => v === '' ? undefined : v).optional(),
     licensed_states: z.string().trim().transform(v => v === '' ? undefined : v).optional(),

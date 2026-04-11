@@ -6,7 +6,13 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
     const secret = process.env.CRON_SECRET || process.env.ADMIN_TOKEN;
     const url = new URL(request.url);
-    const token = url.searchParams.get('token');
+    
+    // Prioritize Authorization Header to prevent URL secret exposure in logs
+    const authHeader = request.headers.get('authorization');
+    const headerToken = authHeader?.replace('Bearer ', '');
+    const queryToken = url.searchParams.get('token');
+    
+    const token = headerToken || queryToken;
 
     if (secret && token !== secret) {
         return new NextResponse('Unauthorized', { status: 401 });

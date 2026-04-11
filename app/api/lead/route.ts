@@ -37,13 +37,12 @@ const leadSchema = z.object({
 // Route Handler
 // ---------------------------------------------------------------------------
 export async function POST(req: NextRequest) {
-    console.log("Lead submission received");
     try {
         const rawBody = await req.json();
         
         // Anti-bot Honeypot pattern
         if (rawBody.website) {
-            console.log("Bot detected by honeypot in Lead API. Dropping silently.");
+            console.warn("[lead] Bot detected by honeypot. Dropping silently.");
             return NextResponse.json({ ok: true, forwarded: false });
         }
 
@@ -78,8 +77,8 @@ export async function POST(req: NextRequest) {
                 newLead = existing.rows[0];
             } else {
                 const userAgent = req.headers.get('user-agent') || null;
-                let ip = req.headers.get('x-forwarded-for') || null;
-                if (ip && ip.includes(',')) ip = ip.split(',')[0].trim();
+                const rawIp = req.headers.get('x-forwarded-for');
+                const ip = rawIp ? rawIp.split(',')[0].trim() : null;
 
                 const insertResult = await pool.query(`
                     INSERT INTO leads (
@@ -93,29 +92,25 @@ export async function POST(req: NextRequest) {
                     RETURNING id, first_name, last_name, email, phone, state, savings_range, appointment_time, status, attempt_count
                 `, [lead.first_name, lead.last_name, lead.email, lead.phone, lead.state, lead.primary_interest || null, lead.appointment_time || null, lead.source, userAgent, ip, idempotencyKey]);
                 newLead = insertResult.rows[0];
-                console.log("Lead stored successfully in database");
             }
-        } catch (dbError) {
-            console.error("Database insert failed:", dbError);
-            // We fail open so the user UX isn't blocked on DB failure.
+        } catch (dbError: any) {
+            console.error("[/api/lead] DB Insert Failure:", dbError.message || dbError);
+            // No longer failing open. Return 500 cleanly without leaking raw message to user
+            return NextResponse.json({ ok: false, error: 'Internal system error processing submission' }, { status: 500 });
         }
 
         if (isDuplicate) {
             return NextResponse.json({ ok: true, leadId: newLead.id, forwarded: false, duplicate: true });
         }
 
-        // ---------------------------------------------------------------------------
-        // DO NOT block UX -> return 200 OK
-        // ---------------------------------------------------------------------------
         return NextResponse.json({
             ok: true,
             leadId: newLead?.id,
             forwarded: false,
         });
 
-    } catch (error) {
-        console.error('[/api/lead] Route Error:', error);
-        // Step 4: Add safe response handling - avoid unhandled rejections, always return ok
-        return NextResponse.json({ ok: true });
+    } catch (error: any) {
+        console.error('[/api/lead] Route Error:', error.message || error);
+        return NextResponse.json({ ok: false, error: 'Internal system error' }, { status: 500 });
     }
 }

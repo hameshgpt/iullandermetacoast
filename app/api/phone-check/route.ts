@@ -85,9 +85,10 @@ export async function POST(req: NextRequest): Promise<NextResponse<PhoneCheckRes
 
     // ---------------------------------------------------------------------------
     // If no API key configured → fail open (allow) so dev/test works
+    // Note: This route is ADVISORY. It fails open to prevent blocking real users on API outages.
     // ---------------------------------------------------------------------------
     if (!apiKey) {
-        console.warn('[phone-check] ABSTRACT_PHONE_API_KEY not set — skipping validation, allowing submission.');
+        console.warn('[telemetry][phone-check] fail_open_event_fired (missing_key)');
         return NextResponse.json({
             ok: true,
             blocked: false,
@@ -116,7 +117,7 @@ export async function POST(req: NextRequest): Promise<NextResponse<PhoneCheckRes
 
         // Quota / rate-limit → fail open so legitimate users aren't blocked
         if (res.status === 429 || res.status === 402) {
-            console.warn(`[phone-check] Abstract API returned ${res.status} — failing open.`);
+            console.warn(`[telemetry][phone-check] fail_open_event_fired (quota_exceeded)`);
             return NextResponse.json({
                 ok: true,
                 blocked: false,
@@ -132,7 +133,7 @@ export async function POST(req: NextRequest): Promise<NextResponse<PhoneCheckRes
         }
 
         if (!res.ok) {
-            console.error(`[phone-check] Abstract API non-OK: ${res.status}`);
+            console.warn(`[telemetry][phone-check] fail_open_event_fired (http_${res.status})`);
             // Fail open on unexpected upstream errors
             return NextResponse.json({
                 ok: true,
@@ -150,7 +151,7 @@ export async function POST(req: NextRequest): Promise<NextResponse<PhoneCheckRes
 
         abstract = (await res.json()) as AbstractPhoneResponse;
     } catch (err) {
-        console.error('[phone-check] Fetch error:', err);
+        console.warn('[telemetry][phone-check] fail_open_event_fired (network_error)');
         // Network error → fail open
         return NextResponse.json({
             ok: true,

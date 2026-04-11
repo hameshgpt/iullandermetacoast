@@ -32,12 +32,14 @@ export type CommissionDto = {
   agency_comp_percent?: number | string | null;
   // matched_agency_schedule_id = lineage pointer for agency-top schedule row
   matched_agency_schedule_id?: string | null;
-  // matched_agent_schedule_id = lineage pointer only; not the direct payout driver
+  // matched_agent_schedule_id = optional lineage pointer only; may be null when agent payout is fully determined by internal payout-class logic
   matched_agent_schedule_id?: string | null;
   // agency_gross_commission = annual premium × top agency comp percent
   agency_gross_commission?: number | string | null;
   
-  // agent_commission_percent = internal payout percent (35 / 25 / 20), not schedule contract tier percent
+  // agent_payout_class = authoritative classification for agent-side payout logic (STANDARD, GRADED, GI, UNKNOWN)
+  agent_payout_class?: string | null;
+  // agent_commission_percent = internal payout percent derived from payout class
   agent_commission_percent?: number | string | null;
   // agent_advance_months = fixed 9-month payout factor for internal agent compensation logic
   agent_advance_months?: number | null;

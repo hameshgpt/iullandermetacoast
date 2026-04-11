@@ -116,7 +116,7 @@ export async function createPolicyService(user: AppUser, payload: CreatePolicyIn
         const compEventKey = compResult.comp_status === 'NEEDS_REVIEW' ? 'COMPENSATION_NEEDS_REVIEW' : 'COMMISSION_CALCULATED';
         await writeAuditLog(client, user.id, compEventKey, 'COMMISSION', commission.id, null, {
             comp_status: compResult.comp_status,
-            matched_schedule_id: compResult.matched_schedule_id,
+            matched_agent_schedule_id: compResult.matched_agent_schedule_id,
             agency_comp_percent: compResult.agency_comp_percent,
             agency_gross_commission: compResult.agency_gross_commission,
             agent_commission_amount: compResult.agent_commission_amount,

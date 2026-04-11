@@ -5,16 +5,34 @@ export const COMMISSION_INTERNAL_PROJECTION = `
     id, policy_id, agent_id, estimated_annual_premium, estimated_commission,
     paid_commission, commission_status, carrier_statement_date, created_at,
     updated_at, agency_comp_percent, matched_agency_schedule_id, matched_agent_schedule_id, agency_gross_commission,
-    agent_commission_percent, agent_advance_months, agent_commission_amount,
+    agent_payout_class, agent_commission_percent, agent_advance_months, agent_commission_amount,
     agency_net_override_spread, calculated_at, calculation_version, comp_status
 `;
 
 export const COMMISSION_PUBLIC_PROJECTION = `
     id, policy_id, agent_id, estimated_annual_premium, estimated_commission,
     paid_commission, commission_status, carrier_statement_date, created_at,
-    updated_at, comp_status, agent_commission_amount, agent_commission_percent,
+    updated_at, comp_status, agent_payout_class, agent_commission_amount, agent_commission_percent,
     agent_advance_months
 `;
+
+// ═══════════════════════════════════════════════════════
+// INVARIANT VALIDATION
+// ═══════════════════════════════════════════════════════
+
+function validatePayoutClassInvariants(data: Partial<CompensationResult>) {
+    if (data.agent_payout_class === 'STANDARD') {
+        if (data.agent_commission_percent !== 35 || data.agent_advance_months !== 9) throw new Error("INVARIANT_VIOLATION: STANDARD must be 35% and 9 advance months.");
+    } else if (data.agent_payout_class === 'GRADED') {
+        if (data.agent_commission_percent !== 25 || data.agent_advance_months !== 9) throw new Error("INVARIANT_VIOLATION: GRADED must be 25% and 9 advance months.");
+    } else if (data.agent_payout_class === 'GI') {
+        if (data.agent_commission_percent !== 20 || data.agent_advance_months !== 9) throw new Error("INVARIANT_VIOLATION: GI must be 20% and 9 advance months.");
+    } else if (data.agent_payout_class === 'UNKNOWN') {
+        if (data.comp_status !== 'NEEDS_REVIEW' || data.agent_commission_percent !== 0 || data.agent_advance_months !== 0 || data.agent_commission_amount != null) {
+            throw new Error("INVARIANT_VIOLATION: UNKNOWN must be NEEDS_REVIEW with zeroed mathematical fields.");
+        }
+    }
+}
 
 // ═══════════════════════════════════════════════════════
 // INSERT — Fully hydrated commission from engine output
@@ -32,9 +50,9 @@ export async function insertHydratedCommission(
         `INSERT INTO policy_commissions 
          (policy_id, agent_id, estimated_annual_premium, commission_status, comp_status,
           matched_agency_schedule_id, matched_agent_schedule_id, agency_comp_percent, agency_gross_commission,
-          agent_commission_percent, agent_advance_months, agent_commission_amount,
+          agent_payout_class, agent_commission_percent, agent_advance_months, agent_commission_amount,
           agency_net_override_spread, calculated_at, calculation_version)
-         VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, $9, $10, $11, $12, NOW(), 1)
+         VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, NOW(), 1)
          RETURNING ${COMMISSION_INTERNAL_PROJECTION};`,
         [
             data.policy_id,
@@ -45,6 +63,7 @@ export async function insertHydratedCommission(
             data.matched_agent_schedule_id,
             data.agency_comp_percent,
             data.agency_gross_commission,
+            data.agent_payout_class,
             data.agent_commission_percent,
             data.agent_advance_months,
             data.agent_commission_amount,
@@ -73,10 +92,11 @@ export async function updateCommissionCompensation(
             matched_agent_schedule_id = $5,
             agency_comp_percent = $6,
             agency_gross_commission = $7,
-            agent_commission_percent = $8,
-            agent_advance_months = $9,
-            agent_commission_amount = $10,
-            agency_net_override_spread = $11,
+            agent_payout_class = $8,
+            agent_commission_percent = $9,
+            agent_advance_months = $10,
+            agent_commission_amount = $11,
+            agency_net_override_spread = $12,
             calculated_at = NOW(),
             calculation_version = COALESCE(calculation_version, 0) + 1,
             updated_at = NOW()
@@ -90,6 +110,7 @@ export async function updateCommissionCompensation(
             data.matched_agent_schedule_id,
             data.agency_comp_percent,
             data.agency_gross_commission,
+            data.agent_payout_class,
             data.agent_commission_percent,
             data.agent_advance_months,
             data.agent_commission_amount,
