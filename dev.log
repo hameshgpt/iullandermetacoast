@@ -2459,3 +2459,457 @@ Require stack:
   page: '/api/achievements/live'
 }
  GET /api/achievements/live 500 in 95ms
+ ✓ Compiled /api/me in 193ms (1291 modules)
+ ⨯ Error: Cannot find module './8948.js'
+Require stack:
+- /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js
+- /Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js
+    at Function.<anonymous> (node:internal/modules/cjs/loader:1225:15)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:55:36
+    at Function._load (node:internal/modules/cjs/loader:1055:27)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at __webpack_require__.f.require (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:272:28)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:185:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:184:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:236:22)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:1:4644
+    at Object.<anonymous> (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:1:4702)
+    at Module._compile (node:internal/modules/cjs/loader:1554:14)
+    at Object..js (node:internal/modules/cjs/loader:1706:10)
+    at Module.load (node:internal/modules/cjs/loader:1289:32)
+    at Function._load (node:internal/modules/cjs/loader:1108:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at requirePage (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js:109:84)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:84
+    at async loadComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:26)
+    at async DevServer.findPageComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:714:36)
+    at async DevServer.findPageComponents (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:577:20)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1910:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:178:21)
+    at async handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:355:24)
+    at async requestHandlerImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:379:13)
+    at async Server.requestListener (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js',
+    '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js'
+  ],
+  page: '/api/me'
+}
+ GET /api/me 500 in 226ms
+ ✓ Compiled /api/clients in 252ms (1293 modules)
+ ✓ Compiled (1315 modules)
+ ⨯ Error: Cannot find module './8948.js'
+Require stack:
+- /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js
+- /Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js
+    at Function.<anonymous> (node:internal/modules/cjs/loader:1225:15)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:55:36
+    at Function._load (node:internal/modules/cjs/loader:1055:27)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at __webpack_require__.f.require (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:272:28)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:185:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:184:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:236:22)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js:7:3126
+    at Object.<anonymous> (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js:7:3184)
+    at Module._compile (node:internal/modules/cjs/loader:1554:14)
+    at Object..js (node:internal/modules/cjs/loader:1706:10)
+    at Module.load (node:internal/modules/cjs/loader:1289:32)
+    at Function._load (node:internal/modules/cjs/loader:1108:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at requirePage (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js:109:84)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:84
+    at async loadComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:26)
+    at async DevServer.findPageComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:714:36)
+    at async DevServer.findPageComponents (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:577:20)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1910:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:178:21)
+    at async handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:355:24)
+    at async requestHandlerImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:379:13)
+    at async Server.requestListener (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js',
+    '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js'
+  ],
+  page: '/api/notifications'
+}
+ ⨯ Error: Cannot find module './8948.js'
+Require stack:
+- /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js
+- /Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js
+    at Function.<anonymous> (node:internal/modules/cjs/loader:1225:15)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:55:36
+    at Function._load (node:internal/modules/cjs/loader:1055:27)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at __webpack_require__.f.require (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:272:28)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:185:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:184:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:236:22)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js:7:3126
+    at Object.<anonymous> (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js:7:3184)
+    at Module._compile (node:internal/modules/cjs/loader:1554:14)
+    at Object..js (node:internal/modules/cjs/loader:1706:10)
+    at Module.load (node:internal/modules/cjs/loader:1289:32)
+    at Function._load (node:internal/modules/cjs/loader:1108:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at requirePage (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js:109:84)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:84
+    at async loadComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:26)
+    at async DevServer.findPageComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:714:36)
+    at async DevServer.findPageComponents (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:577:20)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1910:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:178:21)
+    at async handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:355:24)
+    at async requestHandlerImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:379:13)
+    at async Server.requestListener (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js',
+    '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js'
+  ],
+  page: '/api/notifications'
+}
+ ⨯ Error: Cannot find module './8948.js'
+Require stack:
+- /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js
+- /Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js
+    at Function.<anonymous> (node:internal/modules/cjs/loader:1225:15)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:55:36
+    at Function._load (node:internal/modules/cjs/loader:1055:27)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at __webpack_require__.f.require (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:272:28)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:185:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:184:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:236:22)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:1:4644
+    at Object.<anonymous> (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:1:4702)
+    at Module._compile (node:internal/modules/cjs/loader:1554:14)
+    at Object..js (node:internal/modules/cjs/loader:1706:10)
+    at Module.load (node:internal/modules/cjs/loader:1289:32)
+    at Function._load (node:internal/modules/cjs/loader:1108:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at requirePage (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js:109:84)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:84
+    at async loadComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:26)
+    at async DevServer.findPageComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:714:36)
+    at async DevServer.findPageComponents (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:577:20)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1910:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:178:21)
+    at async handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:355:24)
+    at async requestHandlerImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:379:13)
+    at async Server.requestListener (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js',
+    '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js'
+  ],
+  page: '/api/me'
+}
+ GET /api/notifications 500 in 688ms
+ GET /api/notifications 500 in 682ms
+ GET /api/me 500 in 683ms
+ ⨯ Error: Cannot find module './8948.js'
+Require stack:
+- /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js
+- /Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js
+    at Function.<anonymous> (node:internal/modules/cjs/loader:1225:15)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:55:36
+    at Function._load (node:internal/modules/cjs/loader:1055:27)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at __webpack_require__.f.require (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:272:28)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:185:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:184:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:236:22)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js:7:3126
+    at Object.<anonymous> (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js:7:3184)
+    at Module._compile (node:internal/modules/cjs/loader:1554:14)
+    at Object..js (node:internal/modules/cjs/loader:1706:10)
+    at Module.load (node:internal/modules/cjs/loader:1289:32)
+    at Function._load (node:internal/modules/cjs/loader:1108:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at requirePage (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js:109:84)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:84
+    at async loadComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:26)
+    at async DevServer.findPageComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:714:36)
+    at async DevServer.findPageComponents (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:577:20)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1910:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:178:21)
+    at async handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:355:24)
+    at async requestHandlerImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:379:13)
+    at async Server.requestListener (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js',
+    '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/notifications/route.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js'
+  ],
+  page: '/api/notifications'
+}
+ ✓ Compiled /api/lead-sources in 312ms (2499 modules)
+ GET /api/notifications 500 in 335ms
+ ⨯ Error: Cannot find module './8948.js'
+Require stack:
+- /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js
+- /Users/alexsiegel/mcfcompanysite/.next/server/pages/_document.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js
+- /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js
+    at Function.<anonymous> (node:internal/modules/cjs/loader:1225:15)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:55:36
+    at Function._load (node:internal/modules/cjs/loader:1055:27)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at __webpack_require__.f.require (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:272:28)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:185:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:184:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:236:22)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:1:4644
+    at Object.<anonymous> (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:1:4702)
+    at Module._compile (node:internal/modules/cjs/loader:1554:14)
+    at Object..js (node:internal/modules/cjs/loader:1706:10)
+    at Module.load (node:internal/modules/cjs/loader:1289:32)
+    at Function._load (node:internal/modules/cjs/loader:1108:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at requirePage (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js:109:84)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:84
+    at async loadComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:26)
+    at async DevServer.findPageComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:714:36)
+    at async DevServer.findPageComponents (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:577:20)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1910:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:178:21)
+    at async handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:355:24)
+    at async requestHandlerImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:379:13)
+    at async Server.requestListener (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js',
+    '/Users/alexsiegel/mcfcompanysite/.next/server/pages/_document.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-middleware.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/hot-reloader-webpack.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js',
+    '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js'
+  ],
+  page: '/api/me'
+}
+ GET /api/me 500 in 41ms
+ GET /api/public/carriers 200 in 878ms
+ GET /api/lead-sources 200 in 1092ms
+ GET /api/achievements/live 200 in 803ms
+ ✓ Compiled /_not-found in 204ms (2502 modules)
+ GET /api/commissions?page=1&pageSize=50 200 in 2070ms
+ GET /_next/static/chunks/app/auth/page.js 404 in 260ms
+ GET /_next/static/chunks/app/auth/page.js 404 in 13ms
+ GET /_next/static/chunks/app/auth/page.js 404 in 8ms
+ GET /auth 200 in 28ms
+ GET /api/clients?page=1&pageSize=50 200 in 2205ms
+ GET /auth 200 in 19ms
+ GET /api/dashboards?dateRange=mtd 200 in 2229ms
+ GET /auth 200 in 22ms
+ GET /_next/static/css/app/layout.css?v=1776033179050 404 in 12ms
+ GET /_next/static/css/app/layout.css?v=1776033179026 404 in 13ms
+ GET /_next/static/css/app/layout.css?v=1776033179066 404 in 22ms
+ GET /_next/static/chunks/main-app.js?v=1776033179050 404 in 27ms
+ GET /_next/static/chunks/main-app.js?v=1776033179026 404 in 26ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 23ms
+ GET /_next/static/chunks/app/auth/page.js 404 in 28ms
+ GET /_next/static/css/app/layout.css?v=1776033179066 404 in 15ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 26ms
+ GET /_next/static/chunks/main-app.js?v=1776033179066 404 in 19ms
+ GET /_next/static/chunks/app/auth/page.js 404 in 19ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 13ms
+ GET /_next/static/chunks/app/auth/page.js 404 in 10ms
+ GET /favicon.ico 500 in 4ms
+ GET /favicon.ico 500 in 2ms
+ GET /favicon.ico 500 in 2ms
+ ✓ Compiled in 357ms (1193 modules)

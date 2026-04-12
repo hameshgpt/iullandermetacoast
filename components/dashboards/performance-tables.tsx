@@ -144,7 +144,7 @@ export function AgentPerformanceTable() {
                     <ErrorState 
                         title="Live Sync Paused"
                         message={errorMsg}
-                        onRetry={() => { setErrorMsg(null); fetchLiveRankings(); }}
+                        retry={() => { setErrorMsg(null); fetchLiveRankings(); }}
                     />
                 </div>
             )}
@@ -250,7 +250,7 @@ export function LeadSourceTable() {
     );
 
     const pd = data || {};
-    const sources = pd.lead_sources || [];
+    const sources = (pd as any).lead_sources || [];
 
     return (
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mt-6">
@@ -307,7 +307,7 @@ export function RecruiterPerformanceTable() {
     );
 
     const pd = data || {};
-    const recruiters = pd.recruiter_performances || [];
+    const recruiters = (pd as any).recruiter_performances || [];
 
     return (
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mt-6">
@@ -364,7 +364,7 @@ export function PersonalPerformancePace() {
     if (isError) return null;
 
     const pd = data || {};
-    const me = pd.agent_performances?.[0]; // If AGENT, returning array of 1
+    const me = (pd as any).agent_performances?.[0]; // If AGENT, returning array of 1
 
     if (!me) return (
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8">
