@@ -46,7 +46,7 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
                     description="Gross MTD"
                 />
                 <StatCard 
-                    title="Team Calculated Commission" 
+                    title="Team Estimated Commission" 
                     value={`$${(kpis.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                     icon={<FileSignature />} 
                     accentColor="secondary"

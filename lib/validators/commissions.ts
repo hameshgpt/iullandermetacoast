@@ -50,6 +50,9 @@ export type CommissionDto = {
   calculated_at?: string | null;
   calculation_version?: number | null;
   
+  // joined from policies table dynamically for UI views
+  policy_status?: string | null;
+
   created_at: string;
   updated_at: string;
 };

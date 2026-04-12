@@ -27,6 +27,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 201 });
 
     } catch (e: any) {
+         console.error('API DEALS 500 ERROR:', e);
          let errorCode = e.code || AppErrorCodes.INTERNAL_ERROR;
          let status = e.status || 500;
          let message = 'Something went wrong while saving the deal. Please try again.';

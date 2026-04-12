@@ -63,17 +63,36 @@ export default function CommissionsListPage() {
         ) : (
             <Badge variant={
                 r.commission_status === 'PAID' ? 'active' :
-                r.commission_status === 'REJECTED' || r.commission_status === 'CHARGEBACK' ? 'issue' :
-                'info'
+                r.commission_status === 'POST_DATED' || r.commission_status === 'PENDING' ? 'pending' :
+                r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED' ? 'issue' :
+                r.commission_status === 'NEEDS_REVIEW' ? 'review' :
+                'neutral'
             }>
-                {r.commission_status}
+                {r.commission_status.replace('_', ' ')}
             </Badge>
         )},
         { header: 'Policy Ref', cell: (r) => <span className="font-mono text-xs uppercase text-slate-600 tracking-wider font-semibold">{r.policy_id.split('-')[0]}</span> },
+        { header: 'Policy Status', cell: (r) => (
+            r.policy_status ? (
+                <Badge variant={
+                    r.policy_status === 'IN_FORCE' ? 'active' : 
+                    r.policy_status === 'CANCELLED' || r.policy_status === 'DECLINED' ? 'issue' : 
+                    'neutral'
+                }>
+                    {r.policy_status.replace('_', ' ')}
+                </Badge>
+            ) : <span className="text-slate-300 font-medium">—</span>
+        )},
         { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-brand-navy font-bold hover:underline">{r.agent_id.split('-')[0]}</Link> },
-        { header: 'Amount', cell: (r) => <span className={`font-mono text-base font-bold ${r.commission_status === 'REJECTED' ? 'text-red-700' : 'text-slate-900'}`}>${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'Payout Class', cell: (r) => (
+            <Badge variant="neutral">{r.agent_payout_class || 'UNKNOWN'}</Badge>
+        )},
+        { header: 'Estimated Agent Commission', cell: (r) => <span className="font-mono text-slate-500 font-medium">${Number(r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'Paid Commission', cell: (r) => <span className={`font-mono font-bold ${r.commission_status === 'PAID' ? 'text-emerald-700' : 'text-slate-400'}`}>${Number(r.commission_status === 'PAID' ? (r.paid_commission || 0) : 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'Post-Dated', cell: (r) => r.commission_status === 'POST_DATED' ? <span className="font-mono font-bold text-amber-600">${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-300">—</span> },
+        { header: 'Chargeback', cell: (r) => (r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED') ? <span className="font-mono font-bold text-red-600">-${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-300">—</span> },
         { header: 'Statement Date', cell: (r) => <span className="text-slate-500 text-sm font-mono">{r.carrier_statement_date ? new Date(r.carrier_statement_date).toLocaleDateString() : '—'}</span> },
-        { header: 'Logged', cell: (r) => <span className="text-slate-400 text-xs font-mono">{new Date(r.created_at).toLocaleString()}</span> }
+        { header: 'Logged', cell: (r) => <span className="text-slate-400 text-xs font-mono whitespace-nowrap">{new Date(r.created_at).toLocaleDateString()}</span> }
     ];
 
     if (isError) return <ErrorState message={error.message} />;
@@ -118,8 +137,8 @@ export default function CommissionsListPage() {
     return (
         <div className="w-full">
             <EntityHeader 
-                title={user?.role === 'AGENT' ? 'My Earnings' : 'Verified Payouts'} 
-                subtitle={user?.role === 'AGENT' ? 'Strict performance yields and verified statement deposits.' : 'Earnings tracking and reconciliation.'}
+                title={user?.role === 'AGENT' ? 'My Commissions' : 'Commission Tracking'} 
+                subtitle={user?.role === 'AGENT' ? 'Track your estimated and paid performance.' : 'Organization commission tracking.'}
                 actions={
                     isOps && (
                         <button 
@@ -139,7 +158,7 @@ export default function CommissionsListPage() {
                     <div className="absolute top-0 right-0 p-4 opacity-[0.03] group-hover:opacity-10 transition-opacity">
                         <Activity className="w-24 h-24 text-emerald-600" />
                     </div>
-                    <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Pipeline Earned (MTD)</p>
+                    <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Expected Pipeline (MTD)</p>
                     <p className="text-5xl font-extrabold tracking-tighter text-emerald-600 z-10">${(dashboardResp?.data?.kpi_summary?.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                 </div>
                 
@@ -184,8 +203,8 @@ export default function CommissionsListPage() {
                 data={commissions}
                 columns={columns}
                 isLoading={isLoading}
-                emptyTitle="No earnings yet"
-                emptyDesc="Close your first deal to start tracking production"
+                emptyTitle={statusFilter === 'PAID' ? 'No Paid Commissions Yet' : statusFilter === 'CALCULATED' ? 'No Estimated Commissions Yet' : 'No Commissions Found'}
+                emptyDesc="Adjust filters or close deals to populate."
             />
 
             <PaginationFooter 

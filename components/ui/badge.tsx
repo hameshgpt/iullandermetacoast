@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { ShieldAlert, TriangleAlert, Target, TrendingDown, User, Clock, CheckCircle2, Circle } from 'lucide-react';
 
-export type BadgeVariant = 'active' | 'pending' | 'issue' | 'info' | 'neutral';
+export type BadgeVariant = 'active' | 'pending' | 'review' | 'issue' | 'info' | 'neutral';
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
     variant?: BadgeVariant;
@@ -48,7 +48,8 @@ export function Badge({ children, variant = 'neutral', statusType, statusValue, 
     // 2. Fallback to standard explicit Variants
     const variantStyles = {
         active: 'bg-emerald-50 text-emerald-700 border border-emerald-100',
-        pending: 'bg-amber-50 text-amber-700 border border-amber-100',
+        pending: 'bg-orange-50 text-orange-700 border border-orange-200',
+        review: 'bg-amber-100 text-amber-800 border border-amber-300 shadow-sm',
         issue: 'bg-rose-50 text-rose-700 border border-rose-100',
         info: 'bg-blue-50 text-blue-700 border border-blue-100',
         neutral: 'bg-slate-50 text-slate-700 border border-slate-200',

@@ -87,7 +87,13 @@ export function UnifiedDealForm() {
             if (!res.ok || !dataObj.ok) {
                 let msg = 'Something went wrong while saving the deal. Please try again.';
                 if (res.status === 400 || res.status === 403 || res.status === 409) {
-                    msg = dataObj.error?.message || msg;
+                    if (dataObj.error?.message) {
+                        msg = dataObj.error.message;
+                    } else if (typeof dataObj.error === 'string') {
+                        msg = dataObj.error;
+                    } else {
+                        msg = 'Please check the required fields and ensure data is formatted correctly.';
+                    }
                 }
                 throw new Error(msg);
             }

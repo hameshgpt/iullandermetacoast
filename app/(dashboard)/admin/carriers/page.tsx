@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
-import { Pencil } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Pencil, LayoutGrid } from 'lucide-react';
 
 type CarrierRow = {
     id: string;
@@ -178,96 +179,104 @@ export default function AdminCarriersPage() {
                 </div>
             )}
 
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden overflow-x-auto">
-                <table className="w-full text-sm text-left min-w-[1000px]">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-500 font-bold tracking-wider">
-                        <tr>
-                            <th className="px-4 py-2.5">Carrier</th>
-                            <th className="px-4 py-2.5">Status</th>
-                            <th className="px-4 py-2.5 text-center">Mappings</th>
-                            <th className="px-4 py-2.5 text-center">Schedules</th>
-                            <th className="px-4 py-2.5 text-center">Matrices</th>
-                            <th className="px-4 py-2.5 text-right">Baseline Defaults</th>
-                        </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                        {carriers.map(c => (
-                            <tr key={c.id} className="hover:bg-slate-50/50 transition-colors group">
-                                <td className="px-4 py-2 min-w-[200px]">
-                                    {editingId === c.id ? (
-                                        <div className="space-y-2">
-                                            <input value={editName} onChange={e => setEditName(e.target.value)} placeholder="Name" className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md p-1.5 text-sm w-full shadow-sm" />
-                                        </div>
-                                    ) : (
-                                        <div className="font-bold text-slate-900">{c.name}</div>
-                                    )}
-                                </td>
-                                <td className="px-4 py-2">
-                                    <Badge variant={c.is_active ? 'active' : 'issue'}>{c.is_active ? 'Active' : 'Hidden'}</Badge>
-                                </td>
-                                
-                                <td className="px-4 py-2 text-center">
-                                    <Link href={`/admin/compensation?activeTab=mappings&carrierId=${c.id}`} className={`font-mono font-bold text-sm hover:underline ${c.mapping_count && c.mapping_count > 0 ? 'text-brand-navy' : 'text-slate-400'}`}>
-                                        {c.mapping_count || 0}
-                                    </Link>
-                                </td>
-                                
-                                <td className="px-4 py-2 text-center">
-                                    <Link href={`/admin/compensation?activeTab=schedules&carrierId=${c.id}`} className={`font-mono font-bold text-sm hover:underline ${c.schedule_count && c.schedule_count > 0 ? 'text-brand-navy' : 'text-slate-400'}`}>
-                                        {c.schedule_count || 0}
-                                    </Link>
-                                </td>
-
-                                <td className="px-4 py-2 text-center">
-                                    <Link href={`/admin/compensation?carrierId=${c.id}`} className="inline-block px-3 py-1.5 bg-white border border-slate-200 hover:border-brand-navy hover:text-brand-navy text-slate-600 rounded text-[10px] font-bold shadow-sm transition-colors uppercase tracking-wider">
-                                        Manage
-                                    </Link>
-                                </td>
-
-                                <td className="px-4 py-2 text-right">
-                                    {editingId === c.id ? (
-                                        <div className="flex flex-col items-end gap-2 bg-slate-50 p-4 rounded-lg border border-slate-200 shadow-sm">
-                                            <div className="flex items-center gap-3">
-                                                <span className="text-[10px] uppercase font-bold text-slate-500 w-16 text-right">Agency:</span>
-                                                <input type="number" step="0.01" value={editAgencyRate} onChange={e => setEditAgencyRate(e.target.value)} className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md shadow-sm p-1.5 text-xs w-20 text-right" />
-                                            </div>
-                                            <div className="flex items-center gap-3">
-                                                <span className="text-[10px] uppercase font-bold text-slate-500 w-16 text-right">Agent:</span>
-                                                <input type="number" step="0.01" value={editDefAgentRate} onChange={e => setEditDefAgentRate(e.target.value)} className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md shadow-sm p-1.5 text-xs w-20 text-right" />
-                                            </div>
-                                            <div className="flex items-center gap-3">
-                                                <span className="text-[10px] uppercase font-bold text-slate-500 w-16 text-right">Advance:</span>
-                                                <input type="number" value={editAdvMonths} onChange={e => setEditAdvMonths(e.target.value)} className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md shadow-sm p-1.5 text-xs w-20 text-right" />
-                                            </div>
-                                            <div className="flex gap-2 mt-4 w-full justify-end border-t border-slate-200 pt-3">
-                                                <button onClick={() => setEditingId(null)} className="text-xs font-bold px-4 py-1.5 rounded-md text-slate-600 border border-slate-300 hover:bg-white shadow-sm transition-colors">Cancel</button>
-                                                <button onClick={() => handleEdit(c.id)} className="text-xs font-bold px-4 py-1.5 rounded-md text-white bg-brand-navy hover:bg-brand-slate shadow-sm transition-colors">Save</button>
-                                            </div>
-                                        </div>
-                                    ) : (
-                                        <div className="space-y-1 group/defaults w-full flex flex-col items-end">
-                                            <div className="text-xs font-mono font-semibold text-brand-navy">Agency: <span className="text-slate-900">{c.agency_commission_rate || 0}%</span></div>
-                                            <div className="text-xs font-mono font-semibold text-brand-navy">Agent: <span className="text-slate-900">{c.default_agent_commission_rate || 0}%</span></div>
-                                            <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{c.advanceable_months || 0}M ADV</div>
-                                            <div className="pt-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-3">
-                                                <button onClick={() => toggleStatus(c.id, c.is_active)} className="text-[10px] font-bold text-slate-400 hover:text-slate-600 transition-colors uppercase tracking-widest">{c.is_active ? 'Hide' : 'Restore'}</button>
-                                                <button onClick={() => startEditing(c)} className="text-[10px] font-bold text-brand-navy hover:text-brand-slate transition-colors uppercase tracking-widest flex items-center gap-1 group/edit"><Pencil className="w-3 h-3 text-slate-400 group-hover/edit:text-brand-navy" />Edit Defaults</button>
-                                            </div>
-                                        </div>
-                                    )}
-                                </td>
-                            </tr>
-                        ))}
-                        {carriers.length === 0 && (
+            {carriers.length === 0 ? (
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-12">
+                    <EmptyState 
+                        title="Carrier Configurations Empty" 
+                        description="No institutional carriers configured. Establish product baselines and commission matrices." 
+                        icon={<LayoutGrid className="w-6 h-6 text-slate-400" />}
+                        action={
+                            <button className="bg-brand-navy text-white px-5 py-2 rounded-md font-bold text-sm shadow-sm hover:bg-brand-slate transition-colors" onClick={() => setShowCreate(true)}>
+                                Add New Carrier
+                            </button>
+                        }
+                    />
+                </div>
+            ) : (
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden overflow-x-auto">
+                    <table className="w-full text-sm text-left min-w-[1000px]">
+                        <thead className="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-500 font-bold tracking-wider">
                             <tr>
-                                <td colSpan={6} className="px-5 py-10 text-center text-slate-500">
-                                    No carriers configured. Click &quot;+ New Carrier&quot; to establish baseline economics.
-                                </td>
+                                <th className="px-4 py-2.5">Carrier</th>
+                                <th className="px-4 py-2.5">Status</th>
+                                <th className="px-4 py-2.5 text-center">Mappings</th>
+                                <th className="px-4 py-2.5 text-center">Schedules</th>
+                                <th className="px-4 py-2.5 text-center">Matrices</th>
+                                <th className="px-4 py-2.5 text-right">Baseline Defaults</th>
                             </tr>
-                        )}
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                            {carriers.map(c => (
+                                <tr key={c.id} className="hover:bg-slate-50/50 transition-colors group">
+                                    <td className="px-4 py-2 min-w-[200px]">
+                                        {editingId === c.id ? (
+                                            <div className="space-y-2">
+                                                <input value={editName} onChange={e => setEditName(e.target.value)} placeholder="Name" className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md p-1.5 text-sm w-full shadow-sm" />
+                                            </div>
+                                        ) : (
+                                            <div className="font-bold text-slate-900">{c.name}</div>
+                                        )}
+                                    </td>
+                                    <td className="px-4 py-2">
+                                        <Badge variant={c.is_active ? 'active' : 'issue'}>{c.is_active ? 'Active' : 'Hidden'}</Badge>
+                                    </td>
+                                    
+                                    <td className="px-4 py-2 text-center">
+                                        <Link href={`/admin/compensation?activeTab=mappings&carrierId=${c.id}`} className={`font-mono font-bold text-sm hover:underline ${c.mapping_count && c.mapping_count > 0 ? 'text-brand-navy' : 'text-slate-400'}`}>
+                                            {c.mapping_count || 0}
+                                        </Link>
+                                    </td>
+                                    
+                                    <td className="px-4 py-2 text-center">
+                                        <Link href={`/admin/compensation?activeTab=schedules&carrierId=${c.id}`} className={`font-mono font-bold text-sm hover:underline ${c.schedule_count && c.schedule_count > 0 ? 'text-brand-navy' : 'text-slate-400'}`}>
+                                            {c.schedule_count || 0}
+                                        </Link>
+                                    </td>
+
+                                    <td className="px-4 py-2 text-center">
+                                        <Link href={`/admin/compensation?carrierId=${c.id}`} className="inline-block px-3 py-1.5 bg-white border border-slate-200 hover:border-brand-navy hover:text-brand-navy text-slate-600 rounded text-[10px] font-bold shadow-sm transition-colors uppercase tracking-wider">
+                                            Manage
+                                        </Link>
+                                    </td>
+
+                                    <td className="px-4 py-2 text-right">
+                                        {editingId === c.id ? (
+                                            <div className="flex flex-col items-end gap-2 bg-slate-50 p-4 rounded-lg border border-slate-200 shadow-sm">
+                                                <div className="flex items-center gap-3">
+                                                    <span className="text-[10px] uppercase font-bold text-slate-500 w-16 text-right">Agency:</span>
+                                                    <input type="number" step="0.01" value={editAgencyRate} onChange={e => setEditAgencyRate(e.target.value)} className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md shadow-sm p-1.5 text-xs w-20 text-right" />
+                                                </div>
+                                                <div className="flex items-center gap-3">
+                                                    <span className="text-[10px] uppercase font-bold text-slate-500 w-16 text-right">Agent:</span>
+                                                    <input type="number" step="0.01" value={editDefAgentRate} onChange={e => setEditDefAgentRate(e.target.value)} className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md shadow-sm p-1.5 text-xs w-20 text-right" />
+                                                </div>
+                                                <div className="flex items-center gap-3">
+                                                    <span className="text-[10px] uppercase font-bold text-slate-500 w-16 text-right">Advance:</span>
+                                                    <input type="number" value={editAdvMonths} onChange={e => setEditAdvMonths(e.target.value)} className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md shadow-sm p-1.5 text-xs w-20 text-right" />
+                                                </div>
+                                                <div className="flex gap-2 mt-4 w-full justify-end border-t border-slate-200 pt-3">
+                                                    <button onClick={() => setEditingId(null)} className="text-xs font-bold px-4 py-1.5 rounded-md text-slate-600 border border-slate-300 hover:bg-white shadow-sm transition-colors">Cancel</button>
+                                                    <button onClick={() => handleEdit(c.id)} className="text-xs font-bold px-4 py-1.5 rounded-md text-white bg-brand-navy hover:bg-brand-slate shadow-sm transition-colors">Save</button>
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="space-y-1 group/defaults w-full flex flex-col items-end">
+                                                <div className="text-xs font-mono font-semibold text-brand-navy">Agency: <span className="text-slate-900">{c.agency_commission_rate || 0}%</span></div>
+                                                <div className="text-xs font-mono font-semibold text-brand-navy">Agent: <span className="text-slate-900">{c.default_agent_commission_rate || 0}%</span></div>
+                                                <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{c.advanceable_months || 0}M ADV</div>
+                                                <div className="pt-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-3">
+                                                    <button onClick={() => toggleStatus(c.id, c.is_active)} className="text-[10px] font-bold text-slate-400 hover:text-slate-600 transition-colors uppercase tracking-widest">{c.is_active ? 'Hide' : 'Restore'}</button>
+                                                    <button onClick={() => startEditing(c)} className="text-[10px] font-bold text-brand-navy hover:text-brand-slate transition-colors uppercase tracking-widest flex items-center gap-1 group/edit"><Pencil className="w-3 h-3 text-slate-400 group-hover/edit:text-brand-navy" />Edit Defaults</button>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
         </div>
     );
 }

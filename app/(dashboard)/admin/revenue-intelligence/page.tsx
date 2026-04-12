@@ -81,7 +81,7 @@ export default function RevenueIntelligencePage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div className="col-span-1 flex flex-col gap-2">
                         <StatCard 
-                            title="Total Agency Gross" 
+                            title="Expected Agency Gross" 
                             value={`$${(kpis.total_agency_gross_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                             icon={<Banknote />} 
                             accentColor="primary"
@@ -92,7 +92,7 @@ export default function RevenueIntelligencePage() {
                     </div>
                     <div className="col-span-1 flex flex-col gap-2">
                         <StatCard 
-                            title="Total Agent Comm" 
+                            title="Expected Agent Comm" 
                             value={`$${(kpis.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                             icon={<Users />} 
                             accentColor="secondary"
@@ -104,7 +104,7 @@ export default function RevenueIntelligencePage() {
                     </div>
                     <div className="col-span-1 flex flex-col gap-2">
                         <StatCard 
-                            title="Total Net Override" 
+                            title="Expected Net Override" 
                             value={`$${(kpis.total_net_override || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                             icon={<Target />} 
                             accentColor="success"

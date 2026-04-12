@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { EmptyState } from './empty-state';
-import { LoadingSpinner } from './loading-spinner';
 
 export interface ColumnDef<T> {
   header: React.ReactNode;
@@ -53,7 +52,11 @@ export function DataTable<T extends { id?: string | number }>({
   }
 
   if (!data?.length) {
-    return <EmptyState title={emptyTitle} description={emptyDesc} action={emptyAction} />;
+    return (
+      <div className="w-full border border-slate-200 rounded-md bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.02)] py-12 px-6">
+        <EmptyState title={emptyTitle} description={emptyDesc} action={emptyAction} />
+      </div>
+    );
   }
 
   return (
@@ -63,7 +66,7 @@ export function DataTable<T extends { id?: string | number }>({
           <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-medium uppercase tracking-wider text-xs">
             <tr>
               {columns.map((col, idx) => (
-                <th key={idx} className={`px-4 py-2.5 h-10 align-middle font-semibold ${col.className || ''}`}>
+                <th key={idx} className={`px-4 py-2.5 h-10 align-middle font-semibold whitespace-nowrap ${col.className || ''}`}>
                   {col.header}
                 </th>
               ))}
@@ -76,13 +79,24 @@ export function DataTable<T extends { id?: string | number }>({
                 <tr 
                   key={rowId} 
                   onClick={() => onRowClick && onRowClick(row)}
-                  className={`transition-colors hover:bg-slate-50 ${onRowClick ? 'cursor-pointer' : ''} ${rowClassName ? rowClassName(row) : ''}`}
+                  onKeyDown={(e) => {
+                    if (onRowClick && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
+                      onRowClick(row);
+                    }
+                  }}
+                  tabIndex={onRowClick ? 0 : undefined}
+                  className={`transition-colors hover:bg-slate-50 ${onRowClick ? 'cursor-pointer focus:outline-none focus:bg-slate-50 focus:ring-2 focus:ring-inset focus:ring-brand-navy' : ''} ${rowClassName ? rowClassName(row) : ''}`}
                 >
-                  {columns.map((col, cIdx) => (
-                    <td key={cIdx} className={`px-4 py-2 align-middle ${col.className || ''}`}>
-                      {col.cell ? col.cell(row) : (col.accessorKey ? String(row[col.accessorKey] || '') : '')}
-                    </td>
-                  ))}
+                  {columns.map((col, cIdx) => {
+                    const val = col.accessorKey ? row[col.accessorKey] : undefined;
+                    const displayVal = col.cell ? col.cell(row) : (val === null || val === undefined ? '' : String(val));
+                    return (
+                      <td key={cIdx} className={`px-4 py-2 align-middle ${col.className || ''}`}>
+                        {displayVal}
+                      </td>
+                    );
+                  })}
                 </tr>
               );
             })}

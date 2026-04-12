@@ -89,31 +89,31 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                         accentColor="secondary"
                     />
                     <StatCard 
-                        title="Calculated Agent Comm." 
+                        title="Estimated Agent Comm." 
                         value={`$${(kpis.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<Users />} 
                         accentColor="secondary"
                     />
                     <StatCard 
-                        title="Paid Agent Comm. (Settled)" 
+                        title="Paid Commission (Settled)" 
                         value={`$${(kpis.paid_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<ShieldCheck />} 
                         accentColor="neutral"
                     />
                     <StatCard 
-                        title="Calculated Agency Gross" 
+                        title="Estimated Agency Gross" 
                         value={`$${(kpis.total_agency_gross_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<Globe2 />} 
                         accentColor="primary"
                     />
                     <StatCard 
-                        title="Calculated Net Override" 
+                        title="Estimated Net Override" 
                         value={`$${(kpis.total_agency_override || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                         icon={<Banknote />} 
                         accentColor="success"
                     />
                     <StatCard 
-                        title="Calculated Profit Margin %" 
+                        title="Estimated Profit Margin %" 
                         value={`${kpis.profit_margin_pct?.toFixed(1) || '0.0'}%`} 
                         icon={<TrendingUp />} 
                         accentColor="success"

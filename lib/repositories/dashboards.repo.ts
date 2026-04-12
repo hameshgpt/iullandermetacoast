@@ -95,7 +95,7 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         FROM applications a
         JOIN policies p ON a.id = p.application_id
         JOIN policy_commissions pc ON p.id = pc.policy_id
-        WHERE 1=1 AND pc.comp_status = 'CALCULATED'
+        WHERE 1=1 AND pc.comp_status = 'CALCULATED' AND pc.commission_status != 'CHARGEBACK'
         ${agentFilter.replace('agent_id', 'a.agent_id')} 
         ${getDateFilter('a.submission_date')} 
         AND ${buildEligibleAgentClause('a')};
@@ -176,7 +176,7 @@ export async function fetchPremiumByAgent(client: PoolClient, filters: Dashboard
 
 export async function fetchTopProfitDrivers(client: PoolClient, filters: DashboardQueryFilters) {
      const paramArgs: any[] = [];
-     let clause = `WHERE 1=1 AND pc.comp_status = 'CALCULATED' AND ${buildEligibleAgentClause('a')} `;
+     let clause = `WHERE 1=1 AND pc.comp_status = 'CALCULATED' AND pc.commission_status != 'CHARGEBACK' AND ${buildEligibleAgentClause('a')} `;
      let pIdx = 1;
      if (filters.dateFrom) { clause += `AND a.submission_date >= $${pIdx++} `; paramArgs.push(filters.dateFrom); }
      if (filters.dateTo) { clause += `AND a.submission_date < $${pIdx++} `; paramArgs.push(filters.dateTo); }

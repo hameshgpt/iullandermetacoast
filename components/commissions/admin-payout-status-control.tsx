@@ -5,6 +5,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/query-keys';
 import { Clock } from 'lucide-react';
 import { format } from 'date-fns';
+import { Badge } from '@/components/ui/badge';
+import toast from 'react-hot-toast';
 
 interface AdminPayoutStatusControlProps {
     commissionId: string;
@@ -50,6 +52,18 @@ export function AdminPayoutStatusControl({ commissionId, currentStatus, currentP
             return;
         }
 
+        if (isPaid) {
+            const parsedAmt = parseFloat(paidAmt);
+            if (isNaN(parsedAmt) || parsedAmt <= 0) {
+                setErrorMsg('PAID transition requires a valid explicit positive paid_commission.');
+                return;
+            }
+            if (!dateVal || dateVal.trim() === '') {
+                setErrorMsg('PAID transition requires a valid explicit carrier_statement_date.');
+                return;
+            }
+        }
+
         const payload: any = { status: targetStatus, reason };
         if (isPaid) {
             payload.paid_commission = parseFloat(paidAmt) || 0;
@@ -60,6 +74,7 @@ export function AdminPayoutStatusControl({ commissionId, currentStatus, currentP
         if (success) {
             setModalConfig({ isOpen: false, targetStatus: '' });
             setReason('');
+            toast.success(`Commission successfully updated to ${targetStatus}`);
         }
     };
 
@@ -74,7 +89,8 @@ export function AdminPayoutStatusControl({ commissionId, currentStatus, currentP
             
             if (!res.ok) {
                 const errData = await res.json();
-                throw new Error(errData.error || 'Failed to update status');
+                console.error('API 500 ERROR RAW:', errData);
+                throw new Error(errData.message || errData.error || 'Failed to update status');
             }
 
             // Invalidate strictly bounds to natively trigger immediate dashboard and table recalcs inline.
@@ -82,7 +98,7 @@ export function AdminPayoutStatusControl({ commissionId, currentStatus, currentP
             queryClient.invalidateQueries({ queryKey: queryKeys.dashboards.base });
             return true;
         } catch (err: any) {
-            alert(`Override Failed: ${err.message}`);
+            toast.error(`Override Failed: ${err.message}`);
             return false;
         } finally {
             setIsUpdating(false);
@@ -209,12 +225,12 @@ export function AdminPayoutStatusControl({ commissionId, currentStatus, currentP
                             </button>
                             <button 
                                 onClick={commitModalChange}
-                                disabled={isUpdating}
-                                className={`px-4 py-2 font-bold text-white rounded-md transition-colors shadow-sm
+                                disabled={isUpdating || (isChargeback && !reason.trim()) || (isPaid && (isNaN(parseFloat(paidAmt)) || parseFloat(paidAmt) <= 0 || !dateVal.trim()))}
+                                className={`px-4 py-2 font-bold text-white rounded-md transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed
                                     ${isChargeback ? 'bg-rose-600 hover:bg-rose-700' : 'bg-brand-navy hover:bg-brand-slate'}
                                 `}
                             >
-                                {isUpdating ? 'Committing...' : 'Confirm Pipeline Transit'}
+                                {isUpdating ? 'Committing...' : 'Confirm Status Update'}
                             </button>
                         </div>
                     </div>
@@ -244,12 +260,13 @@ export function AdminPayoutStatusControl({ commissionId, currentStatus, currentP
                                             <p className="text-xs font-bold text-slate-500 mb-1">{format(new Date(node.timestamp), "MMM d, yyyy h:mm a")}</p>
                                             <div className="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
                                                 <div className="flex items-center gap-2 mb-2">
-                                                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold tracking-wider 
-                                                        ${node.new_status === 'CHARGEBACK' ? 'bg-rose-100 text-rose-700' : 
-                                                          node.new_status === 'PAID' ? 'bg-emerald-100 text-emerald-700' :
-                                                          node.new_status === 'POST_DATED' ? 'bg-amber-100 text-amber-700' :
-                                                          'bg-slate-100 text-slate-700'}
-                                                    `}>{node.new_status}</span>
+                                                    <Badge variant={
+                                                        node.new_status === 'CHARGEBACK' || node.new_status === 'REJECTED' ? 'issue' : 
+                                                        node.new_status === 'PAID' ? 'active' :
+                                                        node.new_status === 'POST_DATED' || node.new_status === 'PENDING' ? 'pending' :
+                                                        node.new_status === 'NEEDS_REVIEW' ? 'review' :
+                                                        'neutral'
+                                                    }>{node.new_status}</Badge>
                                                     <span className="text-[11px] font-semibold text-slate-400">from {node.old_status}</span>
                                                 </div>
                                                 <p className="text-sm font-medium text-slate-900 leading-snug">

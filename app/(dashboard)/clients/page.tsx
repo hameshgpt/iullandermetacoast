@@ -15,9 +15,21 @@ import { Plus } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
 import { Badge } from '@/components/ui/badge';
 
-const formatPhone = (phone?: string) => {
+interface ClientRow {
+    id: string;
+    first_name: string;
+    last_name: string;
+    email: string | null;
+    phone: string | null;
+    status: string;
+    state: string | null;
+    source_lead_id: string | null;
+}
+
+const formatPhone = (phone?: string | null) => {
     if (!phone) return '-';
-    const cleaned = ('' + phone).replace(/\D/g, '');
+    let cleaned = ('' + phone).replace(/\D/g, '');
+    if (cleaned.length === 11 && cleaned.startsWith('1')) cleaned = cleaned.slice(1);
     const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
     if (match) return `(${match[1]}) ${match[2]}-${match[3]}`;
     return phone;
@@ -42,20 +54,20 @@ export default function ClientsListPage() {
         queryKey: queryKeys.clients.list(queryFilters),
         queryFn: () => {
             const params = new URLSearchParams(queryFilters as any);
-            return apiClient<any>(`/api/clients?${params.toString()}`);
+            return apiClient<{ data: ClientRow[], meta: any }>(`/api/clients?${params.toString()}`);
         }
     });
 
-    const columns: ColumnDef<any>[] = [
+    const columns: ColumnDef<ClientRow>[] = [
         { header: 'Name', cell: (r) => <span className="font-bold text-slate-900 tracking-tight">{r.first_name} {r.last_name}</span> },
         { header: 'Status', cell: (r) => (
-            <span className={`inline-flex items-center justify-center px-1.5 py-0.5 rounded-[4px] text-[10px] font-semibold uppercase tracking-wider ${
-                r.status === 'ACTIVE' ? 'bg-emerald-50 text-emerald-700/80 border border-emerald-100/50' :
-                r.status === 'DECEASED' ? 'bg-slate-100 text-slate-500 border border-slate-200' :
-                'bg-slate-50 text-slate-500 border border-slate-100'
-            }`}>
+            <Badge variant={
+                r.status === 'ACTIVE' ? 'active' :
+                r.status === 'DECEASED' ? 'neutral' :
+                'info'
+            }>
                 {r.status}
-            </span>
+            </Badge>
         )},
         { header: 'Email', cell: (r) => <span className="text-xs text-slate-400">{r.email || '-'}</span> },
         { header: 'Phone', cell: (r) => <span className="font-mono text-xs font-medium text-slate-400">{formatPhone(r.phone)}</span> },
@@ -63,7 +75,7 @@ export default function ClientsListPage() {
         { header: 'Source', cell: (r) => r.source_lead_id ? <span className="text-[10px] font-mono bg-blue-50/50 text-blue-600/70 px-1.5 py-0.5 rounded border border-blue-100/50">Converted</span> : <span className="text-[10px] font-mono text-slate-300/80 uppercase tracking-wider">Direct</span> }
     ];
 
-    if (isError) return <ErrorState message={error.message} />;
+    if (isError) return <ErrorState message={error instanceof Error ? error.message : 'An unexpected error occurred loading clients.'} />;
 
     const clients = response?.data || [];
     const meta = response?.meta || { page: 1, pageSize: 50, total: 0 };
@@ -107,13 +119,14 @@ export default function ClientsListPage() {
                 columns={columns}
                 isLoading={isLoading}
                 onRowClick={(row) => router.push(`/clients/${row.id}`)}
-                emptyTitle={statusFilter ? "No clients matching current filters." : "No clients logged in the system yet."}
+                emptyTitle={searchTerm || statusFilter ? "No Matching Clients" : "No Clients Yet"}
+                emptyDesc={searchTerm || statusFilter ? "Try adjusting your filters or search terms." : "Begin populating your active pipeline and managed relationships."}
                 emptyAction={
                     <button 
                         onClick={() => setIsCreateOpen(true)} 
                         className="px-4 py-2 bg-brand-navy text-white rounded-md text-sm font-semibold hover:bg-brand-slate transition-colors shadow-sm flex items-center gap-2 transform duration-200 hover:shadow-md active:scale-[0.98]"
                     >
-                        <Plus className="w-4 h-4" /> Import Client
+                        <Plus className="w-4 h-4" /> Add Direct Client
                     </button>
                 }
             />

@@ -174,7 +174,7 @@ export default function AgentApplicationForm() {
             )}
 
             <div className="pt-2">
-                <button disabled={status === 'submitting'} type="submit" className="w-full bg-[#22A559] text-white font-black text-[18px] md:text-[20px] py-4 md:py-5 rounded-xl shadow-[0_10px_20px_rgba(34,165,89,0.25)] hover:shadow-[0_15px_30px_rgba(34,165,89,0.4)] hover:-translate-y-0.5 transition-all duration-300 border border-[#26b864] disabled:opacity-70 disabled:cursor-not-allowed">
+                <button disabled={status === 'submitting'} type="submit" className="w-full bg-[#22A559] text-white font-black text-[18px] md:text-[20px] py-4 md:py-5 rounded-xl shadow-[0_10px_20px_rgba(34,165,89,0.25)] hover:shadow-[0_15px_30px_rgba(34,165,89,0.4)] hover:-translate-y-0.5 transition-all duration-300 border border-[#26b864] disabled:bg-[#1a8545] disabled:transform-none disabled:shadow-none disabled:cursor-wait">
                     {status === 'submitting' ? 'Submitting...' : 'Apply to Learn More'}
                 </button>
             </div>

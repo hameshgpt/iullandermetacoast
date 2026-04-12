@@ -11,10 +11,7 @@ export interface FormData {
     email: string;
     phone: string;
     honeypot?: string;
-    phone_consent: boolean;
-    age: string;
     primary_interest: string;
-    financial_engagement: string[];
     tcpa: boolean;
 }
 
@@ -25,9 +22,6 @@ interface UTMs {
     utm_term?: string;
     fbclid?: string;
 }
-
-type Step1Errors = Partial<Record<'first_name' | 'last_name' | 'email' | 'phone' | 'phone_consent', string>>;
-type Step2Errors = Partial<Record<'age' | 'primary_interest' | 'financial_engagement' | 'tcpa', string>>;
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -69,19 +63,7 @@ function FieldError({ msg }: { msg?: string }) {
     return <p className="mt-1.5 text-xs text-red-500 font-medium">{msg}</p>;
 }
 
-function StepIndicator({ current, total }: { current: number; total: number }) {
-    return (
-        <div className="flex items-center justify-center gap-2 mb-6">
-            {Array.from({ length: total }).map((_, i) => (
-                <div
-                    key={i}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${i < current ? 'w-6 bg-brand-accent' : i === current - 1 ? 'w-8 bg-brand-accent' : 'w-6 bg-brand-border'
-                        }`}
-                />
-            ))}
-        </div>
-    );
-}
+
 
 // ---------------------------------------------------------------------------
 // Component
@@ -92,8 +74,8 @@ interface LeadFormProps {
 
 export default function LeadForm({ onSuccess }: LeadFormProps) {
     const EMPTY_FORM: FormData = {
-        first_name: '', last_name: '', email: '', phone: '', phone_consent: false,
-        age: '', primary_interest: '', financial_engagement: [], tcpa: false, honeypot: ''
+        first_name: '', last_name: '', email: '', phone: '',
+        primary_interest: '', tcpa: false, honeypot: ''
     };
 
     const [formData, setFormData] = useState<FormData>(EMPTY_FORM);
@@ -125,22 +107,7 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
         }
     }
 
-    function handleCheckboxGroupChange(name: 'financial_engagement', value: string, checked: boolean) {
-        setFormData((prev) => {
-            let current = [...prev[name]];
-            if (checked) {
-                if (value === 'none') current = ['none'];
-                else {
-                    current = current.filter((v) => v !== 'none');
-                    current.push(value);
-                }
-            } else {
-                current = current.filter((v) => v !== value);
-            }
-            return { ...prev, [name]: current };
-        });
-        clearError(name);
-    }
+
 
     function clearError(field: keyof FormData) {
         setErrors((prev) => { const n = { ...prev }; delete n[field]; return n; });
@@ -153,7 +120,6 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
         if (!emailRe.test(formData.email)) errs.email = 'Enter a valid email address';
         const digits = formData.phone.replace(/\D/g, '');
         if (digits.length < 10) errs.phone = 'Enter a 10-digit US phone number';
-        if (!formData.phone_consent && !formData.tcpa) errs.tcpa = 'Please confirm your consent to continue';
         if (!formData.tcpa) errs.tcpa = 'Please confirm your consent to continue';
         
         setErrors(errs);
@@ -165,9 +131,7 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
         
         // Anti-bot check
         if (formData.honeypot) {
-            console.log("Honeypot filled");
-            onSuccess({ name: formData.first_name, email: formData.email });
-            return;
+            return; // Silently no-op
         }
         if (!validate()) return;
 
@@ -200,7 +164,14 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
         setPhoneChecking(false);
 
         const utms = getUTMs();
-        const payload = { ...formData, ...utms, timestamp: new Date().toISOString() };
+        const payload = { 
+            ...formData, 
+            ...utms, 
+            first_name: formData.first_name.trim(),
+            last_name: formData.last_name.trim(),
+            email: formData.email.trim().toLowerCase(),
+            timestamp: new Date().toISOString() 
+        };
 
         try { localStorage.setItem('lp_lead', JSON.stringify(payload)); } catch { }
 

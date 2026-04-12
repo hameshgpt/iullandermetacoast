@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurrentUser } from '@/lib/auth/session';
+import { requireUser } from '@/lib/auth/require-user';
 import { Pool } from 'pg';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
     try {
-        const user = await getCurrentUser(req);
+        const user = await requireUser();
         if (!user || user.role !== 'ADMIN') {
             return NextResponse.json({ error: 'Admin override required' }, { status: 403 });
         }

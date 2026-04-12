@@ -61,7 +61,7 @@ export async function fetchLeadSourceMetrics(client: PoolClient, filters: Perfor
                 SUM(p.annual_premium) as placed_premium
             FROM policies p
             JOIN applications a ON p.application_id = a.id
-            WHERE p.status = 'ACTIVE' ${dateFilter.replace(/a\.created_at/g, 'p.created_at')}
+            WHERE p.status = 'IN_FORCE' ${dateFilter.replace(/a\.created_at/g, 'p.created_at')}
             GROUP BY a.lead_source_id
         ),
         commission_stats AS (
@@ -185,8 +185,8 @@ export async function fetchAgentPerformanceMetrics(client: PoolClient, filters: 
         policy_stats AS (
             SELECT 
                 p.agent_id,
-                COUNT(p.id) FILTER (WHERE p.status = 'ACTIVE') as placed_deals,
-                SUM(p.annual_premium) FILTER (WHERE p.status = 'ACTIVE') as placed_premium,
+                COUNT(p.id) FILTER (WHERE p.status = 'IN_FORCE') as placed_deals,
+                SUM(p.annual_premium) FILTER (WHERE p.status = 'IN_FORCE') as placed_premium,
                 COUNT(p.id) as total_policies
             FROM policies p
             WHERE p.agent_id IS NOT NULL ${dateFilter.replace(/a\.created_at/g, 'p.created_at')}

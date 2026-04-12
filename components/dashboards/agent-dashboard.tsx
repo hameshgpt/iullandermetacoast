@@ -64,9 +64,9 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                     </div>
                 </div>
             ) : (
-                <div className="space-y-6">
+                <div className="space-y-8">
                     {/* PRIMARY ROW — Top Level Reality */}
-                    <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
                         <StatCard 
                             title="Written Premium" 
                             value={`$${(kpis.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
@@ -76,7 +76,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                             description={`${(kpis.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })} Placed In-Force`}
                         />
                         <StatCard 
-                            title="My Paid Commission" 
+                            title="Paid Commission" 
                             value={`$${(kpis.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                             icon={<FileSignature />} 
                             accentColor="success"
@@ -84,7 +84,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                             description="Finalized & Placed"
                         />
                         <StatCard 
-                            title="My Estimated Commission" 
+                            title="Estimated Pipeline" 
                             value={`$${(kpis.estimated_pipeline_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} 
                             icon={<DollarSign />} 
                             accentColor="warning"
@@ -110,10 +110,10 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                     </div>
 
                     {/* SECONDARY ROW — Personal Bests */}
-                    <div>
-                        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 pl-1">Personal Records</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between shadow-sm lg:col-span-2">
+                    <div className="mt-8">
+                        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 pl-1">Personal Records</h3>
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                            <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between shadow-sm col-span-2 lg:col-span-2">
                                 <div>
                                     <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">Largest Single Premium</p>
                                     <p className="text-lg font-bold text-brand-navy">${(kpis.largest_single_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
@@ -188,25 +188,25 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
             )}
             
             {/* THIRD SECTION: PRESSURE MATRIX */}
-            <div className="bg-brand-navy rounded-xl p-6 text-white shadow relative overflow-hidden flex flex-col justify-center mt-6">
+            <div className="bg-brand-navy rounded-xl p-6 md:p-8 text-white shadow relative overflow-hidden flex flex-col justify-center mt-6">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500 rounded-full blur-3xl opacity-20 -mr-20 -mt-20 pointer-events-none"></div>
-                <h3 className="text-xs font-extrabold text-indigo-300 uppercase tracking-widest mb-6 z-10 w-full relative">Your Live Written Leaderboard Position</h3>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6 z-10 relative">
-                   <div>
-                       <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Rank</p>
-                       <p className="text-4xl font-extrabold text-white">{myRankString}</p>
+                <h3 className="text-xs font-extrabold text-indigo-300 uppercase tracking-widest mb-6 z-10 w-full relative drop-shadow-sm">Your Live Written Leaderboard Position</h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 z-10 relative">
+                   <div className="flex flex-col gap-1">
+                       <p className="text-slate-400 text-[10px] md:text-xs font-bold uppercase tracking-wider">Rank</p>
+                       <p className="text-3xl md:text-4xl font-extrabold text-white">{myRankString}</p>
                    </div>
-                   <div>
-                       <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Gap to Next ({(myRankIdx > 0 && rankings[myRankIdx - 1]) ? '#' + myRankIdx : 'N/A'})</p>
-                       <p className="text-3xl font-bold text-rose-400">{gapToNextNum}</p>
+                   <div className="flex flex-col gap-1">
+                       <p className="text-slate-400 text-[10px] md:text-xs font-bold uppercase tracking-wider">Gap to Next</p>
+                       <p className="text-2xl md:text-3xl font-bold text-rose-400 break-words">{gapToNextNum}</p>
                    </div>
-                   <div>
-                       <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Gap to #1 (System Leader)</p>
-                       <p className="text-3xl font-bold text-amber-500">{gapToLeader}</p>
+                   <div className="flex flex-col gap-1">
+                       <p className="text-slate-400 text-[10px] md:text-xs font-bold uppercase tracking-wider">Gap to #1 <span>{(myRankIdx > 0 && rankings[myRankIdx - 1]) ? '(Leader)' : ''}</span></p>
+                       <p className="text-2xl md:text-3xl font-bold text-amber-500 break-words">{gapToLeader}</p>
                    </div>
-                   <div>
-                       <p className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Best Rank Month</p>
-                       <p className="text-2xl font-bold text-indigo-300 mt-2">N/A</p>
+                   <div className="flex flex-col gap-1">
+                       <p className="text-slate-400 text-[10px] md:text-xs font-bold uppercase tracking-wider">Best Rank Month</p>
+                       <p className="text-xl md:text-2xl font-bold text-indigo-300">N/A</p>
                    </div>
                 </div>
             </div>

@@ -8,7 +8,7 @@ import { buildEligibleAgentClause } from './common.sql';
  */
 function getRevBaseCondition(filters: RevenueQueryFilters, paramArgs: any[]) {
     let pIdx = paramArgs.length + 1;
-    let base = `pc.comp_status = 'CALCULATED' AND ${buildEligibleAgentClause('a')} `;
+    let base = `pc.comp_status = 'CALCULATED' AND pc.commission_status != 'CHARGEBACK' AND ${buildEligibleAgentClause('a')} `;
 
     // The core Business Date hierarchy
     const dateCol = `COALESCE(p.effective_date, a.submission_date, pc.created_at)`;
@@ -59,7 +59,7 @@ export async function fetchRevenueIntelligence(client: PoolClient, filters: Reve
             FROM policy_commissions pc
             JOIN policies p ON pc.policy_id = p.id
             JOIN applications a ON p.application_id = a.id
-            WHERE pc.comp_status = 'CALCULATED' AND ${buildEligibleAgentClause('a')}
+            WHERE pc.comp_status = 'CALCULATED' AND pc.commission_status != 'CHARGEBACK' AND ${buildEligibleAgentClause('a')}
         ),
         current_m AS (
             SELECT 

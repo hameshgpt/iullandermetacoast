@@ -68,7 +68,7 @@ export async function fetchFinancialLeaderboardMetrics(client: PoolClient, filte
         JOIN policies p ON pc.policy_id = p.id
         JOIN applications a ON p.application_id = a.id
         JOIN users u ON a.agent_id = u.id
-        WHERE pc.comp_status = 'CALCULATED' AND ${buildEligibleAgentClause('a')} ${clause}
+        WHERE pc.comp_status = 'CALCULATED' AND pc.commission_status != 'CHARGEBACK' AND ${buildEligibleAgentClause('a')} ${clause}
         GROUP BY u.id;
     `, values);
     return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));
@@ -124,7 +124,7 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
         FROM applications a
         JOIN users u ON u.id = a.agent_id
         LEFT JOIN policies p ON p.application_id = a.id
-        LEFT JOIN policy_commissions pc ON pc.policy_id = p.id
+        LEFT JOIN policy_commissions pc ON pc.policy_id = p.id AND pc.commission_status != 'CHARGEBACK'
         WHERE ${buildEligibleAgentClause('a')}
         ${dateClause}
         GROUP BY u.id

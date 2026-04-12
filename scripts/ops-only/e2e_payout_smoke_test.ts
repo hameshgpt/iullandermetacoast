@@ -35,7 +35,7 @@ async function run() {
         console.log(`[Target Commission]: ${commId}`);
 
         const getKpi = async () => {
-             const dash = await getDashboardSummaryService(userRoleAdmin, { page: 1, pageSize: 1 });
+             const dash = await getDashboardSummaryService(userRoleAdmin, {});
              return dash.kpi_summary;
         };
 

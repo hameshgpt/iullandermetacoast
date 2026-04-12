@@ -122,7 +122,8 @@ export default function ApplicationsListPage() {
                 columns={columns}
                 isLoading={isLoading}
                 onRowClick={(row) => router.push(`/applications/${row.id}`)}
-                emptyTitle="No applications found matching criteria."
+                emptyTitle="Application Pipeline Empty"
+                emptyDesc="Begin populating your tracking pipeline by logging a closed deal."
                 emptyAction={
                     <button 
                         onClick={() => setIsCreateOpen(true)} 

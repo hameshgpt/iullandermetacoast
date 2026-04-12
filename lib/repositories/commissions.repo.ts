@@ -52,7 +52,7 @@ export async function insertHydratedCommission(
           matched_agency_schedule_id, matched_agent_schedule_id, agency_comp_percent, agency_gross_commission,
           agent_payout_class, agent_commission_percent, agent_advance_months, agent_commission_amount,
           agency_net_override_spread, calculated_at, calculation_version)
-         VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, NOW(), 1)
+         VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, COALESCE($9, 'UNKNOWN'), $10, $11, $12, $13, NOW(), 1)
          RETURNING ${COMMISSION_INTERNAL_PROJECTION};`,
         [
             data.policy_id,
@@ -92,7 +92,7 @@ export async function updateCommissionCompensation(
             matched_agent_schedule_id = $5,
             agency_comp_percent = $6,
             agency_gross_commission = $7,
-            agent_payout_class = $8,
+            agent_payout_class = COALESCE($8, 'UNKNOWN'),
             agent_commission_percent = $9,
             agent_advance_months = $10,
             agent_commission_amount = $11,
@@ -166,15 +166,18 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
     const values: any[] = [];
     let idx = 1;
 
-    if (filters.status) { queryClause += `AND commission_status = $${idx++} `; values.push(filters.status); }
-    if (filters.compStatus) { queryClause += `AND comp_status = $${idx++} `; values.push(filters.compStatus); }
-    if (filters.agentId) { queryClause += `AND agent_id = $${idx++} `; values.push(filters.agentId); }
-    if (filters.policyId) { queryClause += `AND policy_id = $${idx++} `; values.push(filters.policyId); }
+    if (filters.status) { queryClause += `AND pc.commission_status = $${idx++} `; values.push(filters.status); }
+    if (filters.compStatus) { queryClause += `AND pc.comp_status = $${idx++} `; values.push(filters.compStatus); }
+    if (filters.agentId) { queryClause += `AND pc.agent_id = $${idx++} `; values.push(filters.agentId); }
+    if (filters.policyId) { queryClause += `AND pc.policy_id = $${idx++} `; values.push(filters.policyId); }
 
     values.push(filters.pageSize, offset);
 
     const { rows } = await client.query(
-        `SELECT ${COMMISSION_INTERNAL_PROJECTION}, COUNT(*) OVER() AS __total_count FROM policy_commissions ${queryClause} ORDER BY created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'} LIMIT $${idx} OFFSET $${idx + 1}`, 
+        `SELECT pc.*, p.status as policy_status, COUNT(*) OVER() AS __total_count 
+         FROM policy_commissions pc 
+         LEFT JOIN policies p ON pc.policy_id = p.id 
+         ${queryClause} ORDER BY pc.created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'} LIMIT $${idx} OFFSET $${idx + 1}`, 
         values
     );
     const total = rows.length > 0 ? parseInt(rows[0].__total_count, 10) : 0;
