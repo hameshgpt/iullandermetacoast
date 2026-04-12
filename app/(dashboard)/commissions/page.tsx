@@ -53,7 +53,7 @@ export default function CommissionsListPage() {
     });
 
     const columns: ColumnDef<any>[] = [
-        { header: 'Status', cell: (r) => user?.role === 'ADMIN' ? (
+        { header: 'Status', cell: (r) => isOps ? (
             <AdminPayoutStatusControl 
                 commissionId={r.id} 
                 currentStatus={r.commission_status} 

@@ -6,8 +6,8 @@ import { ApiErrorResponse } from '@/lib/validators/shared';
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
     try {
         const user = await requireUser();
-        if (!user || user.role !== 'ADMIN') {
-            return NextResponse.json({ error: 'Admin override required' }, { status: 403 });
+        if (!user || !['ADMIN', 'OPS'].includes(user.role)) {
+            return NextResponse.json({ error: 'Admin or Ops override required' }, { status: 403 });
         }
 
         const body = await req.json();
