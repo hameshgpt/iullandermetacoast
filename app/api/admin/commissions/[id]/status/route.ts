@@ -21,7 +21,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
         return NextResponse.json(result);
     } catch (err: any) {
         if (err instanceof ApiErrorResponse) {
-            return NextResponse.json({ error: err.message }, { status: err.httpStatus });
+            return NextResponse.json({ error: err.message }, { status: err.status });
         }
         console.error('Manual Payout Override Exception:', err);
         return NextResponse.json({ error: 'Internal Server Error', stack: err.stack, message: err.message }, { status: 500 });
