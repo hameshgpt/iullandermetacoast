@@ -94,8 +94,8 @@ export function AdminPayoutStatusControl({ commissionId, currentStatus, currentP
             }
 
             // Invalidate strictly bounds to natively trigger immediate dashboard and table recalcs inline.
-            queryClient.invalidateQueries({ queryKey: queryKeys.commissions.base });
-            queryClient.invalidateQueries({ queryKey: queryKeys.dashboards.base });
+            queryClient.invalidateQueries({ queryKey: queryKeys.commissions.all });
+            queryClient.invalidateQueries({ queryKey: ['dashboards'] });
             return true;
         } catch (err: any) {
             toast.error(`Override Failed: ${err.message}`);
