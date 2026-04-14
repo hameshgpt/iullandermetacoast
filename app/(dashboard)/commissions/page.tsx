@@ -25,6 +25,8 @@ export default function CommissionsListPage() {
     const [pageSize] = React.useState(50);
     const [statusFilter, setStatusFilter] = React.useState('');
     const [periodFilter, setPeriodFilter] = React.useState('ALL_TIME');
+    const [campaignFilter, setCampaignFilter] = React.useState('');
+    const [previousCarrierFilter, setPreviousCarrierFilter] = React.useState('');
     const [isCreateOpen, setIsCreateOpen] = React.useState(false);
 
     const searchParams = useSearchParams();
@@ -35,6 +37,8 @@ export default function CommissionsListPage() {
         pageSize,
         ...(periodFilter ? { period: periodFilter } : {}),
         ...(statusFilter ? { status: statusFilter } : {}),
+        ...(campaignFilter ? { campaign: campaignFilter } : {}),
+        ...(previousCarrierFilter ? { previousCarrier: previousCarrierFilter } : {}),
         ...(agentIdParam ? { agentId: agentIdParam } : {})
     };
 
@@ -87,6 +91,8 @@ export default function CommissionsListPage() {
         { header: 'Paid', cell: (r) => <span className={`font-mono font-bold ${r.commission_status === 'PAID' ? 'text-emerald-700' : 'text-slate-400'}`}>${Number(r.commission_status === 'PAID' ? (r.paid_commission || 0) : 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Post-Dated', cell: (r) => r.commission_status === 'POST_DATED' ? <span className="font-mono font-bold text-amber-600">${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-300">—</span> },
         { header: 'Chargeback', cell: (r) => (r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED') ? <span className="font-mono font-bold text-red-600">-${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-300">—</span> },
+        ...(isOps ? [{ header: 'Prior Carrier', cell: (r: any) => <span className="text-slate-600 text-xs font-semibold whitespace-nowrap">{r.previous_carrier || '—'}</span> }] : []),
+        ...(isOps ? [{ header: 'Campaign', cell: (r: any) => <span className="text-brand-navy text-xs font-mono bg-brand-slate/10 px-2 py-0.5 rounded max-w-[150px] truncate block">{r.utm_campaign || '—'}</span> }] : []),
         { header: 'Statement', cell: (r) => <span className="text-slate-500 text-xs font-mono whitespace-nowrap">{r.carrier_statement_date ? new Date(r.carrier_statement_date).toLocaleDateString() : '—'}</span> },
         { header: 'Logged', cell: (r) => <span className="text-slate-400 text-xs font-mono whitespace-nowrap">{new Date(r.created_at).toLocaleDateString()}</span> }
     ];
@@ -211,6 +217,26 @@ export default function CommissionsListPage() {
                         ]
                     }
                 ]}
+                actions={
+                    isOps ? (
+                        <div className="flex items-center gap-3">
+                            <input
+                                type="text"
+                                value={previousCarrierFilter}
+                                onChange={(e) => { setPreviousCarrierFilter(e.target.value); setPage(1); }}
+                                placeholder="Prior Carrier..."
+                                className="w-32 lg:w-40 px-3 py-1.5 bg-white border border-slate-200 hover:border-slate-300 rounded-md text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-accent focus:border-brand-accent transition-colors"
+                            />
+                            <input
+                                type="text"
+                                value={campaignFilter}
+                                onChange={(e) => { setCampaignFilter(e.target.value); setPage(1); }}
+                                placeholder="Campaign..."
+                                className="w-32 lg:w-40 px-3 py-1.5 bg-white border border-slate-200 hover:border-slate-300 rounded-md text-sm text-brand-navy placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-accent focus:border-brand-accent transition-colors"
+                            />
+                        </div>
+                    ) : undefined
+                }
             />
 
             <DataTable 

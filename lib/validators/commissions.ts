@@ -15,7 +15,9 @@ export const commissionListQuerySchema = paginationQuerySchema.merge(dateRangeQu
   status: z.string().optional(),
   compStatus: z.enum(['CALCULATED', 'NEEDS_REVIEW', 'OVERRIDDEN', 'ESTIMATED']).optional(),
   agentId: z.string().uuid().optional(),
-  policyId: z.string().uuid().optional()
+  policyId: z.string().uuid().optional(),
+  previousCarrier: z.string().optional(),
+  campaign: z.string().optional()
 });
 
 export type UpdateCommissionInput = z.infer<typeof updateCommissionSchema>;
@@ -58,6 +60,8 @@ export type CommissionDto = {
   client_last_name?: string | null;
   agent_first_name?: string | null;
   agent_last_name?: string | null;
+  previous_carrier?: string | null;
+  utm_campaign?: string | null;
 
   created_at: string;
   updated_at: string;
@@ -71,6 +75,7 @@ export function scrubCommissionForAgent(commission: CommissionDto): Partial<Comm
     matched_agent_schedule_id,
     agency_gross_commission,
     agency_net_override_spread,
+    utm_campaign,
     ...agentSafeFields
   } = commission;
 

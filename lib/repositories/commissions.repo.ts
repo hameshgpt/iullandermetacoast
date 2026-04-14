@@ -170,6 +170,8 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
     if (filters.compStatus) { queryClause += `AND pc.comp_status = $${idx++} `; values.push(filters.compStatus); }
     if (filters.agentId) { queryClause += `AND pc.agent_id = $${idx++} `; values.push(filters.agentId); }
     if (filters.policyId) { queryClause += `AND pc.policy_id = $${idx++} `; values.push(filters.policyId); }
+    if (filters.previousCarrier) { queryClause += `AND a.existing_carrier_name ILIKE $${idx++} `; values.push(`%${filters.previousCarrier}%`); }
+    if (filters.campaign) { queryClause += `AND l.raw_source_data->>'utm_campaign' ILIKE $${idx++} `; values.push(`%${filters.campaign}%`); }
 
     if (filters.period && filters.period !== 'ALL_TIME') {
         const dateCol = `COALESCE(pc.carrier_statement_date, pc.created_at::date)`;
@@ -192,6 +194,8 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
             COUNT(CASE WHEN pc.comp_status = 'NEEDS_REVIEW' THEN 1 END) as needs_review_count
         FROM policy_commissions pc
         LEFT JOIN policies p ON pc.policy_id = p.id
+        LEFT JOIN applications a ON p.application_id = a.id
+        LEFT JOIN leads l ON a.lead_source_id = l.id
         ${queryClause}
     `;
 
@@ -210,10 +214,14 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
             c.last_name as client_last_name,
             u.first_name as agent_first_name,
             u.last_name as agent_last_name,
+            a.existing_carrier_name as previous_carrier,
+            l.raw_source_data->>'utm_campaign' as utm_campaign,
             COUNT(*) OVER() AS __total_count 
          FROM policy_commissions pc 
          LEFT JOIN policies p ON pc.policy_id = p.id 
+         LEFT JOIN applications a ON p.application_id = a.id
          LEFT JOIN clients c ON p.client_id = c.id
+         LEFT JOIN leads l ON a.lead_source_id = l.id
          LEFT JOIN users u ON pc.agent_id = u.id
          ${queryClause} ORDER BY pc.created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'} LIMIT $${idx} OFFSET $${idx + 1}`, 
         values

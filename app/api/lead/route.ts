@@ -73,28 +73,31 @@ export async function POST(req: NextRequest) {
         // Database checks and insert
         try {
             const existing = await pool.query(`
-                SELECT id FROM leads WHERE idempotency_key = $1 LIMIT 1
-            `, [idempotencyKey]);
+                SELECT id FROM leads WHERE email = $1 OR phone = $2 LIMIT 1
+            `, [lead.email, lead.phone]);
 
             if ((existing.rowCount ?? 0) > 0) {
                 isDuplicate = true;
                 newLead = existing.rows[0];
             } else {
-                const userAgent = req.headers.get('user-agent') || null;
-                const rawIp = req.headers.get('x-forwarded-for');
-                const ip = rawIp ? rawIp.split(',')[0].trim() : null;
+                const rawSourceData: Record<string, string> = { source: lead.source || 'meta' };
+                if (lead.utm_source) rawSourceData.utm_source = lead.utm_source;
+                if (lead.utm_campaign) rawSourceData.utm_campaign = lead.utm_campaign;
+                if (lead.utm_content) rawSourceData.utm_content = lead.utm_content;
+                if (lead.utm_term) rawSourceData.utm_term = lead.utm_term;
+                if (lead.fbclid) rawSourceData.fbclid = lead.fbclid;
+                const rawSourceDataStr = Object.keys(rawSourceData).length > 0 ? JSON.stringify(rawSourceData) : null;
 
                 const insertResult = await pool.query(`
                     INSERT INTO leads (
                         first_name, last_name, email, phone, state, savings_range, 
-                        appointment_time, source, user_agent, ip, idempotency_key, status
+                        status, raw_source_data
                     ) VALUES (
                         $1, $2, $3, $4, $5, $6,
-                        $7, $8, 
-                        $9, $10, $11, 'received'
+                        'NEW', $7
                     )
-                    RETURNING id, first_name, last_name, email, phone, state, savings_range, appointment_time, status, attempt_count
-                `, [lead.first_name, lead.last_name, lead.email, lead.phone, lead.state || null, lead.primary_interest || null, lead.appointment_time || null, lead.source, userAgent, ip, idempotencyKey]);
+                    RETURNING id, first_name, last_name, email, phone, state, savings_range, status
+                `, [lead.first_name, lead.last_name, lead.email, lead.phone, lead.state || null, lead.primary_interest || null, rawSourceDataStr]);
                 newLead = insertResult.rows[0];
             }
         } catch (dbError: any) {
