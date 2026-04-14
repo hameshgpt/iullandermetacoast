@@ -26,10 +26,12 @@ const leadSchema = z.object({
     tcpa: z.boolean().refine(v => v === true, { message: 'Consent is required' }),
     // UTMs & Source (Meta default)
     utm_source: z.string().optional(),
+    utm_medium: z.string().optional(),
     utm_campaign: z.string().optional(),
     utm_content: z.string().optional(),
     utm_term: z.string().optional(),
     fbclid: z.string().optional(),
+    gclid: z.string().optional(),
     source: z.string().optional().default('meta'),
     timestamp: z.string().optional().default(() => new Date().toISOString()),
     appointment_time: z.string().optional().nullable(),
@@ -91,13 +93,18 @@ export async function POST(req: NextRequest) {
                 const insertResult = await pool.query(`
                     INSERT INTO leads (
                         first_name, last_name, email, phone, state, savings_range, 
-                        status, raw_source_data
+                        status, raw_source_data,
+                        utm_source, utm_campaign, utm_medium, utm_adset, utm_ad, fbclid, gclid
                     ) VALUES (
                         $1, $2, $3, $4, $5, $6,
-                        'NEW', $7
+                        'NEW', $7,
+                        $8, $9, $10, $11, $12, $13, $14
                     )
                     RETURNING id, first_name, last_name, email, phone, state, savings_range, status
-                `, [lead.first_name, lead.last_name, lead.email, lead.phone, lead.state || null, lead.primary_interest || null, rawSourceDataStr]);
+                `, [
+                    lead.first_name, lead.last_name, lead.email, lead.phone, lead.state || null, lead.primary_interest || null, rawSourceDataStr,
+                    lead.utm_source || null, lead.utm_campaign || null, lead.utm_medium || null, lead.utm_content || null /* mapping utm_content to utm_adset */, lead.utm_term || null /* mapping utm_term to utm_ad */, lead.fbclid || null, lead.gclid || null
+                ]);
                 newLead = insertResult.rows[0];
             }
         } catch (dbError: any) {

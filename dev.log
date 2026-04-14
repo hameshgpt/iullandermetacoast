@@ -2920,3 +2920,20 @@ Require stack:
  ✓ Compiled in 509ms (2349 modules)
  ✓ Compiled in 618ms (2349 modules)
  ✓ Compiled in 405ms (2349 modules)
+ ✓ Compiled in 318ms (1193 modules)
+ ✓ Compiled in 508ms (2349 modules)
+ ✓ Compiled in 315ms (2349 modules)
+ ✓ Compiled in 358ms (2349 modules)
+ ✓ Compiled /api/lead in 199ms (1183 modules)
+[/api/lead] DB Insert Failure: column "idempotency_key" does not exist
+ POST /api/lead 500 in 711ms
+ ✓ Compiled in 481ms (2349 modules)
+ ✓ Compiled in 257ms (1193 modules)
+ ✓ Compiled /_not-found in 308ms (2338 modules)
+ GET /api/health 404 in 400ms
+ ✓ Compiled /api/lead in 94ms (1184 modules)
+ POST /api/lead 200 in 593ms
+ ✓ Compiled in 451ms (2349 modules)
+ ✓ Compiled in 231ms (1193 modules)
+ ✓ Compiled in 684ms (2335 modules)
+ ✓ Compiled in 446ms (2335 modules)
