@@ -23,10 +23,11 @@ async function gatherCompensationInputs(
 ): Promise<CompensationInput> {
     // Get agent's contract level
     const { rows: agentRows } = await client.query(
-        `SELECT contract_level FROM users WHERE id = $1`,
+        `SELECT role, contract_level FROM users WHERE id = $1`,
         [application.agent_id]
     );
     const agentContractLevel = agentRows[0]?.contract_level ? Number(agentRows[0].contract_level) : 100;
+    const agentRole = agentRows[0]?.role || 'AGENT';
 
     // Get client DOB for age calculation
     const { rows: clientRows } = await client.query(
@@ -57,6 +58,7 @@ async function gatherCompensationInputs(
         carrier_id: application.carrier_id,
         product_type: application.product_type,
         annual_premium: annualPremium,
+        agent_role: agentRole,
         agent_contract_level: agentContractLevel,
         client_age: clientAge,
         term_years: application.term_years || null,

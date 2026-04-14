@@ -15,6 +15,7 @@ export type CompensationInput = {
   carrier_id: string;
   product_type: string;
   annual_premium: number;
+  agent_role: string;
   agent_contract_level: number;
   client_age: number | null;
   term_years: number | null;
@@ -241,18 +242,38 @@ export async function calculateCompensation(
     };
   }
 
-  // Internal Payout Base
-  let internalPayoutPercent = 0;
-  if (payoutClass === 'STANDARD') internalPayoutPercent = 35;
-  if (payoutClass === 'GRADED') internalPayoutPercent = 25;
-  if (payoutClass === 'GI') internalPayoutPercent = 20;
-
-  const agentAdvanceMonths = 9;
-  const advanceFraction = 0.75; // 9 / 12
-
   // Step 4: Parse distinct top vs sub-tier rows for lineage and top gross
   const agencyTopSchedule = matches[0]; // Guaranteed highest level because of ORDER BY contract_level::int DESC
   const agentSchedule = matches.find(r => Number(r.contract_level) === input.agent_contract_level);
+
+  // Internal Payout Base
+  let internalPayoutPercent = 0;
+  
+  if (input.agent_role === 'MANAGER') {
+      if (!agentSchedule || agentSchedule.agency_comp_percent == null) {
+          return {
+              comp_status: 'NEEDS_REVIEW',
+              matched_agency_schedule_id: agencyTopSchedule?.id || null,
+              matched_agent_schedule_id: null,
+              agency_comp_percent: Number(agencyTopSchedule?.agency_comp_percent) || null,
+              agency_gross_commission: null,
+              agent_payout_class: payoutClass,
+              agent_commission_percent: 0,
+              agent_advance_months: 0,
+              agent_commission_amount: null,
+              agency_net_override_spread: null,
+              review_reason: 'MANAGER_MISSING_PERSONAL_CONTRACT_SCHEDULE',
+          };
+      }
+      internalPayoutPercent = Number(agentSchedule.agency_comp_percent);
+  } else {
+      if (payoutClass === 'STANDARD') internalPayoutPercent = 35;
+      if (payoutClass === 'GRADED') internalPayoutPercent = 25;
+      if (payoutClass === 'GI') internalPayoutPercent = 20;
+  }
+
+  const agentAdvanceMonths = 9;
+  const advanceFraction = 0.75; // 9 / 12
 
   // Agency Gross Commission = Annual Premium × Agency Top Comp %
   const agencyCompPercent = Number(agencyTopSchedule.agency_comp_percent);
