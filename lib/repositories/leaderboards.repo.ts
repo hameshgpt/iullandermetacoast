@@ -124,8 +124,12 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
         FROM applications a
         JOIN users u ON u.id = a.agent_id
         LEFT JOIN policies p ON p.application_id = a.id
-        LEFT JOIN policy_commissions pc ON pc.policy_id = p.id AND pc.commission_status != 'CHARGEBACK'
-        WHERE ${buildEligibleAgentClause('a')}
+        LEFT JOIN policy_commissions pc ON pc.policy_id = p.id
+        WHERE (
+            a.status NOT IN ('CANCELLED', 'DRAFT', 'DECLINED', 'NOT_TAKEN')
+            AND (p.status IS NULL OR p.status NOT IN ('CANCELLED', 'LAPSED', 'SURRENDERED', 'DEATH_CLAIM'))
+            AND (pc.commission_status IS NULL OR pc.commission_status != 'CHARGEBACK')
+        )
         ${dateClause}
         GROUP BY u.id
         ORDER BY total_premium DESC;

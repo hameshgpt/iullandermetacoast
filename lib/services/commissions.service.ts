@@ -4,6 +4,7 @@ import { updateCommission, getCommissionById, fetchCommissionsList } from '../re
 import { writeActivity } from '../activities/write-activity';
 import { writeAuditLog } from '../audit/write-audit-log';
 import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
+import { decryptString } from '../security/crypto';
 
 export async function updateCommissionService(user: AppUser, id: string, payload: UpdateCommissionInput): Promise<CommissionDto> {
     return await withDbSessionContext(user, async (client) => {
@@ -39,6 +40,19 @@ export async function listCommissionsService(user: AppUser, filters: CommissionL
         
         if (!['ADMIN', 'OPS'].includes(user.role)) {
             results.items = results.items.map(item => scrubCommissionForAgent(item) as CommissionDto);
+        } else {
+            // Decrypt policy numbers securely server-side for Admin access
+            results.items = results.items.map(item => {
+                if (item.policy_number) {
+                    try {
+                        const decrypted = decryptString(item.policy_number);
+                        item.policy_number = decrypted;
+                    } catch (e) {
+                         // gracefully leave as-is if parsing fails
+                    }
+                }
+                return item;
+            });
         }
         
         return results;

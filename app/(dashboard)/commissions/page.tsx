@@ -24,6 +24,7 @@ export default function CommissionsListPage() {
     const [page, setPage] = React.useState(1);
     const [pageSize] = React.useState(50);
     const [statusFilter, setStatusFilter] = React.useState('');
+    const [periodFilter, setPeriodFilter] = React.useState('ALL_TIME');
     const [isCreateOpen, setIsCreateOpen] = React.useState(false);
 
     const searchParams = useSearchParams();
@@ -32,6 +33,7 @@ export default function CommissionsListPage() {
     const queryFilters = {
         page,
         pageSize,
+        ...(periodFilter ? { period: periodFilter } : {}),
         ...(statusFilter ? { status: statusFilter } : {}),
         ...(agentIdParam ? { agentId: agentIdParam } : {})
     };
@@ -65,51 +67,35 @@ export default function CommissionsListPage() {
                 r.commission_status === 'PAID' ? 'active' :
                 r.commission_status === 'POST_DATED' || r.commission_status === 'PENDING' ? 'pending' :
                 r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED' ? 'issue' :
-                r.commission_status === 'NEEDS_REVIEW' ? 'review' :
-                'neutral'
+                r.commission_status === 'NEEDS_REVIEW' ? 'review' : 'neutral'
             }>
                 {r.commission_status.replace('_', ' ')}
             </Badge>
         )},
-        { header: 'Policy Ref', cell: (r) => <span className="font-mono text-xs uppercase text-slate-600 tracking-wider font-semibold">{r.policy_id.split('-')[0]}</span> },
-        { header: 'Policy Status', cell: (r) => (
+        { header: 'Client', cell: (r) => <span className="font-medium text-slate-900 border-r border-slate-100 pr-4">{r.client_first_name} {r.client_last_name}</span> },
+        ...(isOps ? [{ header: 'Policy Num', cell: (r: any) => <span className="font-mono text-xs text-slate-800 font-bold bg-slate-100 px-2 py-1 rounded max-w-[120px] truncate block">{r.policy_number || '—'}</span> }] : []),
+        { header: 'Pol Status', cell: (r) => (
             r.policy_status ? (
-                <Badge variant={
-                    r.policy_status === 'IN_FORCE' ? 'active' : 
-                    r.policy_status === 'CANCELLED' || r.policy_status === 'DECLINED' ? 'issue' : 
-                    'neutral'
-                }>
+                <Badge variant={r.policy_status === 'IN_FORCE' ? 'active' : r.policy_status === 'CANCELLED' || r.policy_status === 'DECLINED' ? 'issue' : 'neutral'}>
                     {r.policy_status.replace('_', ' ')}
                 </Badge>
             ) : <span className="text-slate-300 font-medium">—</span>
         )},
-        { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-brand-navy font-bold hover:underline">{r.agent_id.split('-')[0]}</Link> },
-        { header: 'Payout Class', cell: (r) => (
-            <Badge variant="neutral">{r.agent_payout_class || 'UNKNOWN'}</Badge>
-        )},
-        { header: 'Estimated Agent Commission', cell: (r) => <span className="font-mono text-slate-500 font-medium">${Number(r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
-        { header: 'Paid Commission', cell: (r) => <span className={`font-mono font-bold ${r.commission_status === 'PAID' ? 'text-emerald-700' : 'text-slate-400'}`}>${Number(r.commission_status === 'PAID' ? (r.paid_commission || 0) : 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-brand-navy font-bold hover:underline border-r border-slate-100 pr-4 block">{r.agent_first_name} {r.agent_last_name}</Link> },
+        { header: 'Class', cell: (r) => <Badge variant="neutral">{r.agent_payout_class || 'UNKNOWN'}</Badge> },
+        { header: 'Agent Comm.', cell: (r) => <span className="font-mono text-slate-600 font-medium">${Number(r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'Paid', cell: (r) => <span className={`font-mono font-bold ${r.commission_status === 'PAID' ? 'text-emerald-700' : 'text-slate-400'}`}>${Number(r.commission_status === 'PAID' ? (r.paid_commission || 0) : 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Post-Dated', cell: (r) => r.commission_status === 'POST_DATED' ? <span className="font-mono font-bold text-amber-600">${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-300">—</span> },
         { header: 'Chargeback', cell: (r) => (r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED') ? <span className="font-mono font-bold text-red-600">-${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-300">—</span> },
-        { header: 'Statement Date', cell: (r) => <span className="text-slate-500 text-sm font-mono">{r.carrier_statement_date ? new Date(r.carrier_statement_date).toLocaleDateString() : '—'}</span> },
+        { header: 'Statement', cell: (r) => <span className="text-slate-500 text-xs font-mono whitespace-nowrap">{r.carrier_statement_date ? new Date(r.carrier_statement_date).toLocaleDateString() : '—'}</span> },
         { header: 'Logged', cell: (r) => <span className="text-slate-400 text-xs font-mono whitespace-nowrap">{new Date(r.created_at).toLocaleDateString()}</span> }
     ];
 
     if (isError) return <ErrorState message={error.message} />;
 
     const commissions = response?.data || [];
-    const meta = response?.meta || { page: 1, pageSize: 50, total: 0 };
-
-    // DB Driven Verified Earnings (Paid Only)
-    const now = new Date();
-    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-    const paidMTD = commissions
-        .filter((c: any) => c.commission_status === 'PAID' && new Date(c.carrier_statement_date || c.created_at) >= monthStart)
-        .reduce((sum: number, c: any) => sum + Number(c.paid_commission || 0), 0);
-        
-    const postDatedMTD = commissions
-        .filter((c: any) => c.commission_status === 'POST_DATED' && new Date(c.carrier_statement_date || c.created_at) >= monthStart)
-        .reduce((sum: number, c: any) => sum + Number(c.paid_commission || c.agent_commission_amount || 0), 0);
+    const meta = response?.meta || { page: 1, pageSize: 50, total: 0, summary: {} };
+    const summary = meta.summary || {};
 
     // Dynamic Dashboard Injection
     let apWritten = 0;
@@ -152,32 +138,49 @@ export default function CommissionsListPage() {
                 }
             />
 
-            {/* Top Row Restructuring: Pipeline Earned, Carrier Settled, Post-Dated */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-6">
-                <div className="bg-emerald-50/30 rounded flex flex-col justify-center px-6 py-8 border border-emerald-100 shadow-md relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 p-4 opacity-[0.03] group-hover:opacity-10 transition-opacity">
-                        <Activity className="w-24 h-24 text-emerald-600" />
+            {/* Accounting / Dashboard Cards */}
+            {isOps ? (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-6">
+                    <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border border-slate-200 shadow-sm relative overflow-hidden group">
+                        <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Total Gross Dollars</p>
+                        <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${Number(summary.total_gross || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                     </div>
-                    <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Expected Pipeline (MTD)</p>
-                    <p className="text-5xl font-extrabold tracking-tighter text-emerald-600 z-10">${(dashboardResp?.data?.kpi_summary?.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
-                </div>
-                
-                <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                        <DollarSign className="w-24 h-24" />
+                    
+                    <div className="bg-emerald-50/50 rounded flex flex-col justify-center px-6 py-8 border border-emerald-100 shadow-sm relative overflow-hidden group">
+                        <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Total Commission To Be Paid</p>
+                        <p className="text-4xl font-extrabold tracking-tighter text-emerald-700 z-10">${Number(summary.total_commission || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+                        <div className="mt-3 text-xs text-emerald-700/70 font-semibold flex gap-4 border-t border-emerald-100 pt-3">
+                             <span>Paid: ${Number(summary.total_paid || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
+                             <span>Post-Dated: ${Number(summary.total_post_dated || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
+                        </div>
                     </div>
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Carrier Settled</p>
-                    <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${paidMTD.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
-                </div>
 
-                <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                        <Clock className="w-24 h-24" />
+                    <div className="bg-brand-navy/5 rounded flex flex-col justify-center px-6 py-8 border border-brand-navy/10 shadow-sm relative overflow-hidden group">
+                        <p className="text-xs font-bold text-brand-navy uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Trophy className="w-3.5 h-3.5"/> Total Net Margin</p>
+                        <p className="text-4xl font-extrabold tracking-tighter text-brand-navy z-10">${Number(summary.total_net_margin || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+                        <div className="mt-3 text-xs text-brand-navy/60 font-semibold flex gap-4 border-t border-brand-navy/10 pt-3">
+                             <span className="text-red-500">Chargebacks: -${Number(summary.total_chargebacks || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
+                             <span>Pending Ops: {summary.pending_ops_count || 0}</span>
+                             <span>Needs Review: {summary.needs_review_count || 0}</span>
+                        </div>
                     </div>
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Post-Dated</p>
-                    <p className="text-4xl font-extrabold tracking-tighter text-amber-500 z-10">${postDatedMTD.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                 </div>
-            </div>
+            ) : (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-6">
+                    <div className="bg-emerald-50/30 rounded flex flex-col justify-center px-6 py-8 border border-emerald-100 shadow-md relative overflow-hidden group">
+                        <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Expected Pipeline</p>
+                        <p className="text-5xl font-extrabold tracking-tighter text-emerald-600 z-10">${(dashboardResp?.data?.kpi_summary?.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    </div>
+                    <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
+                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Carrier Settled</p>
+                        <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${Number(summary.total_paid || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    </div>
+                    <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
+                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Post-Dated</p>
+                        <p className="text-4xl font-extrabold tracking-tighter text-amber-500 z-10">${Number(summary.total_post_dated || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    </div>
+                </div>
+            )}
 
             <FilterBar 
                 searchPlaceholder="Search entries..."
@@ -185,11 +188,22 @@ export default function CommissionsListPage() {
                 onSearchChange={() => {}}
                 filters={[
                     {
+                        label: 'Period',
+                        value: periodFilter,
+                        onChange: (val) => { setPeriodFilter(val); setPage(1); },
+                        options: [
+                            { label: 'Today', value: 'DAY' },
+                            { label: 'This Week', value: 'WEEK' },
+                            { label: 'This Month', value: 'MONTH' },
+                            { label: 'This Year', value: 'YEAR' },
+                            { label: 'All Time', value: 'ALL_TIME' }
+                        ]
+                    },
+                    {
                         label: 'Status',
                         value: statusFilter,
                         onChange: (val) => { setStatusFilter(val); setPage(1); },
                         options: [
-                            { label: 'All Statuses', value: '' },
                             { label: 'Pending Processing', value: 'CALCULATED' },
                             { label: 'Under Review', value: 'NEEDS_REVIEW' },
                             { label: 'Carrier Settled', value: 'PAID' },

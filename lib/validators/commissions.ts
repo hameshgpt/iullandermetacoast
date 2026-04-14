@@ -11,6 +11,7 @@ export const updateCommissionSchema = z.object({
 });
 
 export const commissionListQuerySchema = paginationQuerySchema.merge(dateRangeQuerySchema).extend({
+  period: z.enum(['DAY', 'WEEK', 'MONTH', 'YEAR', 'ALL_TIME']).optional(),
   status: z.string().optional(),
   compStatus: z.enum(['CALCULATED', 'NEEDS_REVIEW', 'OVERRIDDEN', 'ESTIMATED']).optional(),
   agentId: z.string().uuid().optional(),
@@ -52,6 +53,11 @@ export type CommissionDto = {
   
   // joined from policies table dynamically for UI views
   policy_status?: string | null;
+  policy_number?: string | null;
+  client_first_name?: string | null;
+  client_last_name?: string | null;
+  agent_first_name?: string | null;
+  agent_last_name?: string | null;
 
   created_at: string;
   updated_at: string;

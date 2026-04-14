@@ -159,7 +159,7 @@ export async function getCommissionById(client: PoolClient, id: string): Promise
     return (rows[0] as CommissionDto) || null;
 }
 
-export async function fetchCommissionsList(client: PoolClient, filters: CommissionListFilters): Promise<{ items: CommissionDto[], total: number }> {
+export async function fetchCommissionsList(client: PoolClient, filters: CommissionListFilters) {
     const offset = (filters.page - 1) * filters.pageSize;
     
     let queryClause = `WHERE 1=1 `;
@@ -171,19 +171,59 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
     if (filters.agentId) { queryClause += `AND pc.agent_id = $${idx++} `; values.push(filters.agentId); }
     if (filters.policyId) { queryClause += `AND pc.policy_id = $${idx++} `; values.push(filters.policyId); }
 
+    if (filters.period && filters.period !== 'ALL_TIME') {
+        const dateCol = `COALESCE(pc.carrier_statement_date, pc.created_at::date)`;
+        if (filters.period === 'DAY') queryClause += `AND ${dateCol} >= CURRENT_DATE `;
+        if (filters.period === 'WEEK') queryClause += `AND ${dateCol} >= date_trunc('week', current_date) `;
+        if (filters.period === 'MONTH') queryClause += `AND ${dateCol} >= date_trunc('month', current_date) `;
+        if (filters.period === 'YEAR') queryClause += `AND ${dateCol} >= date_trunc('year', current_date) `;
+    }
+
+    // Capture global summary for the admin metric cards across the filtered set unpaginated
+    const summaryQuery = `
+        SELECT 
+            COALESCE(SUM(pc.agency_gross_commission), 0) as total_gross,
+            COALESCE(SUM(pc.agent_commission_amount), 0) as total_commission,
+            COALESCE(SUM(pc.agency_net_override_spread), 0) as total_net_margin,
+            COALESCE(SUM(CASE WHEN pc.commission_status = 'PAID' THEN pc.paid_commission ELSE 0 END), 0) as total_paid,
+            COALESCE(SUM(CASE WHEN pc.commission_status = 'POST_DATED' THEN COALESCE(pc.paid_commission, pc.agent_commission_amount) ELSE 0 END), 0) as total_post_dated,
+            COALESCE(SUM(CASE WHEN pc.commission_status = 'CHARGEBACK' THEN COALESCE(pc.paid_commission, pc.agent_commission_amount) ELSE 0 END), 0) as total_chargebacks,
+            COUNT(CASE WHEN p.status = 'PENDING_OPS_VERIFICATION' THEN 1 END) as pending_ops_count,
+            COUNT(CASE WHEN pc.comp_status = 'NEEDS_REVIEW' THEN 1 END) as needs_review_count
+        FROM policy_commissions pc
+        LEFT JOIN policies p ON pc.policy_id = p.id
+        ${queryClause}
+    `;
+
+    const summaryResult = await client.query(summaryQuery, values);
+    const summary = summaryResult.rows.length > 0 ? summaryResult.rows[0] : null;
+
+    // Construct exactly as the DTO wants including the joins
     values.push(filters.pageSize, offset);
 
     const { rows } = await client.query(
-        `SELECT pc.*, p.status as policy_status, COUNT(*) OVER() AS __total_count 
+        `SELECT 
+            pc.*, 
+            p.status as policy_status, 
+            p.policy_number,
+            c.first_name as client_first_name,
+            c.last_name as client_last_name,
+            u.first_name as agent_first_name,
+            u.last_name as agent_last_name,
+            COUNT(*) OVER() AS __total_count 
          FROM policy_commissions pc 
          LEFT JOIN policies p ON pc.policy_id = p.id 
+         LEFT JOIN clients c ON p.client_id = c.id
+         LEFT JOIN users u ON pc.agent_id = u.id
          ${queryClause} ORDER BY pc.created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'} LIMIT $${idx} OFFSET $${idx + 1}`, 
         values
     );
+
     const total = rows.length > 0 ? parseInt(rows[0].__total_count, 10) : 0;
     const items = rows.map((r: any) => {
         const { __total_count, ...commission } = r;
         return commission as CommissionDto;
     });
-    return { items, total }; 
+
+    return { items, total, summary }; 
 }

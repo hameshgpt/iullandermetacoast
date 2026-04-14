@@ -26,10 +26,10 @@ export async function GET(req: NextRequest) {
         }
 
         const data = await listCommissionsService(user, parseResult.data);
-        return NextResponse.json<ApiSuccess<typeof data.items>>({
+        return NextResponse.json({
             ok: true,
             data: data.items,
-            meta: { page: parseResult.data.page, pageSize: parseResult.data.pageSize, total: data.total }
+            meta: { page: parseResult.data.page, pageSize: parseResult.data.pageSize, total: data.total, summary: data.summary }
         });
     } catch (e: any) {
         return NextResponse.json<ApiError>({ ok: false, error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } }, { status: e.status || 500 });
