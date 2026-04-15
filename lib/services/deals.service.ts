@@ -85,8 +85,9 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
                 const { calculateCompensation, calculateAgeFromDob } = await import('./compensation.engine');
 
                 // Gather Compensation manually inline
-                const { rows: agentRows } = await client.query(`SELECT contract_level FROM users WHERE id = $1`, [appRecord.agent_id]);
+                const { rows: agentRows } = await client.query(`SELECT contract_level, role FROM users WHERE id = $1`, [appRecord.agent_id]);
                 const agentContractLevel = agentRows[0]?.contract_level ? Number(agentRows[0].contract_level) : 100;
+                const agentRole: string = agentRows[0]?.role ?? 'AGENT';
                 let clientAge = null;
                 if (encryptedDob) {
                     try { clientAge = calculateAgeFromDob(decryptString(encryptedDob)); } catch {}
@@ -115,6 +116,7 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
                     product_type: appRecord.product_type,
                     annual_premium: Number(appRecord.annual_premium),
                     agent_contract_level: agentContractLevel,
+                    agent_role: agentRole,
                     client_age: clientAge,
                     term_years: appRecord.term_years ? Number(appRecord.term_years) : null,
                     product_variant: appRecord.product_variant || null,
@@ -191,8 +193,9 @@ export async function agentLogSoldPolicyService(user: AppUser, payload: LogSoldP
             const { insertHydratedCommission } = await import('../repositories/commissions.repo');
             const { calculateCompensation, calculateAgeFromDob } = await import('./compensation.engine');
 
-            const { rows: agentRows } = await client.query(`SELECT contract_level FROM users WHERE id = $1`, [appRecord.agent_id]);
+            const { rows: agentRows } = await client.query(`SELECT contract_level, role FROM users WHERE id = $1`, [appRecord.agent_id]);
             const agentContractLevel = agentRows[0]?.contract_level ? Number(agentRows[0].contract_level) : 100;
+            const agentRole: string = agentRows[0]?.role ?? 'AGENT';
             
             let clientAge = null;
             if ((clientRecord as any).encrypted_dob) {
@@ -222,6 +225,7 @@ export async function agentLogSoldPolicyService(user: AppUser, payload: LogSoldP
                 product_type: appRecord.product_type,
                 annual_premium: Number(appRecord.annual_premium),
                 agent_contract_level: agentContractLevel,
+                agent_role: agentRole,
                 client_age: clientAge,
                 term_years: appRecord.term_years ? Number(appRecord.term_years) : null,
                 product_variant: appRecord.product_variant || null,
