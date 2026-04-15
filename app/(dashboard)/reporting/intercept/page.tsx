@@ -47,6 +47,7 @@ function StatBar({ totals }: { totals: any }) {
         { label: 'App Premium', value: fmt(totals.annual_premium ?? 0) },
         { label: 'Placed Premium', value: fmt(totals.placed_premium ?? 0), highlight: 'emerald' },
         { label: 'Agency Gross', value: fmt(totals.est_agency_gross ?? 0) },
+        { label: 'Agent Comm', value: fmt(totals.est_agent_commission ?? 0) },
         { label: 'Net Margin', value: fmt(totals.est_net_margin ?? 0), highlight: 'navy' },
         { label: 'Paid Out', value: fmt(totals.paid_commission ?? 0) }
     ];

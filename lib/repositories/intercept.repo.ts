@@ -78,6 +78,7 @@ export interface InterceptReport {
         annual_premium: number;
         placed_premium: number;
         est_agency_gross: number;
+        est_agent_commission: number;
         est_net_margin: number;
         paid_commission: number;
     };
@@ -110,8 +111,8 @@ function buildDateClause(dateBasis: DateBasis, period: Period): string {
               AND COALESCE(pc2.carrier_statement_date, pc2.created_at::date) >= ${ps}
         )`;
     } else {
-        // LEAD_CREATED
-        return `AND l.created_at >= ${ps}`;
+        // LEAD_CREATED — must use the same dual-path aliases as app_base
+        return `AND COALESCE(l_direct.created_at, l_indirect.created_at) >= ${ps}`;
     }
 }
 
@@ -131,9 +132,9 @@ export async function fetchInterceptReport(
     const values: any[] = [];
     let idx = 1;
 
-    // Campaign filter uses JSONB extraction to match commissions.repo pattern
+    // Campaign filter — dual-path JSONB extraction mirrors the app_base CTE aliases
     const campaignClause = filters.campaign
-        ? (() => { values.push(`%${filters.campaign}%`); return `AND COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') ILIKE $${idx++}`; })()
+        ? (() => { values.push(`%${filters.campaign}%`); return `AND COALESCE(l_direct.raw_source_data->>'utm_campaign', l_indirect.raw_source_data->>'utm_campaign', 'Organic') ILIKE $${idx++}`; })()
         : '';
     const carrierClause = filters.previousCarrier
         ? (() => { values.push(`%${filters.previousCarrier}%`); return `AND COALESCE(a.existing_carrier_name, 'New / Unknown') ILIKE $${idx++}`; })()
@@ -316,6 +317,7 @@ export async function fetchInterceptReport(
                 SUM(annual_premium)                                              AS annual_premium,
                 SUM(placed_annual_premium)                                       AS placed_premium,
                 SUM(est_agency_gross)                                            AS est_agency_gross,
+                SUM(est_agent_commission)                                        AS est_agent_commission,
                 SUM(est_net_margin)                                              AS est_net_margin,
                 SUM(paid_commission)                                             AS paid_commission
             FROM deal_grain
@@ -453,6 +455,7 @@ export async function fetchInterceptReport(
         annual_premium: Number(rawTotals?.annual_premium ?? 0),
         placed_premium: Number(rawTotals?.placed_premium ?? 0),
         est_agency_gross: Number(rawTotals?.est_agency_gross ?? 0),
+        est_agent_commission: Number(rawTotals?.est_agent_commission ?? 0),
         est_net_margin: Number(rawTotals?.est_net_margin ?? 0),
         paid_commission: Number(rawTotals?.paid_commission ?? 0)
     };
