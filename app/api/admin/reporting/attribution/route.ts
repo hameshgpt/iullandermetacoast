@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getDbHelper } from '@/lib/db';
+import { requireUser } from '@/lib/auth/require-user';
 import { fetchAttributionPerformanceReport } from '@/lib/repositories/attribution.repo';
-import { getServerSession } from '@/lib/auth';
+import { pool } from '@/lib/db/pool';
 
 export async function GET(req: NextRequest) {
     try {
-        const session = await getServerSession(req);
-        if (!session || (session.role !== 'ADMIN' && session.role !== 'OPS')) {
+        const user = await requireUser();
+        if (!user || (user.role !== 'ADMIN' && user.role !== 'OPS')) {
             return NextResponse.json({ error: 'Unauthorized access' }, { status: 403 });
         }
 
@@ -16,8 +16,7 @@ export async function GET(req: NextRequest) {
         const campaign = searchParams.get('campaign') || undefined;
         const previousCarrier = searchParams.get('previousCarrier') || undefined;
 
-        const db = await getDbHelper();
-        return await db.withTransaction(async (client) => {
+        const client = await pool.connect();
             const report = await fetchAttributionPerformanceReport(client, {
                 period: period || 'ALL_TIME',
                 dateBasis: dateBasis || 'LEAD_CREATED',

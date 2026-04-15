@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getDbHelper } from '@/lib/db';
-import { getServerSession } from '@/lib/auth';
+import { pool } from '@/lib/db/pool';
+import { requireUser } from '@/lib/auth/require-user';
 
 export async function GET(req: NextRequest) {
     try {
-        const session = await getServerSession(req);
-        if (!session || (session.role !== 'ADMIN' && session.role !== 'OPS')) {
+        const user = await requireUser();
+        if (!user || (user.role !== 'ADMIN' && user.role !== 'OPS')) {
             return NextResponse.json({ error: 'Unauthorized access' }, { status: 403 });
         }
 
