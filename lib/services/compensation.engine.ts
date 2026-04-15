@@ -347,8 +347,9 @@ export async function reconcileCompensationAgainstSchedule(
   const p = policyRows[0];
 
   // 2. Determine agent's current contract level passively
-  const { rows: agentRows } = await client.query(`SELECT contract_level FROM users WHERE id = $1`, [p.agent_id]);
+  const { rows: agentRows } = await client.query(`SELECT contract_level, role FROM users WHERE id = $1`, [p.agent_id]);
   const contractLevel = agentRows[0]?.contract_level ? Number(agentRows[0].contract_level) : 100;
+  const agentRole: string = agentRows[0]?.role ?? 'AGENT';
 
   // 2a. Pre-verify Payout Class availability
   const payoutClass = resolvePayoutClass(p.product_type, p.product_variant);
@@ -401,6 +402,7 @@ export async function reconcileCompensationAgainstSchedule(
     product_type: p.product_type,
     annual_premium: Number(p.annual_premium),
     agent_contract_level: contractLevel,
+    agent_role: agentRole,
     client_age: age, // might be null inherently if encrypted without DI decrypt access, but we'll run it
     term_years: p.term_years,
     product_variant: p.product_variant,
