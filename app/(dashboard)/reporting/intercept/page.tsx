@@ -41,15 +41,16 @@ const pct = (n: number) => `${n}%`;
 // ─────────────────────────────────────────────
 function StatBar({ totals }: { totals: any }) {
     const stats = [
-        { label: 'Applications', value: totals.applications?.toLocaleString() },
+        { label: 'Sold Deals', value: totals.applications?.toLocaleString() },
         { label: 'Policies', value: totals.policies_placed?.toLocaleString() },
         { label: 'Place %', value: pct(totals.placement_rate ?? 0) },
-        { label: 'App Premium', value: fmt(totals.annual_premium ?? 0) },
+        { label: 'Written Premium', value: fmt(totals.annual_premium ?? 0) },
         { label: 'Placed Premium', value: fmt(totals.placed_premium ?? 0), highlight: 'emerald' },
         { label: 'Agency Gross', value: fmt(totals.est_agency_gross ?? 0) },
         { label: 'Agent Comm', value: fmt(totals.est_agent_commission ?? 0) },
         { label: 'Net Margin', value: fmt(totals.est_net_margin ?? 0), highlight: 'navy' },
-        { label: 'Paid Out', value: fmt(totals.paid_commission ?? 0) }
+        { label: 'Paid Commission', value: fmt(totals.paid_commission ?? 0) },
+        { label: 'Chargebacks', value: totals.chargeback_count?.toLocaleString() || '0' }
     ];
     return (
         <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200 py-3 mb-6 shadow-sm flex flex-wrap items-center gap-6 px-4 sm:px-6 rounded-md overflow-x-auto">
@@ -90,10 +91,10 @@ function GroupedTable({ rows, mode, isLoading }: GroupedTableProps) {
                                 <th className="px-4 py-3 whitespace-nowrap">Previous Carrier</th>
                                 <th className="px-4 py-3 whitespace-nowrap">Campaign</th>
                             </>}
-                            <th className="px-4 py-3 text-right whitespace-nowrap">Apps</th>
+                            <th className="px-4 py-3 text-right whitespace-nowrap">Sold Deals</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap" title="Total policies written across all applications in this group">Policies</th>
-                            <th className="px-4 py-3 text-right whitespace-nowrap" title="% of applications that produced at least one policy">Place %</th>
-                            <th className="px-4 py-3 text-right whitespace-nowrap">App Prem</th>
+                            <th className="px-4 py-3 text-right whitespace-nowrap" title="% of sold applications that produced at least one IN_FORCE policy">Place %</th>
+                            <th className="px-4 py-3 text-right whitespace-nowrap">Written Prem</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap">Pl Prem</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap">Agency Gross</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap">Agent Comm</th>
@@ -157,7 +158,7 @@ function DealGrainTable({ rows, isLoading }: { rows: DealGrainRow[]; isLoading: 
                             <th className="px-4 py-3 whitespace-nowrap">Product</th>
                             <th className="px-4 py-3 whitespace-nowrap">App Status</th>
                             <th className="px-4 py-3 whitespace-nowrap">Pol Status</th>
-                            <th className="px-4 py-3 text-right whitespace-nowrap">App Prem</th>
+                            <th className="px-4 py-3 text-right whitespace-nowrap">Written Prem</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap">Pl Prem</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap">Net Margin</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap">CB</th>
@@ -334,10 +335,10 @@ export default function InterceptReportingPage() {
         exportCsv(rows, [
             { label: 'Group', key: 'group_key' },
             ...(mode === 'carrier_campaign' ? [{ label: 'Campaign', key: 'group_key_2' }] : []),
-            { label: 'Applications', key: 'application_count' },
+            { label: 'Sold Deals', key: 'application_count' },
             { label: 'Policies', key: 'policy_count' },
             { label: 'Placement %', key: 'placement_rate', format: pct },
-            { label: 'App Premium', key: 'annual_premium', format: fmt },
+            { label: 'Written Premium', key: 'annual_premium', format: fmt },
             { label: 'Placed Premium', key: 'placed_premium', format: fmt },
             { label: 'Agency Gross', key: 'est_agency_gross', format: fmt },
             { label: 'Agent Comm', key: 'est_agent_commission', format: fmt },
@@ -361,7 +362,7 @@ export default function InterceptReportingPage() {
             { label: 'App Status', key: 'application_status' },
             { label: 'Policy Status', key: 'policy_status' },
             { label: 'Commission Status', key: 'commission_status' },
-            { label: 'Annual Premium', key: 'annual_premium', format: fmt },
+            { label: 'Written Premium', key: 'annual_premium', format: fmt },
             { label: 'Placed Premium', key: 'placed_annual_premium', format: fmt },
             { label: 'Est Agent Comm', key: 'est_agent_commission', format: fmt },
             { label: 'Est Agency Gross', key: 'est_agency_gross', format: fmt },

@@ -81,6 +81,7 @@ export interface InterceptReport {
         est_agent_commission: number;
         est_net_margin: number;
         paid_commission: number;
+        chargeback_count: number;
     };
 }
 
@@ -216,6 +217,8 @@ export async function fetchInterceptReport(
               ${carrierClause}
               ${agentClause}
               ${productClause}
+              -- Enforce sold-only business: deal must have at least one policy written
+              AND EXISTS (SELECT 1 FROM policies p_req WHERE p_req.application_id = a.id)
         ),
 
         -- ② Policy aggregates per application — correct COUNT, correct status priority
@@ -320,7 +323,7 @@ export async function fetchInterceptReport(
                 -- True policy total
                 SUM(policy_count)                                                AS policies_placed,
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')::numeric
+                    COUNT(*) FILTER (WHERE policy_status = 'IN_FORCE')::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
@@ -328,7 +331,8 @@ export async function fetchInterceptReport(
                 SUM(est_agency_gross)                                            AS est_agency_gross,
                 SUM(est_agent_commission)                                        AS est_agent_commission,
                 SUM(est_net_margin)                                              AS est_net_margin,
-                SUM(paid_commission)                                             AS paid_commission
+                SUM(paid_commission)                                             AS paid_commission,
+                COUNT(*) FILTER (WHERE is_chargeback)                            AS chargeback_count
             FROM deal_grain
         ),
 
@@ -340,9 +344,9 @@ export async function fetchInterceptReport(
                 COUNT(*)                                                         AS application_count,
                 -- True policy total (sum of actual policies per deal)
                 SUM(policy_count)                                                AS policy_count,
-                -- Placement rate: % of applications that yielded ANY policy
+                -- Placement rate: % of sold applications that yield an IN_FORCE policy
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')::numeric
+                    COUNT(*) FILTER (WHERE policy_status = 'IN_FORCE')::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
@@ -365,7 +369,7 @@ export async function fetchInterceptReport(
                 -- True policy total
                 SUM(policy_count)                                                AS policy_count,
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')::numeric
+                    COUNT(*) FILTER (WHERE policy_status = 'IN_FORCE')::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
@@ -388,7 +392,7 @@ export async function fetchInterceptReport(
                 -- True policy total
                 SUM(policy_count)                                                AS policy_count,
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')::numeric
+                    COUNT(*) FILTER (WHERE policy_status = 'IN_FORCE')::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
@@ -476,7 +480,8 @@ export async function fetchInterceptReport(
         est_agency_gross: Number(rawTotals?.est_agency_gross ?? 0),
         est_agent_commission: Number(rawTotals?.est_agent_commission ?? 0),
         est_net_margin: Number(rawTotals?.est_net_margin ?? 0),
-        paid_commission: Number(rawTotals?.paid_commission ?? 0)
+        paid_commission: Number(rawTotals?.paid_commission ?? 0),
+        chargeback_count: Number(rawTotals?.chargeback_count ?? 0)
     };
 
     return { rows: detail, by_carrier, by_campaign, by_carrier_campaign, totals };
