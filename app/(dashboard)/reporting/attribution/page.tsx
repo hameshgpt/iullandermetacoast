@@ -132,31 +132,31 @@ export default function AttributionReportingPage() {
             ) 
         },
         { 
-            header: <div className="flex items-center gap-1 group relative cursor-help">Prior Carrier <Info className="w-3 h-3 text-slate-400" title="Previous Carrier is based on the first application submitted by the client."/></div>, 
+            header: <span className="flex items-center gap-1 cursor-help" title="Previous Carrier is based on the first application submitted by the client.">Prior Carrier <Info className="w-3 h-3 text-slate-400" /></span>, 
             cell: (r) => <span className="text-slate-600 font-semibold text-xs border-r border-slate-200 pr-3">{r.previous_carrier}</span> 
         },
         { header: 'Leads', cell: (r) => <span className="font-mono text-slate-700">{r.leads_count}</span> },
         { 
-            header: <div className="flex items-center gap-1 group relative cursor-help">Cont % <Info className="w-3 h-3 text-slate-400" title="Leads with a contact outcome / disposition."/></div>, 
+            header: <span className="flex items-center gap-1 cursor-help" title="Leads with a recorded contact outcome.">Cont % <Info className="w-3 h-3 text-slate-400" /></span>, 
             cell: (r) => <span className="font-mono text-slate-600">{r.leads_count > 0 ? Math.round((r.contact_count / r.leads_count) * 100) : 0}%</span> 
         },
         { 
-            header: <div className="flex items-center gap-1 group relative cursor-help">Appt % <Info className="w-3 h-3 text-slate-400" title="Leads that reached quoted or closed status."/></div>, 
+            header: <span className="flex items-center gap-1 cursor-help" title="Leads that reached a quoted or closed appointment stage.">Appt % <Info className="w-3 h-3 text-slate-400" /></span>, 
             cell: (r) => <span className="font-mono text-slate-600 border-r border-slate-200 pr-3">{r.leads_count > 0 ? Math.round((r.appointment_count / r.leads_count) * 100) : 0}%</span> 
         },
         { header: 'Quotes', cell: (r) => <span className="font-mono text-slate-700">{r.quotes_count}</span> },
         { header: 'Placed', cell: (r) => <span className="font-mono text-slate-800 font-bold border-r border-slate-200 pr-3">{r.policies_placed}</span> },
         { header: 'Wr Prem', cell: (r) => <span className="font-mono text-slate-500">${Number(r.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span> },
         { 
-            header: <div className="flex items-center gap-1 border-r border-slate-200 pr-3 group relative cursor-help">Pl Prem <Info className="w-3 h-3 text-slate-400" title="Premium exclusively from IN_FORCE policies."/></div>, 
+            header: <span className="flex items-center gap-1 cursor-help border-r border-slate-200 pr-3" title="Premium from IN_FORCE placed policies only.">Pl Prem <Info className="w-3 h-3 text-slate-400" /></span>, 
             cell: (r) => <span className="font-mono text-emerald-700 font-bold border-r border-slate-200 pr-3">${Number(r.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span> 
         },
         { 
-            header: <div className="flex items-center gap-1 group relative cursor-help">Est Agent Comm <Info className="w-3 h-3 text-slate-400" title="Estimated commission payouts for standard agents."/></div>, 
+            header: <span className="flex items-center gap-1 cursor-help" title="Estimated commission payouts based on standard agent tiers.">Est Agent Comm <Info className="w-3 h-3 text-slate-400" /></span>, 
             cell: (r) => <span className="font-mono text-slate-500">${Number(r.est_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span> 
         },
         { 
-            header: <div className="flex items-center gap-1 group relative cursor-help">Est Net Mgn <Info className="w-3 h-3 text-slate-400" title="Agency gross minus agent payout. Agency profit margin."/></div>, 
+            header: <span className="flex items-center gap-1 cursor-help" title="Agency gross commission minus agent payout — the agency's net profit margin.">Est Net Mgn <Info className="w-3 h-3 text-slate-400" /></span>, 
             cell: (r) => <span className="font-mono text-brand-navy font-bold bg-brand-slate/10 px-2 py-0.5 rounded">${Number(r.est_net_margin || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span> 
         }
     ];
