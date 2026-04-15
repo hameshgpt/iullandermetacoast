@@ -17,6 +17,7 @@ export async function GET(req: NextRequest) {
         const previousCarrier = searchParams.get('previousCarrier') || undefined;
 
         const client = await pool.connect();
+        try {
             const report = await fetchAttributionPerformanceReport(client, {
                 period: period || 'ALL_TIME',
                 dateBasis: dateBasis || 'LEAD_CREATED',
@@ -25,7 +26,9 @@ export async function GET(req: NextRequest) {
             });
 
             return NextResponse.json({ ok: true, data: report });
-        });
+        } finally {
+            client.release();
+        }
     } catch (error: any) {
         console.error('[/api/admin/reporting/attribution] Error:', error);
         return NextResponse.json({ ok: false, error: 'Failed to generate attribution report' }, { status: 500 });
