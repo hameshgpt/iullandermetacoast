@@ -251,12 +251,46 @@ export default function InterceptReportingPage() {
     const previousCarrier = searchParams.get('previousCarrier') || '';
     const activeTab = (searchParams.get('tab') || 'carrier') as TabId;
 
-    const updateUrl = (updates: Record<string, string>) => {
+    const [localCampaign, setLocalCampaign] = React.useState(campaign);
+    const [localCarrier, setLocalCarrier] = React.useState(previousCarrier);
+
+    const typingCampaignRef = React.useRef<NodeJS.Timeout | null>(null);
+    const typingCarrierRef = React.useRef<NodeJS.Timeout | null>(null);
+
+    React.useEffect(() => {
+        if (!typingCampaignRef.current && localCampaign !== campaign) setLocalCampaign(campaign);
+    }, [campaign, localCampaign]);
+
+    React.useEffect(() => {
+        if (!typingCarrierRef.current && localCarrier !== previousCarrier) setLocalCarrier(previousCarrier);
+    }, [previousCarrier, localCarrier]);
+
+    const updateUrl = (updates: Record<string, string>, replace = false) => {
         const p = new URLSearchParams(Array.from(searchParams.entries()));
         Object.entries(updates).forEach(([k, v]) => {
             if (v) p.set(k, v); else p.delete(k);
         });
-        router.push(`${pathname}?${p.toString()}`);
+        const urlStr = `${pathname}?${p.toString()}`;
+        if (replace) router.replace(urlStr, { scroll: false });
+        else router.push(urlStr, { scroll: false });
+    };
+
+    const handleCampaignChange = (val: string) => {
+        setLocalCampaign(val);
+        if (typingCampaignRef.current) clearTimeout(typingCampaignRef.current);
+        typingCampaignRef.current = setTimeout(() => {
+            updateUrl({ campaign: val }, true);
+            typingCampaignRef.current = null;
+        }, 400);
+    };
+
+    const handleCarrierChange = (val: string) => {
+        setLocalCarrier(val);
+        if (typingCarrierRef.current) clearTimeout(typingCarrierRef.current);
+        typingCarrierRef.current = setTimeout(() => {
+            updateUrl({ previousCarrier: val }, true);
+            typingCarrierRef.current = null;
+        }, 400);
     };
 
     const filters = {
@@ -301,7 +335,7 @@ export default function InterceptReportingPage() {
             { label: 'Group', key: 'group_key' },
             ...(mode === 'carrier_campaign' ? [{ label: 'Campaign', key: 'group_key_2' }] : []),
             { label: 'Applications', key: 'application_count' },
-            { label: 'Placed', key: 'policy_count' },
+            { label: 'Policies', key: 'policy_count' },
             { label: 'Placement %', key: 'placement_rate', format: pct },
             { label: 'App Premium', key: 'annual_premium', format: fmt },
             { label: 'Placed Premium', key: 'placed_premium', format: fmt },
@@ -353,8 +387,8 @@ export default function InterceptReportingPage() {
 
             <FilterBar
                 searchPlaceholder="Search campaigns..."
-                searchValue={campaign}
-                onSearchChange={v => updateUrl({ campaign: v })}
+                searchValue={localCampaign}
+                onSearchChange={handleCampaignChange}
                 filters={[
                     {
                         label: 'Date Basis',
@@ -383,8 +417,8 @@ export default function InterceptReportingPage() {
                 actions={
                     <input
                         type="text"
-                        value={previousCarrier}
-                        onChange={e => updateUrl({ previousCarrier: e.target.value })}
+                        value={localCarrier}
+                        onChange={e => handleCarrierChange(e.target.value)}
                         placeholder="Prior Carrier..."
                         className="w-36 px-3 py-1.5 bg-white border border-slate-200 rounded-md text-sm placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-accent transition-colors"
                     />
