@@ -145,7 +145,7 @@ export async function fetchInterceptReport(
         ? (() => { values.push(`%${filters.previousCarrier}%`); return `AND COALESCE(a.existing_carrier_name, 'New / Unknown') ILIKE $${idx++}`; })()
         : '';
     const agentClause = filters.agentId
-        ? (() => { values.push(filters.agentId); return `AND a.assigned_agent_id = $${idx++}`; })()
+        ? (() => { values.push(filters.agentId); return `AND c.assigned_agent_id = $${idx++}`; })()
         : '';
     const productClause = filters.productType
         ? (() => { values.push(filters.productType); return `AND a.product_type = $${idx++}`; })()
@@ -168,7 +168,7 @@ export async function fetchInterceptReport(
                 a.product_variant,
                 COALESCE(a.annual_premium, 0)                                   AS annual_premium,
                 COALESCE(a.existing_carrier_name, 'New / Unknown')              AS previous_carrier_name,
-                a.assigned_agent_id,
+                c.assigned_agent_id,
                 a.client_id,
 
                 -- Lead: prefer a.lead_source_id, fallback c.source_lead_id
@@ -229,12 +229,11 @@ export async function fetchInterceptReport(
                 SUM(COALESCE(p.annual_premium, 0)) AS placed_annual_premium,
                 -- Single representative status: highest-priority status wins
                 (ARRAY_AGG(p.status ORDER BY
-                    CASE p.status
+                    CASE p.status::text
                         WHEN 'IN_FORCE'                  THEN 8
                         WHEN 'PENDING_OPS_VERIFICATION'  THEN 6
                         WHEN 'LAPSED'                    THEN 4
                         WHEN 'CANCELLED'                 THEN 3
-                        WHEN 'CHARGEBACK'                THEN 2
                         WHEN 'DECLINED'                  THEN 1
                         ELSE 0
                     END DESC
@@ -257,12 +256,12 @@ export async function fetchInterceptReport(
                 SUM(pc.agency_net_override_spread)                              AS est_net_margin,
                 -- Payout lifecycle aggregates (commission_status)
                 SUM(
-                    CASE WHEN pc.commission_status = 'PAID'
+                    CASE WHEN pc.commission_status::text = 'PAID'
                     THEN COALESCE(pc.paid_commission, 0) ELSE 0 END
                 )                                                               AS paid_commission,
                 -- Representative payout status for display
                 (ARRAY_AGG(pc.commission_status ORDER BY
-                    CASE pc.commission_status
+                    CASE pc.commission_status::text
                         WHEN 'PAID'        THEN 5
                         WHEN 'CHARGEBACK'  THEN 4
                         WHEN 'POST_DATED'  THEN 3
@@ -271,7 +270,7 @@ export async function fetchInterceptReport(
                     END DESC
                 ))[1]                                                           AS commission_status,
                 -- Chargeback flag driven strictly by commission_status
-                BOOL_OR(pc.commission_status = 'CHARGEBACK')                    AS has_chargeback
+                BOOL_OR(pc.commission_status::text = 'CHARGEBACK')                    AS has_chargeback
             FROM policies p
             JOIN policy_commissions pc ON pc.policy_id = p.id
             WHERE p.application_id IN (SELECT application_id FROM app_base)
@@ -300,8 +299,8 @@ export async function fetchInterceptReport(
                 ab.annual_premium::numeric,
                 COALESCE(pa.placed_annual_premium, 0)::numeric           AS placed_annual_premium,
                 COALESCE(pa.policy_count, 0)::int                        AS policy_count,
-                COALESCE(pa.policy_status, 'NO_POLICY')                  AS policy_status,
-                COALESCE(ca.commission_status, 'NO_COMMISSION')          AS commission_status,
+                COALESCE(pa.policy_status::text, 'NO_POLICY')            AS policy_status,
+                COALESCE(ca.commission_status::text, 'NO_COMMISSION')    AS commission_status,
                 COALESCE(ca.est_agent_commission, 0)::numeric            AS est_agent_commission,
                 COALESCE(ca.est_agency_gross, 0)::numeric                AS est_agency_gross,
                 COALESCE(ca.est_net_margin, 0)::numeric                  AS est_net_margin,
@@ -323,7 +322,7 @@ export async function fetchInterceptReport(
                 -- True policy total
                 SUM(policy_count)                                                AS policies_placed,
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status = 'IN_FORCE')::numeric
+                    COUNT(*) FILTER (WHERE policy_status::text = 'IN_FORCE')::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
@@ -346,7 +345,7 @@ export async function fetchInterceptReport(
                 SUM(policy_count)                                                AS policy_count,
                 -- Placement rate: % of sold applications that yield an IN_FORCE policy
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status = 'IN_FORCE')::numeric
+                    COUNT(*) FILTER (WHERE policy_status::text = 'IN_FORCE')::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
@@ -369,7 +368,7 @@ export async function fetchInterceptReport(
                 -- True policy total
                 SUM(policy_count)                                                AS policy_count,
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status = 'IN_FORCE')::numeric
+                    COUNT(*) FILTER (WHERE policy_status::text = 'IN_FORCE')::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
@@ -392,7 +391,7 @@ export async function fetchInterceptReport(
                 -- True policy total
                 SUM(policy_count)                                                AS policy_count,
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status = 'IN_FORCE')::numeric
+                    COUNT(*) FILTER (WHERE policy_status::text = 'IN_FORCE')::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,

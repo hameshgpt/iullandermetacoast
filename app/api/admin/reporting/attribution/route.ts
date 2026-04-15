@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth/require-user';
 import { pool } from '@/lib/db/pool';
-import { fetchAttributionPerformanceReport, InterceptFilters } from '@/lib/repositories/attribution.repo';
+import { fetchAttributionPerformanceReport, AttributionFilters } from '@/lib/repositories/attribution.repo';
 
 export async function GET(req: NextRequest) {
     try {
@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
 
         const { searchParams } = new URL(req.url);
 
-        const filters: InterceptFilters = {
+        const filters: AttributionFilters = {
             period: (searchParams.get('period') as any) || 'ALL_TIME',
             dateBasis: (searchParams.get('dateBasis') as any) || 'APPLICATION_SUBMITTED',
             campaign: searchParams.get('campaign') || undefined,
