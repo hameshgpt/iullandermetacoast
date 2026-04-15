@@ -15,9 +15,6 @@ export async function GET(req: NextRequest) {
         const campaign = searchParams.get('campaign');
         const previousCarrier = searchParams.get('previousCarrier');
 
-        // Note: For drilldown, they click on a specific campaign/carrier row.
-        // So they pass the EXACT campaign and previousCarrier string for that row.
-        
         let dateClause = '';
         if (period !== 'ALL_TIME') {
             let periodSql = '';
@@ -39,7 +36,7 @@ export async function GET(req: NextRequest) {
 
         const values: any[] = [];
         let idx = 1;
-        
+
         let targetClause = '';
         if (campaign) {
             targetClause += ` AND COALESCE(l.utm_campaign, 'Organic') = $${idx++} `;
@@ -47,17 +44,17 @@ export async function GET(req: NextRequest) {
         }
         if (previousCarrier) {
             targetClause += ` AND COALESCE((
-                    SELECT a.existing_carrier_name 
-                    FROM applications a 
-                    JOIN clients c ON a.client_id = c.id 
-                    WHERE c.source_lead_id = l.id 
+                    SELECT a.existing_carrier_name
+                    FROM applications a
+                    JOIN clients c ON a.client_id = c.id
+                    WHERE c.source_lead_id = l.id
                     ORDER BY a.created_at ASC LIMIT 1
                 ), 'New / Unknown') = $${idx++} `;
             values.push(previousCarrier);
         }
 
         const query = `
-            SELECT 
+            SELECT
                 l.id as lead_id,
                 l.first_name,
                 l.last_name,
@@ -71,11 +68,13 @@ export async function GET(req: NextRequest) {
             LIMIT 50;
         `;
 
-        const db = await getDbHelper();
-        return await db.withTransaction(async (client) => {
+        const client = await pool.connect();
+        try {
             const { rows } = await client.query(query, values);
             return NextResponse.json({ ok: true, data: rows });
-        });
+        } finally {
+            client.release();
+        }
     } catch (error: any) {
         console.error('[/api/admin/reporting/attribution/drilldown] Error:', error);
         return NextResponse.json({ ok: false, error: 'Failed' }, { status: 500 });
