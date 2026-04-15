@@ -104,11 +104,15 @@ function buildDateClause(dateBasis: DateBasis, period: Period): string {
             WHERE p2.application_id = a.id AND p2.created_at >= ${ps}
         )`;
     } else if (dateBasis === 'COMMISSION_SETTLED') {
+        // Strict settlement basis: requires PAID commission status AND a real carrier statement date.
+        // Pending/post-dated rows never qualify under this filter.
         return `AND EXISTS (
             SELECT 1 FROM policies p2
             JOIN policy_commissions pc2 ON pc2.policy_id = p2.id
             WHERE p2.application_id = a.id
-              AND COALESCE(pc2.carrier_statement_date, pc2.created_at::date) >= ${ps}
+              AND pc2.commission_status = 'PAID'
+              AND pc2.carrier_statement_date IS NOT NULL
+              AND pc2.carrier_statement_date >= ${ps}
         )`;
     } else {
         // LEAD_CREATED — must use the same dual-path aliases as app_base
@@ -313,7 +317,12 @@ export async function fetchInterceptReport(
         totals_agg AS (
             SELECT
                 COUNT(*)                                                         AS applications,
-                COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')            AS policies_placed,
+                -- True policy total
+                SUM(policy_count)                                                AS policies_placed,
+                ROUND(
+                    COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')::numeric
+                    / NULLIF(COUNT(*)::numeric, 0) * 100
+                )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
                 SUM(placed_annual_premium)                                       AS placed_premium,
                 SUM(est_agency_gross)                                            AS est_agency_gross,
@@ -329,7 +338,13 @@ export async function fetchInterceptReport(
                 previous_carrier_name                                            AS group_key,
                 NULL::text                                                       AS group_key_2,
                 COUNT(*)                                                         AS application_count,
-                COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')            AS policy_count,
+                -- True policy total (sum of actual policies per deal)
+                SUM(policy_count)                                                AS policy_count,
+                -- Placement rate: % of applications that yielded ANY policy
+                ROUND(
+                    COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')::numeric
+                    / NULLIF(COUNT(*)::numeric, 0) * 100
+                )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
                 SUM(placed_annual_premium)                                       AS placed_premium,
                 SUM(est_agency_gross)                                            AS est_agency_gross,
@@ -347,7 +362,12 @@ export async function fetchInterceptReport(
                 utm_campaign                                                     AS group_key,
                 NULL::text                                                       AS group_key_2,
                 COUNT(*)                                                         AS application_count,
-                COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')            AS policy_count,
+                -- True policy total
+                SUM(policy_count)                                                AS policy_count,
+                ROUND(
+                    COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')::numeric
+                    / NULLIF(COUNT(*)::numeric, 0) * 100
+                )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
                 SUM(placed_annual_premium)                                       AS placed_premium,
                 SUM(est_agency_gross)                                            AS est_agency_gross,
@@ -365,7 +385,12 @@ export async function fetchInterceptReport(
                 previous_carrier_name                                            AS group_key,
                 utm_campaign                                                     AS group_key_2,
                 COUNT(*)                                                         AS application_count,
-                COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')            AS policy_count,
+                -- True policy total
+                SUM(policy_count)                                                AS policy_count,
+                ROUND(
+                    COUNT(*) FILTER (WHERE policy_status != 'NO_POLICY')::numeric
+                    / NULLIF(COUNT(*)::numeric, 0) * 100
+                )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
                 SUM(placed_annual_premium)                                       AS placed_premium,
                 SUM(est_agency_gross)                                            AS est_agency_gross,
@@ -411,25 +436,19 @@ export async function fetchInterceptReport(
             case 'by_carrier':
                 by_carrier.push({
                     ...d,
-                    placement_rate: d.application_count > 0
-                        ? Math.round((d.policy_count / d.application_count) * 100)
-                        : 0
+                    placement_rate: Number(d.placement_rate ?? 0)
                 });
                 break;
             case 'by_campaign':
                 by_campaign.push({
                     ...d,
-                    placement_rate: d.application_count > 0
-                        ? Math.round((d.policy_count / d.application_count) * 100)
-                        : 0
+                    placement_rate: Number(d.placement_rate ?? 0)
                 });
                 break;
             case 'by_cc':
                 by_carrier_campaign.push({
                     ...d,
-                    placement_rate: d.application_count > 0
-                        ? Math.round((d.policy_count / d.application_count) * 100)
-                        : 0
+                    placement_rate: Number(d.placement_rate ?? 0)
                 });
                 break;
             case 'totals':
@@ -451,7 +470,7 @@ export async function fetchInterceptReport(
     const totals = {
         applications: apps,
         policies_placed: placed,
-        placement_rate: apps > 0 ? Math.round((placed / apps) * 100) : 0,
+        placement_rate: Number(rawTotals?.placement_rate ?? 0),
         annual_premium: Number(rawTotals?.annual_premium ?? 0),
         placed_premium: Number(rawTotals?.placed_premium ?? 0),
         est_agency_gross: Number(rawTotals?.est_agency_gross ?? 0),

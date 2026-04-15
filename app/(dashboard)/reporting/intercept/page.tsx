@@ -42,7 +42,7 @@ const pct = (n: number) => `${n}%`;
 function StatBar({ totals }: { totals: any }) {
     const stats = [
         { label: 'Applications', value: totals.applications?.toLocaleString() },
-        { label: 'Placed', value: totals.policies_placed?.toLocaleString() },
+        { label: 'Policies', value: totals.policies_placed?.toLocaleString() },
         { label: 'Place %', value: pct(totals.placement_rate ?? 0) },
         { label: 'App Premium', value: fmt(totals.annual_premium ?? 0) },
         { label: 'Placed Premium', value: fmt(totals.placed_premium ?? 0), highlight: 'emerald' },
@@ -91,8 +91,8 @@ function GroupedTable({ rows, mode, isLoading }: GroupedTableProps) {
                                 <th className="px-4 py-3 whitespace-nowrap">Campaign</th>
                             </>}
                             <th className="px-4 py-3 text-right whitespace-nowrap">Apps</th>
-                            <th className="px-4 py-3 text-right whitespace-nowrap">Placed</th>
-                            <th className="px-4 py-3 text-right whitespace-nowrap">Place %</th>
+                            <th className="px-4 py-3 text-right whitespace-nowrap" title="Total policies written across all applications in this group">Policies</th>
+                            <th className="px-4 py-3 text-right whitespace-nowrap" title="% of applications that produced at least one policy">Place %</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap">App Prem</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap">Pl Prem</th>
                             <th className="px-4 py-3 text-right whitespace-nowrap">Agency Gross</th>
