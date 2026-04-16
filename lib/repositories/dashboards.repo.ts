@@ -65,7 +65,11 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     const policyAgentFilter = agentFilter.replace('agent_id', 'p.agent_id');
 
     // Leads (Decoupled from agent mapping logic completely because leads are global intake arrays, preventing crash)
-    const { rows: leads } = await client.query(`SELECT COUNT(*) FROM leads WHERE 1=1 ${getDateFilter('created_at')};`, dateProps.from || dateProps.to ? paramArgs.filter(a => typeof a !== 'string') : []);
+    let leadsDateFilter = '';
+    const leadsParams: any[] = [];
+    if (filters.dateFrom) { leadsParams.push(filters.dateFrom); leadsDateFilter += `AND created_at >= $1 `; }
+    if (filters.dateTo) { leadsParams.push(filters.dateTo); leadsDateFilter += `AND created_at < $2 `; }
+    const { rows: leads } = await client.query(`SELECT COUNT(*) FROM leads WHERE 1=1 ${leadsDateFilter};`, leadsParams);
     
     // Written Production (Active and Eligible Only)
     const { rows: written } = await client.query(`SELECT COUNT(*) as apps_count, COALESCE(SUM(annual_premium), 0) as premium FROM applications a WHERE 1=1 ${agentFilter.replace('agent_id', 'a.agent_id')} ${getDateFilter('a.submission_date')} AND ${buildEligibleAgentClause('a')};`, paramArgs);
@@ -321,22 +325,23 @@ export async function fetchCompactAttributionSummary(client: PoolClient) {
         SELECT COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as name, SUM(p.annual_premium) as premium
         FROM applications a JOIN policies p ON a.id = p.application_id LEFT JOIN leads l ON a.lead_source_id = l.id
         WHERE p.status = 'IN_FORCE'
-        GROUP BY name ORDER BY premium DESC LIMIT 1
+        GROUP BY 1 ORDER BY premium DESC LIMIT 1
     `);
-    
+
     const { rows: carriers } = await client.query(`
         SELECT COALESCE(a.existing_carrier_name, 'New / Unknown') as name, SUM(p.annual_premium) as premium
         FROM applications a JOIN policies p ON a.id = p.application_id
         WHERE p.status = 'IN_FORCE'
-        GROUP BY name ORDER BY premium DESC LIMIT 1
+        GROUP BY 1 ORDER BY premium DESC LIMIT 1
     `);
-    
+
     const { rows: combos } = await client.query(`
         SELECT COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as campaign, COALESCE(a.existing_carrier_name, 'New / Unknown') as carrier, SUM(p.annual_premium) as premium
         FROM applications a JOIN policies p ON a.id = p.application_id LEFT JOIN leads l ON a.lead_source_id = l.id
         WHERE p.status = 'IN_FORCE'
-        GROUP BY campaign, carrier ORDER BY premium DESC LIMIT 1
+        GROUP BY 1, 2 ORDER BY premium DESC LIMIT 1
     `);
+
 
     return {
         top_campaign: campaigns.length ? { name: campaigns[0].name, premium: parseFloat(campaigns[0].premium) } : null,
