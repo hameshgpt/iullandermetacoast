@@ -1,6 +1,6 @@
 import { withDbSessionContext, AppUser } from '../db/with-db-session';
 import { DashboardQueryFilters, DashboardResponseDto } from '../validators/dashboards';
-import { fetchProductionMetrics, fetchQueueSummary, fetchPremiumByCarrier, fetchPremiumByAgent, fetchRecentApplications, fetchTopProfitDrivers, fetchQueueAnomalyMetrics } from '../repositories/dashboards.repo';
+import { fetchProductionMetrics, fetchQueueSummary, fetchPremiumByCarrier, fetchPremiumByAgent, fetchRecentApplications, fetchTopProfitDrivers, fetchQueueAnomalyMetrics, fetchCompactAttributionSummary } from '../repositories/dashboards.repo';
 import { getAgentPerformanceRankings } from './performance.service';
 import { getPersistencyMetrics } from './persistency.service';
 
@@ -23,6 +23,7 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
         let performance_rankings: any[] = [];
         let persistency: any = null;
         let admin_metrics = undefined;
+        let compact_attribution = undefined;
         
         if (user.role !== 'AGENT' && !boundedAgentId) {
              premium_by_agent = await fetchPremiumByAgent(client, filters);
@@ -157,14 +158,18 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
                 anomaly_metrics,
                 alerts: computed_alerts
             };
+            
+            compact_attribution = await fetchCompactAttributionSummary(client);
         }
 
         const kpi_summary = {
+            leads_count: prod.leads_count,
             written_deal_count: prod.written_deal_count,
             written_premium: prod.written_premium,
             placed_deal_count: prod.placed_deal_count,
             placed_premium: prod.placed_premium,
             paid_commission: prod.paid_commission,
+            chargeback_count: prod.chargeback_count,
             post_dated_premium: prod.post_dated_premium,
             total_agent_commission: prod.total_agent_commission,
             total_agency_gross_commission: user.role === 'AGENT' ? undefined : prod.total_agency_gross_commission,
@@ -193,6 +198,7 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
              premium_by_carrier,
              premium_by_agent,
              recent_applications,
+             compact_attribution,
              performance_rankings,
              persistency,
              admin_metrics

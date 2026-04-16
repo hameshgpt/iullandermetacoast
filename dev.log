@@ -2954,3 +2954,1083 @@ Require stack:
  ✓ Compiled in 335ms (1208 modules)
  ✓ Compiled in 311ms (1208 modules)
  ✓ Compiled in 798ms (2366 modules)
+ ✓ Compiled in 349ms (1209 modules)
+ ✓ Compiled in 368ms (1209 modules)
+ ✓ Compiled in 568ms (2352 modules)
+ ✓ Compiled /api/admin/reporting/intercept in 167ms (1184 modules)
+[/api/admin/reporting/intercept] Error: ApiErrorResponse: Unauthorized request - No valid session structure.
+    at requireUser (webpack-internal:///(rsc)/./lib/auth/require-user.ts:17:15)
+    at async GET (webpack-internal:///(rsc)/./app/api/admin/reporting/intercept/route.ts:18:22)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1588:28) {
+  code: 'UNAUTHORIZED',
+  status: 401,
+  details: undefined
+}
+ GET /api/admin/reporting/intercept 500 in 235ms
+ ✓ Compiled in 252ms (1209 modules)
+ ✓ Compiled in 367ms (2366 modules)
+ ✓ Compiled /api/admin/reporting/intercept in 69ms (1184 modules)
+[/api/admin/reporting/intercept] Error: error: column a.assigned_agent_id does not exist
+    at /Users/alexsiegel/mcfcompanysite/node_modules/pg/lib/client.js:631:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async fetchInterceptReport (webpack-internal:///(rsc)/./lib/repositories/intercept.repo.ts:332:22)
+    at async GET (webpack-internal:///(rsc)/./app/api/admin/reporting/intercept/route.ts:32:28)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:178:21)
+    at async handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:355:24)
+    at async requestHandlerImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:379:13)
+    at async Server.requestListener (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  length: 184,
+  severity: 'ERROR',
+  code: '42703',
+  detail: undefined,
+  hint: 'Perhaps you meant to reference the column "c.assigned_agent_id".',
+  position: '965',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '3723',
+  routine: 'errorMissingColumn'
+}
+ GET /api/admin/reporting/intercept 500 in 689ms
+ ✓ Compiled in 83ms (1184 modules)
+[/api/admin/reporting/intercept] Error: error: invalid input value for enum policy_status: "CHARGEBACK"
+    at /Users/alexsiegel/mcfcompanysite/node_modules/pg/lib/client.js:631:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async fetchInterceptReport (webpack-internal:///(rsc)/./lib/repositories/intercept.repo.ts:332:22)
+    at async GET (webpack-internal:///(rsc)/./app/api/admin/reporting/intercept/route.ts:32:28)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:178:21)
+    at async handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:355:24)
+    at async requestHandlerImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:379:13)
+    at async Server.requestListener (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  length: 112,
+  severity: 'ERROR',
+  code: '22P02',
+  detail: undefined,
+  hint: undefined,
+  position: '4444',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'enum.c',
+  line: '129',
+  routine: 'enum_in'
+}
+ GET /api/admin/reporting/intercept 500 in 616ms
+ ✓ Compiled in 134ms (1184 modules)
+[/api/admin/reporting/intercept] Error: error: invalid input value for enum policy_status: "DECLINED"
+    at /Users/alexsiegel/mcfcompanysite/node_modules/pg/lib/client.js:631:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async fetchInterceptReport (webpack-internal:///(rsc)/./lib/repositories/intercept.repo.ts:331:22)
+    at async GET (webpack-internal:///(rsc)/./app/api/admin/reporting/intercept/route.ts:32:28)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:178:21)
+    at async handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:355:24)
+    at async requestHandlerImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:379:13)
+    at async Server.requestListener (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  length: 110,
+  severity: 'ERROR',
+  code: '22P02',
+  detail: undefined,
+  hint: undefined,
+  position: '4444',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'enum.c',
+  line: '129',
+  routine: 'enum_in'
+}
+ GET /api/admin/reporting/intercept 500 in 599ms
+ ✓ Compiled in 76ms (1184 modules)
+[/api/admin/reporting/intercept] Error: error: invalid input value for enum policy_status: "DECLINED"
+    at /Users/alexsiegel/mcfcompanysite/node_modules/pg/lib/client.js:631:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async fetchInterceptReport (webpack-internal:///(rsc)/./lib/repositories/intercept.repo.ts:331:22)
+    at async GET (webpack-internal:///(rsc)/./app/api/admin/reporting/intercept/route.ts:32:28)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:178:21)
+    at async handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:355:24)
+    at async requestHandlerImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:379:13)
+    at async Server.requestListener (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  length: 110,
+  severity: 'ERROR',
+  code: '22P02',
+  detail: undefined,
+  hint: undefined,
+  position: '4444',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'enum.c',
+  line: '129',
+  routine: 'enum_in'
+}
+ GET /api/admin/reporting/intercept 500 in 522ms
+ ✓ Compiled in 303ms (2393 modules)
+ ✓ Compiled in 81ms (1184 modules)
+ ✓ Compiled in 221ms (2393 modules)
+[/api/admin/reporting/intercept] Error: error: invalid input value for enum policy_status: "DECLINED"
+    at /Users/alexsiegel/mcfcompanysite/node_modules/pg/lib/client.js:631:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async fetchInterceptReport (webpack-internal:///(rsc)/./lib/repositories/intercept.repo.ts:331:22)
+    at async GET (webpack-internal:///(rsc)/./app/api/admin/reporting/intercept/route.ts:31:28)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:178:21)
+    at async handleRequest (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:355:24)
+    at async requestHandlerImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/router-server.js:379:13)
+    at async Server.requestListener (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  length: 110,
+  severity: 'ERROR',
+  code: '22P02',
+  detail: undefined,
+  hint: undefined,
+  position: '4444',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'enum.c',
+  line: '129',
+  routine: 'enum_in'
+}
+ GET /api/admin/reporting/intercept 500 in 636ms
+ ✓ Compiled in 137ms (1184 modules)
+ ✓ Compiled in 281ms (2366 modules)
+ ✓ Compiled /api/admin/reporting/intercept in 67ms (1184 modules)
+ GET /api/admin/reporting/intercept 200 in 906ms
+ ✓ Compiled in 257ms (2393 modules)
+ ✓ Compiled in 385ms (1209 modules)
+ ✓ Compiled /api/admin/reporting/attribution in 170ms (1184 modules)
+[/api/admin/reporting/intercept] Error: ApiErrorResponse: Unauthorized request - No valid session structure.
+    at requireUser (webpack-internal:///(rsc)/./lib/auth/require-user.ts:17:15)
+    at async GET (webpack-internal:///(rsc)/./app/api/admin/reporting/attribution/route.ts:18:22)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1588:28) {
+  code: 'UNAUTHORIZED',
+  status: 401,
+  details: undefined
+}
+ GET /api/admin/reporting/attribution 500 in 231ms
+ ✓ Compiled in 473ms (1210 modules)
+ ✓ Compiled /dashboard in 424ms (1207 modules)
+ GET /dashboard 200 in 649ms
+ ✓ Compiled /_not-found in 245ms (2406 modules)
+ GET /_next/static/chunks/main-app.js?v=1776305895759 404 in 307ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 302ms
+ ✓ Compiled /_error in 220ms (2408 modules)
+ GET /favicon.ico 500 in 238ms
+ GET /dashboard 200 in 106ms
+ GET /_next/static/chunks/main-app.js?v=1776305944843 404 in 18ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 18ms
+ GET /favicon.ico 500 in 5ms
+ ✓ Compiled / in 459ms (1264 modules)
+ GET / 200 in 647ms
+ GET /_next/static/chunks/main-app.js?v=1776305966991 404 in 46ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 44ms
+ GET /favicon.ico 500 in 14ms
+ GET /auth 200 in 29ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 19ms
+ GET /_next/static/chunks/app/auth/page.js 404 in 18ms
+ GET /_next/static/chunks/main-app.js?v=1776305975393 404 in 19ms
+ GET /favicon.ico 500 in 4ms
+ GET /dashboard 200 in 37ms
+ GET /_next/static/chunks/main-app.js?v=1776305984129 404 in 18ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 17ms
+ GET /favicon.ico 500 in 3ms
+ ✓ Compiled /api/dashboards in 217ms (1299 modules)
+ GET /api/dashboards 401 in 305ms
+ GET /favicon.ico 500 in 9ms
+ GET /dashboard 200 in 75ms
+ GET /_next/static/chunks/main-app.js?v=1776305996136 404 in 18ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 18ms
+ GET /favicon.ico 500 in 4ms
+ GET /auth 200 in 28ms
+ GET /_next/static/chunks/main-app.js?v=1776306001416 404 in 21ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 20ms
+ GET /_next/static/chunks/app/auth/page.js 404 in 20ms
+ GET /favicon.ico 500 in 4ms
+ GET /auth?email=admin%40metacoastfinancial.com&password=password 200 in 28ms
+ GET /_next/static/chunks/main-app.js?v=1776306011884 404 in 23ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 21ms
+ GET /_next/static/chunks/app/auth/page.js 404 in 21ms
+ GET /favicon.ico 500 in 4ms
+ GET /favicon.ico 500 in 5ms
+ GET /favicon.ico 500 in 5ms
+ GET /dashboard 200 in 29ms
+ GET /_next/static/chunks/main-app.js?v=1776306025578 404 in 18ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 17ms
+ GET /favicon.ico 500 in 4ms
+ GET /api/auth/session 404 in 17ms
+ GET /_next/static/chunks/main-app.js?v=1776306033652 404 in 15ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 16ms
+ GET /favicon.ico 500 in 4ms
+ GET /dashboard?t=123456 200 in 27ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 17ms
+ GET /_next/static/chunks/main-app.js?v=1776306040767 404 in 19ms
+ GET /favicon.ico 500 in 6ms
+ GET /_next/static/chunks/main-app.js 404 in 19ms
+ GET /_next/static/chunks/main-app.js?v=1776306072630 404 in 18ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 16ms
+ GET /favicon.ico 500 in 4ms
+ GET / 200 in 62ms
+ GET /_next/static/chunks/main-app.js?v=1776306079583 404 in 20ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 20ms
+ GET /favicon.ico 500 in 4ms
+ GET /auth 200 in 29ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 24ms
+ GET /_next/static/chunks/app/auth/page.js 404 in 23ms
+ GET /_next/static/chunks/main-app.js?v=1776306098460 404 in 28ms
+ GET /favicon.ico 500 in 4ms
+ GET /dashboard 200 in 29ms
+ GET /_next/static/chunks/main-app.js?v=1776306106193 404 in 17ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 15ms
+ GET /favicon.ico 500 in 4ms
+ GET /dashboard 200 in 26ms
+ GET /_next/static/chunks/main-app.js?v=1776306111536 404 in 19ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 17ms
+ GET /favicon.ico 500 in 4ms
+ ✓ Compiled /api/admin/reporting/attribution in 212ms (1291 modules)
+[/api/admin/reporting/intercept] Error: ApiErrorResponse: Unauthorized request - No valid session structure.
+    at requireUser (webpack-internal:///(rsc)/./lib/auth/require-user.ts:17:15)
+    at async GET (webpack-internal:///(rsc)/./app/api/admin/reporting/attribution/route.ts:18:22)
+    at async /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1588:28) {
+  code: 'UNAUTHORIZED',
+  status: 401,
+  details: undefined
+}
+ GET /api/admin/reporting/attribution 500 in 265ms
+ GET /favicon.ico 500 in 10ms
+ GET /dashboard 200 in 68ms
+ GET /_next/static/chunks/main-app.js?v=1776306126275 404 in 19ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 18ms
+ GET /favicon.ico 500 in 4ms
+ GET /api/auth/csrf 404 in 17ms
+ GET /_next/static/chunks/main-app.js?v=1776306161871 404 in 21ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 21ms
+ GET /favicon.ico 500 in 4ms
+ GET / 200 in 70ms
+ GET /_next/static/chunks/main-app.js?v=1776306196493 404 in 19ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 18ms
+ GET /favicon.ico 500 in 4ms
+ GET /auth 200 in 32ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 24ms
+ GET /_next/static/chunks/app/auth/page.js 404 in 26ms
+ GET /_next/static/chunks/main-app.js?v=1776306208045 404 in 30ms
+ GET /favicon.ico 500 in 3ms
+ GET /dashboard 200 in 31ms
+ GET /_next/static/chunks/main-app.js?v=1776306222586 404 in 19ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 18ms
+ GET /favicon.ico 500 in 4ms
+ ✓ Compiled in 633ms (2367 modules)
+ ✓ Compiled in 392ms (1210 modules)
+ ✓ Compiled in 599ms (2353 modules)
+ ✓ Compiled /preview in 450ms (2367 modules)
+Warning: Each child in a list should have a unique "key" prop.
+
+Check the top-level render call using <tbody>. See https://reactjs.org/link/warning-keys for more information.
+    at tr
+    at AdminDashboard (webpack-internal:///(ssr)/./components/dashboards/admin-dashboard.tsx:117:27)
+    at Lazy
+    at div
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at QueryClientProvider (webpack-internal:///(ssr)/./node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:23:30)
+    at Providers (webpack-internal:///(ssr)/./app/providers.tsx:14:22)
+    at Lazy
+    at body
+    at html
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at ReactDevOverlay (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/ReactDevOverlay.js:87:9)
+    at HotReload (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:322:11)
+    at Router (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:202:11)
+    at ErrorBoundaryHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:112:9)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at AppRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:564:13)
+    at Lazy
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at ServerInsertedHTMLProvider (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:24963)
+ GET /preview 200 in 591ms
+ ✓ Compiled /_not-found in 196ms (2370 modules)
+ GET /_next/static/chunks/main-app.js?v=1776307886078 404 in 257ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 253ms
+ ✓ Compiled /_error in 351ms (2372 modules)
+ GET /favicon.ico 500 in 378ms
+Warning: Each child in a list should have a unique "key" prop.
+
+Check the top-level render call using <tbody>. See https://reactjs.org/link/warning-keys for more information.
+    at tr
+    at AdminDashboard (webpack-internal:///(ssr)/./components/dashboards/admin-dashboard.tsx:117:27)
+    at Lazy
+    at div
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at QueryClientProvider (webpack-internal:///(ssr)/./node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:23:30)
+    at Providers (webpack-internal:///(ssr)/./app/providers.tsx:14:22)
+    at Lazy
+    at body
+    at html
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at ReactDevOverlay (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/ReactDevOverlay.js:87:9)
+    at HotReload (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:322:11)
+    at Router (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:202:11)
+    at ErrorBoundaryHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:112:9)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at AppRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:564:13)
+    at Lazy
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at ServerInsertedHTMLProvider (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:24963)
+ GET /preview 200 in 112ms
+ GET /_next/static/chunks/main-app.js?v=1776308092730 404 in 21ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 19ms
+ ✓ Compiled in 640ms (2368 modules)
+ ✓ Compiled in 479ms (1211 modules)
+ ✓ Compiled /preview in 375ms (1170 modules)
+Warning: Each child in a list should have a unique "key" prop.
+
+Check the top-level render call using <tbody>. See https://reactjs.org/link/warning-keys for more information.
+    at tr
+    at AdminDashboard (webpack-internal:///(ssr)/./components/dashboards/admin-dashboard.tsx:117:27)
+    at Lazy
+    at div
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at QueryClientProvider (webpack-internal:///(ssr)/./node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:23:30)
+    at Providers (webpack-internal:///(ssr)/./app/providers.tsx:14:22)
+    at Lazy
+    at body
+    at html
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at ReactDevOverlay (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/ReactDevOverlay.js:87:9)
+    at HotReload (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:322:11)
+    at Router (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:202:11)
+    at ErrorBoundaryHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:112:9)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at AppRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:564:13)
+    at Lazy
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at ServerInsertedHTMLProvider (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:24963)
+ GET /preview 200 in 446ms
+ ✓ Compiled /_not-found in 149ms (2370 modules)
+ GET /_next/static/chunks/app-pages-internals.js 404 in 186ms
+ GET /_next/static/chunks/main-app.js?v=1776308441668 404 in 187ms
+ ✓ Compiled in 656ms (2368 modules)
+ ✓ Compiled /preview in 104ms (1170 modules)
+Warning: Each child in a list should have a unique "key" prop.
+
+Check the top-level render call using <tbody>. See https://reactjs.org/link/warning-keys for more information.
+    at tr
+    at AdminDashboard (webpack-internal:///(ssr)/./components/dashboards/admin-dashboard.tsx:117:27)
+    at Lazy
+    at div
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at QueryClientProvider (webpack-internal:///(ssr)/./node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:23:30)
+    at Providers (webpack-internal:///(ssr)/./app/providers.tsx:14:22)
+    at Lazy
+    at body
+    at html
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at ReactDevOverlay (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/ReactDevOverlay.js:87:9)
+    at HotReload (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:322:11)
+    at Router (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:202:11)
+    at ErrorBoundaryHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:112:9)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at AppRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:564:13)
+    at Lazy
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at ServerInsertedHTMLProvider (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:24963)
+ GET /preview 200 in 229ms
+ ✓ Compiled /_not-found in 153ms (2370 modules)
+ GET /_next/static/chunks/main-app.js?v=1776309305675 404 in 206ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 205ms
+ ✓ Compiled in 600ms (2368 modules)
+ ✓ Compiled in 392ms (1211 modules)
+ ✓ Compiled /preview in 325ms (1170 modules)
+Warning: Each child in a list should have a unique "key" prop.
+
+Check the top-level render call using <tbody>. See https://reactjs.org/link/warning-keys for more information.
+    at tr
+    at AdminDashboard (webpack-internal:///(ssr)/./components/dashboards/admin-dashboard.tsx:117:27)
+    at Lazy
+    at div
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at QueryClientProvider (webpack-internal:///(ssr)/./node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:23:30)
+    at Providers (webpack-internal:///(ssr)/./app/providers.tsx:14:22)
+    at Lazy
+    at body
+    at html
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at ReactDevOverlay (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/ReactDevOverlay.js:87:9)
+    at HotReload (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:322:11)
+    at Router (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:202:11)
+    at ErrorBoundaryHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:112:9)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at AppRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:564:13)
+    at Lazy
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at ServerInsertedHTMLProvider (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:24963)
+ GET /preview 200 in 461ms
+ ✓ Compiled /_not-found in 149ms (2370 modules)
+ GET /_next/static/chunks/app-pages-internals.js 404 in 207ms
+ GET /_next/static/chunks/main-app.js?v=1776309708316 404 in 208ms
+ ✓ Compiled in 711ms (2368 modules)
+ ✓ Compiled /preview in 105ms (1170 modules)
+Warning: Each child in a list should have a unique "key" prop.
+
+Check the top-level render call using <tbody>. See https://reactjs.org/link/warning-keys for more information.
+    at tr
+    at AdminDashboard (webpack-internal:///(ssr)/./components/dashboards/admin-dashboard.tsx:117:27)
+    at Lazy
+    at div
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at InnerLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:242:11)
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at NotFoundErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:347:11)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at Lazy
+    at OuterLayoutRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/layout-router.js:367:11)
+    at Lazy
+    at QueryClientProvider (webpack-internal:///(ssr)/./node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:23:30)
+    at Providers (webpack-internal:///(ssr)/./app/providers.tsx:14:22)
+    at Lazy
+    at body
+    at html
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at ReactDevOverlay (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/ReactDevOverlay.js:87:9)
+    at HotReload (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:322:11)
+    at Router (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:202:11)
+    at ErrorBoundaryHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:112:9)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at AppRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:564:13)
+    at Lazy
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at r6 (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at ServerInsertedHTMLProvider (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:24963)
+ GET /preview 200 in 234ms
+ ✓ Compiled /_not-found in 150ms (2370 modules)
+ GET /_next/static/chunks/main-app.js?v=1776310147978 404 in 201ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 200ms
+ ✓ Compiled in 660ms (2366 modules)
+ ✓ Compiled in 227ms (1210 modules)
+ ✓ Compiled in 626ms (2367 modules)
+ ✓ Compiled in 358ms (1211 modules)
+ ✓ Compiled in 675ms (2367 modules)
+ ✓ Compiled in 298ms (1211 modules)
+ ✓ Compiled in 498ms (1211 modules)
+ ✓ Compiled in 258ms (1211 modules)
+ ✓ Compiled in 299ms (1211 modules)
+ ✓ Compiled in 354ms (1211 modules)
+ ✓ Compiled in 310ms (1211 modules)
+ ✓ Compiled in 328ms (2367 modules)
+ ✓ Compiled in 296ms (2367 modules)
+ ✓ Compiled in 406ms (1211 modules)
+ ✓ Compiled in 249ms (1211 modules)
+ ✓ Compiled in 211ms (1211 modules)
+ ✓ Compiled in 236ms (1211 modules)
+ ✓ Compiled in 384ms (1202 modules)
+ ✓ Compiled in 217ms (1197 modules)
+ ✓ Compiled in 208ms (1196 modules)
+ ✓ Compiled in 277ms (1196 modules)
+ ⨯ ./components/dashboards/agent-dashboard.tsx
+Error: 
+  [31mx[0m Unexpected token `div`. Expected jsx identifier
+    ,-[[36;1;4m/Users/alexsiegel/mcfcompanysite/components/dashboards/agent-dashboard.tsx[0m:40:1]
+ [2m40[0m |     }
+ [2m41[0m | 
+ [2m42[0m |     return (
+ [2m43[0m |         <div className="space-y-10 fade-in">
+    : [31;1m         ^^^[0m
+ [2m44[0m |             <LiveWinTicker />
+ [2m45[0m | 
+ [2m46[0m |             <PersonalPerformancePace />
+    `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/dashboards/agent-dashboard.tsx
+./app/(dashboard)/dashboard/page.tsx
+ ○ Compiling /dashboard ...
+ ⨯ ./components/dashboards/agent-dashboard.tsx
+Error: 
+  [31mx[0m Unexpected token `div`. Expected jsx identifier
+    ,-[[36;1;4m/Users/alexsiegel/mcfcompanysite/components/dashboards/agent-dashboard.tsx[0m:40:1]
+ [2m40[0m |     }
+ [2m41[0m | 
+ [2m42[0m |     return (
+ [2m43[0m |         <div className="space-y-10 fade-in">
+    : [31;1m         ^^^[0m
+ [2m44[0m |             <LiveWinTicker />
+ [2m45[0m | 
+ [2m46[0m |             <PersonalPerformancePace />
+    `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/dashboards/agent-dashboard.tsx
+./app/(dashboard)/dashboard/page.tsx
+ ⨯ ./components/dashboards/agent-dashboard.tsx
+Error: 
+  [31mx[0m Unexpected token `div`. Expected jsx identifier
+    ,-[[36;1;4m/Users/alexsiegel/mcfcompanysite/components/dashboards/agent-dashboard.tsx[0m:40:1]
+ [2m40[0m |     }
+ [2m41[0m | 
+ [2m42[0m |     return (
+ [2m43[0m |         <div className="space-y-10 fade-in">
+    : [31;1m         ^^^[0m
+ [2m44[0m |             <LiveWinTicker />
+ [2m45[0m | 
+ [2m46[0m |             <PersonalPerformancePace />
+    `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/dashboards/agent-dashboard.tsx
+./app/(dashboard)/dashboard/page.tsx
+ ⨯ ./components/dashboards/agent-dashboard.tsx
+Error: 
+  [31mx[0m Unexpected token `div`. Expected jsx identifier
+    ,-[[36;1;4m/Users/alexsiegel/mcfcompanysite/components/dashboards/agent-dashboard.tsx[0m:40:1]
+ [2m40[0m |     }
+ [2m41[0m | 
+ [2m42[0m |     return (
+ [2m43[0m |         <div className="space-y-10 fade-in">
+    : [31;1m         ^^^[0m
+ [2m44[0m |             <LiveWinTicker />
+ [2m45[0m | 
+ [2m46[0m |             <PersonalPerformancePace />
+    `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/dashboards/agent-dashboard.tsx
+./app/(dashboard)/dashboard/page.tsx
+ GET /dashboard 500 in 4051ms
+ GET /favicon.ico 500 in 4ms
+ GET /api/dashboards/agent 500 in 19ms
+ GET /favicon.ico 500 in 7ms
+ GET /dashboard/agent/records 500 in 8ms
+ GET /favicon.ico 500 in 7ms
+ ✓ Compiled /_not-found in 1319ms (2343 modules)
+ GET /_next/static/webpack/76cc46323488436d.webpack.hot-update.json 404 in 880ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/agent/records 404 in 35ms
+ GET /dashboard/agent/records 404 in 8ms
+ GET /favicon.ico 500 in 4ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/1.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/1.pack.gz'
+ ✓ Compiled in 1124ms (2340 modules)
+ ✓ Compiled in 629ms (2340 modules)
+ ✓ Compiled in 602ms (2356 modules)
+ ✓ Compiled in 394ms (1198 modules)
+ ✓ Compiled in 341ms (1198 modules)
+ ✓ Compiled in 283ms (1198 modules)
+ ✓ Compiled in 400ms (1198 modules)
+ ✓ Compiled in 432ms (1198 modules)
+ ✓ Compiled in 860ms (2356 modules)
+ ✓ Compiled in 267ms (1198 modules)
+ ✓ Compiled in 297ms (1198 modules)
+ ✓ Compiled in 453ms (2356 modules)
+ ✓ Compiled in 237ms (1198 modules)
+ ✓ Compiled in 268ms (1198 modules)
+ ✓ Compiled in 317ms (1198 modules)
+ ✓ Compiled in 883ms (2356 modules)
+ ✓ Compiled in 346ms (1198 modules)
+ ✓ Compiled in 305ms (1198 modules)
+ ✓ Compiled in 359ms (1198 modules)
+ ✓ Compiled in 329ms (1198 modules)
+ ✓ Compiled in 338ms (1198 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz'
+ ✓ Compiled in 351ms (1198 modules)
+ ✓ Compiled in 867ms (2356 modules)
+ ✓ Compiled in 247ms (1198 modules)
+ ✓ Compiled in 283ms (1198 modules)
+ ✓ Compiled in 349ms (1198 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz'
+ ✓ Compiled in 301ms (1198 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz'
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 632ms (1194 modules)
+ GET /dashboard 200 in 793ms
+ GET /favicon.ico 500 in 12ms
+ ✓ Compiled /api/me in 145ms (1220 modules)
+ GET /api/me 200 in 613ms
+ ✓ Compiled /api/dashboards in 313ms (1328 modules)
+ ✓ Compiled in 1ms (1341 modules)
+ ✓ Compiled in 0ms (1341 modules)
+ ✓ Compiled in 0ms (1341 modules)
+ GET /favicon.ico 500 in 10ms
+ GET /favicon.ico 500 in 5ms
+ GET /api/achievements 200 in 1319ms
+ GET /api/achievements/live 200 in 1380ms
+ GET /api/notifications 200 in 1393ms
+ GET /api/achievements/live 200 in 176ms
+ GET /api/achievements 200 in 445ms
+ GET /api/notifications 200 in 162ms
+ GET /api/dashboards?dateRange=mtd 200 in 3784ms
+ ✓ Compiled /api/admin/exceptions in 206ms (1343 modules)
+ ✓ Compiled (1345 modules)
+ GET /api/dashboards/leaderboard?period=WEEK 200 in 743ms
+ GET /api/admin/exceptions 500 in 746ms
+ GET /api/admin/exceptions 500 in 152ms
+ GET /api/dashboards/leaderboard?period=WEEK 200 in 419ms
+ ✓ Compiled /leaderboards in 454ms (2535 modules)
+ GET /leaderboards 200 in 574ms
+ GET /favicon.ico 500 in 10ms
+ GET /api/me 200 in 442ms
+ GET /api/achievements 200 in 139ms
+ GET /api/achievements 200 in 112ms
+ GET /api/notifications 200 in 455ms
+ GET /api/dashboards/leaderboard?period=WEEK 200 in 494ms
+ GET /api/achievements/live 200 in 501ms
+ GET /api/achievements/live 200 in 111ms
+ GET /api/notifications 200 in 148ms
+ GET /api/dashboards/leaderboard?period=WEEK 200 in 172ms
+ GET /api/dashboards/leaderboard?period=WEEK 200 in 117ms
+ ✓ Compiled /clients in 403ms (2544 modules)
+ GET /clients 200 in 488ms
+ GET /favicon.ico 500 in 12ms
+ GET /api/me 200 in 649ms
+ GET /api/achievements 200 in 137ms
+ ✓ Compiled /api/clients in 434ms (1363 modules)
+ GET /api/notifications 200 in 1076ms
+ GET /api/achievements 200 in 949ms
+ GET /api/achievements/live 200 in 1125ms
+ GET /api/achievements/live 200 in 165ms
+ GET /api/clients?page=1&pageSize=50 200 in 1443ms
+ GET /api/notifications 200 in 115ms
+ GET /commissions 200 in 480ms
+ GET /favicon.ico 500 in 6ms
+ GET /api/me 200 in 339ms
+ ✓ Compiled /api/commissions in 208ms (1363 modules)
+ GET /api/achievements 200 in 274ms
+ ✓ Compiled in 0ms (1363 modules)
+ ✓ Compiled in 0ms (1363 modules)
+ ✓ Compiled in 0ms (1363 modules)
+ GET /api/achievements/live 200 in 1014ms
+ GET /api/notifications 200 in 1015ms
+ GET /favicon.ico 500 in 6ms
+ GET /api/achievements 200 in 1129ms
+ GET /api/achievements/live 200 in 469ms
+ GET /api/commissions?page=1&pageSize=50&period=ALL_TIME 200 in 1515ms
+ GET /api/notifications 200 in 109ms
+ GET /api/dashboards?dateRange=mtd 200 in 3467ms
+ ○ Compiling /admin/users ...
+ ✓ Compiled /admin/users in 776ms (2573 modules)
+ GET /admin/users 200 in 904ms
+ GET /favicon.ico 500 in 11ms
+ GET /api/me 200 in 422ms
+ GET /api/achievements 200 in 200ms
+ ✓ Compiled /api/admin/users in 188ms (1382 modules)
+ ✓ Compiled in 0ms (1382 modules)
+ ✓ Compiled in 0ms (1382 modules)
+ ✓ Compiled in 0ms (1382 modules)
+ GET /favicon.ico 500 in 16ms
+ GET /api/achievements/live 200 in 1000ms
+ GET /api/notifications 200 in 1001ms
+ GET /api/achievements 200 in 961ms
+ GET /api/admin/users 200 in 1209ms
+ GET /api/achievements/live 200 in 477ms
+ GET /api/admin/users 200 in 447ms
+ GET /api/notifications 200 in 135ms
+ GET /commissions 200 in 478ms
+ GET /favicon.ico 500 in 12ms
+ GET /api/me 200 in 357ms
+ GET /api/achievements 200 in 224ms
+ GET /api/notifications 200 in 224ms
+ GET /api/achievements 200 in 113ms
+ GET /api/achievements/live 200 in 471ms
+ GET /api/achievements/live 200 in 180ms
+ GET /api/commissions?page=1&pageSize=50&period=ALL_TIME 200 in 899ms
+ GET /api/notifications 200 in 118ms
+ GET /api/dashboards?dateRange=mtd 200 in 2926ms
+ ✓ Compiled /admin/carriers in 491ms (2578 modules)
+ GET /admin/carriers 200 in 567ms
+ GET /favicon.ico 500 in 12ms
+ GET /api/me 200 in 369ms
+ ✓ Compiled /api/carriers in 174ms (1378 modules)
+ GET /api/achievements 200 in 213ms
+ ✓ Compiled in 0ms (1378 modules)
+ ✓ Compiled in 0ms (1378 modules)
+ ✓ Compiled in 1ms (1378 modules)
+ GET /api/achievements/live 200 in 900ms
+ GET /api/notifications 200 in 960ms
+ GET /api/carriers?all=true 200 in 1255ms
+ GET /api/achievements 200 in 1091ms
+ GET /api/achievements/live 200 in 444ms
+ GET /api/carriers?all=true 200 in 416ms
+ GET /api/notifications 200 in 137ms
+ GET /commissions 200 in 86ms
+ GET /favicon.ico 500 in 8ms
+ GET /api/me 200 in 71ms
+ GET /api/achievements 200 in 161ms
+ GET /api/achievements 200 in 216ms
+ GET /api/achievements/live 200 in 556ms
+ GET /api/notifications 200 in 560ms
+ GET /api/achievements/live 200 in 109ms
+ GET /api/commissions?page=1&pageSize=50&period=ALL_TIME 200 in 866ms
+ GET /api/notifications 200 in 105ms
+ GET /api/dashboards?dateRange=mtd 200 in 2729ms
+ GET /admin/carriers 200 in 41ms
+ GET /favicon.ico 500 in 7ms
+ GET /api/me 200 in 73ms
+ GET /api/achievements 200 in 142ms
+ GET /api/achievements 200 in 313ms
+ GET /api/achievements/live 200 in 673ms
+ GET /api/notifications 200 in 682ms
+ GET /api/carriers?all=true 200 in 713ms
+ GET /api/achievements/live 200 in 225ms
+ GET /api/carriers?all=true 200 in 217ms
+ GET /api/notifications 200 in 101ms
+ ○ Compiling /recruiting ...
+ ✓ Compiled /recruiting in 772ms (2548 modules)
+ GET /recruiting 200 in 1267ms
+ GET /api/me 200 in 126ms
+ GET /api/achievements 200 in 164ms
+ ○ Compiling /api/recruiting ...
+ ✓ Compiled /api/recruiting in 557ms (2555 modules)
+ GET /favicon.ico 500 in 538ms
+ GET /favicon.ico 500 in 7ms
+ GET /api/achievements 200 in 909ms
+ GET /api/notifications 200 in 1077ms
+ GET /api/achievements/live 200 in 1087ms
+ GET /api/recruiting?limit=1000 200 in 1109ms
+ GET /api/achievements/live 200 in 114ms
+ GET /api/notifications 200 in 120ms
+ GET /commissions 200 in 396ms
+ GET /favicon.ico 500 in 7ms
+ GET /api/me 200 in 74ms
+ GET /api/achievements 200 in 158ms
+ GET /api/achievements/live 200 in 690ms
+ GET /api/achievements 200 in 582ms
+ GET /api/achievements/live 200 in 109ms
+ GET /api/notifications 200 in 907ms
+ GET /api/commissions?page=1&pageSize=50&period=ALL_TIME 200 in 1158ms
+ GET /api/notifications 200 in 127ms
+ GET /api/dashboards?dateRange=mtd 200 in 3123ms
+ GET /recruiting 200 in 506ms
+ GET /favicon.ico 500 in 7ms
+ GET /api/me 200 in 72ms
+ GET /api/achievements 200 in 143ms
+ GET /api/achievements 200 in 131ms
+ GET /api/notifications 200 in 539ms
+ GET /api/achievements/live 200 in 537ms
+ GET /api/achievements/live 200 in 105ms
+ GET /api/recruiting?limit=1000 200 in 780ms
+ GET /api/notifications 200 in 107ms
+ GET /commissions 200 in 391ms
+ GET /api/me 200 in 122ms
+ GET /favicon.ico 500 in 18ms
+ GET /api/achievements 200 in 183ms
+ GET /api/achievements 200 in 115ms
+ GET /api/notifications 200 in 598ms
+ GET /api/achievements/live 200 in 835ms
+ GET /api/achievements/live 200 in 196ms
+ GET /api/commissions?page=1&pageSize=50&period=ALL_TIME 200 in 1073ms
+ GET /api/notifications 200 in 107ms
+ GET /api/dashboards?dateRange=mtd 200 in 3217ms
+ GET /api/achievements/live 200 in 454ms
+ GET /api/notifications 200 in 181ms
+ GET /api/notifications 200 in 115ms
+ GET /api/achievements/live 200 in 421ms
+ GET /api/notifications 200 in 186ms
+ GET /api/notifications 200 in 121ms
+ GET /api/achievements/live 200 in 483ms
+ GET /api/notifications 200 in 206ms
+ GET /api/notifications 200 in 125ms
+ GET /api/achievements/live 200 in 519ms
+ GET /api/notifications 200 in 201ms
+ GET /api/notifications 200 in 131ms
+ GET /api/achievements/live 200 in 459ms
+ GET /api/notifications 200 in 186ms
+ GET /api/notifications 200 in 121ms
+ GET /api/achievements/live 200 in 508ms
+ GET /api/notifications 200 in 177ms
+ GET /api/notifications 200 in 133ms
+ GET /api/achievements/live 200 in 498ms
+ GET /api/notifications 200 in 186ms
+ GET /api/notifications 200 in 117ms
+ GET /api/achievements/live 200 in 502ms
+ GET /api/notifications 200 in 440ms
+ GET /api/notifications 200 in 112ms
+ GET /api/achievements/live 200 in 433ms
+ GET /api/notifications 200 in 459ms
+ GET /api/notifications 200 in 189ms
+ GET /api/achievements/live 200 in 506ms
+ GET /api/notifications 200 in 544ms
+ GET /api/notifications 200 in 143ms
+ GET /api/achievements/live 200 in 478ms
+ GET /api/notifications 200 in 447ms
+ GET /api/notifications 200 in 120ms
+ GET /api/achievements/live 200 in 488ms
+ GET /api/notifications 200 in 471ms
+ GET /api/notifications 200 in 117ms
+ GET /api/achievements/live 200 in 510ms
+ GET /api/notifications 200 in 471ms
+ GET /api/notifications 200 in 139ms
+ GET /api/achievements/live 200 in 394ms
+ GET /api/notifications 200 in 535ms
+ GET /api/notifications 200 in 117ms
+ GET /api/achievements/live 200 in 452ms
+ GET /api/notifications 200 in 583ms
+ GET /api/notifications 200 in 136ms
+ GET /api/achievements/live 200 in 447ms
+ GET /api/notifications 200 in 506ms
+ GET /api/notifications 200 in 136ms
+ GET /api/achievements/live 200 in 547ms
+ GET /api/notifications 200 in 473ms
+ GET /api/notifications 200 in 113ms
+ GET /api/achievements/live 200 in 543ms

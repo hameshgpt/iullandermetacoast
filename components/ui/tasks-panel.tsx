@@ -92,7 +92,7 @@ export function TasksPanel({ entityType, entityId }: TasksPanelProps) {
                             </div>
                         ))}
 
-                        {closedTasks.length > 0 && <div className="border-t border-slate-200 pt-4 mt-4 text-xs font-semibold text-slate-400 uppercase">Completed</div>}
+                        {closedTasks.length > 0 && <div className="border-t border-slate-200 pt-4 mt-4 text-[13px] font-medium text-slate-500 tracking-wide">Completed</div>}
                         
                         {closedTasks.map((task: any) => (
                             <div key={task.id} className="flex items-start gap-3 opacity-60 bg-slate-50 border border-slate-200 rounded-md p-3">

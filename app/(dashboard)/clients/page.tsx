@@ -59,7 +59,7 @@ export default function ClientsListPage() {
     });
 
     const columns: ColumnDef<ClientRow>[] = [
-        { header: 'Name', cell: (r) => <span className="font-bold text-slate-900 tracking-tight">{r.first_name} {r.last_name}</span> },
+        { header: 'Name', cell: (r) => <span className="font-medium text-[14px] text-slate-800 tracking-tight">{r.first_name} {r.last_name}</span> },
         { header: 'Status', cell: (r) => (
             <Badge variant={
                 r.status === 'ACTIVE' ? 'active' :
@@ -69,10 +69,10 @@ export default function ClientsListPage() {
                 {r.status}
             </Badge>
         )},
-        { header: 'Email', cell: (r) => <span className="text-xs text-slate-400">{r.email || '-'}</span> },
-        { header: 'Phone', cell: (r) => <span className="font-mono text-xs font-medium text-slate-400">{formatPhone(r.phone)}</span> },
-        { header: 'State', cell: (r) => <span className="text-xs text-slate-400 uppercase">{r.state || '-'}</span> },
-        { header: 'Source', cell: (r) => r.source_lead_id ? <span className="text-[10px] font-mono bg-blue-50/50 text-blue-600/70 px-1.5 py-0.5 rounded border border-blue-100/50">Converted</span> : <span className="text-[10px] font-mono text-slate-300/80 uppercase tracking-wider">Direct</span> }
+        { header: 'Email', cell: (r) => <span className="text-[13px] font-normal text-slate-500">{r.email || '-'}</span> },
+        { header: 'Phone', cell: (r) => <span className="tracking-tight text-[13px] font-medium text-slate-500">{formatPhone(r.phone)}</span> },
+        { header: 'State', cell: (r) => <span className="text-[12px] font-medium text-slate-500 tracking-wide">{r.state || '-'}</span> },
+        { header: 'Source', cell: (r) => r.source_lead_id ? <span className="text-[11px] font-medium bg-slate-50 text-slate-600 px-2.5 py-1 rounded-md border border-slate-200 flex items-center w-max gap-1">Converted</span> : <span className="text-[11px] font-medium text-slate-500 px-2.5 py-1 flex items-center w-max gap-1">Direct</span> }
     ];
 
     if (isError) return <ErrorState message={error instanceof Error ? error.message : 'An unexpected error occurred loading clients.'} />;
@@ -88,9 +88,9 @@ export default function ClientsListPage() {
                 actions={
                     <button 
                         onClick={() => setIsCreateOpen(true)}
-                        className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate transform duration-200 hover:shadow-md active:scale-[0.98]"
+                        className="inline-flex items-center justify-center rounded-md bg-white border border-slate-200 px-4 py-2 text-[13px] font-medium text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 transition-colors"
                     >
-                        <Plus className="mr-1.5 h-4 w-4" />
+                        <Plus className="mr-1.5 h-4 w-4 text-slate-400" />
                         New Client
                     </button>
                 }
@@ -124,9 +124,9 @@ export default function ClientsListPage() {
                 emptyAction={
                     <button 
                         onClick={() => setIsCreateOpen(true)} 
-                        className="px-4 py-2 bg-brand-navy text-white rounded-md text-sm font-semibold hover:bg-brand-slate transition-colors shadow-sm flex items-center gap-2 transform duration-200 hover:shadow-md active:scale-[0.98]"
+                        className="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-md text-[13px] font-medium hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-2"
                     >
-                        <Plus className="w-4 h-4" /> Add Direct Client
+                        <Plus className="w-4 h-4 text-slate-400" /> Add Direct Client
                     </button>
                 }
             />

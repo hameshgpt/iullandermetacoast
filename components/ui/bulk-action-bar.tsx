@@ -52,8 +52,8 @@ export function BulkActionBar({ selectedIds, onClearSelection, isTaskMode, onAss
                         )}
                     </div>
                     <div>
-                        <p className="text-white text-xs font-bold whitespace-nowrap">{selectedIds.length} Record(s) Selected</p>
-                        <p className="text-slate-400 text-[10px] font-medium tracking-wider uppercase">Bulk Operations Active</p>
+                        <p className="text-white text-[13px] font-semibold whitespace-nowrap">{selectedIds.length} Record(s) Selected</p>
+                        <p className="text-slate-400 text-[11px] font-medium tracking-wide">Bulk Operations Active</p>
                     </div>
                 </div>
 
@@ -63,21 +63,21 @@ export function BulkActionBar({ selectedIds, onClearSelection, isTaskMode, onAss
                             <button 
                                 onClick={() => updateStatusMutation.mutate('IN_PROGRESS')}
                                 disabled={updateStatusMutation.isPending}
-                                className="px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-500 hover:bg-amber-500 hover:text-white transition-colors text-[10px] font-bold tracking-widest uppercase flex items-center gap-1.5"
+                                className="px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-500 hover:bg-amber-500 hover:text-white transition-colors text-[12px] font-medium tracking-wide flex items-center gap-1.5"
                             >
                                 {updateStatusMutation.isPending ? <Loader2 className="w-3 h-3 animate-spin"/> : <Clock className="w-3 h-3" />} Progress
                             </button>
                             <button 
                                 onClick={() => updateStatusMutation.mutate('DONE')}
                                 disabled={updateStatusMutation.isPending}
-                                className="px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-white transition-colors text-[10px] font-bold tracking-widest uppercase flex items-center gap-1.5"
+                                className="px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-white transition-colors text-[12px] font-medium tracking-wide flex items-center gap-1.5"
                             >
                                 {updateStatusMutation.isPending ? <Loader2 className="w-3 h-3 animate-spin"/> : <CheckCircle2 className="w-3 h-3" />} Complete
                             </button>
                             {onAssignTask && (
                                 <button 
                                     onClick={onAssignTask}
-                                    className="px-4 py-1.5 rounded-full bg-brand-navy/30 text-brand-light hover:bg-brand-navy hover:text-white transition-colors text-[10px] font-bold tracking-widest uppercase flex items-center gap-1.5"
+                                    className="px-4 py-1.5 rounded-full bg-brand-navy/30 text-brand-light hover:bg-brand-navy hover:text-white transition-colors text-[12px] font-medium tracking-wide flex items-center gap-1.5"
                                 >
                                     <LayoutGrid className="w-3 h-3" /> Assign Owner
                                 </button>
@@ -88,7 +88,7 @@ export function BulkActionBar({ selectedIds, onClearSelection, isTaskMode, onAss
                             {onAssignTask && (
                                 <button 
                                     onClick={onAssignTask}
-                                    className="px-4 py-1.5 rounded-full bg-brand-light text-brand-navy border border-brand-navy/20 hover:bg-brand-navy hover:text-white transition-colors text-[10px] font-bold tracking-widest uppercase flex items-center gap-1.5"
+                                    className="px-4 py-1.5 rounded-full bg-brand-light text-brand-navy border border-brand-navy/20 hover:bg-brand-navy hover:text-white transition-colors text-[12px] font-medium tracking-wide flex items-center gap-1.5"
                                 >
                                     <LayoutGrid className="w-3 h-3" /> Batch Delegate / Assign Task
                                 </button>

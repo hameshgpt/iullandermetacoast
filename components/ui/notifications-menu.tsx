@@ -58,7 +58,7 @@ export function NotificationsMenu() {
                             {unreadCount > 0 && (
                                 <button 
                                     onClick={() => markReadMutation.mutate()}
-                                    className="text-[10px] font-bold uppercase tracking-wider text-brand-navy hover:text-brand-navy/80 transition-colors flex items-center gap-1"
+                                    className="text-[12px] font-medium tracking-wide text-brand-navy hover:text-brand-navy/80 transition-colors flex items-center gap-1"
                                 >
                                     <CheckCircle2 className="w-3 h-3" /> Mark read
                                 </button>
@@ -87,7 +87,7 @@ export function NotificationsMenu() {
                                                         {n.message}
                                                     </p>
                                                     <div className="flex items-center justify-between mt-2">
-                                                        <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400">
+                                                        <span className="text-[11px] font-medium tracking-wide text-slate-500">
                                                             {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
                                                         </span>
                                                         {n.link_target && (

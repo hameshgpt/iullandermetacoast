@@ -7,17 +7,24 @@ export async function fetchQueueSummary(client: PoolClient, agentId?: string): P
     const params = agentId ? [agentId] : [];
 
     const { rows: pdRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE payment_timing = 'POST_DATED' AND scheduled_draft_date IS NOT NULL AND scheduled_draft_date > CURRENT_DATE ${agentFilter};`, params);
-    const { rows: uwRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE referred_to_underwriting = true ${agentFilter};`, params);
+    
+    // True stalled underwriting (older than 3 days)
+    const { rows: uwRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE referred_to_underwriting = true AND created_at < CURRENT_DATE - INTERVAL '3 days' ${agentFilter};`, params);
+    
     const { rows: importRows } = await client.query(`SELECT COUNT(*) FROM carrier_imports WHERE status IN ('RECONCILIATION_REQUIRED', 'FAILED');`);
     
     // Add Needs Review Queue mapping, conditionally applying the standard scope filter if requested
     const { rows: nrRows } = await client.query(`SELECT COUNT(*) FROM policy_commissions WHERE comp_status = 'NEEDS_REVIEW' ${agentFilter};`, params);
 
+    // Pending Ops Verification Queue
+    const { rows: opsRows } = await client.query(`SELECT COUNT(*) FROM policies WHERE status = 'PENDING_OPS_VERIFICATION' ${agentFilter};`, params);
+
     return {
         post_dated_applications: parseInt(pdRows[0].count, 10),
         underwriting_referrals: parseInt(uwRows[0].count, 10),
         reconciliation_imports: parseInt(importRows[0].count, 10),
-        needs_review_commissions: parseInt(nrRows[0].count, 10)
+        needs_review_commissions: parseInt(nrRows[0].count, 10),
+        pending_ops_verification: parseInt(opsRows[0].count, 10)
     };
 }
 
@@ -77,6 +84,9 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     // Paid Commissions
     const { rows: comms } = await client.query(`SELECT COALESCE(SUM(c.paid_commission), 0) as paid FROM policy_commissions c JOIN policies p ON c.policy_id = p.id WHERE c.commission_status = 'PAID' ${policyAgentFilter} ${getDateFilter('c.carrier_statement_date')};`, paramArgs);
 
+    // Chargeback Count
+    const { rows: chargebacks } = await client.query(`SELECT COUNT(*) as cb_count FROM policy_commissions c JOIN policies p ON c.policy_id = p.id WHERE c.commission_status = 'CHARGEBACK' ${policyAgentFilter} ${getDateFilter('c.carrier_statement_date')};`, paramArgs);
+
     // Performance Records (Largest Premium, Best Day, Best Month)
     const { rows: largestPremium } = await client.query(`SELECT COALESCE(MAX(annual_premium), 0) as max_prem FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')};`, paramArgs);
     const { rows: bestDay } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as daily_sum FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE(submission_date) ORDER BY daily_sum DESC LIMIT 1;`, paramArgs);
@@ -122,6 +132,7 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         placed_deal_count: parseInt(placed[0].policy_count, 10),
         placed_premium: parseFloat(placed[0].premium),
         paid_commission: parseFloat(comms[0].paid),
+        chargeback_count: parseInt(chargebacks[0].cb_count, 10),
         post_dated_premium: parseFloat(postDated[0].premium),
         total_agent_commission: parseFloat(comps[0].agent_comm), // Exact definitive tracking column
         estimated_pipeline_commission: parseFloat(estComps[0]?.est_agent_comm || 0),
@@ -302,5 +313,34 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient) {
             resolved_by: r.resolver_first ? `${r.resolver_first} ${r.resolver_last}` : 'SYSTEM',
             resolved_at: r.resolved_at
         }))
+    };
+}
+
+export async function fetchCompactAttributionSummary(client: PoolClient) {
+    const { rows: campaigns } = await client.query(`
+        SELECT COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as name, SUM(p.annual_premium) as premium
+        FROM applications a JOIN policies p ON a.id = p.application_id LEFT JOIN leads l ON a.lead_source_id = l.id
+        WHERE p.status = 'IN_FORCE'
+        GROUP BY name ORDER BY premium DESC LIMIT 1
+    `);
+    
+    const { rows: carriers } = await client.query(`
+        SELECT COALESCE(a.existing_carrier_name, 'New / Unknown') as name, SUM(p.annual_premium) as premium
+        FROM applications a JOIN policies p ON a.id = p.application_id
+        WHERE p.status = 'IN_FORCE'
+        GROUP BY name ORDER BY premium DESC LIMIT 1
+    `);
+    
+    const { rows: combos } = await client.query(`
+        SELECT COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as campaign, COALESCE(a.existing_carrier_name, 'New / Unknown') as carrier, SUM(p.annual_premium) as premium
+        FROM applications a JOIN policies p ON a.id = p.application_id LEFT JOIN leads l ON a.lead_source_id = l.id
+        WHERE p.status = 'IN_FORCE'
+        GROUP BY campaign, carrier ORDER BY premium DESC LIMIT 1
+    `);
+
+    return {
+        top_campaign: campaigns.length ? { name: campaigns[0].name, premium: parseFloat(campaigns[0].premium) } : null,
+        top_carrier: carriers.length ? { name: carriers[0].name, premium: parseFloat(carriers[0].premium) } : null,
+        best_combo: combos.length ? { campaign: combos[0].campaign, carrier: combos[0].carrier, premium: parseFloat(combos[0].premium) } : null
     };
 }

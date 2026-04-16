@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { EntityHeader } from '@/components/ui/entity-header';
+import { Plus } from 'lucide-react';
 
 type UserRow = {
     id: string;
@@ -126,42 +128,54 @@ export default function AdminUsersPage() {
         }
     }
 
-    if (loading) return <div className="p-8 text-gray-400">Loading...</div>;
+    if (loading) return <div className="p-8 text-slate-400">Loading directory...</div>;
 
     return (
-        <div className="p-8 max-w-6xl mx-auto" data-testid="admin-users-page">
+        <div className="w-full relative space-y-6" data-testid="admin-users-page">
+            <EntityHeader 
+                title="User Management"
+                subtitle="Active personnel identity and platform access."
+                actions={
+                    <button 
+                        onClick={() => setShowCreate(!showCreate)}
+                        className="inline-flex items-center justify-center rounded-md bg-white border border-slate-200 px-4 py-2 text-[13px] font-medium text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 transition-colors"
+                    >
+                        {showCreate ? 'Cancel Session' : <><Plus className="mr-1.5 h-4 w-4 text-slate-400" /> New User</>}
+                    </button>
+                }
+            />
+
             {/* Reset Password Modal */}
             {resetUserId && (
-                <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center" onClick={() => setResetUserId(null)}>
-                    <div className="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md mx-4 relative" onClick={e => e.stopPropagation()}>
-                        <div className="absolute top-0 left-0 w-full h-1 bg-blue-500 rounded-t-xl"></div>
-                        <h3 className="text-lg font-bold text-slate-900 mb-1">Reset Password</h3>
-                        <p className="text-sm text-slate-500 mb-5">Set a new password for <strong>{resetUserName}</strong></p>
+                <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center" onClick={() => setResetUserId(null)}>
+                    <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md mx-4 relative" onClick={e => e.stopPropagation()}>
+                        <h3 className="text-xl font-normal text-slate-900 mb-1">Reset Password</h3>
+                        <p className="text-sm text-slate-500 mb-6">Set a new key for <span className="font-medium text-slate-700">{resetUserName}</span></p>
                         <form onSubmit={submitResetPassword}>
-                            <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">New Password</label>
+                            <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">New Password</label>
                             <input
                                 autoFocus
                                 required
                                 type="text"
                                 value={resetNewPwd}
                                 onChange={e => setResetNewPwd(e.target.value)}
-                                placeholder="Enter new password"
-                                className="w-full border border-slate-300 rounded-md p-2.5 text-sm font-mono mb-4 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
+                                placeholder="Enter secure key..."
+                                className="w-full border border-slate-300 rounded-lg p-3 text-[13px] font-mono mb-6 focus:border-brand-navy focus:ring-1 focus:ring-brand-navy outline-none transition-shadow"
                             />
                             <div className="flex gap-3">
                                 <button
                                     type="button"
                                     onClick={() => setResetUserId(null)}
-                                    className="flex-1 py-2.5 rounded-md text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
+                                    className="flex-1 py-2.5 rounded-lg text-[13px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={resetSubmitting || !resetNewPwd}
-                                    className="flex-1 py-2.5 rounded-md text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                                    className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-brand-navy hover:bg-slate-800 disabled:opacity-50 transition-colors"
                                 >
-                                    {resetSubmitting ? 'Resetting...' : 'Reset Password'}
+                                    {resetSubmitting ? 'Updating...' : 'Confirm Reset'}
                                 </button>
                             </div>
                         </form>
@@ -169,37 +183,27 @@ export default function AdminUsersPage() {
                 </div>
             )}
 
-            <div className="mb-8 flex items-baseline justify-between">
-                <div>
-                    <h1 className="text-2xl font-black tracking-tight text-brand-navy">Users</h1>
-                </div>
-                <button className="bg-slate-900 text-white px-4 py-2 rounded font-bold text-[11px] uppercase tracking-widest hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]" onClick={() => setShowCreate(!showCreate)}>
-                    {showCreate ? 'Cancel' : '+ New User'}
-                </button>
-            </div>
-
-            {error && <div className="p-4 bg-red-50 text-red-600 rounded-md mb-6 font-semibold">{error}</div>}
+            {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm font-medium">{error}</div>}
 
             {showCreate && (
-                <div className="p-6 mb-8 border border-slate-200 bg-white rounded-xl shadow-sm relative overflow-hidden">
-                    <div className="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
-                    <h3 className="text-lg font-bold text-slate-800 mb-4">Add New User</h3>
-                    <form onSubmit={handleCreate} className="grid grid-cols-2 gap-4 max-w-2xl">
+                <div className="bg-transparent rounded-2xl border border-brand-accent/20 border-dashed sys-tbl-shell overflow-hidden p-8 relative">
+                    <h3 className="text-lg font-medium text-slate-800 mb-6">Provision Identity</h3>
+                    <form onSubmit={handleCreate} className="grid grid-cols-2 gap-x-6 gap-y-5 max-w-2xl">
                         <div>
-                            <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">First Name</label>
-                            <input required value={fName} onChange={e => setFName(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
+                            <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">First Name</label>
+                            <input required value={fName} onChange={e => setFName(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-[14px] bg-slate-50/50 focus:bg-white focus:border-brand-navy outline-none transition-all" />
                         </div>
                         <div>
-                            <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Last Name</label>
-                            <input required value={lName} onChange={e => setLName(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
+                            <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Last Name</label>
+                            <input required value={lName} onChange={e => setLName(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-[14px] bg-slate-50/50 focus:bg-white focus:border-brand-navy outline-none transition-all" />
                         </div>
-                        <div>
-                            <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Email</label>
-                            <input required type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
+                        <div className="col-span-2 sm:col-span-1">
+                            <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Email Directory</label>
+                            <input required type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-[14px] bg-slate-50/50 focus:bg-white focus:border-brand-navy outline-none transition-all" />
                         </div>
-                        <div>
-                            <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Role</label>
-                            <select value={role} onChange={e => setRole(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm bg-white">
+                        <div className="col-span-2 sm:col-span-1">
+                            <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Platform Role</label>
+                            <select value={role} onChange={e => setRole(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-[14px] bg-slate-50/50 focus:bg-white focus:border-brand-navy outline-none transition-all">
                                 <option value="AGENT">AGENT</option>
                                 <option value="RECRUITER">RECRUITER</option>
                                 <option value="MANAGER">MANAGER</option>
@@ -208,65 +212,67 @@ export default function AdminUsersPage() {
                             </select>
                         </div>
                         <div className="col-span-2">
-                            <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Initial Password</label>
-                            <input required type="text" value={pwd} onChange={e => setPwd(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm font-mono" placeholder="Set a strong temporary password" />
+                            <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Initial Access Key</label>
+                            <input required type="text" value={pwd} onChange={e => setPwd(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-[14px] font-mono bg-slate-50/50 focus:bg-white focus:border-brand-navy outline-none transition-all" placeholder="Set temporary payload..." />
                         </div>
-                        <div className="col-span-2 mt-2">
-                            <button type="submit" disabled={createSubmitting} className="w-full py-2.5 rounded text-white font-bold text-[12px] uppercase tracking-widest bg-slate-900 hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
-                                {createSubmitting ? 'Provisioning...' : 'Execute Provisioning'}
+                        <div className="col-span-2 mt-4">
+                            <button type="submit" disabled={createSubmitting} className="w-full sm:w-auto px-8 py-3 rounded-lg text-white font-medium text-[13px] bg-brand-navy hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm">
+                                {createSubmitting ? 'Provisioning...' : 'Provision User Account'}
                             </button>
                         </div>
                     </form>
                 </div>
             )}
 
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <table className="w-full text-sm text-left">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold tracking-wider">
-                        <tr>
-                            <th className="px-6 py-4">User</th>
-                            <th className="px-6 py-4">Role</th>
-                            <th className="px-6 py-4">Status</th>
-                            <th className="px-6 py-4 text-right">Controls</th>
-                        </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                        {users.map(u => {
-                            const isHighlighted = highlightId === u.id;
-                            return (
-                            <tr key={u.id} className={`${isHighlighted ? 'bg-amber-50/60 shadow-inner border-l-4 border-amber-400' : 'hover:bg-slate-50/50'} transition-all duration-700`}>
-                                <td className="px-6 py-4">
-                                    <div className="font-bold text-slate-900">{u.first_name} {u.last_name}</div>
-                                    <div className="text-xs text-slate-500 font-medium">{u.email}</div>
-                                </td>
-                                <td className="px-6 py-4">
-                                    <span className="inline-flex px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">{u.role}</span>
-                                </td>
-                                <td className="px-6 py-4">
-                                    {u.is_active ? (
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
-                                            <div className="w-1.5 h-1.5 rounded-full bg-teal-500"></div> Active
-                                        </span>
-                                    ) : (
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-50 text-red-700 border border-red-200">
-                                            <div className="w-1.5 h-1.5 rounded-full bg-red-500"></div> Disabled
-                                        </span>
-                                    )}
-                                </td>
-                                <td className="px-6 py-4 text-right space-x-2">
-                                    <button onClick={() => openResetModal(u)} className="text-[10px] font-bold uppercase tracking-widest text-slate-600 hover:text-brand-navy bg-white border border-slate-200 hover:border-brand-navy/30 px-3 py-1.5 rounded shadow-sm transition-colors">Reset Pwd</button>
-                                    <button 
-                                        onClick={() => toggleStatus(u.id, u.is_active)} 
-                                        className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded shadow-sm transition-colors border ${u.is_active ? 'text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border-red-200' : 'text-teal-700 hover:text-teal-800 bg-teal-50 hover:bg-teal-100 border-teal-200'}`}
-                                    >
-                                        {u.is_active ? 'Disable' : 'Reactivate'}
-                                    </button>
-                                </td>
+            <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden">
+                <div className="overflow-x-auto">
+                    <table className="w-full text-sm text-left align-middle border-collapse">
+                        <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                            <tr>
+                                <th className="px-6 py-3.5 whitespace-nowrap">User</th>
+                                <th className="px-6 py-3.5 whitespace-nowrap">Role</th>
+                                <th className="px-6 py-3.5 whitespace-nowrap">Status</th>
+                                <th className="px-6 py-3.5 whitespace-nowrap text-right">Controls</th>
                             </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody className="bg-transparent divide-y divide-slate-50">
+                            {users.map(u => {
+                                const isHighlighted = highlightId === u.id;
+                                return (
+                                <tr key={u.id} className={`${isHighlighted ? 'bg-amber-50/60 shadow-inner border-l-2 border-amber-400' : 'hover:bg-slate-50/50'} transition-all duration-700`}>
+                                    <td className="px-6 py-4">
+                                        <div className="font-medium text-[14px] text-slate-800 tracking-tight">{u.first_name} {u.last_name}</div>
+                                        <div className="text-[13px] font-normal text-slate-500 mt-0.5">{u.email}</div>
+                                    </td>
+                                    <td className="px-6 py-4">
+                                        <span className="inline-flex px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200">{u.role}</span>
+                                    </td>
+                                    <td className="px-6 py-4">
+                                        {u.is_active ? (
+                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                                                Active
+                                            </span>
+                                        ) : (
+                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-50 text-slate-500 border border-slate-200/60">
+                                                Disabled
+                                            </span>
+                                        )}
+                                    </td>
+                                    <td className="px-6 py-4 text-right space-x-2">
+                                        <button onClick={() => openResetModal(u)} className="text-[12px] font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 px-3 py-1.5 rounded-md shadow-sm transition-colors">Reset Pwd</button>
+                                        <button 
+                                            onClick={() => toggleStatus(u.id, u.is_active)} 
+                                            className={`text-[12px] font-medium px-3 py-1.5 rounded-md shadow-sm transition-colors border ${u.is_active ? 'text-red-600 hover:text-red-700 bg-white hover:bg-red-50 border-red-200' : 'text-slate-600 hover:text-slate-700 bg-white hover:bg-slate-50 border-slate-200'}`}
+                                        >
+                                            {u.is_active ? 'Disable' : 'Reactivate'}
+                                        </button>
+                                    </td>
+                                </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     );

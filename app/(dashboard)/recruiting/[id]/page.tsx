@@ -198,19 +198,19 @@ export default function RecruitingDetailPage({ params }: { params: { id: string 
                 <div className="xl:col-span-2 space-y-8">
                     <DetailSection title="Applicant Profile">
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-                            <div><p className="text-xs text-slate-500 mb-1 uppercase tracking-wider">Email</p><p className="font-medium text-slate-900">{candidate.email}</p></div>
-                            <div><p className="text-xs text-slate-500 mb-1 uppercase tracking-wider">Phone</p><p className="font-medium text-slate-900">{candidate.phone}</p></div>
-                            <div><p className="text-xs text-slate-500 mb-1 uppercase tracking-wider">Location</p><p className="font-medium text-slate-900">{candidate.city}, {candidate.state}</p></div>
-                            <div><p className="text-xs text-slate-500 mb-1 uppercase tracking-wider">Source</p><p className="font-medium text-slate-900">{candidate.source || 'WEBSITE'}</p></div>
-                            <div><p className="text-xs text-slate-500 mb-1 uppercase tracking-wider">Experience</p><p className="font-medium text-slate-900">{candidate.years_experience ? `${candidate.years_experience} Yrs` : 'N/A'}</p></div>
-                            <div><p className="text-xs text-slate-500 mb-1 uppercase tracking-wider">Current Agency</p><p className="font-medium text-slate-900">{candidate.current_agency || 'Unknown'}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Email</p><p className="font-medium text-slate-900">{candidate.email}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Phone</p><p className="font-medium text-slate-900">{candidate.phone}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Location</p><p className="font-medium text-slate-900">{candidate.city}, {candidate.state}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Source</p><p className="font-medium text-slate-900">{candidate.source || 'WEBSITE'}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Experience</p><p className="font-medium text-slate-900">{candidate.years_experience ? `${candidate.years_experience} Yrs` : 'N/A'}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Current Agency</p><p className="font-medium text-slate-900">{candidate.current_agency || 'Unknown'}</p></div>
                         </div>
                     </DetailSection>
 
                     <DetailSection title="Ownership & Control">
                         <div className="flex items-center gap-4">
                             <div className="flex-1">
-                                <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Assign To Recruiter</label>
+                                <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Assign To Recruiter</label>
                                 <select 
                                     className="w-full max-w-xs border border-slate-300 rounded-md p-2 text-sm bg-white"
                                     value={candidate.assigned_recruiter_id || ''}

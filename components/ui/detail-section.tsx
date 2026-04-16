@@ -31,7 +31,7 @@ interface DetailFieldProps {
 export function DetailField({ label, value, colSpan = 1 }: DetailFieldProps) {
     return (
         <div className={`flex flex-col ${colSpan === 2 ? 'sm:col-span-2' : ''}`}>
-            <dt className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">{label}</dt>
+            <dt className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">{label}</dt>
             <dd className="text-sm text-slate-900 font-medium">
                 {value !== null && value !== undefined && value !== '' ? value : <span className="text-slate-400 italic">None</span>}
             </dd>

@@ -4,10 +4,8 @@ import { ActionCard } from '@/components/ui/action-card';
 import { DashboardResponseDto } from '@/lib/validators/dashboards';
 import { Target, DollarSign, Activity, FileSignature, AlertCircle, Banknote, ShieldCheck, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { AgencyRecordsPanel } from '@/components/dashboards/agency-records-panel';
 import { LiveWinTicker } from '@/components/dashboards/live-win-ticker';
-import { TopProducerCard } from '@/components/dashboards/top-producer-card';
-import { AgentPerformanceTable, RecruiterPerformanceTable } from '@/components/dashboards/performance-tables';
+import { AgentPerformanceTable } from '@/components/dashboards/performance-tables';
 import Link from 'next/link';
 
 export function ManagerDashboard({ user, data }: { user: any, data: DashboardResponseDto }) {
@@ -21,21 +19,8 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
     const bottomPerformers = [...ranks].filter(r => r.total === 0 || r.total < 500);
 
     return (
-        <div className="space-y-8 fade-in">
+        <div className="space-y-12 fade-in">
             <LiveWinTicker />
-            
-            <AgencyRecordsPanel />
-            
-            {data.premium_by_agent && data.premium_by_agent.length > 0 && (
-                <div className="mb-2">
-                    <h3 className="text-sm font-bold text-brand-navy uppercase tracking-widest mb-3 flex items-center gap-2"><Target className="w-4 h-4 text-emerald-500" /> Top Producer This Week</h3>
-                    <div className="max-w-md">
-                        <TopProducerCard agent={data.premium_by_agent[0]} title="Weekly Champion" />
-                    </div>
-                </div>
-            )}
-            
-            {/* Top Row: Team Production Overview */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <StatCard 
                     title="Team Written Premium" 
@@ -73,8 +58,8 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
 
             {/* Manager Action Strip: Team Bottlenecks */}
             <div>
-                <h3 className="text-lg font-bold text-brand-navy mb-4">Team Bottlenecks Requiring Action</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight mb-4">Team Bottlenecks Requiring Action</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <ActionCard 
                         title="Team Underwriting Referrals"
                         count={queues.underwriting_referrals}
@@ -92,24 +77,24 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
 
             {/* Team Book Quality */}
             {data.persistency && (
-                <div className="bg-white rounded-xl shadow-sm border border-slate-200/80 p-5">
-                    <h3 className="text-xs font-bold text-slate-600 uppercase tracking-widest mb-4">Team Book Quality (Lifetime Retention)</h3>
+                <div className="bg-white rounded-2xl shadow-[0_2px_16px_-6px_rgba(0,0,0,0.04)] border border-slate-100/60 p-8">
+                    <h3 className="text-[14px] font-medium text-slate-700 tracking-tight mb-8">Team Book Quality (Lifetime Retention)</h3>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center divide-x divide-slate-100">
                         <div>
-                            <div className="text-xl font-black text-brand-navy">{data.persistency.persistency_rate.toFixed(1)}%</div>
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Policy Rate</div>
+                            <div className="text-3xl font-normal tracking-tight text-slate-900">{data.persistency.persistency_rate.toFixed(1)}%</div>
+                            <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Policy Rate</div>
                         </div>
                         <div>
-                            <div className="text-xl font-black text-emerald-600">{data.persistency.premium_retention.toFixed(1)}%</div>
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Premium Ret.</div>
+                            <div className="text-3xl font-medium tracking-tight text-emerald-600">{data.persistency.premium_retention.toFixed(1)}%</div>
+                            <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Premium Ret.</div>
                         </div>
                         <div>
-                            <div className="text-xl font-bold text-slate-700">{data.persistency.active_policies.toLocaleString()}</div>
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Active Pols</div>
+                            <div className="text-3xl font-normal tracking-tight text-slate-800">{data.persistency.active_policies.toLocaleString()}</div>
+                            <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Active Pols</div>
                         </div>
                         <div>
-                            <div className="text-xl font-bold text-red-500">{data.persistency.lapsed_cancelled_count.toLocaleString()}</div>
-                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Lapses</div>
+                            <div className="text-3xl font-medium tracking-tight text-rose-500">{data.persistency.lapsed_cancelled_count.toLocaleString()}</div>
+                            <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Lapses</div>
                         </div>
                     </div>
                 </div>
@@ -118,25 +103,25 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
             {/* People Operations */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div>
-                    <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">Top Performers</h3>
-                    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                    <h3 className="text-[13px] font-medium text-slate-500 mb-3 ml-1">Top Performers</h3>
+                    <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden">
                         {topPerformers.length === 0 ? (
-                            <div className="p-8 text-center text-slate-500 font-medium">No performance data tracked yet.</div>
+                            <div className="p-8 text-center text-[13px] text-slate-400 font-medium tracking-wide">No performance data tracked yet.</div>
                         ) : (
-                            <div className="divide-y divide-slate-100">
+                            <div className="divide-y divide-slate-100 bg-white">
                                 {topPerformers.map((agent, i) => (
-                                    <Link key={agent.agent_id} href={`/applications?agentId=${agent.agent_id}`} className="block p-4 hover:bg-slate-50 transition-colors">
+                                    <Link key={agent.agent_id} href={`/applications?agentId=${agent.agent_id}`} className="block px-6 py-4 hover:bg-slate-50/50 transition-colors">
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-4">
-                                                <div className="w-8 h-8 rounded-full bg-brand-light flex items-center justify-center font-bold text-brand-navy border border-brand-border">
+                                                <div className="w-6 h-6 rounded-full bg-slate-50 flex items-center justify-center font-medium text-[11px] text-slate-500 border border-slate-100">
                                                     {i + 1}
                                                 </div>
                                                 <div>
-                                                    <p className="font-semibold text-slate-900 hover:text-blue-600 hover:underline">{agent.agent_name}</p>
-                                                    <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Top Tier Producer</p>
+                                                    <p className="font-medium text-[14px] text-slate-800 hover:text-slate-900 transition-colors">{agent.agent_name}</p>
+                                                    <p className="text-[12px] font-medium text-slate-500 tracking-wide mt-0.5">Top Tier Producer</p>
                                                 </div>
                                             </div>
-                                            <p className="font-mono font-bold text-emerald-700">${agent.total.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                                            <p className="font-medium text-[15px] tracking-tight text-slate-800">${agent.total.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                                         </div>
                                     </Link>
                                 ))}
@@ -146,23 +131,23 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
                 </div>
                 
                 <div>
-                    <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">Attention Required</h3>
-                    <div className="bg-white rounded-xl border border-red-200 overflow-hidden shadow-sm">
+                    <h3 className="text-[13px] font-medium text-slate-500 mb-3 ml-1">Attention Required</h3>
+                    <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden">
                         {bottomPerformers.length === 0 ? (
-                            <div className="p-12 flex flex-col items-center justify-center text-center bg-emerald-50 text-emerald-800">
-                                <Users className="w-8 h-8 opacity-40 mb-2" />
-                                <p className="font-medium">All active agents are producing efficiently.</p>
+                            <div className="p-8 flex flex-col items-center justify-center text-center">
+                                <Users className="w-6 h-6 text-emerald-400 mb-3 opacity-80" />
+                                <p className="text-[13px] font-medium text-emerald-700">All active agents are producing efficiently.</p>
                             </div>
                         ) : (
-                            <div className="divide-y divide-red-100 bg-red-50/20">
+                            <div className="divide-y divide-slate-100 bg-white">
                                 {bottomPerformers.map(agent => (
-                                    <Link key={agent.agent_id} href={`/applications?agentId=${agent.agent_id}`} className="block p-4 hover:bg-red-50/50 transition-colors">
+                                    <Link key={agent.agent_id} href={`/applications?agentId=${agent.agent_id}`} className="block px-6 py-4 hover:bg-slate-50/50 transition-colors">
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-3">
-                                                <AlertCircle className="w-4 h-4 text-red-500" />
-                                                <p className="font-medium text-slate-900 hover:text-blue-600 hover:underline">{agent.agent_name}</p>
+                                                <div className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                                                <p className="font-medium text-[14px] text-slate-800 hover:text-slate-900 transition-colors">{agent.agent_name}</p>
                                             </div>
-                                            <p className="text-sm font-mono text-slate-500">${agent.total.toLocaleString()}</p>
+                                            <p className="text-[13px] font-medium tracking-tight text-slate-500">${agent.total.toLocaleString()}</p>
                                         </div>
                                     </Link>
                                 ))}
@@ -172,9 +157,8 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
                 </div>
             </div>
             {/* Team Performance Intelligence */}
-            <div className="pt-8 border-t border-slate-200">
+            <div className="pt-2">
                 <AgentPerformanceTable />
-                <RecruiterPerformanceTable />
             </div>
         </div>
     );

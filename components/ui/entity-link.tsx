@@ -37,7 +37,7 @@ export function EntityLink({ entityType, entityId, label, className = '' }: Enti
     return (
         <Link 
             href={href} 
-            className={`inline-flex items-center gap-1.5 px-2 py-1 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 transition-colors text-[10px] font-bold text-slate-700 tracking-wide uppercase ${className}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 transition-colors text-[11px] font-medium text-slate-600 tracking-wide ${className}`}
         >
             {icon}
             {label || defaultLabel}

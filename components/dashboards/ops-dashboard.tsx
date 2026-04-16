@@ -34,8 +34,8 @@ export function OpsDashboard({ user, data }: { user: any, data: DashboardRespons
 
             {/* Ops Action Center: Reconciliations & Processing */}
             <div>
-                <h3 className="text-lg font-bold text-brand-navy mb-4 flex items-center gap-2">
-                    <Server className="w-5 h-5 text-brand-accent" />
+                <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight mb-4 flex items-center gap-2">
+                    <Server className="w-4 h-4 text-brand-accent" />
                     Reconciliation Control Center
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -60,9 +60,9 @@ export function OpsDashboard({ user, data }: { user: any, data: DashboardRespons
                 </div>
             </div>
             
-            <div className="flex items-center justify-center gap-2 mt-8 py-3 bg-emerald-50 border border-emerald-100 rounded-lg max-w-sm mx-auto shadow-sm">
-                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse" />
-                <span className="text-sm font-semibold text-emerald-800 tracking-wide uppercase">Core Infrastructure Healthy</span>
+            <div className="flex items-center gap-3 p-4 bg-emerald-50/50 border border-emerald-100/50 rounded-xl justify-center max-w-sm mx-auto mt-8">
+                <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse" />
+                <span className="text-[13px] font-medium text-emerald-800">Core Infrastructure Healthy</span>
             </div>
         </div>
     );

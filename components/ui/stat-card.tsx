@@ -18,11 +18,11 @@ export function StatCard({ title, value, icon, description, trendVariant = 'neut
     };
 
     const accentStyles = {
-        primary: 'border-t-2 border-t-brand-navy shadow-sm',
-        secondary: 'border-t-2 border-t-brand-slate shadow-sm',
-        success: 'border-t-2 border-t-brand-accent shadow-sm',
-        warning: 'border-t-2 border-t-amber-500 shadow-sm bg-amber-50/20',
-        neutral: 'shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_1px_2px_-1px_rgba(0,0,0,0.03)]'
+        primary: '',
+        secondary: '',
+        success: '',
+        warning: 'bg-amber-50/10',
+        neutral: ''
     };
 
     const iconColors = {
@@ -36,18 +36,18 @@ export function StatCard({ title, value, icon, description, trendVariant = 'neut
     const isLarge = size === 'large';
 
     return (
-        <div className={`bg-white rounded-md border border-slate-200 ${isLarge ? 'p-6' : 'p-5'} flex flex-col gap-3 relative transition-colors hover:border-slate-300 ${accentStyles[accentColor]}`} data-testid="stat-card">
-            <div className="flex items-start justify-between">
-                <span className={`${isLarge ? 'text-sm font-semibold' : 'text-sm font-medium'} text-slate-600`}>{title}</span>
+        <div className={`bg-white rounded-2xl shadow-[0_2px_16px_-6px_rgba(0,0,0,0.04)] border border-slate-100/60 flex flex-col justify-center relative transition-colors ${isLarge ? 'p-6 lg:p-8' : 'p-5 lg:p-6'} ${accentStyles[accentColor]}`} data-testid="stat-card">
+            <div className="flex items-start justify-between mb-1.5">
+                <span className="text-[13px] font-medium text-slate-500">{title}</span>
                 {icon && <span className={`transition-colors ${iconColors[accentColor]}`}>{icon}</span>}
             </div>
             
             <div className="flex items-baseline gap-2">
-                <div className={`${isLarge ? 'text-3xl' : 'text-2xl'} font-semibold tracking-tight text-slate-900`}>{value}</div>
+                <div className={`${isLarge ? 'text-4xl lg:text-5xl font-normal' : 'text-2xl font-medium'} tracking-tight text-slate-900`}>{value}</div>
             </div>
 
             {description && (
-                <div className={`text-xs ${trendColors[trendVariant]}`}>
+                <div className={`mt-2 text-[12px] font-medium tracking-wide ${trendColors[trendVariant]}`}>
                     {description}
                 </div>
             )}

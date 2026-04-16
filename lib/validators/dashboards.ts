@@ -9,12 +9,14 @@ export const dashboardQuerySchema = dateRangeQuerySchema.extend({
 export type DashboardQueryFilters = z.infer<typeof dashboardQuerySchema>;
 
 export type KpiSummaryDto = {
+  leads_count: number;
   written_deal_count: number;
   written_premium: number;
   placed_deal_count: number;
   placed_premium: number; 
   paid_commission: number;
   post_dated_premium: number;
+  chargeback_count: number;
   total_agent_commission: number; // The brand new exact field representing purely exact math
   estimated_pipeline_commission?: number;
   total_agency_gross_commission?: number;
@@ -36,6 +38,7 @@ export type QueueSummaryDto = {
   underwriting_referrals: number;
   reconciliation_imports: number;
   needs_review_commissions: number;
+  pending_ops_verification: number;
 };
 
 export type ConversionMetricsDto = {
@@ -140,8 +143,11 @@ export type DashboardResponseDto = {
   premium_by_carrier: Record<string, number>;
   premium_by_agent: AgentPremiumDto[];
   recent_applications: any[];
-  recent_wins?: any[];
-  latest_achievements?: any[];
+  compact_attribution?: {
+    top_campaign: { name: string; premium: number } | null;
+    top_carrier: { name: string; premium: number } | null;
+    best_combo: { campaign: string; carrier: string; premium: number } | null;
+  };
   performance_rankings?: AgentPerformanceScoreDto[];
   persistency?: PersistencyMetricsDto;
   admin_metrics?: AdminMetricsDto;

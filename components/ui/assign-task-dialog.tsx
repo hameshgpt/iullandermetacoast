@@ -121,7 +121,7 @@ export function AssignTaskDialog({ isOpen, onClose, defaultPriority = 'HIGH', ta
                 ) : (
                 <div className="p-6 space-y-5">
                     <div>
-                        <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Investigation Subject</label>
+                        <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-2">Investigation Subject</label>
                         <input 
                             type="text" 
                             className="block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 font-medium placeholder:text-slate-400"
@@ -133,7 +133,7 @@ export function AssignTaskDialog({ isOpen, onClose, defaultPriority = 'HIGH', ta
                     </div>
                     
                     <div>
-                        <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Required Context (Optional)</label>
+                        <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-2">Required Context (Optional)</label>
                         <textarea 
                             className="block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 min-h-[80px] resize-none placeholder:text-slate-400"
                             value={description}
@@ -143,11 +143,11 @@ export function AssignTaskDialog({ isOpen, onClose, defaultPriority = 'HIGH', ta
                     </div>
 
                     <div>
-                        <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Designate Owner</label>
+                        <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-2">Designate Owner</label>
                         <div className="flex items-center gap-5 mb-4 p-3 bg-slate-50 border border-slate-200 rounded-md">
                             <label className="flex items-center gap-2 text-sm font-bold text-slate-800 cursor-pointer hover:text-brand-navy transition-colors">
                                 <input type="radio" className="w-4 h-4 text-brand-navy focus:ring-brand-navy border-slate-300" checked={assigneeMode === 'SELF'} onChange={() => setAssigneeMode('SELF')} />
-                                Assign to Me <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">(Default)</span>
+                                Assign to Me <span className="text-[11px] font-medium text-slate-400 tracking-wide">(Default)</span>
                             </label>
                             <label className="flex items-center gap-2 text-sm font-bold text-slate-800 cursor-pointer hover:text-brand-navy transition-colors">
                                 <input type="radio" className="w-4 h-4 text-brand-navy focus:ring-brand-navy border-slate-300" checked={assigneeMode === 'OTHER'} onChange={() => setAssigneeMode('OTHER')} />
@@ -174,7 +174,7 @@ export function AssignTaskDialog({ isOpen, onClose, defaultPriority = 'HIGH', ta
 
                 {!isSuccess && (
                 <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                    <p className="text-[12px] font-medium tracking-wide text-slate-500">
                         Type: <span className="text-brand-navy">{taskType}</span>
                     </p>
                     <div className="flex gap-3">

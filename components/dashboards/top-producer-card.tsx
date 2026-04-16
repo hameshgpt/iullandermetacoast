@@ -4,22 +4,20 @@ export function TopProducerCard({ agent, title = "Top Producer" }: { agent: any,
     if (!agent) return null;
     const agentName = agent.agent_name || (agent.first_name ? `${agent.first_name} ${agent.last_name}` : 'Unknown Agent');
     return (
-        <div className="bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl p-[1px] shadow-sm transform hover:scale-[1.01] transition-transform">
-            <div className="bg-white rounded-[11px] p-5 h-full flex flex-col relative overflow-hidden">
-                <div className="absolute -top-6 -right-6 w-24 h-24 bg-gradient-to-bl from-amber-100/50 to-transparent rounded-full pointer-events-none"></div>
-                
-                <h3 className="text-[10px] font-black uppercase tracking-widest text-amber-600 mb-4 flex items-center gap-1">
-                    <Trophy className="w-3 h-3" />
-                    {title}
-                </h3>
-                
-                <div className="flex-1 flex flex-col justify-center">
-                    <div className="text-xl font-black text-slate-800 tracking-tight leading-none mb-1 line-clamp-1">
-                        {agentName}
-                    </div>
-                    <div className="inline-flex items-center px-2 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-md border border-amber-200/50 w-fit mt-2">
-                        ${Number(agent.total || agent.written_premium || agent.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })} Annual Premium
-                    </div>
+        <div className="bg-transparent sys-tbl-shell border border-amber-200/50 border-dashed rounded-2xl p-6 relative overflow-hidden group">
+            <div className="absolute -top-12 -right-12 w-32 h-32 bg-amber-100/40 rounded-full pointer-events-none group-hover:scale-110 transition-transform duration-500"></div>
+            
+            <h3 className="text-[11px] font-medium tracking-widest text-amber-600/80 mb-3 flex items-center gap-1.5 uppercase">
+                <Trophy className="w-3.5 h-3.5" />
+                {title}
+            </h3>
+            
+            <div className="flex flex-col justify-center relative z-10">
+                <div className="text-[20px] font-medium text-slate-800 tracking-tight leading-none mb-2 line-clamp-1 group-hover:text-amber-700 transition-colors">
+                    {agentName}
+                </div>
+                <div className="text-[13px] font-medium text-slate-500">
+                    ${Number(agent.total || agent.written_premium || agent.placed_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })} Premium
                 </div>
             </div>
         </div>

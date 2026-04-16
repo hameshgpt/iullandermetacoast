@@ -5,7 +5,7 @@ export function LoadingPulse({ rows = 3, label = 'Synchronizing...', cardHeight 
         <div className="w-full flex flex-col space-y-6 animate-pulse p-6">
             <div className="flex items-center gap-4">
                 <div className="h-8 w-48 bg-slate-200/60 rounded" />
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{label}</span>
+                <span className="text-[12px] font-medium text-slate-500 tracking-wide">{label}</span>
             </div>
             
             <div className={`w-full ${cardHeight} bg-slate-50 rounded-xl border border-slate-200/60`} />

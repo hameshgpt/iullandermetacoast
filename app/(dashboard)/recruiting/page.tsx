@@ -71,23 +71,23 @@ export default function RecruitingWorkspacePage() {
             {/* Pipeline Performance Summary */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Total Candidates</p>
+                    <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Total Candidates</p>
                     <p className="text-xl font-black text-slate-700">{visibleCandidates.length}</p>
                 </div>
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Active Pipeline</p>
+                    <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Active Pipeline</p>
                     <p className="text-xl font-black text-brand-navy">
                         {uncontactedNew.length + needsContact.length + awaitingDecision.length + awaitingLicensing.length}
                     </p>
                 </div>
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Hired / Contracted</p>
+                    <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Hired / Contracted</p>
                     <p className="text-xl font-black text-emerald-600">
                         {visibleCandidates.filter((c: any) => c.stage === 'HIRED' || c.stage === 'CONTRACTED').length}
                     </p>
                 </div>
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Conversion Rate</p>
+                    <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Conversion Rate</p>
                     <p className="text-xl font-black text-slate-700">
                         {visibleCandidates.length > 0 ? Math.round((visibleCandidates.filter((c: any) => c.stage === 'HIRED' || c.stage === 'CONTRACTED').length / visibleCandidates.length) * 100) : 0}%
                     </p>
@@ -96,11 +96,11 @@ export default function RecruitingWorkspacePage() {
 
             {/* Section A - REQUIRES ACTION */}
             <div>
-                <h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2" data-testid="recruiting-action-required"><Target className="w-5 h-5 text-rose-500" /> Action Required</h3>
+                <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight mb-4 flex items-center gap-2" data-testid="recruiting-action-required"><Target className="w-4 h-4 text-rose-500" /> Action Required</h3>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div className="bg-white rounded-xl shadow-sm border border-rose-200 p-5 relative overflow-hidden group">
                         <div className="relative z-10">
-                            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">New Applicants</h4>
+                            <h4 className="text-[13px] font-medium text-slate-500 tracking-wide mb-1">New Applicants</h4>
                             <div className="text-3xl font-black text-slate-900 mb-4">{uncontactedNew.length}</div>
                             <button onClick={() => toast.success("Showing new applicants.")} className="w-full py-2 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded text-sm font-bold transition-colors">New Applicants</button>
                         </div>
@@ -108,7 +108,7 @@ export default function RecruitingWorkspacePage() {
                     
                     <div className="bg-white rounded-xl shadow-sm border border-amber-200 p-5 relative overflow-hidden group">
                         <div className="relative z-10">
-                            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> Needs Contact</h4>
+                            <h4 className="text-[13px] font-medium text-slate-500 tracking-wide mb-1 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-slate-400" /> Needs Contact</h4>
                             <div className="text-3xl font-black text-slate-900 mb-4">{needsContact.length}</div>
                             <button onClick={() => toast("Showing candidates that need contact.")} className="w-full py-2 bg-amber-50 text-amber-700 hover:bg-amber-100 rounded text-sm font-bold transition-colors">Needs Contact</button>
                         </div>
@@ -116,7 +116,7 @@ export default function RecruitingWorkspacePage() {
 
                     <div className="bg-white rounded-xl shadow-sm border border-indigo-200 p-5 relative overflow-hidden group">
                         <div className="relative z-10">
-                            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1"><AlertTriangle className="w-3.5 h-3.5" /> Awaiting Decision</h4>
+                            <h4 className="text-[13px] font-medium text-slate-500 tracking-wide mb-1 flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5 text-slate-400" /> Awaiting Decision</h4>
                             <div className="text-3xl font-black text-slate-900 mb-4">{awaitingDecision.length}</div>
                             <button onClick={() => toast("Showing candidates awaiting decision.")} className="w-full py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded text-sm font-bold transition-colors">Decision Stage</button>
                         </div>
@@ -124,7 +124,7 @@ export default function RecruitingWorkspacePage() {
                     
                     <div className="bg-white rounded-xl shadow-sm border border-emerald-200 p-5 relative overflow-hidden group">
                         <div className="relative z-10">
-                            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> Awaiting Licensing</h4>
+                            <h4 className="text-[13px] font-medium text-slate-500 tracking-wide mb-1 flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> Awaiting Licensing</h4>
                             <div className="text-3xl font-black text-slate-900 mb-4">{awaitingLicensing.length}</div>
                             <button onClick={() => toast.success("Showing licensing queue.") } className="w-full py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded text-sm font-bold transition-colors">Process</button>
                         </div>
@@ -134,7 +134,7 @@ export default function RecruitingWorkspacePage() {
 
             {/* Section B - PIPELINE KANBAN */}
             <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6" data-testid="recruiting-pipeline-heading">Hiring Pipeline</h3>
+                <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight mb-6" data-testid="recruiting-pipeline-heading">Hiring Pipeline</h3>
                 {isLoading ? (
                     <div className="flex gap-4 overflow-hidden pb-4">
                         {['NEW', 'CONTACTED', 'QUALIFIED', 'HIRED', 'LICENSING', 'CONTRACTED'].map(stage => (

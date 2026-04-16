@@ -195,7 +195,7 @@ export default function AdminCarriersPage() {
             ) : (
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden overflow-x-auto">
                     <table className="w-full text-sm text-left min-w-[1000px]">
-                        <thead className="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-500 font-bold tracking-wider">
+                        <thead className="bg-[#fafafb] border-b border-slate-200 text-[12px] text-slate-400 font-medium tracking-wide">
                             <tr>
                                 <th className="px-4 py-2.5">Carrier</th>
                                 <th className="px-4 py-2.5">Status</th>
@@ -234,7 +234,7 @@ export default function AdminCarriersPage() {
                                     </td>
 
                                     <td className="px-4 py-2 text-center">
-                                        <Link href={`/admin/compensation?carrierId=${c.id}`} className="inline-block px-3 py-1.5 bg-white border border-slate-200 hover:border-brand-navy hover:text-brand-navy text-slate-600 rounded text-[10px] font-bold shadow-sm transition-colors uppercase tracking-wider">
+                                        <Link href={`/admin/compensation?carrierId=${c.id}`} className="inline-block px-3 py-1.5 bg-white border border-slate-200 hover:border-brand-navy hover:text-brand-navy text-slate-600 rounded text-[12px] font-medium shadow-sm transition-colors tracking-wide">
                                             Manage
                                         </Link>
                                     </td>
@@ -243,15 +243,15 @@ export default function AdminCarriersPage() {
                                         {editingId === c.id ? (
                                             <div className="flex flex-col items-end gap-2 bg-slate-50 p-4 rounded-lg border border-slate-200 shadow-sm">
                                                 <div className="flex items-center gap-3">
-                                                    <span className="text-[10px] uppercase font-bold text-slate-500 w-16 text-right">Agency:</span>
+                                                    <span className="text-[12px] font-medium text-slate-500 w-16 text-right mb-1">Agency:</span>
                                                     <input type="number" step="0.01" value={editAgencyRate} onChange={e => setEditAgencyRate(e.target.value)} className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md shadow-sm p-1.5 text-xs w-20 text-right" />
                                                 </div>
                                                 <div className="flex items-center gap-3">
-                                                    <span className="text-[10px] uppercase font-bold text-slate-500 w-16 text-right">Agent:</span>
+                                                    <span className="text-[12px] font-medium text-slate-500 w-16 text-right mb-1">Agent:</span>
                                                     <input type="number" step="0.01" value={editDefAgentRate} onChange={e => setEditDefAgentRate(e.target.value)} className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md shadow-sm p-1.5 text-xs w-20 text-right" />
                                                 </div>
                                                 <div className="flex items-center gap-3">
-                                                    <span className="text-[10px] uppercase font-bold text-slate-500 w-16 text-right">Advance:</span>
+                                                    <span className="text-[12px] font-medium text-slate-500 w-16 text-right mb-1">Advance:</span>
                                                     <input type="number" value={editAdvMonths} onChange={e => setEditAdvMonths(e.target.value)} className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md shadow-sm p-1.5 text-xs w-20 text-right" />
                                                 </div>
                                                 <div className="flex gap-2 mt-4 w-full justify-end border-t border-slate-200 pt-3">
@@ -263,10 +263,10 @@ export default function AdminCarriersPage() {
                                             <div className="space-y-1 group/defaults w-full flex flex-col items-end">
                                                 <div className="text-xs font-mono font-semibold text-brand-navy">Agency: <span className="text-slate-900">{c.agency_commission_rate || 0}%</span></div>
                                                 <div className="text-xs font-mono font-semibold text-brand-navy">Agent: <span className="text-slate-900">{c.default_agent_commission_rate || 0}%</span></div>
-                                                <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{c.advanceable_months || 0}M ADV</div>
+                                                <div className="text-[12px] font-medium text-slate-500 tracking-wide">{c.advanceable_months || 0} Month Advance</div>
                                                 <div className="pt-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-3">
-                                                    <button onClick={() => toggleStatus(c.id, c.is_active)} className="text-[10px] font-bold text-slate-400 hover:text-slate-600 transition-colors uppercase tracking-widest">{c.is_active ? 'Hide' : 'Restore'}</button>
-                                                    <button onClick={() => startEditing(c)} className="text-[10px] font-bold text-brand-navy hover:text-brand-slate transition-colors uppercase tracking-widest flex items-center gap-1 group/edit"><Pencil className="w-3 h-3 text-slate-400 group-hover/edit:text-brand-navy" />Edit Defaults</button>
+                                                    <button onClick={() => toggleStatus(c.id, c.is_active)} className="text-[11px] font-medium text-slate-400 hover:text-slate-600 transition-colors tracking-wide">{c.is_active ? 'Hide' : 'Restore'}</button>
+                                                    <button onClick={() => startEditing(c)} className="text-[11px] font-medium text-brand-navy hover:text-brand-slate transition-colors tracking-wide flex items-center gap-1 group/edit"><Pencil className="w-3 h-3 text-slate-400 group-hover/edit:text-brand-navy" />Edit Defaults</button>
                                                 </div>
                                             </div>
                                         )}

@@ -148,12 +148,12 @@ export default function CommissionsListPage() {
             {isOps ? (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-6">
                     <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border border-slate-200 shadow-sm relative overflow-hidden group">
-                        <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Total Gross Dollars</p>
+                        <p className="text-[13px] font-medium text-slate-500 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Total Gross</p>
                         <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${Number(summary.total_gross || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                     </div>
                     
                     <div className="bg-emerald-50/50 rounded flex flex-col justify-center px-6 py-8 border border-emerald-100 shadow-sm relative overflow-hidden group">
-                        <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Total Commission To Be Paid</p>
+                        <p className="text-[13px] font-medium text-emerald-700 tracking-wide mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Commissions Pending</p>
                         <p className="text-4xl font-extrabold tracking-tighter text-emerald-700 z-10">${Number(summary.total_commission || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                         <div className="mt-3 text-xs text-emerald-700/70 font-semibold flex gap-4 border-t border-emerald-100 pt-3">
                              <span>Paid: ${Number(summary.total_paid || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
@@ -162,7 +162,7 @@ export default function CommissionsListPage() {
                     </div>
 
                     <div className="bg-brand-navy/5 rounded flex flex-col justify-center px-6 py-8 border border-brand-navy/10 shadow-sm relative overflow-hidden group">
-                        <p className="text-xs font-bold text-brand-navy uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Trophy className="w-3.5 h-3.5"/> Total Net Margin</p>
+                        <p className="text-[13px] font-medium text-brand-navy tracking-wide mb-2 z-10 flex items-center gap-1.5"><Trophy className="w-3.5 h-3.5"/> Total Net Margin</p>
                         <p className="text-4xl font-extrabold tracking-tighter text-brand-navy z-10">${Number(summary.total_net_margin || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                         <div className="mt-3 text-xs text-brand-navy/60 font-semibold flex gap-4 border-t border-brand-navy/10 pt-3">
                              <span className="text-red-500">Chargebacks: -${Number(summary.total_chargebacks || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
@@ -174,15 +174,15 @@ export default function CommissionsListPage() {
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-6">
                     <div className="bg-emerald-50/30 rounded flex flex-col justify-center px-6 py-8 border border-emerald-100 shadow-md relative overflow-hidden group">
-                        <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Expected Pipeline</p>
+                        <p className="text-[13px] font-medium text-emerald-700 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Expected Pipeline</p>
                         <p className="text-5xl font-extrabold tracking-tighter text-emerald-600 z-10">${(dashboardResp?.data?.kpi_summary?.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                     </div>
                     <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
-                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Carrier Settled</p>
+                        <p className="text-[13px] font-medium text-slate-500 tracking-wide mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Settled YTD</p>
                         <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${Number(summary.total_paid || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                     </div>
                     <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
-                        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Post-Dated</p>
+                        <p className="text-[13px] font-medium text-slate-500 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Post-Dated</p>
                         <p className="text-4xl font-extrabold tracking-tighter text-amber-500 z-10">${Number(summary.total_post_dated || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                     </div>
                 </div>
