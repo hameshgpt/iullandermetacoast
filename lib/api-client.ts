@@ -62,7 +62,7 @@ export const apiClient = async <T>(
 
   if (!res.ok) {
     const errPayload =
-      isEnvelope && 'error' in json && json.error ? json.error : {};
+      isEnvelope && (json as Record<string, any>).error ? (json as Record<string, any>).error : {};
 
     if (res.status === 401 && typeof window !== 'undefined') {
       window.location.href = '/auth';
