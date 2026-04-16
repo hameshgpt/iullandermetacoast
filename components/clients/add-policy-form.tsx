@@ -35,14 +35,14 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
     });
 
     // Fetch Carriers
-    const { data: carriersPayload } = useQuery<{ data: any[] }>({
+    const { data: carriersPayload } = useQuery({
         queryKey: ['public-carriers'],
         queryFn: () => apiClient<any>('/api/public/carriers')
     });
     const carriers = carriersPayload?.data || [];
 
     // Fetch Dynamic Lead Sources
-    const { data: leadSourcesPayload } = useQuery<any>({
+    const { data: leadSourcesPayload } = useQuery({
         queryKey: ['lead-sources'],
         queryFn: () => apiClient<any[]>('/api/lead-sources')
     });
