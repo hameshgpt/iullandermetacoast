@@ -39,9 +39,7 @@ export async function GET() {
             if (row.stage === 'AWAITING_LICENSING' && daysSinceStage > 14) stats.staleLicensing++;
         });
 
-        // Add additional queries for clients/policies ownership here when those tables are wired up fully natively perfectly
-
-        return NextResponse.json({ ok: true, stats });
+        return NextResponse.json({ ok: true, data: { stats } });
     } catch (e: any) {
         return NextResponse.json({ error: e.message }, { status: e.status || 500 });
     }

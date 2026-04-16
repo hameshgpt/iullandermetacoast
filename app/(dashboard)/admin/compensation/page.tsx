@@ -242,13 +242,13 @@ export default function AdminCompensationPage() {
             <div className="mb-6 border-b border-slate-200">
                 <div className="flex gap-8">
                     <button 
-                        className={`pb-3 font-semibold text-sm transition-all border-b-2 ${activeTab === 'mappings' ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                        className={`pb-3 font-semibold text-sm transition-all border-b-2 ${activeTab === 'mappings' ? 'border-brand-navy text-slate-900' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
                         onClick={() => setActiveTab('mappings')}
                     >
                         Carrier Mappings
                     </button>
                     <button 
-                        className={`pb-3 font-semibold text-sm transition-all border-b-2 ${activeTab === 'schedules' ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                        className={`pb-3 font-semibold text-sm transition-all border-b-2 ${activeTab === 'schedules' ? 'border-brand-navy text-slate-900' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
                         onClick={() => setActiveTab('schedules')}
                     >
                         Schedule Matrices

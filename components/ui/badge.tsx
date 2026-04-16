@@ -12,8 +12,25 @@ interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 export function Badge({ children, variant = 'neutral', statusType, statusValue, className = '', ...props }: BadgeProps) {
     const base = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-wide border";
     
-    // Helper config to format business labels dynamically without forcing CSS casing.
-    const formatStatus = (val: string) => val.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ');
+    // 1. Explicit display dictionary mapped deliberately bypassing automated heuristic capitalization
+    const displayMap: Record<string, string> = {
+        'IN_FORCE': 'In Force',
+        'POST_DATED': 'Post Dated',
+        'PENDING_OPS_VERIFICATION': 'Pending Ops Verification',
+        'COMP_REVIEW': 'Comp Review',
+        'WEAK_MARGIN': 'Margin Weak',
+        'CRITICAL_UNDER': 'Critical Pace',
+        'BEHIND_PACE': 'Behind Pace',
+        'PACING_INTERVENTION': 'Pacing Intervention',
+        'MARGIN_REVIEW': 'Margin Review',
+        'AWAITING_UNDERWRITING': 'Awaiting Underwriting',
+        'CLIENT_DECLINED': 'Client Declined',
+        'NEEDS_REVIEW': 'Needs Review',
+        'IN_PROGRESS': 'In Progress',
+        'DONE': 'Done'
+    };
+
+    const formatStatus = (val: string) => displayMap[val] || val.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ');
 
     // 1. Domain-Specific Rendering Map
     if (statusType && statusValue) {

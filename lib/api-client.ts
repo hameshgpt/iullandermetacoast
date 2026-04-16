@@ -1,6 +1,6 @@
 import { ApiErrorResponse } from './validators/shared';
 
-type ApiEnvelope<T> = {
+export type ApiEnvelope<T> = {
   ok?: boolean;
   data?: T;
   error?: {
@@ -8,13 +8,13 @@ type ApiEnvelope<T> = {
     code?: string;
     details?: unknown;
   };
-  meta?: unknown;
+  meta?: any;
 };
 
 export const apiClient = async <T>(
   url: string,
   options: RequestInit = {}
-): Promise<T> => {
+): Promise<ApiEnvelope<T>> => {
   const defaultHeaders: Record<string, string> = {};
 
   if (!(options.body instanceof FormData)) {
@@ -30,7 +30,7 @@ export const apiClient = async <T>(
   });
 
   if (res.status === 204) {
-    return undefined as T;
+    return { ok: true } as ApiEnvelope<T>;
   }
 
   const contentType = res.headers.get('content-type') || '';
@@ -89,9 +89,7 @@ export const apiClient = async <T>(
         env.error?.details
       );
     }
-
-    return (env.data !== undefined ? env.data : (json as T)) as T;
   }
 
-  return json as T;
+  return json as ApiEnvelope<T>;
 };

@@ -57,7 +57,7 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
         refetchInterval: 30000
     });
 
-    const exc = excQuery?.stats || { unassignedCandidates: 0, untouchedNew: 0, staleQualified: 0, staleLicensing: 0, disabledOwners: 0 };
+    const exc = excQuery?.data?.stats || { unassignedCandidates: 0, untouchedNew: 0, staleQualified: 0, staleLicensing: 0, disabledOwners: 0 };
     
     const hasQueueItems = (
         data.queue_summary.needs_review_commissions > 0 ||

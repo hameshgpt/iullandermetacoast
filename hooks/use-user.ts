@@ -5,7 +5,8 @@ import { AppUser } from '@/lib/db/with-db-session'; // Shared interface
 import { ApiSuccess } from '@/lib/validators/shared';
 
 const fetchUser = async (): Promise<AppUser> => {
-    const res = await apiClient<ApiSuccess<AppUser>>('/api/me');
+    const res = await apiClient<AppUser>('/api/me');
+    if (!res.data) throw new Error('No identity attached to envelope.');
     return res.data;
 };
 
