@@ -20,6 +20,6 @@ export async function GET() {
         `);
         return NextResponse.json({ ok: true, data: rows });
     } catch (e: any) {
-        return NextResponse.json({ ok: false, error: { message: e.message } }, { status: e.status || 500 });
+        return NextResponse.json({ ok: false, error: { message: e.message, code: 'INTERNAL_ERROR' } }, { status: e.status || 500 });
     }
 }
