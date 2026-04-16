@@ -23,7 +23,7 @@ export function PoliciesPanel({ clientId }: { clientId: string }) {
         );
     }
 
-    const policies: PolicyDto[] = rawData?.data?.items || rawData?.data || rawData?.items || [];
+    const policies: PolicyDto[] = rawData?.data?.items || rawData?.data || [];
 
     return (
         <div className="w-full bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
