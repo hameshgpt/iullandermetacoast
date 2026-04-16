@@ -16,7 +16,7 @@ export default function RecruitingWorkspacePage() {
     const { data: user } = useQuery({ queryKey: queryKeys.session });
 
     React.useEffect(() => {
-        if (user?.data?.role && !['ADMIN', 'RECRUITER', 'MANAGER'].includes(user.data.role)) {
+        if (user?.role && !['ADMIN', 'RECRUITER', 'MANAGER'].includes(user.role)) {
             router.push('/dashboard');
         }
     }, [user, router]);
@@ -27,8 +27,8 @@ export default function RecruitingWorkspacePage() {
     });
 
     const candidates = boardModel?.data?.data || [];
-    const myId = user?.data?.id;
-    const isAdmin = user?.data?.role === 'ADMIN';
+    const myId = user?.id;
+    const isAdmin = user?.role === 'ADMIN';
     
     
     const visibleCandidates = candidates.filter((c: any) => 
@@ -163,7 +163,7 @@ export default function RecruitingWorkspacePage() {
                                 </button>
                             </div>
                         ) : (
-                            <RecruitingPipelineBoard candidates={visibleCandidates} currentUser={user?.data} />
+                            <RecruitingPipelineBoard candidates={visibleCandidates} currentUser={user} />
                         )}
                     </>
                 )}
