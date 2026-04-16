@@ -29,7 +29,7 @@ export const apiClient = async <T>(url: string, options: RequestInit = {}): Prom
         const errPayload = json.error || {};
         if (res.status === 401) {
             // Hard Auth Kick sequence
-            if (typeof window !== 'undefined') window.location.href = '/login';
+            if (typeof window !== 'undefined') window.location.href = '/auth';
         }
         throw new ApiErrorResponse(
             errPayload.message || 'An unexpected error occurred.',
