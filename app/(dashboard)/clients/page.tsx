@@ -54,7 +54,7 @@ export default function ClientsListPage() {
         queryKey: queryKeys.clients.list(queryFilters),
         queryFn: () => {
             const params = new URLSearchParams(queryFilters as any);
-            return apiClient<{ data: ClientRow[], meta: any }>(`/api/clients?${params.toString()}`);
+            return apiClient<ClientRow[]>(`/api/clients?${params.toString()}`);
         }
     });
 
