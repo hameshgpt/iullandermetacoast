@@ -13,7 +13,10 @@ export function NotificationBell() {
 
     const { data: notifData } = useQuery({
         queryKey: ['notifications'],
-        queryFn: () => apiClient('/api/notifications'),
+        queryFn: async () => {
+            const res = await apiClient<any>('/api/notifications');
+            return res.data;
+        },
         refetchInterval: 60000 // Poll every minute natively efficiently
     });
 

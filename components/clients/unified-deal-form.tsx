@@ -36,18 +36,24 @@ export function UnifiedDealForm() {
     });
 
     // Fetch Carriers
-    const { data: carriersPayload } = useQuery<{ data: any[] }>({
+    type CarrierOption = { id: string; name: string; agency_commission_rate?: string | number; default_agent_commission_rate?: string | number; advanceable_months?: string | number };
+
+    const { data: carriers = [] } = useQuery<CarrierOption[], Error>({
         queryKey: ['public-carriers'],
-        queryFn: () => apiClient<any>('/api/public/carriers')
+        queryFn: async () => {
+            const res = await apiClient<CarrierOption[]>('/api/public/carriers');
+            return res.data ?? [];
+        }
     });
-    const carriers = carriersPayload?.data || [];
 
     // Fetch Dynamic Lead Sources
-    const { data: leadSourcesPayload } = useQuery<any>({
+    const { data: leadSources = [] } = useQuery<any[], Error>({
         queryKey: ['lead-sources'],
-        queryFn: () => apiClient<any[]>('/api/lead-sources')
+        queryFn: async () => {
+            const res = await apiClient<any[]>('/api/lead-sources');
+            return res.data ?? [];
+        }
     });
-    const leadSources = leadSourcesPayload?.data || [];
 
     const mutation = useMutation({
         mutationFn: async () => {

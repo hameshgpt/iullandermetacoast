@@ -13,7 +13,7 @@ import toast from 'react-hot-toast';
 
 export default function RecruitingWorkspacePage() {
     const router = useRouter();
-    const { data: user } = useQuery<{data: any}>({ queryKey: queryKeys.session });
+    const { data: user } = useQuery({ queryKey: queryKeys.session });
 
     React.useEffect(() => {
         if (user?.data?.role && !['ADMIN', 'RECRUITER', 'MANAGER'].includes(user.data.role)) {
