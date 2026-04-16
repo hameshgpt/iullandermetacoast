@@ -9,7 +9,7 @@ export async function GET() {
         const user = await requireUser();
         // Allow any authenticated user in the ops side to see valid recruiters
         if (!['ADMIN', 'MANAGER', 'OPS', 'RECRUITER'].includes(user.role)) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
+            return NextResponse.json({ ok: false, error: { message: 'Unauthorized', code: 'UNAUTHORIZED' } }, { status: 403 });
         }
 
         const { rows } = await pool.query(`
@@ -18,8 +18,8 @@ export async function GET() {
             WHERE is_active = TRUE AND role IN ('RECRUITER', 'MANAGER', 'ADMIN')
             ORDER BY first_name ASC
         `);
-        return NextResponse.json({ recruiters: rows });
+        return NextResponse.json({ ok: true, data: rows });
     } catch (e: any) {
-        return NextResponse.json({ error: e.message }, { status: e.status || 500 });
+        return NextResponse.json({ ok: false, error: { message: e.message } }, { status: e.status || 500 });
     }
 }

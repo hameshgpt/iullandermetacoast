@@ -31,7 +31,7 @@ export default function RecruitingDetailPage({ params }: { params: { id: string 
         queryFn: () => apiClient<any>('/api/options/recruiters')
     });
     
-    const recruiters = recruitersData?.recruiters || [];
+    const recruiters = recruitersData?.data || [];
 
     const statusMutation = useMutation({
         mutationFn: async (newStage: string) => {
@@ -92,7 +92,7 @@ export default function RecruitingDetailPage({ params }: { params: { id: string 
     if (isError) return <ErrorState message={error.message} />;
 
     const candidate = responseData?.data;
-    const timelineEvents = responseData?.timeline || [];
+    const timelineEvents = responseData?.meta?.timeline || [];
     if (!candidate) return <ErrorState message="Candidate not found." />;
 
     const isLocked = candidate.sla_status === 'BREACHED';

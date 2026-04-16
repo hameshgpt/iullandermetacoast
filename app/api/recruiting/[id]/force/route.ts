@@ -10,7 +10,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
     try {
         const user = await requireUser();
         if (user.role !== 'MANAGER' && user.role !== 'ADMIN') {
-            return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+            return NextResponse.json({ ok: false, error: { message: 'Forbidden', code: 'FORBIDDEN' } }, { status: 403 });
         }
 
         const dto = await request.json();
@@ -32,7 +32,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
              bindings.push(user.id);
              queryType = 'ADMIN_OVERRIDE_OWNERSHIP';
         } else {
-             return NextResponse.json({ error: 'Invalid force action' }, { status: 400 });
+             return NextResponse.json({ ok: false, error: { message: 'Invalid force action', code: 'VALIDATION_ERROR' } }, { status: 400 });
         }
         
         if (updates.length > 0) {
@@ -49,7 +49,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
         
         const result = await pool.query(queryStr, bindings);
 
-        if (result.rowCount === 0) return NextResponse.json({ error: 'Candidate not found' }, { status: 404 });
+        if (result.rowCount === 0) return NextResponse.json({ ok: false, error: { message: 'Candidate not found', code: 'NOT_FOUND' } }, { status: 404 });
 
         await emitSystemEvent({
             event_type: 'ADMIN_OVERRIDE',
@@ -59,9 +59,9 @@ export async function POST(request: Request, { params }: { params: { id: string 
             payload: { override_type: queryType, details: dto.payload }
         });
 
-        return NextResponse.json({ candidate: result.rows[0] });
+        return NextResponse.json({ ok: true, data: result.rows[0] });
 
     } catch (e: any) {
-        return NextResponse.json({ error: e.message }, { status: 500 });
+        return NextResponse.json({ ok: false, error: { message: e.message } }, { status: 500 });
     }
 }

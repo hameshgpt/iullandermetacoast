@@ -20,7 +20,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
         
         const timeline = await getEntityTimeline('RECRUITING_CANDIDATE', params.id);
         
-        return NextResponse.json({ ok: true, data, timeline });
+        return NextResponse.json({ ok: true, data, meta: { timeline } });
         
         
     } catch (e: any) {

@@ -16,8 +16,8 @@ export async function GET() {
             LIMIT 50
         `, [user.id]);
         
-        return NextResponse.json({ notifications: rows, unreadCount: rows.filter((r: any) => !r.is_read).length });
+        return NextResponse.json({ ok: true, data: { notifications: rows, unreadCount: rows.filter((r: any) => !r.is_read).length } });
     } catch (e: any) {
-        return NextResponse.json({ error: e.message }, { status: 500 });
+        return NextResponse.json({ ok: false, error: { message: e.message } }, { status: 500 });
     }
 }
