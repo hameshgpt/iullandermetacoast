@@ -87,8 +87,6 @@ export const apiClient = async <T>(
         env.error?.details
       );
     }
-
-    return (env.data !== undefined ? env.data : (json as T)) as T;
   }
 
   return json as T;
