@@ -10,10 +10,11 @@ import { RecruitingPipelineBoard } from '@/components/dashboards/recruiting-pipe
 import { ActionCard } from '@/components/ui/action-card';
 import { AlertTriangle, Clock, Target, PlusCircle, CheckCircle2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { useUser } from '@/hooks/use-user';
 
 export default function RecruitingWorkspacePage() {
     const router = useRouter();
-    const { data: user } = useQuery({ queryKey: queryKeys.session });
+    const { data: user } = useUser();
 
     React.useEffect(() => {
         if (user?.role && !['ADMIN', 'RECRUITER', 'MANAGER'].includes(user.role)) {
