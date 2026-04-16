@@ -1,43 +1,95 @@
 import { ApiErrorResponse } from './validators/shared';
 
-// Unified Fetch Utility explicitly locking backend `ok` envelopes globally avoiding drift.
-export const apiClient = async <T>(url: string, options: RequestInit = {}): Promise<T> => {
-    // Inject standard explicit content types safely
-    const defaultHeaders: Record<string, string> = {};
-    if (!(options.body instanceof FormData)) {
-        defaultHeaders['Content-Type'] = 'application/json';
+type ApiEnvelope<T> = {
+  ok?: boolean;
+  data?: T;
+  error?: {
+    message?: string;
+    code?: string;
+    details?: unknown;
+  };
+  meta?: unknown;
+};
+
+export const apiClient = async <T>(
+  url: string,
+  options: RequestInit = {}
+): Promise<T> => {
+  const defaultHeaders: Record<string, string> = {};
+
+  if (!(options.body instanceof FormData)) {
+    defaultHeaders['Content-Type'] = 'application/json';
+  }
+
+  const res = await fetch(url, {
+    ...options,
+    headers: {
+      ...defaultHeaders,
+      ...options.headers,
+    },
+  });
+
+  // Handle empty responses safely
+  if (res.status === 204) {
+    return undefined as T;
+  }
+
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new ApiErrorResponse(
+      'Invalid response type from server',
+      'INTERNAL_ERROR',
+      res.status
+    );
+  }
+
+  let json: ApiEnvelope<T> | T;
+  try {
+    json = await res.json();
+  } catch {
+    throw new ApiErrorResponse(
+      'Invalid JSON response from server',
+      'INTERNAL_ERROR',
+      res.status
+    );
+  }
+
+  // Support both enveloped and raw JSON responses
+  const isEnvelope =
+    typeof json === 'object' &&
+    json !== null &&
+    ('ok' in json || 'data' in json || 'error' in json);
+
+  if (!res.ok) {
+    const errPayload =
+      isEnvelope && 'error' in json && json.error ? json.error : {};
+
+    if (res.status === 401 && typeof window !== 'undefined') {
+      window.location.href = '/auth';
     }
 
-    const res = await fetch(url, {
-        ...options,
-        headers: {
-            ...defaultHeaders,
-            ...options.headers,
-        },
-    });
+    throw new ApiErrorResponse(
+      (errPayload as any).message || 'An unexpected error occurred.',
+      (errPayload as any).code || 'UNKNOWN_ERROR',
+      res.status,
+      (errPayload as any).details
+    );
+  }
 
-    let json;
-    try {
-        json = await res.json();
-    } catch (e) {
-        throw new ApiErrorResponse('Invalid JSON response from server', 'INTERNAL_ERROR', res.status);
+  if (isEnvelope) {
+    const env = json as ApiEnvelope<T>;
+
+    if (env.ok === false) {
+      throw new ApiErrorResponse(
+        env.error?.message || 'An unexpected error occurred.',
+        env.error?.code || 'UNKNOWN_ERROR',
+        res.status,
+        env.error?.details
+      );
     }
 
-    // Exact Server Contract mapping enforcing strict UI limits
-    if (!json.ok || !res.ok) {
-        // Enforce fallback UI behaviors globally avoiding silent failures
-        const errPayload = json.error || {};
-        if (res.status === 401) {
-            // Hard Auth Kick sequence
-            if (typeof window !== 'undefined') window.location.href = '/auth';
-        }
-        throw new ApiErrorResponse(
-            errPayload.message || 'An unexpected error occurred.',
-            errPayload.code || 'UNKNOWN_ERROR',
-            res.status,
-            errPayload.details
-        );
-    }
+    return (env.data !== undefined ? env.data : (json as T)) as T;
+  }
 
-    return json as T; // Safely unpack { ok: true, data, meta } natively dynamically mapped downstream
+  return json as T;
 };
