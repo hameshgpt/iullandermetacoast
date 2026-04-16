@@ -29,7 +29,6 @@ export const apiClient = async <T>(
     },
   });
 
-  // Handle empty responses safely
   if (res.status === 204) {
     return undefined as T;
   }
@@ -54,7 +53,6 @@ export const apiClient = async <T>(
     );
   }
 
-  // Support both enveloped and raw JSON responses
   const isEnvelope =
     typeof json === 'object' &&
     json !== null &&
@@ -62,11 +60,15 @@ export const apiClient = async <T>(
 
   if (!res.ok) {
     const errPayload =
-      isEnvelope && (json as Record<string, any>).error ? (json as Record<string, any>).error : {};
+      isEnvelope && (json as Record<string, any>).error
+        ? (json as Record<string, any>).error
+        : {};
 
-    if (res.status === 401 && typeof window !== 'undefined') {
-      window.location.href = '/auth';
-    }
+    console.error('apiClient 401/ERROR', {
+      url,
+      status: res.status,
+      body: json,
+    });
 
     throw new ApiErrorResponse(
       (errPayload as any).message || 'An unexpected error occurred.',
@@ -87,6 +89,8 @@ export const apiClient = async <T>(
         env.error?.details
       );
     }
+
+    return (env.data !== undefined ? env.data : (json as T)) as T;
   }
 
   return json as T;
