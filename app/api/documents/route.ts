@@ -65,6 +65,6 @@ export async function POST(req: NextRequest) {
 
         return NextResponse.json({ ok: true, data: { id: rows[0].id } });
     } catch (e: any) {
-        return NextResponse.json({ ok: false, error: { message: e.message, code: e.code || AppErrorCodes.INTERNAL_ERROR } }, { status: e.status || 500 });
+        return NextResponse.json({ ok: false, error: { message: (e.code ? e.message : 'An unexpected server error occurred'), code: e.code || AppErrorCodes.INTERNAL_ERROR } }, { status: e.status || 500 });
     }
 }

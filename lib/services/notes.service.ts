@@ -4,6 +4,9 @@ import { insertNote, updateNote, getNoteById, fetchNotesList } from '../reposito
 import { writeActivity } from '../activities/write-activity';
 import { writeAuditLog } from '../audit/write-audit-log';
 import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
+import { getLeadById } from '../repositories/leads.repo';
+import { getClientById } from '../repositories/clients.repo';
+import { enforceAgentOwnershipScope } from '../auth/scope-enforcer';
 
 // Ensures absolute rule confirmation BEFORE db layer
 function enforceManagementVisibilityRule(user: AppUser, visibility?: string) {
@@ -47,6 +50,19 @@ export async function updateNoteService(user: AppUser, id: string, payload: Upda
 
 export async function listNotesService(user: AppUser, filters: NoteListFilters) {
    return await withDbSessionContext(user, async (client) => {
-        return await fetchNotesList(client, filters);
+        let restrictManagementVisibility = false;
+        if (user.role === 'AGENT') {
+            restrictManagementVisibility = true;
+            if (filters.entityType === 'LEAD') {
+                const lead = await getLeadById(client, filters.entityId);
+                if (!lead) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
+                await enforceAgentOwnershipScope(client, user, lead.assigned_agent_id);
+            } else if (filters.entityType === 'CLIENT') {
+                const c = await getClientById(client, filters.entityId);
+                if (!c) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
+                await enforceAgentOwnershipScope(client, user, c.assigned_agent_id);
+            }
+        }
+        return await fetchNotesList(client, filters, restrictManagementVisibility);
    });
 }

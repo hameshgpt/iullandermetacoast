@@ -14,7 +14,11 @@ export async function GET(request: Request) {
     
     const token = headerToken || queryToken;
 
-    if (secret && token !== secret) {
+    if (!secret) {
+        return new NextResponse('Server configuration error', { status: 500 });
+    }
+
+    if (token !== secret) {
         return new NextResponse('Unauthorized', { status: 401 });
     }
 

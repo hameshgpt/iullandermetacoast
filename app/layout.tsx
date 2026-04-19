@@ -51,8 +51,11 @@ export default function RootLayout({
                       }(window, document,'script',
                       'https://connect.facebook.net/en_US/fbevents.js');
                 
-                      fbq('init', '853225947788976');
-                      fbq('track', 'PageView');
+                      var pixelId = '${process.env.NEXT_PUBLIC_META_PIXEL_ID || ''}';
+                      if (pixelId) {
+                          fbq('init', pixelId);
+                          fbq('track', 'PageView');
+                      }
                     `,
                   }}
                 />

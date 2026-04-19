@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
         console.error('[achievements/live]', e.message, e.stack?.split('\n')[1]?.trim());
         return NextResponse.json<ApiError>({ 
             ok: false, 
-            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } 
+            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: (e.code ? e.message : 'An unexpected server error occurred') } 
         }, { status: e.status || 500 });
     }
 }

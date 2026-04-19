@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pool } from '@/lib/db/pool';
 import { z } from 'zod';
-import crypto from 'crypto';
 
 // ---------------------------------------------------------------------------
 // Zod Schema Validation
@@ -64,10 +63,6 @@ export async function POST(req: NextRequest) {
 
         const lead = parsed.data;
 
-        // Idempotency Hash (24hr dupe check)
-        const submissionDay = new Date().toISOString().split('T')[0];
-        const hashInput = `${lead.email}|${lead.phone}|${lead.state || 'XX'}|${submissionDay}`;
-        const idempotencyKey = crypto.createHash('sha256').update(hashInput).digest('hex');
 
         let newLead: any = null;
         let isDuplicate = false;

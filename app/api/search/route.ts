@@ -47,6 +47,6 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({ ok: true, data: rows });
     } catch (error: any) {
         console.error('SEARCH_ERR:', error);
-        return NextResponse.json({ ok: false, error: { message: error.message } }, { status: error.status || 500 });
+        return NextResponse.json({ ok: false, error: { message: (error.code ? error.message : 'An unexpected server error occurred') } }, { status: error.status || 500 });
     }
 }

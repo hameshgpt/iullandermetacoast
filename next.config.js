@@ -41,8 +41,9 @@ const nextConfig = {
                     },
                     {
                         key: 'Content-Security-Policy',
-                        // Minimal dynamic CSP that allows inline styles from Tailwind/React but strictly locks down iframe framing and object execution
-                        value: "frame-ancestors 'none'; object-src 'none'; base-uri 'none';"
+                        // Upgraded Pragmatic CSP: Default to self, explicit tracking domains, blocks unapproved framing/objects/base tracking. 
+                        // Note: 'unsafe-inline' for scripts remains temporarily required due to inline FBQ event pushes. Next iteration: Strict nonce enforcement via Next.js Middleware.
+                        value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.facebook.com; connect-src 'self' https://vitals.vercel-insights.com; font-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self';"
                     }
                 ],
             },

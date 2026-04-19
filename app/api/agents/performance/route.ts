@@ -24,6 +24,6 @@ export async function GET(request: Request) {
         if (error.message.includes('Unauthorized')) {
             return NextResponse.json({ ok: false, error: { message: 'Unauthorized', code: 'UNAUTHORIZED' } }, { status: 401 });
         }
-        return NextResponse.json({ ok: false, error: { message: error.message, code: 'INTERNAL_ERROR' } }, { status: 500 });
+        return NextResponse.json({ ok: false, error: { message: (error.code ? error.message : 'An unexpected server error occurred'), code: 'INTERNAL_ERROR' } }, { status: 500 });
     }
 }

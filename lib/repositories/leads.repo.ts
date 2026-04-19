@@ -26,14 +26,30 @@ export async function getLeadById(client: PoolClient, id: string): Promise<LeadD
 
 export async function fetchLeadsList(client: PoolClient, filters: LeadListFilters): Promise<{ items: LeadDto[], total: number }> {
     const offset = (filters.page - 1) * filters.pageSize;
-    // Parameterized SQL dynamically built
+    
+    let queryClause = `WHERE 1=1 `;
+    const values: any[] = [];
+    let idx = 1;
+
+    if (filters.agentId) { 
+        queryClause += `AND assigned_agent_id = $${idx++} `; 
+        values.push(filters.agentId); 
+    }
+
+    values.push(filters.pageSize, offset);
+
     const { rows } = await client.query(
         `SELECT id, first_name, last_name, phone, email, status, disposition, assigned_agent_id, is_duplicate, created_at 
          FROM leads 
+         ${queryClause}
          ORDER BY created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'}
-         LIMIT $1 OFFSET $2`, [filters.pageSize, offset]
+         LIMIT $${idx} OFFSET $${idx + 1}`, values
     );
-    const { rows: countRows } = await client.query(`SELECT COUNT(*) as total FROM leads`);
+    
+    let countClause = `WHERE 1=1 `
+    const countValues: any[] = [];
+    if (filters.agentId) { countClause += `AND assigned_agent_id = $1 `; countValues.push(filters.agentId); }
+    const { rows: countRows } = await client.query(`SELECT COUNT(*) as total FROM leads ${countClause}`, countValues);
     
     return { 
         items: rows as LeadDto[], 

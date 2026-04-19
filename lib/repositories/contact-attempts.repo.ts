@@ -32,7 +32,7 @@ export async function fetchContactAttemptsList(
     values.push(filters.pageSize, offset);
 
     const { rows } = await client.query(
-        `SELECT id, lead_id, client_id, user_id, method, direction, notes, created_at 
+        `SELECT id, lead_id, client_id, user_id, method, direction, notes, created_at, COUNT(*) OVER() AS __total_count 
          FROM contact_attempts 
          ${queryClause}
          ORDER BY created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'}
@@ -40,5 +40,12 @@ export async function fetchContactAttemptsList(
     );
     // Explicit dynamic counts omitted for brevity matching pagination patterns
     const total = rows.length > 0 ? parseInt(rows[0].__total_count, 10) : 0;
-    return { items: rows as ContactAttemptDto[], total }; 
+    
+    // Omit __total_count from final DTO dynamically
+    const items = rows.map((r: any) => {
+        const { __total_count, ...dto } = r;
+        return dto as ContactAttemptDto;
+    });
+
+    return { items, total }; 
 }

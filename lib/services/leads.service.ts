@@ -36,6 +36,9 @@ export async function getLeadService(user: AppUser, id: string) {
 
 export async function listLeadsService(user: AppUser, filters: LeadListFilters) {
    return await withDbSessionContext(user, async (client) => {
+        if (user.role === 'AGENT') {
+            filters.agentId = user.id;
+        }
         return await fetchLeadsList(client, filters);
    });
 }

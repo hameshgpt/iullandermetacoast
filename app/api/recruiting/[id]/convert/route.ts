@@ -21,6 +21,6 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
         return NextResponse.json({ ok: true, data });
         
     } catch (e: any) {
-        return NextResponse.json({ ok: false, error: { message: e.message, code: e.code } }, { status: e.status || 500 });
+        return NextResponse.json({ ok: false, error: { message: (e.code ? e.message : 'An unexpected server error occurred'), code: e.code } }, { status: e.status || 500 });
     }
 }

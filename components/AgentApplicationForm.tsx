@@ -76,12 +76,7 @@ export default function AgentApplicationForm() {
                 });
             }
 
-            // Fire CAPI event implicitly connected
-            fetch('/api/meta-conversion', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ source: payload.source })
-            }).catch(console.error);
+            // Server-side CAPI event is now triggered natively upon successful application ingestion.
 
             setStatus('success');
         } catch (err: any) {

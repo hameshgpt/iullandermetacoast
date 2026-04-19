@@ -4034,3 +4034,158 @@ Import trace for requested module:
  GET /api/notifications 200 in 473ms
  GET /api/notifications 200 in 113ms
  GET /api/achievements/live 200 in 543ms
+ GET /api/notifications 200 in 451ms
+ GET /api/notifications 200 in 128ms
+ GET /api/achievements/live 200 in 446ms
+ GET /api/notifications 200 in 512ms
+ GET /api/notifications 200 in 112ms
+ GET /api/achievements/live 200 in 479ms
+ GET /api/notifications 200 in 479ms
+ GET /api/notifications 200 in 117ms
+ GET /api/achievements/live 200 in 398ms
+ GET /api/notifications 200 in 449ms
+ GET /api/notifications 200 in 115ms
+ GET /api/achievements/live 200 in 488ms
+ GET /api/notifications 200 in 541ms
+ GET /api/notifications 200 in 448ms
+ ✓ Compiled in 366ms (1211 modules)
+ GET /favicon.ico 500 in 7ms
+ GET /api/achievements/live 200 in 205ms
+ GET /api/notifications 200 in 496ms
+ GET /api/notifications 200 in 105ms
+ GET /api/achievements/live 200 in 492ms
+ GET /api/notifications 200 in 439ms
+ GET /api/notifications 200 in 115ms
+ GET /api/achievements/live 200 in 510ms
+ GET /api/notifications 200 in 520ms
+ GET /api/notifications 200 in 124ms
+ GET /api/achievements/live 200 in 463ms
+ GET /api/notifications 200 in 518ms
+ GET /api/notifications 200 in 198ms
+ GET /api/achievements/live 200 in 542ms
+ GET /api/notifications 200 in 500ms
+ GET /api/notifications 200 in 129ms
+ GET /api/achievements/live 200 in 418ms
+ GET /api/notifications 200 in 510ms
+ GET /api/notifications 200 in 191ms
+ ✓ Compiled in 327ms (1211 modules)
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 767ms (2522 modules)
+ GET /commissions 200 in 515ms
+ ✓ Compiled /api/me in 119ms (1325 modules)
+ ⨯ TypeError: __webpack_modules__[moduleId] is not a function
+    at __webpack_require__ (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:33:42)
+    at eval (webpack-internal:///(rsc)/./node_modules/next/dist/server/web/spec-extension/adapters/request-cookies.js:31:47)
+    at (rsc)/./node_modules/next/dist/server/web/spec-extension/adapters/request-cookies.js (/Users/alexsiegel/mcfcompanysite/.next/server/vendor-chunks/next.js:3146:1)
+    at __webpack_require__ (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:33:42)
+    at eval (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:23:25)
+    at (rsc)/./node_modules/next/dist/client/components/headers.js (/Users/alexsiegel/mcfcompanysite/.next/server/vendor-chunks/next.js:2568:1)
+    at __webpack_require__ (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:33:42)
+    at eval (webpack-internal:///(rsc)/./node_modules/next/dist/api/headers.js:2:84)
+    at (rsc)/./node_modules/next/dist/api/headers.js (/Users/alexsiegel/mcfcompanysite/.next/server/vendor-chunks/next.js:2413:1)
+    at __webpack_require__ (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:33:42)
+    at eval (webpack-internal:///(rsc)/./lib/auth/session.ts:11:70)
+    at (rsc)/./lib/auth/session.ts (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:112:1)
+    at __webpack_require__ (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:33:42)
+    at eval (webpack-internal:///(rsc)/./lib/auth/require-user.ts:7:66)
+    at __webpack_require__.a (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:105:13)
+    at eval (webpack-internal:///(rsc)/./lib/auth/require-user.ts:1:21)
+    at (rsc)/./lib/auth/require-user.ts (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:102:1)
+    at __webpack_require__ (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:33:42)
+    at eval (webpack-internal:///(rsc)/./app/api/me/route.ts:8:80)
+    at __webpack_require__.a (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:105:13)
+    at eval (webpack-internal:///(rsc)/./app/api/me/route.ts:1:21)
+    at (rsc)/./app/api/me/route.ts (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:92:1)
+    at __webpack_require__ (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:33:42)
+    at eval (webpack-internal:///(rsc)/./node_modules/next/dist/build/webpack/loaders/next-app-loader.js?name=app%2Fapi%2Fme%2Froute&page=%2Fapi%2Fme%2Froute&appPaths=&pagePath=private-next-app-dir%2Fapi%2Fme%2Froute.ts&appDir=%2FUsers%2Falexsiegel%2Fmcfcompanysite%2Fapp&pageExtensions=tsx&pageExtensions=ts&pageExtensions=jsx&pageExtensions=js&rootDir=%2FUsers%2Falexsiegel%2Fmcfcompanysite&isDev=true&tsconfigPath=tsconfig.json&basePath=&assetPrefix=&nextConfigOutput=&preferredRegion=&middlewareConfig=e30%3D!:16:110)
+    at __webpack_require__.a (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:105:13)
+    at eval (webpack-internal:///(rsc)/./node_modules/next/dist/build/webpack/loaders/next-app-loader.js?name=app%2Fapi%2Fme%2Froute&page=%2Fapi%2Fme%2Froute&appPaths=&pagePath=private-next-app-dir%2Fapi%2Fme%2Froute.ts&appDir=%2FUsers%2Falexsiegel%2Fmcfcompanysite%2Fapp&pageExtensions=tsx&pageExtensions=ts&pageExtensions=jsx&pageExtensions=js&rootDir=%2FUsers%2Falexsiegel%2Fmcfcompanysite&isDev=true&tsconfigPath=tsconfig.json&basePath=&assetPrefix=&nextConfigOutput=&preferredRegion=&middlewareConfig=e30%3D!:1:21)
+    at (rsc)/./node_modules/next/dist/build/webpack/loaders/next-app-loader.js?name=app%2Fapi%2Fme%2Froute&page=%2Fapi%2Fme%2Froute&appPaths=&pagePath=private-next-app-dir%2Fapi%2Fme%2Froute.ts&appDir=%2FUsers%2Falexsiegel%2Fmcfcompanysite%2Fapp&pageExtensions=tsx&pageExtensions=ts&pageExtensions=jsx&pageExtensions=js&rootDir=%2FUsers%2Falexsiegel%2Fmcfcompanysite&isDev=true&tsconfigPath=tsconfig.json&basePath=&assetPrefix=&nextConfigOutput=&preferredRegion=&middlewareConfig=e30%3D! (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:82:1)
+    at __webpack_require__ (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:33:42)
+    at __webpack_exec__ (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:142:39)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:143:124
+    at __webpack_require__.X (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:237:21)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:143:47
+    at Object.<anonymous> (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/me/route.js:146:3)
+    at Module._compile (node:internal/modules/cjs/loader:1554:14)
+    at Object..js (node:internal/modules/cjs/loader:1706:10)
+    at Module.load (node:internal/modules/cjs/loader:1289:32)
+    at Function._load (node:internal/modules/cjs/loader:1108:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1311:12)
+    at mod.require (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require-hook.js:65:28)
+    at require (node:internal/modules/helpers:136:16)
+    at requirePage (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js:109:84)
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:84
+    at async loadComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js:103:26)
+    at async DevServer.findPageComponentsImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/next-server.js:714:36)
+    at async DevServer.findPageComponents (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/dev/next-dev-server.js:577:20)
+    at async DevServer.renderPageComponent (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1910:24)
+    at async DevServer.renderToResponseImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/base-server.js:922:25) {
+  page: '/api/me'
+}
+ GET /api/me 500 in 186ms
+ ✓ Compiled /auth in 171ms (1331 modules)
+ GET /favicon.ico 500 in 10ms
+ ✓ Compiled in 352ms (1211 modules)
+ ✓ Compiled in 832ms (2386 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz'
+ ✓ Compiled in 915ms (2386 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz'
+ ✓ Compiled in 837ms (2386 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz'
+ ✓ Compiled in 745ms (2386 modules)
+ ✓ Compiled in 907ms (2386 modules)
+ ✓ Compiled in 381ms (2386 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz'
+ ✓ Compiled in 247ms (2386 modules)
+ ✓ Compiled in 258ms (2386 modules)
+ ✓ Compiled in 247ms (2386 modules)
+ ✓ Compiled in 398ms (1211 modules)
+ ✓ Compiled in 306ms (1211 modules)
+ ✓ Compiled in 293ms (1211 modules)
+ ✓ Compiled in 441ms (2400 modules)
+ ✓ Compiled in 332ms (1211 modules)
+ ✓ Compiled in 257ms (1211 modules)
+ ✓ Compiled in 296ms (1211 modules)
+ ✓ Compiled in 266ms (1211 modules)
+ ✓ Compiled in 358ms (1211 modules)
+ ✓ Compiled in 258ms (1211 modules)
+ ✓ Compiled in 284ms (1211 modules)
+ ✓ Compiled in 273ms (1211 modules)
+ ✓ Compiled in 343ms (1211 modules)
+ ✓ Compiled in 252ms (1211 modules)
+ ✓ Compiled in 289ms (1211 modules)
+ ✓ Compiled in 253ms (1211 modules)
+ ✓ Compiled in 242ms (1211 modules)
+ ✓ Compiled in 361ms (1211 modules)
+ ✓ Compiled in 282ms (1211 modules)
+ ✓ Compiled in 621ms (1211 modules)
+ ✓ Compiled in 329ms (1211 modules)
+ ✓ Compiled in 322ms (1211 modules)
+ ✓ Compiled in 362ms (1211 modules)
+ ✓ Compiled in 263ms (1211 modules)
+ ✓ Compiled in 546ms (2400 modules)
+ ✓ Compiled in 247ms (1211 modules)
+ ✓ Compiled in 589ms (2400 modules)
+ ✓ Compiled in 391ms (2400 modules)
+ ✓ Compiled in 660ms (2400 modules)
+ ✓ Compiled in 572ms (2400 modules)
+ ✓ Compiled in 649ms (1211 modules)
+ ✓ Compiled in 280ms (1211 modules)
+ ✓ Compiled in 270ms (1211 modules)
+ ✓ Compiled in 334ms (1211 modules)
+ ✓ Compiled in 309ms (1211 modules)
+ ✓ Compiled in 264ms (1211 modules)
+ ✓ Compiled in 309ms (1211 modules)
+ ✓ Compiled in 282ms (1211 modules)
+ ⚠ Found a change in next.config.js. Restarting the server to apply the changes...
+  ▲ Next.js 14.2.29
+  - Local:        http://localhost:3000
+  - Environments: .env.local, .env
+
+ ✓ Starting...
+ ✓ Ready in 1189ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/10.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/10.pack.gz'

@@ -2,7 +2,7 @@ import { PoolClient } from 'pg';
 import { CreateDocumentInput, DocumentDto, DocumentListFilters } from '../validators/documents';
 
 export const DOCUMENT_PUBLIC_PROJECTION = `
-    id, entity_type, entity_id, filename AS file_name, mime_type, file_size_bytes, created_at
+    id, uploaded_by_user_id, entity_type, entity_id, filename AS file_name, mime_type, file_size_bytes, storage_key, created_at
 `;
 
 export async function insertDocument(

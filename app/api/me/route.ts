@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
     } catch (e: any) {
         return NextResponse.json<ApiError>({ 
             ok: false, 
-            error: { code: e.code || AppErrorCodes.UNAUTHORIZED, message: e.message } 
+            error: { code: e.code || AppErrorCodes.UNAUTHORIZED, message: (e.code ? e.message : 'An unexpected server error occurred') } 
         }, { status: e.status || 401 });
     }
 }

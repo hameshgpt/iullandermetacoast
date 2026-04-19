@@ -67,6 +67,6 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
         return NextResponse.json({ ok: true, data: { presignedUrl, filename: doc.filename } });
 
     } catch (e: any) {
-        return NextResponse.json({ ok: false, error: { message: e.message, code: e.code || AppErrorCodes.INTERNAL_ERROR } }, { status: e.status || 500 });
+        return NextResponse.json({ ok: false, error: { message: (e.code ? e.message : 'An unexpected server error occurred'), code: e.code || AppErrorCodes.INTERNAL_ERROR } }, { status: e.status || 500 });
     }
 }

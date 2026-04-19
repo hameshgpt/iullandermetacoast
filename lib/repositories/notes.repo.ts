@@ -43,13 +43,19 @@ export async function getNoteById(client: PoolClient, id: string): Promise<NoteD
 
 export async function fetchNotesList(
     client: PoolClient, 
-    filters: NoteListFilters
+    filters: NoteListFilters,
+    restrictManagementVisibility: boolean = false
 ): Promise<{ items: NoteDto[], total: number }> {
     const offset = (filters.page - 1) * filters.pageSize;
-    // RLS will natively implicitly filter out MANAGEMENT_ONLY items for standard agents cleanly.
+    
+    let queryClause = `WHERE entity_type = $1 AND entity_id = $2`;
+    if (restrictManagementVisibility) {
+        queryClause += ` AND visibility != 'MANAGEMENT_ONLY'`;
+    }
+
     const { rows } = await client.query(
         `SELECT ${NOTE_PUBLIC_PROJECTION}, COUNT(*) OVER() AS __total_count FROM notes 
-         WHERE entity_type = $1 AND entity_id = $2
+         ${queryClause}
          ORDER BY created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'}
          LIMIT $3 OFFSET $4`, 
         [filters.entityType, filters.entityId, filters.pageSize, offset]

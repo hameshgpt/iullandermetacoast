@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
         console.error('[dashboard-wins]', e.message);
         return NextResponse.json<ApiError>({ 
             ok: false, 
-            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } 
+            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: (e.code ? e.message : 'An unexpected server error occurred') } 
         }, { status: e.status || 500 });
     }
 }

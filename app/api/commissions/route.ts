@@ -32,6 +32,6 @@ export async function GET(req: NextRequest) {
             meta: { page: parseResult.data.page, pageSize: parseResult.data.pageSize, total: data.total, summary: data.summary }
         });
     } catch (e: any) {
-        return NextResponse.json<ApiError>({ ok: false, error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } }, { status: e.status || 500 });
+        return NextResponse.json<ApiError>({ ok: false, error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: (e.code ? e.message : 'An unexpected server error occurred') } }, { status: e.status || 500 });
     }
 }

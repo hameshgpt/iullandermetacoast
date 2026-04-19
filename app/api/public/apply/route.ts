@@ -6,7 +6,7 @@ import { pool } from '@/lib/db/pool';
 
 export async function POST(req: NextRequest) {
     try {
-        const rawIp = req.headers.get('x-forwarded-for');
+        const rawIp = req.headers.get('x-real-ip') || req.headers.get('x-forwarded-for');
         const ip = rawIp ? rawIp.split(',')[0].trim() : '127.0.0.1';
         
         // 1. Upsert tightly compactly, decoupling performance load from sweep logic
@@ -28,8 +28,26 @@ export async function POST(req: NextRequest) {
         const dto = publicRecruitingApplicationSchema.parse(body);
         
         const candidate = await ingestPublicApplication(dto);
+
+        // Server-Side CAPI: Securely process conversion without exposing public proxy endpoint
+        const pixelId = process.env.META_PIXEL_ID;
+        const accessToken = process.env.META_ACCESS_TOKEN;
+        if (pixelId && accessToken) {
+            fetch(`https://graph.facebook.com/v18.0/${pixelId}/events?access_token=${accessToken}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    data: [{
+                        event_name: 'Lead',
+                        event_time: Math.floor(Date.now() / 1000),
+                        action_source: 'website',
+                        event_source_url: 'https://metacoastfinancial.com/apply',
+                    }],
+                }),
+            }).catch(e => console.error('Silent CAPI failure:', e.message));
+        }
+
         return NextResponse.json<ApiSuccess<any>>({ ok: true, data: { id: candidate.id } });
-        
     } catch (e: any) {
         if (e.code === '23505') {
             return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'An application with this email or phone has already been submitted.' } }, { status: 409 });

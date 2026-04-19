@@ -92,6 +92,9 @@ export async function getClientService(user: AppUser, id: string) {
 
 export async function listClientsService(user: AppUser, filters: ClientListFilters) {
    return await withDbSessionContext(user, async (client) => {
+        if (user.role === 'AGENT') {
+            filters.agentId = user.id;
+        }
         return await fetchClientsList(client, filters);
    });
 }

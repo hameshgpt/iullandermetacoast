@@ -67,13 +67,30 @@ export async function updateClient(client: PoolClient, id: string, data: Partial
 
 export async function fetchClientsList(client: PoolClient, filters: ClientListFilters): Promise<{ items: ClientDto[], total: number }> {
     const offset = (filters.page - 1) * filters.pageSize;
+    
+    let queryClause = `WHERE 1=1 `;
+    const values: any[] = [];
+    let idx = 1;
+
+    if (filters.agentId) { 
+        queryClause += `AND assigned_agent_id = $${idx++} `; 
+        values.push(filters.agentId); 
+    }
+
+    values.push(filters.pageSize, offset);
+
     const { rows } = await client.query(
         `SELECT id, source_lead_id, assigned_agent_id, first_name, last_name, phone, email, status, city, state, zip, created_at, updated_at 
          FROM clients 
+         ${queryClause}
          ORDER BY created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'}
-         LIMIT $1 OFFSET $2`, [filters.pageSize, offset]
+         LIMIT $${idx} OFFSET $${idx + 1}`, values
     );
-    const { rows: countRows } = await client.query(`SELECT COUNT(*) as total FROM clients`);
+    
+    let countClause = `WHERE 1=1 `
+    const countValues: any[] = [];
+    if (filters.agentId) { countClause += `AND assigned_agent_id = $1 `; countValues.push(filters.agentId); }
+    const { rows: countRows } = await client.query(`SELECT COUNT(*) as total FROM clients ${countClause}`, countValues);
     
     return { 
         items: rows as ClientDto[], 
