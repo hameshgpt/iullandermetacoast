@@ -1,0 +1,10 @@
+{
+  "candidates": [],
+  "deletedByTable": {
+    "leads": 0,
+    "recruiting_candidates": 0
+  },
+  "skippedByTable": {},
+  "failures": [],
+  "transactionStatus": "COMMITTED"
+}

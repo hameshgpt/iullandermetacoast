@@ -1,0 +1,44 @@
+
+> build
+> next build
+
+  ▲ Next.js 14.2.29
+  - Environments: .env.production.local, .env.local, .env.production
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+
+./app/auth/page.tsx
+50:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./app/opengraph-image.tsx
+39:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+39:21  Warning: img elements must have an alt prop, either with meaningful text, or an empty string for decorative images.  jsx-a11y/alt-text
+
+./components/dashboards/performance-tables.tsx
+80:8  Warning: React Hook React.useEffect has a missing dependency: 'fetchLiveRankings'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./components/layout/sidebar.tsx
+44:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/basic-features/eslint#disabling-rules
+   Collecting page data ...
+Error: ENCRYPTION_KEY must be defined in the production environment.
+    at 7002 (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/compensation/queue/route.js:60:708)
+    at t (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:1:127)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/compensation/queue/route.js:1:2088
+    at t.a (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:1:876)
+    at 58177 (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/compensation/queue/route.js:1:1989)
+    at t (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:1:127)
+    at /Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/compensation/queue/route.js:1:1363
+    at t.a (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:1:876)
+    at 90682 (/Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/compensation/queue/route.js:1:1150)
+    at t (/Users/alexsiegel/mcfcompanysite/.next/server/webpack-runtime.js:1:127)
+
+> Build error occurred
+Error: Failed to collect page data for /api/admin/compensation/queue
+    at /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js:1269:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  type: 'Error'
+}

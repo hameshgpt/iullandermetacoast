@@ -6,6 +6,8 @@ import { pool } from '@/lib/db/pool';
 
 export async function POST(req: NextRequest) {
     try {
+        // Trust Note: IP extraction relies on x-forwarded-for which can be spoofed by external proxies.
+        // This is explicitly treated as a best-effort defense for organic rate limiting, not a strict cryptographic boundary.
         const rawIp = req.headers.get('x-real-ip') || req.headers.get('x-forwarded-for');
         const ip = rawIp ? rawIp.split(',')[0].trim() : '127.0.0.1';
         
@@ -30,6 +32,7 @@ export async function POST(req: NextRequest) {
         const candidate = await ingestPublicApplication(dto);
 
         // Server-Side CAPI: Securely process conversion without exposing public proxy endpoint
+        // Reliability Note: Current fire-and-forget fetch is not guaranteed delivery. Consider await with timeout or queue later.
         const pixelId = process.env.META_PIXEL_ID;
         const accessToken = process.env.META_ACCESS_TOKEN;
         if (pixelId && accessToken) {
@@ -59,6 +62,6 @@ export async function POST(req: NextRequest) {
         }
         
         console.error('[/api/public/apply] Route Error:', e.message || e);
-        return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Internal system error processing application.' } }, { status: 500 });
+        return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.INTERNAL_ERROR, message: 'Internal system error processing application.' } }, { status: 500 });
     }
 }

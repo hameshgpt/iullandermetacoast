@@ -1,0 +1,390 @@
+{
+  "repairs": [
+    {
+      "carrier": "Americo",
+      "old_type": "HMS_125",
+      "code": "HMS 125",
+      "new_type": "TERM",
+      "new_name": "Americo HMS 125",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Americo",
+      "old_type": "EAGLE_PREMIER",
+      "code": "Eagle Premier",
+      "new_type": "FINAL_EXPENSE",
+      "new_name": "Americo Eagle Premier",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Aetna",
+      "old_type": "WHOLE_LIFE",
+      "code": "Whole Life",
+      "new_type": "WHOLE_LIFE",
+      "new_name": "Aetna Whole Life",
+      "variant": "STANDARD",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Corebridge",
+      "old_type": "GIWL",
+      "code": "GIWL",
+      "new_type": "WHOLE_LIFE",
+      "new_name": "Corebridge GIWL",
+      "variant": "GUARANTEED_ISSUE",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Corebridge",
+      "old_type": "SIWL",
+      "code": "SIWL",
+      "new_type": "WHOLE_LIFE",
+      "new_name": "Corebridge SIWL",
+      "variant": "STANDARD",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Ethos",
+      "old_type": "LGA_PRIME",
+      "code": "LGA Prime",
+      "new_type": "TERM",
+      "new_name": "Ethos LGA Prime",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Ethos",
+      "old_type": "TRUSTAGE_TAWL",
+      "code": "TruStage TAWL",
+      "new_type": "WHOLE_LIFE",
+      "new_name": "Ethos TruStage TAWL",
+      "variant": "STANDARD",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Ethos",
+      "old_type": "TRUSTAGE_SITL",
+      "code": "TruStage SITL",
+      "new_type": "TERM",
+      "new_name": "Ethos TruStage SITL",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Ethos",
+      "old_type": "TRUSTAGE_GAWL",
+      "code": "TruStage GAWL",
+      "new_type": "WHOLE_LIFE",
+      "new_name": "Ethos TruStage GAWL",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Ethos",
+      "old_type": "AMERITAS_IUL",
+      "code": "Ameritas IUL",
+      "new_type": "IUL",
+      "new_name": "Ethos Ameritas IUL",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Ethos",
+      "old_type": "AMERITAS_SI_TERM",
+      "code": "Ameritas SI Term",
+      "new_type": "TERM",
+      "new_name": "Ethos Ameritas SI Term",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Ethos",
+      "old_type": "JH_ROP",
+      "code": "JH ROP",
+      "new_type": "TERM",
+      "new_name": "Ethos JH ROP",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "old_type": "TERM_LIFE_EXPRESS",
+      "code": "Term Life Express",
+      "new_type": "TERM",
+      "new_name": "MOO Term Life Express",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "old_type": "IUL",
+      "code": "IUL",
+      "new_type": "IUL",
+      "new_name": "MOO IUL",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "old_type": "CHILDREN_S_WHOLE_LIFE",
+      "code": "Children's Whole Life",
+      "new_type": "WHOLE_LIFE",
+      "new_name": "MOO Children's WL",
+      "variant": "STANDARD",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "old_type": "IULE",
+      "code": "IULE",
+      "new_type": "IUL",
+      "new_name": "MOO IULE",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "old_type": "TERM_LIFE_ANSWERS",
+      "code": "Term Life Answers",
+      "new_type": "TERM",
+      "new_name": "MOO Term Life Answers",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "old_type": "ACCIDENTAL_DEATH",
+      "code": "Accidental Death",
+      "new_type": "TERM",
+      "new_name": "MOO Accidental Death",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "NLG",
+      "old_type": "UNIVERSAL_LIFE",
+      "code": "Universal Life",
+      "new_type": "IUL",
+      "new_name": "NLG Universal Life",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Transamerica",
+      "old_type": "FE",
+      "code": "FE",
+      "new_type": "FINAL_EXPENSE",
+      "new_name": "Transamerica FE",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "Transamerica",
+      "old_type": "UL",
+      "code": "UL",
+      "new_type": "IUL",
+      "new_name": "Transamerica UL",
+      "variant": "NULL",
+      "action": "UPDATED"
+    },
+    {
+      "carrier": "InstaBrain",
+      "old_type": "N/A",
+      "code": "Life Term",
+      "new_type": "TERM",
+      "new_name": "InstaBrain Life Term",
+      "variant": "NULL",
+      "action": "CREATED"
+    },
+    {
+      "carrier": "InstaBrain",
+      "old_type": "N/A",
+      "code": "Senior Life Term/WL",
+      "new_type": "WHOLE_LIFE",
+      "new_name": "InstaBrain Senior Term/WL",
+      "variant": "STANDARD",
+      "action": "CREATED"
+    },
+    {
+      "carrier": "InstaBrain",
+      "old_type": "N/A",
+      "code": "Final Expense WL",
+      "new_type": "FINAL_EXPENSE",
+      "new_name": "InstaBrain Final Expense WL",
+      "variant": "NULL",
+      "action": "CREATED"
+    },
+    {
+      "carrier": "InstaBrain",
+      "old_type": "N/A",
+      "code": "Guaranteed Issue WL",
+      "new_type": "WHOLE_LIFE",
+      "new_name": "InstaBrain GI WL",
+      "variant": "GUARANTEED_ISSUE",
+      "action": "CREATED"
+    },
+    {
+      "carrier": "InstaBrain",
+      "old_type": "N/A",
+      "code": "Accidental",
+      "new_type": "TERM",
+      "new_name": "InstaBrain Accidental",
+      "variant": "NULL",
+      "action": "CREATED"
+    }
+  ],
+  "legacy": [
+    {
+      "carrier": "Americo",
+      "code": "AMERICO_FE",
+      "type": "FINAL_EXPENSE",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Americo",
+      "code": "AMERICO_WL",
+      "type": "WHOLE_LIFE",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Corebridge",
+      "code": "COREBRIDGE_FE",
+      "type": "FINAL_EXPENSE",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Corebridge",
+      "code": "COREBRIDGE_TERM",
+      "type": "TERM",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Corebridge",
+      "code": "COREBRIDGE_WL",
+      "type": "WHOLE_LIFE",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Corebridge",
+      "code": "COREBRIDGE_IUL",
+      "type": "IUL",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "code": "MOO_FE",
+      "type": "FINAL_EXPENSE",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "code": "MOO_TERM",
+      "type": "TERM",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "code": "MOO_WL",
+      "type": "WHOLE_LIFE",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Transamerica",
+      "code": "TRANS_FE",
+      "type": "FINAL_EXPENSE",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Transamerica",
+      "code": "TRANS_TERM",
+      "type": "TERM",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Transamerica",
+      "code": "TRANS_WL",
+      "type": "WHOLE_LIFE",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Transamerica",
+      "code": "TRANS_IUL",
+      "type": "IUL",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Aetna",
+      "code": "AETNA_FE",
+      "type": "FINAL_EXPENSE",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Aetna",
+      "code": "AETNA_TERM",
+      "type": "TERM",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "NLG",
+      "code": "NLG_FE",
+      "type": "FINAL_EXPENSE",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "NLG",
+      "code": "NLG_WL",
+      "type": "WHOLE_LIFE",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "NLG",
+      "code": "NLG_IUL",
+      "type": "IUL",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Ethos",
+      "code": "ETHOS_TERM",
+      "type": "TERM",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    },
+    {
+      "carrier": "Ethos",
+      "code": "ETHOS_WL",
+      "type": "WHOLE_LIFE",
+      "action": "DEACTIVATED",
+      "reason": "Has existing dependents; schedules expired to prevent new matching."
+    },
+    {
+      "carrier": "Aetna",
+      "code": "TEST_CODE",
+      "type": "TEST_PRODUCT",
+      "action": "DELETED",
+      "reason": "Fully orphaned, zero commissions tied to it."
+    }
+  ],
+  "invalid_left": [],
+  "deactivations": 1,
+  "deletions": 20
+}

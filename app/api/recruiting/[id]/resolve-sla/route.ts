@@ -57,6 +57,6 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
             client.release();
         }
     } catch (e: any) {
-        return NextResponse.json({ ok: false, error: { message: (e.code ? e.message : 'An unexpected server error occurred') } }, { status: 500 });
+        return NextResponse.json({ ok: false, error: { message: (['VALIDATION_ERROR', 'UNAUTHORIZED', 'FORBIDDEN', 'NOT_FOUND', 'CONFLICT', 'BUSINESS_RULE_VIOLATION'].includes(e.code) ? e.message : 'An unexpected server error occurred') } }, { status: 500 });
     }
 }

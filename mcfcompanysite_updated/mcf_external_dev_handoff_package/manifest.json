@@ -1,0 +1,15 @@
+{
+  "package_name": "mcf_external_dev_handoff_package",
+  "status": "APPROVED WITH NON-BLOCKING RISKS",
+  "date": "2026-04-02",
+  "files": [
+    "00_cover_note.md",
+    "01_production_handoff_and_hardening_report.md",
+    "02_rbac_evidence_addendum.md",
+    "03_financial_reconciliation_proof_pack.md"
+  ],
+  "notes": {
+    "search_scoping": "application-layer record scoping",
+    "chargebacks": "status-based containment, not full negative-ledger reconciliation"
+  }
+}

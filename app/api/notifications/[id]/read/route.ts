@@ -20,6 +20,6 @@ export async function PATCH(request: Request, { params }: { params: { id: string
         
         return NextResponse.json({ ok: true, data: rows[0] });
     } catch (e: any) {
-        return NextResponse.json({ ok: false, error: { message: (e.code ? e.message : 'An unexpected server error occurred'), code: 'INTERNAL_ERROR' } }, { status: 500 });
+        return NextResponse.json({ ok: false, error: { message: (['VALIDATION_ERROR', 'UNAUTHORIZED', 'FORBIDDEN', 'NOT_FOUND', 'CONFLICT', 'BUSINESS_RULE_VIOLATION'].includes(e.code) ? e.message : 'An unexpected server error occurred'), code: 'INTERNAL_ERROR' } }, { status: 500 });
     }
 }

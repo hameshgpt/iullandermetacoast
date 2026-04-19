@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-brand-navy font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3.5 bg-brand-navy text-white font-medium rounded-md hover:bg-brand-slate transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-accent focus-visible:ring-offset-1 border border-transparent;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3.5 border border-brand-border text-brand-navy font-medium rounded-md hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-accent focus-visible:ring-offset-1;
+  }
+
+  .section-container {
+    @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply bg-white border border-brand-border rounded-lg shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_1px_2px_-1px_rgba(0,0,0,0.03)];
+  }
+
+  .form-input {
+    @apply w-full rounded-md border border-brand-border bg-white px-3 py-2 text-brand-navy placeholder-brand-muted text-sm focus:outline-none focus:ring-1 focus:ring-brand-accent focus:border-brand-accent transition-colors;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-brand-slate mb-1.5;
+  }
+
+  .section-tag {
+    @apply inline-block text-xs font-semibold tracking-widest text-brand-accent uppercase mb-3;
+  }
+}
+
+/* ═══════ Phase 3: Micro-Interactions ═══════ */
+@layer utilities {
+
+  /* Button press feedback */
+  .press-effect {
+    @apply active:opacity-95 transition-opacity duration-100;
+  }
+}
+
+/* Global micro-interaction */
+button,
+[role="button"],
+a[href] {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+button:active,
+[role="button"]:active {
+  opacity: 0.95;
+}
+
+/* Card hover elevation */
+[data-testid="stat-card"],
+.card,
+.bg-white.rounded-xl {
+  transition: border-color 150ms ease;
+}
+
+[data-testid="stat-card"]:hover,
+.bg-white.rounded-xl.shadow-sm:hover {
+  border-color: var(--tw-colors-slate-300, #cbd5e1);
+}
+
+/* Fade-in animation */
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dashboard body tone */
+.dashboard-shell {
+  background-color: #F8FAFC; /* Clean white/light base */
+  min-height: 100vh;
+}
+
+/* Table row hover */
+tbody tr {
+  transition: background-color 150ms ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(248, 250, 252, 1);
+}

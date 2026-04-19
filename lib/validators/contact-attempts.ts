@@ -13,8 +13,17 @@ export const createContactAttemptSchema = z.object({
 
 export const contactAttemptListQuerySchema = paginationQuerySchema.merge(dateRangeQuerySchema).extend({
   leadId: z.string().uuid().optional(),
-  clientId: z.string().uuid().optional()
-}).refine(data => data.leadId || data.clientId, { message: "List queries must specify either leadId or clientId filter bounds to maintain scale efficiency." });
+  clientId: z.string().uuid().optional(),
+  agentId: z.string().uuid().optional()
+}).refine(data => {
+  const hasLead = !!data.leadId;
+  const hasClient = !!data.clientId;
+  
+  if (hasLead && hasClient) return false;
+  if (!hasLead && !hasClient) return false;
+  
+  return true;
+}, { message: "List queries must explicitly specify exactly one parent bound (either leadId or clientId, not both)." });
 
 export type CreateContactAttemptInput = z.infer<typeof createContactAttemptSchema>;
 export type ContactAttemptListFilters = z.infer<typeof contactAttemptListQuerySchema>;

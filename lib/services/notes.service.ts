@@ -53,6 +53,7 @@ export async function listNotesService(user: AppUser, filters: NoteListFilters) 
         let restrictManagementVisibility = false;
         if (user.role === 'AGENT') {
             restrictManagementVisibility = true;
+            filters.authorUserId = user.id; // Strictly restrict default floating queries to their own notes
             if (filters.entityType === 'LEAD') {
                 const lead = await getLeadById(client, filters.entityId);
                 if (!lead) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);

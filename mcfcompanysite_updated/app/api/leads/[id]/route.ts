@@ -1,0 +1,33 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { permissions, requireCapability } from '@/lib/auth/require-role';
+import { uuidParamSchema } from '@/lib/validators/shared';
+import { updateLeadSchema } from '@/lib/validators/leads';
+import { getLeadService } from '@/lib/services/leads.service';
+import { ApiSuccess, ApiError, AppErrorCodes } from '@/lib/validators/shared';
+
+export const dynamic = 'force-dynamic';
+
+
+// Note: Complete implementation expects an updateLeadService binding.
+
+export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
+    try {
+        const user = await requireUser();
+        requireCapability(user, permissions.leads.readOwn);
+
+        const parseResult = uuidParamSchema.safeParse(params);
+        if (!parseResult.success) {
+             return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Invalid ID' } }, { status: 400 });
+        }
+
+        const data = await getLeadService(user, parseResult.data.id);
+        return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 200 });
+
+    } catch (e: any) {
+         return NextResponse.json<ApiError>({ 
+            ok: false, 
+            error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: e.message } 
+        }, { status: e.status || 500 });
+    }
+}

@@ -22,6 +22,6 @@ export async function GET(req: NextRequest) {
         
     } catch (e: any) {
         console.error('[API /api/recruiting] ERROR:', e.message, e.stack?.split('\n').slice(0, 3).join(' '));
-        return NextResponse.json({ ok: false, error: { message: (e.code ? e.message : 'An unexpected server error occurred'), code: e.code } }, { status: e.status || 500 });
+        return NextResponse.json({ ok: false, error: { message: (['VALIDATION_ERROR', 'UNAUTHORIZED', 'FORBIDDEN', 'NOT_FOUND', 'CONFLICT', 'BUSINESS_RULE_VIOLATION'].includes(e.code) ? e.message : 'An unexpected server error occurred'), code: e.code } }, { status: e.status || 500 });
     }
 }

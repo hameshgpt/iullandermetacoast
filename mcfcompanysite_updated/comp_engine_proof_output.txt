@@ -1,0 +1,26 @@
+=== COMPENSATION ENGINE PROOF REPORT ===
+1. Exact files/functions changed: lib/services/compensation.engine.ts (reconcileCompensationAgainstSchedule modified to handle NEEDS_REVIEW gracefully).
+2. Exact payout classification logic: STANDAD -> 35%, GRADED -> 25%, GI -> 20%.
+3. Exact agency gross selection logic: Maps annual premium * actual schedule row percentage.
+
+4. Worked $100 Examples:
+Example Standard with 145 agency comp:
+- agency gross = 100 × 1.45 = 145.00
+- agent payout = 100 × .75 × .35 = 26.25
+- override = 118.75
+
+Example Graded with 125 agency comp:
+- agency gross = 100 × 1.25 = 125.00
+- agent payout = 100 × .75 × .25 = 18.75
+- override = 106.25
+
+Example GI with 73 agency comp:
+- agency gross = 100 × 0.73 = 73.00
+- agent payout = 100 × .75 × .20 = 15.00
+- override = 58.00
+
+5/6/7. Real Persisted Rows and Reconciliation
+Found Standard 145 Policy: 9aa5215a-f3b9-40bc-944d-e1485320f337
+- Before: Agency comp 145%, Gross 1167.54
+- Reconciliation: INDETERMINATE (divergent: false)
+No <145 Policy found.

@@ -30,17 +30,19 @@ export async function createContactAttemptService(user: AppUser, payload: Create
 
 export async function listContactAttemptsService(user: AppUser, filters: ContactAttemptListFilters) {
    return await withDbSessionContext(user, async (client) => {
+        const scopedFilters: ContactAttemptListFilters = { ...filters };
         if (user.role === 'AGENT') {
-            if (filters.leadId) {
-                const lead = await getLeadById(client, filters.leadId);
+            scopedFilters.agentId = user.id; // Strictly pin to their own actor logs
+            if (scopedFilters.leadId) {
+                const lead = await getLeadById(client, scopedFilters.leadId);
                 if (!lead) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
                 await enforceAgentOwnershipScope(client, user, lead.assigned_agent_id);
-            } else if (filters.clientId) {
-                const c = await getClientById(client, filters.clientId);
+            } else if (scopedFilters.clientId) {
+                const c = await getClientById(client, scopedFilters.clientId);
                 if (!c) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
                 await enforceAgentOwnershipScope(client, user, c.assigned_agent_id);
             }
         }
-        return await fetchContactAttemptsList(client, filters);
+        return await fetchContactAttemptsList(client, scopedFilters);
    });
 }

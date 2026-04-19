@@ -28,6 +28,7 @@ export async function fetchContactAttemptsList(
 
     if (filters.leadId) { queryClause += `AND lead_id = $${idx++} `; values.push(filters.leadId); }
     if (filters.clientId) { queryClause += `AND client_id = $${idx++} `; values.push(filters.clientId); }
+    if (filters.agentId) { queryClause += `AND user_id = $${idx++} `; values.push(filters.agentId); }
 
     values.push(filters.pageSize, offset);
 

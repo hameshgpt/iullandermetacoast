@@ -1,0 +1,121 @@
+--- PHASE 1 HTTP VERIFICATION ---
+(node:88960) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[*] Ping Next.js server...
+
+--- NEGATIVE CONTROLS (DENIED ACCESS) ---
+
+2. Acting User: Agent A. Target Record: Client assigned to Agent B.
+
+=== Denied Cross-Agent Detail Access ===
+1. Route Tested: GET /api/clients/e1ae7273-7e0c-4447-896f-a83cad96be1f
+3. Request Shape: 
+{
+  "method": "GET",
+  "headers": {
+    "Cookie": "app_session=[SANITIZED_JWT]"
+  }
+}
+4. HTTP Status Code: 403
+5. Response Payload: 
+{"ok":false,"error":{"code":"FORBIDDEN","message":"Scope violation: Target belongs to another assigned agent."}}
+6. Enforcement File: lib/services/clients.service.ts -> enforceAgentOwnershipScope
+
+2. Acting User: Manager A. Target Record: Document for Client assigned to Agent B.
+
+=== Denied Manager Cross-Team Document Access ===
+1. Route Tested: GET /api/documents/c7803213-4496-4475-ac1a-94dc76d771e3/presign
+3. Request Shape: 
+{
+  "method": "GET",
+  "headers": {
+    "Cookie": "app_session=[SANITIZED_JWT]"
+  }
+}
+4. HTTP Status Code: 403
+5. Response Payload: 
+{"ok":false,"error":{"message":"Scope violation: Target falls geographically outside your organizational hierarchy.","code":"FORBIDDEN"}}
+6. Enforcement File: app/api/documents/[id]/presign/route.ts -> enforceAgentOwnershipScope
+
+2. Acting User: Agent A. Target Record: Client assigned to Agent B.
+
+=== Denied Unauthorized Mutation ===
+1. Route Tested: PATCH /api/clients/e1ae7273-7e0c-4447-896f-a83cad96be1f
+3. Request Shape: 
+{
+  "method": "PATCH",
+  "headers": {
+    "Cookie": "app_session=[SANITIZED_JWT]"
+  },
+  "body": {
+    "first_name": "Hacked"
+  }
+}
+4. HTTP Status Code: 403
+5. Response Payload: 
+{"ok":false,"error":{"code":"FORBIDDEN","message":"Scope violation: Target belongs to another assigned agent."}}
+6. Enforcement File: lib/services/clients.service.ts -> enforceAgentOwnershipScope
+
+--- POSITIVE CONTROLS (ALLOWED ACCESS) ---
+
+2. Acting User: Agent B. Target Record: Detailed fetch for Client assigned to Agent B.
+
+=== Allowed Own-Record Detail Access ===
+1. Route Tested: GET /api/clients/e1ae7273-7e0c-4447-896f-a83cad96be1f
+3. Request Shape: 
+{
+  "method": "GET",
+  "headers": {
+    "Cookie": "app_session=[SANITIZED_JWT]"
+  }
+}
+4. HTTP Status Code: 200
+5. Response Payload: 
+{"ok":true,"data":{"id":"e1ae7273-7e0c-4447-896f-a83cad96be1f","source_lead_id":null,"assigned_agent_id":"3c05ef38-93bb-4857-8928-be84af0e96c0","first_name":"Client","last_name":"B","phone":null,"email":null,"status":"ACTIVE","created_at":"2026-04-07T17:09:58.747Z","updated_at":"2026-04-07T17:09:58.747Z"}}
+
+2. Acting User: Agent B. Target Record: Mutation on Client assigned to Agent B.
+
+=== Allowed Authorized Mutation ===
+1. Route Tested: PATCH /api/clients/e1ae7273-7e0c-4447-896f-a83cad96be1f
+3. Request Shape: 
+{
+  "method": "PATCH",
+  "headers": {
+    "Cookie": "app_session=[SANITIZED_JWT]"
+  },
+  "body": {
+    "first_name": "UpdatedB"
+  }
+}
+4. HTTP Status Code: 200
+5. Response Payload: 
+{"ok":true,"data":{"id":"e1ae7273-7e0c-4447-896f-a83cad96be1f","source_lead_id":null,"assigned_agent_id":"3c05ef38-93bb-4857-8928-be84af0e96c0","first_name":"UpdatedB","last_name":"B","phone":null,"email":null,"status":"ACTIVE","created_at":"2026-04-07T17:09:58.747Z","updated_at":"2026-04-07T17:10:01.338Z"}}
+error: update or delete on table "users" violates foreign key constraint "audit_logs_user_id_fkey" on table "audit_logs"
+    at /Users/alexsiegel/mcfcompanysite/node_modules/pg-pool/index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async runTests (/Users/alexsiegel/mcfcompanysite/test-audit-phase1-http.ts:85:9) {
+  length: 321,
+  severity: 'ERROR',
+  code: '23503',
+  detail: 'Key (id)=(3c05ef38-93bb-4857-8928-be84af0e96c0) is still referenced from table "audit_logs".',
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: 'public',
+  table: 'audit_logs',
+  column: undefined,
+  dataType: undefined,
+  constraint: 'audit_logs_user_id_fkey',
+  file: 'ri_triggers.c',
+  line: '2612',
+  routine: 'ri_ReportViolation'
+}

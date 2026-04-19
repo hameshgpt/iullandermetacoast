@@ -4,19 +4,17 @@ import { pool } from '@/lib/db/pool';
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
-    const secret = process.env.CRON_SECRET || process.env.ADMIN_TOKEN;
-    const url = new URL(request.url);
-    
-    // Prioritize Authorization Header to prevent URL secret exposure in logs
-    const authHeader = request.headers.get('authorization');
-    const headerToken = authHeader?.replace('Bearer ', '');
-    const queryToken = url.searchParams.get('token');
-    
-    const token = headerToken || queryToken;
-
+    const secret = process.env.ADMIN_TOKEN;
     if (!secret) {
         return new NextResponse('Server configuration error', { status: 500 });
     }
+
+    const authHeader = request.headers.get('authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+        return new NextResponse('Unauthorized', { status: 401 });
+    }
+
+    const token = authHeader.slice(7).trim();
 
     if (token !== secret) {
         return new NextResponse('Unauthorized', { status: 401 });

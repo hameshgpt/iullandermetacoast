@@ -22,7 +22,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
         const data = await getTaskWithContextService(user, idParse.data.id);
         return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 200 });
     } catch (e: any) {
-         return NextResponse.json<ApiError>({ ok: false, error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: (e.code ? e.message : 'An unexpected server error occurred') } }, { status: e.status || 500 });
+         return NextResponse.json<ApiError>({ ok: false, error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: (['VALIDATION_ERROR', 'UNAUTHORIZED', 'FORBIDDEN', 'NOT_FOUND', 'CONFLICT', 'BUSINESS_RULE_VIOLATION'].includes(e.code) ? e.message : 'An unexpected server error occurred') } }, { status: e.status || 500 });
     }
 }
 
@@ -46,6 +46,6 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
         return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data }, { status: 200 });
 
     } catch (e: any) {
-         return NextResponse.json<ApiError>({ ok: false, error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: (e.code ? e.message : 'An unexpected server error occurred') } }, { status: e.status || 500 });
+         return NextResponse.json<ApiError>({ ok: false, error: { code: e.code || AppErrorCodes.INTERNAL_ERROR, message: (['VALIDATION_ERROR', 'UNAUTHORIZED', 'FORBIDDEN', 'NOT_FOUND', 'CONFLICT', 'BUSINESS_RULE_VIOLATION'].includes(e.code) ? e.message : 'An unexpected server error occurred') } }, { status: e.status || 500 });
     }
 }
