@@ -21,8 +21,43 @@ export async function createDocumentService(user: AppUser, payload: CreateDocume
     });
 }
 
+import { enforceAgentOwnershipScope } from '../auth/scope-enforcer';
+import { getLeadById } from '../repositories/leads.repo';
+import { getClientById } from '../repositories/clients.repo';
+import { getApplicationById } from '../repositories/applications.repo';
+import { getPolicyById } from '../repositories/policies.repo';
+import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
+
 export async function listDocumentsService(user: AppUser, filters: DocumentListFilters) {
    return await withDbSessionContext(user, async (client) => {
-        return await fetchDocumentsList(client, filters);
+        const scopedFilters = { ...filters };
+        
+        if (user.role === 'AGENT') {
+            if (!scopedFilters.entityType || !scopedFilters.entityId) {
+                throw new ApiErrorResponse('Agents must specify an entity to query attached documentation natively.', AppErrorCodes.FORBIDDEN, 403);
+            }
+
+            if (scopedFilters.entityType === 'LEAD') {
+                const lead = await getLeadById(client, scopedFilters.entityId);
+                if (!lead) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
+                await enforceAgentOwnershipScope(client, user, lead.assigned_agent_id);
+            } else if (scopedFilters.entityType === 'CLIENT') {
+                const c = await getClientById(client, scopedFilters.entityId);
+                if (!c) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
+                await enforceAgentOwnershipScope(client, user, c.assigned_agent_id);
+            } else if (scopedFilters.entityType === 'APPLICATION') {
+                const a = await getApplicationById(client, scopedFilters.entityId);
+                if (!a) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
+                await enforceAgentOwnershipScope(client, user, a.agent_id);
+            } else if (scopedFilters.entityType === 'POLICY') {
+                const p = await getPolicyById(client, scopedFilters.entityId);
+                if (!p) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
+                await enforceAgentOwnershipScope(client, user, p.agent_id);
+            } else {
+                 throw new ApiErrorResponse('Entity type isolated or unsupported natively.', AppErrorCodes.FORBIDDEN, 403);
+            }
+        }
+
+        return await fetchDocumentsList(client, scopedFilters);
    });
 }

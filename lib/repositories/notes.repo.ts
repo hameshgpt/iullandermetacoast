@@ -49,16 +49,20 @@ export async function fetchNotesList(
     const offset = (filters.page - 1) * filters.pageSize;
     
     let queryClause = `WHERE entity_type = $1 AND entity_id = $2`;
+    let params: any[] = [filters.entityType, filters.entityId];
+
     if (restrictManagementVisibility) {
         queryClause += ` AND visibility != 'MANAGEMENT_ONLY'`;
     }
+
+    params.push(filters.pageSize, offset);
 
     const { rows } = await client.query(
         `SELECT ${NOTE_PUBLIC_PROJECTION}, COUNT(*) OVER() AS __total_count FROM notes 
          ${queryClause}
          ORDER BY created_at ${filters.sortDir === 'asc' ? 'ASC' : 'DESC'}
          LIMIT $3 OFFSET $4`, 
-        [filters.entityType, filters.entityId, filters.pageSize, offset]
+        params
     );
     const total = rows.length > 0 ? parseInt(rows[0].__total_count, 10) : 0;
     return { items: rows as NoteDto[], total }; 

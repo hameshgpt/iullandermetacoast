@@ -6,6 +6,8 @@ import { writeAuditLog } from '../audit/write-audit-log';
 import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
 import { getLeadById } from '../repositories/leads.repo';
 import { getClientById } from '../repositories/clients.repo';
+import { getApplicationById } from '../repositories/applications.repo';
+import { getPolicyById } from '../repositories/policies.repo';
 import { enforceAgentOwnershipScope } from '../auth/scope-enforcer';
 
 // Ensures absolute rule confirmation BEFORE db layer
@@ -50,20 +52,31 @@ export async function updateNoteService(user: AppUser, id: string, payload: Upda
 
 export async function listNotesService(user: AppUser, filters: NoteListFilters) {
    return await withDbSessionContext(user, async (client) => {
+        const scopedFilters: NoteListFilters = { ...filters };
         let restrictManagementVisibility = false;
+        
         if (user.role === 'AGENT') {
             restrictManagementVisibility = true;
-            filters.authorUserId = user.id; // Strictly restrict default floating queries to their own notes
-            if (filters.entityType === 'LEAD') {
-                const lead = await getLeadById(client, filters.entityId);
+            // Native Rule: Agents can see all non-management notes logically bound to the workflows they formally own natively.
+            
+            if (scopedFilters.entityType === 'LEAD') {
+                const lead = await getLeadById(client, scopedFilters.entityId);
                 if (!lead) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
                 await enforceAgentOwnershipScope(client, user, lead.assigned_agent_id);
-            } else if (filters.entityType === 'CLIENT') {
-                const c = await getClientById(client, filters.entityId);
+            } else if (scopedFilters.entityType === 'CLIENT') {
+                const c = await getClientById(client, scopedFilters.entityId);
                 if (!c) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
                 await enforceAgentOwnershipScope(client, user, c.assigned_agent_id);
+            } else if (scopedFilters.entityType === 'APPLICATION') {
+                const app = await getApplicationById(client, scopedFilters.entityId);
+                if (!app) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
+                await enforceAgentOwnershipScope(client, user, app.agent_id);
+            } else if (scopedFilters.entityType === 'POLICY') {
+                const pol = await getPolicyById(client, scopedFilters.entityId);
+                if (!pol) throw new ApiErrorResponse('Entity isolated.', AppErrorCodes.NOT_FOUND, 404);
+                await enforceAgentOwnershipScope(client, user, pol.agent_id);
             }
         }
-        return await fetchNotesList(client, filters, restrictManagementVisibility);
+        return await fetchNotesList(client, scopedFilters, restrictManagementVisibility);
    });
 }

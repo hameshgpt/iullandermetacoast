@@ -30,10 +30,10 @@ export async function updateCommissionService(user: AppUser, id: string, payload
 }
 
 export async function listCommissionsService(user: AppUser, filters: CommissionListFilters) {
-   // AGENT role: strict isolation — they can ONLY see their own commissions
-   const scopedFilters = user.role === 'AGENT'
-       ? { ...filters, agentId: user.id }
-       : filters;
+   const scopedFilters: CommissionListFilters = { ...filters };
+   if (user.role === 'AGENT') {
+       scopedFilters.agentId = user.id;
+   }
 
    return await withDbSessionContext(user, async (client) => {
         const results = await fetchCommissionsList(client, scopedFilters);

@@ -266,6 +266,10 @@ export async function getPolicyService(user: AppUser, id: string) {
 
 export async function listPoliciesService(user: AppUser, filters: PolicyListFilters) {
    return await withDbSessionContext(user, async (client) => {
-        return await fetchPoliciesList(client, filters);
+        const scopedFilters = { ...filters };
+        if (user.role === 'AGENT') {
+            scopedFilters.agentId = user.id;
+        }
+        return await fetchPoliciesList(client, scopedFilters);
    });
 }

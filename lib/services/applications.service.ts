@@ -84,7 +84,12 @@ export async function getApplicationService(user: AppUser, id: string): Promise<
 
 export async function listApplicationsService(user: AppUser, filters: ApplicationListFilters) {
    return await withDbSessionContext(user, async (client) => {
+        const scopedFilters: ApplicationListFilters = { ...filters };
+        if (user.role === 'AGENT') {
+            scopedFilters.agentId = user.id;
+        }
+        
         // RLS natively applied globally in the repo via AppUser, just pass it through
-        return await fetchApplicationsList(client, user, filters);
+        return await fetchApplicationsList(client, user, scopedFilters);
    });
 }
