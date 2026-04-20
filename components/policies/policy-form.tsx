@@ -42,10 +42,11 @@ export function PolicyForm({ initialData, applicationIdOverride, onSuccess, onCa
         }
     });
 
-    const { data: carriers = [] } = useQuery({
+    const { data: carriersEnv } = useQuery({
         queryKey: queryKeys.carriers.all,
         queryFn: () => apiClient<any[]>('/api/carriers')
     });
+    const carriers = carriersEnv?.data || [];
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
