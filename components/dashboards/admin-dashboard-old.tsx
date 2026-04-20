@@ -35,7 +35,7 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
     });
     
     
-    const exc = excQuery?.stats || { unassignedCandidates: 0, untouchedNew: 0, staleQualified: 0, staleLicensing: 0, disabledOwners: 0 };
+    const exc = excQuery?.data?.stats || { unassignedCandidates: 0, untouchedNew: 0, staleQualified: 0, staleLicensing: 0, disabledOwners: 0 };
     
     return (
         <div className="space-y-10 fade-in pb-12" data-testid="admin-command-center">
