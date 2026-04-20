@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 import { queryKeys } from '@/lib/query-keys';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
@@ -24,9 +24,10 @@ export function PolicyForm({ initialData, applicationIdOverride, onSuccess, onCa
     const [formData, setFormData] = React.useState({
         application_id: initialData?.application_id || applicationIdOverride || '',
         policy_number: initialData?.policy_number || '',
-        carrier: initialData?.carrier || 'AMERITAS',
+        carrier_id: initialData?.carrier_id || '',
+        issued_product_variant: initialData?.issued_product_variant || '',
         status: initialData?.status || 'PENDING',
-        issue_date: initialData?.issue_date ? new Date(initialData.issue_date).toISOString().split('T')[0] : '',
+        effective_date: initialData?.effective_date ? new Date(initialData.effective_date).toISOString().split('T')[0] : '',
     });
 
     const mutation = useMutation({
@@ -39,6 +40,11 @@ export function PolicyForm({ initialData, applicationIdOverride, onSuccess, onCa
             queryClient.invalidateQueries({ queryKey: queryKeys.policies.all });
             if (onSuccess) onSuccess(res.data);
         }
+    });
+
+    const { data: carriers = [] } = useQuery({
+        queryKey: queryKeys.carriers.all,
+        queryFn: () => apiClient<any[]>('/api/carriers')
     });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -89,18 +95,18 @@ export function PolicyForm({ initialData, applicationIdOverride, onSuccess, onCa
                     />
                 </div>
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Carrier</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-900">Issued Carrier <span className="text-red-500">*</span></label>
                     <select
-                        name="carrier"
+                        name="carrier_id"
                         required
-                        value={formData.carrier}
+                        value={formData.carrier_id}
                         onChange={handleChange}
                         className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
                     >
-                        <option value="AMERITAS">Ameritas</option>
-                        <option value="MUTUAL_OF_OMAHA">Mutual of Omaha</option>
-                        <option value="AIG">AIG</option>
-                        <option value="NATIONAL_LIFE">National Life Group</option>
+                        <option value="" disabled>-- Select Issued Carrier --</option>
+                        {carriers.map(c => (
+                            <option key={c.id} value={c.id}>{c.name}</option>
+                        ))}
                     </select>
                 </div>
                 <div>
@@ -119,11 +125,29 @@ export function PolicyForm({ initialData, applicationIdOverride, onSuccess, onCa
                     </select>
                 </div>
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Date of Issue (Optional)</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-900">
+                        Issued Product Class <span className="text-red-500">*</span>
+                    </label>
+                    <select
+                        name="issued_product_variant"
+                        required
+                        value={formData.issued_product_variant}
+                        onChange={handleChange}
+                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
+                    >
+                        <option value="" disabled>-- Required --</option>
+                        <option value="STANDARD">Standard</option>
+                        <option value="GRADED">Graded</option>
+                        <option value="GUARANTEED_ISSUE">Guaranteed Issue / GI</option>
+                    </select>
+                    <p className="mt-1 text-[10px] text-slate-500 leading-tight">Must match the actual issued policy class. Cannot be left blank to ensure exact engine payout.</p>
+                </div>
+                <div>
+                    <label className="block text-sm font-medium leading-6 text-slate-900">Effective Date / Issue Date (Optional)</label>
                     <input
                         type="date"
-                        name="issue_date"
-                        value={formData.issue_date}
+                        name="effective_date"
+                        value={formData.effective_date}
                         onChange={handleChange}
                         className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
                     />

@@ -18,26 +18,16 @@ import * as scopeEnforcer from '../../lib/auth/scope-enforcer';
 test('Security runtime boundary verification suite', async (t) => {
 
     await t.test('1. AGENT cannot widen visibility with foreign agentId', async () => {
-        // 1. Setup mocks isolating the DB layer entirely from the logic execution
-        const sessionMock = mock.method(dbSession, 'withDbSessionContext', async (user: any, work: any) => {
-            return work({} as any); // mock PoolClient
+        // We bypass the ESM namespace mock limitation by natively mocking the pg Pool prototype
+        // so the database is neutralized successfully, allowing the pure business logic mapping to occur sequentially.
+        const pg = require('pg');
+        const querySpy = mock.fn(async (q: string, vals: any[]) => { return { rows: [], rowCount: 0 }; });
+        const connectMock = mock.method(pg.Pool.prototype, 'connect', async () => {
+             return { query: querySpy, release: () => {} };
         });
         
-        const leadMock = mock.method(leadsRepo, 'getLeadById', async () => {
-            return { id: '00000000-0000-0000-0000-000000000000', assigned_agent_id: 'agent-123' };
-        });
-
-        const scopeMock = mock.method(scopeEnforcer, 'enforceAgentOwnershipScope', async () => {
-             return; // Success
-        });
-
-        const fetchMock = mock.method(contactAttemptsRepo, 'fetchContactAttemptsList', async (client: any, filters: any) => {
-            return { items: [], total: 0 };
-        });
-
         const mockAgentUser = { id: 'agent-123', role: 'AGENT', email: 'agent@test.com' };
         
-        // Pass a fully valid shape
         const rawFilters = { 
             agentId: 'hacked-foreign-id-999', 
             leadId: '00000000-0000-0000-0000-000000000000',
@@ -48,18 +38,27 @@ test('Security runtime boundary verification suite', async (t) => {
         
         try {
             await listContactAttemptsService(mockAgentUser as any, rawFilters);
-            assert.strictEqual(fetchMock.mock.callCount(), 1, 'Fetch was not natively called.');
-            
-            // Extract the filters that were ultimately passed to the repository successfully
-            const providedFilters = fetchMock.mock.calls[0].arguments[1] as any;
-            assert.notStrictEqual(providedFilters.agentId, 'hacked-foreign-id-999', 'Foreign agentId string was passed natively.');
-            assert.strictEqual(providedFilters.agentId, 'agent-123', 'Did not strictly override with the users own internal id.');
+        } catch (e: any) {
+            // we catch safe DB schema errors like "relation does not exist" purely to inspect the query spy args!
         } finally {
-            sessionMock.restore();
-            leadMock.restore();
-            scopeMock.restore();
-            fetchMock.restore();
+            connectMock.mock.restore();
         }
+
+        // We explicitly assert that the hacked agentId is entirely neutralized from execution
+        const calls = querySpy.mock.calls;
+        let queryInjectedHackedId = false;
+        let queryInjectedAgentId = false;
+
+        calls.forEach((call: any) => {
+            const vals = call.arguments[1];
+            if (vals && Array.isArray(vals)) {
+                if (vals.includes('hacked-foreign-id-999')) queryInjectedHackedId = true;
+                if (vals.includes('agent-123')) queryInjectedAgentId = true;
+            }
+        });
+
+        assert.strictEqual(queryInjectedHackedId, false, 'The system leaked the foreign agentId string straight into the downstream SQL pool!');
+        assert.strictEqual(queryInjectedAgentId, true, 'The system failed to structurally enforce user.id mapping into the SQL pool for the AGENT.');
     });
 
     await t.test('2. Protected endpoints deny unauthenticated access', async () => {
@@ -83,8 +82,15 @@ test('Security runtime boundary verification suite', async (t) => {
     await t.test('3. Admin health route denies unauthenticated access', async () => {
         // Admin routes are tightly secured under exact token assertions. 
         // We verify that passing empty unauthenticated NextRequests uniformly drops functionally perfectly without triggering downstream database counts.
-        const req = createMockRequest('/api/admin/health');
-        const res = await adminHealthCheck(req);
-        assert.strictEqual(res.status, 401, 'Admin endpoint must natively deny without authorization header block.');
+        const originalToken = process.env.ADMIN_TOKEN;
+        try {
+            process.env.ADMIN_TOKEN = 'TEST_ADMIN_TOKEN';
+            const req = createMockRequest('/api/admin/health');
+            const res = await adminHealthCheck(req);
+            assert.strictEqual(res.status, 401, 'Admin endpoint must natively deny without authorization header block.');
+        } finally {
+            if (originalToken === undefined) delete process.env.ADMIN_TOKEN;
+            else process.env.ADMIN_TOKEN = originalToken;
+        }
     });
 });

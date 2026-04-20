@@ -55,14 +55,14 @@ async function gatherCompensationInputs(
     }
 
     return {
-        carrier_id: application.carrier_id,
+        carrier_id: policyRecord?.carrier_id ? policyRecord.carrier_id : application.carrier_id,
         product_type: application.product_type,
         annual_premium: annualPremium,
         agent_role: agentRole,
         agent_contract_level: agentContractLevel,
         client_age: clientAge,
         term_years: application.term_years || null,
-        product_variant: application.product_variant || null,
+        product_variant: (policyRecord && policyRecord.issued_product_variant) ? policyRecord.issued_product_variant : (application.product_variant || null),
         business_date: businessDate
     };
 }
@@ -90,7 +90,7 @@ export async function createPolicyService(user: AppUser, payload: CreatePolicyIn
             encrypted_policy_number: encryptedPolicyNumber,
             agent_id: application.agent_id,
             client_id: application.client_id,
-            carrier_id: application.carrier_id,
+            carrier_id: payload.carrier_id,
             product_type: application.product_type,
             face_amount: application.face_amount ? Number(application.face_amount) : null,
             monthly_premium: Number(application.monthly_premium),
@@ -182,21 +182,23 @@ export async function updatePolicyService(user: AppUser, id: string, payload: Up
         // Explicitly tie to the strict schema statuses. PENDING is unlocked.
         const issuedStatuses = ['IN_FORCE', 'CANCELLED', 'LAPSED', 'DECLINED', 'CHARGEBACK'];
         const premiumChanged = payload.annual_premium !== undefined && Number(payload.annual_premium) !== Number(existingPolicy.annual_premium);
+        const variantChanged = payload.issued_product_variant !== undefined && payload.issued_product_variant !== existingPolicy.issued_product_variant;
+        const carrierChanged = payload.carrier_id !== undefined && payload.carrier_id !== existingPolicy.carrier_id;
         const forceRecalc = payload.force_recalc === true && ['ADMIN', 'OPS'].includes(user.role);
         const policyIsLocked = issuedStatuses.includes(existingPolicy.status);
 
-        if (policyIsLocked && premiumChanged && !forceRecalc) {
-             throw new ApiErrorResponse('Policy is locked to standard flow. Admin override force_recalc required to alter premium computation.', AppErrorCodes.FORBIDDEN, 403);
+        if (policyIsLocked && (premiumChanged || variantChanged || carrierChanged) && !forceRecalc) {
+             throw new ApiErrorResponse('Policy is locked to standard flow. Admin override force_recalc required to alter premium, variant, or carrier computation.', AppErrorCodes.FORBIDDEN, 403);
         }
 
-        if ((premiumChanged || forceRecalc) && (!policyIsLocked || forceRecalc)) {
+        if ((premiumChanged || variantChanged || carrierChanged || forceRecalc) && (!policyIsLocked || forceRecalc)) {
             const application = existingPolicy.application_id 
                 ? await getApplicationById(client, existingPolicy.application_id)
                 : null;
 
             if (application) {
                 const effectivePremium = payload.annual_premium ? Number(payload.annual_premium) : Number(existingPolicy.annual_premium);
-                const compInput = await gatherCompensationInputs(client, application, effectivePremium, existingPolicy);
+                const compInput = await gatherCompensationInputs(client, application, effectivePremium, updatedPolicy);
                 const compResult = await calculateCompensation(client, compInput);
 
                 const existingCommission = await getCommissionByPolicyId(client, id);
