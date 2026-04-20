@@ -135,7 +135,7 @@ async function run() {
         SELECT * FROM totals_agg;
         `);
         console.log("Success!");
-    } catch (e) {
+    } catch (e: any) {
         console.error("SQL Error =>", e.message);
     } finally {
         client.release();
