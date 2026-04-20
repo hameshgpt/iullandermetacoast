@@ -1,4 +1,0 @@
-- `[x]` Update `reconcileCompensationAgainstSchedule` to return INDETERMINATE when schedule is missing.
-- `[x]` Write `scripts/generate_proof_report.ts`.
-- `[x]` Run report and generate proof.
-- `[x]` Output proof and finish.

@@ -1,8 +1,0 @@
-{
-    "crons": [
-        {
-            "path": "/api/retry-vanillasoft",
-            "schedule": "*/5 * * * *"
-        }
-    ]
-}
