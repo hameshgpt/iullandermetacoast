@@ -1,0 +1,210 @@
+'use client';
+
+import * as React from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { apiClient } from '@/lib/api-client';
+import { EntityHeader } from '@/components/ui/entity-header';
+import { ErrorState } from '@/components/ui/error-state';
+import { Download, Repeat, BarChart3 } from 'lucide-react';
+import { hasCapability, useUser } from '@/hooks/use-user';
+import type { AdPerformanceResponseDto, AdPerformanceRowDto } from '@/lib/validators/ad-performance';
+
+// ─────────────────────────────────────────────
+// CSV EXPORT
+// ─────────────────────────────────────────────
+function exportCsv(rows: any[], cols: { label: string; key: string; format?: (v: any, row?: any) => string }[], filename: string) {
+    const header = cols.map(c => `"${c.label}"`).join(',');
+    const body = rows.map(r =>
+        cols.map(c => {
+            const v = r[c.key];
+            const s = c.format ? c.format(v, r) : (v === null || v === undefined ? '' : String(v));
+            return `"${String(s).replace(/"/g, '""')}"`;
+        }).join(',')
+    );
+    const blob = new Blob([[header, ...body].join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
+const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
+
+const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-[#fafafb]";
+const tableWrapperClass = "bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden";
+
+function StatBar({ summary }: { summary: AdPerformanceResponseDto['summary'] | undefined }) {
+    if (!summary) return null;
+    const stats = [
+        { label: 'Total Spend', value: fmt(summary.total_spend) },
+        { label: 'Sold Deals', value: summary.total_sold_deals.toLocaleString() },
+        { label: 'Blended CPA', value: fmt(summary.blended_cpa), highlight: 'navy' },
+        { label: 'Qualified Calls', value: summary.total_qualified_calls.toLocaleString() },
+        { label: 'Cost / Qual Call', value: fmt(summary.blended_cost_per_qualified_call) },
+        { label: 'Written Premium', value: fmt(summary.total_written_premium), highlight: 'emerald' },
+        { label: 'Paid Commission', value: fmt(summary.total_paid_commission) },
+        { label: 'Net Margin', value: fmt(summary.total_net_margin), highlight: 'navy' },
+        { label: 'Margin / $ Spent', value: `$${summary.blended_margin_per_dollar_spent.toFixed(2)}` }
+    ];
+    return (
+        <div className="pt-2 pb-6 mb-2 flex flex-wrap items-center gap-x-10 gap-y-6 px-2 overflow-x-auto">
+            {stats.map(s => (
+                <div key={s.label} className="flex-shrink-0">
+                    <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1.5 opacity-90">{s.label}</p>
+                    <p className={`text-2xl tracking-tight font-medium ${s.highlight === 'emerald' ? 'text-emerald-700' : s.highlight === 'navy' ? 'text-slate-900' : 'text-slate-800'}`}>
+                        {s.value}
+                    </p>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function TableSkeleton() {
+    return (
+        <div className={tableWrapperClass}>
+            <div className="p-8 space-y-4">
+                {[...Array(5)].map((_, i) => (
+                    <div key={i} className="h-10 bg-slate-100 rounded animate-pulse" />
+                ))}
+            </div>
+        </div>
+    );
+}
+
+function EmptyTableState() {
+    return (
+        <div className={tableWrapperClass}>
+            <div className="py-24 flex flex-col items-center justify-center text-center px-4">
+                <div className="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
+                    <BarChart3 className="w-6 h-6 text-slate-300" />
+                </div>
+                <p className="text-[14px] font-semibold text-slate-700">No Performance Data Found</p>
+                <p className="text-[13px] text-slate-500 mt-1 max-w-sm">Adjust your filters to view ad performance across agents.</p>
+            </div>
+        </div>
+    );
+}
+
+function AdPerformanceTable({ rows, isLoading }: { rows: AdPerformanceRowDto[] | undefined, isLoading: boolean }) {
+    if (isLoading) return <TableSkeleton />;
+    if (!rows?.length) return <EmptyTableState />;
+
+    return (
+        <div className={tableWrapperClass}>
+            <div className="overflow-x-auto">
+                <table className="min-w-full text-left align-middle border-collapse">
+                    <thead className="border-b border-slate-100">
+                        <tr>
+                            <th className={`${tableHeaderClass} whitespace-nowrap`}>Agent</th>
+                            <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Spend</th>
+                            <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Calls</th>
+                            <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Qual Calls</th>
+                            <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Deals</th>
+                            <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>CPA</th>
+                            <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Cost/Qual Call</th>
+                            <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Written Prem</th>
+                            <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Paid Comm</th>
+                            <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Net Margin</th>
+                            <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Margin / $</th>
+                        </tr>
+                    </thead>
+                    <tbody className="bg-transparent divide-y divide-slate-50">
+                        {rows.map((row, i) => (
+                            <tr key={i} className="hover:bg-slate-50/50 transition-colors">
+                                <td className="px-6 py-4 font-medium text-[14px] text-slate-800 whitespace-nowrap">
+                                    {row.first_name} {row.last_name}
+                                </td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.spend_attributed)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.calls_attributed}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.qualified_calls_attributed}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.sold_deals_attributed}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-brand-navy">{fmt(row.cpa)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.cost_per_qualified_call)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-700">{fmt(row.written_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.paid_commission)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-brand-navy">{fmt(row.net_margin)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">${row.margin_per_dollar_spent.toFixed(2)}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+}
+
+export default function AdPerformancePage() {
+    const searchParams = useSearchParams();
+    const { data: user, isLoading: userLoading } = useUser();
+
+    const filters = React.useMemo(() => ({
+        dateFrom: searchParams.get('dateFrom') || '',
+        dateTo: searchParams.get('dateTo') || '',
+        agentId: searchParams.get('agentId') || ''
+    }), [searchParams]);
+
+    const { data: res, isLoading } = useQuery({
+        queryKey: ['admin_ad_performance', filters],
+        queryFn: () => {
+            const p = new URLSearchParams(filters as any);
+            return apiClient<AdPerformanceResponseDto>(`/api/admin/ad-performance?${p.toString()}`);
+        },
+        enabled: hasCapability(user, ['ADMIN', 'OPS'])
+    });
+
+    const isAuthorized = hasCapability(user, ['ADMIN', 'OPS']);
+
+    const handleExport = () => {
+        if (!res?.data?.rows) return;
+        
+        const cols = [
+            { label: 'Agent', key: 'first_name', format: (_: any, r: any) => `${r.first_name} ${r.last_name}` },
+            { label: 'Spend', key: 'spend_attributed' },
+            { label: 'Calls', key: 'calls_attributed' },
+            { label: 'Qualified Calls', key: 'qualified_calls_attributed' },
+            { label: 'Sold Deals', key: 'sold_deals_attributed' },
+            { label: 'CPA', key: 'cpa' },
+            { label: 'Cost Per Qual Call', key: 'cost_per_qualified_call' },
+            { label: 'Written Premium', key: 'written_premium' },
+            { label: 'Paid Commission', key: 'paid_commission' },
+            { label: 'Net Margin', key: 'net_margin' },
+            { label: 'Margin Per $', key: 'margin_per_dollar_spent' }
+        ];
+
+        exportCsv(res.data.rows, cols, 'Ad_Performance_Report.csv');
+    };
+
+    if (userLoading) return null;
+    if (!isAuthorized) return <ErrorState message="You do not have permission to view Ad Performance." />;
+
+    return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+            <EntityHeader 
+                title="Ad Performance" 
+                subtitle="Track paid media efficiency, agent CPA, and acquisition performance."
+                backHref="/dashboard"
+            />
+
+            <div className="mt-8 mb-4">
+                <StatBar summary={res?.data?.summary} />
+            </div>
+
+            <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-end gap-4 border-b border-slate-200 pb-4">
+                <button
+                    onClick={handleExport}
+                    disabled={isLoading || !res?.data}
+                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-600 bg-transparent border border-slate-200 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-xl"
+                >
+                    <Download className="w-3.5 h-3.5" />
+                    Export Data (CSV)
+                </button>
+            </div>
+
+            <AdPerformanceTable rows={res?.data?.rows} isLoading={isLoading} />
+            <div className="h-32" />
+        </div>
+    );
+}

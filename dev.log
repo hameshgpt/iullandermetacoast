@@ -4189,3 +4189,24 @@ Import trace for requested module:
  ✓ Starting...
  ✓ Ready in 1189ms
 <w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/10.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/10.pack.gz'
+ ✓ Compiled /api/test-deals in 209ms (56 modules)
+ POST /api/test-deals 404 in 265ms
+ ✓ Compiled /api/meta-conversion in 22ms (58 modules)
+ POST /api/meta-conversion 410 in 37ms
+ ✓ Compiled /api/public/carriers in 275ms (204 modules)
+ GET /api/public/carriers 401 in 365ms
+ POST /api/test-deals 404 in 8ms
+ POST /api/meta-conversion 410 in 7ms
+ GET /api/public/carriers 401 in 6ms
+ ✓ Compiled in 602ms (202 modules)
+ ✓ Compiled in 65ms (202 modules)
+ ✓ Compiled in 36ms (202 modules)
+ ✓ Compiled in 44ms (202 modules)
+ ✓ Compiled in 55ms (202 modules)
+ ✓ Compiled in 44ms (202 modules)
+ ✓ Compiled in 39ms (202 modules)
+ ✓ Compiled in 51ms (202 modules)
+   Reload env: .env.local
+ ✓ Compiled in 40ms (202 modules)
+   Reload env: .env.local
+ ✓ Compiled in 36ms (202 modules)

@@ -1,6 +1,6 @@
 import { withDbSessionContext, AppUser } from '../db/with-db-session';
 import { LeaderboardQueryFilters, LeaderboardResponseDto, LeaderboardRankDto, RawAgentMetricDto } from '../validators/leaderboards';
-import { fetchWrittenMetrics, fetchPlacedMetrics, fetchPaidMetrics, fetchFinancialLeaderboardMetrics, fetchAgentsMetadata } from '../repositories/leaderboards.repo';
+import { fetchWrittenMetrics, fetchPlacedMetrics, fetchPaidMetrics, fetchFinancialLeaderboardMetrics, fetchAgentsMetadata, fetchAgentEfficiencyFacts } from '../repositories/leaderboards.repo';
 
 function resolvePeriodBounds(period?: string): { dateFrom?: string; dateTo?: string } {
   const now = new Date();
@@ -85,13 +85,25 @@ export async function constructLeaderboardService(user: AppUser, baseFilters: Le
         }
 
         // Resolve metadata prior to sorting so alphabetical Tie-Break scales over visual target explicitly
-        const agentIds = resultsArray.map(r => r.agent_id);
-        const metadata = await fetchAgentsMetadata(client, agentIds);
+        // Fetch CPA efficiency facts for tie-breakers
+        const efficiencyFacts = await fetchAgentEfficiencyFacts(client, filters);
+        const metadata = await fetchAgentsMetadata(client, Array.from(unifiedMap.keys()));
 
-        const mergedRankings = resultsArray.map(r => ({
-             agent_name: metadata[r.agent_id] ? `${metadata[r.agent_id].first_name} ${metadata[r.agent_id].last_name}` : 'Unknown Agent',
-             ...r
-        }));
+        const mergedRankings = resultsArray.map(r => {
+             const efficiency = efficiencyFacts[r.agent_id];
+             const cpa = efficiency?.cpa || 0;
+             const spend_attributed = efficiency?.spend_attributed || 0;
+             const sold_deals_attributed = efficiency?.sold_deals_attributed || 0;
+             const cpa_valid_tiebreaker = sold_deals_attributed > 0;
+             return {
+                 agent_name: metadata[r.agent_id] ? `${metadata[r.agent_id].first_name} ${metadata[r.agent_id].last_name}` : 'Unknown Agent',
+                 cpa,
+                 spend_attributed,
+                 sold_deals_attributed,
+                 cpa_valid_tiebreaker,
+                 ...r
+             };
+        });
 
         mergedRankings.sort((a, b) => {
             let primaryDiff = 0;
@@ -109,6 +121,16 @@ export async function constructLeaderboardService(user: AppUser, baseFilters: Le
             if (primaryDiff !== 0) return primaryDiff;
             const dealDiff = (b.deal_count || 0) - (a.deal_count || 0);
             if (dealDiff !== 0) return dealDiff;
+
+            // Tie-Breaker: CPA (lower is better)
+            if (a.cpa_valid_tiebreaker && b.cpa_valid_tiebreaker) {
+                const cpaDiff = a.cpa - b.cpa;
+                if (cpaDiff !== 0) return cpaDiff;
+            } else if (a.cpa_valid_tiebreaker && !b.cpa_valid_tiebreaker) {
+                return -1; // a ranks higher
+            } else if (!a.cpa_valid_tiebreaker && b.cpa_valid_tiebreaker) {
+                return 1; // b ranks higher
+            }
 
             return a.agent_name.localeCompare(b.agent_name);
         });

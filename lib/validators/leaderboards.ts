@@ -28,6 +28,10 @@ export type LeaderboardRankDto = {
   total_commission: number;
   total_override: number;
   deal_count?: number;
+  cpa?: number;
+  spend_attributed?: number;
+  sold_deals_attributed?: number;
+  cpa_valid_tiebreaker?: boolean;
 };
 
 export type LeaderboardResponseDto = {

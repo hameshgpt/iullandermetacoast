@@ -8,6 +8,9 @@ import { LiveWinTicker } from '@/components/dashboards/live-win-ticker';
 import { PersonalPerformancePace } from '@/components/dashboards/performance-tables';
 import Link from 'next/link';
 import { getApplicationDisplayStatus, getApplicationDisplayBadgeVariant } from '@/lib/utils/application-status';
+import { useQuery } from '@tanstack/react-query';
+import { apiClient } from '@/lib/api-client';
+import { AdPerformanceResponseDto } from '@/lib/validators/ad-performance';
 
 export function AgentDashboard({ user, data }: { user: any, data: DashboardResponseDto }) {
     const kpis = data.kpi_summary;
@@ -38,6 +41,20 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
             gapToLeader = `$${diffLeader.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
         }
     }
+
+    const { data: adPerfRes } = useQuery({
+        queryKey: ['my-ad-performance'],
+        queryFn: () => apiClient<AdPerformanceResponseDto>(`/api/admin/ad-performance`)
+    });
+
+    const myAttribution = adPerfRes?.data?.rows?.[0] || { 
+        spend_attributed: 0, 
+        sold_deals_attributed: 0, 
+        cpa: 0,
+        cost_per_qualified_call: 0,
+        written_premium: 0,
+        net_margin: 0
+    };
 
     return (
         <div className="space-y-10 fade-in">
@@ -162,6 +179,39 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                                 <div className="p-6 md:p-8 border-t lg:border-t-0 border-slate-100/60">
                                     <div className="text-2xl font-normal tracking-tight text-slate-800">{kpis.most_deals_month || 0}</div>
                                     <div className="text-[11px] font-medium text-slate-500 uppercase tracking-widest mt-2">Deals (Month)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* My Acquisition Efficiency */}
+                    <div className="mt-12 mb-8">
+                        <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight mb-4">My Acquisition Efficiency</h3>
+                        <div className="bg-white rounded-2xl shadow-[0_2px_16px_-6px_rgba(0,0,0,0.04)] border border-slate-100/60 p-6 md:p-8">
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-y-8 gap-x-4 text-center lg:divide-x divide-slate-100/60">
+                                <div className="border-b lg:border-b-0 pb-6 lg:pb-0 border-slate-100/60">
+                                    <div className="text-3xl font-normal tracking-tight text-slate-900">${(myAttribution.spend_attributed || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Attributed Spend</div>
+                                </div>
+                                <div className="border-b lg:border-b-0 pb-6 lg:pb-0 border-slate-100/60">
+                                    <div className="text-3xl font-normal tracking-tight text-slate-800">{myAttribution.sold_deals_attributed || 0}</div>
+                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Sold Deals</div>
+                                </div>
+                                <div className="border-b md:border-b-0 pb-6 md:pb-0 border-slate-100/60">
+                                    <div className="text-3xl font-medium tracking-tight text-brand-blue">${(myAttribution.cpa || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">My CPA</div>
+                                </div>
+                                <div className="border-b md:border-b-0 pb-6 md:pb-0 border-slate-100/60">
+                                    <div className="text-3xl font-normal tracking-tight text-slate-800">${(myAttribution.cost_per_qualified_call || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Cost / Qual Call</div>
+                                </div>
+                                <div>
+                                    <div className="text-3xl font-medium tracking-tight text-emerald-600">${(myAttribution.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Paid Media WP</div>
+                                </div>
+                                <div>
+                                    <div className="text-3xl font-medium tracking-tight text-emerald-600">${(myAttribution.net_margin || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Net Margin</div>
                                 </div>
                             </div>
                         </div>

@@ -7,6 +7,9 @@ import { Badge } from '@/components/ui/badge';
 import { LiveWinTicker } from '@/components/dashboards/live-win-ticker';
 import { AgentPerformanceTable } from '@/components/dashboards/performance-tables';
 import Link from 'next/link';
+import { useQuery } from '@tanstack/react-query';
+import { apiClient } from '@/lib/api-client';
+import { AdPerformanceResponseDto } from '@/lib/validators/ad-performance';
 
 export function ManagerDashboard({ user, data }: { user: any, data: DashboardResponseDto }) {
     const kpis = data.kpi_summary;
@@ -17,6 +20,22 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
     // Explicitly parse the ranking logic
     const topPerformers = [...ranks].sort((a, b) => b.total - a.total).slice(0, 3);
     const bottomPerformers = [...ranks].filter(r => r.total === 0 || r.total < 500);
+
+    const { data: adPerfRes } = useQuery({
+        queryKey: ['team-ad-performance', user?.id],
+        queryFn: () => apiClient<AdPerformanceResponseDto>(`/api/admin/ad-performance?managerId=${user?.id}`)
+    });
+
+    const summary = adPerfRes?.data?.summary;
+    const teamSpend = summary?.total_spend || 0;
+    const teamSoldDeals = summary?.total_sold_deals || 0;
+    const teamCpa = summary?.blended_cpa || 0;
+    
+    const rows = adPerfRes?.data?.rows || [];
+    const agentsWithDeals = rows.filter((a) => a.sold_deals_attributed > 0);
+    const sortedCpas = [...agentsWithDeals].sort((a, b) => a.cpa - b.cpa);
+    const bestCpa = sortedCpas.length > 0 ? sortedCpas[0].cpa : 0;
+    const worstCpa = sortedCpas.length > 0 ? sortedCpas[sortedCpas.length - 1].cpa : 0;
 
     return (
         <div className="space-y-12 fade-in">
@@ -72,6 +91,33 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
                         href="/dashboard"
                         urgency={bottomPerformers.length > 0 ? 'high' : 'low'}
                     />
+                </div>
+            </div>
+
+            {/* Team Acquisition Efficiency */}
+            <div className="bg-white rounded-2xl shadow-[0_2px_16px_-6px_rgba(0,0,0,0.04)] border border-slate-100/60 p-8">
+                <h3 className="text-[14px] font-medium text-slate-700 tracking-tight mb-8">Team Acquisition Efficiency (MTD)</h3>
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center divide-x divide-slate-100">
+                    <div>
+                        <div className="text-3xl font-normal tracking-tight text-slate-900">${teamSpend.toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                        <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Team Spend</div>
+                    </div>
+                    <div>
+                        <div className="text-3xl font-normal tracking-tight text-slate-800">{teamSoldDeals}</div>
+                        <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Team Sold Deals</div>
+                    </div>
+                    <div>
+                        <div className="text-3xl font-medium tracking-tight text-brand-blue">${teamCpa.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                        <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Team CPA</div>
+                    </div>
+                    <div>
+                        <div className="text-3xl font-medium tracking-tight text-emerald-600">${bestCpa.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                        <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Best Agent CPA</div>
+                    </div>
+                    <div>
+                        <div className="text-3xl font-medium tracking-tight text-rose-500">${worstCpa.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                        <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Worst Agent CPA</div>
+                    </div>
                 </div>
             </div>
 

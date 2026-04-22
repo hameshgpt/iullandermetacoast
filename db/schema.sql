@@ -683,6 +683,30 @@ CREATE TABLE public.users (
 
 ALTER TABLE ONLY public.users FORCE ROW LEVEL SECURITY;
 
+CREATE TABLE public.agent_paid_media_facts (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    agent_id uuid NOT NULL,
+    google_customer_id character varying(255) DEFAULT 'UNSPECIFIED',
+    campaign_id character varying(255) DEFAULT 'UNSPECIFIED',
+    campaign_name character varying(255),
+    ad_group_id character varying(255) DEFAULT 'UNSPECIFIED',
+    ad_group_name character varying(255),
+    keyword_id character varying(255) DEFAULT 'UNSPECIFIED',
+    spend_attributed numeric(12,2) DEFAULT 0,
+    calls_attributed integer DEFAULT 0,
+    qualified_calls_attributed integer DEFAULT 0,
+    leads_attributed integer DEFAULT 0,
+    sold_deals_attributed integer DEFAULT 0,
+    attribution_date date NOT NULL,
+    created_at timestamp with time zone DEFAULT now(),
+    updated_at timestamp with time zone DEFAULT now()
+);
+
+ALTER TABLE ONLY public.agent_paid_media_facts FORCE ROW LEVEL SECURITY;
+
+ALTER TABLE ONLY public.agent_paid_media_facts
+    ADD CONSTRAINT agent_paid_media_facts_grain_key UNIQUE (agent_id, attribution_date, google_customer_id, campaign_id, ad_group_id, keyword_id);
+
 ALTER TABLE ONLY public.activities
     ADD CONSTRAINT activities_pkey PRIMARY KEY (id);
 
@@ -775,6 +799,12 @@ ALTER TABLE ONLY public.users
 
 ALTER TABLE ONLY public.users
     ADD CONSTRAINT users_pkey PRIMARY KEY (id);
+
+ALTER TABLE ONLY public.agent_paid_media_facts
+    ADD CONSTRAINT agent_paid_media_facts_pkey PRIMARY KEY (id);
+
+ALTER TABLE ONLY public.agent_paid_media_facts
+    ADD CONSTRAINT agent_paid_media_facts_agent_id_fkey FOREIGN KEY (agent_id) REFERENCES public.users(id);
 
 CREATE INDEX idx_activities_entity ON public.activities USING btree (entity_type, entity_id, "timestamp" DESC);
 

@@ -82,6 +82,24 @@ export async function fetchAgentsMetadata(client: PoolClient, agentIds: string[]
     return rows.reduce((acc, row) => ({ ...acc, [row.id]: { first_name: row.first_name, last_name: row.last_name } }), {});
 }
 
+// 5. Agent Efficiency Facts
+export async function fetchAgentEfficiencyFacts(client: PoolClient, filters: LeaderboardQueryFilters): Promise<Record<string, { spend_attributed: number, sold_deals_attributed: number, cpa: number }>> {
+    const { clause, values } = buildDateClause('attribution_date', filters);
+    const { rows } = await client.query(`
+        SELECT agent_id, SUM(spend_attributed) AS spend, SUM(sold_deals_attributed) AS sold_deals
+        FROM agent_paid_media_facts
+        WHERE 1=1 ${clause}
+        GROUP BY agent_id;
+    `, values);
+    
+    return rows.reduce((acc, row) => {
+        const spend = parseFloat(row.spend) || 0;
+        const deals = parseInt(row.sold_deals, 10) || 0;
+        const cpa = deals > 0 ? (spend / deals) : 0;
+        return { ...acc, [row.agent_id]: { spend_attributed: spend, sold_deals_attributed: deals, cpa } };
+    }, {});
+}
+
 // 4. Live Leaderboard System (Pressure Engine)
 export type LivePeriod = 'DAY' | 'WEEK' | 'MONTH' | 'ALL_TIME';
 
@@ -95,6 +113,10 @@ export interface LiveLeaderboardRow {
     deals_count: number;
     gap_to_next: number;
     gap_to_first: number;
+    cpa?: number;
+    spend_attributed?: number;
+    sold_deals_attributed?: number;
+    cpa_valid_tiebreaker?: boolean;
 }
 
 export interface LiveLeaderboardResponse {
@@ -113,26 +135,48 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
     if (period === 'WEEK') dateClause = "AND a.submission_date >= date_trunc('week', current_date)";
     if (period === 'MONTH') dateClause = "AND a.submission_date >= date_trunc('month', current_date)";
 
+    let factsDateClause = '';
+    if (period === 'DAY') factsDateClause = "AND attribution_date >= current_date";
+    if (period === 'WEEK') factsDateClause = "AND attribution_date >= date_trunc('week', current_date)";
+    if (period === 'MONTH') factsDateClause = "AND attribution_date >= date_trunc('month', current_date)";
+
     const { rows } = await client.query(`
+        WITH Facts AS (
+            SELECT agent_id, SUM(spend_attributed) as spend, SUM(sold_deals_attributed) as deals
+            FROM agent_paid_media_facts
+            WHERE 1=1 ${factsDateClause}
+            GROUP BY agent_id
+        )
         SELECT 
             u.id as agent_id,
             u.first_name,
             u.last_name,
             COALESCE(SUM(a.annual_premium), 0) as total_premium,
             COALESCE(SUM(pc.agent_commission_amount), 0) as total_commission,
-            COUNT(a.id) as deals_count
+            COUNT(a.id) as deals_count,
+            COALESCE(f.spend, 0) as spend_attributed,
+            COALESCE(f.deals, 0) as sold_deals_attributed,
+            CASE WHEN COALESCE(f.deals, 0) > 0 THEN COALESCE(f.spend, 0) / f.deals ELSE 0 END as cpa,
+            CASE WHEN COALESCE(f.deals, 0) >= 1 THEN 1 ELSE 0 END as cpa_valid_tiebreaker
         FROM applications a
         JOIN users u ON u.id = a.agent_id
         LEFT JOIN policies p ON p.application_id = a.id
         LEFT JOIN policy_commissions pc ON pc.policy_id = p.id
+        LEFT JOIN Facts f ON f.agent_id = u.id
         WHERE (
             a.status NOT IN ('CANCELLED', 'DRAFT', 'DECLINED', 'NOT_TAKEN')
             AND (p.status IS NULL OR p.status NOT IN ('CANCELLED', 'LAPSED', 'SURRENDERED', 'DEATH_CLAIM'))
             AND (pc.commission_status IS NULL OR pc.commission_status != 'CHARGEBACK')
         )
         ${dateClause}
-        GROUP BY u.id
-        ORDER BY total_premium DESC;
+        GROUP BY u.id, u.first_name, u.last_name, f.spend, f.deals
+        ORDER BY 
+            total_premium DESC, 
+            COUNT(a.id) DESC,
+            cpa_valid_tiebreaker DESC, 
+            cpa ASC, 
+            u.last_name ASC, 
+            u.first_name ASC;
     `);
 
     const rankings: LiveLeaderboardRow[] = [];
@@ -162,7 +206,11 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
             total_commission: currentCommission,
             deals_count: parseInt(row.deals_count, 10),
             gap_to_next,
-            gap_to_first
+            gap_to_first,
+            spend_attributed: parseFloat(row.spend_attributed),
+            sold_deals_attributed: parseInt(row.sold_deals_attributed, 10),
+            cpa: parseFloat(row.cpa),
+            cpa_valid_tiebreaker: row.cpa_valid_tiebreaker === 1
         });
 
         if (row.agent_id === currentUserId) {

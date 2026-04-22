@@ -198,7 +198,9 @@ export function AgentPerformanceTable({ compact = false }: { compact?: boolean }
                     <table className="min-w-full text-left align-middle text-slate-700 border-collapse">
                         <thead className="bg-[#fafafb] border-y border-slate-100">
                             <tr>
-                                <th className={tableHeaderClass}>Rank</th>
+                                <th className={tableHeaderClass} title="Ties are broken by lower cost per acquisition within the current ranking window.">
+                                    Rank <span className="ml-1 cursor-help text-slate-300 opacity-60">ⓘ</span>
+                                </th>
                                 <th className={tableHeaderClass}>Agent Name</th>
                                 <th className={tableHeaderClass + " text-right"}>Deals</th>
                                 <th className={tableHeaderClass + " text-right"}>Estimated Production</th>
