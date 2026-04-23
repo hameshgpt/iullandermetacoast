@@ -33,7 +33,7 @@ export default function ApplicationDetailPage({ params }: { params: { id: string
 
     const { data: carriersPayload } = useQuery({
         queryKey: ['public-carriers'],
-        queryFn: () => apiClient<any>('/api/public/carriers')
+        queryFn: () => apiClient<any>('/api/carriers-list')
     });
     const carriers = carriersPayload?.data || [];
 

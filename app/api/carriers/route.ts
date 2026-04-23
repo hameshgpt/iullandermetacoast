@@ -26,11 +26,11 @@ export async function GET(req: Request) {
                     ? `SELECT id, name, agency_commission_rate, advanceable_months, default_agent_commission_rate, created_at, updated_at,
                         (SELECT COUNT(*)::int FROM carrier_product_mappings cpm WHERE cpm.carrier_id = carriers.id) as mapping_count,
                         (SELECT COUNT(*)::int FROM compensation_schedules cs INNER JOIN carrier_product_mappings cpm ON cs.carrier_product_mapping_id = cpm.id WHERE cpm.carrier_id = carriers.id AND cs.effective_end_date IS NULL) as schedule_count
-                       FROM carriers WHERE is_active = true ORDER BY name ASC`
+                       FROM carriers WHERE is_active = true ORDER BY sort_order ASC, name ASC`
                     : `SELECT id, name, created_at, updated_at,
                         (SELECT COUNT(*)::int FROM carrier_product_mappings cpm WHERE cpm.carrier_id = carriers.id) as mapping_count,
                         (SELECT COUNT(*)::int FROM compensation_schedules cs INNER JOIN carrier_product_mappings cpm ON cs.carrier_product_mapping_id = cpm.id WHERE cpm.carrier_id = carriers.id AND cs.effective_end_date IS NULL) as schedule_count
-                       FROM carriers WHERE is_active = true ORDER BY name ASC`);
+                       FROM carriers WHERE is_active = true ORDER BY sort_order ASC, name ASC`);
 
             const { rows } = await client.query(query);
             return NextResponse.json(rows);

@@ -80,7 +80,7 @@ async function runVerification() {
         }
 
         // 3. Carrier route protection verification
-        const carriersRoute = readFileSafe('app/api/public/carriers/route.ts');
+        const carriersRoute = readFileSafe('app/api/carriers-list/route.ts');
         if (!carriersRoute) {
             logResult('Carriers route compensation data protection', 'PASS', 'route absent');
         } else {
@@ -148,7 +148,7 @@ async function runVerification() {
         const endpointsToProbe = [
             { path: '/api/test-deals', method: 'POST' },
             { path: '/api/meta-conversion', method: 'POST' },
-            { path: '/api/public/carriers', method: 'GET' }
+            { path: '/api/carriers-list', method: 'GET' }
         ];
 
         for (const { path, method } of endpointsToProbe) {

@@ -1,5 +1,6 @@
 -- Add system flag to carriers
 ALTER TABLE public.carriers ADD COLUMN IF NOT EXISTS is_system boolean DEFAULT false NOT NULL;
+ALTER TABLE public.carriers ADD COLUMN IF NOT EXISTS sort_order integer DEFAULT 999;
 
 -- Insert canonical system carriers
 INSERT INTO public.carriers (name, is_system) 
@@ -14,19 +15,29 @@ INSERT INTO public.carriers (name, is_system)
 SELECT 'Other', true
 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Other');
 
--- Insert required standard canonical carriers
-INSERT INTO public.carriers (name, is_system) SELECT 'Pacific Life', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Pacific Life');
-INSERT INTO public.carriers (name, is_system) SELECT 'MassMutual', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'MassMutual');
-INSERT INTO public.carriers (name, is_system) SELECT 'American Income Life', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'American Income Life');
-INSERT INTO public.carriers (name, is_system) SELECT 'Lincoln Heritage', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Lincoln Heritage');
-INSERT INTO public.carriers (name, is_system) SELECT 'Colonial Penn', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Colonial Penn');
-INSERT INTO public.carriers (name, is_system) SELECT 'Globe Life', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Globe Life');
-INSERT INTO public.carriers (name, is_system) SELECT 'Liberty Bankers', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Liberty Bankers');
-INSERT INTO public.carriers (name, is_system) SELECT 'Bankers Life', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Bankers Life');
-INSERT INTO public.carriers (name, is_system) SELECT 'Foresters', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Foresters');
-INSERT INTO public.carriers (name, is_system) SELECT 'Primerica', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Primerica');
-INSERT INTO public.carriers (name, is_system) SELECT 'American General / AIG', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'American General / AIG');
-INSERT INTO public.carriers (name, is_system) SELECT 'TruStage', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'TruStage');
+-- Insert required standard canonical carriers (sort_order = 10 for priority)
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'Pacific Life', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Pacific Life');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'MassMutual', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'MassMutual');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'American Income Life', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'American Income Life');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'Lincoln Heritage', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Lincoln Heritage');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'Colonial Penn', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Colonial Penn');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'Globe Life', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Globe Life');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'Liberty Bankers', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Liberty Bankers');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'Bankers Life', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Bankers Life');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'Foresters', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Foresters');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'Primerica', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Primerica');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'American General / AIG', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'American General / AIG');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'TruStage', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'TruStage');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'Mutual of Omaha', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Mutual of Omaha');
+INSERT INTO public.carriers (name, is_system, sort_order) SELECT 'Transamerica', false, 10 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Transamerica');
+
+-- Retroactively set sort_order if they already existed
+UPDATE public.carriers SET sort_order = 10 WHERE name IN (
+    'Pacific Life', 'MassMutual', 'American Income Life', 'Lincoln Heritage',
+    'Colonial Penn', 'Globe Life', 'Liberty Bankers', 'Bankers Life',
+    'Foresters', 'Primerica', 'American General / AIG', 'TruStage',
+    'Mutual of Omaha', 'Transamerica'
+);
 
 -- Add new normalized columns to applications
 ALTER TABLE public.applications 

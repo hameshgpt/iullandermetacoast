@@ -38,7 +38,7 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
     // Fetch Carriers
     const { data: carriersPayload } = useQuery({
         queryKey: ['public-carriers'],
-        queryFn: () => apiClient<any>('/api/public/carriers')
+        queryFn: () => apiClient<any>('/api/carriers-list')
     });
     const carriers = carriersPayload?.data || [];
 

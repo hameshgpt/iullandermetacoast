@@ -42,7 +42,7 @@ export function UnifiedDealForm() {
     const { data: carriers = [] } = useQuery<CarrierOption[], Error>({
         queryKey: ['public-carriers'],
         queryFn: async () => {
-            const res = await apiClient<CarrierOption[]>('/api/public/carriers');
+            const res = await apiClient<CarrierOption[]>('/api/carriers-list');
             return res.data ?? [];
         }
     });
