@@ -28,8 +28,8 @@ export const createUnifiedDealSchema = z.object({
     if (!data.policy?.effective_date?.trim() || isNaN(Date.parse(data.policy.effective_date))) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'A valid Effective Date is strictly required.', path: ['policy', 'effective_date'] });
     }
-    if (!data.application?.existing_carrier_name?.trim()) {
-        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Previous Carrier is strictly required.', path: ['application', 'existing_carrier_name'] });
+    if (!data.application?.previous_carrier_id?.trim()) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Previous Carrier is strictly required.', path: ['application', 'previous_carrier_id'] });
     }
 });
 
@@ -54,8 +54,8 @@ export const logSoldPolicySchema = z.object({
     if (!data.policy?.effective_date?.trim() || isNaN(Date.parse(data.policy.effective_date))) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'A valid Effective Date is strictly required.', path: ['policy', 'effective_date'] });
     }
-    if (!data.application.existing_carrier_name?.trim()) {
-        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Previous Carrier is strictly required.', path: ['application', 'existing_carrier_name'] });
+    if (!data.application.previous_carrier_id?.trim()) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Previous Carrier is strictly required.', path: ['application', 'previous_carrier_id'] });
     }
 });
 

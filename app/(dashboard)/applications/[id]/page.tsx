@@ -31,11 +31,21 @@ export default function ApplicationDetailPage({ params }: { params: { id: string
         queryFn: () => apiClient<any>(`/api/applications/${appId}`)
     });
 
+    const { data: carriersPayload } = useQuery({
+        queryKey: ['public-carriers'],
+        queryFn: () => apiClient<any>('/api/public/carriers')
+    });
+    const carriers = carriersPayload?.data || [];
+
     if (isLoading) return <div className="h-[60vh] flex items-center justify-center"><LoadingSpinner size="lg" /></div>;
     if (isError) return <ErrorState message={error.message} />;
 
     const application = appModel?.data;
     if (!application) return <ErrorState message="Application payload empty" />;
+
+    const previousCarrierName = application.previous_carrier_id ? carriers.find((c: any) => c.id === application.previous_carrier_id)?.name : null;
+    const isOtherSelected = previousCarrierName === 'Other';
+    const displayCarrier = isOtherSelected && application.previous_carrier_raw ? `Other (${application.previous_carrier_raw})` : previousCarrierName;
 
     return (
         <div className="w-full space-y-6">
@@ -115,7 +125,7 @@ export default function ApplicationDetailPage({ params }: { params: { id: string
                     </div>
                 </DetailSection>
 
-                {application.existing_carrier_name && (
+                {displayCarrier && (
                     <div className="bg-white border border-brand-navy/20 rounded-md overflow-hidden shadow-sm">
                         <div className="px-5 py-3 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
                             <h3 className="text-sm font-bold text-brand-navy">Coverage Replacement Analysis</h3>
@@ -127,7 +137,7 @@ export default function ApplicationDetailPage({ params }: { params: { id: string
                             
                             <div className="space-y-4 pr-2">
                                 <div className="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-2">Prior Coverage</div>
-                                <DetailField label="Carrier" value={<span className="font-medium text-slate-700">{application.existing_carrier_name}</span>} />
+                                <DetailField label="Carrier" value={<span className="font-medium text-slate-700">{displayCarrier}</span>} />
                                 <DetailField label="Face Amount" value={`$${Number(application.existing_face_amount || 0).toLocaleString()}`} />
                                 <DetailField label="Premium Estimate" value={
                                     <div className="flex flex-col space-y-0.5">

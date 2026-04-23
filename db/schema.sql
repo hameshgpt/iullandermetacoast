@@ -322,6 +322,8 @@ CREATE TABLE public.applications (
     referred_to_underwriting_at timestamp with time zone,
     monthly_premium numeric(12,2) DEFAULT NULL::numeric,
     existing_carrier_name text,
+    previous_carrier_raw text,
+    previous_carrier_id uuid REFERENCES public.carriers(id),
     existing_face_amount numeric(12,2) DEFAULT NULL::numeric,
     existing_monthly_premium numeric(12,2) DEFAULT NULL::numeric,
     existing_annual_premium numeric(12,2) DEFAULT NULL::numeric,
@@ -388,7 +390,8 @@ ALTER TABLE ONLY public.carrier_imports FORCE ROW LEVEL SECURITY;
 CREATE TABLE public.carriers (
     id uuid DEFAULT gen_random_uuid() NOT NULL,
     name character varying(255) NOT NULL,
-    is_active boolean DEFAULT true
+    is_active boolean DEFAULT true,
+    is_system boolean DEFAULT false NOT NULL
 );
 
 ALTER TABLE ONLY public.carriers FORCE ROW LEVEL SECURITY;

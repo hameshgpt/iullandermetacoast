@@ -32,7 +32,8 @@ export function UnifiedDealForm() {
         product_variant: '',
         policy_number: '',
         effective_date: '',
-        existing_carrier_name: ''
+        previous_carrier_id: '',
+        previous_carrier_raw: ''
     });
 
     // Fetch Carriers
@@ -66,7 +67,8 @@ export function UnifiedDealForm() {
                 term_years: dealData.product_type === 'TERM' && dealData.term_years ? Number(dealData.term_years) : undefined,
                 product_variant: ['FINAL_EXPENSE', 'WHOLE_LIFE', 'GUARANTEED_ISSUE'].includes(dealData.product_type) && dealData.product_variant ? dealData.product_variant : undefined,
                 lead_source_id: dealData.lead_source_id || undefined,
-                existing_carrier_name: dealData.existing_carrier_name || undefined,
+                previous_carrier_id: dealData.previous_carrier_id || undefined,
+                previous_carrier_raw: dealData.previous_carrier_raw || undefined,
                 payment_timing: dealData.paid_today === 'YES' ? 'PAID_TODAY' : 'POST_DATED',
                 scheduled_draft_date: dealData.paid_today === 'NO' && dealData.scheduled_draft_date ? dealData.scheduled_draft_date : undefined
             };
@@ -141,6 +143,15 @@ export function UnifiedDealForm() {
             toast.error("Please select a carrier.");
             return;
         }
+        if (!dealData.previous_carrier_id) {
+            toast.error("Please select a previous carrier.");
+            return;
+        }
+        const otherCarrierId = carriers.find((c: any) => c.name === 'Other')?.id;
+        if (dealData.previous_carrier_id === otherCarrierId && !dealData.previous_carrier_raw) {
+            toast.error("Please specify the previous carrier.");
+            return;
+        }
         mutation.mutate();
     };
 
@@ -153,6 +164,9 @@ export function UnifiedDealForm() {
     const advanceMonths = selectedCarrier?.advanceable_months ? Number(selectedCarrier.advanceable_months) : 0;
     const annualPremiumNum = Number(dealData.monthly_premium || 0) * 12;
     const estCommission = annualPremiumNum * agencyRate * agentSplit * (advanceMonths / 12);
+
+    const otherCarrierId = carriers.find((c: any) => c.name === 'Other')?.id;
+    const isOtherSelected = dealData.previous_carrier_id && dealData.previous_carrier_id === otherCarrierId;
 
     return (
         <form onSubmit={handleSubmit} className="space-y-8 pb-10">
@@ -205,22 +219,33 @@ export function UnifiedDealForm() {
                 <div className="p-6 bg-slate-50 border-t border-slate-200">
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Carrier <span className="text-red-500">*</span></label>
-                        <input
-                            type="text"
-                            name="existing_carrier_name"
+                        <select
+                            name="previous_carrier_id"
                             required
-                            list="carrier-suggestions"
-                            placeholder="Name of previous carrier"
-                            value={dealData.existing_carrier_name}
+                            value={dealData.previous_carrier_id}
                             onChange={handleDealChange}
                             className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
-                        />
-                        <datalist id="carrier-suggestions">
+                        >
+                            <option value="">-- Select Previous Carrier --</option>
                             {carriers.map((c: any) => (
-                                <option key={`prev-carrier-${c.id}`} value={c.name} />
+                                <option key={`prev-carrier-${c.id}`} value={c.id}>{c.name}</option>
                             ))}
-                        </datalist>
+                        </select>
                     </div>
+                    {isOtherSelected && (
+                        <div>
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">Specify Previous Carrier <span className="text-red-500">*</span></label>
+                            <input
+                                type="text"
+                                name="previous_carrier_raw"
+                                required
+                                placeholder="Enter carrier name"
+                                value={dealData.previous_carrier_raw}
+                                onChange={handleDealChange}
+                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            />
+                        </div>
+                    )}
                 </div>
             </div>
 

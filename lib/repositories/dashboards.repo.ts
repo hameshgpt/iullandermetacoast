@@ -329,15 +329,20 @@ export async function fetchCompactAttributionSummary(client: PoolClient) {
     `);
 
     const { rows: carriers } = await client.query(`
-        SELECT COALESCE(a.existing_carrier_name, 'New / Unknown') as name, SUM(p.annual_premium) as premium
-        FROM applications a JOIN policies p ON a.id = p.application_id
+        SELECT COALESCE(pc.name, 'Unknown') as name, SUM(p.annual_premium) as premium
+        FROM applications a 
+        JOIN policies p ON a.id = p.application_id
+        LEFT JOIN carriers pc ON a.previous_carrier_id = pc.id
         WHERE p.status = 'IN_FORCE'
         GROUP BY 1 ORDER BY premium DESC LIMIT 1
     `);
 
     const { rows: combos } = await client.query(`
-        SELECT COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as campaign, COALESCE(a.existing_carrier_name, 'New / Unknown') as carrier, SUM(p.annual_premium) as premium
-        FROM applications a JOIN policies p ON a.id = p.application_id LEFT JOIN leads l ON a.lead_source_id = l.id
+        SELECT COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as campaign, COALESCE(pc.name, 'Unknown') as carrier, SUM(p.annual_premium) as premium
+        FROM applications a 
+        JOIN policies p ON a.id = p.application_id 
+        LEFT JOIN leads l ON a.lead_source_id = l.id
+        LEFT JOIN carriers pc ON a.previous_carrier_id = pc.id
         WHERE p.status = 'IN_FORCE'
         GROUP BY 1, 2 ORDER BY premium DESC LIMIT 1
     `);

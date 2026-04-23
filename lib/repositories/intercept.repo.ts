@@ -142,7 +142,7 @@ export async function fetchInterceptReport(
         ? (() => { values.push(`%${filters.campaign}%`); return `AND COALESCE(l_direct.raw_source_data->>'utm_campaign', l_indirect.raw_source_data->>'utm_campaign', 'Organic') ILIKE $${idx++}`; })()
         : '';
     const carrierClause = filters.previousCarrier
-        ? (() => { values.push(`%${filters.previousCarrier}%`); return `AND COALESCE(a.existing_carrier_name, 'New / Unknown') ILIKE $${idx++}`; })()
+        ? (() => { values.push(`%${filters.previousCarrier}%`); return `AND COALESCE(pc.name, 'Unknown') ILIKE $${idx++}`; })()
         : '';
     const agentClause = filters.agentId
         ? (() => { values.push(filters.agentId); return `AND c.assigned_agent_id = $${idx++}`; })()
@@ -167,7 +167,7 @@ export async function fetchInterceptReport(
                 a.term_years,
                 a.product_variant,
                 COALESCE(a.annual_premium, 0)                                   AS annual_premium,
-                COALESCE(a.existing_carrier_name, 'New / Unknown')              AS previous_carrier_name,
+                COALESCE(pc.name, 'Unknown')                                    AS previous_carrier_name,
                 c.assigned_agent_id,
                 a.client_id,
 
@@ -207,6 +207,7 @@ export async function fetchInterceptReport(
 
             FROM applications a
             JOIN clients c ON a.client_id = c.id
+            LEFT JOIN carriers pc ON a.previous_carrier_id = pc.id
             -- Direct lead FK on application (preferred path)
             LEFT JOIN leads l_direct ON l_direct.id = a.lead_source_id
             -- Indirect lead via client.source_lead_id (fallback for older records)

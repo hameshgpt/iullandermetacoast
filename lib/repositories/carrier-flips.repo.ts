@@ -124,7 +124,7 @@ export async function getCarrierFlipAnalytics(filters: CarrierFlipFilters): Prom
     const dateClause = buildDateClause(dateBasis, period);
 
     const prevCarrierClause = filters.previousCarrier
-        ? (() => { values.push(`%${filters.previousCarrier}%`); return `AND COALESCE(a.existing_carrier_name, 'New / Unknown') ILIKE $${idx++}`; })()
+        ? (() => { values.push(`%${filters.previousCarrier}%`); return `AND COALESCE(pc.name, 'Unknown') ILIKE $${idx++}`; })()
         : '';
 
     const newCarrierClause = filters.newCarrier
@@ -160,10 +160,11 @@ export async function getCarrierFlipAnalytics(filters: CarrierFlipFilters): Prom
                 a.carrier_id                                                    AS app_carrier_id,
                 COALESCE(c_app.name, 'Unknown Carrier')                         AS application_carrier_name,
                 COALESCE(a.annual_premium, 0)                                   AS annual_premium,
-                COALESCE(a.existing_carrier_name, 'New / Unknown')              AS previous_carrier_name,
+                COALESCE(pc.name, 'Unknown')                                    AS previous_carrier_name,
                 c.assigned_agent_id
             FROM applications a
             JOIN clients c ON a.client_id = c.id
+            LEFT JOIN carriers pc ON a.previous_carrier_id = pc.id
             LEFT JOIN carriers c_app ON c_app.id = a.carrier_id
             WHERE 1=1
               ${dateClause}

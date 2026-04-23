@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 import { queryKeys } from '@/lib/query-keys';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
@@ -30,10 +30,20 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
         scheduled_draft_date: initialData?.scheduled_draft_date || '',
         referred_to_underwriting: initialData?.referred_to_underwriting || false,
         
-        existing_carrier_name: initialData?.existing_carrier_name || '',
+        previous_carrier_id: initialData?.previous_carrier_id || '',
+        previous_carrier_raw: initialData?.previous_carrier_raw || '',
         existing_face_amount: initialData?.existing_face_amount || '',
         existing_monthly_premium: initialData?.existing_monthly_premium || '',
     });
+
+    const { data: carriersPayload } = useQuery({
+        queryKey: ['public-carriers'],
+        queryFn: () => apiClient<any>('/api/public/carriers')
+    });
+    const carriers = carriersPayload?.data || [];
+    
+    const otherCarrierId = carriers.find((c: any) => c.name === 'Other')?.id;
+    const isOtherSelected = formData.previous_carrier_id && formData.previous_carrier_id === otherCarrierId;
 
     const mutation = useMutation({
         mutationFn: (data: typeof formData) => {
@@ -42,6 +52,8 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
             
             const payload = {
                 ...data,
+                previous_carrier_id: data.previous_carrier_id || undefined,
+                previous_carrier_raw: data.previous_carrier_raw || undefined,
                 face_amount: data.face_amount ? Number(data.face_amount) : undefined,
                 monthly_premium: data.monthly_premium ? Number(data.monthly_premium) : undefined,
                 existing_face_amount: data.existing_face_amount ? Number(data.existing_face_amount) : undefined,
@@ -163,15 +175,31 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-900">Prior Carrier</label>
-                        <input
-                            type="text"
-                            name="existing_carrier_name"
-                            value={formData.existing_carrier_name}
+                        <select
+                            name="previous_carrier_id"
+                            value={formData.previous_carrier_id}
                             onChange={handleChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900"
-                            placeholder="e.g. Mutual of Omaha"
-                        />
+                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                        >
+                            <option value="">-- Select Prior Carrier --</option>
+                            {carriers.map((c: any) => (
+                                <option key={`prev-carrier-${c.id}`} value={c.id}>{c.name}</option>
+                            ))}
+                        </select>
                     </div>
+                    {isOtherSelected && (
+                        <div>
+                            <label className="block text-sm font-semibold leading-6 text-slate-900">Specify Prior Carrier</label>
+                            <input
+                                type="text"
+                                name="previous_carrier_raw"
+                                value={formData.previous_carrier_raw}
+                                onChange={handleChange}
+                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900"
+                                placeholder="e.g. Mutual of Omaha"
+                            />
+                        </div>
+                    )}
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-900">Prior Face Amount ($)</label>
                         <input
