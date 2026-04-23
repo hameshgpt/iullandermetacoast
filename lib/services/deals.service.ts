@@ -11,7 +11,7 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
     if (!payload.policy?.policy_number?.trim() || !payload.policy?.effective_date?.trim() || isNaN(Date.parse(payload.policy.effective_date))) {
          throw new ApiErrorResponse('Policy Number and valid Effective Date strictly required natively.', AppErrorCodes.VALIDATION_ERROR, 400);
     }
-    if (!payload.application?.existing_carrier_name?.trim()) {
+    if (!payload.application?.previous_carrier_id) {
          throw new ApiErrorResponse('Previous Carrier is strictly required natively.', AppErrorCodes.VALIDATION_ERROR, 400);
     }
 
@@ -152,7 +152,7 @@ export async function agentLogSoldPolicyService(user: AppUser, payload: LogSoldP
     if (!payload.policy?.policy_number?.trim() || !payload.policy?.effective_date?.trim() || isNaN(Date.parse(payload.policy.effective_date))) {
         throw new ApiErrorResponse('Policy Number and valid Effective Date strictly required for SOLD intake natively.', AppErrorCodes.VALIDATION_ERROR, 400);
     }
-    if (!payload.application?.existing_carrier_name?.trim()) {
+    if (!payload.application?.previous_carrier_id) {
         throw new ApiErrorResponse('Previous Carrier strictly required natively.', AppErrorCodes.VALIDATION_ERROR, 400);
     }
 
