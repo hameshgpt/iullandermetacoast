@@ -14,6 +14,20 @@ INSERT INTO public.carriers (name, is_system)
 SELECT 'Other', true
 WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Other');
 
+-- Insert required standard canonical carriers
+INSERT INTO public.carriers (name, is_system) SELECT 'Pacific Life', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Pacific Life');
+INSERT INTO public.carriers (name, is_system) SELECT 'MassMutual', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'MassMutual');
+INSERT INTO public.carriers (name, is_system) SELECT 'American Income Life', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'American Income Life');
+INSERT INTO public.carriers (name, is_system) SELECT 'Lincoln Heritage', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Lincoln Heritage');
+INSERT INTO public.carriers (name, is_system) SELECT 'Colonial Penn', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Colonial Penn');
+INSERT INTO public.carriers (name, is_system) SELECT 'Globe Life', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Globe Life');
+INSERT INTO public.carriers (name, is_system) SELECT 'Liberty Bankers', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Liberty Bankers');
+INSERT INTO public.carriers (name, is_system) SELECT 'Bankers Life', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Bankers Life');
+INSERT INTO public.carriers (name, is_system) SELECT 'Foresters', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Foresters');
+INSERT INTO public.carriers (name, is_system) SELECT 'Primerica', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'Primerica');
+INSERT INTO public.carriers (name, is_system) SELECT 'American General / AIG', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'American General / AIG');
+INSERT INTO public.carriers (name, is_system) SELECT 'TruStage', false WHERE NOT EXISTS (SELECT 1 FROM public.carriers WHERE name = 'TruStage');
+
 -- Add new normalized columns to applications
 ALTER TABLE public.applications 
 ADD COLUMN IF NOT EXISTS previous_carrier_raw text,
@@ -47,7 +61,7 @@ BEGIN
     UPDATE public.applications a
     SET previous_carrier_id = c.id
     FROM public.carriers c
-    WHERE c.name = 'Corebridge' 
+    WHERE c.name = 'American General / AIG' 
       AND (TRIM(a.previous_carrier_raw) ILIKE 'AIG' OR TRIM(a.previous_carrier_raw) ILIKE 'American General%')
       AND a.previous_carrier_id IS NULL;
 

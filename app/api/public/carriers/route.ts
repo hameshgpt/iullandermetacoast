@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
     try {
         await requireUser();
-        const { rows } = await pool.query(`SELECT id, name FROM carriers WHERE is_active = true ORDER BY name ASC`);
+        const { rows } = await pool.query(`SELECT id, name FROM carriers WHERE is_active = true ORDER BY is_system ASC, name ASC`);
         return NextResponse.json<ApiSuccess<typeof rows>>({
             ok: true,
             data: rows
