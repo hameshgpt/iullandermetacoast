@@ -2,11 +2,11 @@
 
 import * as React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { apiClient } from '@/lib/api-client';
 import { EntityHeader } from '@/components/ui/entity-header';
 import { ErrorState } from '@/components/ui/error-state';
-import { Download, Repeat, BarChart3 } from 'lucide-react';
+import { Download, RefreshCw, BarChart3 } from 'lucide-react';
 import { hasCapability, useUser } from '@/hooks/use-user';
 import type { AdPerformanceResponseDto, AdPerformanceRowDto } from '@/lib/validators/ad-performance';
 
@@ -158,13 +158,14 @@ export default function AdPerformancePage() {
         agentId: searchParams.get('agentId') || ''
     }), [searchParams]);
 
-    const { data: res, isLoading } = useQuery({
+    const { data: res, isLoading, refetch, isRefetching } = useQuery({
         queryKey: ['admin_ad_performance', filters],
         queryFn: () => {
             const p = new URLSearchParams(filters as any);
             return apiClient<AdPerformanceResponseDto>(`/api/admin/ad-performance?${p.toString()}`);
         },
-        enabled: hasCapability(user, ['ADMIN', 'OPS'])
+        enabled: hasCapability(user, ['ADMIN', 'OPS']),
+        refetchInterval: 5 * 60 * 1000, // Auto-refresh every 5 minutes
     });
 
     const isAuthorized = hasCapability(user, ['ADMIN', 'OPS']);
@@ -206,9 +207,17 @@ export default function AdPerformancePage() {
 
             <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-end gap-4 border-b border-slate-200 pb-4">
                 <button
+                    onClick={() => refetch()}
+                    disabled={isLoading || isRefetching}
+                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-600 bg-transparent border border-slate-200 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-xl disabled:opacity-50"
+                >
+                    <RefreshCw className={`w-3.5 h-3.5 ${isRefetching ? 'animate-spin' : ''}`} />
+                    Refresh
+                </button>
+                <button
                     onClick={handleExport}
                     disabled={isLoading || !res?.data}
-                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-600 bg-transparent border border-slate-200 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-xl"
+                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-600 bg-transparent border border-slate-200 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-xl disabled:opacity-50"
                 >
                     <Download className="w-3.5 h-3.5" />
                     Export Data (CSV)
