@@ -243,8 +243,8 @@ export default function AdPerformancePage() {
                 <div className={`flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full sm:w-auto overflow-x-auto ${hasCustomDates ? 'opacity-50 pointer-events-none' : ''}`}>
                     {[
                         { id: 'today', label: 'Today' },
-                        { id: 'week', label: 'Weekly' },
-                        { id: 'month', label: 'Monthly' },
+                        { id: 'week', label: 'Week' },
+                        { id: 'month', label: 'Month' },
                         { id: 'all', label: 'All Time' }
                     ].map(p => (
                         <button
