@@ -2,11 +2,11 @@
 
 import * as React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { apiClient } from '@/lib/api-client';
 import { EntityHeader } from '@/components/ui/entity-header';
 import { ErrorState } from '@/components/ui/error-state';
-import { Download, RefreshCw, BarChart3 } from 'lucide-react';
+import { Download, RefreshCw, BarChart3, Clock } from 'lucide-react';
 import { hasCapability, useUser } from '@/hooks/use-user';
 import type { AdPerformanceResponseDto, AdPerformanceRowDto } from '@/lib/validators/ad-performance';
 
@@ -35,6 +35,16 @@ const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
 const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-[#fafafb]";
 const tableWrapperClass = "bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden";
 
+function getFreshnessStatus(latestAttrDate?: string) {
+    if (!latestAttrDate) return null;
+    const attr = new Date(latestAttrDate);
+    const now = new Date();
+    const diffHours = (now.getTime() - attr.getTime()) / (1000 * 60 * 60);
+    if (diffHours < 48) return { label: 'Fresh', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
+    if (diffHours < 72) return { label: 'Delayed', color: 'text-amber-700 bg-amber-50 border-amber-200' };
+    return { label: 'Stale', color: 'text-red-700 bg-red-50 border-red-200' };
+}
+
 function StatBar({ summary }: { summary: AdPerformanceResponseDto['summary'] | undefined }) {
     if (!summary) return null;
     const stats = [
@@ -48,6 +58,11 @@ function StatBar({ summary }: { summary: AdPerformanceResponseDto['summary'] | u
         { label: 'Net Margin', value: fmt(summary.total_net_margin), highlight: 'navy' },
         { label: 'Margin / $ Spent', value: `$${summary.blended_margin_per_dollar_spent.toFixed(2)}` }
     ];
+    
+    const freshness = getFreshnessStatus(summary.latest_attribution_date);
+    const syncMins = summary.last_sync_time ? Math.round((Date.now() - new Date(summary.last_sync_time).getTime()) / 60000) : 0;
+    const syncText = syncMins === 0 ? 'just now' : `${syncMins} min ago`;
+
     return (
         <div className="pt-2 pb-6 mb-2">
             <div className="flex flex-wrap items-center gap-x-10 gap-y-6 px-2 overflow-x-auto mb-4">
@@ -61,12 +76,18 @@ function StatBar({ summary }: { summary: AdPerformanceResponseDto['summary'] | u
                 ))}
             </div>
             {(summary.last_sync_time || summary.latest_attribution_date) && (
-                <div className="px-2 flex items-center gap-4 text-[12px] text-slate-400">
-                    {summary.latest_attribution_date && (
-                        <span>Latest Data: <strong className="text-slate-500 font-medium">{new Date(summary.latest_attribution_date).toLocaleDateString()}</strong></span>
+                <div className="px-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-slate-400">
+                    {summary.latest_attribution_date && freshness && (
+                        <div className="flex items-center gap-2">
+                            <span>Attribution Date: <strong className="text-slate-600 font-medium">{new Date(summary.latest_attribution_date).toLocaleDateString()}</strong></span>
+                            <span className={`px-2 py-0.5 rounded border text-[11px] font-semibold ${freshness.color}`}>{freshness.label}</span>
+                        </div>
                     )}
                     {summary.last_sync_time && (
-                        <span>Last Sync: <strong className="text-slate-500 font-medium">{new Date(summary.last_sync_time).toLocaleString()}</strong></span>
+                        <div className="flex items-center gap-2">
+                            <span>Database Sync Time: <strong className="text-slate-600 font-medium">{new Date(summary.last_sync_time).toLocaleString()}</strong></span>
+                            <span className="flex items-center gap-1 text-slate-400"><Clock className="w-3 h-3" /> Updated {syncText}</span>
+                        </div>
                     )}
                 </div>
             )}
@@ -149,13 +170,16 @@ function AdPerformanceTable({ rows, isLoading }: { rows: AdPerformanceRowDto[] |
 }
 
 export default function AdPerformancePage() {
+    const router = useRouter();
+    const pathname = usePathname();
     const searchParams = useSearchParams();
     const { data: user, isLoading: userLoading } = useUser();
 
     const filters = React.useMemo(() => ({
         dateFrom: searchParams.get('dateFrom') || '',
         dateTo: searchParams.get('dateTo') || '',
-        agentId: searchParams.get('agentId') || ''
+        agentId: searchParams.get('agentId') || '',
+        period: searchParams.get('period') || 'all'
     }), [searchParams]);
 
     const { data: res, isLoading, refetch, isRefetching } = useQuery({
@@ -193,6 +217,17 @@ export default function AdPerformancePage() {
     if (userLoading) return null;
     if (!isAuthorized) return <ErrorState message="You do not have permission to view Ad Performance." />;
 
+    const currentPeriod = filters.period;
+    const hasCustomDates = !!(filters.dateFrom || filters.dateTo);
+
+    const handlePeriodChange = (p: string) => {
+        const sp = new URLSearchParams(searchParams.toString());
+        sp.set('period', p);
+        sp.delete('dateFrom');
+        sp.delete('dateTo');
+        router.push(`${pathname}?${sp.toString()}`);
+    };
+
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
             <EntityHeader 
@@ -205,8 +240,26 @@ export default function AdPerformancePage() {
                 <StatBar summary={res?.data?.summary} />
             </div>
 
-            <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-end gap-4 border-b border-slate-200 pb-4">
-                <button
+            <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                <div className={`flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full sm:w-auto overflow-x-auto ${hasCustomDates ? 'opacity-50 pointer-events-none' : ''}`}>
+                    {[
+                        { id: 'day', label: 'Daily' },
+                        { id: 'week', label: 'Weekly' },
+                        { id: 'month', label: 'Monthly' },
+                        { id: 'all', label: 'All Time' }
+                    ].map(p => (
+                        <button
+                            key={p.id}
+                            onClick={() => handlePeriodChange(p.id)}
+                            className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap ${currentPeriod === p.id && !hasCustomDates ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
+                        >
+                            {p.label}
+                        </button>
+                    ))}
+                </div>
+                
+                <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+                    <button
                     onClick={() => refetch()}
                     disabled={isLoading || isRefetching}
                     className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-600 bg-transparent border border-slate-200 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-xl disabled:opacity-50"
@@ -222,6 +275,7 @@ export default function AdPerformancePage() {
                     <Download className="w-3.5 h-3.5" />
                     Export Data (CSV)
                 </button>
+                </div>
             </div>
 
             <AdPerformanceTable rows={res?.data?.rows} isLoading={isLoading} />

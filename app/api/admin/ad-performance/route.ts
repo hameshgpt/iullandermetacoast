@@ -52,6 +52,24 @@ export async function GET(request: NextRequest) {
             dateClauseComms += ` AND pc.created_at <= $${values.length + 1}`;
             values.push(dateTo);
         }
+
+        // Period fallback
+        if (!dateFrom && !dateTo) {
+            const period = searchParams.get('period') || 'all';
+            if (period === 'day') {
+                dateClauseFacts += ` AND attribution_date >= current_date`;
+                dateClauseApps += ` AND submission_date >= current_date`;
+                dateClauseComms += ` AND pc.created_at >= current_date`;
+            } else if (period === 'week') {
+                dateClauseFacts += ` AND attribution_date >= date_trunc('week', current_date)`;
+                dateClauseApps += ` AND submission_date >= date_trunc('week', current_date)`;
+                dateClauseComms += ` AND pc.created_at >= date_trunc('week', current_date)`;
+            } else if (period === 'month') {
+                dateClauseFacts += ` AND attribution_date >= date_trunc('month', current_date)`;
+                dateClauseApps += ` AND submission_date >= date_trunc('month', current_date)`;
+                dateClauseComms += ` AND pc.created_at >= date_trunc('month', current_date)`;
+            }
+        }
         
         let agentClause = '';
         if (agentId) {
