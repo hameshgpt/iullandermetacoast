@@ -48,6 +48,7 @@ function StatBar({ summary }: { summary: AdPerformanceResponseDto['summary'] | u
         { label: 'Net Margin', value: fmt(summary.total_net_margin), highlight: 'navy' },
         { label: 'Margin / $ Spent', value: `$${summary.blended_margin_per_dollar_spent.toFixed(2)}` }
     ];
+    return (
         <div className="pt-2 pb-6 mb-2">
             <div className="flex flex-wrap items-center gap-x-10 gap-y-6 px-2 overflow-x-auto mb-4">
                 {stats.map(s => (
@@ -70,6 +71,7 @@ function StatBar({ summary }: { summary: AdPerformanceResponseDto['summary'] | u
                 </div>
             )}
         </div>
+    );
 }
 
 function TableSkeleton() {
