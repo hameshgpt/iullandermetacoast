@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
         // Period fallback
         if (!dateFrom && !dateTo) {
             const period = searchParams.get('period') || 'all';
-            if (period === 'day') {
+            if (period === 'today') {
                 dateClauseFacts += ` AND attribution_date >= current_date`;
                 dateClauseApps += ` AND submission_date >= current_date`;
                 dateClauseComms += ` AND pc.created_at >= current_date`;

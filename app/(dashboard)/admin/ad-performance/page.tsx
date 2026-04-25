@@ -30,7 +30,6 @@ function exportCsv(rows: any[], cols: { label: string; key: string; format?: (v:
 }
 
 const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
-const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
 
 const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-[#fafafb]";
 const tableWrapperClass = "bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden";
@@ -79,13 +78,13 @@ function StatBar({ summary }: { summary: AdPerformanceResponseDto['summary'] | u
                 <div className="px-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-slate-400">
                     {summary.latest_attribution_date && freshness && (
                         <div className="flex items-center gap-2">
-                            <span>Attribution Date: <strong className="text-slate-600 font-medium">{new Date(summary.latest_attribution_date).toLocaleDateString()}</strong></span>
+                            <span>Global Latest Attribution Date: <strong className="text-slate-600 font-medium">{new Date(summary.latest_attribution_date).toLocaleDateString()}</strong></span>
                             <span className={`px-2 py-0.5 rounded border text-[11px] font-semibold ${freshness.color}`}>{freshness.label}</span>
                         </div>
                     )}
                     {summary.last_sync_time && (
                         <div className="flex items-center gap-2">
-                            <span>Database Sync Time: <strong className="text-slate-600 font-medium">{new Date(summary.last_sync_time).toLocaleString()}</strong></span>
+                            <span>Global Database Sync Time: <strong className="text-slate-600 font-medium">{new Date(summary.last_sync_time).toLocaleString()}</strong></span>
                             <span className="flex items-center gap-1 text-slate-400"><Clock className="w-3 h-3" /> Updated {syncText}</span>
                         </div>
                     )}
@@ -243,7 +242,7 @@ export default function AdPerformancePage() {
             <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
                 <div className={`flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full sm:w-auto overflow-x-auto ${hasCustomDates ? 'opacity-50 pointer-events-none' : ''}`}>
                     {[
-                        { id: 'day', label: 'Daily' },
+                        { id: 'today', label: 'Today' },
                         { id: 'week', label: 'Weekly' },
                         { id: 'month', label: 'Monthly' },
                         { id: 'all', label: 'All Time' }
