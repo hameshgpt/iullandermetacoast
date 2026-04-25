@@ -48,18 +48,28 @@ function StatBar({ summary }: { summary: AdPerformanceResponseDto['summary'] | u
         { label: 'Net Margin', value: fmt(summary.total_net_margin), highlight: 'navy' },
         { label: 'Margin / $ Spent', value: `$${summary.blended_margin_per_dollar_spent.toFixed(2)}` }
     ];
-    return (
-        <div className="pt-2 pb-6 mb-2 flex flex-wrap items-center gap-x-10 gap-y-6 px-2 overflow-x-auto">
-            {stats.map(s => (
-                <div key={s.label} className="flex-shrink-0">
-                    <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1.5 opacity-90">{s.label}</p>
-                    <p className={`text-2xl tracking-tight font-medium ${s.highlight === 'emerald' ? 'text-emerald-700' : s.highlight === 'navy' ? 'text-slate-900' : 'text-slate-800'}`}>
-                        {s.value}
-                    </p>
+        <div className="pt-2 pb-6 mb-2">
+            <div className="flex flex-wrap items-center gap-x-10 gap-y-6 px-2 overflow-x-auto mb-4">
+                {stats.map(s => (
+                    <div key={s.label} className="flex-shrink-0">
+                        <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1.5 opacity-90">{s.label}</p>
+                        <p className={`text-2xl tracking-tight font-medium ${s.highlight === 'emerald' ? 'text-emerald-700' : s.highlight === 'navy' ? 'text-slate-900' : 'text-slate-800'}`}>
+                            {s.value}
+                        </p>
+                    </div>
+                ))}
+            </div>
+            {(summary.last_sync_time || summary.latest_attribution_date) && (
+                <div className="px-2 flex items-center gap-4 text-[12px] text-slate-400">
+                    {summary.latest_attribution_date && (
+                        <span>Latest Data: <strong className="text-slate-500 font-medium">{new Date(summary.latest_attribution_date).toLocaleDateString()}</strong></span>
+                    )}
+                    {summary.last_sync_time && (
+                        <span>Last Sync: <strong className="text-slate-500 font-medium">{new Date(summary.last_sync_time).toLocaleString()}</strong></span>
+                    )}
                 </div>
-            ))}
+            )}
         </div>
-    );
 }
 
 function TableSkeleton() {

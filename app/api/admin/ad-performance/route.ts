@@ -178,8 +178,9 @@ export async function GET(request: NextRequest) {
                 };
             });
 
-            const { rows: syncRows } = await client.query('SELECT MAX(created_at) as last_sync FROM agent_paid_media_facts');
+            const { rows: syncRows } = await client.query('SELECT MAX(created_at) as last_sync, MAX(attribution_date) as last_attr FROM agent_paid_media_facts');
             const lastSync = syncRows[0]?.last_sync ? new Date(syncRows[0].last_sync).toISOString() : new Date().toISOString();
+            const lastAttr = syncRows[0]?.last_attr ? new Date(syncRows[0].last_attr).toISOString() : null;
 
             const responseDto: AdPerformanceResponseDto = {
                 rows: dtoRows,
@@ -194,7 +195,8 @@ export async function GET(request: NextRequest) {
                     total_paid_commission,
                     total_net_margin,
                     blended_margin_per_dollar_spent: total_spend > 0 ? total_net_margin / total_spend : 0,
-                    last_sync_time: lastSync
+                    last_sync_time: lastSync,
+                    latest_attribution_date: lastAttr || undefined
                 }
             };
 

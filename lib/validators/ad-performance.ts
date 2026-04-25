@@ -73,6 +73,7 @@ export interface AdPerformanceResponseDto {
         total_net_margin: number;
         blended_margin_per_dollar_spent: number;
         last_sync_time?: string;
+        latest_attribution_date?: string;
     };
 }
 
