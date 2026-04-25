@@ -3,6 +3,8 @@ import { requireUser } from '@/lib/auth/require-user';
 import { pool } from '@/lib/db/pool';
 import { AdPerformanceResponseDto, AdPerformanceRowDto } from '@/lib/validators/ad-performance';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(request: NextRequest) {
     try {
         const user = await requireUser();
@@ -70,8 +72,7 @@ export async function GET(request: NextRequest) {
                         agent_id,
                         SUM(spend_attributed) as spend_attributed,
                         SUM(calls_attributed) as calls_attributed,
-                        SUM(qualified_calls_attributed) as qualified_calls_attributed,
-                        SUM(sold_deals_attributed) as sold_deals_attributed
+                        SUM(qualified_calls_attributed) as qualified_calls_attributed
                     FROM agent_paid_media_facts
                     WHERE 1=1 ${dateClauseFacts}
                     GROUP BY agent_id
@@ -79,10 +80,11 @@ export async function GET(request: NextRequest) {
                 AgentProduction AS (
                     SELECT 
                         a.agent_id,
+                        COUNT(a.id) as sold_deals_attributed,
                         SUM(a.annual_premium) as written_premium
                     FROM applications a
                     LEFT JOIN leads l on a.lead_source_id = l.id
-                    WHERE (l.raw_source_data->>'utm_source' ILIKE '%google%' OR l.raw_source_data->>'utm_medium' IN ('cpc', 'paid'))
+                    WHERE a.status = 'APPROVED' AND (l.raw_source_data->>'utm_source' ILIKE '%google%' OR l.raw_source_data->>'utm_medium' IN ('cpc', 'paid'))
                       ${dateClauseApps.replace(/submission_date/g, 'a.submission_date')}
                     GROUP BY a.agent_id
                 ),
@@ -98,24 +100,38 @@ export async function GET(request: NextRequest) {
                     WHERE (l.raw_source_data->>'utm_source' ILIKE '%google%' OR l.raw_source_data->>'utm_medium' IN ('cpc', 'paid'))
                       ${dateClauseComms}
                     GROUP BY pc.agent_id
+                ),
+                AllAgents AS (
+                    SELECT agent_id FROM AgentFacts
+                    UNION
+                    SELECT agent_id FROM AgentProduction
+                    UNION
+                    SELECT agent_id FROM AgentCommissions
                 )
                 SELECT 
                     u.id as agent_id,
-                    u.first_name,
-                    u.last_name,
+                    CASE 
+                        WHEN u.id = '2808be69-6db1-45b2-b720-cc8dbbab2c70' THEN 'House'
+                        ELSE u.first_name 
+                    END as first_name,
+                    CASE 
+                        WHEN u.id = '2808be69-6db1-45b2-b720-cc8dbbab2c70' THEN 'Shared Paid Media'
+                        ELSE u.last_name 
+                    END as last_name,
                     COALESCE(af.spend_attributed, 0) as spend_attributed,
                     COALESCE(af.calls_attributed, 0) as calls_attributed,
                     COALESCE(af.qualified_calls_attributed, 0) as qualified_calls_attributed,
-                    COALESCE(af.sold_deals_attributed, 0) as sold_deals_attributed,
+                    COALESCE(ap.sold_deals_attributed, 0) as sold_deals_attributed,
                     COALESCE(ap.written_premium, 0) as written_premium,
                     COALESCE(ac.paid_commission, 0) as paid_commission,
                     COALESCE(ac.net_margin, 0) as net_margin
-                FROM users u
-                JOIN AgentFacts af ON af.agent_id = u.id
-                LEFT JOIN AgentProduction ap ON ap.agent_id = u.id
-                LEFT JOIN AgentCommissions ac ON ac.agent_id = u.id
+                FROM AllAgents aa
+                JOIN users u ON u.id = aa.agent_id
+                LEFT JOIN AgentFacts af ON af.agent_id = aa.agent_id
+                LEFT JOIN AgentProduction ap ON ap.agent_id = aa.agent_id
+                LEFT JOIN AgentCommissions ac ON ac.agent_id = aa.agent_id
                 WHERE 1=1 ${agentClause}
-                ORDER BY af.spend_attributed DESC;
+                ORDER BY spend_attributed DESC, written_premium DESC;
             `;
 
             const { rows } = await client.query(query, values);
@@ -162,6 +178,9 @@ export async function GET(request: NextRequest) {
                 };
             });
 
+            const { rows: syncRows } = await client.query('SELECT MAX(created_at) as last_sync FROM agent_paid_media_facts');
+            const lastSync = syncRows[0]?.last_sync ? new Date(syncRows[0].last_sync).toISOString() : new Date().toISOString();
+
             const responseDto: AdPerformanceResponseDto = {
                 rows: dtoRows,
                 summary: {
@@ -175,7 +194,7 @@ export async function GET(request: NextRequest) {
                     total_paid_commission,
                     total_net_margin,
                     blended_margin_per_dollar_spent: total_spend > 0 ? total_net_margin / total_spend : 0,
-                    last_sync_time: new Date().toISOString()
+                    last_sync_time: lastSync
                 }
             };
 
