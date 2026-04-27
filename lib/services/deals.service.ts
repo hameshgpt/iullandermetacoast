@@ -16,6 +16,16 @@ export async function createUnifiedDealService(user: AppUser, payload: CreateUni
     }
 
     return await withDbSessionContext(user, async (client) => {
+        const carrierCheck = await client.query(`SELECT id, classification FROM carriers WHERE id IN ($1, $2)`, [payload.application.carrier_id, payload.application.previous_carrier_id]);
+        const writingCarrier = carrierCheck.rows.find(r => r.id === payload.application.carrier_id);
+        if (!writingCarrier || writingCarrier.classification !== 'agency_writing') {
+            throw new ApiErrorResponse('Writing Carrier must be an Agency Writing carrier natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+        }
+        const prevCarrier = carrierCheck.rows.find(r => r.id === payload.application.previous_carrier_id);
+        if (!prevCarrier || prevCarrier.classification !== 'intercept_target') {
+            throw new ApiErrorResponse('Previous Carrier must be an Intercept Target carrier natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+        }
+
         // CLIENT INSERTION
         if (payload.client.email) payload.client.email = payload.client.email.toLowerCase();
         const encryptedDob = payload.client.date_of_birth ? encryptString(payload.client.date_of_birth) : null;
@@ -157,6 +167,16 @@ export async function agentLogSoldPolicyService(user: AppUser, payload: LogSoldP
     }
 
     return await withDbSessionContext(user, async (client) => {
+
+        const carrierCheck = await client.query(`SELECT id, classification FROM carriers WHERE id IN ($1, $2)`, [payload.application.carrier_id, payload.application.previous_carrier_id]);
+        const writingCarrier = carrierCheck.rows.find(r => r.id === payload.application.carrier_id);
+        if (!writingCarrier || writingCarrier.classification !== 'agency_writing') {
+            throw new ApiErrorResponse('Writing Carrier must be an Agency Writing carrier natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+        }
+        const prevCarrier = carrierCheck.rows.find(r => r.id === payload.application.previous_carrier_id);
+        if (!prevCarrier || prevCarrier.classification !== 'intercept_target') {
+            throw new ApiErrorResponse('Previous Carrier must be an Intercept Target carrier natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+        }
 
         const clientRecord = await getClientById(client, payload.client_id);
         if (!clientRecord) throw new ApiErrorResponse('Client not found.', AppErrorCodes.NOT_FOUND, 404);

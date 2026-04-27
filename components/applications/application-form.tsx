@@ -7,6 +7,7 @@ import { queryKeys } from '@/lib/query-keys';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { ErrorState } from '@/components/ui/error-state';
 import toast from 'react-hot-toast';
+import { getAvailableCarriersForSelect } from '@/lib/helpers/carriers';
 
 interface ApplicationFormProps {
     initialData?: any;
@@ -44,6 +45,8 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
     
     const otherCarrierId = carriers.find((c: any) => c.name === 'Other')?.id;
     const isOtherSelected = formData.previous_carrier_id && formData.previous_carrier_id === otherCarrierId;
+
+    const interceptCarriers = getAvailableCarriersForSelect(carriers, 'intercept_target', formData.previous_carrier_id);
 
     const mutation = useMutation({
         mutationFn: (data: typeof formData) => {
@@ -182,7 +185,7 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                             className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
                         >
                             <option value="">-- Select Prior Carrier --</option>
-                            {carriers.map((c: any) => (
+                            {interceptCarriers.map((c: any) => (
                                 <option key={`prev-carrier-${c.id}`} value={c.id}>{c.name}</option>
                             ))}
                         </select>

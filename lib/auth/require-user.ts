@@ -11,7 +11,13 @@ export async function requireUser(): Promise<AppUser> {
     }
     
     // Hydrate live user explicitly enforcing suspensions and session_version parity natively
-    const { rows } = await pool.query(`SELECT id, role, session_version, status, password_hash FROM users WHERE id = $1 LIMIT 1`, [payload.sub]);
+    const { rows } = await pool.query(`
+        SELECT u.id, u.role, u.session_version, u.status, u.password_hash,
+               m.organization_id, m.membership_role
+        FROM users u
+        LEFT JOIN organization_memberships m ON m.user_id = u.id AND m.is_primary = true AND m.is_active = true
+        WHERE u.id = $1 LIMIT 1
+    `, [payload.sub]);
     
     const user = rows[0];
     
@@ -34,6 +40,8 @@ export async function requireUser(): Promise<AppUser> {
     
     return {
         id: user.id,
-        role: user.role
+        role: user.role,
+        organization_id: user.organization_id,
+        membership_role: user.membership_role
     };
 }

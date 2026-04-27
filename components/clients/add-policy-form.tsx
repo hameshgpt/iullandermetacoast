@@ -8,6 +8,7 @@ import { queryKeys } from '@/lib/query-keys';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { ErrorState } from '@/components/ui/error-state';
 import toast from 'react-hot-toast';
+import { getAvailableCarriersForSelect } from '@/lib/helpers/carriers';
 
 interface AddPolicyFormProps {
     clientId: string;
@@ -146,6 +147,9 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
     const otherCarrierId = carriers.find((c: any) => c.name === 'Other')?.id;
     const isOtherSelected = dealData.previous_carrier_id && dealData.previous_carrier_id === otherCarrierId;
 
+    const writingCarriers = getAvailableCarriersForSelect(carriers, 'agency_writing', dealData.carrier_id);
+    const interceptCarriers = getAvailableCarriersForSelect(carriers, 'intercept_target', dealData.previous_carrier_id);
+
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
             {mutation.isError && (
@@ -163,7 +167,7 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                         className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
                     >
                         <option value="">-- Select Carrier --</option>
-                        {carriers.map((c: any) => (
+                        {writingCarriers.map((c: any) => (
                             <option key={c.id} value={c.id}>{c.name}</option>
                         ))}
                     </select>
@@ -231,7 +235,7 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                             className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
                         >
                             <option value="">-- Select Previous Carrier --</option>
-                            {carriers.map((c: any) => (
+                            {interceptCarriers.map((c: any) => (
                                 <option key={`prev-carrier-${c.id}`} value={c.id}>{c.name}</option>
                             ))}
                         </select>

@@ -10,6 +10,24 @@ import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
 export async function createApplicationService(user: AppUser, payload: CreateApplicationInput & { requested_agent_id?: string }): Promise<ApplicationDto> {
     const result = await withDbSessionContext(user, async (client) => {
         
+        // Strict Carrier Validation
+        const carrierIds = [payload.carrier_id];
+        if (payload.previous_carrier_id) carrierIds.push(payload.previous_carrier_id);
+        
+        const carrierCheck = await client.query(`SELECT id, classification FROM carriers WHERE id = ANY($1)`, [carrierIds]);
+        
+        const writingCarrier = carrierCheck.rows.find(r => r.id === payload.carrier_id);
+        if (!writingCarrier || writingCarrier.classification !== 'agency_writing') {
+            throw new ApiErrorResponse('Writing Carrier must be an Agency Writing carrier natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+        }
+        
+        if (payload.previous_carrier_id) {
+            const prevCarrier = carrierCheck.rows.find(r => r.id === payload.previous_carrier_id);
+            if (!prevCarrier || prevCarrier.classification !== 'intercept_target') {
+                throw new ApiErrorResponse('Previous Carrier must be an Intercept Target carrier natively.', AppErrorCodes.VALIDATION_ERROR, 400);
+            }
+        }
+
         // Strict Agent Ownership Rules
         let assignedAgentId = user.id; // AGENT default
         if (payload.requested_agent_id && payload.requested_agent_id !== user.id) {

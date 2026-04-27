@@ -8,6 +8,7 @@ import { queryKeys } from '@/lib/query-keys';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { ErrorState } from '@/components/ui/error-state';
 import toast from 'react-hot-toast';
+import { getAvailableCarriersForSelect } from '@/lib/helpers/carriers';
 
 export function UnifiedDealForm() {
     const router = useRouter();
@@ -37,7 +38,7 @@ export function UnifiedDealForm() {
     });
 
     // Fetch Carriers
-    type CarrierOption = { id: string; name: string; agency_commission_rate?: string | number; default_agent_commission_rate?: string | number; advanceable_months?: string | number };
+    type CarrierOption = { id: string; name: string; classification?: string; is_active?: boolean; agency_commission_rate?: string | number; default_agent_commission_rate?: string | number; advanceable_months?: string | number };
 
     const { data: carriers = [] } = useQuery<CarrierOption[], Error>({
         queryKey: ['public-carriers'],
@@ -168,6 +169,9 @@ export function UnifiedDealForm() {
     const otherCarrierId = carriers.find((c: any) => c.name === 'Other')?.id;
     const isOtherSelected = dealData.previous_carrier_id && dealData.previous_carrier_id === otherCarrierId;
 
+    const writingCarriers = getAvailableCarriersForSelect(carriers, 'agency_writing', dealData.carrier_id);
+    const interceptCarriers = getAvailableCarriersForSelect(carriers, 'intercept_target', dealData.previous_carrier_id);
+
     return (
         <form onSubmit={handleSubmit} className="space-y-8 pb-10">
             {mutation.isError && (
@@ -227,7 +231,7 @@ export function UnifiedDealForm() {
                             className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
                         >
                             <option value="">-- Select Previous Carrier --</option>
-                            {carriers.map((c: any) => (
+                            {interceptCarriers.map((c: any) => (
                                 <option key={`prev-carrier-${c.id}`} value={c.id}>{c.name}</option>
                             ))}
                         </select>
@@ -265,7 +269,7 @@ export function UnifiedDealForm() {
                             className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
                         >
                             <option value="">-- Select Carrier --</option>
-                            {carriers.map((c: any) => (
+                            {writingCarriers.map((c: any) => (
                                 <option key={c.id} value={c.id}>{c.name}</option>
                             ))}
                         </select>

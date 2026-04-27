@@ -9,6 +9,7 @@ import { Pencil, LayoutGrid } from 'lucide-react';
 type CarrierRow = {
     id: string;
     name: string;
+    classification?: string;
     is_active: boolean;
     agency_commission_rate: number;
     advanceable_months: number;
@@ -29,12 +30,14 @@ export default function AdminCarriersPage() {
 
     // Create form
     const [name, setName] = useState('');
+    const [classification, setClassification] = useState('agency_writing');
     const [agencyRate, setAgencyRate] = useState('0');
     const [advMonths, setAdvMonths] = useState('0');
     const [defAgentRate, setDefAgentRate] = useState('0');
 
     // Edit form
     const [editName, setEditName] = useState('');
+    const [editClassification, setEditClassification] = useState('');
     const [editAgencyRate, setEditAgencyRate] = useState('0');
     const [editAdvMonths, setEditAdvMonths] = useState('0');
     const [editDefAgentRate, setEditDefAgentRate] = useState('0');
@@ -64,6 +67,7 @@ export default function AdminCarriersPage() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ 
                     name, 
+                    classification: classification || null,
                     agency_commission_rate: parseFloat(agencyRate),
                     advanceable_months: parseInt(advMonths, 10),
                     default_agent_commission_rate: parseFloat(defAgentRate)
@@ -75,6 +79,7 @@ export default function AdminCarriersPage() {
             }
             setShowCreate(false);
             setName('');
+            setClassification('agency_writing');
             setAgencyRate('0');
             setAdvMonths('0');
             setDefAgentRate('0');
@@ -92,6 +97,7 @@ export default function AdminCarriersPage() {
                 body: JSON.stringify({ 
                     id, 
                     name: editName, 
+                    classification: editClassification || null,
                     agency_commission_rate: parseFloat(editAgencyRate),
                     advanceable_months: parseInt(editAdvMonths, 10),
                     default_agent_commission_rate: parseFloat(editDefAgentRate)
@@ -126,6 +132,7 @@ export default function AdminCarriersPage() {
     function startEditing(c: CarrierRow) {
         setEditingId(c.id);
         setEditName(c.name);
+        setEditClassification(c.classification || '');
         setEditAgencyRate(String(c.agency_commission_rate || 0));
         setEditAdvMonths(String(c.advanceable_months || 0));
         setEditDefAgentRate(String(c.default_agent_commission_rate || 0));
@@ -157,6 +164,14 @@ export default function AdminCarriersPage() {
                             <div>
                                 <label className="block text-sm font-semibold leading-6 text-slate-900">Carrier Name</label>
                                 <input required value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Pacific Life" className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-semibold leading-6 text-slate-900">Classification</label>
+                                <select required value={classification} onChange={e => setClassification(e.target.value)} className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white">
+                                    <option value="agency_writing">Agency Writing</option>
+                                    <option value="intercept_target">Intercept Target</option>
+                                    <option value="">Legacy / Unclassified</option>
+                                </select>
                             </div>
                             <div>
                                 <label className="block text-sm font-semibold leading-6 text-slate-900">Agency Comp (%)</label>
@@ -212,9 +227,18 @@ export default function AdminCarriersPage() {
                                         {editingId === c.id ? (
                                             <div className="space-y-2">
                                                 <input value={editName} onChange={e => setEditName(e.target.value)} placeholder="Name" className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md p-1.5 text-sm w-full shadow-sm" />
+                                                <select value={editClassification} onChange={e => setEditClassification(e.target.value)} className="border border-brand-navy/30 focus:border-brand-navy focus:ring-brand-navy rounded-md p-1.5 text-xs w-full shadow-sm bg-white">
+                                                    <option value="agency_writing">Agency Writing</option>
+                                                    <option value="intercept_target">Intercept Target</option>
+                                                    <option value="">Unclassified</option>
+                                                </select>
                                             </div>
                                         ) : (
-                                            <div className="font-bold text-slate-900">{c.name}</div>
+                                            <div>
+                                                <div className="font-bold text-slate-900">{c.name}</div>
+                                                {c.classification === 'agency_writing' && <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">Agency Writing</span>}
+                                                {c.classification === 'intercept_target' && <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-orange-50 text-orange-700 border border-orange-200">Intercept Target</span>}
+                                            </div>
                                         )}
                                     </td>
                                     <td className="px-4 py-2">
