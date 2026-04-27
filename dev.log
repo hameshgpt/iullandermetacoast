@@ -4352,3 +4352,9 @@ Import trace for requested module:
 <w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
 <w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
 <w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+ ✓ Compiled in 248ms (315 modules)
+ ✓ Compiled in 238ms (315 modules)
+ ✓ Compiled in 158ms (329 modules)
+ ✓ Compiled in 28ms (315 modules)
+ ✓ Compiled in 169ms (329 modules)
+ ✓ Compiled in 23ms (315 modules)
