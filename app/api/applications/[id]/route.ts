@@ -39,6 +39,14 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
              return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Invalid ID' } }, { status: 400 });
         }
 
+        if (user.membership_role === 'ORG_AGENT' && user.role !== 'ADMIN' && user.role !== 'OPS') {
+            const { pool } = await import('@/lib/db/pool');
+            const { rows } = await pool.query('SELECT agent_id FROM applications WHERE id = $1', [idParse.data.id]);
+            if (!rows.length || rows[0].agent_id !== user.id) {
+                return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.FORBIDDEN, message: 'You do not own this application.' } }, { status: 403 });
+            }
+        }
+
         const body = await req.json();
         const parseResult = updateApplicationSchema.safeParse(body);
         

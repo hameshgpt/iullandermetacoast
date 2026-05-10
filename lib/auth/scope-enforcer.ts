@@ -44,11 +44,8 @@ export async function enforceAgentOwnershipScope(client: PoolClient, user: AppUs
              if (orgCount) return;
         }
 
-        // 2. Legacy Fallback: manager_id check
-        const { rowCount: legacyCount } = await client.query('SELECT 1 FROM users WHERE id=$1 AND manager_id=$2', [targetAgentId, user.id]);
-        if (!legacyCount) {
-            throw new ApiErrorResponse('Scope violation: Target falls geographically outside your organizational hierarchy.', AppErrorCodes.FORBIDDEN, 403);
-        }
+        // 2. Legacy fallback removed in Phase 13. Organization Memberships is the only truth.
+        throw new ApiErrorResponse('Scope violation: Target falls geographically outside your organizational hierarchy.', AppErrorCodes.FORBIDDEN, 403);
     } else if (user.role === 'AGENT') {
         if (targetAgentId !== user.id) {
             throw new ApiErrorResponse('Scope violation: Target belongs to another assigned agent.', AppErrorCodes.FORBIDDEN, 403);

@@ -13,6 +13,7 @@ import { ContactAttemptsPanel } from '@/components/ui/contact-attempts-panel';
 import { SidePanel } from '@/components/ui/side-panel';
 import { ClientForm } from '@/components/clients/client-form';
 import { PoliciesPanel } from '@/components/clients/policies-panel';
+import { CommunicationPanel } from '@/components/communications/CommunicationPanel';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { ErrorState } from '@/components/ui/error-state';
 import { Pencil, FileText } from 'lucide-react';
@@ -99,6 +100,7 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                     <div className="mt-12 pt-8 border-t border-slate-200">
                         <h2 className="text-sm font-bold text-slate-900 mb-6 uppercase tracking-wider">Internal Activity</h2>
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                            <CommunicationPanel entityType="CLIENT" entityId={clientData.id} entityData={clientData} />
                             <NotesPanel entityType="CLIENT" entityId={clientData.id} />
                             <TasksPanel entityType="CLIENT" entityId={clientData.id} />
                             <DocumentsPanel entityType="CLIENT" entityId={clientData.id} />

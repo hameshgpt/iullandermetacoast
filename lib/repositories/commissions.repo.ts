@@ -1,19 +1,23 @@
 import { PoolClient } from 'pg';
 import { CompensationResult } from '../services/compensation.engine';
 import { UpdateCommissionInput, CommissionDto, CommissionListFilters } from '../validators/commissions';
+import { emitNotification } from '../services/notification.service';
 export const COMMISSION_INTERNAL_PROJECTION = `
     id, policy_id, agent_id, estimated_annual_premium, estimated_commission,
     paid_commission, commission_status, carrier_statement_date, created_at,
     updated_at, agency_comp_percent, matched_agency_schedule_id, matched_agent_schedule_id, agency_gross_commission,
     agent_payout_class, agent_commission_percent, agent_advance_months, agent_commission_amount,
-    agency_net_override_spread, calculated_at, calculation_version, comp_status
+    agency_net_override_spread, calculated_at, calculation_version, comp_status,
+    organization_contract_id, organization_user_comp_rule_id, snapshot_top_contract_percent,
+    snapshot_allowed_agency_retention_percent, snapshot_payout_percent, snapshot_contract_assignment_type,
+    snapshot_payout_role, snapshot_organization_id, calc_version, review_reason
 `;
 
 export const COMMISSION_PUBLIC_PROJECTION = `
     id, policy_id, agent_id, estimated_annual_premium, estimated_commission,
     paid_commission, commission_status, carrier_statement_date, created_at,
     updated_at, comp_status, agent_payout_class, agent_commission_amount, agent_commission_percent,
-    agent_advance_months
+    agent_advance_months, review_reason
 `;
 
 // ═══════════════════════════════════════════════════════
@@ -51,8 +55,12 @@ export async function insertHydratedCommission(
          (policy_id, agent_id, estimated_annual_premium, commission_status, comp_status,
           matched_agency_schedule_id, matched_agent_schedule_id, agency_comp_percent, agency_gross_commission,
           agent_payout_class, agent_commission_percent, agent_advance_months, agent_commission_amount,
-          agency_net_override_spread, calculated_at, calculation_version)
-         VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, COALESCE($9, 'UNKNOWN'), $10, $11, $12, $13, NOW(), 1)
+          agency_net_override_spread, calculated_at, calculation_version,
+          organization_contract_id, organization_user_comp_rule_id, snapshot_top_contract_percent,
+          snapshot_allowed_agency_retention_percent, snapshot_payout_percent, snapshot_contract_assignment_type,
+          snapshot_payout_role, snapshot_organization_id, calc_version, review_reason)
+         VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, COALESCE($9, 'UNKNOWN'), $10, $11, $12, $13, NOW(), 1,
+                 $14, $15, $16, $17, $18, $19, $20, $21, COALESCE($22, 'v2_org'), $23)
          RETURNING ${COMMISSION_INTERNAL_PROJECTION};`,
         [
             data.policy_id,
@@ -68,9 +76,36 @@ export async function insertHydratedCommission(
             data.agent_advance_months,
             data.agent_commission_amount,
             data.agency_net_override_spread,
+            data.organization_contract_id || null,
+            data.organization_user_comp_rule_id || null,
+            data.snapshot_top_contract_percent || null,
+            data.snapshot_allowed_agency_retention_percent || null,
+            data.snapshot_payout_percent || null,
+            data.snapshot_contract_assignment_type || null,
+            data.snapshot_payout_role || null,
+            data.snapshot_organization_id || null,
+            data.calc_version || 'v2_org',
+            data.review_reason || null
         ]
     );
-    return rows[0] as CommissionDto;
+    const inserted = rows[0] as CommissionDto;
+
+    if (data.comp_status === 'NEEDS_REVIEW') {
+        const { rows: admins } = await client.query(`SELECT id FROM users WHERE role IN ('ADMIN', 'OPS') AND status = 'ACTIVE'`);
+        for (const admin of admins) {
+            await emitNotification({
+                user_id: admin.id,
+                type: 'REVIEW',
+                category: 'OPERATIONAL',
+                signal: 'NEEDS_REVIEW',
+                title: 'Action Required: Commission Needs Review',
+                message: `A new commission requires review. Reason: ${data.review_reason}`,
+                link_target: '/admin/comp-review'
+            }, client);
+        }
+    }
+
+    return inserted;
 }
 
 // ═══════════════════════════════════════════════════════
@@ -84,6 +119,7 @@ export async function updateCommissionCompensation(
         estimated_annual_premium: number;
     } & CompensationResult
 ): Promise<CommissionDto> {
+    await client.query("SET LOCAL mcf.admin_bypass = 'true'");
     const { rows } = await client.query(
         `UPDATE policy_commissions SET
             estimated_annual_premium = $2,
@@ -97,6 +133,16 @@ export async function updateCommissionCompensation(
             agent_advance_months = $10,
             agent_commission_amount = $11,
             agency_net_override_spread = $12,
+            organization_contract_id = COALESCE($13, organization_contract_id),
+            organization_user_comp_rule_id = COALESCE($14, organization_user_comp_rule_id),
+            snapshot_top_contract_percent = COALESCE($15, snapshot_top_contract_percent),
+            snapshot_allowed_agency_retention_percent = COALESCE($16, snapshot_allowed_agency_retention_percent),
+            snapshot_payout_percent = COALESCE($17, snapshot_payout_percent),
+            snapshot_contract_assignment_type = COALESCE($18, snapshot_contract_assignment_type),
+            snapshot_payout_role = COALESCE($19, snapshot_payout_role),
+            snapshot_organization_id = COALESCE($20, snapshot_organization_id),
+            calc_version = COALESCE($21, calc_version),
+            review_reason = $22,
             calculated_at = NOW(),
             calculation_version = COALESCE(calculation_version, 0) + 1,
             updated_at = NOW()
@@ -115,9 +161,36 @@ export async function updateCommissionCompensation(
             data.agent_advance_months,
             data.agent_commission_amount,
             data.agency_net_override_spread,
+            data.organization_contract_id || null,
+            data.organization_user_comp_rule_id || null,
+            data.snapshot_top_contract_percent || null,
+            data.snapshot_allowed_agency_retention_percent || null,
+            data.snapshot_payout_percent || null,
+            data.snapshot_contract_assignment_type || null,
+            data.snapshot_payout_role || null,
+            data.snapshot_organization_id || null,
+            data.calc_version || null,
+            data.review_reason || null
         ]
     );
-    return rows[0] as CommissionDto;
+    const updated = rows[0] as CommissionDto;
+
+    if (data.comp_status === 'NEEDS_REVIEW') {
+        const { rows: admins } = await client.query(`SELECT id FROM users WHERE role IN ('ADMIN', 'OPS') AND status = 'ACTIVE'`);
+        for (const admin of admins) {
+            await emitNotification({
+                user_id: admin.id,
+                type: 'REVIEW',
+                category: 'OPERATIONAL',
+                signal: 'NEEDS_REVIEW',
+                title: 'Action Required: Commission Needs Review',
+                message: `An updated commission requires review. Reason: ${data.review_reason}`,
+                link_target: '/admin/comp-review'
+            }, client);
+        }
+    }
+
+    return updated;
 }
 
 // ═══════════════════════════════════════════════════════

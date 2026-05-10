@@ -10,6 +10,9 @@ import { DetailSection, DetailField } from '@/components/ui/detail-section';
 import { NotesPanel } from '@/components/ui/notes-panel';
 import { TasksPanel } from '@/components/ui/tasks-panel';
 import { DocumentsPanel } from '@/components/ui/documents-panel';
+import { CommunicationPanel } from '@/components/communications/CommunicationPanel';
+import { CarrierUpdatesPanel } from '@/components/operations/CarrierUpdatesPanel';
+import { RequirementsPanel } from '@/components/operations/RequirementsPanel';
 import { SidePanel } from '@/components/ui/side-panel';
 import { ApplicationForm } from '@/components/applications/application-form';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
@@ -125,6 +128,29 @@ export default function ApplicationDetailPage({ params }: { params: { id: string
                     </div>
                 </DetailSection>
 
+                {/* Carrier Derived Block */}
+                {(application.last_carrier_summary || application.carrier_status_normalized) && (
+                    <div className="bg-white border border-brand-navy/20 rounded-md overflow-hidden shadow-sm">
+                        <div className="px-5 py-3 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+                            <h3 className="text-sm font-bold text-brand-navy flex items-center gap-2">
+                                Latest Carrier Status 
+                                {application.needs_agent_action && <span className="bg-rose-100 text-rose-700 text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded animate-pulse">Action Required</span>}
+                            </h3>
+                            <span className="text-xs text-slate-500">Updated: {new Date(application.last_carrier_update_at).toLocaleString()}</span>
+                        </div>
+                        <div className="p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
+                            {application.carrier_status_normalized && (
+                                <div className="shrink-0 bg-indigo-50 border border-indigo-100 rounded px-3 py-2 text-indigo-800 font-bold text-sm tracking-wider uppercase">
+                                    {application.carrier_status_normalized.replace(/_/g, ' ')}
+                                </div>
+                            )}
+                            <div className="flex-1 text-sm text-slate-700 italic border-l-2 border-indigo-200 pl-4 py-1">
+                                &quot;{application.last_carrier_summary}&quot;
+                            </div>
+                        </div>
+                    </div>
+                )}
+
                 {displayCarrier && (
                     <div className="bg-white border border-brand-navy/20 rounded-md overflow-hidden shadow-sm">
                         <div className="px-5 py-3 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
@@ -184,12 +210,27 @@ export default function ApplicationDetailPage({ params }: { params: { id: string
                     </div>
                 </div>
 
-                {isOperationalRole && (
+                {isOperationalRole ? (
                     <div className="mt-12 pt-8 border-t border-slate-200">
                         <h2 className="text-sm font-bold text-slate-900 mb-6 uppercase tracking-wider">Internal Activity</h2>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start mb-6">
+                            <RequirementsPanel applicationId={application.id} isAgentOrManager={false} />
+                            <CarrierUpdatesPanel applicationId={application.id} />
+                        </div>
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                            <CommunicationPanel entityType="APPLICATION" entityId={application.id} entityData={application} />
                             <NotesPanel entityType="APPLICATION" entityId={application.id} />
                             <TasksPanel entityType="APPLICATION" entityId={application.id} />
+                            <DocumentsPanel entityType="APPLICATION" entityId={application.id} />
+                        </div>
+                    </div>
+                ) : (
+                    <div className="mt-12 pt-8 border-t border-slate-200">
+                        <h2 className="text-sm font-bold text-slate-900 mb-6 uppercase tracking-wider">Application Tracking</h2>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                            <RequirementsPanel applicationId={application.id} isAgentOrManager={true} />
+                            <CarrierUpdatesPanel applicationId={application.id} />
+                            <CommunicationPanel entityType="APPLICATION" entityId={application.id} entityData={application} />
                             <DocumentsPanel entityType="APPLICATION" entityId={application.id} />
                         </div>
                     </div>

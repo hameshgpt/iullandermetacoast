@@ -33,7 +33,9 @@ export type UpdateRecruitingCandidateDTO = z.infer<typeof updateRecruitingCandid
 // Admin/Ops conversion trigger natively structurally comfortably logically automatically natively intuitively optimally smoothly compactly
 export const convertToAgentSchema = z.object({
     role: z.enum(['AGENT', 'MANAGER', 'OPS']).default('AGENT'),
-    manager_id: z.string().uuid().optional().nullable(),
+    organization_id: z.string().uuid(),
+    membership_role: z.enum(['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER', 'ORG_AGENT']).default('ORG_AGENT'),
+    reports_to_user_id: z.string().uuid().optional().nullable(),
     initial_password: z.string().min(8, 'Temporary password must be at least 8 characters')
 });
 export type ConvertToAgentDTO = z.infer<typeof convertToAgentSchema>;

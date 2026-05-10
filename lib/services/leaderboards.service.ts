@@ -39,6 +39,18 @@ export async function constructLeaderboardService(user: AppUser, baseFilters: Le
         throw { status: 403, code: 'FORBIDDEN', message: 'Net Override visibility is restricted to Admin & Operations.' };
     }
 
+    // Resolve Scoped Organization
+    let scopedOrganizationId: string | undefined = undefined;
+    if (user.membership_role === 'ORG_OWNER' || user.membership_role === 'ORG_ADMIN' || user.membership_role === 'ORG_MANAGER') {
+        scopedOrganizationId = user.organization_id;
+    } else if (user.role !== 'ADMIN' && user.role !== 'OPS') {
+        scopedOrganizationId = user.organization_id; // Fallback
+    } else if (['ADMIN', 'OPS'].includes(user.role)) {
+        if (baseFilters.organizationId) {
+            scopedOrganizationId = baseFilters.organizationId;
+        }
+    }
+
     // Explicitly map UI period bounds accurately downwards unless custom overlaps.
     const resolvedBounds = resolvePeriodBounds(baseFilters.period);
     const filters = {
@@ -55,11 +67,11 @@ export async function constructLeaderboardService(user: AppUser, baseFilters: Le
         let commissionData: RawAgentMetricDto[] = [];
         let overrideData: RawAgentMetricDto[] = [];
 
-        if (filters.mode === 'written' || filters.mode === 'all') writtenData = await fetchWrittenMetrics(client, filters);
-        if (filters.mode === 'placed' || filters.mode === 'all') placedData = await fetchPlacedMetrics(client, filters);
-        if (filters.mode === 'paidCommission' || filters.mode === 'all') paidData = await fetchPaidMetrics(client, filters);
-        if (filters.mode === 'commission' || filters.mode === 'all') commissionData = await fetchFinancialLeaderboardMetrics(client, filters, 'commission');
-        if (filters.mode === 'override' || filters.mode === 'all') overrideData = await fetchFinancialLeaderboardMetrics(client, filters, 'override');
+        if (filters.mode === 'written' || filters.mode === 'all') writtenData = await fetchWrittenMetrics(client, filters, scopedOrganizationId);
+        if (filters.mode === 'placed' || filters.mode === 'all') placedData = await fetchPlacedMetrics(client, filters, scopedOrganizationId);
+        if (filters.mode === 'paidCommission' || filters.mode === 'all') paidData = await fetchPaidMetrics(client, filters, scopedOrganizationId);
+        if (filters.mode === 'commission' || filters.mode === 'all') commissionData = await fetchFinancialLeaderboardMetrics(client, filters, 'commission', scopedOrganizationId);
+        if (filters.mode === 'override' || filters.mode === 'all') overrideData = await fetchFinancialLeaderboardMetrics(client, filters, 'override', scopedOrganizationId);
 
         // Assembler Map merging uniquely by agent_id natively
         const unifiedMap = new Map<string, Omit<LeaderboardRankDto, 'rank' | 'agent_name'>>();

@@ -86,6 +86,12 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
                         urgency={queues.underwriting_referrals > 5 ? 'high' : (queues.underwriting_referrals > 0 ? 'medium' : 'low')}
                     />
                     <ActionCard 
+                        title="Needs Comp Review"
+                        count={queues.needs_review_commissions || 0}
+                        href="/agency/comp-review"
+                        urgency={(queues.needs_review_commissions || 0) > 0 ? 'high' : 'low'}
+                    />
+                    <ActionCard 
                         title="Agents Needing Coaching"
                         count={bottomPerformers.length}
                         href="/dashboard"
@@ -127,19 +133,19 @@ export function ManagerDashboard({ user, data }: { user: any, data: DashboardRes
                     <h3 className="text-[14px] font-medium text-slate-700 tracking-tight mb-8">Team Book Quality (Lifetime Retention)</h3>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center divide-x divide-slate-100">
                         <div>
-                            <div className="text-3xl font-normal tracking-tight text-slate-900">{data.persistency.persistency_rate.toFixed(1)}%</div>
+                            <div className="text-3xl font-normal tracking-tight text-slate-900">{(data.persistency.persistency_rate || 0).toFixed(1)}%</div>
                             <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Policy Rate</div>
                         </div>
                         <div>
-                            <div className="text-3xl font-medium tracking-tight text-emerald-600">{data.persistency.premium_retention.toFixed(1)}%</div>
+                            <div className="text-3xl font-medium tracking-tight text-emerald-600">{(data.persistency.premium_retention || 0).toFixed(1)}%</div>
                             <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Premium Ret.</div>
                         </div>
                         <div>
-                            <div className="text-3xl font-normal tracking-tight text-slate-800">{data.persistency.active_policies.toLocaleString()}</div>
+                            <div className="text-3xl font-normal tracking-tight text-slate-800">{(data.persistency.active_policies || 0).toLocaleString()}</div>
                             <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Active Pols</div>
                         </div>
                         <div>
-                            <div className="text-3xl font-medium tracking-tight text-rose-500">{data.persistency.lapsed_cancelled_count.toLocaleString()}</div>
+                            <div className="text-3xl font-medium tracking-tight text-rose-500">{(data.persistency.lapsed_cancelled_count || 0).toLocaleString()}</div>
                             <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Lapses</div>
                         </div>
                     </div>

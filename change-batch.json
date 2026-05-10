@@ -1,18 +1,54 @@
 {
-  "Comment": "Vercel Domain Verification",
+  "Comment": "Add Amazon SES DKIM and update SPF",
   "Changes": [
     {
       "Action": "UPSERT",
       "ResourceRecordSet": {
-        "Name": "_vercel.metacoastfinancial.com.",
+        "Name": "metacoastfinancial.com.",
         "Type": "TXT",
-        "TTL": 300,
+        "TTL": 3600,
         "ResourceRecords": [
           {
-            "Value": "\"vc-domain-verify=metacoastfinancial.com,d6afd8c6383e8805b727\""
-          },
+            "Value": "\"v=spf1 include:_spf.google.com include:amazonses.com ~all\""
+          }
+        ]
+      }
+    },
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "6kjbqb3h4ya2f6g7eiv4k5nuyda37dmp._domainkey.metacoastfinancial.com.",
+        "Type": "CNAME",
+        "TTL": 3600,
+        "ResourceRecords": [
           {
-            "Value": "\"vc-domain-verify=www.metacoastfinancial.com,efb45f0b5ce747559564\""
+            "Value": "6kjbqb3h4ya2f6g7eiv4k5nuyda37dmp.dkim.amazonses.com."
+          }
+        ]
+      }
+    },
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "mzxg7kghb5eid7zljpvsjnf3lt4m57vu._domainkey.metacoastfinancial.com.",
+        "Type": "CNAME",
+        "TTL": 3600,
+        "ResourceRecords": [
+          {
+            "Value": "mzxg7kghb5eid7zljpvsjnf3lt4m57vu.dkim.amazonses.com."
+          }
+        ]
+      }
+    },
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "svloybmwbh34qlpbzlhbovv7e7pnwpa5._domainkey.metacoastfinancial.com.",
+        "Type": "CNAME",
+        "TTL": 3600,
+        "ResourceRecords": [
+          {
+            "Value": "svloybmwbh34qlpbzlhbovv7e7pnwpa5.dkim.amazonses.com."
           }
         ]
       }

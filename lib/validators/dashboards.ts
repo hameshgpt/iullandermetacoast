@@ -3,7 +3,8 @@ import { dateRangeQuerySchema } from './shared';
 
 export const dashboardQuerySchema = dateRangeQuerySchema.extend({
   targetUserId: z.string().uuid().optional(), // For Manager/Admin inspecting specific Agents
-  carrierId: z.string().uuid().optional()
+  carrierId: z.string().uuid().optional(),
+  organizationId: z.string().uuid().optional()
 });
 
 export type DashboardQueryFilters = z.infer<typeof dashboardQuerySchema>;
@@ -134,6 +135,9 @@ export type AdminMetricsDto = {
       count?: number;
       link_target: string;
   }[];
+  active_organization_id?: string;
+  active_organization_name?: string;
+  is_global_view?: boolean;
 };
 
 export type DashboardResponseDto = {

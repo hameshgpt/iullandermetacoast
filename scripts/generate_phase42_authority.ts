@@ -179,7 +179,7 @@ async function run() {
             effective_start_date: '2025-01-01'
         })
     });
-    failIf(contractOpsRes.status !== 403, "Ops did not get 403 when trying to create contract");
+    failIf(contractOpsRes.status !== 403, `Ops did not get 403 when trying to create contract (Got ${contractOpsRes.status})`);
     compProofOut.events.push({ action: 'OPS_CREATE_CONTRACT', resStatus: contractOpsRes.status });
 
     // Ops PUT contract
@@ -188,7 +188,7 @@ async function run() {
         headers: { 'Content-Type': 'application/json', 'Cookie': cookieOps },
         body: JSON.stringify({ id: tempIds.contract, top_contract_percent: 120 })
     });
-    failIf(contractOpsPutRes.status !== 403, "Ops did not get 403 when trying to PUT contract");
+    failIf(contractOpsPutRes.status !== 403, `Ops did not get 403 when trying to PUT contract (Got ${contractOpsPutRes.status})`);
     compProofOut.events.push({ action: 'OPS_PUT_CONTRACT', resStatus: contractOpsPutRes.status });
 
     // Ops PATCH contract (might be 405 if unsupported, accept 403 or 405)

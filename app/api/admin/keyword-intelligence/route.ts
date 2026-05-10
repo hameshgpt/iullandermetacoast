@@ -10,23 +10,18 @@ export async function GET(request: NextRequest) {
         const dateFrom = searchParams.get('dateFrom');
         const dateTo = searchParams.get('dateTo');
         let agentId = searchParams.get('agentId');
-        let managerId = searchParams.get('managerId');
+        let organizationId = searchParams.get('organizationId');
         
         // Role-based scoping enforcement
-        // ADMIN / OPS: Full visibility, can filter by any agent or manager
-        // MANAGER: Scoped exclusively to themselves and their direct reports
-        // AGENT: Scoped exclusively to their own data
-        
-        if (!['AGENT', 'MANAGER', 'ADMIN', 'OPS'].includes(user.role)) {
+        if (!['AGENT', 'MANAGER', 'ADMIN', 'OPS'].includes(user.role) && !user.membership_role) {
             return NextResponse.json({ ok: false, error: { message: 'Forbidden', code: 'FORBIDDEN' } }, { status: 403 });
         }
 
-        if (user.role === 'AGENT') {
+        if (user.role === 'AGENT' || user.membership_role === 'ORG_AGENT') {
             agentId = user.id;
-            managerId = null;
-        } else if (user.role === 'MANAGER') {
-            // Force managerId filter, but allow them to filter down further by agentId if they want
-            managerId = user.id;
+            organizationId = user.organization_id || null;
+        } else if (user.role === 'MANAGER' || user.membership_role === 'ORG_MANAGER' || user.membership_role === 'ORG_ADMIN' || user.membership_role === 'ORG_OWNER') {
+            organizationId = user.organization_id || null;
         }
         
         // Granular intelligence query aggregating directly from agent_paid_media_intelligence
@@ -47,9 +42,9 @@ export async function GET(request: NextRequest) {
             agentClause += ` AND u.id = $${values.length + 1}`;
             values.push(agentId);
         }
-        if (managerId) {
-            agentClause += ` AND u.manager_id = $${values.length + 1}`;
-            values.push(managerId);
+        if (organizationId) {
+            agentClause += ` AND u.organization_id = $${values.length + 1}`;
+            values.push(organizationId);
         }
 
         const client = await pool.connect();

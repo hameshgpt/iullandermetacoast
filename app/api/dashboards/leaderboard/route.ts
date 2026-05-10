@@ -18,9 +18,22 @@ export async function GET(req: Request) {
         const validPeriods = ['DAY', 'WEEK', 'MONTH', 'ALL_TIME'];
         const period: LivePeriod = validPeriods.includes(periodParam) ? (periodParam as LivePeriod) : 'WEEK';
 
+        // Resolve Scoped Organization
+        let scopedOrganizationId: string | undefined = undefined;
+        if (user.membership_role === 'ORG_OWNER' || user.membership_role === 'ORG_ADMIN' || user.membership_role === 'ORG_MANAGER') {
+            scopedOrganizationId = user.organization_id;
+        } else if (user.role !== 'ADMIN' && user.role !== 'OPS') {
+            scopedOrganizationId = user.organization_id; // Fallback
+        } else if (['ADMIN', 'OPS'].includes(user.role)) {
+            const orgParam = url.searchParams.get('organizationId');
+            if (orgParam) {
+                scopedOrganizationId = orgParam;
+            }
+        }
+
         const client = await pool.connect();
         try {
-            const leaderboardPayload = await getLiveLeaderboard(client, period, user.id);
+            const leaderboardPayload = await getLiveLeaderboard(client, period, user.id, scopedOrganizationId);
             return NextResponse.json(leaderboardPayload);
         } finally {
             client.release();

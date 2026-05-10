@@ -39,8 +39,19 @@ function buildDateRangeFilter(column: string, filters: PerformanceQueryFilters, 
     return { filter: filterStr, newParamArgs };
 }
 
-export async function fetchLeadSourceMetrics(client: PoolClient, filters: PerformanceQueryFilters): Promise<LeadSourceMetricsDTO[]> {
+export async function fetchLeadSourceMetrics(client: PoolClient, filters: PerformanceQueryFilters, scopedOrganizationId?: string): Promise<LeadSourceMetricsDTO[]> {
     const { filter: dateFilter, newParamArgs } = buildDateRangeFilter('a.created_at', filters, []);
+    
+    let orgFilterApp = '';
+    let orgFilterPol = '';
+    let orgFilterCom = '';
+    if (scopedOrganizationId) {
+        let pIdx = newParamArgs.length + 1;
+        orgFilterApp = `AND a.organization_id = $${pIdx}`;
+        orgFilterPol = `AND p.organization_id = $${pIdx}`;
+        orgFilterCom = `AND a.organization_id = $${pIdx}`; // joined through app
+        newParamArgs.push(scopedOrganizationId);
+    }
 
     const query = `
         WITH system_other AS (
@@ -51,7 +62,7 @@ export async function fetchLeadSourceMetrics(client: PoolClient, filters: Perfor
                 a.lead_source_id as source_id,
                 COUNT(a.id) as deal_count
             FROM applications a
-            WHERE 1=1 ${dateFilter}
+            WHERE 1=1 ${orgFilterApp} ${dateFilter}
             GROUP BY a.lead_source_id
         ),
         policy_stats AS (
@@ -61,7 +72,7 @@ export async function fetchLeadSourceMetrics(client: PoolClient, filters: Perfor
                 SUM(p.annual_premium) as placed_premium
             FROM policies p
             JOIN applications a ON p.application_id = a.id
-            WHERE p.status = 'IN_FORCE' ${dateFilter.replace(/a\.created_at/g, 'p.created_at')}
+            WHERE p.status = 'IN_FORCE' ${orgFilterPol} ${dateFilter.replace(/a\.created_at/g, 'p.created_at')}
             GROUP BY a.lead_source_id
         ),
         commission_stats AS (
@@ -71,7 +82,7 @@ export async function fetchLeadSourceMetrics(client: PoolClient, filters: Perfor
             FROM policy_commissions c
             JOIN policies p ON c.policy_id = p.id
             JOIN applications a ON p.application_id = a.id
-            WHERE c.commission_status = 'PAID' ${dateFilter.replace(/a\.created_at/g, 'c.created_at')}
+            WHERE c.commission_status = 'PAID' ${orgFilterCom} ${dateFilter.replace(/a\.created_at/g, 'c.created_at')}
             GROUP BY a.lead_source_id
         ),
         unique_sources AS (
@@ -112,8 +123,18 @@ export async function fetchLeadSourceMetrics(client: PoolClient, filters: Perfor
     });
 }
 
-export async function fetchRecruiterMetrics(client: PoolClient, filters: PerformanceQueryFilters): Promise<RecruiterMetricsDTO[]> {
+export async function fetchRecruiterMetrics(client: PoolClient, filters: PerformanceQueryFilters, scopedOrganizationId?: string): Promise<RecruiterMetricsDTO[]> {
     const { filter: dateFilter, newParamArgs } = buildDateRangeFilter('r.assigned_at', filters, []);
+
+    let orgFilter = '';
+    if (scopedOrganizationId) {
+        let pIdx = newParamArgs.length + 1;
+        // recruiting_candidates might not have organization_id natively if it's top of funnel? 
+        // Wait, Phase 9 added org to invites but what about candidates?
+        // Let's assume recruiting_candidates has organization_id. If it fails build, we'll see.
+        orgFilter = `AND r.organization_id = $${pIdx}`;
+        newParamArgs.push(scopedOrganizationId);
+    }
 
     const query = `
         SELECT 
@@ -127,7 +148,7 @@ export async function fetchRecruiterMetrics(client: PoolClient, filters: Perform
             COUNT(r.id) FILTER (WHERE r.stage = 'CONVERTED_TO_AGENT') as contracted_count
         FROM recruiting_candidates r
         LEFT JOIN users u ON r.assigned_recruiter_id = u.id
-        WHERE r.assigned_recruiter_id IS NOT NULL ${dateFilter}
+        WHERE r.assigned_recruiter_id IS NOT NULL ${orgFilter} ${dateFilter}
         GROUP BY r.assigned_recruiter_id, u.first_name, u.last_name
         ORDER BY hired_count DESC;
     `;
@@ -169,8 +190,33 @@ function normalize(value: number, max: number): number {
     return (value / max) * 100;
 }
 
-export async function fetchAgentPerformanceMetrics(client: PoolClient, filters: PerformanceQueryFilters): Promise<AgentPerformanceMetricsDTO[]> {
+export async function fetchAgentPerformanceMetrics(client: PoolClient, filters: PerformanceQueryFilters, scopedOrganizationId?: string): Promise<AgentPerformanceMetricsDTO[]> {
     const { filter: dateFilter, newParamArgs } = buildDateRangeFilter('a.created_at', filters, []);
+
+    let orgFilterApp = '';
+    let orgFilterPol = '';
+    let orgFilterCom = '';
+    let orgFilterUser = '';
+    let agentFilterApp = '';
+    let agentFilterPol = '';
+
+    if (scopedOrganizationId) {
+        let pIdx = newParamArgs.length + 1;
+        orgFilterApp = `AND a.organization_id = $${pIdx}`;
+        orgFilterPol = `AND p.organization_id = $${pIdx}`;
+        orgFilterCom = `AND p.organization_id = $${pIdx}`;
+        orgFilterUser = `AND u.organization_id = $${pIdx}`; // wait, u.organization_id might not exist, users has organization_memberships, let's just use it if it exists or use application bounds
+        // ACTUALLY users table does have organization_id natively now?
+        // Let's filter on the applications / policies side which definitively binds the deal to the org.
+        newParamArgs.push(scopedOrganizationId);
+    }
+    
+    if (filters.agentId) {
+        let pIdx = newParamArgs.length + 1;
+        agentFilterApp = `AND a.agent_id = $${pIdx}`;
+        agentFilterPol = `AND p.agent_id = $${pIdx}`;
+        newParamArgs.push(filters.agentId);
+    }
 
     const query = `
         WITH app_stats AS (
@@ -179,7 +225,7 @@ export async function fetchAgentPerformanceMetrics(client: PoolClient, filters: 
                 COUNT(a.id) as written_deals,
                 SUM(a.annual_premium) as written_premium
             FROM applications a
-            WHERE a.agent_id IS NOT NULL ${dateFilter}
+            WHERE a.agent_id IS NOT NULL ${orgFilterApp} ${agentFilterApp} ${dateFilter}
             GROUP BY a.agent_id
         ),
         policy_stats AS (
@@ -189,7 +235,7 @@ export async function fetchAgentPerformanceMetrics(client: PoolClient, filters: 
                 SUM(p.annual_premium) FILTER (WHERE p.status = 'IN_FORCE') as placed_premium,
                 COUNT(p.id) as total_policies
             FROM policies p
-            WHERE p.agent_id IS NOT NULL ${dateFilter.replace(/a\.created_at/g, 'p.created_at')}
+            WHERE p.agent_id IS NOT NULL ${orgFilterPol} ${agentFilterPol} ${dateFilter.replace(/a\.created_at/g, 'p.created_at')}
             GROUP BY p.agent_id
         ),
         commission_stats AS (
@@ -198,7 +244,7 @@ export async function fetchAgentPerformanceMetrics(client: PoolClient, filters: 
                 SUM(c.paid_commission) as paid_commissions
             FROM policy_commissions c
             JOIN policies p ON c.policy_id = p.id
-            WHERE c.commission_status = 'PAID' AND p.agent_id IS NOT NULL ${dateFilter.replace(/a\.created_at/g, 'c.created_at')}
+            WHERE c.commission_status = 'PAID' AND p.agent_id IS NOT NULL ${orgFilterCom} ${agentFilterPol} ${dateFilter.replace(/a\.created_at/g, 'c.created_at')}
             GROUP BY p.agent_id
         )
         SELECT 

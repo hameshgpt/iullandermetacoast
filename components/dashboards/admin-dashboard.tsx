@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { TopProducerCard } from '@/components/dashboards/top-producer-card';
 import { AgentPerformanceTable } from '@/components/dashboards/performance-tables';
+import { ObservabilityWidget } from '@/components/dashboards/observability-widget';
 import Link from 'next/link';
 
 // Typography utilities
@@ -81,6 +82,9 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
             {/* Flattened architecture: NO identical bordered cards. One premium unified surface. */}
             <section className="mb-8">
                 <SectionHeading title="Executive Overview" testId="zone1-finance" />
+                <div className="mb-6">
+                    <ObservabilityWidget />
+                </div>
                 <div className="bg-white rounded-2xl shadow-[0_4px_24px_-8px_rgba(0,0,0,0.04)] border border-slate-100/60 overflow-hidden">
                     {/* Primary Meta-Row */}
                     <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100 bg-white">
@@ -150,7 +154,7 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                             <QueueRow 
                                 label="Needs Comp Review" 
                                 count={data.queue_summary.needs_review_commissions || 0} 
-                                href="/admin/compensation?queue=NEEDS_REVIEW" 
+                                href="/admin/comp-review" 
                                 urgency="high" 
                             />
                             <QueueRow 

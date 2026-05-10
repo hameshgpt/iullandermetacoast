@@ -21,9 +21,9 @@ async function gatherCompensationInputs(
     annualPremium: number,
     policyRecord?: any
 ): Promise<CompensationInput> {
-    // Get agent's contract level
+    // Get agent's contract level and org
     const { rows: agentRows } = await client.query(
-        `SELECT role, contract_level FROM users WHERE id = $1`,
+        `SELECT role, contract_level, organization_id FROM users WHERE id = $1`,
         [application.agent_id]
     );
     const agentContractLevel = agentRows[0]?.contract_level ? Number(agentRows[0].contract_level) : 100;
@@ -55,9 +55,12 @@ async function gatherCompensationInputs(
     }
 
     return {
+        policy_id: policyRecord?.id || null,
         carrier_id: policyRecord?.carrier_id ? policyRecord.carrier_id : application.carrier_id,
         product_type: application.product_type,
         annual_premium: annualPremium,
+        agent_id: application.agent_id,
+        organization_id: agentRows[0]?.organization_id || null,
         agent_role: agentRole,
         agent_contract_level: agentContractLevel,
         client_age: clientAge,

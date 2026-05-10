@@ -65,7 +65,7 @@ export async function createApplicationService(user: AppUser, payload: CreateApp
 }
 
 export async function updateApplicationService(user: AppUser, id: string, payload: UpdateApplicationInput): Promise<ApplicationDto> {
-    const result = await withDbSessionContext(user, async (client) => {
+    const { updatedApp, existingApp } = await withDbSessionContext(user, async (client) => {
         const existingApp = await getApplicationById(client, id);
         if (!existingApp) throw new ApiErrorResponse('Application not found', AppErrorCodes.NOT_FOUND, 404);
         
@@ -75,14 +75,27 @@ export async function updateApplicationService(user: AppUser, id: string, payloa
 
         await writeAuditLog(client, user.id, 'APPLICATION_UPDATED', 'APPLICATION', id, existingApp, updatedApp, 'UI_AGENT');
 
-        return updatedApp;
+        return { updatedApp, existingApp };
     });
 
     // Asynchronously trigger achievement calculations 
-    checkAndUnlockAchievements(result.agent_id).catch(e => console.error('Achievement evaluation failed:', e));
-    checkAndUnlockRecords(result.agent_id).catch(e => console.error('Records evaluation failed:', e));
+    checkAndUnlockAchievements(updatedApp.agent_id).catch(e => console.error('Achievement evaluation failed:', e));
+    checkAndUnlockRecords(updatedApp.agent_id).catch(e => console.error('Records evaluation failed:', e));
 
-    return result;
+    // Post-commit Automation Trigger
+    import('./automation.service').then(({ evaluateAndExecuteTrigger }) => {
+        evaluateAndExecuteTrigger({
+            trigger_type: 'APPLICATION_STATUS_CHANGED',
+            entity_type: 'APPLICATION',
+            entity_id: updatedApp.id,
+            organization_id: user.organization_id!,
+            actor_id: user.id,
+            current_state: updatedApp,
+            previous_state: existingApp
+        }).catch(e => console.error('Automation Hook Failed:', e));
+    });
+
+    return updatedApp;
 }
 
 

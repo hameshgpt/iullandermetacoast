@@ -7,17 +7,30 @@ import { getPersistencyMetrics } from './persistency.service';
 export async function getDashboardSummaryService(user: AppUser, filters: DashboardQueryFilters): Promise<DashboardResponseDto> {
     return await withDbSessionContext(user, async (client) => {
         let boundedAgentId: string | undefined = undefined;
+        let scopedOrganizationId: string | undefined = undefined;
 
-        if (user.role === 'AGENT') {
+        // Resolve Scoped Agent
+        if (user.role === 'AGENT' || user.membership_role === 'ORG_AGENT') {
             boundedAgentId = user.id; 
         } else if (filters.targetUserId) {
             boundedAgentId = filters.targetUserId; 
         }
 
-        const prod = await fetchProductionMetrics(client, filters, boundedAgentId);
-        const queue_summary = await fetchQueueSummary(client, boundedAgentId);
-        const premium_by_carrier = await fetchPremiumByCarrier(client, filters, boundedAgentId);
-        const recent_applications = await fetchRecentApplications(client, boundedAgentId);
+        // Resolve Scoped Organization
+        if (user.membership_role === 'ORG_OWNER' || user.membership_role === 'ORG_ADMIN' || user.membership_role === 'ORG_MANAGER') {
+            scopedOrganizationId = user.organization_id;
+        } else if (user.role !== 'ADMIN' && user.role !== 'OPS') {
+            scopedOrganizationId = user.organization_id; // Fallback for legacy managers/agents
+        } else if (['ADMIN', 'OPS'].includes(user.role)) {
+            if (filters.organizationId) {
+                scopedOrganizationId = filters.organizationId;
+            }
+        }
+
+        const prod = await fetchProductionMetrics(client, filters, boundedAgentId, scopedOrganizationId);
+        const queue_summary = await fetchQueueSummary(client, boundedAgentId, scopedOrganizationId);
+        const premium_by_carrier = await fetchPremiumByCarrier(client, filters, boundedAgentId, scopedOrganizationId);
+        const recent_applications = await fetchRecentApplications(client, boundedAgentId, scopedOrganizationId);
         
         let premium_by_agent: any[] = [];
         let performance_rankings: any[] = [];
@@ -26,22 +39,31 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
         let compact_attribution = undefined;
         
         if (user.role !== 'AGENT' && !boundedAgentId) {
-             premium_by_agent = await fetchPremiumByAgent(client, filters);
+             premium_by_agent = await fetchPremiumByAgent(client, filters, scopedOrganizationId);
              performance_rankings = await getAgentPerformanceRankings(user, filters.dateFrom ? new Date(filters.dateFrom).getTime() : undefined, filters.dateTo ? new Date(filters.dateTo).getTime() : undefined);
              persistency = await getPersistencyMetrics(user);
         } else if (boundedAgentId) {
-             premium_by_agent = await fetchPremiumByAgent(client, filters);
+             premium_by_agent = await fetchPremiumByAgent(client, filters, scopedOrganizationId);
              performance_rankings = await getAgentPerformanceRankings(user, filters.dateFrom ? new Date(filters.dateFrom).getTime() : undefined, filters.dateTo ? new Date(filters.dateTo).getTime() : undefined);
              persistency = await getPersistencyMetrics(user, boundedAgentId);
         }
 
         if (['ADMIN', 'OPS'].includes(user.role) && !boundedAgentId) {
+            let adminOrgFilter = '';
+            let adminOrgParams: any[] = [];
+            if (scopedOrganizationId) {
+                adminOrgFilter = 'WHERE organization_id = $1';
+                adminOrgParams.push(scopedOrganizationId);
+            }
+
             const usersRes = await client.query(`
                 SELECT u.id, u.first_name, u.last_name, u.role, u.status, u.created_at, m.first_name as manager_first, m.last_name as manager_last 
                 FROM users u
-                LEFT JOIN users m ON u.manager_id = m.id
+                LEFT JOIN organization_memberships om ON u.id = om.user_id AND om.is_primary = true AND om.is_active = true
+                LEFT JOIN users m ON om.reports_to_user_id = m.id
+                ${adminOrgFilter}
                 ORDER BY u.created_at DESC
-            `);
+            `, adminOrgParams);
             const allUsers = usersRes.rows;
             const now = new Date();
             const firstDayOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -63,7 +85,7 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
                 }))
             };
 
-            const recruitingRes = await client.query(`SELECT stage, COUNT(*) as count FROM recruiting_candidates GROUP BY stage`);
+            const recruitingRes = await client.query(`SELECT stage, COUNT(*) as count FROM recruiting_candidates ${adminOrgFilter} GROUP BY stage`, adminOrgParams);
             let recruitingMap: Record<string, number> = {};
             recruitingRes.rows.forEach(r => { recruitingMap[r.stage] = parseInt(r.count, 10); });
             const sumAll = recruitingRes.rows.reduce((sum, r) => sum + parseInt(r.count, 10), 0);
@@ -84,8 +106,8 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
                 total_contacted_plus_beyond: allPastNew
             };
 
-            const profitDrivers = await fetchTopProfitDrivers(client, filters);
-            const anomaly_metrics = await fetchQueueAnomalyMetrics(client);
+            const profitDrivers = await fetchTopProfitDrivers(client, filters, scopedOrganizationId);
+            const anomaly_metrics = await fetchQueueAnomalyMetrics(client, scopedOrganizationId);
 
             // --- Alert Generation Logic ---
             const QUEUE_WARNING_THRESHOLD = 1;
@@ -151,15 +173,26 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
             const severityOrder = { CRITICAL: 0, WARNING: 1, INFO: 2 };
             computed_alerts.sort((a, b) => severityOrder[a.type as keyof typeof severityOrder] - severityOrder[b.type as keyof typeof severityOrder]);
 
+            let active_organization_name: string | undefined = undefined;
+            if (scopedOrganizationId) {
+                const orgNameRes = await client.query(`SELECT name FROM organizations WHERE id = $1 LIMIT 1`, [scopedOrganizationId]);
+                if (orgNameRes.rows.length > 0) {
+                    active_organization_name = orgNameRes.rows[0].name;
+                }
+            }
+
             admin_metrics = { 
                 roster, 
                 recruiting, 
                 top_profit_drivers: profitDrivers, 
                 anomaly_metrics,
-                alerts: computed_alerts
+                alerts: computed_alerts,
+                active_organization_id: scopedOrganizationId,
+                active_organization_name,
+                is_global_view: !scopedOrganizationId
             };
             
-            compact_attribution = await fetchCompactAttributionSummary(client);
+            compact_attribution = await fetchCompactAttributionSummary(client, scopedOrganizationId);
         }
 
         const kpi_summary = {

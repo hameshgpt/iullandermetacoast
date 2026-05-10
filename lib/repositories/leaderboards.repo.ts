@@ -13,12 +13,17 @@ function buildDateClause(prefix: string, filters: LeaderboardQueryFilters): { cl
 
 // 1. Written Premium
 // Rule: Applications submitted during the window
-export async function fetchWrittenMetrics(client: PoolClient, filters: LeaderboardQueryFilters): Promise<RawAgentMetricDto[]> {
+export async function fetchWrittenMetrics(client: PoolClient, filters: LeaderboardQueryFilters, scopedOrganizationId?: string): Promise<RawAgentMetricDto[]> {
     const { clause, values } = buildDateClause('a.submission_date', filters);
+    let orgFilter = '';
+    if (scopedOrganizationId) {
+        orgFilter = `AND a.organization_id = $${values.length + 1}`;
+        values.push(scopedOrganizationId);
+    }
     const { rows } = await client.query(`
         SELECT a.agent_id, SUM(a.annual_premium) AS metric_value, COUNT(*) AS deal_count
         FROM applications a
-        WHERE ${buildEligibleAgentClause('a')} ${clause}
+        WHERE ${buildEligibleAgentClause('a')} ${clause} ${orgFilter}
         GROUP BY a.agent_id;
     `, values);
     return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));
@@ -26,13 +31,18 @@ export async function fetchWrittenMetrics(client: PoolClient, filters: Leaderboa
 
 // 2. Placed Premium
 // Rule: Applications in In-Force status placed during the window using effective_date
-export async function fetchPlacedMetrics(client: PoolClient, filters: LeaderboardQueryFilters): Promise<RawAgentMetricDto[]> {
+export async function fetchPlacedMetrics(client: PoolClient, filters: LeaderboardQueryFilters, scopedOrganizationId?: string): Promise<RawAgentMetricDto[]> {
     const { clause, values } = buildDateClause('effective_date', filters);
+    let orgFilter = '';
+    if (scopedOrganizationId) {
+        orgFilter = `AND p.organization_id = $${values.length + 1}`;
+        values.push(scopedOrganizationId);
+    }
     const { rows } = await client.query(`
         SELECT p.agent_id, SUM(a.annual_premium) AS metric_value, COUNT(DISTINCT p.id) AS deal_count
         FROM policies p
         JOIN applications a ON p.application_id = a.id
-        WHERE p.status = 'IN_FORCE' ${clause}
+        WHERE p.status = 'IN_FORCE' ${clause} ${orgFilter}
         GROUP BY p.agent_id;
     `, values);
     return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));
@@ -40,24 +50,36 @@ export async function fetchPlacedMetrics(client: PoolClient, filters: Leaderboar
 
 // 3. Paid Commission
 // Rule: Commissions paid during the window checking carrier_statement_date
-export async function fetchPaidMetrics(client: PoolClient, filters: LeaderboardQueryFilters): Promise<RawAgentMetricDto[]> {
-    const { clause, values } = buildDateClause('carrier_statement_date', filters);
+export async function fetchPaidMetrics(client: PoolClient, filters: LeaderboardQueryFilters, scopedOrganizationId?: string): Promise<RawAgentMetricDto[]> {
+    const { clause, values } = buildDateClause('c.carrier_statement_date', filters);
+    let orgFilter = '';
+    if (scopedOrganizationId) {
+        orgFilter = `AND p.organization_id = $${values.length + 1}`;
+        values.push(scopedOrganizationId);
+    }
     const { rows } = await client.query(`
-        SELECT agent_id, SUM(paid_commission) AS metric_value, COUNT(DISTINCT policy_id) AS deal_count
-        FROM policy_commissions
-        WHERE commission_status = 'PAID' ${clause}
-        GROUP BY agent_id;
+        SELECT p.agent_id, SUM(c.paid_commission) AS metric_value, COUNT(DISTINCT c.policy_id) AS deal_count
+        FROM policy_commissions c
+        JOIN policies p ON c.policy_id = p.id
+        WHERE c.commission_status = 'PAID' ${clause} ${orgFilter}
+        GROUP BY p.agent_id;
     `, values);
     return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));
 }
 
 // 4. Financial Analytics (Phase 3 Engine)
 // Rule: Calculated margins based strictly on the business date cascade hierarchy
-export async function fetchFinancialLeaderboardMetrics(client: PoolClient, filters: LeaderboardQueryFilters, metricType: 'commission' | 'override'): Promise<RawAgentMetricDto[]> {
+export async function fetchFinancialLeaderboardMetrics(client: PoolClient, filters: LeaderboardQueryFilters, metricType: 'commission' | 'override', scopedOrganizationId?: string): Promise<RawAgentMetricDto[]> {
     const businessDateColumn = `COALESCE(p.effective_date, a.submission_date, pc.created_at)`;
     const { clause, values } = buildDateClause(businessDateColumn, filters);
     
     const metricColumn = metricType === 'commission' ? 'pc.agent_commission_amount' : 'pc.agency_net_override_spread';
+
+    let orgFilter = '';
+    if (scopedOrganizationId) {
+        orgFilter = `AND a.organization_id = $${values.length + 1}`;
+        values.push(scopedOrganizationId);
+    }
 
     const { rows } = await client.query(`
         SELECT 
@@ -68,7 +90,7 @@ export async function fetchFinancialLeaderboardMetrics(client: PoolClient, filte
         JOIN policies p ON pc.policy_id = p.id
         JOIN applications a ON p.application_id = a.id
         JOIN users u ON a.agent_id = u.id
-        WHERE pc.comp_status = 'CALCULATED' AND pc.commission_status != 'CHARGEBACK' AND ${buildEligibleAgentClause('a')} ${clause}
+        WHERE pc.comp_status = 'CALCULATED' AND pc.commission_status != 'CHARGEBACK' AND ${buildEligibleAgentClause('a')} ${clause} ${orgFilter}
         GROUP BY u.id;
     `, values);
     return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));
@@ -129,7 +151,7 @@ export interface LiveLeaderboardResponse {
     };
 }
 
-export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod, currentUserId: string): Promise<LiveLeaderboardResponse> {
+export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod, currentUserId: string, scopedOrganizationId?: string): Promise<LiveLeaderboardResponse> {
     let dateClause = '';
     if (period === 'DAY') dateClause = "AND a.submission_date >= current_date";
     if (period === 'WEEK') dateClause = "AND a.submission_date >= date_trunc('week', current_date)";
@@ -139,6 +161,14 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
     if (period === 'DAY') factsDateClause = "AND attribution_date >= current_date";
     if (period === 'WEEK') factsDateClause = "AND attribution_date >= date_trunc('week', current_date)";
     if (period === 'MONTH') factsDateClause = "AND attribution_date >= date_trunc('month', current_date)";
+
+    let orgFilter = '';
+    const params: any[] = [];
+    let pIdx = 1;
+    if (scopedOrganizationId) {
+        orgFilter = `AND a.organization_id = $${pIdx++}`;
+        params.push(scopedOrganizationId);
+    }
 
     const { rows } = await client.query(`
         WITH Facts AS (
@@ -169,6 +199,7 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
             AND (pc.commission_status IS NULL OR pc.commission_status != 'CHARGEBACK')
         )
         ${dateClause}
+        ${orgFilter}
         GROUP BY u.id, u.first_name, u.last_name, f.spend, f.deals
         ORDER BY 
             total_premium DESC, 
@@ -177,7 +208,7 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
             cpa ASC, 
             u.last_name ASC, 
             u.first_name ASC;
-    `);
+    `, params);
 
     const rankings: LiveLeaderboardRow[] = [];
     let currentUserTotal = 0;

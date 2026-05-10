@@ -4,7 +4,7 @@ import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, UserPlus, FileText, X, Command } from 'lucide-react';
 import { apiClient } from '@/lib/api-client';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 
 // We implement custom hook natively to avoid dependency overhead natively
 function useDebounce<T>(value: T, delay: number): T {
@@ -21,6 +21,8 @@ export function GlobalCommandBar() {
     const [query, setQuery] = React.useState('');
     const debouncedQuery = useDebounce(query, 300);
     const router = useRouter();
+    const limit = 10;
+    const MAX_PAGES = 5;
 
     React.useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -37,15 +39,30 @@ export function GlobalCommandBar() {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, []);
 
-    const { data: response, isLoading } = useQuery({
-        queryKey: ['search', debouncedQuery],
-        queryFn: () => apiClient<any>(`/api/search?q=${debouncedQuery}`),
-        enabled: debouncedQuery.length >= 2,
+    const { 
+        data: response, 
+        isLoading, 
+        isFetchingNextPage,
+        fetchNextPage,
+        hasNextPage
+    } = useInfiniteQuery({
+        queryKey: ['global-search', debouncedQuery],
+        queryFn: ({ pageParam = 0 }: { pageParam: unknown }) => apiClient<any>(`/api/search?q=${debouncedQuery}&limit=${limit}&offset=${(pageParam as number) * limit}`),
+        getNextPageParam: (lastPage: any, allPages: any[]) => {
+            if (!lastPage?.meta?.has_more) return undefined;
+            if (allPages.length >= MAX_PAGES) return undefined;
+            return allPages.length;
+        },
+        initialPageParam: 0,
+        enabled: debouncedQuery.length >= 2 && isOpen,
     });
 
     if (!isOpen) return null;
 
-    const results = response?.data || [];
+    const allResults = response?.pages.flatMap((page: any) => page.data) || [];
+    const totalCount = response?.pages[0]?.meta?.total_count;
+    const serverHasMore = response?.pages[response.pages.length - 1]?.meta?.has_more;
+    const hitCap = (response?.pages.length || 0) >= MAX_PAGES;
 
     const handleNavigate = (path: string) => {
         setIsOpen(false);
@@ -101,16 +118,21 @@ export function GlobalCommandBar() {
                         </div>
                     )}
 
-                    {query.length >= 2 && !isLoading && results.length === 0 && (
+                    {query.length >= 2 && !isLoading && allResults.length === 0 && (
                         <div className="py-8 text-center text-sm font-medium text-slate-500">
                             No results found for &quot;{query}&quot;
                         </div>
                     )}
 
-                    {query.length >= 2 && !isLoading && results.length > 0 && (
+                    {query.length >= 2 && allResults.length > 0 && (
                         <div className="py-2">
-                            <div className="px-3 py-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Search Results</div>
-                            {results.map((r: any) => (
+                            <div className="px-3 py-1.5 flex justify-between items-center">
+                                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Search Results</span>
+                                {totalCount !== undefined && (
+                                    <span className="text-xs text-slate-400 font-medium">Found {totalCount}</span>
+                                )}
+                            </div>
+                            {allResults.map((r: any) => (
                                 <button 
                                     key={r.id} 
                                     onClick={() => handleNavigate(`/${r.type}s/${r.id}`)}
@@ -133,6 +155,22 @@ export function GlobalCommandBar() {
                                     </div>
                                 </button>
                             ))}
+                            
+                            {hasNextPage && !hitCap && (
+                                <button 
+                                    onClick={() => fetchNextPage()}
+                                    disabled={isFetchingNextPage}
+                                    className="w-full mt-2 text-center px-3 py-2.5 rounded-lg hover:bg-slate-50 text-sm font-medium text-indigo-600 transition-colors disabled:opacity-50"
+                                >
+                                    {isFetchingNextPage ? 'Loading more...' : 'Load More'}
+                                </button>
+                            )}
+
+                            {serverHasMore && hitCap && (
+                                <div className="w-full mt-2 text-center px-3 py-2.5 text-xs text-slate-400 font-medium bg-slate-50 rounded-lg">
+                                    Showing first {limit * MAX_PAGES} results. Refine your search to narrow results.
+                                </div>
+                            )}
                         </div>
                     )}
                 </div>

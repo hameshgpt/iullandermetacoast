@@ -7,19 +7,23 @@ import { queryKeys } from '@/lib/query-keys';
 import { ErrorState } from '@/components/ui/error-state';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { useUser, hasCapability } from '@/hooks/use-user';
+import { useSearchParams } from 'next/navigation';
 
 import { AgentDashboard } from '@/components/dashboards/agent-dashboard';
 import { ManagerDashboard } from '@/components/dashboards/manager-dashboard';
 import { OpsDashboard } from '@/components/dashboards/ops-dashboard';
 import { AdminDashboard } from '@/components/dashboards/admin-dashboard';
 import { RecruiterDashboard } from '@/components/dashboards/recruiter-dashboard';
+import { OrganizationSelector } from '@/components/dashboards/OrganizationSelector';
 
 export default function DashboardPage() {
     const { data: user, isLoading: isUserLoading } = useUser();
+    const searchParams = useSearchParams();
+    const organizationId = searchParams.get('organizationId') || undefined;
 
     const { data: response, isLoading, isError, error } = useQuery({
-        queryKey: queryKeys.dashboards.summary({ userId: user?.id, role: user?.role }),
-        queryFn: () => apiClient<any>(`/api/dashboards?dateRange=mtd`),
+        queryKey: [...queryKeys.dashboards.summary({ userId: user?.id, role: user?.role }), organizationId],
+        queryFn: () => apiClient<any>(`/api/dashboards?dateRange=mtd${organizationId ? `&organizationId=${organizationId}` : ''}`),
         enabled: !!user && user.role !== 'RECRUITER',
     });
 
@@ -59,10 +63,13 @@ export default function DashboardPage() {
 
     return (
         <div className="py-6 max-w-6xl" data-testid="dashboard-page">
-            <div className="mb-8">
+            <div className="mb-8 flex justify-between items-end border-b pb-4">
                 <h1 className="text-3xl font-bold tracking-tight text-slate-900 border-b-4 border-brand-navy inline-block pb-1" data-testid="dashboard-heading">
                     Production Overview
                 </h1>
+                {['ADMIN', 'OPS'].includes(user.role) && (
+                    <OrganizationSelector />
+                )}
             </div>
 
             {user.role === 'AGENT' && <AgentDashboard user={user} data={kpis} />}

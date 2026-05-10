@@ -115,7 +115,7 @@ BEGIN
         FROM public.organization_memberships
         WHERE user_id = NEW.created_by_user_id AND organization_id = NEW.organization_id AND is_active = true LIMIT 1;
         
-        IF v_creator_org_role NOT IN ('ORG_ADMIN', 'ORG_OWNER') THEN
+        IF v_creator_org_role IS NULL OR v_creator_org_role NOT IN ('ORG_ADMIN', 'ORG_OWNER') THEN
             RAISE EXCEPTION 'Creator does not have permission to manage payouts for this organization.';
         END IF;
     END IF;

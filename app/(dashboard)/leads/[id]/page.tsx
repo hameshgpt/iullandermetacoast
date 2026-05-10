@@ -11,6 +11,7 @@ import { NotesPanel } from '@/components/ui/notes-panel';
 import { TasksPanel } from '@/components/ui/tasks-panel';
 import { DocumentsPanel } from '@/components/ui/documents-panel';
 import { ContactAttemptsPanel } from '@/components/ui/contact-attempts-panel';
+import { CommunicationPanel } from '@/components/communications/CommunicationPanel';
 import { SidePanel } from '@/components/ui/side-panel';
 import { LeadForm } from '@/components/leads/lead-form';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
@@ -125,6 +126,7 @@ export default function LeadDetailPage({ params }: { params: { id: string } }) {
 
                 {/* Right Timeline Interaction Vertical Spine */}
                 <div className="space-y-6">
+                    <CommunicationPanel entityType="LEAD" entityId={lead.id} entityData={lead} />
                     <ContactAttemptsPanel entityType="lead_id" entityId={lead.id} />
                     <NotesPanel entityType="LEAD" entityId={lead.id} />
                 </div>

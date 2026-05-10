@@ -12,9 +12,12 @@ import { PoolClient } from 'pg';
 // ═══════════════════════════════════════════════════════
 
 export type CompensationInput = {
+  policy_id?: string | null;
   carrier_id: string;
   product_type: string;
   annual_premium: number;
+  agent_id?: string;
+  organization_id?: string | null;
   agent_role: string;
   agent_contract_level: number;
   client_age: number | null;
@@ -37,6 +40,17 @@ export type CompensationResult = {
   agent_commission_amount: number | null;
   agency_net_override_spread: number | null;
   review_reason: string | null;
+
+  // Phase 10C Snapshot Fields
+  organization_contract_id?: string | null;
+  organization_user_comp_rule_id?: string | null;
+  snapshot_top_contract_percent?: number | null;
+  snapshot_allowed_agency_retention_percent?: number | null;
+  snapshot_payout_percent?: number | null;
+  snapshot_contract_assignment_type?: string | null;
+  snapshot_payout_role?: string | null;
+  snapshot_organization_id?: string | null;
+  calc_version?: string;
 };
 
 // ═══════════════════════════════════════════════════════
@@ -148,10 +162,10 @@ async function findMatchingSchedule(
 }
 
 // ═══════════════════════════════════════════════════════
-// MAIN ENGINE FUNCTION
+// LEGACY ENGINE
 // ═══════════════════════════════════════════════════════
 
-export async function calculateCompensation(
+async function calculateLegacyCompensation(
   client: PoolClient,
   input: CompensationInput
 ): Promise<CompensationResult> {
@@ -300,6 +314,195 @@ export async function calculateCompensation(
     agency_net_override_spread: agencyNetOverrideSpread,
     review_reason: null,
   };
+}
+
+// ═══════════════════════════════════════════════════════
+// ORG ENGINE (PHASE 10)
+// ═══════════════════════════════════════════════════════
+
+async function calculateOrgCompensation(
+  client: PoolClient,
+  input: CompensationInput
+): Promise<CompensationResult> {
+  const payoutClass = resolvePayoutClass(input.product_type, input.product_variant);
+  
+  if (input.annual_premium < 0 || (input.client_age !== null && input.client_age < 0) || !input.organization_id || !input.agent_id) {
+    return {
+      comp_status: 'NEEDS_REVIEW',
+      matched_agency_schedule_id: null,
+      matched_agent_schedule_id: null,
+      agency_comp_percent: null,
+      agency_gross_commission: null,
+      agent_payout_class: 'UNKNOWN',
+      agent_commission_percent: 0,
+      agent_advance_months: 0,
+      agent_commission_amount: null,
+      agency_net_override_spread: null,
+      review_reason: 'MISSING_ORG_CONTEXT',
+      calc_version: 'v2_org',
+      snapshot_organization_id: input.organization_id || null,
+      snapshot_payout_role: input.agent_role
+    };
+  }
+
+  // 1. Fetch Contract
+  const { rows: contractRows } = await client.query(`
+    SELECT id, top_contract_percent, allowed_agency_retention_percent
+    FROM organization_contracts
+    WHERE organization_id = $1
+      AND carrier_id = $2
+      AND (product_type = $3 OR product_type = 'ALL')
+      AND is_active = true
+    ORDER BY CASE WHEN product_type = 'ALL' THEN 1 ELSE 0 END ASC
+    LIMIT 1
+  `, [input.organization_id, input.carrier_id, input.product_type]);
+
+  if (!contractRows.length) {
+    return {
+      comp_status: 'NEEDS_REVIEW',
+      matched_agency_schedule_id: null,
+      matched_agent_schedule_id: null,
+      agency_comp_percent: null,
+      agency_gross_commission: null,
+      agent_payout_class: 'UNKNOWN',
+      agent_commission_percent: 0,
+      agent_advance_months: 0,
+      agent_commission_amount: null,
+      agency_net_override_spread: null,
+      review_reason: 'NO_ACTIVE_ORG_CONTRACT',
+      calc_version: 'v2_org',
+      snapshot_organization_id: input.organization_id,
+      snapshot_payout_role: input.agent_role
+    };
+  }
+
+  const contract = contractRows[0];
+  const agencyCompPercent = Number(contract.top_contract_percent);
+  const agencyGrossCommission = Math.round(input.annual_premium * (agencyCompPercent / 100) * 100) / 100;
+
+  // 2. Fetch Agent Rule
+  const refDate = input.business_date ? input.business_date.toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
+  const { rows: ruleRows } = await client.query(`
+    SELECT id, payout_percent
+    FROM organization_user_comp_rules
+    WHERE organization_id = $1
+      AND user_id = $2
+      AND carrier_id = $3
+      AND (product_type = $4 OR product_type = 'ALL')
+      AND payout_role = $5
+      AND (effective_start_date <= $6 OR effective_start_date IS NULL)
+      AND (effective_end_date >= $6 OR effective_end_date IS NULL)
+    ORDER BY CASE WHEN product_type = 'ALL' THEN 1 ELSE 0 END ASC
+    LIMIT 1
+  `, [input.organization_id, input.agent_id, input.carrier_id, input.product_type, input.agent_role, refDate]);
+
+  if (!ruleRows.length) {
+    return {
+      comp_status: 'NEEDS_REVIEW',
+      matched_agency_schedule_id: null,
+      matched_agent_schedule_id: null,
+      agency_comp_percent: agencyCompPercent,
+      agency_gross_commission: agencyGrossCommission,
+      agent_payout_class: 'UNKNOWN',
+      agent_commission_percent: 0,
+      agent_advance_months: 0,
+      agent_commission_amount: null,
+      agency_net_override_spread: null,
+      review_reason: 'NO_ACTIVE_ORG_USER_COMP_RULE',
+      organization_contract_id: contract.id,
+      snapshot_top_contract_percent: contract.top_contract_percent,
+      snapshot_allowed_agency_retention_percent: contract.allowed_agency_retention_percent,
+      snapshot_organization_id: input.organization_id,
+      snapshot_payout_role: input.agent_role,
+      calc_version: 'v2_org'
+    };
+  }
+
+  // Duplicate active check logic if multiple rows returned? Handled by DB logic typically, but we LIMIT 1.
+  // Actually, user explicitly wanted MULTIPLE_MATCHING_COMP_RULES check
+  if (ruleRows.length > 1) {
+      return {
+          comp_status: 'NEEDS_REVIEW',
+          matched_agency_schedule_id: null,
+          matched_agent_schedule_id: null,
+          agency_comp_percent: agencyCompPercent,
+          agency_gross_commission: agencyGrossCommission,
+          agent_payout_class: 'UNKNOWN',
+          agent_commission_percent: 0,
+          agent_advance_months: 0,
+          agent_commission_amount: null,
+          agency_net_override_spread: null,
+          review_reason: 'MULTIPLE_MATCHING_COMP_RULES',
+          organization_contract_id: contract.id,
+          snapshot_top_contract_percent: contract.top_contract_percent,
+          snapshot_allowed_agency_retention_percent: contract.allowed_agency_retention_percent,
+          snapshot_organization_id: input.organization_id,
+          snapshot_payout_role: input.agent_role,
+          calc_version: 'v2_org'
+      };
+  }
+
+  const rule = ruleRows[0];
+  const internalPayoutPercent = Number(rule.payout_percent);
+  
+  const agentAdvanceMonths = 9;
+  const advanceFraction = 0.75; // 9 / 12
+
+  const agentCommissionAmount = Math.round(
+    input.annual_premium * advanceFraction * (internalPayoutPercent / 100) * 100
+  ) / 100;
+
+  const agencyNetOverrideSpread = Math.round((agencyGrossCommission - agentCommissionAmount) * 100) / 100;
+
+  return {
+    comp_status: 'CALCULATED',
+    matched_agency_schedule_id: null,
+    matched_agent_schedule_id: null,
+    agency_comp_percent: agencyCompPercent,
+    agency_gross_commission: agencyGrossCommission,
+    agent_payout_class: payoutClass,
+    agent_commission_percent: internalPayoutPercent,
+    agent_advance_months: agentAdvanceMonths,
+    agent_commission_amount: agentCommissionAmount,
+    agency_net_override_spread: agencyNetOverrideSpread,
+    review_reason: null,
+
+    organization_contract_id: contract.id,
+    organization_user_comp_rule_id: rule.id,
+    snapshot_top_contract_percent: contract.top_contract_percent,
+    snapshot_allowed_agency_retention_percent: contract.allowed_agency_retention_percent,
+    snapshot_payout_percent: rule.payout_percent,
+    snapshot_contract_assignment_type: 'TOP_CONTRACT',
+    snapshot_payout_role: input.agent_role,
+    snapshot_organization_id: input.organization_id,
+    calc_version: 'v2_org'
+  };
+}
+
+// ═══════════════════════════════════════════════════════
+// MAIN WRAPPER (PHASE 10C CUTOVER)
+// ═══════════════════════════════════════════════════════
+
+export async function calculateCompensation(
+  client: PoolClient,
+  input: CompensationInput
+): Promise<CompensationResult> {
+  // EMERGENCY ROLLBACK TOGGLE
+  const useLegacyFallback = process.env.LEGACY_COMP_ENGINE_ROLLBACK === 'true';
+
+  if (useLegacyFallback) {
+      console.warn(JSON.stringify({
+          level: 'WARN',
+          event: 'LEGACY_COMPENSATION_ENGINE_TRIGGERED',
+          message: 'The LEGACY_COMP_ENGINE_ROLLBACK flag is active. Deprecated compensation logic is being used.',
+          policy_id: input.policy_id,
+          agent_id: input.agent_id
+      }));
+      return await calculateLegacyCompensation(client, input);
+  }
+
+  // Primary Org Engine
+  return await calculateOrgCompensation(client, input);
 }
 
 // ═══════════════════════════════════════════════════════

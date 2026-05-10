@@ -33,36 +33,43 @@ export async function dispatchNotification(
     if (client) {
         const { rows } = await client.query(`
             INSERT INTO system_notifications 
-            (user_id, category, signal, title, message, link_target, idempotency_key, type, read, is_read)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $2, false, false)
-            ON CONFLICT (user_id, idempotency_key) DO NOTHING
+            (user_id, category, signal, title, message, link_target, idempotency_key, type, is_read)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $2, false)
+            ON CONFLICT (user_id, idempotency_key) WHERE idempotency_key IS NOT NULL DO NOTHING
             RETURNING id
         `, [user_id, category, signal, title, message, safeTarget, safeKey]);
         insertedId = rows[0]?.id || null;
     } else {
         const { rows } = await pool.query(`
             INSERT INTO system_notifications 
-            (user_id, category, signal, title, message, link_target, idempotency_key, type, read, is_read)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $2, false, false)
-            ON CONFLICT (user_id, idempotency_key) DO NOTHING
+            (user_id, category, signal, title, message, link_target, idempotency_key, type, is_read)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $2, false)
+            ON CONFLICT (user_id, idempotency_key) WHERE idempotency_key IS NOT NULL DO NOTHING
             RETURNING id
         `, [user_id, category, signal, title, message, safeTarget, safeKey]);
         insertedId = rows[0]?.id || null;
     }
 
     // ═══════════════════════════════════════════════════════
-    // PHASE 4 STEP 6: EXTERNAL DELIVERY LAYER
-    // Extrapolate independent tracking only on successfully created rows (avoiding duplication)
+    // PHASE 21: OUTBOX MODEL FOR DELIVERY
     // ═══════════════════════════════════════════════════════
     if (insertedId && (category === 'OPERATIONAL' || category === 'MANAGEMENT')) {
-        await processExternalDeliverySafe(client, insertedId, user_id, title, message);
+        const { JobQueueService } = await import('./job-queue.service');
+        await JobQueueService.enqueueUniqueJob(
+            'SEND_NOTIFICATION',
+            { notificationId: insertedId, userId: user_id, title, message },
+            `SEND_NOTIF_${insertedId}`,
+            { priority: 10, max_attempts: 3 },
+            client || undefined
+        );
     }
 }
 
 /**
  * Executes isolation natively determining whether target user qualifies explicitly.
+ * This is now the handler logic for SEND_NOTIFICATION jobs.
  */
-async function processExternalDeliverySafe(client: PoolClient | null, notificationId: string, userId: string, title: string, message: string) {
+export async function processExternalDeliverySafe(client: PoolClient | null, notificationId: string, userId: string, title: string, message: string) {
     // 1. Fetch User Identity isolating RBAC limits correctly natively
     let userRow = null;
     if (client) {

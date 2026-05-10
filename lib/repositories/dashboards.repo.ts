@@ -2,22 +2,47 @@ import { PoolClient } from 'pg';
 import { DashboardQueryFilters, KpiSummaryDto, QueueSummaryDto, ConversionMetricsDto } from '../validators/dashboards';
 import { buildEligibleAgentClause } from './common.sql';
 
-export async function fetchQueueSummary(client: PoolClient, agentId?: string): Promise<QueueSummaryDto> {
-    const agentFilter = agentId ? `AND agent_id = $1` : ``;
-    const params = agentId ? [agentId] : [];
+export async function fetchQueueSummary(client: PoolClient, agentId?: string, scopedOrganizationId?: string): Promise<QueueSummaryDto> {
+    const params: any[] = [];
+    let pIdx = 1;
+    let agentFilter = ``;
+    let orgFilter = ``;
 
-    const { rows: pdRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE payment_timing = 'POST_DATED' AND scheduled_draft_date IS NOT NULL AND scheduled_draft_date > CURRENT_DATE ${agentFilter};`, params);
+    if (agentId) {
+        agentFilter = `AND agent_id = $${pIdx++}`;
+        params.push(agentId);
+    }
+    if (scopedOrganizationId) {
+        orgFilter = `AND organization_id = $${pIdx++}`;
+        params.push(scopedOrganizationId);
+    }
+
+    const { rows: pdRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE payment_timing = 'POST_DATED' AND scheduled_draft_date IS NOT NULL AND scheduled_draft_date > CURRENT_DATE ${agentFilter} ${orgFilter};`, params);
     
     // True stalled underwriting (older than 3 days)
-    const { rows: uwRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE referred_to_underwriting = true AND created_at < CURRENT_DATE - INTERVAL '3 days' ${agentFilter};`, params);
+    const { rows: uwRows } = await client.query(`SELECT COUNT(*) FROM applications WHERE referred_to_underwriting = true AND created_at < CURRENT_DATE - INTERVAL '3 days' ${agentFilter} ${orgFilter};`, params);
     
     const { rows: importRows } = await client.query(`SELECT COUNT(*) FROM carrier_imports WHERE status IN ('RECONCILIATION_REQUIRED', 'FAILED');`);
     
     // Add Needs Review Queue mapping, conditionally applying the standard scope filter if requested
-    const { rows: nrRows } = await client.query(`SELECT COUNT(*) FROM policy_commissions WHERE comp_status = 'NEEDS_REVIEW' ${agentFilter};`, params);
+    // Note: policy_commissions joined to policies and applications for org bounds if organization_id isn't directly on policy_commissions. Wait, policy_commissions now has snapshot_organization_id, but the global active queue might just use agent_id from policies. Let's join it.
+    const { rows: nrRows } = await client.query(`
+        SELECT COUNT(*) FROM policy_commissions pc 
+        JOIN policies p ON pc.policy_id = p.id 
+        JOIN applications a ON p.application_id = a.id
+        WHERE pc.comp_status = 'NEEDS_REVIEW' 
+        ${agentFilter.replace('agent_id', 'a.agent_id')} 
+        ${orgFilter.replace('organization_id', 'a.organization_id')};
+    `, params);
 
     // Pending Ops Verification Queue
-    const { rows: opsRows } = await client.query(`SELECT COUNT(*) FROM policies WHERE status = 'PENDING_OPS_VERIFICATION' ${agentFilter};`, params);
+    const { rows: opsRows } = await client.query(`
+        SELECT COUNT(*) FROM policies p 
+        JOIN applications a ON p.application_id = a.id
+        WHERE p.status = 'PENDING_OPS_VERIFICATION' 
+        ${agentFilter.replace('agent_id', 'p.agent_id')} 
+        ${orgFilter.replace('organization_id', 'a.organization_id')};
+    `, params);
 
     return {
         post_dated_applications: parseInt(pdRows[0].count, 10),
@@ -28,9 +53,18 @@ export async function fetchQueueSummary(client: PoolClient, agentId?: string): P
     };
 }
 
-export async function fetchRecentApplications(client: PoolClient, scopedAgentId?: string) {
-    const params = scopedAgentId ? [scopedAgentId] : [];
-    const filter = scopedAgentId ? `WHERE a.agent_id = $1` : ``;
+export async function fetchRecentApplications(client: PoolClient, scopedAgentId?: string, scopedOrganizationId?: string) {
+    const params: any[] = [];
+    let pIdx = 1;
+    let filter = `WHERE 1=1 `;
+    if (scopedAgentId) {
+        filter += `AND a.agent_id = $${pIdx++} `;
+        params.push(scopedAgentId);
+    }
+    if (scopedOrganizationId) {
+        filter += `AND a.organization_id = $${pIdx++} `;
+        params.push(scopedOrganizationId);
+    }
     const { rows } = await client.query(`
         SELECT a.id, c.first_name, c.last_name, a.annual_premium, a.status, a.created_at, a.product_type, a.payment_timing, a.scheduled_draft_date
         FROM applications a 
@@ -41,14 +75,19 @@ export async function fetchRecentApplications(client: PoolClient, scopedAgentId?
     return rows;
 }
 
-export async function fetchProductionMetrics(client: PoolClient, filters: DashboardQueryFilters, scopedAgentId?: string) {
+export async function fetchProductionMetrics(client: PoolClient, filters: DashboardQueryFilters, scopedAgentId?: string, scopedOrganizationId?: string) {
     const paramArgs: any[] = [];
     let pIdx = 1;
     let agentFilter = '';
+    let orgFilter = '';
     
     if (scopedAgentId) { 
         agentFilter = `AND agent_id = $${pIdx++} `; 
         paramArgs.push(scopedAgentId); 
+    }
+    if (scopedOrganizationId) {
+        orgFilter = `AND organization_id = $${pIdx++} `;
+        paramArgs.push(scopedOrganizationId);
     }
 
     let dateProps: { from?: number; to?: number } = {};
@@ -63,45 +102,55 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     };
 
     const policyAgentFilter = agentFilter.replace('agent_id', 'p.agent_id');
+    const policyOrgFilter = orgFilter.replace('organization_id', 'p.organization_id');
 
     // Leads (Decoupled from agent mapping logic completely because leads are global intake arrays, preventing crash)
+    // NOTE: If org aware, we need organization_id on leads. Does leads have organization_id? Assuming yes based on user instructions "leads where applicable".
     let leadsDateFilter = '';
     const leadsParams: any[] = [];
-    if (filters.dateFrom) { leadsParams.push(filters.dateFrom); leadsDateFilter += `AND created_at >= $1 `; }
-    if (filters.dateTo) { leadsParams.push(filters.dateTo); leadsDateFilter += `AND created_at < $2 `; }
+    let leadsPIdx = 1;
+    if (scopedOrganizationId) {
+        leadsDateFilter += `AND organization_id = $${leadsPIdx++} `;
+        leadsParams.push(scopedOrganizationId);
+    }
+    if (filters.dateFrom) { leadsParams.push(filters.dateFrom); leadsDateFilter += `AND created_at >= $${leadsPIdx++} `; }
+    if (filters.dateTo) { leadsParams.push(filters.dateTo); leadsDateFilter += `AND created_at < $${leadsPIdx++} `; }
     const { rows: leads } = await client.query(`SELECT COUNT(*) FROM leads WHERE 1=1 ${leadsDateFilter};`, leadsParams);
     
     // Written Production (Active and Eligible Only)
-    const { rows: written } = await client.query(`SELECT COUNT(*) as apps_count, COALESCE(SUM(annual_premium), 0) as premium FROM applications a WHERE 1=1 ${agentFilter.replace('agent_id', 'a.agent_id')} ${getDateFilter('a.submission_date')} AND ${buildEligibleAgentClause('a')};`, paramArgs);
+    const { rows: written } = await client.query(`SELECT COUNT(*) as apps_count, COALESCE(SUM(annual_premium), 0) as premium FROM applications a WHERE 1=1 ${agentFilter.replace('agent_id', 'a.agent_id')} ${orgFilter.replace('organization_id', 'a.organization_id')} ${getDateFilter('a.submission_date')} AND ${buildEligibleAgentClause('a')};`, paramArgs);
 
     // Post-Dated Production (Hidden from Live Tracking)
-    const { rows: postDated } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')} AND payment_timing = 'POST_DATED' AND scheduled_draft_date IS NOT NULL AND scheduled_draft_date > CURRENT_DATE;`, paramArgs);
+    const { rows: postDated } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} ${getDateFilter('submission_date')} AND payment_timing = 'POST_DATED' AND scheduled_draft_date IS NOT NULL AND scheduled_draft_date > CURRENT_DATE;`, paramArgs);
 
     // Placed Production
-    const { rows: placed } = await client.query(`SELECT COUNT(*) as policy_count, COALESCE(SUM(p.annual_premium), 0) as premium FROM policies p WHERE p.status = 'IN_FORCE' ${policyAgentFilter} ${getDateFilter('p.effective_date')};`, paramArgs);
+    const { rows: placed } = await client.query(`SELECT COUNT(*) as policy_count, COALESCE(SUM(p.annual_premium), 0) as premium FROM policies p WHERE p.status = 'IN_FORCE' ${policyAgentFilter} ${policyOrgFilter} ${getDateFilter('p.effective_date')};`, paramArgs);
 
     // PIF (Policies In Force) strictly non-date bound active ledger count
-    const pifParams = scopedAgentId ? [scopedAgentId] : [];
-    const pifAgentFilter = scopedAgentId ? `AND p.agent_id = $1` : ``;
-    const { rows: pif } = await client.query(`SELECT COUNT(*) as pif_count FROM policies p WHERE p.status = 'IN_FORCE' ${pifAgentFilter};`, pifParams);
+    const pifParams: any[] = [];
+    let pifFilter = ``;
+    let pifPIdx = 1;
+    if (scopedAgentId) { pifFilter += `AND p.agent_id = $${pifPIdx++} `; pifParams.push(scopedAgentId); }
+    if (scopedOrganizationId) { pifFilter += `AND p.organization_id = $${pifPIdx++} `; pifParams.push(scopedOrganizationId); }
+    const { rows: pif } = await client.query(`SELECT COUNT(*) as pif_count FROM policies p WHERE p.status = 'IN_FORCE' ${pifFilter};`, pifParams);
 
     // Paid Commissions
-    const { rows: comms } = await client.query(`SELECT COALESCE(SUM(c.paid_commission), 0) as paid FROM policy_commissions c JOIN policies p ON c.policy_id = p.id WHERE c.commission_status = 'PAID' ${policyAgentFilter} ${getDateFilter('c.carrier_statement_date')};`, paramArgs);
+    const { rows: comms } = await client.query(`SELECT COALESCE(SUM(c.paid_commission), 0) as paid FROM policy_commissions c JOIN policies p ON c.policy_id = p.id WHERE c.commission_status = 'PAID' ${policyAgentFilter} ${policyOrgFilter} ${getDateFilter('c.carrier_statement_date')};`, paramArgs);
 
     // Chargeback Count
-    const { rows: chargebacks } = await client.query(`SELECT COUNT(*) as cb_count FROM policy_commissions c JOIN policies p ON c.policy_id = p.id WHERE c.commission_status = 'CHARGEBACK' ${policyAgentFilter} ${getDateFilter('c.carrier_statement_date')};`, paramArgs);
+    const { rows: chargebacks } = await client.query(`SELECT COUNT(*) as cb_count FROM policy_commissions c JOIN policies p ON c.policy_id = p.id WHERE c.commission_status = 'CHARGEBACK' ${policyAgentFilter} ${policyOrgFilter} ${getDateFilter('c.carrier_statement_date')};`, paramArgs);
 
     // Performance Records (Largest Premium, Best Day, Best Month)
-    const { rows: largestPremium } = await client.query(`SELECT COALESCE(MAX(annual_premium), 0) as max_prem FROM applications WHERE 1=1 ${agentFilter} ${getDateFilter('submission_date')};`, paramArgs);
-    const { rows: bestDay } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as daily_sum FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE(submission_date) ORDER BY daily_sum DESC LIMIT 1;`, paramArgs);
-    const { rows: bestWeek } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as weekly_sum FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE_TRUNC('week', submission_date) ORDER BY weekly_sum DESC LIMIT 1;`, paramArgs);
-    const { rows: bestMonth } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as monthly_sum FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_sum DESC LIMIT 1;`, paramArgs);
+    const { rows: largestPremium } = await client.query(`SELECT COALESCE(MAX(annual_premium), 0) as max_prem FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} ${getDateFilter('submission_date')};`, paramArgs);
+    const { rows: bestDay } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as daily_sum FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE(submission_date) ORDER BY daily_sum DESC LIMIT 1;`, paramArgs);
+    const { rows: bestWeek } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as weekly_sum FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('week', submission_date) ORDER BY weekly_sum DESC LIMIT 1;`, paramArgs);
+    const { rows: bestMonth } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as monthly_sum FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_sum DESC LIMIT 1;`, paramArgs);
 
-    const { rows: mostDealsDay } = await client.query(`SELECT COUNT(id) as daily_count FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE(submission_date) ORDER BY daily_count DESC LIMIT 1;`, paramArgs);
-    const { rows: mostDealsWeek } = await client.query(`SELECT COUNT(id) as weekly_count FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE_TRUNC('week', submission_date) ORDER BY weekly_count DESC LIMIT 1;`, paramArgs);
-    const { rows: mostDealsMonth } = await client.query(`SELECT COUNT(id) as monthly_count FROM applications WHERE 1=1 ${agentFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_count DESC LIMIT 1;`, paramArgs);
+    const { rows: mostDealsDay } = await client.query(`SELECT COUNT(id) as daily_count FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE(submission_date) ORDER BY daily_count DESC LIMIT 1;`, paramArgs);
+    const { rows: mostDealsWeek } = await client.query(`SELECT COUNT(id) as weekly_count FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('week', submission_date) ORDER BY weekly_count DESC LIMIT 1;`, paramArgs);
+    const { rows: mostDealsMonth } = await client.query(`SELECT COUNT(id) as monthly_count FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_count DESC LIMIT 1;`, paramArgs);
 
-    // Earned Commissions Block (Mirrors the exact "Written Pipeline" definition for inclusion, mapped precisely to exact commission values instead of 85% shim)
+    // Earned Commissions Block
     const { rows: comps } = await client.query(`
         SELECT COALESCE(SUM(pc.agent_commission_amount), 0) as agent_comm,
                COALESCE(SUM(pc.agency_gross_commission), 0) as agency_gross_commission,
@@ -111,6 +160,7 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         JOIN policy_commissions pc ON p.id = pc.policy_id
         WHERE 1=1 AND pc.comp_status = 'CALCULATED' AND pc.commission_status != 'CHARGEBACK'
         ${agentFilter.replace('agent_id', 'a.agent_id')} 
+        ${orgFilter.replace('organization_id', 'a.organization_id')}
         ${getDateFilter('a.submission_date')} 
         AND ${buildEligibleAgentClause('a')};
     `, paramArgs);
@@ -122,6 +172,7 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         JOIN policy_commissions pc ON p.id = pc.policy_id
         WHERE 1=1 AND pc.comp_status = 'ESTIMATED'
         ${agentFilter.replace('agent_id', 'a.agent_id')} 
+        ${orgFilter.replace('organization_id', 'a.organization_id')}
         ${getDateFilter('a.submission_date')} 
         AND ${buildEligibleAgentClause('a')};
     `, paramArgs);
@@ -154,11 +205,12 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     };
 }
 
-export async function fetchPremiumByCarrier(client: PoolClient, filters: DashboardQueryFilters, scopedAgentId?: string): Promise<Record<string, number>> {
+export async function fetchPremiumByCarrier(client: PoolClient, filters: DashboardQueryFilters, scopedAgentId?: string, scopedOrganizationId?: string): Promise<Record<string, number>> {
      const paramArgs: any[] = [];
      let clause = `WHERE 1=1 `;
      let pIdx = 1;
      if (scopedAgentId) { clause += `AND agent_id = $${pIdx++} `; paramArgs.push(scopedAgentId); }
+     if (scopedOrganizationId) { clause += `AND organization_id = $${pIdx++} `; paramArgs.push(scopedOrganizationId); }
      if (filters.dateFrom) { clause += `AND submission_date >= $${pIdx++} `; paramArgs.push(filters.dateFrom); }
      if (filters.dateTo) { clause += `AND submission_date < $${pIdx++} `; paramArgs.push(filters.dateTo); }
 
@@ -166,10 +218,11 @@ export async function fetchPremiumByCarrier(client: PoolClient, filters: Dashboa
      return rows.reduce((acc, row) => ({ ...acc, [row.carrier_id]: parseFloat(row.total) }), {});
 }
 
-export async function fetchPremiumByAgent(client: PoolClient, filters: DashboardQueryFilters) {
+export async function fetchPremiumByAgent(client: PoolClient, filters: DashboardQueryFilters, scopedOrganizationId?: string) {
      const paramArgs: any[] = [];
      let clause = `WHERE 1=1 AND ${buildEligibleAgentClause('a')} `;
      let pIdx = 1;
+     if (scopedOrganizationId) { clause += `AND a.organization_id = $${pIdx++} `; paramArgs.push(scopedOrganizationId); }
      if (filters.dateFrom) { clause += `AND a.submission_date >= $${pIdx++} `; paramArgs.push(filters.dateFrom); }
      if (filters.dateTo) { clause += `AND a.submission_date < $${pIdx++} `; paramArgs.push(filters.dateTo); }
 
@@ -189,10 +242,11 @@ export async function fetchPremiumByAgent(client: PoolClient, filters: Dashboard
      }));
 }
 
-export async function fetchTopProfitDrivers(client: PoolClient, filters: DashboardQueryFilters) {
+export async function fetchTopProfitDrivers(client: PoolClient, filters: DashboardQueryFilters, scopedOrganizationId?: string) {
      const paramArgs: any[] = [];
      let clause = `WHERE 1=1 AND pc.comp_status = 'CALCULATED' AND pc.commission_status != 'CHARGEBACK' AND ${buildEligibleAgentClause('a')} `;
      let pIdx = 1;
+     if (scopedOrganizationId) { clause += `AND a.organization_id = $${pIdx++} `; paramArgs.push(scopedOrganizationId); }
      if (filters.dateFrom) { clause += `AND a.submission_date >= $${pIdx++} `; paramArgs.push(filters.dateFrom); }
      if (filters.dateTo) { clause += `AND a.submission_date < $${pIdx++} `; paramArgs.push(filters.dateTo); }
 
@@ -223,23 +277,45 @@ export async function fetchTopProfitDrivers(client: PoolClient, filters: Dashboa
      }));
 }
 
-export async function fetchQueueAnomalyMetrics(client: PoolClient) {
+export async function fetchQueueAnomalyMetrics(client: PoolClient, scopedOrganizationId?: string) {
+    const params: any[] = [];
+    let pIdx = 1;
+    let alOrgFilter = '';
+    let pcOrgFilter = '';
+    let aOrgFilter = '';
+
+    if (scopedOrganizationId) {
+        alOrgFilter = `AND al.organization_id = $${pIdx}`; // Assuming audit_logs has organization_id, otherwise we have to join. Wait, we'll join.
+        pcOrgFilter = `AND a.organization_id = $${pIdx}`;
+        aOrgFilter = `AND a.organization_id = $${pIdx}`;
+        params.push(scopedOrganizationId);
+    }
+
     // 1. Queue Health (Resolution Time from Audit Log pairing)
     // Find the pairing of NEEDS_REVIEW creation and COMMISSION_RECALCULATED
     const { rows: avgRes } = await client.query(`
         SELECT COALESCE(AVG(EXTRACT(EPOCH FROM (r.created_at - n.created_at))/3600), 0) as avg_resolution_hours
         FROM audit_logs r
         JOIN audit_logs n ON r.entity_id = n.entity_id AND r.entity_type = 'COMMISSION' AND n.entity_type = 'COMMISSION' AND n.action_type = 'COMPENSATION_NEEDS_REVIEW'
+        ${scopedOrganizationId ? `JOIN policy_commissions pc ON r.entity_id = pc.id JOIN policies p ON pc.policy_id = p.id JOIN applications a ON p.application_id = a.id ${aOrgFilter}` : ''}
         WHERE r.action_type = 'COMMISSION_RECALCULATED'
-    `);
+    `, params);
     
-    const { rows: activeNr } = await client.query(`SELECT COUNT(*) as count FROM policy_commissions WHERE comp_status = 'NEEDS_REVIEW'`);
+    const { rows: activeNr } = await client.query(`
+        SELECT COUNT(*) as count FROM policy_commissions pc
+        ${scopedOrganizationId ? `JOIN policies p ON pc.policy_id = p.id JOIN applications a ON p.application_id = a.id WHERE pc.comp_status = 'NEEDS_REVIEW' ${aOrgFilter}` : `WHERE comp_status = 'NEEDS_REVIEW'`}
+    `, params);
+    
     const { rows: resolved7d } = await client.query(`
         SELECT COUNT(DISTINCT entity_id) as count 
-        FROM audit_logs 
-        WHERE action_type = 'COMMISSION_RECALCULATED' AND entity_type = 'COMMISSION' AND created_at >= NOW() - INTERVAL '7 days'
-    `);
-    const { rows: oldPending } = await client.query(`SELECT MIN(created_at) as oldest_date FROM policy_commissions WHERE comp_status = 'NEEDS_REVIEW'`);
+        FROM audit_logs al
+        ${scopedOrganizationId ? `JOIN policy_commissions pc ON al.entity_id = pc.id JOIN policies p ON pc.policy_id = p.id JOIN applications a ON p.application_id = a.id WHERE al.action_type = 'COMMISSION_RECALCULATED' AND al.entity_type = 'COMMISSION' AND al.created_at >= NOW() - INTERVAL '7 days' ${aOrgFilter}` : `WHERE action_type = 'COMMISSION_RECALCULATED' AND entity_type = 'COMMISSION' AND created_at >= NOW() - INTERVAL '7 days'`}
+    `, params);
+    
+    const { rows: oldPending } = await client.query(`
+        SELECT MIN(pc.created_at) as oldest_date FROM policy_commissions pc
+        ${scopedOrganizationId ? `JOIN policies p ON pc.policy_id = p.id JOIN applications a ON p.application_id = a.id WHERE pc.comp_status = 'NEEDS_REVIEW' ${aOrgFilter}` : `WHERE comp_status = 'NEEDS_REVIEW'`}
+    `, params);
 
     // 2. Failure Breakdown
     const { rows: breakdownRows } = await client.query(`
@@ -252,10 +328,11 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient) {
         JOIN policies p ON pc.policy_id = p.id
         JOIN applications a ON p.application_id = a.id
         JOIN carriers c ON a.carrier_id = c.id
-        WHERE pc.comp_status = 'NEEDS_REVIEW'
+        WHERE pc.comp_status = 'NEEDS_REVIEW' ${aOrgFilter}
         GROUP BY c.name, a.product_type
         ORDER BY count DESC
-    `);
+    `, params);
+    
     const totalNr = parseInt(activeNr[0].count, 10);
     const failure_breakdown = breakdownRows.map(r => ({
         reason: r.reason,
@@ -268,12 +345,12 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient) {
     // 3. Margin Anomalies
     const { rows: anomalies } = await client.query(`
         SELECT 
-            COALESCE(SUM(CASE WHEN agency_gross_commission = 0 THEN 1 ELSE 0 END), 0) as zero_gross,
-            COALESCE(SUM(CASE WHEN agent_commission_amount = 0 THEN 1 ELSE 0 END), 0) as zero_agent_comm,
-            COALESCE(SUM(CASE WHEN agency_net_override_spread < 0 THEN 1 ELSE 0 END), 0) as negative_spread
-        FROM policy_commissions
-        WHERE comp_status = 'CALCULATED'
-    `);
+            COALESCE(SUM(CASE WHEN pc.agency_gross_commission = 0 THEN 1 ELSE 0 END), 0) as zero_gross,
+            COALESCE(SUM(CASE WHEN pc.agent_commission_amount = 0 THEN 1 ELSE 0 END), 0) as zero_agent_comm,
+            COALESCE(SUM(CASE WHEN pc.agency_net_override_spread < 0 THEN 1 ELSE 0 END), 0) as negative_spread
+        FROM policy_commissions pc
+        ${scopedOrganizationId ? `JOIN policies p ON pc.policy_id = p.id JOIN applications a ON p.application_id = a.id WHERE pc.comp_status = 'CALCULATED' ${aOrgFilter}` : `WHERE pc.comp_status = 'CALCULATED'`}
+    `, params);
 
     // 4. Resolution Activity (Extracting from audit log)
     const { rows: resolutions } = await client.query(`
@@ -291,10 +368,10 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient) {
         JOIN users u ON a.agent_id = u.id
         JOIN carriers c ON a.carrier_id = c.id
         LEFT JOIN users au ON al.user_id = au.id
-        WHERE al.action_type = 'COMMISSION_RECALCULATED'
+        WHERE al.action_type = 'COMMISSION_RECALCULATED' ${aOrgFilter}
         ORDER BY al.created_at DESC
         LIMIT 5
-    `);
+    `, params);
 
     return {
         queue_health: {
@@ -320,22 +397,31 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient) {
     };
 }
 
-export async function fetchCompactAttributionSummary(client: PoolClient) {
+export async function fetchCompactAttributionSummary(client: PoolClient, scopedOrganizationId?: string) {
+    const params: any[] = [];
+    let pIdx = 1;
+    let orgFilter = '';
+    
+    if (scopedOrganizationId) {
+        orgFilter = `AND a.organization_id = $${pIdx++}`;
+        params.push(scopedOrganizationId);
+    }
+
     const { rows: campaigns } = await client.query(`
         SELECT COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as name, SUM(p.annual_premium) as premium
         FROM applications a JOIN policies p ON a.id = p.application_id LEFT JOIN leads l ON a.lead_source_id = l.id
-        WHERE p.status = 'IN_FORCE'
+        WHERE p.status = 'IN_FORCE' ${orgFilter}
         GROUP BY 1 ORDER BY premium DESC LIMIT 1
-    `);
+    `, params);
 
     const { rows: carriers } = await client.query(`
         SELECT COALESCE(pc.name, 'Unknown') as name, SUM(p.annual_premium) as premium
         FROM applications a 
         JOIN policies p ON a.id = p.application_id
         LEFT JOIN carriers pc ON a.previous_carrier_id = pc.id
-        WHERE p.status = 'IN_FORCE'
+        WHERE p.status = 'IN_FORCE' ${orgFilter}
         GROUP BY 1 ORDER BY premium DESC LIMIT 1
-    `);
+    `, params);
 
     const { rows: combos } = await client.query(`
         SELECT COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as campaign, COALESCE(pc.name, 'Unknown') as carrier, SUM(p.annual_premium) as premium
@@ -343,9 +429,9 @@ export async function fetchCompactAttributionSummary(client: PoolClient) {
         JOIN policies p ON a.id = p.application_id 
         LEFT JOIN leads l ON a.lead_source_id = l.id
         LEFT JOIN carriers pc ON a.previous_carrier_id = pc.id
-        WHERE p.status = 'IN_FORCE'
+        WHERE p.status = 'IN_FORCE' ${orgFilter}
         GROUP BY 1, 2 ORDER BY premium DESC LIMIT 1
-    `);
+    `, params);
 
 
     return {

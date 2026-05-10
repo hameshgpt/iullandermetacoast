@@ -6,7 +6,8 @@ export const LEADERBOARD_MODES = ['written', 'placed', 'paidCommission', 'commis
 export const leaderboardQuerySchema = dateRangeQuerySchema.extend({
   mode: z.enum(LEADERBOARD_MODES).default('written'),
   period: z.enum(['today', 'week', 'month', 'year', 'custom']).default('month'),
-  limit: z.coerce.number().min(1).max(100).optional().default(100)
+  limit: z.coerce.number().min(1).max(100).optional().default(100),
+  organizationId: z.string().uuid().optional()
 });
 
 export type LeaderboardQueryFilters = z.infer<typeof leaderboardQuerySchema>;

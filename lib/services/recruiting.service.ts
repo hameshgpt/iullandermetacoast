@@ -5,6 +5,8 @@ import { pool as db } from '../db/pool';
 import { writeAuditLog } from '../audit/write-audit-log';
 import bcrypt from 'bcryptjs';
 import { emitSystemEvent } from './event.service';
+import { emitNotification } from './notification.service';
+import { sendOnboardingEmail } from './email.service';
 import { RecruitingGuard } from './rules.engine';
 
 export async function ingestPublicApplication(dto: PublicRecruitingApplicationDTO) {
@@ -114,15 +116,41 @@ export async function convertCandidateToAgent(user: AppUser, id: string, dto: Co
         
         // Insert User
         const { rows: userRows } = await client.query(`
-            INSERT INTO users (role, first_name, last_name, email, npn_number, manager_id, password_hash)
+            INSERT INTO users (role, first_name, last_name, email, npn_number, password_hash, organization_id)
             VALUES ($1, $2, $3, $4, $5, $6, $7)
             RETURNING id
         `, [
-            dto.role, candidate.first_name, candidate.last_name, candidate.email, candidate.npn_number || null, dto.manager_id || null, defaultHash
+            dto.role, candidate.first_name, candidate.last_name, candidate.email, candidate.npn_number || null, defaultHash, dto.organization_id
         ]);
         
         const newUserId = userRows[0].id;
         
+        // Insert Organization Membership
+        await client.query(`
+            INSERT INTO organization_memberships (user_id, organization_id, membership_role, reports_to_user_id, is_primary)
+            VALUES ($1, $2, $3, $4, true)
+        `, [newUserId, dto.organization_id, dto.membership_role, dto.reports_to_user_id || null]);
+        
+        await emitNotification({
+            user_id: newUserId,
+            type: 'ONBOARDING',
+            category: 'MOTIVATIONAL',
+            signal: 'ACCOUNT_CREATED',
+            title: 'Welcome to Meta Coast Financial!',
+            message: 'Your account has been successfully provisioned. We are excited to have you on the team.',
+            link_target: '/dashboard'
+        }, client);
+
+        // Send Email transactionally durable
+        const { JobQueueService } = await import('./job-queue.service');
+        await JobQueueService.enqueueUniqueJob('SEND_EMAIL', {
+            type: 'ONBOARDING',
+            to: candidate.email,
+            subject: 'Welcome to Meta Coast Financial',
+            text: `Your account has been provisioned. Your temporary password is: ${dto.initial_password}\nPlease login and change it immediately.`,
+            html: `<p>Your account has been provisioned.</p><p>Your temporary password is: <strong>${dto.initial_password}</strong></p><p>Please login and change it immediately.</p>`
+        }, `ONBOARDING_EMAIL_${newUserId}`, {}, client);
+
         // Update Candidate Status & converted_user_id
         await client.query(`
             UPDATE recruiting_candidates

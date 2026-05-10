@@ -10,6 +10,8 @@ import { LeaderboardResponseDto } from '@/lib/validators/leaderboards';
 import { LoadingPulse } from '@/components/ui/loading-pulse';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
+import { exportToCsv } from '@/lib/utils/export';
+import { Download } from 'lucide-react';
 
 export default function InstitutionalLeaderboardPage() {
     const { data: user, isLoading: isUserLoading } = useUser();
@@ -45,6 +47,17 @@ export default function InstitutionalLeaderboardPage() {
     }
 
     const rankings: any[] = response?.data?.rankings || [];
+
+    const handleExport = () => {
+        if (!rankings.length) return;
+        const cols = rankings.map(r => ({
+            Rank: r.rank,
+            Agent: r.agent_name,
+            Deals: r.deal_count,
+            [mode === 'commission' ? 'Total Commission' : 'Net Override']: mode === 'commission' ? r.total_commission : r.total_override
+        }));
+        exportToCsv(`Leaderboard_${mode}_${period}.csv`, cols);
+    };
 
     return (
         <div className="py-6 max-w-5xl mx-auto space-y-6 fade-in" data-testid="institutional-leaderboard-page">
@@ -84,6 +97,15 @@ export default function InstitutionalLeaderboardPage() {
                         <option value="month">Month-to-Date</option>
                         <option value="year">Year-to-Date</option>
                     </select>
+
+                    <button
+                        onClick={handleExport}
+                        disabled={!rankings.length}
+                        className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-600 bg-white border border-slate-200 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-md disabled:opacity-50"
+                    >
+                        <Download className="w-3.5 h-3.5" />
+                        Export
+                    </button>
                 </div>
 
                 <div className="overflow-x-auto">

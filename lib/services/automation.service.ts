@@ -151,3 +151,238 @@ export async function handleSystemEvent(dto: any) {
     // V1 Automated workflows bypass generic eventing strictly utilizing JIT functions above.
     return;
 }
+
+// ═══════════════════════════════════════════════════════
+// PHASE 20 DYNAMIC AUTOMATION ENGINE
+// ═══════════════════════════════════════════════════════
+
+export interface DynamicTriggerPayload {
+    trigger_type: string;
+    entity_type: string;
+    entity_id: string;
+    organization_id: string;
+    actor_id: string;
+    current_state: any;
+    previous_state?: any;
+}
+
+/**
+ * Triggers the dynamic automation engine natively.
+ * Executed AFTER the main business transaction commits to ensure fault tolerance.
+ * Fails safely without bubbling up to the caller.
+ */
+export async function evaluateAndExecuteTrigger(payload: DynamicTriggerPayload, injectedClient?: PoolClient) {
+    const client = injectedClient || pool;
+    try {
+        // 1. Fetch active rules for this trigger and org
+        const { rows: rules } = await client.query(`
+            SELECT * FROM automation_rules
+            WHERE trigger_type = $1
+              AND is_active = true
+              AND (organization_id = $2 OR organization_id IS NULL)
+            ORDER BY priority ASC
+        `, [payload.trigger_type, payload.organization_id]);
+
+        if (rules.length === 0) return;
+
+        for (const rule of rules) {
+            try {
+                const isMatch = evaluateConditions(rule.conditions, payload.current_state, payload.previous_state);
+                if (isMatch) {
+                    // Smart Dedupe Key Construction
+                    let dedupeKey = `RULE_${rule.id}_${payload.entity_type}_${payload.entity_id}`;
+                    if (payload.trigger_type.includes('STATUS_CHANGED')) {
+                        dedupeKey += `_STATUS_${payload.current_state.status}`;
+                    } else if (payload.trigger_type === 'TASK_OVERDUE') {
+                        dedupeKey += `_DATE_${new Date().toISOString().split('T')[0]}`;
+                    }
+                    
+                    // Explicitly check dedupe to write SKIPPED cleanly if required
+                    const { rows: existing } = await client.query(`SELECT id FROM automation_runs WHERE dedupe_key = $1`, [dedupeKey]);
+                    if (existing.length > 0) {
+                        await client.query(`
+                            INSERT INTO automation_runs (automation_rule_id, organization_id, entity_type, entity_id, status, error_message, started_at, finished_at)
+                            VALUES ($1, $2, $3, $4, 'SKIPPED', 'Deduped natively', NOW(), NOW())
+                        `, [rule.id, payload.organization_id, payload.entity_type, payload.entity_id]);
+                        continue;
+                    }
+
+                    // Write STARTED for every valid execution attempt before actions execute
+                    const { rows: runRows } = await client.query(`
+                        INSERT INTO automation_runs (automation_rule_id, organization_id, entity_type, entity_id, status, dedupe_key, started_at)
+                        VALUES ($1, $2, $3, $4, 'STARTED', $5, NOW())
+                        RETURNING id
+                    `, [rule.id, payload.organization_id, payload.entity_type, payload.entity_id, dedupeKey]);
+                    
+                    const runId = runRows[0].id;
+
+                    try {
+                        await executeActions(rule, payload, injectedClient);
+                        // Update to COMPLETED
+                        await client.query(`
+                            UPDATE automation_runs SET status = 'COMPLETED', finished_at = NOW() WHERE id = $1
+                        `, [runId]);
+                    } catch (actionErr: any) {
+                        // Update to FAILED and deliberately CLEAR dedupe_key to allow retries organically
+                        await client.query(`
+                            UPDATE automation_runs SET status = 'FAILED', error_message = $1, finished_at = NOW(), dedupe_key = NULL WHERE id = $2
+                        `, [actionErr.message, runId]);
+                    }
+                }
+            } catch (err: any) {
+                console.error(`Automation Engine Error (Rule ${rule.id}):`, err);
+            }
+        }
+    } catch (err) {
+        console.error('Fatal Automation Engine Failure:', err);
+    }
+}
+
+function evaluateConditions(conditions: any[], current: any, previous: any): boolean {
+    if (!conditions || !Array.isArray(conditions) || conditions.length === 0) return true;
+    
+    for (const cond of conditions) {
+        const val = current[cond.field];
+        switch (cond.operator) {
+            case 'EQUALS':
+                if (val !== cond.value) return false;
+                break;
+            case 'NOT_EQUALS':
+                if (val === cond.value) return false;
+                break;
+            case 'CHANGED_TO':
+                if (val !== cond.value || previous?.[cond.field] === cond.value) return false;
+                break;
+            case 'GREATER_THAN':
+                if (val <= cond.value) return false;
+                break;
+            case 'LESS_THAN':
+                if (val >= cond.value) return false;
+                break;
+            default:
+                return false; // Safely fail unrecognized operators natively
+        }
+    }
+    return true;
+}
+
+async function executeActions(rule: any, context: DynamicTriggerPayload, injectedClient?: PoolClient) {
+    const actions = rule.actions;
+    if (!actions || !Array.isArray(actions) || actions.length === 0) return;
+
+    for (const action of actions) {
+        switch (action.type) {
+            case 'CREATE_TASK':
+                await executeCreateTask(action.payload, context, rule, injectedClient);
+                break;
+            case 'LOG_COMMUNICATION_DRAFT':
+                const { JobQueueService } = await import('./job-queue.service');
+                const idempotencyKey = `AUTO_DRAFT_${rule.id}_${context.entity_type}_${context.entity_id}_${context.trigger_type}`;
+                
+                await JobQueueService.enqueueUniqueJob('GENERATE_COMMUNICATION_DRAFT', {
+                    organizationId: context.organization_id,
+                    actorId: context.actor_id,
+                    entityType: context.entity_type,
+                    entityId: context.entity_id,
+                    actionPayload: action.payload
+                }, idempotencyKey, { priority: 50 }, injectedClient);
+                break;
+            case 'SEND_NOTIFICATION':
+                const notifySvc = await import('./notifications.service');
+                await notifySvc.dispatchNotification(injectedClient || null, {
+                    user_id: action.payload.target_user_id || context.actor_id,
+                    title: action.payload.title || 'Automated Notification',
+                    message: action.payload.message || 'Triggered by workflow rule.',
+                    category: 'OPERATIONAL',
+                    signal: 'WORKFLOW_AUTOMATION',
+                    idempotency_key: `WORKFLOW_NOTIFY_${rule.id}_${context.entity_id}`
+                });
+                break;
+            case 'ESCALATE_TASK':
+                if (context.entity_type !== 'TASK') throw new Error('ESCALATE_TASK requires TASK entity natively.');
+                const taskSvc = await import('./task.service');
+                await taskSvc.updateTaskStatus(context.entity_id, 'ESCALATED', context.actor_id, 'Automated rule escalation', injectedClient);
+                break;
+            case 'ENROLL_SEQUENCE':
+                const seqSvc = await import('./sequence.service');
+                await seqSvc.enrollEntity(
+                    action.payload.sequence_id,
+                    context.entity_type,
+                    context.entity_id,
+                    context.organization_id,
+                    injectedClient
+                );
+                break;
+            default:
+                throw new Error(`Unsupported action type: ${action.type}`);
+        }
+    }
+}
+
+async function executeCreateTask(payload: any, context: DynamicTriggerPayload, rule: any, injectedClient?: PoolClient) {
+    const { createTask } = await import('./task.service');
+    
+    await createTask({
+        organization_id: context.organization_id,
+        created_by_user_id: context.actor_id,
+        source: 'WORKFLOW_TRIGGER',
+        task_type: payload.task_type || 'FOLLOW_UP',
+        priority: payload.priority || 'MEDIUM',
+        related_entity_type: context.entity_type,
+        related_entity_id: context.entity_id,
+        title: payload.title || `Automated Task: ${rule.name}`,
+        description: payload.description || `Triggered natively by rule: ${rule.name}`,
+        assigned_role_hint: payload.assigned_role_hint || undefined,
+        assigned_user_id: payload.assigned_user_id || undefined
+    }, context.actor_id, injectedClient);
+}
+
+// ═══════════════════════════════════════════════════════
+// SCHEDULED AUTOMATION RUNNER (run-pending integration)
+// ═══════════════════════════════════════════════════════
+
+export async function evaluateScheduledAutomations(injectedClient?: PoolClient) {
+    console.log('Evaluating scheduled Phase 20 automations...');
+    const client = injectedClient || pool;
+    
+    // 1. TASK_OVERDUE
+    const { rows: overdueTasks } = await client.query(`
+        SELECT t.id, t.organization_id, t.status,
+               (SELECT u.id FROM users u WHERE u.organization_id = t.organization_id AND u.membership_role IN ('ORG_OWNER', 'ORG_ADMIN') LIMIT 1) as org_actor
+        FROM tasks t
+        WHERE t.status IN ('OPEN', 'IN_PROGRESS') AND t.due_at < NOW()
+    `);
+    
+    let examined = 0;
+    let fired = 0;
+    let skipped = 0;
+    let failed = 0;
+
+    let itemIndex = 0;
+    for (const task of overdueTasks) {
+        itemIndex++;
+        examined++;
+        if (!task.org_actor) {
+            skipped++;
+            continue; // Requires valid authoritative system actor
+        }
+        try {
+            if (injectedClient) await injectedClient.query(`SAVEPOINT sched_item_${itemIndex}`);
+            await evaluateAndExecuteTrigger({
+                trigger_type: 'TASK_OVERDUE',
+                entity_type: 'TASK',
+                entity_id: task.id,
+                organization_id: task.organization_id,
+                actor_id: task.org_actor,
+                current_state: task
+            }, injectedClient);
+            fired++;
+        } catch (e) {
+            console.error('Scheduled TASK_OVERDUE failed natively:', e);
+            if (injectedClient) await injectedClient.query(`ROLLBACK TO SAVEPOINT sched_item_${itemIndex}`);
+            failed++;
+        }
+    }
+
+    return { examined, fired, skipped, failed };
+}

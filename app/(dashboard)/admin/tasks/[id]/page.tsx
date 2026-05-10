@@ -4,6 +4,7 @@ import React from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 import { ShieldAlert, Target, User, Clock, CheckCircle2, ArrowRight, Activity, ArrowLeft, Loader2 } from 'lucide-react';
+import { CommunicationPanel } from '@/components/communications/CommunicationPanel';
 import Link from 'next/link';
 import { format } from 'date-fns';
 
@@ -230,6 +231,11 @@ export default function TaskWorkspacePage({ params }: { params: { id: string } }
                     {/* Architectural Action Isolation */}
                     <section>
                         {renderActionPanel()}
+                    </section>
+
+                    {/* Task Communications Timeline */}
+                    <section>
+                        <CommunicationPanel entityType="TASK" entityId={task.id} entityData={task} />
                     </section>
                 </div>
 

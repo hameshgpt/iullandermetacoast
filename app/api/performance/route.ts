@@ -13,12 +13,14 @@ export async function GET(req: NextRequest) {
         const period = searchParams.get('period') as any;
         const dateFrom = searchParams.get('dateFrom') || undefined;
         const dateTo = searchParams.get('dateTo') || undefined;
+        const organizationId = searchParams.get('organizationId') || undefined;
 
         const data = await getPerformanceDashboardData({
             period: period || undefined,
             dateFrom,
-            dateTo
-        }, user.role, user.id);
+            dateTo,
+            organizationId
+        }, user);
 
         return NextResponse.json<ApiSuccess<typeof data>>({ ok: true, data });
     } catch (e: any) {

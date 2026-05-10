@@ -3,25 +3,36 @@ import { fetchLeadSourceMetrics, fetchRecruiterMetrics, fetchAgentPerformanceMet
 import { withDbSessionContext } from '../db/with-db-session';
 import { PoolClient } from 'pg';
 
-export async function getPerformanceDashboardData(filters: PerformanceQueryFilters, requestingUserRole: string, requestingAgentId: string): Promise<PerformanceDashboardPayloadDTO> {
-    return withDbSessionContext({ id: requestingAgentId, role: requestingUserRole as any }, async (client: PoolClient) => {
-        // If agent, they can only see their own performance metrics, and they likely don't need recruiter or lead source.
-        // But for architecture, we just filter agentId for agent performance. Admins/Managers see all.
-        
-        let agentPerfFilters = { ...filters };
-        if (requestingUserRole === 'AGENT') {
-            agentPerfFilters.agentId = requestingAgentId;
+import { AppUser } from '../db/with-db-session';
+
+export async function getPerformanceDashboardData(filters: PerformanceQueryFilters, user: AppUser): Promise<PerformanceDashboardPayloadDTO> {
+    return withDbSessionContext(user, async (client: PoolClient) => {
+        // Resolve Scoped Organization
+        let scopedOrganizationId: string | undefined = undefined;
+        if (user.membership_role === 'ORG_OWNER' || user.membership_role === 'ORG_ADMIN' || user.membership_role === 'ORG_MANAGER') {
+            scopedOrganizationId = user.organization_id;
+        } else if (user.role !== 'ADMIN' && user.role !== 'OPS') {
+            scopedOrganizationId = user.organization_id; // Fallback
+        } else if (['ADMIN', 'OPS'].includes(user.role)) {
+            if (filters.organizationId) {
+                scopedOrganizationId = filters.organizationId;
+            }
         }
 
-        const agent_performances = await fetchAgentPerformanceMetrics(client, agentPerfFilters);
+        let agentPerfFilters = { ...filters };
+        if (user.role === 'AGENT' || user.membership_role === 'ORG_AGENT') {
+            agentPerfFilters.agentId = user.id;
+        }
+
+        const agent_performances = await fetchAgentPerformanceMetrics(client, agentPerfFilters, scopedOrganizationId);
         
         let lead_sources: any[] = [];
         let recruiter_performances: any[] = [];
 
         // Currently, only ADMIN and MANAGER (and OPS) get full visibility into recruiting and lead sources
-        if (requestingUserRole === 'ADMIN' || requestingUserRole === 'MANAGER' || requestingUserRole === 'OPS') {
-            lead_sources = await fetchLeadSourceMetrics(client, filters);
-            recruiter_performances = await fetchRecruiterMetrics(client, filters);
+        if (['ADMIN', 'OPS', 'MANAGER', 'ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(user.role) || ['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(user.membership_role || '')) {
+            lead_sources = await fetchLeadSourceMetrics(client, filters, scopedOrganizationId);
+            recruiter_performances = await fetchRecruiterMetrics(client, filters, scopedOrganizationId);
         }
 
         return {

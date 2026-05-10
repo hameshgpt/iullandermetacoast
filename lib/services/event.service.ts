@@ -19,9 +19,11 @@ export type SystemEventType =
     | 'POLICY_UPDATED'
     | 'ADMIN_OVERRIDE'
     | 'ACHIEVEMENT_UNLOCKED'
-    | 'SYSTEM_AUTOMATION';
+    | 'SYSTEM_AUTOMATION'
+    | 'COMMISSION_STATUS_CHANGED'
+    | 'POLICY_RETENTION_STATUS_CHANGED';
 
-export type EntityType = 'USER' | 'RECRUITING_CANDIDATE' | 'CLIENT' | 'POLICY' | 'AGENT_ACHIEVEMENT';
+export type EntityType = 'USER' | 'RECRUITING_CANDIDATE' | 'CLIENT' | 'POLICY' | 'AGENT_ACHIEVEMENT' | 'POLICY_COMMISSION';
 
 export interface EmitEventDTO {
     event_type: SystemEventType;
