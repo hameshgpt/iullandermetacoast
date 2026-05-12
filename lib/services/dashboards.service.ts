@@ -50,9 +50,11 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
 
         if (['ADMIN', 'OPS'].includes(user.role) && !boundedAgentId) {
             let adminOrgFilter = '';
+            let adminOrgFilterUsers = '';
             let adminOrgParams: any[] = [];
             if (scopedOrganizationId) {
                 adminOrgFilter = 'WHERE organization_id = $1';
+                adminOrgFilterUsers = 'WHERE u.organization_id = $1';
                 adminOrgParams.push(scopedOrganizationId);
             }
 
@@ -61,7 +63,7 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
                 FROM users u
                 LEFT JOIN organization_memberships om ON u.id = om.user_id AND om.is_primary = true AND om.is_active = true
                 LEFT JOIN users m ON om.reports_to_user_id = m.id
-                ${adminOrgFilter}
+                ${adminOrgFilterUsers}
                 ORDER BY u.created_at DESC
             `, adminOrgParams);
             const allUsers = usersRes.rows;

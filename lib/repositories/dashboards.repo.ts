@@ -90,6 +90,8 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
         paramArgs.push(scopedOrganizationId);
     }
 
+    const recordParamArgs = [...paramArgs];
+
     let dateProps: { from?: number; to?: number } = {};
     if (filters.dateFrom) { dateProps.from = pIdx++; paramArgs.push(filters.dateFrom); }
     if (filters.dateTo) { dateProps.to = pIdx++; paramArgs.push(filters.dateTo); }
@@ -142,13 +144,13 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
 
     // Performance Records (Largest Premium, Best Day, Best Month)
     const { rows: largestPremium } = await client.query(`SELECT COALESCE(MAX(annual_premium), 0) as max_prem FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} ${getDateFilter('submission_date')};`, paramArgs);
-    const { rows: bestDay } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as daily_sum FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE(submission_date) ORDER BY daily_sum DESC LIMIT 1;`, paramArgs);
-    const { rows: bestWeek } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as weekly_sum FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('week', submission_date) ORDER BY weekly_sum DESC LIMIT 1;`, paramArgs);
-    const { rows: bestMonth } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as monthly_sum FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_sum DESC LIMIT 1;`, paramArgs);
+    const { rows: bestDay } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as daily_sum FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE(submission_date) ORDER BY daily_sum DESC LIMIT 1;`, recordParamArgs);
+    const { rows: bestWeek } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as weekly_sum FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('week', submission_date) ORDER BY weekly_sum DESC LIMIT 1;`, recordParamArgs);
+    const { rows: bestMonth } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as monthly_sum FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_sum DESC LIMIT 1;`, recordParamArgs);
 
-    const { rows: mostDealsDay } = await client.query(`SELECT COUNT(id) as daily_count FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE(submission_date) ORDER BY daily_count DESC LIMIT 1;`, paramArgs);
-    const { rows: mostDealsWeek } = await client.query(`SELECT COUNT(id) as weekly_count FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('week', submission_date) ORDER BY weekly_count DESC LIMIT 1;`, paramArgs);
-    const { rows: mostDealsMonth } = await client.query(`SELECT COUNT(id) as monthly_count FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_count DESC LIMIT 1;`, paramArgs);
+    const { rows: mostDealsDay } = await client.query(`SELECT COUNT(id) as daily_count FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE(submission_date) ORDER BY daily_count DESC LIMIT 1;`, recordParamArgs);
+    const { rows: mostDealsWeek } = await client.query(`SELECT COUNT(id) as weekly_count FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('week', submission_date) ORDER BY weekly_count DESC LIMIT 1;`, recordParamArgs);
+    const { rows: mostDealsMonth } = await client.query(`SELECT COUNT(id) as monthly_count FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} GROUP BY DATE_TRUNC('month', submission_date) ORDER BY monthly_count DESC LIMIT 1;`, recordParamArgs);
 
     // Earned Commissions Block
     const { rows: comps } = await client.query(`
