@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
                 WHERE id = $1
             `, [invite.id]);
 
-            await writeAuditLog(client, newUserId, 'INVITE_ACCEPTED', 'AGENCY_INVITE', invite.id, invite, { status: 'ACCEPTED', user_id: newUserId }, 'SYSTEM_AUTOMATION');
+            await writeAuditLog(client, newUserId, 'INVITE_ACCEPTED', 'USER', newUserId, invite, { status: 'ACCEPTED', invite_id: invite.id }, 'SYSTEM_AUTOMATION');
 
             await client.query('COMMIT');
             return NextResponse.json({ ok: true, userId: newUserId });

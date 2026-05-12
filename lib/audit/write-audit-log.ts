@@ -32,7 +32,7 @@ function sanitizePayload(obj: any): any {
 }
 
 export async function writeAuditLog(
-  client: PoolClient | null,
+  client: any,
   userId: string,
   actionType: string,
   entityType: AuditLogEntityType,
