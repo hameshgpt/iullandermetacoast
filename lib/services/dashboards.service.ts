@@ -87,7 +87,7 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
                 }))
             };
 
-            const recruitingRes = await client.query(`SELECT stage, COUNT(*) as count FROM recruiting_candidates ${adminOrgFilter} GROUP BY stage`, adminOrgParams);
+            const recruitingRes = await client.query(`SELECT stage, COUNT(*) as count FROM recruiting_candidates GROUP BY stage`);
             let recruitingMap: Record<string, number> = {};
             recruitingRes.rows.forEach(r => { recruitingMap[r.stage] = parseInt(r.count, 10); });
             const sumAll = recruitingRes.rows.reduce((sum, r) => sum + parseInt(r.count, 10), 0);
