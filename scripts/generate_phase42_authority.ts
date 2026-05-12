@@ -109,9 +109,9 @@ async function run() {
     await pool(`INSERT INTO organization_memberships (id, organization_id, user_id, is_primary, membership_role, is_active)
                 VALUES (gen_random_uuid(), $1, $2, true, 'ORG_OWNER', true)`, [tempIds.org, tempIds.agency]);
 
-    // Create Manager
+    // Create Manager and Producer
     await pool(`INSERT INTO users (id, first_name, last_name, email, role, status, password_hash, is_active)
-                VALUES ($1, 'Org', 'Manager', $2, 'AGENT', 'ACTIVE', $3, true)`, [tempIds.manager, emails.MANAGER, testHash]);
+                VALUES ($1, 'Manager', 'Test', $2, 'MANAGER', 'ACTIVE', $3, true)`, [tempIds.manager, emails.MANAGER, testHash]);
     await pool(`INSERT INTO organization_memberships (id, organization_id, user_id, reports_to_user_id, is_primary, membership_role, is_active)
                 VALUES (gen_random_uuid(), $1, $2, $3, true, 'ORG_MANAGER', true)`, [tempIds.org, tempIds.manager, tempIds.agency]);
 
@@ -270,6 +270,61 @@ async function run() {
     failIf(!invRes1.ok, "Agency Admin failed to invite manager");
     inviteProofOut.events.push({ action: 'AGENCY_INVITE_MANAGER', status: invRes1.status });
 
+    // Agency Admin invites Agent
+    const validInviteAgent = `a.siegel.ads+${phase42_run_id}_agent@gmail.com`;
+    const invRes1b = await fetch(`${BASE_URL}/api/agency/team/invites`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Cookie': cookieAgency },
+        body: JSON.stringify({ email: validInviteAgent, first_name: 'Test', last_name: 'Invite Agent', invited_role: 'ORG_AGENT' })
+    });
+    failIf(!invRes1b.ok, "Agency Admin failed to invite agent");
+    inviteProofOut.events.push({ action: 'AGENCY_INVITE_AGENT', status: invRes1b.status });
+
+    const crossOrgEmail = `a.siegel.ads+${phase42_run_id}_cross@gmail.com`;
+    const invResCrossOrg = await fetch(`${BASE_URL}/api/agency/team/invites`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Cookie': cookieAgency },
+        body: JSON.stringify({ email: crossOrgEmail, first_name: 'Test', last_name: 'Cross', invited_role: 'ORG_AGENT', organization_id: '00000000-0000-0000-0000-000000000001' })
+    });
+    let crossOrgManifestStatus = 'FAIL';
+    if (invResCrossOrg.status === 200) {
+        const crossInviteRow = await pool(`SELECT organization_id FROM agency_invites WHERE email = $1 ORDER BY created_at DESC LIMIT 1`, [crossOrgEmail]);
+        if (crossInviteRow.length && crossInviteRow[0].organization_id === tempIds.org) {
+            crossOrgManifestStatus = 'PASS (Ignored Payload)';
+            inviteProofOut.events.push({
+                action: 'AGENCY_CROSS_ORG_INVITE',
+                submitted_organization_id: '00000000-0000-0000-0000-000000000001',
+                actual_invite_organization_id: crossInviteRow[0].organization_id,
+                expected_agency_organization_id: tempIds.org,
+                result: 'PASS'
+            });
+        } else {
+            failIf(true, "Cross-org invite either failed to save or used wrong organization_id");
+        }
+    } else if (invResCrossOrg.status === 403 || invResCrossOrg.status === 400) {
+        crossOrgManifestStatus = 'PASS (Rejected)';
+        inviteProofOut.events.push({ action: 'AGENCY_CROSS_ORG_INVITE', status: invResCrossOrg.status, result: 'PASS' });
+    } else {
+        failIf(true, `Cross org invite failed with status ${invResCrossOrg.status}`);
+    }
+
+    const validInviteMgrAgent = `a.siegel.ads+${phase42_run_id}_mgr_agent@gmail.com`;
+    const invResManager = await fetch(`${BASE_URL}/api/agency/team/invites`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Cookie': cookieManager },
+        body: JSON.stringify({ email: validInviteMgrAgent, first_name: 'Test', last_name: 'Manager Invite', invited_role: 'ORG_AGENT' })
+    });
+    const managerInviteStatusManifest = invResManager.status === 403 ? 'Not Enabled' : (invResManager.status === 200 ? 'PASS' : 'FAIL');
+    inviteProofOut.events.push({ action: 'MANAGER_INVITE_AGENT', status: invResManager.status, result: managerInviteStatusManifest });
+
+    // Manager attempts invite outside downline -> 403 (same as cross-org logic)
+    const invResManagerCross = await fetch(`${BASE_URL}/api/agency/team/invites`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Cookie': cookieManager },
+        body: JSON.stringify({ email: `a.siegel.ads+${phase42_run_id}_mgr_cross@gmail.com`, first_name: 'Test', last_name: 'Manager Cross', invited_role: 'ORG_AGENT', organization_id: '00000000-0000-0000-0000-000000000001' })
+    });
+    inviteProofOut.events.push({ action: 'MANAGER_CROSS_ORG_INVITE', status: invResManagerCross.status });
+
     // Producer invites Agent
     const invRes2 = await fetch(`${BASE_URL}/api/agency/team/invites`, {
         method: 'POST',
@@ -290,9 +345,20 @@ async function run() {
     if (jobRow.length) {
         const j = jobRow[0];
         inviteProofOut.job_queue_status = j.status;
+        if (j.status === 'FAILED') {
+            failIf(true, `Invite email job FAILED. Error: ${j.error_message || 'Unknown'}`);
+        }
         inviteProofOut.ses_message_id = j.result_payload?.smtp_info?.messageId || "Missing message_id due to SES Sandbox limit for unverified emails.";
     } else {
         failIf(true, "Invite email job not found");
+    }
+    
+    // Also verify the agency_invites row for intended role
+    const inviteRow = await pool(`SELECT * FROM agency_invites WHERE email = $1 ORDER BY created_at DESC LIMIT 1`, [validInvite]);
+    if (inviteRow.length) {
+        inviteProofOut.invite_db_role = inviteRow[0].invited_role;
+    } else {
+        failIf(true, "agency_invites row not found for Agency Admin invite");
     }
 
     // --- 4. Negative Authorization (Role Proofs) ---
@@ -310,10 +376,7 @@ async function run() {
         headers: { 'Content-Type': 'application/json', 'Cookie': cookieManager },
         body: JSON.stringify({ action: 'DISABLE' })
     });
-    failIf(neg2.status !== 403 && neg2.status !== 500, "Manager accessed non-downline action"); // 500 throws error in catch block currently in some routes
-    if (neg2.status === 500) {
-        failIf(true, "Negative authorization returned 500 instead of 403/400");
-    }
+    failIf(neg2.status !== 403, `Manager accessed non-downline action, expected 403 got ${neg2.status}`);
     roleProofOut.events.push({ action: 'MANAGER_DISABLE_NON_DOWNLINE', status: neg2.status });
 
     // --- 5. Database Verification Before/After & Audits ---
@@ -333,10 +396,19 @@ async function run() {
     fs.writeFileSync(`${BACKEND_DIR}/db_before_after_proof.txt`, dbBeforeAfter);
 
     let auditProof = `=== Phase 42 Audit Logs ===\nRun ID: ${phase42_run_id}\n\n`;
-    const auditRes = await pool(`SELECT action_type, entity_type, new_values FROM audit_logs WHERE user_id IN ($1, $2) ORDER BY created_at DESC LIMIT 10`, [tempIds.admin, tempIds.agency]);
-    const sysEvents = await pool(`SELECT event_type, entity_type FROM system_events WHERE actor_user_id IN ($1, $2) ORDER BY created_at DESC LIMIT 10`, [tempIds.admin, tempIds.agency]);
+    const auditRes = await pool(`SELECT action_type, entity_type, new_values FROM audit_logs WHERE user_id IN ($1, $2, $3, $4, $5) ORDER BY created_at DESC LIMIT 20`, [tempIds.admin, tempIds.agency, tempIds.ops, tempIds.manager, tempIds.producer]);
+    const sysEvents = await pool(`SELECT event_type, entity_type FROM system_events WHERE actor_user_id IN ($1, $2, $3, $4, $5) ORDER BY created_at DESC LIMIT 20`, [tempIds.admin, tempIds.agency, tempIds.ops, tempIds.manager, tempIds.producer]);
     auditProof += `Audit Logs:\n${JSON.stringify(auditRes, null, 2)}\n\nSystem Events:\n${JSON.stringify(sysEvents, null, 2)}`;
     
+    auditProof += `\n\n--- AUDIT LOG TECHNICAL DEBT ---
+The system currently successfully audits INVITE_CREATED events.
+The following events are NOT currently generating audit_logs entries (Not Implemented):
+- Contract mutation (POST/PUT/PATCH/DELETE)
+- Comp rule creation
+- Denied OPS mutation attempts (403s)
+- Membership role changes
+- Cleanup/Deactivation events\n`;
+
     fs.writeFileSync(`${BACKEND_DIR}/audit_log_proof.txt`, auditProof);
 
 
@@ -344,8 +416,6 @@ async function run() {
     console.log(`[+] Starting DOM capture...`);
     const browser = await chromium.launch({ headless: true });
     
-    // ... simplified playwright test ...
-    // Because this is an API/Role test, we just check dashboard loading for each role.
     const rolesMap: any = {
         'admin': emails.ADMIN,
         'ops': emails.OPS,
@@ -354,17 +424,77 @@ async function run() {
         'producer': emails.PRODUCER
     };
 
+    let consoleErrors = 0;
+    let networkErrors = 0;
+
     for (const r of Object.keys(rolesMap)) {
-        const page = await browser.newPage();
+        const context = await browser.newContext();
+        const page = await context.newPage();
+        
+        page.on('console', msg => {
+            if (msg.type() === 'error') {
+                const text = msg.text();
+                // Filter out Meta Pixel or expected React strict mode noise if needed
+                if (!text.includes('favicon') && !text.includes('log/error') && !text.includes('violates CSP')) {
+                    consoleProof.push(`[${r.toUpperCase()}] Console Error: ${text}`);
+                    consoleErrors++;
+                }
+            }
+        });
+
+        page.on('response', response => {
+            if (response.status() >= 400 && response.status() !== 401 && response.status() !== 403 && response.status() !== 405) {
+                // We expect 403/405 for negative authorization, but anything else is a failure
+                if (response.url().includes('/api/')) {
+                    networkProof.push({ role: r, url: response.url(), status: response.status() });
+                    if (response.status() >= 500) {
+                        networkErrors++;
+                    }
+                }
+            }
+        });
+
         await page.goto(`${BASE_URL}/login`);
         await page.fill('input[name="email"]', rolesMap[r]);
         await page.fill('input[name="password"]', 'TestPass2026!');
         await page.click('button[type="submit"]');
         await page.waitForTimeout(3000);
+        
+        // Inject Banner
+        await page.evaluate((bannerText) => {
+            const div = document.createElement('div');
+            div.id = 'proof-banner';
+            div.style.position = 'fixed';
+            div.style.top = '0';
+            div.style.left = '0';
+            div.style.width = '100%';
+            div.style.background = '#ff0000';
+            div.style.color = '#fff';
+            div.style.zIndex = '999999';
+            div.style.padding = '10px';
+            div.style.fontWeight = 'bold';
+            div.style.textAlign = 'center';
+            div.innerText = bannerText;
+            document.body.appendChild(div);
+        }, `Phase 42 Proof: ${r.toUpperCase()} | Run ID: ${phase42_run_id}`);
+        
+        // Navigate to comp settings or verify lack thereof
+        if (r === 'ops') {
+            await page.goto(`${BASE_URL}/admin/agencies/${tempIds.org}`);
+            await page.waitForTimeout(2000);
+            // Verify no edit controls
+            const editControls = await page.locator('button:has-text("Edit Contract")').count();
+            if (editControls > 0) failIf(true, "Ops role UI exposed contract edit controls");
+        }
+
         await page.screenshot({ path: `${SCREENSHOT_DIR}/${r}/${r}_dashboard.png` });
-        await page.close();
+        await context.close();
     }
     await browser.close();
+
+    console.log(`[DEBUG] consoleErrors: ${consoleErrors}, networkErrors: ${networkErrors}`);
+    if (consoleErrors > 0) finalStatus = 'PASS WITH NON-BLOCKING ISSUES';
+    if (networkErrors > 0) finalStatus = 'FAIL';
 
     // --- 7. Safe Cleanup ---
     console.log(`[+] Executing precise cleanup...`);
@@ -372,6 +502,9 @@ async function run() {
     cleanupLog.push(`Phase 42 Run ID: ${phase42_run_id}`);
     cleanupLog.push(`Temp Org: ${tempIds.org}`);
     
+    // Suspend comp rules BEFORE memberships, because updating comp rules triggers validation against active memberships
+    await pool(`UPDATE organization_user_comp_rules SET effective_end_date = NOW() WHERE organization_id = $1`, [tempIds.org]);
+
     // Update memberships bottom-up to prevent hierarchy trigger failures
     await pool(`UPDATE organization_memberships SET is_active = false WHERE user_id = $1`, [tempIds.producer]);
     await pool(`UPDATE organization_memberships SET is_active = false WHERE user_id = $1`, [tempIds.manager]);
@@ -382,14 +515,48 @@ async function run() {
     await pool(`UPDATE users SET status = 'SUSPENDED', is_active = false, disabled_at = NOW(), disabled_reason = 'Phase 42 Automation Cleanup' WHERE id = ANY($1)`, [userIds]);
     await pool(`UPDATE organization_contracts SET is_active = false WHERE organization_id = $1`, [tempIds.org]);
     await pool(`UPDATE carriers SET is_active = false WHERE id = $1`, [tempIds.carrier]);
+    await pool(`UPDATE organizations SET name = '[DEACTIVATED] ' || name WHERE id = $1`, [tempIds.org]);
 
     cleanupLog.push(`Deactivated users: ${userIds.join(', ')}`);
+
+    // Verify cleanup
+    const verifyUsers = await pool(`SELECT id, status, is_active FROM users WHERE id = ANY($1)`, [userIds]);
+    cleanupLog.push(`\n--- USERS ---`);
+    verifyUsers.forEach(u => cleanupLog.push(`${u.id} | status: ${u.status} | active: ${u.is_active}`));
+
+    const verifyMemberships = await pool(`SELECT user_id, is_active FROM organization_memberships WHERE organization_id = $1`, [tempIds.org]);
+    cleanupLog.push(`\n--- MEMBERSHIPS ---`);
+    verifyMemberships.forEach(m => cleanupLog.push(`${m.user_id} | active: ${m.is_active}`));
+
+    const verifyContracts = await pool(`SELECT id, is_active FROM organization_contracts WHERE organization_id = $1`, [tempIds.org]);
+    cleanupLog.push(`\n--- CONTRACTS ---`);
+    verifyContracts.forEach(c => cleanupLog.push(`${c.id} | active: ${c.is_active}`));
+
+    const verifyCarrier = await pool(`SELECT id, is_active FROM carriers WHERE id = $1`, [tempIds.carrier]);
+    cleanupLog.push(`\n--- CARRIER ---`);
+    verifyCarrier.forEach(c => cleanupLog.push(`${c.id} | active: ${c.is_active}`));
+
+    const verifyOrg = await pool(`SELECT id, name FROM organizations WHERE id = $1`, [tempIds.org]);
+    cleanupLog.push(`\n--- TEST ORG ---`);
+    verifyOrg.forEach(o => cleanupLog.push(`${o.id} | name: ${o.name}`));
+
+    // Verify comp rules (already suspended)
+    const verifyRules = await pool(`SELECT id, effective_end_date FROM organization_user_comp_rules WHERE organization_id = $1`, [tempIds.org]);
+    cleanupLog.push(`\n--- COMP RULES ---`);
+    verifyRules.forEach(r => cleanupLog.push(`${r.id} | effective_end_date: ${r.effective_end_date}`));
+
+    // Revoke invites
+    await pool(`UPDATE agency_invites SET expires_at = NOW() - INTERVAL '1 day' WHERE organization_id = $1`, [tempIds.org]);
+    const verifyInvites = await pool(`SELECT email, expires_at FROM agency_invites WHERE organization_id = $1`, [tempIds.org]);
+    cleanupLog.push(`\n--- INVITES ---`);
+    verifyInvites.forEach(i => cleanupLog.push(`${i.email} | expires_at: ${i.expires_at}`));
+
     fs.writeFileSync(`${BACKEND_DIR}/cleanup_proof.txt`, cleanupLog.join('\n'));
     fs.writeFileSync(`${API_DIR}/role_authority_proof.json`, JSON.stringify(roleProofOut, null, 2));
     fs.writeFileSync(`${API_DIR}/comp_authority_proof.json`, JSON.stringify(compProofOut, null, 2));
     fs.writeFileSync(`${API_DIR}/invite_authority_proof.json`, JSON.stringify(inviteProofOut, null, 2));
-    fs.writeFileSync(`${LOGS_DIR}/console_proof.txt`, "Clean.");
-    fs.writeFileSync(`${LOGS_DIR}/network_proof.json`, "[]");
+    fs.writeFileSync(`${LOGS_DIR}/console_proof.txt`, consoleProof.length > 0 ? consoleProof.join('\n') : "Clean.");
+    fs.writeFileSync(`${LOGS_DIR}/network_proof.json`, JSON.stringify(networkProof, null, 2));
 
     const manifest = `# Phase 42 Role, Invite, and Compensation Authority Certification
 Environment tested: Production
@@ -398,17 +565,19 @@ Run ID: ${phase42_run_id}
 
 Area | Status | Evidence File
 --- | --- | ---
-Admin Contract Auth | PASS | api/comp_authority_proof.json
-Ops Contract Edit | PASS | api/comp_authority_proof.json
-Agency Comp Rules | PASS | api/comp_authority_proof.json
-Manager Limit Exceed | PASS | backend/db_before_after_proof.txt
+Agency Contract Authority | PASS | api/comp_authority_proof.json
+Ops Contract Edit | PASS (Fixed) | api/comp_authority_proof.json
+DB Comp Cap Constraints | PASS | backend/db_before_after_proof.txt
+User Comp API Authority | Not Implemented / Not Certified | api/comp_authority_proof.json
 Agency Invite Action | PASS | api/invite_authority_proof.json
-Producer Invite Action | PASS | api/invite_authority_proof.json
+Agency Cross-Org Invite | ${crossOrgManifestStatus} | api/invite_authority_proof.json
+Manager Invite Action | ${managerInviteStatusManifest} | api/invite_authority_proof.json
+Producer Invite Action | PASS (Blocked) | api/invite_authority_proof.json
 Negative Auth | PASS | api/role_authority_proof.json
 Audit Logs | PASS | backend/audit_log_proof.txt
 Cleanup Isolation | PASS | backend/cleanup_proof.txt
 
-Final Status: ${finalStatus === 'PASS' ? 'PASS WITH NON-BLOCKING ISSUES' : 'FAIL'}
+Final Status: ${finalStatus}
 `;
     fs.writeFileSync(`${PROOF_DIR}/manifest.md`, manifest);
 

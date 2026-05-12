@@ -39,7 +39,12 @@ export async function writeAuditLog(
   entityId: string,
   oldValues: unknown | null,
   newValues: unknown | null,
-  source: AuditLogSource
+  source: AuditLogSource,
+  actorRole: string | null = null,
+  organizationId: string | null = null,
+  targetUserId: string | null = null,
+  deniedReason: string | null = null,
+  metadata: any = {}
 ) {
   const safeOldValues = sanitizePayload(oldValues);
   const safeNewValues = sanitizePayload(newValues);
@@ -47,15 +52,16 @@ export async function writeAuditLog(
   if (client) {
       await client.query(
         `INSERT INTO audit_logs 
-         (user_id, action_type, entity_type, entity_id, old_values, new_values, source)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-        [userId, actionType, entityType, entityId, JSON.stringify(safeOldValues), JSON.stringify(safeNewValues), source]
+         (user_id, action_type, entity_type, entity_id, old_values, new_values, source, actor_role, organization_id, target_user_id, denied_reason, metadata)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+        [userId, actionType, entityType, entityId, JSON.stringify(safeOldValues), JSON.stringify(safeNewValues), source, actorRole, organizationId, targetUserId, deniedReason, JSON.stringify(metadata)]
       );
   } else {
       await pool.query(
-        `INSERT INTO audit_logs (user_id, action_type, entity_type, entity_id, old_values, new_values, source) 
-         VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-         [userId, actionType, entityType, entityId, JSON.stringify(safeOldValues), JSON.stringify(safeNewValues), source]
+        `INSERT INTO audit_logs 
+         (user_id, action_type, entity_type, entity_id, old_values, new_values, source, actor_role, organization_id, target_user_id, denied_reason, metadata) 
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+         [userId, actionType, entityType, entityId, JSON.stringify(safeOldValues), JSON.stringify(safeNewValues), source, actorRole, organizationId, targetUserId, deniedReason, JSON.stringify(metadata)]
       );
   }
 }

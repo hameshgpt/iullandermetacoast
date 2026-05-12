@@ -24,7 +24,7 @@ export async function GET() {
                 id, stage, assigned_recruiter_id, updated_at, created_at,
                 (SELECT (status = 'ACTIVE') FROM users WHERE id = c.assigned_recruiter_id) as owner_active
             FROM recruiting_candidates c
-            WHERE status != 'CONVERTED_TO_AGENT' AND stage != 'REJECTED' AND stage != 'ACTIVE'
+            WHERE stage != 'CONVERTED_TO_AGENT' AND stage != 'REJECTED'
         `);
 
         rows.forEach(row => {

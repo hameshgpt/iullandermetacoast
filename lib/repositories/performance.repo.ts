@@ -129,10 +129,7 @@ export async function fetchRecruiterMetrics(client: PoolClient, filters: Perform
     let orgFilter = '';
     if (scopedOrganizationId) {
         let pIdx = newParamArgs.length + 1;
-        // recruiting_candidates might not have organization_id natively if it's top of funnel? 
-        // Wait, Phase 9 added org to invites but what about candidates?
-        // Let's assume recruiting_candidates has organization_id. If it fails build, we'll see.
-        orgFilter = `AND r.organization_id = $${pIdx}`;
+        orgFilter = `AND u.organization_id = $${pIdx}`;
         newParamArgs.push(scopedOrganizationId);
     }
 

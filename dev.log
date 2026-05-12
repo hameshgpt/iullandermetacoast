@@ -5625,3 +5625,318 @@ Run Pending Error: ApiErrorResponse: Unauthorized request - No valid session str
  ✓ Compiled in 380ms (514 modules)
  ✓ Compiled in 329ms (514 modules)
  ✓ Compiled in 320ms (514 modules)
+ ✓ Compiled in 338ms (514 modules)
+ ✓ Compiled in 371ms (514 modules)
+ ✓ Compiled in 317ms (514 modules)
+ ✓ Compiled in 323ms (514 modules)
+ ○ Compiling /auth ...
+ ✓ Compiled /auth in 1077ms (895 modules)
+ GET /auth 200 in 1209ms
+ ✓ Compiled /_not-found in 92ms (897 modules)
+ GET /_next/static/css/app/layout.css?v=1778418442851 404 in 148ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 135ms
+ GET /_next/static/chunks/main-app.js?v=1778418442851 404 in 137ms
+ GET /auth?email=ops%40test.com&password=TestPass2026%21 200 in 33ms
+ GET /_next/static/css/app/layout.css?v=1778418443178 404 in 13ms
+ GET /_next/static/chunks/main-app.js?v=1778418443178 404 in 17ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 16ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, lstat '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/public/carriers'
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/api/public/carriers/route' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/public/carriers/route.js', but to 'Error: Can't resolve '../../../../.next/server/app/api/public/carriers/route' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/api/public/carriers/route (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/api/public/carriers/route.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+ GET /admin/agencies/00000000-0000-0000-0000-000000000001 404 in 17ms
+ GET /_next/static/css/app/layout.css?v=1778418446387 404 in 21ms
+ GET /_next/static/chunks/main-app.js?v=1778418446387 404 in 24ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 24ms
+ ✓ Compiled /_error in 153ms (899 modules)
+ GET /auth 404 in 190ms
+ GET /auth 404 in 25ms
+ GET /auth 404 in 28ms
+ GET /auth 404 in 29ms
+ GET /auth 404 in 33ms
+ GET /auth 404 in 28ms
+ GET /auth 404 in 31ms
+ GET /auth 404 in 27ms
+ GET /auth 404 in 30ms
+ GET /auth 404 in 31ms
+ GET /auth 404 in 31ms
+ GET /auth 404 in 33ms
+ GET /auth 404 in 32ms
+ GET /auth 404 in 31ms
+ GET /auth 404 in 30ms
+ GET /auth 404 in 31ms
+ GET /auth 404 in 32ms
+ GET /auth 404 in 31ms
+ GET /auth 404 in 30ms
+ GET /auth 404 in 34ms
+ GET /auth 404 in 35ms
+ GET /auth 404 in 33ms
+ GET /auth 404 in 37ms
+ GET /auth 404 in 29ms
+ GET /auth 404 in 17ms
+ GET /auth 404 in 28ms
+ GET /auth 404 in 33ms
+ GET /auth 404 in 31ms
+ GET /auth 404 in 33ms
+ GET /auth 404 in 26ms
+ GET /auth 404 in 31ms
+ GET /auth 404 in 30ms
+ GET /auth 404 in 32ms
+ GET /auth 404 in 26ms
+ GET /auth 404 in 32ms
+ GET /auth 404 in 27ms
+ GET /auth 404 in 33ms
+ GET /auth 404 in 25ms
+ GET /auth 404 in 32ms
+ GET /auth 404 in 32ms
+ GET /auth 404 in 26ms
+ GET /auth 404 in 31ms
+ GET /auth 404 in 30ms
+ GET /auth 404 in 25ms
+ GET /auth 404 in 29ms
+ GET /auth 404 in 28ms
+ GET /auth 404 in 29ms
+ GET /auth 404 in 33ms
+ GET /auth 404 in 31ms
+ GET /auth 404 in 29ms
+ GET /auth 404 in 30ms
+ GET /auth 404 in 30ms
+ GET /auth 404 in 30ms
+ GET /auth 404 in 30ms
+ GET /auth 404 in 32ms
+ GET /auth 404 in 29ms
+ GET /auth 404 in 37ms
+ GET /auth 404 in 29ms
+ GET /auth 404 in 31ms
+ GET /auth 404 in 35ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, lstat '/Users/alexsiegel/mcfcompanysite/.next/server/app/api'
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/page' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/page.js', but to 'Error: Can't resolve '../../../../.next/server/app/page' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/page (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/page.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/loader-runner/LoaderRunner.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/loader-runner/LoaderRunner.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/bundle5.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/bundle5.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/webpack.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/webpack.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/plugins/define-env-plugin.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/plugins/define-env-plugin.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/swc/index.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/swc/index.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/api/admin/automations/run-pending/route' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/automations/run-pending/route.js', but to 'Error: Can't resolve '../../../../.next/server/app/api/admin/automations/run-pending/route' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/api/admin/automations/run-pending/route (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/automations/run-pending/route.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/loader-runner/LoaderRunner.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/loader-runner/LoaderRunner.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/bundle5.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/bundle5.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/webpack.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/webpack.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/plugins/define-env-plugin.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/plugins/define-env-plugin.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/swc/index.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/swc/index.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/api/meta-conversion/route' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/meta-conversion/route.js', but to 'Error: Can't resolve '../../../../.next/server/app/api/meta-conversion/route' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/api/meta-conversion/route (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/api/meta-conversion/route.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/loader-runner/LoaderRunner.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/loader-runner/LoaderRunner.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/bundle5.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/bundle5.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/webpack.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/webpack.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/plugins/define-env-plugin.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/plugins/define-env-plugin.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/swc/index.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/swc/index.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/api/test-deals/route' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/test-deals/route.js', but to 'Error: Can't resolve '../../../../.next/server/app/api/test-deals/route' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/api/test-deals/route (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/api/test-deals/route.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/loader-runner/LoaderRunner.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/loader-runner/LoaderRunner.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/bundle5.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/bundle5.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/webpack.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/compiled/webpack/webpack.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/plugins/define-env-plugin.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/plugins/define-env-plugin.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/swc/index.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/swc/index.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-barrel-loader.js
+ ✓ Compiled in 397ms (534 modules)
+ ✓ Compiled in 366ms (534 modules)
+ ✓ Compiled in 451ms (534 modules)
+ ✓ Compiled in 375ms (534 modules)
+ ✓ Compiled in 255ms (534 modules)
+ ✓ Compiled in 309ms (534 modules)
+ ✓ Compiled in 341ms (534 modules)
+ ✓ Compiled in 287ms (534 modules)
+ ✓ Compiled in 248ms (534 modules)
+ ✓ Compiled in 180ms (534 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/1.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/1.pack.gz'
+ ✓ Compiled in 288ms (534 modules)
+ ✓ Compiled in 311ms (534 modules)
+ ✓ Compiled in 321ms (534 modules)
+ ✓ Compiled in 323ms (534 modules)
+ ✓ Compiled in 235ms (534 modules)
+ ✓ Compiled in 273ms (534 modules)
+ ✓ Compiled in 248ms (534 modules)
+ ✓ Compiled in 303ms (534 modules)
+ ✓ Compiled in 262ms (534 modules)
+ ✓ Compiled in 490ms (534 modules)
+ ✓ Compiled in 280ms (534 modules)
+ ✓ Compiled in 264ms (534 modules)
+ ✓ Compiled in 939ms (534 modules)
+ ✓ Compiled in 259ms (534 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz'
+ ✓ Compiled in 349ms (534 modules)
+ ✓ Compiled in 263ms (534 modules)
+ ✓ Compiled in 368ms (534 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz_' -> '/Users/alexsiegel/mcfcompanysite/.next/cache/webpack/client-development/0.pack.gz'
+ ✓ Compiled in 270ms (534 modules)
+ ✓ Compiled in 325ms (534 modules)
+ ✓ Compiled in 337ms (534 modules)
+ ✓ Compiled in 302ms (534 modules)
+ ✓ Compiled in 421ms (568 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, lstat '/Users/alexsiegel/mcfcompanysite/.next/server/app/page.js'
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/api/admin/automations/run-pending/route' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/automations/run-pending/route.js', but to 'Error: Can't resolve '../../../../.next/server/app/api/admin/automations/run-pending/route' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/api/admin/automations/run-pending/route (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/automations/run-pending/route.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/page' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/page.js', but to 'Error: Can't resolve '../../../../.next/server/app/page' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/page (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/page.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/api/meta-conversion/route' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/meta-conversion/route.js', but to 'Error: Can't resolve '../../../../.next/server/app/api/meta-conversion/route' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/api/meta-conversion/route (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/api/meta-conversion/route.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/handle-externals.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, lstat '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/automations'
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/page' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/page.js', but to 'Error: Can't resolve '../../../../.next/server/app/page' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/page (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/page.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/api/admin/automations/run-pending/route' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/automations/run-pending/route.js', but to 'Error: Can't resolve '../../../../.next/server/app/api/admin/automations/run-pending/route' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/api/admin/automations/run-pending/route (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/api/admin/automations/run-pending/route.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/api/meta-conversion/route' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/meta-conversion/route.js', but to 'Error: Can't resolve '../../../../.next/server/app/api/meta-conversion/route' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/api/meta-conversion/route (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/api/meta-conversion/route.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w> [webpack.cache.PackFileCacheStrategy/webpack.FileSystemInfo] Resolving '../../../../.next/server/app/api/test-deals/route' in /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server for build dependencies doesn't lead to expected result '/Users/alexsiegel/mcfcompanysite/.next/server/app/api/test-deals/route.js', but to 'Error: Can't resolve '../../../../.next/server/app/api/test-deals/route' in '/Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server'' instead. Resolving dependencies are ignored for this path.
+<w>  at resolve commonjs file ../../../../.next/server/app/api/test-deals/route (expected /Users/alexsiegel/mcfcompanysite/.next/server/app/api/test-deals/route.js)
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/require.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/server/load-components.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/utils.js
+<w>  at file dependencies /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w>  at file /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+<w>  at resolve commonjs /Users/alexsiegel/mcfcompanysite/node_modules/next/dist/build/webpack/loaders/next-route-loader/index.js
+ ✓ Compiled in 323ms (534 modules)
+ ✓ Compiled in 396ms (534 modules)
