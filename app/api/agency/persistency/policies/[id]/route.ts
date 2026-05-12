@@ -1,0 +1,18 @@
+import { NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { PersistencyService } from '@/lib/services/persistency.service';
+
+export async function GET(request: Request, { params }: { params: { id: string } }) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        const memRoleStr = ((user as any).membership_role || '').toUpperCase();
+        if (!['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(memRoleStr) && !['OWNER', 'MANAGER', 'ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+        }
+        const data = await PersistencyService.getPolicyPersistencyDetail(user, params.id);
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ error: e.message }, { status: e.status || 500 });
+    }
+}

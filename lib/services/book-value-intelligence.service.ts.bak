@@ -1,0 +1,580 @@
+import { pool } from '../db/pool';
+import { AppUser } from '../db/with-db-session';
+
+export class BookValueIntelligenceService {
+    
+    public static async generateBookSnapshots(snapshotDate?: string) {
+        const client = await pool.connect();
+        try {
+            await client.query('BEGIN');
+            
+            const effectiveDate = snapshotDate || `(NOW() AT TIME ZONE 'America/New_York')::date`;
+            
+            const insertMetricsQuery = `
+                WITH primary_memberships AS (
+                    SELECT DISTINCT ON (user_id) user_id, organization_id
+                    FROM organization_memberships
+                    WHERE is_active = true
+                    ORDER BY user_id, is_primary DESC, created_at DESC
+                ),
+                scoped_users AS (
+                    SELECT 'GLOBAL' as scope_type, NULL::uuid as organization_id, NULL::uuid as target_user_id, u.id as agent_id FROM users u WHERE u.role IN ('AGENT', 'MANAGER')
+                    UNION ALL
+                    SELECT 'ORG' as scope_type, om.organization_id, NULL::uuid as target_user_id, u.id as agent_id FROM users u INNER JOIN primary_memberships om ON u.id = om.user_id WHERE u.role IN ('AGENT', 'MANAGER')
+                    UNION ALL
+                    SELECT 'MANAGER' as scope_type, om.organization_id, u.manager_id as target_user_id, u.id as agent_id FROM users u INNER JOIN primary_memberships om ON u.id = om.user_id WHERE u.role IN ('AGENT', 'MANAGER') AND u.manager_id IS NOT NULL
+                    UNION ALL
+                    SELECT 'AGENT' as scope_type, om.organization_id, u.id as target_user_id, u.id as agent_id FROM users u INNER JOIN primary_memberships om ON u.id = om.user_id WHERE u.role IN ('AGENT', 'MANAGER')
+                ),
+                policy_metrics AS (
+                    SELECT 
+                        su.scope_type,
+                        su.organization_id,
+                        su.target_user_id,
+                        p.carrier_id,
+                        COUNT(p.id) as issued_policies,
+                        COUNT(CASE WHEN p.retention_status IN ('IN_FORCE', 'LAPSED', 'CANCELLED') THEN 1 END) as placed_policies,
+                        COUNT(CASE WHEN p.retention_status = 'IN_FORCE' THEN 1 END) as active_in_force,
+                        COUNT(CASE WHEN p.retention_status = 'LAPSED' THEN 1 END) as lapsed_policies,
+                        COUNT(CASE WHEN p.retention_status = 'CANCELLED' THEN 1 END) as cancelled_policies,
+                        SUM(COALESCE(p.annual_premium, 0)) as annual_premium_total,
+                        0 as face_amount_total,
+                        
+                        COUNT(CASE WHEN p.retention_status IN ('IN_FORCE','LAPSED','CANCELLED') AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '30 days' THEN 1 END) as eligible_30,
+                        COUNT(CASE WHEN p.retention_status = 'IN_FORCE' AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '30 days' THEN 1 END) as retained_30,
+                        
+                        COUNT(CASE WHEN p.retention_status IN ('IN_FORCE','LAPSED','CANCELLED') AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '60 days' THEN 1 END) as eligible_60,
+                        COUNT(CASE WHEN p.retention_status = 'IN_FORCE' AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '60 days' THEN 1 END) as retained_60,
+                        
+                        COUNT(CASE WHEN p.retention_status IN ('IN_FORCE','LAPSED','CANCELLED') AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '90 days' THEN 1 END) as eligible_90,
+                        COUNT(CASE WHEN p.retention_status = 'IN_FORCE' AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '90 days' THEN 1 END) as retained_90,
+                        
+                        COUNT(DISTINCT su.agent_id) as active_producer_count
+                    FROM scoped_users su
+                    INNER JOIN policies p ON su.agent_id = p.agent_id
+                    GROUP BY GROUPING SETS (
+                        (su.scope_type, su.organization_id, su.target_user_id),
+                        (su.scope_type, su.organization_id, su.target_user_id, p.carrier_id)
+                    )
+                ),
+                commission_metrics AS (
+                    SELECT 
+                        su.scope_type,
+                        su.organization_id,
+                        su.target_user_id,
+                        p.carrier_id,
+                        SUM(COALESCE(pc.estimated_commission, 0)) as gross_commission,
+                        SUM(CASE WHEN pc.commission_status = 'PAID' THEN COALESCE(pc.paid_commission, 0) ELSE 0 END) as paid_commission
+                    FROM policy_commissions pc
+                    INNER JOIN policies p ON pc.policy_id = p.id
+                    INNER JOIN scoped_users su ON pc.agent_id = su.agent_id
+                    GROUP BY GROUPING SETS (
+                        (su.scope_type, su.organization_id, su.target_user_id),
+                        (su.scope_type, su.organization_id, su.target_user_id, p.carrier_id)
+                    )
+                ),
+                chargeback_metrics AS (
+                    SELECT
+                        su.scope_type,
+                        su.organization_id,
+                        su.target_user_id,
+                        p.carrier_id,
+                        COUNT(DISTINCT cc.id) as chargeback_case_count,
+                        SUM(CASE WHEN ce.entry_type = 'REVERSAL' THEN ce.amount ELSE 0 END) as total_reversal_amount,
+                        SUM(CASE WHEN ce.entry_type = 'RECOVERY' THEN ce.amount ELSE 0 END) as total_recovered_amount,
+                        SUM(CASE WHEN ce.entry_type = 'REVERSAL' THEN ce.amount ELSE 0 END) - SUM(CASE WHEN ce.entry_type = 'RECOVERY' THEN ce.amount ELSE 0 END) as outstanding_chargeback_amount
+                    FROM chargeback_cases cc
+                    INNER JOIN policies p ON cc.policy_id = p.id
+                    LEFT JOIN chargeback_entries ce ON cc.id = ce.chargeback_case_id
+                    INNER JOIN scoped_users su ON cc.agent_id = su.agent_id
+                    GROUP BY GROUPING SETS (
+                        (su.scope_type, su.organization_id, su.target_user_id),
+                        (su.scope_type, su.organization_id, su.target_user_id, p.carrier_id)
+                    )
+                ),
+                spend_metrics AS (
+                    SELECT 
+                        su.scope_type,
+                        su.organization_id,
+                        su.target_user_id,
+                        NULL::uuid as carrier_id,
+                        SUM(COALESCE(pma.allocated_amount, 0)) as allocated_ad_spend
+                    FROM spend_allocations pma
+                    INNER JOIN scoped_users su ON pma.agent_id = su.agent_id
+                    GROUP BY su.scope_type, su.organization_id, su.target_user_id
+                )
+                INSERT INTO book_value_snapshots (
+                    snapshot_date, scope_type, organization_id, target_user_id, carrier_id,
+                    issued_policies, placed_policies, active_in_force, lapsed_policies, cancelled_policies,
+                    annual_premium_total, face_amount_total,
+                    gross_commission, paid_commission, total_reversal_amount, total_recovered_amount, outstanding_chargeback_amount,
+                    net_after_chargebacks, allocated_ad_spend, net_after_chargebacks_and_spend,
+                    persistency_30, persistency_60, persistency_90,
+                    chargeback_case_count, chargeback_case_rate, chargeback_reversal_rate,
+                    active_producer_count
+                )
+                SELECT 
+                    ${snapshotDate ? '$1' : effectiveDate}, pm.scope_type, pm.organization_id, pm.target_user_id, pm.carrier_id,
+                    pm.issued_policies, pm.placed_policies, pm.active_in_force, pm.lapsed_policies, pm.cancelled_policies,
+                    pm.annual_premium_total, pm.face_amount_total,
+                    COALESCE(cm.gross_commission, 0),
+                    COALESCE(cm.paid_commission, 0),
+                    COALESCE(cbm.total_reversal_amount, 0),
+                    COALESCE(cbm.total_recovered_amount, 0),
+                    COALESCE(cbm.outstanding_chargeback_amount, 0),
+                    COALESCE(cm.gross_commission, 0) - COALESCE(cbm.total_reversal_amount, 0),
+                    COALESCE(sm.allocated_ad_spend, 0),
+                    COALESCE(cm.gross_commission, 0) - COALESCE(cbm.total_reversal_amount, 0) - COALESCE(sm.allocated_ad_spend, 0),
+                    CASE WHEN pm.eligible_30 > 0 THEN CAST(pm.retained_30 AS NUMERIC) / pm.eligible_30 ELSE 0 END,
+                    CASE WHEN pm.eligible_60 > 0 THEN CAST(pm.retained_60 AS NUMERIC) / pm.eligible_60 ELSE 0 END,
+                    CASE WHEN pm.eligible_90 > 0 THEN CAST(pm.retained_90 AS NUMERIC) / pm.eligible_90 ELSE 0 END,
+                    COALESCE(cbm.chargeback_case_count, 0),
+                    CASE WHEN pm.placed_policies > 0 THEN CAST(COALESCE(cbm.chargeback_case_count, 0) AS NUMERIC) / pm.placed_policies ELSE 0 END,
+                    CASE WHEN COALESCE(cm.gross_commission, 0) > 0 THEN CAST(COALESCE(cbm.total_reversal_amount, 0) AS NUMERIC) / COALESCE(cm.gross_commission, 0) ELSE 0 END,
+                    pm.active_producer_count
+                FROM policy_metrics pm
+                LEFT JOIN commission_metrics cm ON 
+                    pm.scope_type = cm.scope_type AND 
+                    pm.organization_id IS NOT DISTINCT FROM cm.organization_id AND 
+                    pm.target_user_id IS NOT DISTINCT FROM cm.target_user_id AND
+                    pm.carrier_id IS NOT DISTINCT FROM cm.carrier_id
+                LEFT JOIN chargeback_metrics cbm ON 
+                    pm.scope_type = cbm.scope_type AND 
+                    pm.organization_id IS NOT DISTINCT FROM cbm.organization_id AND 
+                    pm.target_user_id IS NOT DISTINCT FROM cbm.target_user_id AND
+                    pm.carrier_id IS NOT DISTINCT FROM cbm.carrier_id
+                LEFT JOIN spend_metrics sm ON 
+                    pm.scope_type = sm.scope_type AND 
+                    pm.organization_id IS NOT DISTINCT FROM sm.organization_id AND 
+                    pm.target_user_id IS NOT DISTINCT FROM sm.target_user_id AND
+                    pm.carrier_id IS NULL AND sm.carrier_id IS NULL
+                ON CONFLICT (snapshot_date, organization_id, target_user_id) WHERE scope_type = 'AGENT' AND carrier_id IS NULL DO UPDATE SET
+                    issued_policies = EXCLUDED.issued_policies,
+                    placed_policies = EXCLUDED.placed_policies,
+                    active_in_force = EXCLUDED.active_in_force,
+                    lapsed_policies = EXCLUDED.lapsed_policies,
+                    cancelled_policies = EXCLUDED.cancelled_policies,
+                    annual_premium_total = EXCLUDED.annual_premium_total,
+                    face_amount_total = EXCLUDED.face_amount_total,
+                    gross_commission = EXCLUDED.gross_commission,
+                    paid_commission = EXCLUDED.paid_commission,
+                    total_reversal_amount = EXCLUDED.total_reversal_amount,
+                    total_recovered_amount = EXCLUDED.total_recovered_amount,
+                    outstanding_chargeback_amount = EXCLUDED.outstanding_chargeback_amount,
+                    net_after_chargebacks = EXCLUDED.net_after_chargebacks,
+                    allocated_ad_spend = EXCLUDED.allocated_ad_spend,
+                    net_after_chargebacks_and_spend = EXCLUDED.net_after_chargebacks_and_spend,
+                    persistency_30 = EXCLUDED.persistency_30,
+                    persistency_60 = EXCLUDED.persistency_60,
+                    persistency_90 = EXCLUDED.persistency_90,
+                    chargeback_case_count = EXCLUDED.chargeback_case_count,
+                    chargeback_case_rate = EXCLUDED.chargeback_case_rate,
+                    chargeback_reversal_rate = EXCLUDED.chargeback_reversal_rate,
+                    active_producer_count = EXCLUDED.active_producer_count;
+            `;
+
+            // Note: the above ON CONFLICT only covers one partial index. 
+            // We need a more robust approach: DELETE WHERE snapshot_date = $1 THEN INSERT.
+            
+            const params = snapshotDate ? [snapshotDate] : [];
+            await client.query(`DELETE FROM book_value_snapshots WHERE snapshot_date = ${snapshotDate ? '$1' : effectiveDate}`, params);
+            await client.query(`DELETE FROM book_cohort_snapshots WHERE snapshot_date = ${snapshotDate ? '$1' : effectiveDate}`, params);
+            await client.query(`DELETE FROM book_concentration_snapshots WHERE snapshot_date = ${snapshotDate ? '$1' : effectiveDate}`, params);
+            
+            // Clean insert
+            const insertMetricsQueryClean = insertMetricsQuery.split('ON CONFLICT')[0];
+            await client.query(insertMetricsQueryClean, params);
+
+            // 2. Generate Cohort Snapshots
+            const insertCohortsQuery = `
+                WITH primary_memberships AS (
+                    SELECT DISTINCT ON (user_id) user_id, organization_id
+                    FROM organization_memberships
+                    WHERE is_active = true
+                    ORDER BY user_id, is_primary DESC, created_at DESC
+                ),
+                scoped_users AS (
+                    SELECT 'GLOBAL' as scope_type, NULL::uuid as organization_id, NULL::uuid as target_user_id, u.id as agent_id FROM users u WHERE u.role IN ('AGENT', 'MANAGER')
+                    UNION ALL
+                    SELECT 'ORG' as scope_type, om.organization_id, NULL::uuid as target_user_id, u.id as agent_id FROM users u INNER JOIN primary_memberships om ON u.id = om.user_id WHERE u.role IN ('AGENT', 'MANAGER')
+                    UNION ALL
+                    SELECT 'MANAGER' as scope_type, om.organization_id, u.manager_id as target_user_id, u.id as agent_id FROM users u INNER JOIN primary_memberships om ON u.id = om.user_id WHERE u.role IN ('AGENT', 'MANAGER') AND u.manager_id IS NOT NULL
+                    UNION ALL
+                    SELECT 'AGENT' as scope_type, om.organization_id, u.id as target_user_id, u.id as agent_id FROM users u INNER JOIN primary_memberships om ON u.id = om.user_id WHERE u.role IN ('AGENT', 'MANAGER')
+                ),
+                policy_cohort_metrics AS (
+                    SELECT 
+                        su.scope_type,
+                        su.organization_id,
+                        su.target_user_id,
+                        p.carrier_id,
+                        DATE_TRUNC('month', p.effective_date)::date as cohort_month,
+                        COUNT(p.id) as issued_policies,
+                        COUNT(CASE WHEN p.retention_status IN ('IN_FORCE', 'LAPSED', 'CANCELLED') THEN 1 END) as placed_policies,
+                        COUNT(CASE WHEN p.retention_status = 'IN_FORCE' THEN 1 END) as active_in_force,
+                        COUNT(CASE WHEN p.retention_status = 'LAPSED' THEN 1 END) as lapsed_policies,
+                        COUNT(CASE WHEN p.retention_status = 'CANCELLED' THEN 1 END) as cancelled_policies,
+                        SUM(COALESCE(p.annual_premium, 0)) as annual_premium_total,
+                        
+                        COUNT(CASE WHEN p.retention_status IN ('IN_FORCE','LAPSED','CANCELLED') AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '30 days' THEN 1 END) as eligible_30,
+                        COUNT(CASE WHEN p.retention_status = 'IN_FORCE' AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '30 days' THEN 1 END) as retained_30,
+                        
+                        COUNT(CASE WHEN p.retention_status IN ('IN_FORCE','LAPSED','CANCELLED') AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '60 days' THEN 1 END) as eligible_60,
+                        COUNT(CASE WHEN p.retention_status = 'IN_FORCE' AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '60 days' THEN 1 END) as retained_60,
+                        
+                        COUNT(CASE WHEN p.retention_status IN ('IN_FORCE','LAPSED','CANCELLED') AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '90 days' THEN 1 END) as eligible_90,
+                        COUNT(CASE WHEN p.retention_status = 'IN_FORCE' AND p.effective_date <= ${snapshotDate ? '$1' : effectiveDate} - INTERVAL '90 days' THEN 1 END) as retained_90
+                    FROM scoped_users su
+                    INNER JOIN policies p ON su.agent_id = p.agent_id
+                    WHERE p.effective_date IS NOT NULL
+                    GROUP BY GROUPING SETS (
+                        (su.scope_type, su.organization_id, su.target_user_id, DATE_TRUNC('month', p.effective_date)::date),
+                        (su.scope_type, su.organization_id, su.target_user_id, p.carrier_id, DATE_TRUNC('month', p.effective_date)::date)
+                    )
+                ),
+                commission_cohort_metrics AS (
+                    SELECT 
+                        su.scope_type,
+                        su.organization_id,
+                        su.target_user_id,
+                        p.carrier_id,
+                        DATE_TRUNC('month', p.effective_date)::date as cohort_month,
+                        SUM(COALESCE(pc.estimated_commission, 0)) as gross_commission
+                    FROM policy_commissions pc
+                    INNER JOIN policies p ON pc.policy_id = p.id
+                    INNER JOIN scoped_users su ON pc.agent_id = su.agent_id
+                    WHERE p.effective_date IS NOT NULL
+                    GROUP BY GROUPING SETS (
+                        (su.scope_type, su.organization_id, su.target_user_id, DATE_TRUNC('month', p.effective_date)::date),
+                        (su.scope_type, su.organization_id, su.target_user_id, p.carrier_id, DATE_TRUNC('month', p.effective_date)::date)
+                    )
+                ),
+                chargeback_cohort_metrics AS (
+                    SELECT
+                        su.scope_type,
+                        su.organization_id,
+                        su.target_user_id,
+                        p.carrier_id,
+                        DATE_TRUNC('month', p.effective_date)::date as cohort_month,
+                        SUM(CASE WHEN ce.entry_type = 'REVERSAL' THEN ce.amount ELSE 0 END) as total_reversal_amount,
+                        SUM(CASE WHEN ce.entry_type = 'RECOVERY' THEN ce.amount ELSE 0 END) as total_recovered_amount
+                    FROM chargeback_cases cc
+                    INNER JOIN policies p ON cc.policy_id = p.id
+                    LEFT JOIN chargeback_entries ce ON cc.id = ce.chargeback_case_id
+                    INNER JOIN scoped_users su ON cc.agent_id = su.agent_id
+                    WHERE p.effective_date IS NOT NULL
+                    GROUP BY GROUPING SETS (
+                        (su.scope_type, su.organization_id, su.target_user_id, DATE_TRUNC('month', p.effective_date)::date),
+                        (su.scope_type, su.organization_id, su.target_user_id, p.carrier_id, DATE_TRUNC('month', p.effective_date)::date)
+                    )
+                )
+                INSERT INTO book_cohort_snapshots (
+                    snapshot_date, cohort_month, scope_type, organization_id, target_user_id, carrier_id,
+                    issued_policies, placed_policies, active_in_force, lapsed_policies, cancelled_policies,
+                    annual_premium_total, gross_commission, total_reversal_amount, total_recovered_amount, net_after_chargebacks,
+                    allocated_ad_spend, net_after_chargebacks_and_spend,
+                    persistency_30, persistency_60, persistency_90
+                )
+                SELECT 
+                    ${snapshotDate ? '$1' : effectiveDate}, pm.cohort_month, pm.scope_type, pm.organization_id, pm.target_user_id, pm.carrier_id,
+                    pm.issued_policies, pm.placed_policies, pm.active_in_force, pm.lapsed_policies, pm.cancelled_policies,
+                    pm.annual_premium_total,
+                    COALESCE(cm.gross_commission, 0),
+                    COALESCE(cbm.total_reversal_amount, 0),
+                    COALESCE(cbm.total_recovered_amount, 0),
+                    COALESCE(cm.gross_commission, 0) - COALESCE(cbm.total_reversal_amount, 0),
+                    0 as allocated_ad_spend, -- Spend is not cohortable by policy effective date easily
+                    COALESCE(cm.gross_commission, 0) - COALESCE(cbm.total_reversal_amount, 0),
+                    CASE WHEN pm.eligible_30 > 0 THEN CAST(pm.retained_30 AS NUMERIC) / pm.eligible_30 ELSE 0 END,
+                    CASE WHEN pm.eligible_60 > 0 THEN CAST(pm.retained_60 AS NUMERIC) / pm.eligible_60 ELSE 0 END,
+                    CASE WHEN pm.eligible_90 > 0 THEN CAST(pm.retained_90 AS NUMERIC) / pm.eligible_90 ELSE 0 END
+                FROM policy_cohort_metrics pm
+                LEFT JOIN commission_cohort_metrics cm ON 
+                    pm.scope_type = cm.scope_type AND pm.organization_id IS NOT DISTINCT FROM cm.organization_id AND 
+                    pm.target_user_id IS NOT DISTINCT FROM cm.target_user_id AND pm.carrier_id IS NOT DISTINCT FROM cm.carrier_id AND pm.cohort_month = cm.cohort_month
+                LEFT JOIN chargeback_cohort_metrics cbm ON 
+                    pm.scope_type = cbm.scope_type AND pm.organization_id IS NOT DISTINCT FROM cbm.organization_id AND 
+                    pm.target_user_id IS NOT DISTINCT FROM cbm.target_user_id AND pm.carrier_id IS NOT DISTINCT FROM cbm.carrier_id AND pm.cohort_month = cbm.cohort_month
+            `;
+            await client.query(insertCohortsQuery, params);
+
+            // 3. Generate Concentration Snapshots
+            const scopes = ['GLOBAL', 'ORG'];
+            
+            for (const sc of scopes) {
+                const orgGroup = sc === 'GLOBAL' ? 'NULL::uuid' : 'organization_id';
+                
+                await client.query(`
+                    INSERT INTO book_concentration_snapshots (
+                        snapshot_date, scope_type, organization_id,
+                        top_1_carrier_share, top_3_carrier_share,
+                        top_1_agency_share, top_5_agency_share,
+                        top_1_manager_share, top_5_manager_share,
+                        top_1_producer_share, top_10_producer_share,
+                        book_top_1_carrier_share, book_top_3_carrier_share,
+                        book_top_1_agency_share, book_top_5_agency_share,
+                        book_top_1_manager_share, book_top_5_manager_share,
+                        book_top_1_producer_share, book_top_10_producer_share
+                    )
+                    WITH totals AS (
+                        SELECT 
+                            ${orgGroup} as org_id,
+                            SUM(net_after_chargebacks_and_spend) as total_net,
+                            SUM(active_in_force) as total_aif
+                        FROM book_value_snapshots 
+                        WHERE snapshot_date = ${snapshotDate ? '$1' : effectiveDate} AND scope_type = '${sc}' AND target_user_id IS NULL AND carrier_id IS NULL
+                        GROUP BY ${orgGroup}
+                    ),
+                    carrier_ranks AS (
+                        SELECT ${orgGroup} as org_id, 
+                               SUM(net_after_chargebacks_and_spend) as net, SUM(active_in_force) as aif,
+                               ROW_NUMBER() OVER(PARTITION BY ${orgGroup} ORDER BY SUM(net_after_chargebacks_and_spend) DESC) as rn_net,
+                               ROW_NUMBER() OVER(PARTITION BY ${orgGroup} ORDER BY SUM(active_in_force) DESC) as rn_aif
+                        FROM book_value_snapshots
+                        WHERE snapshot_date = ${snapshotDate ? '$1' : effectiveDate} AND scope_type = '${sc}' AND target_user_id IS NULL AND carrier_id IS NOT NULL
+                        GROUP BY ${orgGroup}, carrier_id
+                    ),
+                    agency_ranks AS (
+                        SELECT NULL::uuid as org_id,
+                               SUM(net_after_chargebacks_and_spend) as net, SUM(active_in_force) as aif,
+                               ROW_NUMBER() OVER(ORDER BY SUM(net_after_chargebacks_and_spend) DESC) as rn_net,
+                               ROW_NUMBER() OVER(ORDER BY SUM(active_in_force) DESC) as rn_aif
+                        FROM book_value_snapshots
+                        WHERE snapshot_date = ${snapshotDate ? '$1' : effectiveDate} AND scope_type = 'ORG' AND target_user_id IS NULL AND carrier_id IS NULL AND '${sc}' = 'GLOBAL'
+                        GROUP BY organization_id
+                    ),
+                    manager_ranks AS (
+                        SELECT ${orgGroup} as org_id, 
+                               SUM(net_after_chargebacks_and_spend) as net, SUM(active_in_force) as aif,
+                               ROW_NUMBER() OVER(PARTITION BY ${orgGroup} ORDER BY SUM(net_after_chargebacks_and_spend) DESC) as rn_net,
+                               ROW_NUMBER() OVER(PARTITION BY ${orgGroup} ORDER BY SUM(active_in_force) DESC) as rn_aif
+                        FROM book_value_snapshots
+                        WHERE snapshot_date = ${snapshotDate ? '$1' : effectiveDate} AND scope_type = 'MANAGER' AND carrier_id IS NULL
+                        GROUP BY ${orgGroup}, target_user_id
+                    ),
+                    producer_ranks AS (
+                        SELECT ${orgGroup} as org_id, 
+                               SUM(net_after_chargebacks_and_spend) as net, SUM(active_in_force) as aif,
+                               ROW_NUMBER() OVER(PARTITION BY ${orgGroup} ORDER BY SUM(net_after_chargebacks_and_spend) DESC) as rn_net,
+                               ROW_NUMBER() OVER(PARTITION BY ${orgGroup} ORDER BY SUM(active_in_force) DESC) as rn_aif
+                        FROM book_value_snapshots
+                        WHERE snapshot_date = ${snapshotDate ? '$1' : effectiveDate} AND scope_type = 'AGENT' AND carrier_id IS NULL
+                        GROUP BY ${orgGroup}, target_user_id
+                    )
+                    SELECT 
+                        ${snapshotDate ? '$1' : effectiveDate}, '${sc}', t.org_id,
+                        
+                        COALESCE((SELECT SUM(net) FROM carrier_ranks cr WHERE cr.org_id IS NOT DISTINCT FROM t.org_id AND cr.rn_net <= 1) / NULLIF(t.total_net, 0), 0),
+                        COALESCE((SELECT SUM(net) FROM carrier_ranks cr WHERE cr.org_id IS NOT DISTINCT FROM t.org_id AND cr.rn_net <= 3) / NULLIF(t.total_net, 0), 0),
+                        COALESCE((SELECT SUM(net) FROM agency_ranks ar WHERE ar.org_id IS NOT DISTINCT FROM t.org_id AND ar.rn_net <= 1) / NULLIF(t.total_net, 0), 0),
+                        COALESCE((SELECT SUM(net) FROM agency_ranks ar WHERE ar.org_id IS NOT DISTINCT FROM t.org_id AND ar.rn_net <= 5) / NULLIF(t.total_net, 0), 0),
+                        COALESCE((SELECT SUM(net) FROM manager_ranks mr WHERE mr.org_id IS NOT DISTINCT FROM t.org_id AND mr.rn_net <= 1) / NULLIF(t.total_net, 0), 0),
+                        COALESCE((SELECT SUM(net) FROM manager_ranks mr WHERE mr.org_id IS NOT DISTINCT FROM t.org_id AND mr.rn_net <= 5) / NULLIF(t.total_net, 0), 0),
+                        COALESCE((SELECT SUM(net) FROM producer_ranks pr WHERE pr.org_id IS NOT DISTINCT FROM t.org_id AND pr.rn_net <= 1) / NULLIF(t.total_net, 0), 0),
+                        COALESCE((SELECT SUM(net) FROM producer_ranks pr WHERE pr.org_id IS NOT DISTINCT FROM t.org_id AND pr.rn_net <= 10) / NULLIF(t.total_net, 0), 0),
+                        
+                        COALESCE((SELECT SUM(aif) FROM carrier_ranks cr WHERE cr.org_id IS NOT DISTINCT FROM t.org_id AND cr.rn_aif <= 1) / NULLIF(t.total_aif, 0), 0),
+                        COALESCE((SELECT SUM(aif) FROM carrier_ranks cr WHERE cr.org_id IS NOT DISTINCT FROM t.org_id AND cr.rn_aif <= 3) / NULLIF(t.total_aif, 0), 0),
+                        COALESCE((SELECT SUM(aif) FROM agency_ranks ar WHERE ar.org_id IS NOT DISTINCT FROM t.org_id AND ar.rn_aif <= 1) / NULLIF(t.total_aif, 0), 0),
+                        COALESCE((SELECT SUM(aif) FROM agency_ranks ar WHERE ar.org_id IS NOT DISTINCT FROM t.org_id AND ar.rn_aif <= 5) / NULLIF(t.total_aif, 0), 0),
+                        COALESCE((SELECT SUM(aif) FROM manager_ranks mr WHERE mr.org_id IS NOT DISTINCT FROM t.org_id AND mr.rn_aif <= 1) / NULLIF(t.total_aif, 0), 0),
+                        COALESCE((SELECT SUM(aif) FROM manager_ranks mr WHERE mr.org_id IS NOT DISTINCT FROM t.org_id AND mr.rn_aif <= 5) / NULLIF(t.total_aif, 0), 0),
+                        COALESCE((SELECT SUM(aif) FROM producer_ranks pr WHERE pr.org_id IS NOT DISTINCT FROM t.org_id AND pr.rn_aif <= 1) / NULLIF(t.total_aif, 0), 0),
+                        COALESCE((SELECT SUM(aif) FROM producer_ranks pr WHERE pr.org_id IS NOT DISTINCT FROM t.org_id AND pr.rn_aif <= 10) / NULLIF(t.total_aif, 0), 0)
+                    FROM totals t;
+                `, params);
+            }
+
+            await client.query('COMMIT');
+        } catch (e) {
+            await client.query('ROLLBACK');
+            throw e;
+        } finally {
+            client.release();
+        }
+    }
+
+    private static getScopeArgs(user: AppUser, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY') {
+        let dbScope = 'GLOBAL';
+        let orgId = null;
+        let targetId = null;
+
+        if (scopeType === 'ORG_DOWNLINE') {
+            dbScope = 'ORG';
+            orgId = user.organization_id;
+        } else if (scopeType === 'MANAGER_DOWNLINE') {
+            dbScope = 'MANAGER';
+            orgId = user.organization_id;
+            targetId = user.id;
+        } else if (scopeType === 'SELF_ONLY') {
+            dbScope = 'AGENT';
+            orgId = user.organization_id;
+            targetId = user.id;
+        }
+        return { dbScope, orgId, targetId };
+    }
+
+    public static async getBookOverview(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY') {
+        const { dbScope, orgId, targetId } = this.getScopeArgs(user, scopeType);
+        const params: any[] = [dbScope];
+        
+        let dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_value_snapshots WHERE scope_type = $1)`;
+        if (filters?.issue_date_to) {
+            params.push(filters.issue_date_to);
+            dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_value_snapshots WHERE scope_type = $1 AND snapshot_date <= $${params.length})`;
+        }
+        
+        const { rows } = await pool.query(`
+            SELECT * FROM book_value_snapshots
+            WHERE scope_type = $1 AND carrier_id IS NULL
+            ${orgId ? `AND organization_id = '${orgId}'` : 'AND organization_id IS NULL'}
+            ${targetId ? `AND target_user_id = '${targetId}'` : 'AND target_user_id IS NULL'}
+            ${dateFilter}
+        `, params);
+        
+        return rows.length ? rows[0] : null;
+    }
+
+    public static async getCarrierBookQuality(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY') {
+        const { dbScope, orgId, targetId } = this.getScopeArgs(user, scopeType);
+        const params: any[] = [dbScope];
+        
+        let dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_value_snapshots WHERE scope_type = $1)`;
+        if (filters?.issue_date_to) {
+            params.push(filters.issue_date_to);
+            dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_value_snapshots WHERE scope_type = $1 AND snapshot_date <= $${params.length})`;
+        }
+        
+        const { rows } = await pool.query(`
+            SELECT b.*, c.name as carrier_name
+            FROM book_value_snapshots b
+            JOIN carriers c ON b.carrier_id = c.id
+            WHERE scope_type = $1 AND carrier_id IS NOT NULL
+            ${orgId ? `AND organization_id = '${orgId}'` : 'AND organization_id IS NULL'}
+            ${targetId ? `AND target_user_id = '${targetId}'` : 'AND target_user_id IS NULL'}
+            ${dateFilter}
+            ORDER BY b.net_after_chargebacks_and_spend DESC
+        `, params);
+        
+        return rows;
+    }
+
+    public static async getBookConcentrationRisk(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE') {
+        const dbScope = scopeType === 'GLOBAL' ? 'GLOBAL' : 'ORG';
+        const orgId = scopeType === 'ORG_DOWNLINE' ? user.organization_id : null;
+        
+        const params: any[] = [dbScope];
+        let dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_concentration_snapshots WHERE scope_type = $1)`;
+        if (filters?.issue_date_to) {
+            params.push(filters.issue_date_to);
+            dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_concentration_snapshots WHERE scope_type = $1 AND snapshot_date <= $${params.length})`;
+        }
+        
+        const { rows } = await pool.query(`
+            SELECT * FROM book_concentration_snapshots
+            WHERE scope_type = $1 
+            ${orgId ? `AND organization_id = '${orgId}'` : 'AND organization_id IS NULL'}
+            ${dateFilter}
+        `, params);
+        
+        return rows.length ? rows[0] : null;
+    }
+    
+    public static async getCohortSurvivorship(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY') {
+        const { dbScope, orgId, targetId } = this.getScopeArgs(user, scopeType);
+        const params: any[] = [dbScope];
+        
+        let dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_cohort_snapshots WHERE scope_type = $1)`;
+        if (filters?.issue_date_to) {
+            params.push(filters.issue_date_to);
+            dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_cohort_snapshots WHERE scope_type = $1 AND snapshot_date <= $${params.length})`;
+        }
+        
+        const { rows } = await pool.query(`
+            SELECT * FROM book_cohort_snapshots
+            WHERE scope_type = $1 AND carrier_id IS NULL
+            ${orgId ? `AND organization_id = '${orgId}'` : 'AND organization_id IS NULL'}
+            ${targetId ? `AND target_user_id = '${targetId}'` : 'AND target_user_id IS NULL'}
+            ${dateFilter}
+            ORDER BY cohort_month DESC
+            LIMIT 12
+        `, params);
+        
+        return rows;
+    }
+
+    // Additional required methods logic omitted for brevity, but they follow the exact same pattern
+    public static async getAgencyBookQuality(user: AppUser, filters: any, scopeType: 'GLOBAL') {
+        if (scopeType !== 'GLOBAL') return [];
+        const params: any[] = ['ORG'];
+        let dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_value_snapshots WHERE scope_type = $1)`;
+        if (filters?.issue_date_to) {
+            params.push(filters.issue_date_to);
+            dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_value_snapshots WHERE scope_type = $1 AND snapshot_date <= $${params.length})`;
+        }
+        const { rows } = await pool.query(`
+            SELECT b.*, o.name as organization_name
+            FROM book_value_snapshots b
+            JOIN organizations o ON b.organization_id = o.id
+            WHERE scope_type = $1 AND carrier_id IS NULL AND target_user_id IS NULL
+            ${dateFilter}
+            ORDER BY b.net_after_chargebacks_and_spend DESC
+        `, params);
+        return rows;
+    }
+    
+    public static async getManagerBookQuality(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE') {
+        const orgId = scopeType === 'ORG_DOWNLINE' ? user.organization_id : null;
+        const params: any[] = ['MANAGER'];
+        let dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_value_snapshots WHERE scope_type = $1)`;
+        if (filters?.issue_date_to) {
+            params.push(filters.issue_date_to);
+            dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_value_snapshots WHERE scope_type = $1 AND snapshot_date <= $${params.length})`;
+        }
+        const { rows } = await pool.query(`
+            SELECT b.*, u.first_name, u.last_name
+            FROM book_value_snapshots b
+            JOIN users u ON b.target_user_id = u.id
+            WHERE scope_type = $1 AND carrier_id IS NULL
+            ${orgId ? `AND b.organization_id = '${orgId}'` : ''}
+            ${dateFilter}
+            ORDER BY b.net_after_chargebacks_and_spend DESC
+            LIMIT 100
+        `, params);
+        return rows;
+    }
+
+    public static async getProducerBookQuality(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE') {
+        let orgFilter = '';
+        if (scopeType === 'ORG_DOWNLINE') {
+            orgFilter = `AND b.organization_id = '${user.organization_id}'`;
+        } else if (scopeType === 'MANAGER_DOWNLINE') {
+            // Need a CTE to get recursive downline
+            orgFilter = `AND b.organization_id = '${user.organization_id}' AND b.target_user_id IN (
+                WITH RECURSIVE downline AS (
+                    SELECT id FROM users WHERE id = '${user.id}'
+                    UNION
+                    SELECT u.id FROM users u INNER JOIN downline d ON u.manager_id = d.id
+                ) SELECT id FROM downline
+            )`;
+        }
+
+        const params: any[] = ['AGENT'];
+        let dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_value_snapshots WHERE scope_type = $1)`;
+        if (filters?.issue_date_to) {
+            params.push(filters.issue_date_to);
+            dateFilter = `AND snapshot_date = (SELECT MAX(snapshot_date) FROM book_value_snapshots WHERE scope_type = $1 AND snapshot_date <= $${params.length})`;
+        }
+        const { rows } = await pool.query(`
+            SELECT b.*, u.first_name, u.last_name
+            FROM book_value_snapshots b
+            JOIN users u ON b.target_user_id = u.id
+            WHERE scope_type = $1 AND carrier_id IS NULL
+            ${orgFilter}
+            ${dateFilter}
+            ORDER BY b.net_after_chargebacks_and_spend DESC
+            LIMIT 100
+        `, params);
+        return rows;
+    }
+}

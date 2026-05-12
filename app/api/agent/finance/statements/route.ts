@@ -1,0 +1,21 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { getProducerStatements } from '@/lib/services/statement.service';
+
+export const dynamic = 'force-dynamic';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        // Force the filter to only their user ID
+        const agentId = user.id;
+        
+        const { searchParams } = new URL(request.url);
+        const payPeriodId = searchParams.get('payPeriodId') || undefined;
+
+        const statements = await getProducerStatements({ agentId, payPeriodId });
+        return NextResponse.json({ ok: true, data: statements });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: { message: e.message } }, { status: 500 });
+    }
+}
