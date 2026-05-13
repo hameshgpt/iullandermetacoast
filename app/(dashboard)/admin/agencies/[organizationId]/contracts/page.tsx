@@ -125,6 +125,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                             <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Product Category</label>
                             <select value={productType} onChange={e => setProductType(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
                                 <option value="ALL">ALL (Default)</option>
+                                <option value="FINAL_EXPENSE">Final Expense</option>
                                 <option value="TERM">Term Life</option>
                                 <option value="WHOLE_LIFE">Whole Life</option>
                                 <option value="IUL">Indexed Universal Life</option>

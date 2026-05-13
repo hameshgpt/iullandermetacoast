@@ -32,6 +32,7 @@ export function Sidebar() {
         { label: 'Ad Performance', href: '/admin/ad-performance', icon: Activity, show: isOps },
         { label: 'Replacement Attribution', href: '/reporting/intercept', icon: Target, show: isOps },
         { label: 'Carrier Flip Analytics', href: '/reporting/carrier-flips', icon: PieChart, show: isOps },
+        { label: 'Agency Management', href: '/admin/agencies', icon: Briefcase, show: isOps },
         { label: 'User Management', href: '/admin/users', icon: Shield, show: isOps },
         { label: 'Lead Sources', href: '/admin/lead-sources', icon: GitMerge, show: isOps },
         { label: 'Carrier Management', href: '/admin/carriers', icon: Database, show: isOps },

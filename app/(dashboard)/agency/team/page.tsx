@@ -163,7 +163,7 @@ export default function AgencyTeamPage() {
                                 <select value={reportsTo} onChange={e => setReportsTo(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
                                     <option value="">-- Direct to Agency --</option>
                                     {team.filter(m => m.membership_role === 'ORG_MANAGER' || m.membership_role === 'ORG_OWNER').map(m => (
-                                        <option key={m.user_id} value={m.user_id}>{m.first_name} {m.last_name} ({m.membership_role})</option>
+                                        <option key={m.id} value={m.id}>{m.first_name} {m.last_name} ({m.membership_role})</option>
                                     ))}
                                 </select>
                             </div>

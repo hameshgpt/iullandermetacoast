@@ -125,10 +125,10 @@ export default function AgencyCompensationPage() {
                     <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-x-6 gap-y-5 max-w-2xl">
                         <div className="col-span-2">
                             <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Target User</label>
-                            <select required value={targetUserId} onChange={e => setTargetUserId(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
+                            <select id="targetUserId" required value={targetUserId} onChange={e => setTargetUserId(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
                                 <option value="">-- Select Team Member --</option>
                                 {team.map(m => (
-                                    <option key={m.user_id} value={m.user_id}>{m.first_name} {m.last_name} ({m.membership_role})</option>
+                                    <option key={m.id} value={m.id}>{m.first_name} {m.last_name} ({m.membership_role})</option>
                                 ))}
                             </select>
                         </div>

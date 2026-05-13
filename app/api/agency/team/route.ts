@@ -6,8 +6,7 @@ export async function GET(request: NextRequest) {
     try {
         const user = await requireUser();
         
-        // Ensure user is an ORG_ADMIN or ORG_OWNER
-        if (user.membership_role !== 'ORG_ADMIN' && user.membership_role !== 'ORG_OWNER') {
+        if (user.membership_role !== 'ORG_ADMIN' && user.membership_role !== 'ORG_OWNER' && user.membership_role !== 'ORG_MANAGER') {
             return NextResponse.json({ ok: false, error: { message: 'Forbidden', code: 'FORBIDDEN' } }, { status: 403 });
         }
 

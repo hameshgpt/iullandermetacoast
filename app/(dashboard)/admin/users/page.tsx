@@ -20,6 +20,7 @@ export default function AdminUsersPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [showCreate, setShowCreate] = useState(false);
+    const [filter, setFilter] = useState<'ACTIVE' | 'DISABLED' | 'ALL'>('ACTIVE');
 
     // Form
     const [fName, setFName] = useState('');
@@ -134,7 +135,7 @@ export default function AdminUsersPage() {
         <div className="w-full relative space-y-6" data-testid="admin-users-page">
             <EntityHeader 
                 title="User Management"
-                subtitle="Active personnel identity and platform access."
+                subtitle="Create agencies from Agency Management. Use this page only to manage platform identities."
                 actions={
                     <button 
                         onClick={() => setShowCreate(!showCreate)}
@@ -144,6 +145,13 @@ export default function AdminUsersPage() {
                     </button>
                 }
             />
+
+            {/* Filters */}
+            <div className="flex items-center space-x-2 border-b border-slate-200 pb-2">
+                <button onClick={() => setFilter('ACTIVE')} className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${filter === 'ACTIVE' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Active</button>
+                <button onClick={() => setFilter('DISABLED')} className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${filter === 'DISABLED' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Disabled</button>
+                <button onClick={() => setFilter('ALL')} className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${filter === 'ALL' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:bg-slate-100'}`}>All</button>
+            </div>
 
             {/* Reset Password Modal */}
             {resetUserId && (
@@ -236,7 +244,7 @@ export default function AdminUsersPage() {
                             </tr>
                         </thead>
                         <tbody className="bg-transparent divide-y divide-slate-50">
-                            {users.map(u => {
+                            {users.filter(u => filter === 'ALL' ? true : filter === 'ACTIVE' ? u.is_active : !u.is_active).map(u => {
                                 const isHighlighted = highlightId === u.id;
                                 return (
                                 <tr key={u.id} className={`${isHighlighted ? 'bg-amber-50/60 shadow-inner border-l-2 border-amber-400' : 'hover:bg-slate-50/50'} transition-all duration-700`}>

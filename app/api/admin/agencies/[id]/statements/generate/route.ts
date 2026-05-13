@@ -100,10 +100,11 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                 // 1. Fetch Policy & Commission Data
                 const pcRes = await client.query(`
                     SELECT pc.*, p.annual_premium as pol_annual_premium, p.carrier_id, COALESCE(p.issued_product_variant, 'FINAL_EXPENSE') as product_type, p.effective_date,
-                           p.client_id, u.manager_id, pc.agent_advance_months
+                           p.client_id, om.reports_to_user_id as manager_id, pc.agent_advance_months
                     FROM policy_commissions pc
                     JOIN policies p ON pc.policy_id = p.id
                     JOIN users u ON pc.agent_id = u.id
+                    JOIN organization_memberships om ON u.id = om.user_id AND om.organization_id = pc.organization_id
                     WHERE pc.id = $1 AND pc.organization_id = $2
                 `, [policy_commission_id, orgId]);
 

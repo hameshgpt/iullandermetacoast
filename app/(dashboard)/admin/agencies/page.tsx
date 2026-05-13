@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { EntityHeader } from '@/components/ui/entity-header';
 import { Plus } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 type AgencyRow = {
     id: string;
@@ -23,6 +24,7 @@ export default function AdminAgenciesPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [showCreate, setShowCreate] = useState(false);
+    const router = useRouter();
 
     // Form
     const [name, setName] = useState('');
@@ -70,9 +72,8 @@ export default function AdminAgenciesPage() {
                 const data = await res.json();
                 throw new Error(data.error?.message || 'Failed to create');
             }
-            setShowCreate(false);
-            setName(''); setLegalName('');
-            fetchAgencies();
+            const data = await res.json();
+            router.push(`/admin/agencies/${data.agency.id}`);
         } catch (err: any) {
             alert(err.message);
         } finally {
@@ -142,9 +143,26 @@ export default function AdminAgenciesPage() {
                 </div>
             )}
 
-            <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden">
-                <div className="overflow-x-auto">
-                    <table className="w-full text-sm text-left align-middle border-collapse">
+            {!showCreate && agencies.filter(a => a.org_type !== 'MASTER_AGENCY').length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-20 bg-white border border-slate-200 border-dashed rounded-2xl">
+                    <div className="w-12 h-12 bg-brand-navy/5 rounded-xl flex items-center justify-center mb-4">
+                        <Plus className="w-6 h-6 text-brand-navy/60" />
+                    </div>
+                    <h3 className="text-sm font-semibold text-slate-900 mb-1">No agencies yet</h3>
+                    <p className="text-[13px] text-slate-500 mb-6 text-center max-w-sm">
+                        Create the first agency to begin managing contracts, downlines, and compensation schedules.
+                    </p>
+                    <button 
+                        onClick={() => setShowCreate(true)}
+                        className="px-5 py-2.5 bg-brand-navy text-white text-[13px] font-medium rounded-lg shadow-sm hover:bg-slate-800 transition-colors"
+                    >
+                        Create Agency
+                    </button>
+                </div>
+            ) : (
+                <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden">
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-sm text-left align-middle border-collapse">
                         <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
                             <tr>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Organization</th>
@@ -195,7 +213,7 @@ export default function AdminAgenciesPage() {
                         </tbody>
                     </table>
                 </div>
-            </div>
+            )}
         </div>
     );
 }
