@@ -73,7 +73,7 @@ export default function AdminAgenciesPage() {
                 throw new Error(data.error?.message || 'Failed to create');
             }
             const data = await res.json();
-            router.push(`/admin/agencies/${data.agency.id}`);
+            router.push(`/admin/agencies/${data.agency.id}/contracts`);
         } catch (err: any) {
             alert(err.message);
         } finally {

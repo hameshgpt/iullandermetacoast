@@ -93,18 +93,14 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
 
     return (
         <div className="w-full relative space-y-6">
-            <EntityHeader 
-                title="Meta Coast Agency Contracts"
-                subtitle="Manage upstream maximum payout caps for this agency."
-                actions={
-                    <button 
-                        onClick={() => setShowForm(!showForm)}
-                        className="inline-flex items-center justify-center rounded-md bg-brand-navy border border-transparent px-4 py-2 text-[13px] font-medium text-white shadow-sm hover:bg-brand-navy/90 transition-colors"
-                    >
-                        {showForm ? 'Cancel' : <><Plus className="mr-1.5 h-4 w-4" /> New Contract</>}
-                    </button>
-                }
-            />
+            <div className="flex justify-end">
+                <button 
+                    onClick={() => setShowForm(!showForm)}
+                    className="inline-flex items-center justify-center rounded-md bg-brand-navy border border-transparent px-4 py-2 text-[13px] font-medium text-white shadow-sm hover:bg-brand-navy/90 transition-colors"
+                >
+                    {showForm ? 'Cancel' : <><Plus className="mr-1.5 h-4 w-4" /> New Contract</>}
+                </button>
+            </div>
 
             {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm">{error}</div>}
 
