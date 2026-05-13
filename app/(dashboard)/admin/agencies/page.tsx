@@ -213,6 +213,7 @@ export default function AdminAgenciesPage() {
                         </tbody>
                     </table>
                 </div>
+            </div>
             )}
         </div>
     );
