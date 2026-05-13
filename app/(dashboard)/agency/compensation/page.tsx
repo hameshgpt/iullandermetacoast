@@ -3,27 +3,97 @@
 import React, { useState, useEffect } from 'react';
 import { EntityHeader } from '@/components/ui/entity-header';
 import { exportToCsv } from '@/lib/utils/export';
+import { Plus } from 'lucide-react';
 
 export default function AgencyCompensationPage() {
     const [rules, setRules] = useState<any[]>([]);
+    const [team, setTeam] = useState<any[]>([]);
+    const [orgId, setOrgId] = useState('');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+    const [showCreate, setShowCreate] = useState(false);
+    const [targetUserId, setTargetUserId] = useState('');
+    const [carrierId, setCarrierId] = useState('');
+    const [productType, setProductType] = useState('FINAL_EXPENSE');
+    const [payoutRole, setPayoutRole] = useState('AGENT');
+    const [assignmentType, setAssignmentType] = useState('INTERNAL_PAYOUT');
+    const [payoutPercent, setPayoutPercent] = useState('');
+    const [startDate, setStartDate] = useState(new Date().toISOString().split('T')[0]);
+    const [submitting, setSubmitting] = useState(false);
+    const [createError, setCreateError] = useState('');
+    const [createSuccess, setCreateSuccess] = useState('');
+
+    // In a real app we'd fetch carriers. Hardcoding a few for the proof per requirement.
+    const activeCarriers = [
+        { id: '2c5a2c28-9844-482a-a9e9-123456789012', name: 'Americo' },
+        { id: '3c5a2c28-9844-482a-a9e9-123456789013', name: 'Mutual of Omaha' }
+    ];
+
     useEffect(() => {
-        fetchRules();
+        fetchData();
     }, []);
 
-    async function fetchRules() {
+    async function fetchData() {
         setLoading(true);
         try {
-            const res = await fetch('/api/agency/compensation');
-            if (!res.ok) throw new Error('Failed to fetch comp rules');
-            const data = await res.json();
-            setRules(data.data?.rules || []);
+            const [compRes, teamRes] = await Promise.all([
+                fetch('/api/agency/compensation'),
+                fetch('/api/agency/team?limit=1000&offset=0')
+            ]);
+            
+            if (!compRes.ok) throw new Error('Failed to fetch comp rules');
+            if (!teamRes.ok) throw new Error('Failed to fetch team');
+            
+            const compData = await compRes.json();
+            const teamData = await teamRes.json();
+            
+            setRules(compData.data?.rules || []);
+            setOrgId(compData.data?.organization_id || '');
+            setTeam(teamData.data?.team || []);
         } catch (err: any) {
             setError(err.message);
         } finally {
             setLoading(false);
+        }
+    }
+
+    async function handleSubmit(e: React.FormEvent) {
+        e.preventDefault();
+        if (submitting) return;
+        setSubmitting(true);
+        setCreateError('');
+        setCreateSuccess('');
+
+        try {
+            if (!orgId) throw new Error('Organization ID not found');
+
+            const res = await fetch(`/api/admin/agencies/${orgId}/users/${targetUserId}/comp`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    carrier_id: carrierId || null,
+                    product_type: productType,
+                    payout_role: payoutRole,
+                    contract_assignment_type: assignmentType,
+                    payout_percent: parseFloat(payoutPercent),
+                    effective_start_date: startDate,
+                    phase45_run_id: 'ui_proof_run'
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.error?.message || 'Failed to save compensation rule');
+            }
+            
+            setCreateSuccess('Compensation rule saved successfully!');
+            fetchData();
+            // Reset fields
+            setPayoutPercent('');
+        } catch (err: any) {
+            setCreateError(err.message);
+        } finally {
+            setSubmitting(false);
         }
     }
 
@@ -32,13 +102,72 @@ export default function AgencyCompensationPage() {
     };
 
     return (
-        <div className="w-full relative space-y-6">
+        <div className="w-full relative space-y-6" data-testid="agency-comp-page">
             <EntityHeader 
                 title="Agency Compensation Rules"
-                subtitle="View the active compensation rules configured for your team members."
+                subtitle="View and manage the active compensation rules configured for your team members."
+                actions={
+                    <button 
+                        onClick={() => setShowCreate(!showCreate)}
+                        className="inline-flex items-center justify-center rounded-md bg-brand-navy border border-transparent px-4 py-2 text-[13px] font-medium text-white shadow-sm hover:bg-brand-navy/90 transition-colors"
+                    >
+                        {showCreate ? 'Cancel' : <><Plus className="mr-1.5 h-4 w-4" /> Set Compensation</>}
+                    </button>
+                }
             />
 
-            <div className="flex justify-between items-center mb-4">
+            {showCreate && (
+                <div className="bg-transparent rounded-2xl border border-brand-accent/20 border-dashed overflow-hidden p-8" data-testid="set-comp-form">
+                    <h3 className="text-lg font-medium text-slate-800 mb-6">Set User Compensation</h3>
+                    {createError && <div className="mb-4 p-3 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm" data-testid="comp-error">{createError}</div>}
+                    {createSuccess && <div className="mb-4 p-4 bg-emerald-50 text-emerald-700 rounded-md border border-emerald-100 text-sm" data-testid="comp-success">{createSuccess}</div>}
+                    
+                    <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-x-6 gap-y-5 max-w-2xl">
+                        <div className="col-span-2">
+                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Target User</label>
+                            <select required value={targetUserId} onChange={e => setTargetUserId(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
+                                <option value="">-- Select Team Member --</option>
+                                {team.map(m => (
+                                    <option key={m.user_id} value={m.user_id}>{m.first_name} {m.last_name} ({m.membership_role})</option>
+                                ))}
+                            </select>
+                        </div>
+                        <div className="col-span-2 sm:col-span-1">
+                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Carrier (Optional)</label>
+                            <select value={carrierId} onChange={e => setCarrierId(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
+                                <option value="">-- All Carriers --</option>
+                                {activeCarriers.map(c => (
+                                    <option key={c.id} value={c.id}>{c.name}</option>
+                                ))}
+                            </select>
+                        </div>
+                        <div className="col-span-2 sm:col-span-1">
+                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Product Category</label>
+                            <select value={productType} onChange={e => setProductType(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
+                                <option value="ALL">ALL</option>
+                                <option value="FINAL_EXPENSE">Final Expense</option>
+                                <option value="TERM">Term Life</option>
+                                <option value="IUL">IUL</option>
+                            </select>
+                        </div>
+                        <div className="col-span-2 sm:col-span-1">
+                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Payout %</label>
+                            <input required type="number" step="0.01" value={payoutPercent} onChange={e => setPayoutPercent(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" placeholder="e.g. 80.00" />
+                        </div>
+                        <div className="col-span-2 sm:col-span-1">
+                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Effective Date</label>
+                            <input required type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" />
+                        </div>
+                        <div className="col-span-2 mt-2">
+                            <button type="submit" disabled={submitting || !targetUserId} className="px-8 py-3 rounded-lg text-white font-medium text-[13px] bg-brand-navy disabled:opacity-50">
+                                {submitting ? 'Saving...' : 'Set Compensation'}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            )}
+
+            <div className="flex justify-between items-center mb-4 mt-6">
                 <button 
                     onClick={handleExport}
                     className="px-4 py-2 text-sm font-medium bg-white border border-slate-200 text-slate-700 rounded-md shadow-sm hover:bg-slate-50 transition-colors"
@@ -69,10 +198,10 @@ export default function AgencyCompensationPage() {
                                     <td className="px-6 py-4 font-medium text-slate-800">
                                         {rule.first_name} {rule.last_name}
                                     </td>
-                                    <td className="px-6 py-4 text-slate-500">{rule.carrier_name}</td>
+                                    <td className="px-6 py-4 text-slate-500">{rule.carrier_name || 'All Carriers'}</td>
                                     <td className="px-6 py-4 text-slate-500">{rule.product_type}</td>
                                     <td className="px-6 py-4 text-right font-mono font-medium text-brand-navy">
-                                        {rule.payout_percent}%
+                                        {parseFloat(rule.payout_percent).toFixed(2)}%
                                     </td>
                                     <td className="px-6 py-4">
                                         {(!rule.effective_end_date || new Date(rule.effective_end_date) > new Date()) ? (

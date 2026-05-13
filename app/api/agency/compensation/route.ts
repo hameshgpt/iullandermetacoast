@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
             ORDER BY u.last_name ASC, c.name ASC
         `, [user.organization_id]);
 
-        return NextResponse.json({ ok: true, data: { rules: rows } });
+        return NextResponse.json({ ok: true, data: { rules: rows, organization_id: user.organization_id } });
     } catch (e: any) {
         return NextResponse.json({ ok: false, error: { message: e.message } }, { status: 500 });
     }
