@@ -8,29 +8,78 @@ import { usePathname } from 'next/navigation';
 export default function AgencyAdminLayout({ children, params }: { children: React.ReactNode, params: { organizationId: string } }) {
     const pathname = usePathname();
     const [agencyName, setAgencyName] = useState('Agency Details');
+    const [hasContracts, setHasContracts] = useState(true); // default true to avoid flicker
+    const [hasOwner, setHasOwner] = useState(true);
     
     useEffect(() => {
-        // Fetch agency name (optional enhancement)
+        // Fetch agency name
         fetch('/api/admin/agencies')
             .then(res => res.json())
             .then(data => {
                 if (data.ok) {
                     const ag = data.agencies.find((a: any) => a.id === params.organizationId);
-                    if (ag) setAgencyName(ag.name);
+                    if (ag) {
+                        setAgencyName(ag.name);
+                        // If they don't have an owner user ID mapped, or just generally check
+                        setHasOwner(!!ag.owner_user_id);
+                    }
                 }
             })
             .catch(() => {});
+
+        // Fetch contracts to see if they need to set a cap
+        fetch(`/api/admin/agencies/${params.organizationId}/contracts`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.ok) {
+                    setHasContracts(data.contracts && data.contracts.length > 0);
+                }
+            })
+            .catch(() => {});
+            
+        // Double check owner from users
+        fetch(`/api/admin/users?organization_id=${params.organizationId}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.ok && data.users) {
+                    setHasOwner(data.users.length > 0);
+                }
+            })
+            .catch(() => {});
+            
     }, [params.organizationId]);
 
     const isContracts = pathname.includes('/contracts');
     const isTeam = pathname.includes('/team');
 
     return (
-        <div className="w-full relative space-y-6">
+        <div className="w-full relative space-y-6" data-testid="agency-admin-layout">
             <EntityHeader 
                 title={agencyName}
                 subtitle="Manage agency organization settings, upstream payout caps, and downline team."
             />
+
+            {!hasContracts && (
+                <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-center justify-between">
+                    <p className="text-sm font-medium text-amber-800">
+                        Next: Set this agency’s contract cap
+                    </p>
+                    <Link href={`/admin/agencies/${params.organizationId}/contracts`} className="text-xs font-semibold bg-white border border-amber-200 text-amber-800 px-3 py-1.5 rounded-md hover:bg-amber-100 transition-colors">
+                        Go to Contracts
+                    </Link>
+                </div>
+            )}
+
+            {hasContracts && !hasOwner && (
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-center justify-between">
+                    <p className="text-sm font-medium text-blue-800">
+                        Next: Invite the agency owner
+                    </p>
+                    <Link href={`/admin/agencies/${params.organizationId}/team`} className="text-xs font-semibold bg-white border border-blue-200 text-blue-800 px-3 py-1.5 rounded-md hover:bg-blue-100 transition-colors">
+                        Go to Team
+                    </Link>
+                </div>
+            )}
 
             <div className="border-b border-slate-200">
                 <nav className="-mb-px flex space-x-8">

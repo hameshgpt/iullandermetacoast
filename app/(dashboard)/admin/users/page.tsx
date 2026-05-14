@@ -26,7 +26,7 @@ export default function AdminUsersPage() {
     const [fName, setFName] = useState('');
     const [lName, setLName] = useState('');
     const [email, setEmail] = useState('');
-    const [role, setRole] = useState('AGENT');
+    const [role, setRole] = useState('OPS');
     const [pwd, setPwd] = useState('');
     const [createSubmitting, setCreateSubmitting] = useState(false);
 
@@ -133,16 +133,29 @@ export default function AdminUsersPage() {
 
     return (
         <div className="w-full relative space-y-6" data-testid="admin-users-page">
+            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-4">
+                <p className="text-sm font-medium text-amber-800">
+                    User Management is for platform-level identities only. To create an agency, agency owner, manager, or agent, go to Agency Management.
+                </p>
+            </div>
             <EntityHeader 
                 title="User Management"
-                subtitle="Create agencies from Agency Management. Use this page only to manage platform identities."
+                subtitle="Manage global system users."
                 actions={
-                    <button 
-                        onClick={() => setShowCreate(!showCreate)}
-                        className="inline-flex items-center justify-center rounded-md bg-white border border-slate-200 px-4 py-2 text-[13px] font-medium text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 transition-colors"
-                    >
-                        {showCreate ? 'Cancel Session' : <><Plus className="mr-1.5 h-4 w-4 text-slate-400" /> New User</>}
-                    </button>
+                    <div className="flex space-x-3">
+                        <a 
+                            href="/admin/agencies"
+                            className="inline-flex items-center justify-center rounded-md bg-brand-navy border border-transparent px-4 py-2 text-[13px] font-medium text-white shadow-sm hover:bg-slate-800 transition-colors"
+                        >
+                            Create Agency in Agency Management
+                        </a>
+                        <button 
+                            onClick={() => setShowCreate(!showCreate)}
+                            className="inline-flex items-center justify-center rounded-md bg-white border border-slate-200 px-4 py-2 text-[13px] font-medium text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 transition-colors"
+                        >
+                            {showCreate ? 'Cancel Session' : <><Plus className="mr-1.5 h-4 w-4 text-slate-400" /> New Platform User</>}
+                        </button>
+                    </div>
                 }
             />
 
@@ -195,7 +208,7 @@ export default function AdminUsersPage() {
 
             {showCreate && (
                 <div className="bg-transparent rounded-2xl border border-brand-accent/20 border-dashed sys-tbl-shell overflow-hidden p-8 relative">
-                    <h3 className="text-lg font-medium text-slate-800 mb-6">Provision Identity</h3>
+                    <h3 className="text-lg font-medium text-slate-800 mb-6">Provision Platform Identity</h3>
                     <form onSubmit={handleCreate} className="grid grid-cols-2 gap-x-6 gap-y-5 max-w-2xl">
                         <div>
                             <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">First Name</label>
@@ -212,9 +225,6 @@ export default function AdminUsersPage() {
                         <div className="col-span-2 sm:col-span-1">
                             <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Platform Role</label>
                             <select value={role} onChange={e => setRole(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-[14px] bg-slate-50/50 focus:bg-white focus:border-brand-navy outline-none transition-all">
-                                <option value="AGENT">AGENT</option>
-                                <option value="RECRUITER">RECRUITER</option>
-                                <option value="MANAGER">MANAGER</option>
                                 <option value="OPS">OPS</option>
                                 <option value="ADMIN">ADMIN</option>
                             </select>
