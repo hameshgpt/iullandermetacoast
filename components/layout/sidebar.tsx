@@ -7,7 +7,7 @@ import { useUser, hasCapability } from '@/hooks/use-user';
 import {
     LayoutDashboard, Users, FileText, FileSignature,
     Briefcase, CalendarClock, Shield, Database,
-    CreditCard, Plus, GitMerge, Target, PieChart, Activity
+    CreditCard, Plus, GitMerge, Target, PieChart, Activity, Building
 } from 'lucide-react';
 
 export function Sidebar() {
@@ -31,6 +31,7 @@ export function Sidebar() {
         // Admins & Ops exclusive
         { label: 'Marketing Analytics', href: '/admin/marketing/ad-performance', icon: Activity, show: isOps },
         { label: 'Agency Management', href: '/admin/agencies', icon: Briefcase, show: isOps },
+        { label: 'Meta Coast HQ', href: '/admin/agencies/11111111-1111-1111-1111-111111111111/team', icon: Building, show: isOps },
         { label: 'User Management', href: '/admin/users', icon: Shield, show: isOps },
         { label: 'Lead Sources', href: '/admin/lead-sources', icon: GitMerge, show: isOps },
         { label: 'Carrier Management', href: '/admin/carriers', icon: Database, show: isOps },
