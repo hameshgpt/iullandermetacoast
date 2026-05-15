@@ -1,12 +1,19 @@
-import { neon } from '@neondatabase/serverless';
-import 'dotenv/config';
-const sql = neon(process.env.DATABASE_URL!);
+import { Pool } from 'pg';
+import * as dotenv from 'dotenv';
+dotenv.config({ path: '.env.production.local' });
+
 async function run() {
-    const res = await sql`
-        SELECT column_name 
-        FROM information_schema.columns 
-        WHERE table_name = 'system_events'
-    `;
-    console.log(res.map(r => r.column_name).join(', '));
+    const pool = new Pool({ connectionString: process.env.POSTGRES_URL_NON_POOLING, ssl: true });
+    try {
+        const res = await pool.query(`
+            SELECT column_name, data_type 
+            FROM information_schema.columns 
+            WHERE table_name = 'agency_invites'
+        `);
+        console.log(res.rows);
+    } catch(e: any) {
+        console.error(e.message);
+    }
+    await pool.end();
 }
-run();
+run().catch(console.error);

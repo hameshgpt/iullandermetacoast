@@ -66,6 +66,10 @@ async function runTest() {
         await page.goto(`${url}/admin/agencies`);
         await sleep(3000);
         await page.screenshot({ path: path.join(outDir, 'agency_management_empty_state_clean.png') });
+        const btn = await page.$('button:has-text("New Agency")');
+        if (btn) await btn.click();
+        await sleep(1000);
+        await page.screenshot({ path: path.join(outDir, 'create_agency_form_clean.png') });
 
         // Go to specific org overview
         console.log('Navigating to Agency Overview...');

@@ -90,7 +90,7 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
             const orgsRes = await client.query(`SELECT count(*) as count FROM organizations`);
             roster.total_agencies = parseInt(orgsRes.rows[0].count, 10);
             
-            const stmtsRes = await client.query(`SELECT count(*) as count FROM commission_statement_runs`);
+            const stmtsRes = await client.query(`SELECT count(*) as count FROM agency_statements`);
             roster.total_statements = parseInt(stmtsRes.rows[0].count, 10);
 
             const recruitingRes = await client.query(`SELECT stage, COUNT(*) as count FROM recruiting_candidates GROUP BY stage`);

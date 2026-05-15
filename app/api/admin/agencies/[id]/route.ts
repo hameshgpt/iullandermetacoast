@@ -25,7 +25,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
             const scheduleApplied = contractsRes.rowCount !== null && contractsRes.rowCount > 0;
 
             // Check if agency owner invited (look for ORG_OWNER or ORG_ADMIN in agency_invites)
-            const inviteRes = await client.query(`SELECT status, sent_at, accepted_at, email FROM agency_invites WHERE organization_id = $1 AND role IN ('ORG_OWNER', 'ORG_ADMIN') ORDER BY sent_at DESC LIMIT 1`, [params.id]);
+            const inviteRes = await client.query(`SELECT status, created_at as sent_at, accepted_at, email FROM agency_invites WHERE organization_id = $1 AND invited_role IN ('ORG_OWNER', 'ORG_ADMIN') ORDER BY created_at DESC LIMIT 1`, [params.id]);
             const ownerInvited = inviteRes.rowCount !== null && inviteRes.rowCount > 0;
             const ownerInviteDetails = ownerInvited ? inviteRes.rows[0] : null;
 
