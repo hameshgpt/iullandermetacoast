@@ -1,0 +1,29 @@
+# Phase 38: Executive Book Intelligence Alerts
+
+The determinist, threshold-based alert engine has been fully implemented into the Intelligence Engine with full production controls.
+
+This phase successfully decoupled alert notification into an in-app persistence layer, protecting against cron collisions with durable idempotency rules and preventing duplicate generation across identical metric readings.
+
+### What Was Achieved
+
+1. **Database Schema & Alert Rules**
+   - The `043_phase38_executive_alerts.sql` migration was updated and successfully applied.
+   - It seeded strict rules mapping to `CRITICAL` or `WARNING` thresholds based on persistency rates, chargeback spikes, active producer counts, concentration share risk, and core system-health metrics.
+   - Created the persistent `book_intelligence_alerts` table tracking alerts with comprehensive lifecycle fields (`updated_at`, `dismissed_at`, `resolved_at`, and corresponding user attribution fields).
+
+2. **Durable Idempotency**
+   - Migrated from a partial index to a strict `dedupe_key` model (`alert_date|rule_key|alert_type|scope_type|organization_id|target_user_id|carrier_id|cohort_month|metric_name`).
+   - This ensures that if an alert is acknowledged or dismissed, a subsequent cron run on the same date will safely update its metadata via `ON CONFLICT (dedupe_key) DO UPDATE` without creating a duplicate "OPEN" alert.
+
+3. **Native SQL Generation Engine**
+   - Engineered the `BookIntelligenceAlertsService` engine to evaluate condition logic completely inside PostgreSQL (`INSERT INTO ... SELECT`) instead of pulling thousands of records into the Node.js application memory. 
+   - Dynamically reads `rule.metadata.source` to map rule sets directly to their evaluation tables (`book_value_snapshots`, `book_cohort_snapshots`, `book_concentration_snapshots`).
+
+4. **In-App Integration (UI)**
+   - Created `BookAlertsPanel.tsx`, giving administrators and agencies interactive control to `ACKNOWLEDGE` and `DISMISS` actionable warnings.
+   - Fast lookups powered by the dedicated `idx_bia_open_alerts` index.
+
+5. **Engine Chaining**
+   - The generation flow was hooked into the `generateBookSnapshotsWithAudit` logic. Every time the engine generates snapshots (whether manual or via Vercel cron), it automatically parses the generated values against active rule thresholds to update or spawn alerts.
+
+Phase 38 is officially ready for review and locking! 🚀

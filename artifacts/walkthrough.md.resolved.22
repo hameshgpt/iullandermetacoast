@@ -1,0 +1,46 @@
+# Phase 38: Executive Book Intelligence Alerts
+
+The core evaluation logic and state machine for the `BookIntelligenceAlertsService` is complete! This release implements robust, incident-style lifecycle tracking directly within the database logic.
+
+### What Was Achieved
+
+#### 1. Daily Duplicate Prevention (Durable Idempotency)
+- Replaced the date-based idempotency pattern with a single-incident model. 
+- The dedupe key evaluates strictly on business logic elements (`rule_key|alert_type|scope_type|organization_id|target_user_id|carrier_id|cohort_month|metric_name`).
+- Generates **one persistent alert** that stays OPEN while the condition remains active. Subsequent chron generations simply refresh `snapshot_date`, `metric_value`, and increment an `occurrence_count` metadata property.
+
+#### 2. Advanced Lifecycle State Machine
+Handled natively via the `ON CONFLICT` clause to prevent application-side memory bloat:
+- **Condition Remains True**:
+  - `OPEN` ➡ stays `OPEN` (Updates values).
+  - `ACKNOWLEDGED` ➡ stays `ACKNOWLEDGED` (Preserves ACK fields/user, updates values).
+  - `DISMISSED` ➡ stays `DISMISSED` (Ignores condition to prevent reopening).
+  - `RESOLVED` ➡ reopens to `OPEN` (The issue returned).
+- **Condition Clears (Auto-Resolution)**:
+  - If a previously `OPEN` or `ACKNOWLEDGED` alert's dedupe key is missing from the most recent generation run, the engine runs an `UPDATE` sweep mapping those abandoned alerts to `RESOLVED` with an `"auto_resolved": true` metadata tag.
+
+#### 3. System Health Diagnosing
+Added specific system health rule parsing targeting the `book_snapshot_runs` diagnostic data:
+- Evaluates `system_last_run_failed` directly against the last completion status.
+- Evaluates `system_snapshot_stale`, measuring the drift from the latest `SUCCESS` run `completed_at` to detect stalled crons.
+- Evaluates `system_missing_table_rows` verifying `value`, `cohort`, and `concentration` population.
+- All health alerts emit natively as `GLOBAL` scope for Admin/Ops.
+
+#### 4. Strict Hierarchical Reads (RBAC)
+Implemented `getOpenAlertsForUser`:
+- **Admins**: View all.
+- **Agencies**: View `ORG`, `MANAGER`, and `AGENT` scope alerts isolated to their `organization_id`.
+- **Managers**: Recursively maps their downline using a `WITH RECURSIVE` CTE across `organization_memberships` to return their self-scoped MANAGER alerts and all descendant AGENT alerts.
+- **Producers**: Restricts to `AGENT` scope where `target_user_id` matches.
+
+#### 5. Safe Operations Integration
+Wrapped `generateAlertsForSnapshot()` inside `generateBookSnapshotsWithAudit()` with a discrete `try/catch` block. If the alert engine crashes (e.g., due to an invalid rule configuration), the successful data snapshot commits cleanly, while the alert failure is recorded cleanly inside `book_snapshot_runs.metadata.alert_error`.
+
+---
+
+### Verification
+The `scratch_verify_phase38_alerts.ts` successfully executed:
+- Created 2,846 contextual alerts across 29 test accounts.
+- Zero duplicate dedupe collisions during idempotency stress tests.
+- Reopened a manually resolved alert.
+- Safely auto-resolved a seeded ghost alert.

@@ -1,0 +1,377 @@
+## app/api/admin/attribution/overview/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        if (!['ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        const { searchParams } = new URL(request.url);
+        const data = await AttributionTruthService.getAttributionOverview(user, Object.fromEntries(searchParams), 'GLOBAL');
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/admin/attribution/batches/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        if (!['ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        const { searchParams } = new URL(request.url);
+        const data = await AttributionTruthService.listSpendBatches(user);
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/admin/attribution/batches/[id]/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        if (!['ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        const data = await AttributionTruthService.getSpendBatchDetail(user, params.id);
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/admin/attribution/batches/[id]/allocate/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        if (!['ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        const data = await AttributionTruthService.getSpendBatchDetail(user, params.id);
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/admin/attribution/batches/[id]/reconcile/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        if (!['ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        const data = await AttributionTruthService.reconcileSpendBatch(user, params.id);
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/admin/attribution/agents/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        if (!['ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        const { searchParams } = new URL(request.url);
+        const data = await AttributionTruthService.getAgentAttribution(user, Object.fromEntries(searchParams), 'GLOBAL');
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/admin/attribution/managers/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        if (!['ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        const { searchParams } = new URL(request.url);
+        const data = await AttributionTruthService.getManagerAttribution(user, Object.fromEntries(searchParams), 'GLOBAL');
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/admin/attribution/agencies/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        if (!['ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        const { searchParams } = new URL(request.url);
+        const data = await AttributionTruthService.getAgencyAttribution(user, Object.fromEntries(searchParams), 'GLOBAL');
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/admin/attribution/carriers/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        if (!['ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        const { searchParams } = new URL(request.url);
+        const data = await AttributionTruthService.getCarrierAttribution(user, Object.fromEntries(searchParams), 'GLOBAL');
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/admin/attribution/unallocated/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        if (!['ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        const { searchParams } = new URL(request.url);
+        const data = await AttributionTruthService.getUnallocatedSpendQueue(user);
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/admin/attribution/ambiguous/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        if (!['ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        const { searchParams } = new URL(request.url);
+        const data = await [];
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/agency/attribution/overview/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        const memRoleStr = ((user as any).membership_role || '').toUpperCase();
+        
+        if (!['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(memRoleStr) && !['OWNER', 'MANAGER', 'ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        
+        const scope = memRoleStr === 'ORG_MANAGER' ? 'MANAGER_DOWNLINE' : 'ORG_DOWNLINE';
+        
+        const { searchParams } = new URL(request.url);
+        const data = await AttributionTruthService.getAttributionOverview(user, Object.fromEntries(searchParams), scope);
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/agency/attribution/agents/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        const memRoleStr = ((user as any).membership_role || '').toUpperCase();
+        
+        if (!['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(memRoleStr) && !['OWNER', 'MANAGER', 'ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        
+        const scope = memRoleStr === 'ORG_MANAGER' ? 'MANAGER_DOWNLINE' : 'ORG_DOWNLINE';
+        
+        const { searchParams } = new URL(request.url);
+        const data = await AttributionTruthService.getAgentAttribution(user, Object.fromEntries(searchParams), scope);
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/agency/attribution/managers/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        const memRoleStr = ((user as any).membership_role || '').toUpperCase();
+        
+        if (!['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(memRoleStr) && !['OWNER', 'MANAGER', 'ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        
+        const scope = memRoleStr === 'ORG_MANAGER' ? 'MANAGER_DOWNLINE' : 'ORG_DOWNLINE';
+        
+        const { searchParams } = new URL(request.url);
+        const data = await AttributionTruthService.getManagerAttribution(user, Object.fromEntries(searchParams), scope);
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+
+## app/api/agency/attribution/unallocated/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { requireUser } from '@/lib/auth/require-user';
+import { AttributionTruthService } from '@/lib/services/attribution-truth.service';
+
+export async function GET(request: NextRequest) {
+    try {
+        const user = await requireUser();
+        const userRoleStr = (user.role || '').toUpperCase();
+        const memRoleStr = ((user as any).membership_role || '').toUpperCase();
+        
+        if (!['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(memRoleStr) && !['OWNER', 'MANAGER', 'ADMIN', 'OPS'].includes(userRoleStr)) {
+            return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+        }
+        
+        const scope = memRoleStr === 'ORG_MANAGER' ? 'MANAGER_DOWNLINE' : 'ORG_DOWNLINE';
+        
+        const { searchParams } = new URL(request.url);
+        const data = await AttributionTruthService.getUnallocatedSpendQueue(user);
+        return NextResponse.json({ ok: true, data });
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
+    }
+}
+
+```
+

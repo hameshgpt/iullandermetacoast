@@ -1,0 +1,39 @@
+{
+  "events": [
+    {
+      "role": "ADMIN",
+      "target": "ORG_STATEMENTS",
+      "status": 200
+    },
+    {
+      "role": "OPS",
+      "target": "ORG_STATEMENTS",
+      "status": 200
+    },
+    {
+      "role": "AGENCY_ADMIN",
+      "target": "ORG_STATEMENTS",
+      "status": 200
+    },
+    {
+      "role": "MANAGER",
+      "target": "ORG_STATEMENTS",
+      "status": 403
+    },
+    {
+      "role": "MANAGER",
+      "target": "DOWNLINE_STATEMENTS",
+      "status": 200
+    },
+    {
+      "role": "PRODUCER",
+      "target": "OWN_STATEMENTS",
+      "status": 200
+    },
+    {
+      "role": "PRODUCER",
+      "target": "OTHER_STATEMENTS",
+      "status": 403
+    }
+  ]
+}

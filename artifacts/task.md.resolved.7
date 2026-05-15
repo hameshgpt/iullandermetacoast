@@ -1,0 +1,43 @@
+# Phase 33 Tasks
+
+- `[ ]` 1. **Database Schema**
+  - `[ ]` Create `migrations/039_phase33_executive_snapshots.sql`
+  - `[ ]` Apply migration to database
+- `[ ]` 2. **Service Layer**
+  - `[ ]` Create `lib/services/executive-command-center.service.ts`
+  - `[ ]` Implement `generateExecutiveSnapshots(snapshotDate)`
+  - `[ ]` Implement read methods: `getExecutiveOverview`, `getTrendSeries`, `getAgencyBenchmarks`, `getManagerBenchmarks`, `getProducerBenchmarks`, `getRevenueQualityBreakdown`, `getConcentrationRisk`, `getCohortEconomics`
+- `[ ]` 3. **API Routes (Admin)**
+  - `[ ]` `app/api/admin/executive/overview/route.ts`
+  - `[ ]` `app/api/admin/executive/trends/route.ts`
+  - `[ ]` `app/api/admin/executive/agencies/route.ts`
+  - `[ ]` `app/api/admin/executive/managers/route.ts`
+  - `[ ]` `app/api/admin/executive/producers/route.ts`
+  - `[ ]` `app/api/admin/executive/benchmarks/route.ts`
+  - `[ ]` `app/api/admin/executive/concentration/route.ts`
+  - `[ ]` `app/api/admin/executive/cohorts/route.ts`
+- `[ ]` 4. **API Routes (Agency)**
+  - `[ ]` `app/api/agency/executive/overview/route.ts`
+  - `[ ]` `app/api/agency/executive/trends/route.ts`
+  - `[ ]` `app/api/agency/executive/producers/route.ts`
+  - `[ ]` `app/api/agency/executive/managers/route.ts`
+  - `[ ]` `app/api/agency/executive/benchmarks/route.ts`
+  - `[ ]` `app/api/agency/executive/concentration/route.ts`
+  - `[ ]` `app/api/agency/executive/cohorts/route.ts`
+- `[ ]` 5. **UI Components**
+  - `[ ]` `ExecutiveOverviewCards.tsx`
+  - `[ ]` `TrendSeriesTable.tsx`
+  - `[ ]` `AgencyBenchmarkTable.tsx`
+  - `[ ]` `ManagerBenchmarkTable.tsx`
+  - `[ ]` `ProducerBenchmarkTable.tsx`
+  - `[ ]` `RevenueQualityTable.tsx`
+  - `[ ]` `ConcentrationRiskTable.tsx`
+  - `[ ]` `CohortEconomicsTable.tsx`
+  - `[ ]` `ExecutiveFilters.tsx`
+- `[ ]` 6. **UI Pages**
+  - `[ ]` `app/(dashboard)/admin/executive/page.tsx`
+  - `[ ]` `app/(dashboard)/agency/executive/page.tsx`
+- `[ ]` 7. **Verification**
+  - `[ ]` Create `scratch_verify_phase33.ts`
+  - `[ ]` Verify DB snapshots, trends, concentration, benchmarks, cohorts
+  - `[ ]` Verify `npx tsc --noEmit` and `npm run build`

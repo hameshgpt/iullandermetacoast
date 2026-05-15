@@ -1,0 +1,64 @@
+{
+  "events": [
+    {
+      "action": "SET_MANAGER_COMP",
+      "percent": 80,
+      "success": true
+    },
+    {
+      "action": "SET_AGENT_COMP",
+      "percent": 60,
+      "success": true
+    },
+    {
+      "action": "ATTEMPT_115_CAP_VIOLATION",
+      "success": false,
+      "error": "Payout exceeds effective agency cap of 110%"
+    },
+    {
+      "action": "AGENCY_B_MANAGER_B_COMP",
+      "value": 90,
+      "success": true
+    },
+    {
+      "action": "AGENCY_B_AGENT_B_COMP",
+      "value": 70,
+      "success": true
+    },
+    {
+      "action": "AGENCY_B_ATTEMPT_125_CAP_VIOLATION",
+      "success": false,
+      "error": "Payout exceeds effective agency cap of 120%"
+    },
+    {
+      "action": "MANAGER_A_SET_AGENT_A_COMP",
+      "value": 75,
+      "success": true
+    },
+    {
+      "action": "MANAGER_A_ATTEMPT_85_CAP_VIOLATION",
+      "success": false,
+      "error": "Payout exceeds manager's own effective cap of 80%"
+    },
+    {
+      "action": "MANAGER_B_SET_AGENT_B_COMP",
+      "value": 85,
+      "success": true
+    },
+    {
+      "action": "MANAGER_B_ATTEMPT_95_CAP_VIOLATION",
+      "success": false,
+      "error": "Payout exceeds manager's own effective cap of 90%"
+    },
+    {
+      "action": "OPS_COMP_MUTATION",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "action": "AGENT_COMP_MUTATION",
+      "status": 403,
+      "expected": 403
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "target_domain": "https://www.metacoastfinancial.com",
+  "has_localhost_traffic": false,
+  "total_requests_sampled": 60,
+  "unexpected_500_count": 0,
+  "expected_boundary_403_count": 2,
+  "expected_validation_422_count": 1,
+  "successful_routes": true,
+  "no_unexpected_500s": true
+}

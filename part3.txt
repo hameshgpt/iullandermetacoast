@@ -1,0 +1,365 @@
+## app/(dashboard)/admin/attribution/page.tsx
+
+```
+'use client';
+
+import { useState, useEffect } from 'react';
+import { AttributionFilters } from '@/components/attribution/AttributionFilters';
+import { AttributionSummaryCards } from '@/components/attribution/AttributionSummaryCards';
+import { 
+    AgentAttributionTable, 
+    ManagerAttributionTable, 
+    AgencyAttributionTable, 
+    SpendBatchTable,
+    UnallocatedSpendTable
+} from '@/components/attribution/AttributionTables';
+
+export default function AdminAttributionDashboard() {
+    const [overview, setOverview] = useState(null);
+    const [batches, setBatches] = useState([]);
+    const [agents, setAgents] = useState([]);
+    const [managers, setManagers] = useState([]);
+    const [agencies, setAgencies] = useState([]);
+    const [unallocated, setUnallocated] = useState([]);
+    const [filters, setFilters] = useState({});
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        async function load() {
+            setLoading(true);
+            try {
+                const query = new URLSearchParams(filters).toString();
+                const [oRes, bRes, agRes, mRes, aRes, uRes] = await Promise.all([
+                    fetch(`/api/admin/attribution/overview?${query}`).then(r => r.json()),
+                    fetch(`/api/admin/attribution/batches?${query}`).then(r => r.json()),
+                    fetch(`/api/admin/attribution/agents?${query}`).then(r => r.json()),
+                    fetch(`/api/admin/attribution/managers?${query}`).then(r => r.json()),
+                    fetch(`/api/admin/attribution/agencies?${query}`).then(r => r.json()),
+                    fetch(`/api/admin/attribution/unallocated?${query}`).then(r => r.json())
+                ]);
+                
+                setOverview(oRes.data);
+                setBatches(bRes.data || []);
+                setAgents(agRes.data || []);
+                setManagers(mRes.data || []);
+                setAgencies(aRes.data || []);
+                setUnallocated(uRes.data || []);
+            } catch (err) {
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        }
+        load();
+    }, [filters]);
+
+    return (
+        <div className="p-8 max-w-[1600px] mx-auto space-y-8">
+            <div className="flex justify-between items-center">
+                <h1 className="text-3xl font-bold tracking-tight">Attribution Truth & Spend Allocation</h1>
+            </div>
+
+            <AttributionFilters onFilterChange={setFilters} />
+
+            {loading ? <div className="p-8 text-center text-gray-500">Loading Attribution Data...</div> : (
+            <>
+                <AttributionSummaryCards data={overview} />
+
+                <div className="grid gap-8 grid-cols-1">
+                    <SpendBatchTable data={batches} />
+                </div>
+
+                <div className="grid gap-8 grid-cols-1 lg:grid-cols-2">
+                    <AgentAttributionTable data={agents} />
+                    <ManagerAttributionTable data={managers} />
+                </div>
+
+                <div className="grid gap-8 grid-cols-1 lg:grid-cols-2">
+                    <AgencyAttributionTable data={agencies} />
+                    <UnallocatedSpendTable data={unallocated} />
+                </div>
+            </>
+            )}
+        </div>
+    );
+}
+
+```
+
+## app/(dashboard)/agency/attribution/page.tsx
+
+```
+'use client';
+
+import { useState, useEffect } from 'react';
+import { AttributionFilters } from '@/components/attribution/AttributionFilters';
+import { AttributionSummaryCards } from '@/components/attribution/AttributionSummaryCards';
+import { 
+    AgentAttributionTable, 
+    ManagerAttributionTable,
+    UnallocatedSpendTable
+} from '@/components/attribution/AttributionTables';
+
+export default function AgencyAttributionDashboard() {
+    const [overview, setOverview] = useState(null);
+    const [agents, setAgents] = useState([]);
+    const [managers, setManagers] = useState([]);
+    const [unallocated, setUnallocated] = useState([]);
+    const [filters, setFilters] = useState({});
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        async function load() {
+            setLoading(true);
+            try {
+                const query = new URLSearchParams(filters).toString();
+                const [oRes, agRes, mRes, uRes] = await Promise.all([
+                    fetch(`/api/agency/attribution/overview?${query}`).then(r => r.json()),
+                    fetch(`/api/agency/attribution/agents?${query}`).then(r => r.json()),
+                    fetch(`/api/agency/attribution/managers?${query}`).then(r => r.json()),
+                    fetch(`/api/agency/attribution/unallocated?${query}`).then(r => r.json())
+                ]);
+                
+                setOverview(oRes.data);
+                setAgents(agRes.data || []);
+                setManagers(mRes.data || []);
+                setUnallocated(uRes.data || []);
+            } catch (err) {
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        }
+        load();
+    }, [filters]);
+
+    return (
+        <div className="p-8 max-w-[1600px] mx-auto space-y-8">
+            <div className="flex justify-between items-center">
+                <h1 className="text-3xl font-bold tracking-tight">Downline Spend & Attribution</h1>
+            </div>
+
+            <AttributionFilters onFilterChange={setFilters} />
+
+            {loading ? <div className="p-8 text-center text-gray-500">Loading Downline Attribution...</div> : (
+            <>
+                <AttributionSummaryCards data={overview} />
+
+                <div className="grid gap-8 grid-cols-1 lg:grid-cols-2">
+                    <AgentAttributionTable data={agents} />
+                    <ManagerAttributionTable data={managers} />
+                </div>
+                
+                <div className="grid gap-8 grid-cols-1">
+                    <UnallocatedSpendTable data={unallocated} />
+                </div>
+            </>
+            )}
+        </div>
+    );
+}
+
+```
+
+## components/attribution/AttributionSummaryCards.tsx
+
+```
+import React from 'react';
+
+export function AttributionSummaryCards({ data }: { data: any }) {
+    if (!data) return null;
+
+    const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+    return (
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl border bg-card text-card-foreground shadow p-6">
+                <h3 className="tracking-tight text-sm font-medium text-muted-foreground">Raw Total Spend</h3>
+                <p className="text-2xl font-bold mt-2">{formatter.format(data.raw_total_spend || 0)}</p>
+                <p className="text-xs text-muted-foreground mt-1">Imported from platform</p>
+            </div>
+            <div className="rounded-xl border bg-card text-card-foreground shadow p-6">
+                <h3 className="tracking-tight text-sm font-medium text-muted-foreground">Allocated Spend</h3>
+                <p className="text-2xl font-bold mt-2 text-green-600">{formatter.format(data.allocated_total_spend || 0)}</p>
+                <p className="text-xs text-muted-foreground mt-1">Successfully attributed</p>
+            </div>
+            <div className="rounded-xl border bg-card text-card-foreground shadow p-6">
+                <h3 className="tracking-tight text-sm font-medium text-muted-foreground">Unallocated Spend</h3>
+                <p className="text-2xl font-bold mt-2 text-red-600">{formatter.format(data.unallocated_total_spend || 0)}</p>
+                <p className="text-xs text-muted-foreground mt-1">Pending ops review</p>
+            </div>
+            <div className="rounded-xl border bg-card text-card-foreground shadow p-6">
+                <h3 className="tracking-tight text-sm font-medium text-muted-foreground">CPA Issued</h3>
+                <p className="text-2xl font-bold mt-2">{formatter.format(data.cpa_issued || 0)}</p>
+                <p className="text-xs text-muted-foreground mt-1">Based on canonical allocations</p>
+            </div>
+        </div>
+    );
+}
+
+```
+
+## components/attribution/AttributionFilters.tsx
+
+```
+'use client';
+import { useState } from 'react';
+
+export function AttributionFilters({ onFilterChange }: { onFilterChange: (filters: any) => void }) {
+    const [period, setPeriod] = useState('');
+
+    const applyFilters = () => {
+        const filters: any = {};
+        const tz = new Date().toLocaleString("en-US", {timeZone: "America/New_York"});
+        const now = new Date(tz);
+        
+        if (period === '30D') {
+            const dateFrom = new Date(now);
+            dateFrom.setDate(dateFrom.getDate() - 30);
+            filters.issue_date_from = dateFrom.toISOString().split('T')[0];
+            filters.issue_date_to = now.toISOString().split('T')[0];
+        } else if (period === '90D') {
+            const dateFrom = new Date(now);
+            dateFrom.setDate(dateFrom.getDate() - 90);
+            filters.issue_date_from = dateFrom.toISOString().split('T')[0];
+            filters.issue_date_to = now.toISOString().split('T')[0];
+        } else if (period === 'YTD') {
+            const dateFrom = new Date(now.getFullYear(), 0, 1);
+            filters.issue_date_from = dateFrom.toISOString().split('T')[0];
+            filters.issue_date_to = now.toISOString().split('T')[0];
+        }
+
+        onFilterChange(filters);
+    };
+
+    return (
+        <div className="flex space-x-4 mb-8 bg-white p-4 border rounded-xl shadow-sm">
+            <select className="border p-2 rounded-md bg-white text-sm" value={period} onChange={e => setPeriod(e.target.value)}>
+                <option value="">All Time</option>
+                <option value="30D">Last 30 Days</option>
+                <option value="90D">Last 90 Days</option>
+                <option value="YTD">Year to Date</option>
+            </select>
+            <button onClick={applyFilters} className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700">Apply Filters</button>
+        </div>
+    );
+}
+
+```
+
+## components/attribution/AttributionTables.tsx
+
+```
+import React from 'react';
+
+const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+export function BaseAttributionTable({ data, title, columns, renderRow }: any) {
+    return (
+        <div className="rounded-xl border bg-card text-card-foreground shadow overflow-hidden">
+            <div className="p-6 pb-4 border-b">
+                <h3 className="font-semibold leading-none tracking-tight">{title}</h3>
+            </div>
+            <div className="w-full overflow-auto">
+                <table className="w-full text-sm">
+                    <thead className="bg-gray-50 border-b">
+                        <tr>
+                            {columns.map((c: string, i: number) => (
+                                <th key={i} className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">{c}</th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {(!data || data.length === 0) ? (
+                            <tr><td colSpan={columns.length} className="p-4 text-center text-muted-foreground">No data available</td></tr>
+                        ) : data.map(renderRow)}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+}
+
+export function AgentAttributionTable({ data }: { data: any[] }) {
+    return <BaseAttributionTable 
+        title="Agent Attribution" 
+        columns={['Agent', 'Allocated Spend', 'Attributed Issued', 'CPA Issued']} 
+        data={data}
+        renderRow={(row: any) => (
+            <tr key={row.grouping_id} className="border-b transition-colors hover:bg-muted/50">
+                <td className="p-4 align-middle font-medium">{row.grouping_name || 'Unassigned'}</td>
+                <td className="p-4 align-middle">{formatter.format(row.allocated_total_spend)}</td>
+                <td className="p-4 align-middle">{row.attributed_issued_policies}</td>
+                <td className="p-4 align-middle">{formatter.format(row.cpa_issued)}</td>
+            </tr>
+        )}
+    />;
+}
+
+export function ManagerAttributionTable({ data }: { data: any[] }) {
+    return <BaseAttributionTable 
+        title="Manager Rollup (Downline)" 
+        columns={['Manager', 'Allocated Spend', 'Attributed Issued', 'CPA Issued']} 
+        data={data}
+        renderRow={(row: any) => (
+            <tr key={row.grouping_id} className="border-b transition-colors hover:bg-muted/50">
+                <td className="p-4 align-middle font-medium">{row.grouping_name || 'Direct'}</td>
+                <td className="p-4 align-middle">{formatter.format(row.allocated_total_spend)}</td>
+                <td className="p-4 align-middle">{row.attributed_issued_policies}</td>
+                <td className="p-4 align-middle">{formatter.format(row.cpa_issued)}</td>
+            </tr>
+        )}
+    />;
+}
+
+export function AgencyAttributionTable({ data }: { data: any[] }) {
+    return <BaseAttributionTable 
+        title="Agency Rollup" 
+        columns={['Agency', 'Allocated Spend', 'Attributed Issued', 'CPA Issued']} 
+        data={data}
+        renderRow={(row: any) => (
+            <tr key={row.grouping_id} className="border-b transition-colors hover:bg-muted/50">
+                <td className="p-4 align-middle font-medium">{row.grouping_name || 'Independent'}</td>
+                <td className="p-4 align-middle">{formatter.format(row.allocated_total_spend)}</td>
+                <td className="p-4 align-middle">{row.attributed_issued_policies}</td>
+                <td className="p-4 align-middle">{formatter.format(row.cpa_issued)}</td>
+            </tr>
+        )}
+    />;
+}
+
+export function SpendBatchTable({ data }: { data: any[] }) {
+    return <BaseAttributionTable 
+        title="Spend Import Batches" 
+        columns={['Date', 'Batch Name', 'Status', 'Raw Total', 'Unallocated']} 
+        data={data}
+        renderRow={(row: any) => (
+            <tr key={row.id} className="border-b transition-colors hover:bg-muted/50">
+                <td className="p-4 align-middle text-muted-foreground">{new Date(row.imported_at).toLocaleDateString()}</td>
+                <td className="p-4 align-middle font-medium">{row.batch_name}</td>
+                <td className="p-4 align-middle">{row.status}</td>
+                <td className="p-4 align-middle">{formatter.format(row.raw_total_spend)}</td>
+                <td className="p-4 align-middle text-red-600">{formatter.format(row.unallocated_total_spend)}</td>
+            </tr>
+        )}
+    />;
+}
+
+export function UnallocatedSpendTable({ data }: { data: any[] }) {
+    return <BaseAttributionTable 
+        title="Unallocated Spend Queue" 
+        columns={['Date', 'Platform', 'Campaign', 'Unallocated Amount']} 
+        data={data}
+        renderRow={(row: any) => (
+            <tr key={row.id} className="border-b transition-colors hover:bg-muted/50">
+                <td className="p-4 align-middle">{new Date(row.spend_date).toLocaleDateString()}</td>
+                <td className="p-4 align-middle">{row.source_platform}</td>
+                <td className="p-4 align-middle">{row.campaign_name || row.source_campaign_id}</td>
+                <td className="p-4 align-middle text-red-600 font-bold">{formatter.format(row.unallocated_amount)}</td>
+            </tr>
+        )}
+    />;
+}
+
+```
+

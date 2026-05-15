@@ -1,0 +1,28 @@
+{
+  "events": [
+    {
+      "action": "ADMIN_SEES_AGENCIES",
+      "count": 2
+    },
+    {
+      "action": "ADMIN_SEES_AGENCY_A_TEAM",
+      "success": true
+    },
+    {
+      "action": "ADMIN_SEES_AGENCY_B_TEAM",
+      "success": true
+    },
+    {
+      "action": "ADMIN_SEES_ALL_CONTRACTS",
+      "success": true
+    },
+    {
+      "action": "ADMIN_SEES_ALL_STATEMENTS",
+      "success": true
+    },
+    {
+      "action": "ADMIN_SEES_AUDIT_LOGS",
+      "success": true
+    }
+  ]
+}

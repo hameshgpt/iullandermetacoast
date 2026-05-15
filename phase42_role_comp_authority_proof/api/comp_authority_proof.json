@@ -1,0 +1,67 @@
+{
+  "events": [
+    {
+      "action": "ADMIN_CREATE_CONTRACT",
+      "req": {
+        "top_contract_percent": 110
+      },
+      "res": {
+        "ok": true,
+        "contract": {
+          "id": "c7835334-cbaa-4dd3-a0d4-e9928eaacb14",
+          "organization_id": "f83df233-0df1-42a3-b227-b4878e1505d0",
+          "carrier_id": "fbbbd14f-733d-4284-90b9-40d8b3250bd1",
+          "product_type": "LIFE",
+          "top_contract_percent": "110.0000",
+          "allowed_agency_retention_percent": "10.0000",
+          "effective_start_date": "2025-01-01T00:00:00.000Z",
+          "effective_end_date": null,
+          "is_active": true,
+          "created_at": "2026-05-10T04:19:50.640Z",
+          "updated_at": "2026-05-10T04:19:50.640Z"
+        }
+      }
+    },
+    {
+      "action": "OPS_GET_CONTRACT",
+      "resStatus": 200
+    },
+    {
+      "action": "OPS_CREATE_CONTRACT",
+      "resStatus": 403
+    },
+    {
+      "action": "OPS_PUT_CONTRACT",
+      "resStatus": 403
+    },
+    {
+      "action": "OPS_PATCH_CONTRACT",
+      "resStatus": 405
+    },
+    {
+      "action": "OPS_DELETE_CONTRACT",
+      "resStatus": 405
+    },
+    {
+      "action": "AGENCY_CREATE_CONTRACT",
+      "resStatus": 403
+    },
+    {
+      "action": "MANAGER_CREATE_CONTRACT",
+      "resStatus": 403
+    },
+    {
+      "action": "AGENT_CREATE_CONTRACT",
+      "resStatus": 403
+    },
+    {
+      "action": "AGENCY_SET_COMP_WITHIN_LIMIT",
+      "status": "PASS"
+    },
+    {
+      "action": "AGENCY_SET_COMP_EXCEEDS_LIMIT",
+      "status": "BLOCKED_BY_DB_TRIGGER",
+      "error": "Payout percent (105.0000) cannot exceed the effective organization max cap (100.0000)"
+    }
+  ]
+}

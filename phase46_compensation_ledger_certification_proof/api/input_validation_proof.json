@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "action": "INVALID_ORG_UUID",
+      "status": 400
+    },
+    {
+      "action": "INVALID_USER_UUID",
+      "status": 400
+    },
+    {
+      "action": "INVALID_PC_UUID",
+      "status": 400
+    },
+    {
+      "action": "INVALID_CB_UUID",
+      "status": 400
+    },
+    {
+      "action": "INVALID_REC_UUID",
+      "status": 400
+    },
+    {
+      "action": "INVALID_DATES",
+      "status": 422
+    },
+    {
+      "action": "UNAUTH_GENERATE",
+      "status": 403
+    }
+  ]
+}

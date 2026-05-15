@@ -120,7 +120,8 @@ export default function AgencyCompensationPage() {
 
             {showCreate && (
                 <div className="bg-transparent rounded-2xl border border-brand-accent/20 border-dashed overflow-hidden p-8" data-testid="set-comp-form">
-                    <h3 className="text-lg font-medium text-slate-800 mb-6">Set User Compensation</h3>
+                    <h3 className="text-lg font-medium text-slate-800 mb-2">Set User Compensation</h3>
+                    <p className="text-sm text-slate-500 mb-6">User comp is enforced against the agency’s Max Agency Comp % for the exact carrier/product selected.</p>
                     {createError && <div className="mb-4 p-3 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm" data-testid="comp-error">{createError}</div>}
                     {createSuccess && <div className="mb-4 p-4 bg-emerald-50 text-emerald-700 rounded-md border border-emerald-100 text-sm" data-testid="comp-success">{createSuccess}</div>}
                     
@@ -201,8 +202,10 @@ export default function AgencyCompensationPage() {
                             <tr>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Agent Name</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Carrier</th>
-                                <th className="px-6 py-3.5 whitespace-nowrap">Product</th>
+                                <th className="px-6 py-3.5 whitespace-nowrap">Carrier Product</th>
+                                <th className="px-6 py-3.5 whitespace-nowrap">Coverage Family</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap text-right">Payout %</th>
+                                <th className="px-6 py-3.5 whitespace-nowrap">Effective Date</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Status</th>
                             </tr>
                         </thead>
@@ -213,12 +216,17 @@ export default function AgencyCompensationPage() {
                                         {rule.first_name} {rule.last_name}
                                     </td>
                                     <td className="px-6 py-4 text-slate-500">
-                                        <div className="text-slate-800">{rule.carrier_name || 'All Carriers'}</div>
-                                        <div className="text-[12px]">{rule.carrier_product_name || 'All Products'}</div>
+                                        {rule.carrier_name || 'All Carriers'}
+                                    </td>
+                                    <td className="px-6 py-4 text-slate-500">
+                                        {rule.carrier_product_name || 'All Products'}
                                     </td>
                                     <td className="px-6 py-4 text-slate-500">{rule.product_type}</td>
                                     <td className="px-6 py-4 text-right font-mono font-medium text-brand-navy">
                                         {parseFloat(rule.payout_percent).toFixed(2)}%
+                                    </td>
+                                    <td className="px-6 py-4 text-slate-500 text-[13px]">
+                                        {new Date(rule.effective_start_date).toLocaleDateString()}
                                     </td>
                                     <td className="px-6 py-4">
                                         {(!rule.effective_end_date || new Date(rule.effective_end_date) > new Date()) ? (
@@ -235,7 +243,7 @@ export default function AgencyCompensationPage() {
                             ))}
                             {rules.length === 0 && (
                                 <tr>
-                                    <td colSpan={5} className="px-6 py-8 text-center text-slate-400">No compensation rules configured.</td>
+                                    <td colSpan={7} className="px-6 py-8 text-center text-slate-400">No compensation rules configured.</td>
                                 </tr>
                             )}
                         </tbody>

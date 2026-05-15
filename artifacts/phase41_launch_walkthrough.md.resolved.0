@@ -1,0 +1,47 @@
+# Executive Book Intelligence Launch Certification
+
+Phase 41 certifies the successful integration and readiness of the Book Intelligence system for production.
+
+## What Was Built
+
+We have fully deployed the **Executive Book Intelligence System**:
+- **Data Pipeline:** Nightly chron jobs run materialized view snapshots that calculate canonical retention, chargeback, and persistency metrics down to the agent level across the entire book of business.
+- **Alert Engine:** An asynchronous alert generation engine that reads certified snapshots against configurable delta/threshold rules to surface operational hazards (`CRITICAL` / `WARNING`).
+- **Workspace:** An operational dashboard enabling Admin and Ops teams to drilldown into risk using Saved Views, pin entities to personalized Watchlists, and log shared Decision Notes against alerts or entities.
+
+## Where to Monitor It
+
+1. **Active Operations:**
+   - Navigate to **Admin -> Book Intelligence**.
+   - Use the Saved Views (e.g., "Carrier Risk", "System Health") to monitor daily alert volumes and critical changes in realized margin.
+   
+2. **System Health:**
+   - Navigate to **Admin -> Book Intelligence -> Diagnostics**.
+   - Review the `book_snapshot_runs` table history to ensure `CRON` executions return `SUCCESS` statuses nightly.
+
+3. **Rule Tuning:**
+   - Navigate to **Admin -> Book Intelligence -> Alerts -> Rule Tuning**.
+   - Adjust lookback windows or thresholds here if alerts become too noisy or too sensitive. An audit trail tracks all tuning changes.
+
+## How to Use It Daily
+
+- **Morning Review:** Check the Executive Overview Cards. If the System Health card shows "STALE / ERROR", escalate immediately. If healthy, review the `Active Alerts` counter.
+- **Investigate:** Click on any Alert to open the Drilldown Modal. Use the "Investigate Metrics" button to isolate the Dashboard to that specific Carrier or User context.
+- **Decide & Document:** Use the "Decision Notes" feature to record conversations or action plans directly tied to the alert or entity.
+- **Resolve:** Once an action plan is executed, Manually Dismiss or Acknowledge the alert.
+
+## How to Recover If Failures Occur
+
+### If the Cron Job Fails (Dashboard reads "STALE"):
+- Click the manual **"Force Generate Snapshots"** button on the Book Intelligence dashboard. This bypasses the cron schedule and forces a synchronous pipeline run.
+- Check the Diagnostics tab for the exact failure reason under the `book_snapshot_runs` error logs (e.g., `CONCURRENCY_LOCKED` or specific SQL errors).
+
+### If Rules Are Corrupted / Noisy:
+- Disable the offending rule from the Rule Tuning tab (`is_enabled: false`).
+- Acknowledge or bulk-dismiss existing noisy alerts.
+
+### If Database Locks Occur:
+- The snapshot engine employs `pg_try_advisory_xact_lock` to prevent concurrency collisions. If the database crashes mid-run, the lock is automatically released by Postgres upon connection termination.
+
+> [!IMPORTANT]
+> The system strictly isolates visibility. Agency and Manager roles will only ever see snapshots and alerts representing their authorized downline. Admin/Ops possess global override visibility.

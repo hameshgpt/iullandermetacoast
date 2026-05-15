@@ -1,0 +1,125 @@
+# Phase 31: Chargeback Accounting Engine, Recovery Tracking, and Negative Revenue Reconciliation
+
+## Goal Description
+
+Build a deterministic, accounting-grade chargeback engine that converts chargebacks from a status concept into a financial truth layer. The engine will explicitly track original positive earnings, negative reversals, recovery/recapture activity, open exposure, and net realized economics after reversals. Additionally, Phase 31 includes a mandatory security hardening sub-track to strictly enforce target-entity ownership validation in outer route handlers for all AGENT-exposed mutations.
+
+## Locked Decisions & Guidelines
+
+1. **Deterministic Only:** No estimates or AI; explicit accounting events linked to source records.
+2. **Append-Only Accounting:** Event-ledger based (`chargeback_entries`), no overwriting of history.
+3. **Accounting Event != Status:** Explicitly model actual accounting entries/reversals independent of the status alone.
+4. **Partial Recoveries Supported:** Support FULL, PARTIAL, RECOVERED, and WRITTEN_OFF states.
+5. **Hierarchy Compatibility:** Update Phase 29 economics to consume chargeback accounting.
+6. **ET Business Time:** All reporting/accounting windows use `America/New_York`.
+7. **Entity Validation Hardening:** Outer route handlers must explicitly authorize AGENT ownership before delegating to services.
+
+---
+
+## Proposed Changes
+
+### 1. Database Schema
+
+#### [NEW] `migrations/037_phase31_chargeback_accounting.sql`
+- **`chargeback_cases`**: Top-level record tied to original business (`policy_id`, `policy_commission_id`). Tracks status (`OPEN`, `PARTIALLY_RECOVERED`, `RECOVERED`, `WRITTEN_OFF`, `VOID`), `reason_code`, and `opened_at`.
+- **`chargeback_entries`**: Append-only ledger linking to `chargeback_case_id`. Tracks `entry_type` (`REVERSAL`, `RECOVERY`, `ADJUSTMENT`, `WRITE_OFF`), `effective_at`, and `amount`.
+  - *Sign Convention:* `REVERSAL` represents the negative financial impact (stored as positive absolute value for the reversal magnitude, or strictly documented negative—will finalize exact convention during schema write, generally absolute magnitudes are easier with explicit `entry_type`).
+- Add necessary foreign key constraints to `organizations`, `users`, `policies`, and `policy_commissions`.
+
+### 2. Service Layer
+
+#### [NEW] `lib/services/chargeback-accounting.service.ts`
+Implement core methods:
+- `createChargebackCase(user, payload)`
+- `addChargebackEntry(user, chargebackCaseId, payload)`
+- `getChargebackCaseDetail(user, id)`
+- `listChargebackCases(user, filters)`
+- `getChargebackOverview(user, filters)`
+- `getAgentChargebackExposure(user, filters)`
+- `getManagerChargebackExposure(user, filters)`
+- `getAgencyChargebackExposure(user, filters)`
+- `recomputeChargebackCaseState(chargebackCaseId)`
+
+**Accounting Rules to Enforce:**
+- `total_reversal_amount` = sum of REVERSAL entries
+- `total_recovered_amount` = sum of RECOVERY entries
+- `written_off_amount` = sum of WRITE_OFF entries
+- `outstanding_chargeback_amount` = `total_reversal_amount - total_recovered_amount - written_off_amount`
+- `net_negative_impact` = `total_reversal_amount - total_recovered_amount`
+- Automatically derive `status` based on these computed balances.
+
+### 3. API Layer
+
+#### Admin Routes
+- `[NEW] app/api/admin/chargebacks/overview/route.ts`
+- `[NEW] app/api/admin/chargebacks/route.ts`
+- `[NEW] app/api/admin/chargebacks/[id]/route.ts`
+- `[NEW] app/api/admin/chargebacks/[id]/entries/route.ts`
+- `[NEW] app/api/admin/chargebacks/agents/route.ts`
+- `[NEW] app/api/admin/chargebacks/managers/route.ts`
+- `[NEW] app/api/admin/chargebacks/agencies/route.ts`
+
+#### Agency Routes
+- `[NEW] app/api/agency/chargebacks/overview/route.ts`
+- `[NEW] app/api/agency/chargebacks/route.ts`
+- `[NEW] app/api/agency/chargebacks/[id]/route.ts`
+- `[NEW] app/api/agency/chargebacks/agents/route.ts`
+- `[NEW] app/api/agency/chargebacks/managers/route.ts`
+
+*All routes will hard-enforce role and downline boundaries explicitly.*
+
+### 4. UI Layer
+
+#### Pages
+- `[NEW] app/(dashboard)/admin/chargebacks/page.tsx`
+- `[NEW] app/(dashboard)/admin/chargebacks/[id]/page.tsx`
+- `[NEW] app/(dashboard)/agency/chargebacks/page.tsx`
+- `[NEW] app/(dashboard)/agency/chargebacks/[id]/page.tsx`
+
+#### Components
+- `[NEW] components/chargebacks/ChargebackOverviewCards.tsx`
+- `[NEW] components/chargebacks/ChargebackCaseTable.tsx`
+- `[NEW] components/chargebacks/ChargebackEntryTable.tsx`
+- `[NEW] components/chargebacks/AgentChargebackExposureTable.tsx`
+- `[NEW] components/chargebacks/ManagerChargebackExposureTable.tsx`
+- `[NEW] components/chargebacks/AgencyChargebackExposureTable.tsx`
+- `[NEW] components/chargebacks/ChargebackFilters.tsx`
+
+### 5. Hierarchy / Economics Integration
+Update Phase 29 hierarchy logic (`HierarchyRollupService` and related API routes) to consume the new canonical chargeback accounting metrics. Rollups will explicitly distinguish between status-based and accounting-based values, prioritizing the accounting ledger to prevent double counting. Prepare scorecard metrics.
+
+---
+
+### 6. Mandatory Security Hardening Sub-Track (Acceptance Condition)
+Perform a full route-layer validation sweep for all `AGENT`-exposed mutation endpoints (`POST`, `PUT`, `PATCH`, `DELETE`).
+
+**Target Entities:**
+- Applications (`/api/applications/*`)
+- Policies (`/api/policies/*`)
+- Communications (`/api/communications/*`)
+- Documents (`/api/documents/*`)
+- Tasks (`/api/tasks/*`)
+
+**Implementation Pattern:**
+Each route will execute a direct `SELECT 1` (or equivalent ownership lookup) against the DB checking `entity.agent_id = user.id` (or appropriate relational tie) **before** passing control to the service layer. Any mismatch returns `403 Forbidden`.
+
+---
+
+## Verification Plan
+
+### Automated
+- Run `npx tsc --noEmit` and `npm run build` to ensure type safety and successful compilation.
+
+### Manual / Scripted (`scratch_verify_phase31.ts`)
+The script will prove:
+1. `ADMIN`/`OPS` access to global chargeback routes.
+2. Scoped visibility for `ORG_OWNER`/`ADMIN`/`MANAGER`.
+3. Chargeback case creation logic.
+4. Adding `REVERSAL`/`RECOVERY`/`WRITE_OFF` entries updates derived totals perfectly.
+5. Outstanding chargeback arithmetic operates flawlessly.
+6. Hierarchy chargeback exposure rolls up accurately.
+7. No double counting of commission-status vs. accounting metrics.
+8. Time zone enforcement (`America/New_York`).
+9. **Security Proof:** Out-of-scope `AGENT` mutation denied natively by the new outer-route validation logic.
+
+*Seeded proof will include an OPEN case, PARTIALLY_RECOVERED case, RECOVERED case, WRITTEN_OFF case, hierarchical manager rollup, and out-of-scope denial proofs.*

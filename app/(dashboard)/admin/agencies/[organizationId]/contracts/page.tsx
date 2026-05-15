@@ -143,11 +143,15 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                 <h2 className="text-xl font-semibold text-slate-800">Agency Comp Schedule</h2>
                 
                 {isAdmin && (
-                    <div className="flex space-x-4 items-center">
-                        <div className="flex bg-slate-50 border border-slate-200 rounded-lg overflow-hidden">
-                            <select 
-                                value={bulkLevel} 
-                                onChange={e => setBulkLevel(e.target.value)}
+                    <div className="flex flex-col items-end gap-2">
+                        <div className="text-[12px] text-slate-500 max-w-[300px] text-right">
+                            Select the agency’s FFL Contract Level. The system will apply the corresponding carrier/product max comp rows from the FFL Comp Grid.
+                        </div>
+                        <div className="flex space-x-4 items-center">
+                            <div className="flex bg-slate-50 border border-slate-200 rounded-lg overflow-hidden">
+                                <select 
+                                    value={bulkLevel} 
+                                    onChange={e => setBulkLevel(e.target.value)}
                                 className="px-3 py-2 text-sm bg-transparent border-none outline-none focus:ring-0 text-slate-700 font-medium"
                             >
                                 {fflLevels.map(lvl => (
@@ -170,6 +174,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                             {showForm ? 'Cancel' : <><Plus className="mr-1.5 h-4 w-4" /> Manual Exception</>}
                         </button>
                     </div>
+                </div>
                 )}
             </div>
 
@@ -232,6 +237,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                             <div className="col-span-2 sm:col-span-1">
                                 <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Allowed Agency Retention %</label>
                                 <input type="number" step="0.01" value={agencyRetention} onChange={e => setAgencyRetention(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" placeholder="e.g. 10.00" />
+                                <p className="text-[11px] text-slate-400 mt-1">Optional internal holdback. Leave blank unless intentionally configured by Master Admin.</p>
                             </div>
                         )}
                         
@@ -252,7 +258,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                                 <th className="px-6 py-4 whitespace-nowrap">Carrier</th>
                                 <th className="px-6 py-4 whitespace-nowrap">Carrier Product</th>
                                 <th className="px-6 py-4 whitespace-nowrap">Coverage Family</th>
-                                <th className="px-6 py-4 whitespace-nowrap text-right">FFL Level</th>
+                                <th className="px-6 py-4 whitespace-nowrap text-right">FFL Contract Level</th>
                                 <th className="px-6 py-4 whitespace-nowrap text-right">Max Agency Comp %</th>
                                 <th className="px-6 py-4 whitespace-nowrap">Effective Date</th>
                                 {isAdmin && <th className="px-6 py-4 whitespace-nowrap text-right">Actions</th>}

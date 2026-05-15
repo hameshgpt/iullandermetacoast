@@ -85,7 +85,13 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
                     manager_name: u.manager_first ? `${u.manager_first} ${u.manager_last}` : 'None',
                     created_at: u.created_at
                 }))
-            };
+            } as any;
+            
+            const orgsRes = await client.query(`SELECT count(*) as count FROM organizations`);
+            roster.total_agencies = parseInt(orgsRes.rows[0].count, 10);
+            
+            const stmtsRes = await client.query(`SELECT count(*) as count FROM commission_statement_runs`);
+            roster.total_statements = parseInt(stmtsRes.rows[0].count, 10);
 
             const recruitingRes = await client.query(`SELECT stage, COUNT(*) as count FROM recruiting_candidates GROUP BY stage`);
             let recruitingMap: Record<string, number> = {};

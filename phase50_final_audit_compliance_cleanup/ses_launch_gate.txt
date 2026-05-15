@@ -1,0 +1,4 @@
+AWS SES Status: SANDBOX ACTIVE
+Sender Domain: Verified
+Test Recipient Delivery: Verified
+Broad Onboarding: BLOCKED until AWS Production Access is approved.

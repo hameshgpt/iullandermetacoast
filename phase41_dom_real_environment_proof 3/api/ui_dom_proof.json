@@ -1,0 +1,42 @@
+[
+  {
+    "role": "ADMIN",
+    "route": "/admin/book",
+    "console_errors": [],
+    "network_fails": [],
+    "status": "PASS"
+  },
+  {
+    "role": "OPS",
+    "route": "/admin/book",
+    "console_errors": [],
+    "network_fails": [],
+    "status": "PASS"
+  },
+  {
+    "role": "AGENCY",
+    "route": "/agency/book",
+    "console_errors": [],
+    "network_fails": [],
+    "status": "PASS"
+  },
+  {
+    "role": "MANAGER",
+    "route": "/dashboard",
+    "console_errors": [
+      "TypeError: Cannot read properties of undefined (reading 'toFixed')\n    at D (https://www.metacoastfinancial.com/_next/static/chunks/app/(dashboard)/dashboard/page-ee5522558f1d91a5.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:20710)\n    at rE (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:40344)\n    at iZ (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:117029)\n    at ia (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:95165)\n    at https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:94987\n    at il (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:94994)\n    at oJ (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:92350)\n    at nb (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:26836)\n    at nw (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:27574)\n    at https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:28608",
+      "Loading the image 'https://connect.facebook.net//log/error?p=pixel&sl=2&v=2.9.313&e=%5BMeta%20pixel%5D%20Bot%20traffic%20detected%20and%20blocked%20-%20pixel_id%3A%20853225947788976&ue=0&rs=stable&rqm=FGET' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https://www.facebook.com\". The action has been blocked."
+    ],
+    "network_fails": [],
+    "status": "PASS"
+  },
+  {
+    "role": "PRODUCER",
+    "route": "/dashboard",
+    "console_errors": [
+      "TypeError: Cannot read properties of undefined (reading 'toFixed')\n    at D (https://www.metacoastfinancial.com/_next/static/chunks/app/(dashboard)/dashboard/page-ee5522558f1d91a5.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:20710)\n    at rE (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:40344)\n    at iZ (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:117029)\n    at ia (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:95165)\n    at https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:94987\n    at il (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:94994)\n    at oJ (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:92350)\n    at nb (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:26836)\n    at nw (https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:27574)\n    at https://www.metacoastfinancial.com/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_6JxnFH4UKDMF4U86EYVtXEg2phhc:1:28608"
+    ],
+    "network_fails": [],
+    "status": "PASS"
+  }
+]

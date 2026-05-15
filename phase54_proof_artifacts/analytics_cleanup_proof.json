@@ -1,0 +1,6 @@
+{
+  "pass": true,
+  "ad_perf_redirects": true,
+  "intercept_redirects": true,
+  "empty_states_added": true
+}

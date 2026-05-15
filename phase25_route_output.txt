@@ -1,0 +1,53 @@
+[dotenv@17.3.1] injecting env (23) from .env.local -- tip: ⚡️ secrets for agents: https://dotenvx.com/as2
+--- Commencing Phase 25 Route-Layer HTTP Verification ---
+NEXT:    ▲ Next.js 14.2.29
+
+NEXT:    - Local:        http://localhost:3005
+  - Environments: .env.local, .env
+
+
+NEXT:   ✓ Starting...
+
+NEXT:   ✓ Ready in 1091ms
+
+
+Testing as ADMIN with membership NONE
+NEXT:   ✓ Compiled /api/admin/analytics/overview in 213ms (201 modules)
+
+✅ ADMIN correctly accessed admin route: true (Active cases: 2)
+NEXT:   GET /api/admin/analytics/overview 200 in 749ms
+
+NEXT:   ✓ Compiled /api/agency/analytics/overview in 44ms (203 modules)
+
+✅ Correctly accessed agency route: true (Active cases: 2)
+
+Testing as AGENT with membership ORG_OWNER
+NEXT:   GET /api/agency/analytics/overview 200 in 490ms
+
+✅ Non-admin response status on admin route: 403 - Body: {"ok":false,"error":{"message":"Forbidden: Admin/Ops only"}}
+NEXT:   GET /api/admin/analytics/overview 403 in 130ms
+
+✅ Correctly accessed agency route: true (Active cases: 0)
+
+Testing as AGENT with membership ORG_MANAGER
+NEXT:   GET /api/agency/analytics/overview 200 in 140ms
+
+✅ Non-admin response status on admin route: 403 - Body: {"ok":false,"error":{"message":"Forbidden: Admin/Ops only"}}
+NEXT:   GET /api/admin/analytics/overview 403 in 55ms
+
+✅ Correctly accessed agency route: true (Active cases: 0)
+
+Testing as AGENT with membership ORG_AGENT
+NEXT:   GET /api/agency/analytics/overview 200 in 191ms
+
+✅ Non-admin response status on admin route: 403 - Body: {"ok":false,"error":{"message":"Forbidden: Admin/Ops only"}}
+NEXT:   GET /api/admin/analytics/overview 403 in 131ms
+
+✅ ORG_AGENT response status on agency route: 403 - Body: {"ok":false,"error":{"message":"Forbidden: Agents cannot access management analytics"}}
+
+--- Phase 25 Route-Layer Verification Complete ---
+NEXT:   GET /api/agency/analytics/overview 403 in 53ms
+
+NEXT:  [?25h
+NEXT:  
+

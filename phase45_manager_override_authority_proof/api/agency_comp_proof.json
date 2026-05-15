@@ -1,0 +1,31 @@
+{
+  "events": [
+    {
+      "action": "GET_OWN_ORG_USER",
+      "status": 200
+    },
+    {
+      "action": "POST_INSIDE_CAP",
+      "status": 200
+    },
+    {
+      "action": "POST_ABOVE_CAP",
+      "status": 422,
+      "json": {
+        "ok": false,
+        "error": {
+          "message": "Payout exceeds effective agency cap of 90%",
+          "code": "UNPROCESSABLE_ENTITY"
+        }
+      }
+    },
+    {
+      "action": "POST_OUTSIDE_ORG",
+      "status": 403
+    },
+    {
+      "action": "DELETE_INSIDE_ORG",
+      "status": 200
+    }
+  ]
+}

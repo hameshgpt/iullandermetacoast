@@ -1,0 +1,5 @@
+[PASS] UPDATE failed as expected: Commission ledger entries are immutable. Please create an ADJUSTMENT or REVERSAL entry instead.
+[PASS] DELETE failed as expected: Commission ledger entries are immutable. Please create an ADJUSTMENT or REVERSAL entry instead.
+Ledger row count before: 10
+Ledger row count after: 10
+Row count matches: YES

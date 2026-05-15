@@ -1,0 +1,5 @@
+{
+  "unexpected_console_errors": 0,
+  "page_errors": 0,
+  "logs": []
+}

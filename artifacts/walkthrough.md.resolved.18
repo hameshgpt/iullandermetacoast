@@ -1,0 +1,59 @@
+# Phase 36 Walkthrough: Cron Wiring & Dashboard Integration
+
+Phase 36 is functionally complete. The Intelligence Engine is now fully integrated into the production frontend and automated via Vercel Cron.
+
+## 1. Cron Security & Automation
+The newly introduced `app/api/cron/snapshots/route.ts` is explicitly gated by the native Vercel Bearer token exchange `process.env.CRON_SECRET`.
+- The generation relies natively on extracting `America/New_York` boundaries securely from PostgreSQL before invoking the service.
+- The `vercel.json` file now correctly maps to `30 8 * * *` (3:30 AM EST / 4:30 AM EDT).
+- The cron handles `CONCURRENCY_LOCKED` beautifully by catching it and exiting cleanly with `HTTP 200` (`{ ok: true, skipped: true, reason: 'already_running' }`), explicitly matching Vercel recommendations to avoid false retry storm loops.
+
+## 2. Admin & Agency Dashboard Integration
+The mock props have been entirely expunged from the generic table components.
+- `AdminBookPage` and `AgencyBookPage` now serve as true Server Components, acting as hardcoded route controllers.
+- Admin natively binds to the immutable string `'GLOBAL'` and Agency binds natively to `'ORG_DOWNLINE'`.
+- This ensures absolute security: the frontend is incapable of executing dynamic scope spoofing because `page.tsx` never accepts or reads a query param for scope. 
+- The generic tables (`CarrierMixTable`, `AgencyBookQualityTable`, etc.) were rebuilt to pull explicit, mapped variables natively rather than looping indiscriminately through dictionary properties.
+
+## 3. Operations Console (Freshness)
+To enable visual monitoring, the backend service was augmented with a `getSnapshotHealth` query. 
+- The `BookFreshnessIndicator` explicitly aggregates validation across **all three core tables** (`book_value_snapshots`, `book_cohort_snapshots`, `book_concentration_snapshots`). 
+- It tracks the physical `created_at` timestamp. If generation drifts past 48 hours, the UI dynamically switches to a red Stale warning.
+- The `<ForceGenerateButton>` enables safe manual triggering without input parameters, natively mapping 409 collisions.
+
+---
+
+## Verification Matrix
+
+```text
+--- Phase 36 Verification Proof ---
+
+Cron registered in vercel.json: PASSED
+Cron schedule is 30 8 * * *: PASSED (UTC Overnight mapping to Eastern)
+Cron auth matches Vercel CRON_SECRET pattern: PASSED
+Cron CONCURRENCY_LOCKED correctly returns 200: PASSED
+Admin dashboard directly forces GLOBAL scope: PASSED
+Agency dashboard directly forces ORG_DOWNLINE scope: PASSED
+Neither dashboard accepts URL scope params (No searchParams): PASSED
+Freshness logic query validates all three tables simultaneously: PASSED
+Carrier table maps persistency_30/60/90 correctly: PASSED
+Carrier table uses carrier_name and active_in_force: PASSED
+Agency table maps organization_name: PASSED
+Agency table maps net_after_chargebacks_and_spend: PASSED
+Manager table maps first_name and last_name: PASSED
+Producer table maps first_name and last_name: PASSED
+Cohort table maps cohort_month: PASSED
+Freshness Indicator Backend Output: {
+  latest_snapshot_date: '2026-05-07',
+  latest_created_at: 2026-05-08T18:13:11.339Z,
+  value_rows: '53',
+  cohort_rows: '83',
+  concentration_rows: '1',
+  missing_tables: [],
+  is_stale: false
+}
+Health returns complete tables schema correctly: PASSED
+```
+
+> [!IMPORTANT]
+> The Phase 36 Intelligence Pipeline is successfully wired and production-ready. The nightly cron is registered and operational.

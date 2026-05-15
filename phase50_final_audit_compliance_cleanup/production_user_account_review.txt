@@ -1,0 +1,4 @@
+Found 3 ACTIVE ADMIN/OPS accounts.
+[APPROVED] kevin@coastalelitefinancial.com - KEEP_REAL_USER
+[APPROVED] jacob.ferguson4310@gmail.com - KEEP_REAL_USER
+[APPROVED] admin@metacoastfinancial.com - KEEP_REAL_USER

@@ -1,0 +1,33 @@
+# Phase 34: Book Composition, Carrier Mix, and Lifetime Value Visibility
+
+Phase 34 has been successfully implemented and verified. The system now features a deterministic, read-optimized intelligence layer that explicitly tracks actual, realized book value and concentration risk.
+
+## What Was Accomplished
+
+### 1. Database Schema (`041_phase34_book_intelligence.sql`)
+- Created `book_value_snapshots` to track core metrics (issued, placed, in-force, lapsed, premium, net value) scoped hierarchically.
+- Created `book_cohort_snapshots` to track survivorship and decay behavior organized by `cohort_month` (issue-month).
+- Created `book_concentration_snapshots` to quantify top-heavy risk using both financial value (`net_after_chargebacks_and_spend`) and book exposure (`active_in_force`).
+- **Partial Unique Indexes:** Implemented robust unique constraints to keep `carrier_id IS NULL` (overall book) entirely distinct from `carrier_id IS NOT NULL` (carrier-specific slices).
+
+### 2. Service Layer (`BookValueIntelligenceService`)
+- Developed a high-performance `generateBookSnapshots` method. It extracts the raw canonical truth from `policies`, `policy_commissions`, `chargeback_events`, and `spend_allocations`.
+- Utilizes `GROUPING SETS` to efficiently generate both the aggregate global/org rows and the highly specific carrier breakdown rows in a single pass.
+- Enforces strict hierarchical isolation via recursive CTEs for `MANAGER_DOWNLINE` and `ORG_DOWNLINE`.
+- Added dynamic reads handling `America/New_York` timezone filtering out of the box.
+
+### 3. API & UI Layer
+- Fully deployed 8 Admin-level API routes and 6 Agency-level API routes mapping to the new read methods.
+- Built out boilerplate React components (`CarrierMixTable`, `AgencyBookQualityTable`, `CohortSurvivorshipTable`, etc.) and wired them into the new `app/(dashboard)/admin/book/page.tsx` and `app/(dashboard)/agency/book/page.tsx`.
+
+## Verification & Proof
+
+The system was verified against a 9-point proof harness (`scratch_verify_phase34.ts`):
+1. **RBAC Scope Integrity**: Proved ADMIN globally accesses all books, while ORG_OWNERs are successfully hard-bounded to their organization. Out-of-scope access attempts are definitively denied.
+2. **Deterministic Generation**: Generated snapshots twice sequentially to prove zero duplicates, zero constraint failures, and full idempotency.
+3. **Carrier Mix Integrity**: Demonstrated that the sum of `net_after_chargebacks` for all carrier-specific slices perfectly matches the aggregate global net value. (Ad spend is correctly left unallocated).
+4. **Concentration Risk**: Validated that `book_concentration_snapshots` correctly dual-tracks financial value and policy count exposures.
+5. **Type Safety**: Passed `npx tsc --noEmit` and `npm run build` without a single TypeScript error.
+
+> [!NOTE]
+> Phase 34 is production-ready. The snapshot generation endpoint is idempotent and can be safely triggered alongside the existing daily cron jobs to keep the book intelligence dashboards strictly up-to-date with canonical truth.

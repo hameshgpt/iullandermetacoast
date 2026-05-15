@@ -1,0 +1,147 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/0acff41f-3004-486f-8f7c-2191927474e2/comp",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/0acff41f-3004-486f-8f7c-2191927474e2/comp",
+    "status": 200
+  },
+  {
+    "method": "DELETE",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/0acff41f-3004-486f-8f7c-2191927474e2/comp/71faf0e5-cb72-442b-b3b5-4d207ae5b7fa",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/0acff41f-3004-486f-8f7c-2191927474e2/comp",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/0acff41f-3004-486f-8f7c-2191927474e2/comp",
+    "status": 403
+  },
+  {
+    "method": "DELETE",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/0acff41f-3004-486f-8f7c-2191927474e2/comp/71faf0e5-cb72-442b-b3b5-4d207ae5b7fa",
+    "status": 403
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 422
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/4b3e7ff5-ffee-40fa-b5e0-69707d6b5b7d/users/ad870d9c-eeef-4978-89a8-865349560b97/comp",
+    "status": 403
+  },
+  {
+    "method": "DELETE",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp/9341d703-9655-40b8-b299-0b8cdd688066",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/e6953b16-a626-4fc2-94c3-e45589da2b4c/comp",
+    "status": 403
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 403
+  },
+  {
+    "method": "DELETE",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp/9341d703-9655-40b8-b299-0b8cdd688066",
+    "status": 403
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 403
+  },
+  {
+    "method": "DELETE",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp/9341d703-9655-40b8-b299-0b8cdd688066",
+    "status": 403
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/0acff41f-3004-486f-8f7c-2191927474e2/comp",
+    "status": 403
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/0acff41f-3004-486f-8f7c-2191927474e2/comp",
+    "status": 403
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 422
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 422
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/not-a-uuid/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 400
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/not-a-uuid/comp",
+    "status": 400
+  },
+  {
+    "method": "DELETE",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp/not-a-uuid",
+    "status": 400
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 422
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/118905ec-d04b-4b16-9321-cbfb78cc9ccc/comp",
+    "status": 422
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/0acff41f-3004-486f-8f7c-2191927474e2/comp",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/0ecf11f2-4484-4c3f-ae7d-c5c890e612bf/users/0acff41f-3004-486f-8f7c-2191927474e2/comp",
+    "status": 200
+  }
+]

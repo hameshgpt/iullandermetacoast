@@ -1,0 +1,98 @@
+# Phase 33: Executive Command Center, Trend Snapshots, and Revenue Quality Benchmarks
+
+This phase implements a deterministic read-side executive command center to expose trend snapshots over time, revenue quality benchmarking, cohort-based unit economics, concentration risk, and historical trend visibility for the business hierarchy.
+
+## User Review Required
+
+> [!IMPORTANT]
+> The snapshot metrics currently encompass issued/placed counts, persistency brackets, commission rollups, ad spend, CPA, and chargebacks. Please verify if you need any additional canonical fields added to `executive_metric_snapshots` before creating the migration.
+> 
+> Also, please confirm if the `executive_benchmark_snapshots` percentile ranks will be calculated in PostgreSQL (using `percentile_cont()`) during the snapshot generation process or if you expect that logic to be done in TypeScript. PostgreSQL is typically better for deterministic aggregations.
+
+## Proposed Changes
+
+---
+
+### Database Migration
+
+#### [NEW] `migrations/039_phase33_executive_snapshots.sql`
+Creates the historical reporting and trend benchmarking layer.
+- Table `executive_metric_snapshots`: Captures deterministic historical values for policy issuance, persistency, gross/paid commissions, ad spend, CPA, and chargeback metrics. Organized by `snapshot_date` and scoped hierarchically (GLOBAL, ORG, MANAGER, AGENT).
+- Table `executive_benchmark_snapshots`: Stores the pre-calculated network and org-level averages, medians, and percentiles (p75, p90) for key metrics to enable efficient read-side benchmarking.
+- Required Indexes: Built specifically for rapid date-range filtering and hierarchical isolation.
+
+---
+
+### Service Layer
+
+#### [NEW] `lib/services/executive-command-center.service.ts`
+Read-only service focusing entirely on aggregating data from the canonical Phase 28-32 engines and capturing deterministic snapshots. Will include:
+- `generateExecutiveSnapshots(snapshotDate)`: Core calculation engine.
+- `getExecutiveOverview(user, filters)`: Top-level aggregate cards.
+- `getTrendSeries(user, filters)`: Time-series historical snapshot retrieval.
+- `getAgencyBenchmarks(user, filters)`, `getManagerBenchmarks(...)`, `getProducerBenchmarks(...)`: Cohort and ranking comparisons.
+- `getRevenueQualityBreakdown(user, filters)`: Net margin and reversal modeling.
+- `getConcentrationRisk(user, filters)`: Top 1/5/10 share computations.
+- `getCohortEconomics(user, filters)`: Grouped production metrics by issue/attribution month.
+
+---
+
+### API Layer
+
+#### [NEW] Admin Routes
+Strict RBAC routes gated by `ADMIN`/`OPS` roles:
+- `app/api/admin/executive/overview/route.ts`
+- `app/api/admin/executive/trends/route.ts`
+- `app/api/admin/executive/agencies/route.ts`
+- `app/api/admin/executive/managers/route.ts`
+- `app/api/admin/executive/producers/route.ts`
+- `app/api/admin/executive/benchmarks/route.ts`
+- `app/api/admin/executive/concentration/route.ts`
+- `app/api/admin/executive/cohorts/route.ts`
+
+#### [NEW] Agency Routes
+Strict RBAC routes gated by `ORG_OWNER`/`ORG_ADMIN`/`ORG_MANAGER` mapping:
+- `app/api/agency/executive/overview/route.ts`
+- `app/api/agency/executive/trends/route.ts`
+- `app/api/agency/executive/producers/route.ts`
+- `app/api/agency/executive/managers/route.ts`
+- `app/api/agency/executive/benchmarks/route.ts`
+- `app/api/agency/executive/concentration/route.ts`
+- `app/api/agency/executive/cohorts/route.ts`
+
+---
+
+### UI Components & Pages
+
+#### [NEW] Pages
+- `app/(dashboard)/admin/executive/page.tsx`
+- `app/(dashboard)/agency/executive/page.tsx`
+
+#### [NEW] Components (`components/executive/`)
+- `ExecutiveOverviewCards.tsx`
+- `TrendSeriesTable.tsx`
+- `AgencyBenchmarkTable.tsx`
+- `ManagerBenchmarkTable.tsx`
+- `ProducerBenchmarkTable.tsx`
+- `RevenueQualityTable.tsx`
+- `ConcentrationRiskTable.tsx`
+- `CohortEconomicsTable.tsx`
+- `ExecutiveFilters.tsx`
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- Run `npx tsc --noEmit` and `npm run build` to ensure type safety and production readiness for the new UI routes and components.
+
+### Manual Verification (`scratch_verify_phase33.ts`)
+A dedicated validation harness will be built to sequentially execute and output the following assertions:
+1. Global executive routes permit `ADMIN`/`OPS`.
+2. Org-scoped routes enforce tight agency restrictions and block out-of-scope requests.
+3. Snapshot generation accurately groups and persists metrics to the database.
+4. Trend series extracts history predictably over business timezones.
+5. Benchmark rankings correctly stratify active entities.
+6. Concentration risk calculations successfully identify dominant entities and market share.
+7. Cohort economics correctly calculate net margin.
+8. Validate all timestamp operations evaluate exactly within `America/New_York`.

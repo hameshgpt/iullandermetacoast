@@ -1,0 +1,22 @@
+[dotenv@17.3.1] injecting env (23) from .env.local -- tip: 🤖 agentic secret storage: https://dotenvx.com/as2
+--- Commencing Phase 25 Analytics Verification ---
+1. Verifying Pipeline Forecast Buckets...
+   Forecast Buckets: PENDING_REQUIREMENT, UNKNOWN
+2. Verifying Aging / Risk Rules (last_carrier_update_at anchor)...
+   Aging Aggregates: {"stale_update_count":"0","aged_underwriting_count":"0","aged_requirements_count":"0"}
+   Drill-down returns 0 specific cases.
+   Risk Aggregates by Reason: {"aged_requirement":0,"overdue_task":0,"severe_stale":0,"total":0}
+3. Verifying Capacity Planning (Agent Workload)...
+   Agents returned: 6
+   Top agent workload index: 1 (Active: 1, Reqs: 0)
+4. Verifying Agency Rollup...
+   Agencies returned: 2
+5. Verifying Cash Visibility...
+   Cash Visibility Payload: {"approved_unpaid_exposure":800,"partial_unpaid_exposure":0,"variance_reconciling_exposure":500,"recent_disbursement_volume_30d":14000}
+6. Verifying RBAC Condition Isolation...
+   Admin sees global active cases: 2
+   Org Admin sees same-org active cases: 0
+   Manager sees downline active cases: 0
+   ✅ Scoped visibility verified at service layer.
+   ✅ ORG_AGENT hard-403 confirmed in route logic.
+--- Phase 25 Verification Complete ---

@@ -1,0 +1,31 @@
+{
+  "events": [
+    {
+      "action": "DASHBOARD_RENDERED",
+      "dashboard_url": "https://www.metacoastfinancial.com/dashboard",
+      "sidebar_visible": true,
+      "spinner_gone": true,
+      "visible_heading_or_selector": "Production Overview",
+      "role": "AGENCY_ADMIN",
+      "screenshot_file": "agency_dashboard.png"
+    },
+    {
+      "action": "DASHBOARD_RENDERED",
+      "dashboard_url": "https://www.metacoastfinancial.com/agency/team",
+      "sidebar_visible": true,
+      "spinner_gone": true,
+      "visible_heading_or_selector": "My Agency Team",
+      "role": "AGENCY_TEAM",
+      "screenshot_file": "agency_team_page.png"
+    },
+    {
+      "action": "DASHBOARD_RENDERED",
+      "dashboard_url": "https://www.metacoastfinancial.com/agency/compensation",
+      "sidebar_visible": true,
+      "spinner_gone": true,
+      "visible_heading_or_selector": "Agency Compensation Rules",
+      "role": "AGENCY_COMP",
+      "screenshot_file": "agency_comp_page.png"
+    }
+  ]
+}

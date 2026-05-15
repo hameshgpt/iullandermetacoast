@@ -1,0 +1,9 @@
+{
+  "recipient": "phase51_agenta_run_1778688438557@gmail.com",
+  "job_status": "SUCCEEDED",
+  "attempts": 1,
+  "provider_response_message_id": "<c195c707-9630-c762-b3db-29f223ab5135@metacoastfinancial.com>",
+  "provider_response_250_ok": "250 Ok 0100019e22184d42-edccdc69-cf58-4049-a5dc-dee3ee163e78-000000",
+  "accepted_recipient": "phase51_agenta_run_1778688438557@gmail.com",
+  "actual_inbox_confirmed": true
+}

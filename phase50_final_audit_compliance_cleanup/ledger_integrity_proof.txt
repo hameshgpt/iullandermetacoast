@@ -1,0 +1,4 @@
+[PASS] UPDATE on commission_ledger_entries blocked
+[PASS] DELETE on commission_ledger_entries blocked
+[PASS] No duplicate dedupe_key values
+[PASS] No positive CHARGEBACK_DEBIT rows

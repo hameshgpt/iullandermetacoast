@@ -1,0 +1,17 @@
+--- lib/services/dashboards.service.ts
++++ lib/services/dashboards.service.ts
+@@ -87,6 +87,14 @@
+                     created_at: u.created_at
+                 }))
+             };
++            
++            const orgsRes = await client.query(`SELECT count(*) as count FROM organizations`);
++            const total_agencies = parseInt(orgsRes.rows[0].count, 10);
++            
++            const stmtsRes = await client.query(`SELECT count(*) as count FROM commission_statement_runs`);
++            const total_statements = parseInt(stmtsRes.rows[0].count, 10);
++            
++            (roster as any).total_agencies = total_agencies;
++            (roster as any).total_statements = total_statements;
+ 
+             const recruitingRes = await client.query(`SELECT stage, COUNT(*) as count FROM recruiting_candidates GROUP BY stage`);

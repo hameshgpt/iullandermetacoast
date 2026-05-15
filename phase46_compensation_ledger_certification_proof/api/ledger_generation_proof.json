@@ -1,0 +1,12 @@
+{
+  "events": [
+    {
+      "action": "GENERATE_POL1",
+      "status": 200
+    },
+    {
+      "action": "GENERATE_POL2",
+      "status": 200
+    }
+  ]
+}

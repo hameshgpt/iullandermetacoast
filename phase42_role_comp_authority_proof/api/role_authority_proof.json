@@ -1,0 +1,12 @@
+{
+  "events": [
+    {
+      "action": "AGENCY_ADMIN_ACCESS_ALL_AGENCIES",
+      "status": 403
+    },
+    {
+      "action": "MANAGER_DISABLE_NON_DOWNLINE",
+      "status": 403
+    }
+  ]
+}

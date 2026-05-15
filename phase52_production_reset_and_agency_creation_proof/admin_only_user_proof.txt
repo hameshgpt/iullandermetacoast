@@ -1,0 +1,2 @@
+Protected Admin (admin@metacoastinsurance.com) is the ONLY user in the system.
+Users count: 1

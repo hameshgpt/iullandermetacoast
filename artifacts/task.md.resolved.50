@@ -1,0 +1,26 @@
+# Phase 43: Production Authority Audit Hardening Tasks
+
+- `[/]` **A. Database Migration (`047_phase43_audit_hardening.sql`)**
+  - `[ ]` Add `actor_role`, `organization_id`, `target_user_id`, `denied_reason`, `metadata` to `audit_logs`.
+  - `[ ]` Add indexes for new fields.
+  - `[ ]` Create triggers for `organization_user_comp_rules` writing to `system_events`.
+  - `[ ]` Create triggers for `organization_memberships` writing to `system_events`.
+  - `[ ]` Create triggers for `users` (status/is_active/disabled_at) writing to `system_events`.
+  - `[ ]` Create triggers for `organizations` (is_active) writing to `system_events`.
+  - `[ ]` Apply migration.
+
+- `[ ]` **B. Audit Instrumentation**
+  - `[ ]` Expand `writeAuditLog` interface in `lib/audit/write-audit-log.ts`.
+  - `[ ]` Add successful mutation audit to `app/api/admin/agencies/[id]/contracts/route.ts`.
+  - `[ ]` Add denied mutation audit (403s) to `app/api/admin/agencies/[id]/contracts/route.ts`.
+
+- `[ ]` **C. Investigation & Artifacts**
+  - `[ ]` `SES_Sandbox_Status.md`
+  - `[ ]` `User_Comp_API_Technical_Design.md`
+  - `[ ]` Investigate OPS 404 and create `OPS_404_Investigation.txt`.
+
+- `[ ]` **D. Verification Script (`generate_phase43_audit_hardening.ts`)**
+  - `[ ]` Write script testing success and denied flows.
+  - `[ ]` Write script testing DB triggers.
+  - `[ ]` Write script generating `phase43_audit_hardening_proof.zip`.
+  - `[ ]` Execute script and confirm `PASS`.

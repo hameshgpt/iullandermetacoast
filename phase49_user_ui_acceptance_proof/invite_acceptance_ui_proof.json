@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "action": "NAVIGATE_TO_INVITE_URL",
+      "url": "https://www.metacoastfinancial.com/invites/accept?token=[REDACTED]"
+    },
+    {
+      "action": "INVITE_PAGE_LOADED",
+      "url": "https://www.metacoastfinancial.com/invites/accept?token=[REDACTED]"
+    },
+    {
+      "action": "INVITE_ACCEPTED",
+      "status": "SUCCESS"
+    },
+    {
+      "action": "INVITE_DB_VERIFIED",
+      "status": "SUCCESS",
+      "userId": "972a6364-c2b3-4168-a10e-dd6ef9f04d3f"
+    }
+  ]
+}

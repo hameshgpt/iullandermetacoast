@@ -1,0 +1,116 @@
+[
+  {
+    "role": "ADMIN",
+    "endpoint": "/api/book/alerts",
+    "status": 200,
+    "params": "?scope=GLOBAL"
+  },
+  {
+    "role": "ADMIN",
+    "endpoint": "/api/book/alerts",
+    "status": 500,
+    "params": "?organization_id=other_org",
+    "returned": {
+      "message": "invalid input syntax for type uuid: \"other_org\""
+    }
+  },
+  {
+    "role": "ADMIN",
+    "endpoint": "/api/book/alerts",
+    "status": 500,
+    "params": "?target_user_id=non_downline_user",
+    "returned": {
+      "message": "invalid input syntax for type uuid: \"non_downline_user\""
+    }
+  },
+  {
+    "role": "ADMIN",
+    "endpoint": "/api/book/alerts",
+    "status": 500,
+    "params": "?carrier_id=unauthorized_carrier",
+    "returned": {
+      "message": "invalid input syntax for type uuid: \"unauthorized_carrier\""
+    }
+  },
+  {
+    "role": "OPS",
+    "endpoint": "/api/book/alerts",
+    "status": 200,
+    "params": "?scope=GLOBAL"
+  },
+  {
+    "role": "OPS",
+    "endpoint": "/api/book/alerts",
+    "status": 500,
+    "params": "?organization_id=other_org",
+    "returned": {
+      "message": "invalid input syntax for type uuid: \"other_org\""
+    }
+  },
+  {
+    "role": "OPS",
+    "endpoint": "/api/book/alerts",
+    "status": 500,
+    "params": "?target_user_id=non_downline_user",
+    "returned": {
+      "message": "invalid input syntax for type uuid: \"non_downline_user\""
+    }
+  },
+  {
+    "role": "OPS",
+    "endpoint": "/api/book/alerts",
+    "status": 500,
+    "params": "?carrier_id=unauthorized_carrier",
+    "returned": {
+      "message": "invalid input syntax for type uuid: \"unauthorized_carrier\""
+    }
+  },
+  {
+    "role": "MANAGER",
+    "endpoint": "/api/book/alerts",
+    "status": 200,
+    "params": "?scope=GLOBAL"
+  },
+  {
+    "role": "MANAGER",
+    "endpoint": "/api/book/alerts",
+    "status": 200,
+    "params": "?organization_id=other_org"
+  },
+  {
+    "role": "MANAGER",
+    "endpoint": "/api/book/alerts",
+    "status": 200,
+    "params": "?target_user_id=non_downline_user"
+  },
+  {
+    "role": "MANAGER",
+    "endpoint": "/api/book/alerts",
+    "status": 200,
+    "params": "?carrier_id=unauthorized_carrier"
+  },
+  {
+    "role": "AGENT",
+    "endpoint": "/api/book/alerts",
+    "status": 200,
+    "params": "?scope=GLOBAL"
+  },
+  {
+    "role": "AGENT",
+    "endpoint": "/api/book/alerts",
+    "status": 200,
+    "params": "?organization_id=other_org"
+  },
+  {
+    "role": "AGENT",
+    "endpoint": "/api/book/alerts",
+    "status": 200,
+    "params": "?target_user_id=non_downline_user"
+  },
+  {
+    "role": "AGENT",
+    "endpoint": "/api/book/alerts",
+    "status": 200,
+    "params": "?carrier_id=unauthorized_carrier"
+  }
+]

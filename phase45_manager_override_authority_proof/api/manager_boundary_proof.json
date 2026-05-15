@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "action": "POST_OTHER_MANAGER",
+      "status": 403
+    },
+    {
+      "action": "POST_OTHER_MANAGER_AGENT",
+      "status": 403
+    },
+    {
+      "action": "DELETE_OTHER_MANAGER_AGENT",
+      "status": 403
+    },
+    {
+      "action": "POST_NON_DOWNLINE",
+      "status": 403
+    },
+    {
+      "action": "POST_OUTSIDE_ORG",
+      "status": 403
+    },
+    {
+      "action": "POST_SELF",
+      "status": 403
+    },
+    {
+      "action": "DELETE_NON_DOWNLINE",
+      "status": 403
+    }
+  ]
+}

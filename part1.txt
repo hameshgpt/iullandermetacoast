@@ -1,0 +1,808 @@
+## migrations/035_phase30_attribution_truth.sql
+
+```
+-- 035_phase30_attribution_truth.sql
+
+CREATE TABLE IF NOT EXISTS public.paid_media_spend_batches (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    source_platform TEXT NOT NULL,
+    batch_name TEXT NOT NULL,
+    imported_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    imported_by_user_id UUID NULL REFERENCES public.users(id),
+    period_start DATE NULL,
+    period_end DATE NULL,
+    raw_total_spend NUMERIC(12,2) NOT NULL DEFAULT 0,
+    allocated_total_spend NUMERIC(12,2) NOT NULL DEFAULT 0,
+    unallocated_total_spend NUMERIC(12,2) NOT NULL DEFAULT 0,
+    status TEXT NOT NULL CHECK (status IN ('DRAFT','IMPORTED','RECONCILED','PARTIAL','FAILED')),
+    notes TEXT NULL
+);
+
+CREATE TABLE IF NOT EXISTS public.paid_media_spend_rows (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    batch_id UUID NOT NULL REFERENCES public.paid_media_spend_batches(id) ON DELETE CASCADE,
+    source_platform TEXT NOT NULL,
+    campaign_name TEXT NULL,
+    ad_group_name TEXT NULL,
+    ad_name TEXT NULL,
+    source_account_name TEXT NULL,
+    source_account_id TEXT NULL,
+    source_campaign_id TEXT NULL,
+    source_ad_group_id TEXT NULL,
+    source_ad_id TEXT NULL,
+    spend_date DATE NOT NULL,
+    spend_amount NUMERIC(12,2) NOT NULL,
+    impressions INTEGER NULL,
+    clicks INTEGER NULL,
+    calls INTEGER NULL,
+    metadata JSONB NOT NULL DEFAULT '{}'::jsonb
+);
+
+CREATE INDEX IF NOT EXISTS idx_pmsr_batch_date ON public.paid_media_spend_rows(batch_id, spend_date);
+CREATE INDEX IF NOT EXISTS idx_pmsr_platform_date ON public.paid_media_spend_rows(source_platform, spend_date);
+CREATE INDEX IF NOT EXISTS idx_pmsr_campaign_id ON public.paid_media_spend_rows(source_campaign_id);
+
+CREATE TABLE IF NOT EXISTS public.attribution_links (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    organization_id UUID NULL REFERENCES public.organizations(id),
+    agent_id UUID NULL REFERENCES public.users(id),
+    lead_id UUID NULL,
+    application_id UUID NULL REFERENCES public.applications(id),
+    policy_id UUID NULL REFERENCES public.policies(id),
+    source_type TEXT NOT NULL CHECK (source_type IN ('CALL','LEAD','APPLICATION','POLICY')),
+    attribution_key TEXT NOT NULL,
+    source_platform TEXT NULL,
+    campaign_name TEXT NULL,
+    campaign_id TEXT NULL,
+    landing_page TEXT NULL,
+    phone_number TEXT NULL,
+    first_touch_at TIMESTAMPTZ NULL,
+    last_touch_at TIMESTAMPTZ NULL,
+    is_canonical BOOLEAN NOT NULL DEFAULT true,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_attr_app_id ON public.attribution_links(application_id);
+CREATE INDEX IF NOT EXISTS idx_attr_policy_id ON public.attribution_links(policy_id);
+CREATE INDEX IF NOT EXISTS idx_attr_agent_id ON public.attribution_links(agent_id);
+CREATE INDEX IF NOT EXISTS idx_attr_campaign_id ON public.attribution_links(campaign_id);
+CREATE INDEX IF NOT EXISTS idx_attr_key ON public.attribution_links(attribution_key);
+
+CREATE TABLE IF NOT EXISTS public.spend_allocations (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    spend_row_id UUID NOT NULL REFERENCES public.paid_media_spend_rows(id) ON DELETE CASCADE,
+    organization_id UUID NULL REFERENCES public.organizations(id),
+    agent_id UUID NULL REFERENCES public.users(id),
+    application_id UUID NULL REFERENCES public.applications(id),
+    policy_id UUID NULL REFERENCES public.policies(id),
+    allocation_basis TEXT NOT NULL CHECK (allocation_basis IN ('DIRECT_MATCH','CAMPAIGN_RULE','PHONE_MATCH','LANDING_PAGE_MATCH','MANUAL','UNALLOCATED')),
+    allocated_amount NUMERIC(12,2) NOT NULL,
+    allocation_weight NUMERIC(12,6) NOT NULL DEFAULT 1,
+    allocated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    allocated_by_user_id UUID NULL REFERENCES public.users(id),
+    notes TEXT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_sa_spend_row_id ON public.spend_allocations(spend_row_id);
+CREATE INDEX IF NOT EXISTS idx_sa_agent_id ON public.spend_allocations(agent_id);
+CREATE INDEX IF NOT EXISTS idx_sa_org_id ON public.spend_allocations(organization_id);
+CREATE INDEX IF NOT EXISTS idx_sa_app_id ON public.spend_allocations(application_id);
+CREATE INDEX IF NOT EXISTS idx_sa_policy_id ON public.spend_allocations(policy_id);
+
+-- Legacy backward-compatibility view replacement
+DROP TABLE IF EXISTS public.agent_paid_media_facts CASCADE;
+
+CREATE VIEW public.agent_paid_media_facts AS
+SELECT 
+    sa.id,
+    sa.agent_id,
+    'UNSPECIFIED' as google_customer_id,
+    COALESCE(sr.source_campaign_id, 'UNSPECIFIED') as campaign_id,
+    sr.campaign_name,
+    COALESCE(sr.source_ad_group_id, 'UNSPECIFIED') as ad_group_id,
+    sr.ad_group_name,
+    'UNSPECIFIED' as keyword_id,
+    sa.allocated_amount as spend_attributed,
+    sr.calls as calls_attributed,
+    0 as qualified_calls_attributed,
+    0 as leads_attributed,
+    0 as sold_deals_attributed,
+    sr.spend_date as attribution_date,
+    sa.allocated_at as created_at,
+    sa.allocated_at as updated_at,
+    NULL as did_number,
+    NULL as did_label
+FROM public.spend_allocations sa
+JOIN public.paid_media_spend_rows sr ON sa.spend_row_id = sr.id;
+
+```
+
+## lib/services/attribution-truth.service.ts
+
+```
+import { pool } from '../db/pool';
+import { AppUser } from '../db/with-db-session';
+
+export class AttributionTruthService {
+    private static timezoneOffset = `AT TIME ZONE 'America/New_York'`;
+    private static businessDate = `(NOW() AT TIME ZONE 'America/New_York')::date`;
+
+    private static getScopeCte(user: AppUser, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE', params: any[]) {
+        const userId = user.id;
+        const orgId = (user as any).organization_id;
+
+        let whereClause = '';
+        switch (scopeType) {
+            case 'GLOBAL':
+                whereClause = '1=1';
+                break;
+            case 'ORG_DOWNLINE':
+                params.push(orgId);
+                whereClause = `u.id IN (SELECT user_id FROM organization_memberships WHERE organization_id = $${params.length})`;
+                break;
+            case 'MANAGER_DOWNLINE':
+                params.push(userId);
+                whereClause = `u.id IN (
+                    WITH RECURSIVE downline AS (
+                        SELECT id FROM users WHERE id = $${params.length}
+                        UNION
+                        SELECT u.id FROM users u INNER JOIN downline d ON u.manager_id = d.id
+                    )
+                    SELECT id FROM downline
+                )`;
+                break;
+        }
+
+        return `
+            WITH scoped_users AS (
+                SELECT u.id as agent_id, u.manager_id, om.organization_id 
+                FROM users u
+                LEFT JOIN organization_memberships om ON u.id = om.user_id AND om.is_primary = true
+                WHERE ${whereClause}
+            )
+        `;
+    }
+
+    public static async listSpendBatches(user: AppUser) {
+        const res = await pool.query(`
+            SELECT * FROM paid_media_spend_batches
+            ORDER BY imported_at DESC
+        `);
+        return res.rows;
+    }
+
+    public static async getSpendBatchDetail(user: AppUser, batchId: string) {
+        const batchRes = await pool.query(`SELECT * FROM paid_media_spend_batches WHERE id = $1`, [batchId]);
+        const rowsRes = await pool.query(`SELECT * FROM paid_media_spend_rows WHERE batch_id = $1`, [batchId]);
+        const allocRes = await pool.query(`
+            SELECT sa.*, sr.spend_date, sr.source_platform 
+            FROM spend_allocations sa 
+            JOIN paid_media_spend_rows sr ON sa.spend_row_id = sr.id 
+            WHERE sr.batch_id = $1
+        `, [batchId]);
+
+        return {
+            batch: batchRes.rows[0],
+            rows: rowsRes.rows,
+            allocations: allocRes.rows
+        };
+    }
+
+    public static async reconcileSpendBatch(user: AppUser, batchId: string) {
+        const client = await pool.connect();
+        try {
+            await client.query('BEGIN');
+            
+            // Calculate allocated sum for this batch
+            const allocRes = await client.query(`
+                SELECT COALESCE(SUM(sa.allocated_amount), 0) as total_allocated
+                FROM spend_allocations sa
+                JOIN paid_media_spend_rows sr ON sa.spend_row_id = sr.id
+                WHERE sr.batch_id = $1
+            `, [batchId]);
+            const allocated = Number(allocRes.rows[0].total_allocated);
+
+            // Get raw total
+            const batchRes = await client.query(`SELECT raw_total_spend FROM paid_media_spend_batches WHERE id = $1`, [batchId]);
+            const raw = Number(batchRes.rows[0].raw_total_spend);
+
+            const unallocated = raw - allocated;
+            
+            // Reconcile and emit event
+            await client.query(`
+                UPDATE paid_media_spend_batches
+                SET allocated_total_spend = $1, unallocated_total_spend = $2, status = 'RECONCILED'
+                WHERE id = $3
+            `, [allocated, unallocated, batchId]);
+
+            await client.query(`
+                INSERT INTO system_events (event_type, entity_type, entity_id, payload)
+                VALUES ('SPEND_BATCH_RECONCILED', 'PAID_MEDIA_SPEND_BATCH', $1, $2)
+            `, [batchId, JSON.stringify({ raw, allocated, unallocated, user_id: user.id })]);
+
+            await client.query('COMMIT');
+            return { raw, allocated, unallocated };
+        } catch (e) {
+            await client.query('ROLLBACK');
+            throw e;
+        } finally {
+            client.release();
+        }
+    }
+
+    public static async getUnallocatedSpendQueue(user: AppUser) {
+        // Find spend rows that have unallocated remainder
+        const res = await pool.query(`
+            SELECT 
+                sr.*,
+                COALESCE((SELECT SUM(allocated_amount) FROM spend_allocations sa WHERE sa.spend_row_id = sr.id), 0) as allocated_amount,
+                sr.spend_amount - COALESCE((SELECT SUM(allocated_amount) FROM spend_allocations sa WHERE sa.spend_row_id = sr.id), 0) as unallocated_amount
+            FROM paid_media_spend_rows sr
+            WHERE sr.spend_amount > COALESCE((SELECT SUM(allocated_amount) FROM spend_allocations sa WHERE sa.spend_row_id = sr.id), 0)
+        `);
+        return res.rows;
+    }
+
+    private static buildAttributionQuery(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE', groupBy: 'agent_id' | 'manager_id' | 'organization_id' | 'carrier_id' | 'global') {
+        const params: any[] = [];
+        let dateFilter = '';
+        if (filters.issue_date_from) {
+            params.push(filters.issue_date_from);
+            dateFilter += ` AND (sr.spend_date::timestamp ${this.timezoneOffset})::date >= $${params.length}::date`;
+        }
+        if (filters.issue_date_to) {
+            params.push(filters.issue_date_to);
+            dateFilter += ` AND (sr.spend_date::timestamp ${this.timezoneOffset})::date <= $${params.length}::date`;
+        }
+
+        let selectGroup = '';
+        let joinGroup = '';
+        let groupByClause = '';
+        
+        if (groupBy === 'agent_id') {
+            selectGroup = `su.agent_id as grouping_id, MAX(u.first_name || ' ' || u.last_name) as grouping_name`;
+            joinGroup = `JOIN users u ON su.agent_id = u.id`;
+            groupByClause = `GROUP BY su.agent_id`;
+        } else if (groupBy === 'manager_id') {
+            selectGroup = `su.manager_id as grouping_id, MAX(m.first_name || ' ' || m.last_name) as grouping_name`;
+            joinGroup = `LEFT JOIN users m ON su.manager_id = m.id`;
+            groupByClause = `GROUP BY su.manager_id`;
+        } else if (groupBy === 'organization_id') {
+            selectGroup = `su.organization_id as grouping_id, MAX(o.name) as grouping_name`;
+            joinGroup = `LEFT JOIN organizations o ON su.organization_id = o.id`;
+            groupByClause = `GROUP BY su.organization_id`;
+        } else if (groupBy === 'carrier_id') {
+            selectGroup = `p.carrier_id as grouping_id, MAX(c.name) as grouping_name`;
+            joinGroup = `LEFT JOIN carriers c ON p.carrier_id = c.id`;
+            groupByClause = `GROUP BY p.carrier_id`;
+        } else {
+            selectGroup = `'global' as grouping_id, 'Global' as grouping_name`;
+            groupByClause = ``;
+        }
+
+        const query = `
+            ${this.getScopeCte(user, scopeType, params)},
+            spend_metrics AS (
+                SELECT 
+                    sa.agent_id,
+                    SUM(sa.allocated_amount) as allocated_total_spend
+                FROM spend_allocations sa
+                JOIN paid_media_spend_rows sr ON sa.spend_row_id = sr.id
+                WHERE 1=1 ${dateFilter}
+                GROUP BY sa.agent_id
+            ),
+            policy_metrics AS (
+                SELECT 
+                    p.agent_id,
+                    ${groupBy === 'carrier_id' ? 'p.carrier_id,' : ''}
+                    COUNT(p.id) as attributed_issued_policies,
+                    COUNT(CASE WHEN p.retention_status = 'IN_FORCE' THEN 1 END) as attributed_placed_policies
+                FROM policies p
+                INNER JOIN scoped_users su ON p.agent_id = su.agent_id
+                GROUP BY p.agent_id ${groupBy === 'carrier_id' ? ', p.carrier_id' : ''}
+            )
+            SELECT 
+                ${selectGroup},
+                SUM(COALESCE(sm.allocated_total_spend, 0))::numeric(12,2) as allocated_total_spend,
+                SUM(COALESCE(pm.attributed_issued_policies, 0))::int as attributed_issued_policies,
+                SUM(COALESCE(pm.attributed_placed_policies, 0))::int as attributed_placed_policies,
+                CASE WHEN SUM(COALESCE(pm.attributed_issued_policies, 0)) > 0 
+                     THEN (SUM(COALESCE(sm.allocated_total_spend, 0)) / SUM(COALESCE(pm.attributed_issued_policies, 0)))::numeric(12,2) 
+                     ELSE 0.00 END as cpa_issued,
+                CASE WHEN SUM(COALESCE(pm.attributed_placed_policies, 0)) > 0 
+                     THEN (SUM(COALESCE(sm.allocated_total_spend, 0)) / SUM(COALESCE(pm.attributed_placed_policies, 0)))::numeric(12,2) 
+                     ELSE 0.00 END as cpa_placed
+            FROM scoped_users su
+            ${joinGroup}
+            LEFT JOIN spend_metrics sm ON su.agent_id = sm.agent_id
+            ${groupBy === 'carrier_id' 
+                ? 'INNER JOIN policy_metrics pm ON su.agent_id = pm.agent_id' 
+                : 'LEFT JOIN policy_metrics pm ON su.agent_id = pm.agent_id'}
+            ${groupByClause}
+            ORDER BY allocated_total_spend DESC NULLS LAST
+        `;
+
+        return { query, params };
+    }
+
+    public static async getAttributionOverview(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE') {
+        const { query, params } = this.buildAttributionQuery(user, filters, scopeType, 'global');
+        const res = await pool.query(query, params);
+        
+        // Also fetch global unallocated to satisfy "reconcile exactly" view
+        const rawRes = await pool.query(`SELECT SUM(raw_total_spend) as raw, SUM(unallocated_total_spend) as unallocated FROM paid_media_spend_batches`);
+        
+        return {
+            ...res.rows[0],
+            raw_total_spend: rawRes.rows[0]?.raw || 0,
+            unallocated_total_spend: rawRes.rows[0]?.unallocated || 0
+        };
+    }
+
+    public static async getAgentAttribution(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE') {
+        const { query, params } = this.buildAttributionQuery(user, filters, scopeType, 'agent_id');
+        const res = await pool.query(query, params);
+        return res.rows;
+    }
+
+    public static async getManagerAttribution(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE') {
+        const { query, params } = this.buildAttributionQuery(user, filters, scopeType, 'manager_id');
+        const res = await pool.query(query, params);
+        return res.rows;
+    }
+
+    public static async getAgencyAttribution(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE') {
+        const { query, params } = this.buildAttributionQuery(user, filters, scopeType, 'organization_id');
+        const res = await pool.query(query, params);
+        return res.rows;
+    }
+
+    public static async getCarrierAttribution(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE') {
+        const { query, params } = this.buildAttributionQuery(user, filters, scopeType, 'carrier_id');
+        const res = await pool.query(query, params);
+        return res.rows;
+    }
+}
+
+```
+
+## app/api/webhooks/google-ads/stable/route.ts
+
+```
+import { NextRequest, NextResponse } from 'next/server';
+import { pool } from '@/lib/db/pool';
+import { webhookFactSchema } from '@/lib/validators/ad-performance';
+import { z } from 'zod';
+
+export async function POST(request: NextRequest) {
+    try {
+        const token = request.headers.get('Authorization');
+        if (token !== `Bearer ${process.env.ADS_WEBHOOK_SECRET}`) {
+            return NextResponse.json({ ok: false, error: { message: 'Unauthorized', code: 'UNAUTHORIZED' } }, { status: 401 });
+        }
+
+        const data = await request.json();
+        
+        if (!Array.isArray(data)) {
+            return NextResponse.json({ ok: false, error: { message: 'Payload must be an array of facts', code: 'VALIDATION_ERROR' } }, { status: 400 });
+        }
+
+        const parsedArray = z.array(webhookFactSchema).safeParse(data);
+        if (!parsedArray.success) {
+            return NextResponse.json({ ok: false, error: { message: 'Schema validation failed', details: parsedArray.error.issues, code: 'VALIDATION_ERROR' } }, { status: 400 });
+        }
+
+        const validFacts = parsedArray.data;
+        if (validFacts.length === 0) {
+            return NextResponse.json({ ok: true, data: { processed: 0 } });
+        }
+
+        const client = await pool.connect();
+
+        try {
+            await client.query('BEGIN');
+            
+            // 1. Calculate Batch Totals
+            let totalSpend = 0;
+            for (const fact of validFacts) {
+                totalSpend += Number(fact.spend_attributed) || 0;
+            }
+
+            // 2. Create the Batch
+            const batchName = `Webhook Import - ${new Date().toISOString()}`;
+            const batchRes = await client.query(`
+                INSERT INTO paid_media_spend_batches (
+                    source_platform, batch_name, raw_total_spend, allocated_total_spend, unallocated_total_spend, status, notes
+                ) VALUES (
+                    'GOOGLE_ADS_WEBHOOK', $1, $2, $2, 0, 'RECONCILED', 'Direct mapped payload from legacy webhook'
+                ) RETURNING id
+            `, [batchName, totalSpend]);
+            
+            const batchId = batchRes.rows[0].id;
+
+            // 3. Instead of complex ON CONFLICT across two normalized tables, we first clear out the existing webhook data for these exact agent/date combinations to maintain idempotency.
+            // (Assuming the webhook is authoritative for the agent+date it sends)
+            for (const fact of validFacts) {
+                // Delete existing Webhook-sourced rows for this exact combination to simulate UPSERT
+                await client.query(`
+                    DELETE FROM paid_media_spend_rows 
+                    WHERE source_platform = 'GOOGLE_ADS_WEBHOOK'
+                    AND spend_date = $1
+                    AND source_account_id = $2
+                    AND source_campaign_id = $3
+                    AND source_ad_group_id = $4
+                    AND id IN (
+                        SELECT spend_row_id FROM spend_allocations WHERE agent_id = $5
+                    )
+                `, [fact.attribution_date, fact.google_customer_id, fact.campaign_id, fact.ad_group_id, fact.agent_id]);
+
+                // Insert Row
+                const rowRes = await client.query(`
+                    INSERT INTO paid_media_spend_rows (
+                        batch_id, source_platform, campaign_name, ad_group_name, 
+                        source_account_id, source_campaign_id, source_ad_group_id, 
+                        spend_date, spend_amount, calls, metadata
+                    ) VALUES (
+                        $1, 'GOOGLE_ADS_WEBHOOK', $2, $3, $4, $5, $6, $7, $8, $9, $10
+                    ) RETURNING id
+                `, [
+                    batchId, fact.campaign_name, fact.ad_group_name,
+                    fact.google_customer_id, fact.campaign_id, fact.ad_group_id,
+                    fact.attribution_date, fact.spend_attributed, fact.calls_attributed,
+                    JSON.stringify({
+                        keyword_id: fact.keyword_id,
+                        qualified_calls: fact.qualified_calls_attributed,
+                        leads: fact.leads_attributed,
+                        sold_deals: fact.sold_deals_attributed,
+                        did_number: fact.did_number,
+                        did_label: fact.did_label
+                    })
+                ]);
+
+                const rowId = rowRes.rows[0].id;
+
+                // Insert Allocation
+                await client.query(`
+                    INSERT INTO spend_allocations (
+                        spend_row_id, agent_id, allocation_basis, allocated_amount, notes
+                    ) VALUES (
+                        $1, $2, 'DIRECT_MATCH', $3, 'Direct assignment from webhook payload'
+                    )
+                `, [rowId, fact.agent_id, fact.spend_attributed]);
+            }
+
+            // Emit System Event
+            await client.query(`
+                INSERT INTO system_events (event_type, entity_type, entity_id, payload)
+                VALUES ('SPEND_BATCH_RECONCILED', 'PAID_MEDIA_SPEND_BATCH', $1, $2)
+            `, [batchId, JSON.stringify({ raw: totalSpend, allocated: totalSpend, rows: validFacts.length })]);
+            
+            await client.query('COMMIT');
+            return NextResponse.json({ ok: true, data: { processed: validFacts.length, batchId } });
+        } catch (e) {
+            await client.query('ROLLBACK');
+            throw e;
+        } finally {
+            client.release();
+        }
+
+    } catch (error: any) {
+        console.error('Ads webhook error:', error);
+        return NextResponse.json({ ok: false, error: { message: error.message, code: 'INTERNAL_ERROR' } }, { status: 500 });
+    }
+}
+
+```
+
+## lib/services/hierarchy-rollup.service.ts
+
+```
+import { pool } from '../db/pool';
+import { AppUser } from '../db/with-db-session';
+
+export class HierarchyRollupService {
+
+    private static timezoneOffset = `AT TIME ZONE 'America/New_York'`;
+    private static businessDate = `(NOW() AT TIME ZONE 'America/New_York')::date`;
+
+    private static getScopeCte(user: AppUser, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY', params: any[]) {
+        const userId = user.id;
+        const orgId = (user as any).organization_id;
+
+        let whereClause = '';
+        switch (scopeType) {
+            case 'GLOBAL':
+                whereClause = '1=1';
+                break;
+            case 'ORG_DOWNLINE':
+                params.push(orgId);
+                whereClause = `u.id IN (SELECT user_id FROM organization_memberships WHERE organization_id = $${params.length})`;
+                break;
+            case 'MANAGER_DOWNLINE':
+                params.push(userId);
+                whereClause = `u.id IN (
+                    WITH RECURSIVE downline AS (
+                        SELECT id FROM users WHERE id = $${params.length}
+                        UNION
+                        SELECT u.id FROM users u INNER JOIN downline d ON u.manager_id = d.id
+                    )
+                    SELECT id FROM downline
+                )`;
+                break;
+            case 'SELF_ONLY':
+                params.push(userId);
+                whereClause = `u.id = $${params.length}`;
+                break;
+        }
+
+        return `
+            WITH scoped_users AS (
+                SELECT u.id as agent_id, u.manager_id, 
+                       om.organization_id 
+                FROM users u
+                LEFT JOIN organization_memberships om ON u.id = om.user_id AND om.is_primary = true
+                WHERE ${whereClause}
+            )
+        `;
+    }
+
+    private static buildRollupQuery(
+        user: AppUser, 
+        filters: any, 
+        scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY',
+        groupBy: 'agent_id' | 'manager_id' | 'organization_id' | 'global'
+    ) {
+        const params: any[] = [];
+        let dateFilter = '';
+        if (filters.issue_date_from) {
+            params.push(filters.issue_date_from);
+            dateFilter += ` AND (p.effective_date::timestamp ${this.timezoneOffset})::date >= $${params.length}::date`;
+        }
+        if (filters.issue_date_to) {
+            params.push(filters.issue_date_to);
+            dateFilter += ` AND (p.effective_date::timestamp ${this.timezoneOffset})::date <= $${params.length}::date`;
+        }
+        if (filters.carrier_id) {
+            params.push(filters.carrier_id);
+            dateFilter += ` AND p.carrier_id = $${params.length}`;
+        }
+
+        let selectGroup = '';
+        let joinGroup = '';
+        let groupByClause = '';
+        
+        if (groupBy === 'agent_id') {
+            selectGroup = `su.agent_id as grouping_id, MAX(u.first_name || ' ' || u.last_name) as grouping_name`;
+            joinGroup = `JOIN users u ON su.agent_id = u.id`;
+            groupByClause = `GROUP BY su.agent_id`;
+        } else if (groupBy === 'manager_id') {
+            selectGroup = `su.manager_id as grouping_id, MAX(m.first_name || ' ' || m.last_name) as grouping_name`;
+            joinGroup = `LEFT JOIN users m ON su.manager_id = m.id`;
+            groupByClause = `GROUP BY su.manager_id`;
+        } else if (groupBy === 'organization_id') {
+            selectGroup = `su.organization_id as grouping_id, MAX(o.name) as grouping_name`;
+            joinGroup = `LEFT JOIN organizations o ON su.organization_id = o.id`;
+            groupByClause = `GROUP BY su.organization_id`;
+        } else {
+            selectGroup = `'global' as grouping_id, 'Global' as grouping_name`;
+            groupByClause = ``;
+        }
+
+        let spendDateFilter = '';
+        if (filters.issue_date_from) {
+            spendDateFilter += ` AND (sr.spend_date::timestamp ${this.timezoneOffset})::date >= $${params.indexOf(filters.issue_date_from) + 1}::date`;
+        }
+        if (filters.issue_date_to) {
+            spendDateFilter += ` AND (sr.spend_date::timestamp ${this.timezoneOffset})::date <= $${params.indexOf(filters.issue_date_to) + 1}::date`;
+        }
+
+        const query = `
+            ${this.getScopeCte(user, scopeType, params)},
+            policy_metrics AS (
+                SELECT 
+                    p.agent_id,
+                    COUNT(p.id) as issued_policies,
+                    COUNT(CASE WHEN p.retention_status = 'IN_FORCE' THEN 1 END) as active_policies,
+                    
+                    COUNT(CASE WHEN p.retention_status IN ('IN_FORCE','LAPSED','CANCELLED') AND p.effective_date <= ${this.businessDate} - INTERVAL '30 days' THEN 1 END) as eligible_30,
+                    COUNT(CASE WHEN p.retention_status = 'IN_FORCE' AND p.effective_date <= ${this.businessDate} - INTERVAL '30 days' THEN 1 END) as retained_30,
+                    
+                    COUNT(CASE WHEN p.retention_status IN ('IN_FORCE','LAPSED','CANCELLED') AND p.effective_date <= ${this.businessDate} - INTERVAL '60 days' THEN 1 END) as eligible_60,
+                    COUNT(CASE WHEN p.retention_status = 'IN_FORCE' AND p.effective_date <= ${this.businessDate} - INTERVAL '60 days' THEN 1 END) as retained_60,
+                    
+                    COUNT(CASE WHEN p.retention_status IN ('IN_FORCE','LAPSED','CANCELLED') AND p.effective_date <= ${this.businessDate} - INTERVAL '90 days' THEN 1 END) as eligible_90,
+                    COUNT(CASE WHEN p.retention_status = 'IN_FORCE' AND p.effective_date <= ${this.businessDate} - INTERVAL '90 days' THEN 1 END) as retained_90,
+                    
+                    COUNT(CASE WHEN p.retention_status IN ('IN_FORCE','LAPSED','CANCELLED') AND p.effective_date <= ${this.businessDate} - INTERVAL '6 months' THEN 1 END) as eligible_6m,
+                    COUNT(CASE WHEN p.retention_status = 'IN_FORCE' AND p.effective_date <= ${this.businessDate} - INTERVAL '6 months' THEN 1 END) as retained_6m,
+                    
+                    COUNT(CASE WHEN p.retention_status = 'LAPSED' THEN 1 END) as early_lapse_count,
+                    COUNT(CASE WHEN p.reinstatement_date IS NOT NULL THEN 1 END) as reinstatement_count
+
+                FROM policies p
+                INNER JOIN scoped_users su ON p.agent_id = su.agent_id
+                WHERE 1=1 ${dateFilter}
+                GROUP BY p.agent_id
+            ),
+            commission_metrics AS (
+                SELECT 
+                    pc.agent_id,
+                    SUM(COALESCE(pc.estimated_commission, 0)) as gross_commission,
+                    SUM(CASE WHEN pc.commission_status = 'PAID' THEN COALESCE(pc.paid_commission, 0) ELSE 0 END) as paid_commission,
+                    SUM(CASE WHEN pc.commission_status = 'PENDING' THEN COALESCE(pc.estimated_commission, 0) ELSE 0 END) as pending_commission_amount,
+                    SUM(CASE WHEN pc.commission_status = 'CHARGEBACK' THEN COALESCE(pc.paid_commission, 0) ELSE 0 END) as chargeback_amount,
+                    SUM(COALESCE(pc.agency_net_override_spread, 0)) as override_spread_generated
+                FROM policy_commissions pc
+                INNER JOIN policies p ON pc.policy_id = p.id
+                INNER JOIN scoped_users su ON pc.agent_id = su.agent_id
+                WHERE 1=1 ${dateFilter}
+                GROUP BY pc.agent_id
+            ),
+            ad_spend_metrics AS (
+                SELECT 
+                    sa.agent_id,
+                    SUM(COALESCE(sa.allocated_amount, 0)) as allocated_ad_spend
+                FROM spend_allocations sa
+                INNER JOIN paid_media_spend_rows sr ON sa.spend_row_id = sr.id
+                INNER JOIN scoped_users su ON sa.agent_id = su.agent_id
+                WHERE 1=1 ${spendDateFilter}
+                GROUP BY sa.agent_id
+            ),
+            payout_exposure_metrics AS (
+                SELECT 
+                    pbi.payee_user_id as agent_id,
+                    SUM(CASE WHEN pbi.status IN ('APPROVED', 'PARTIALLY_PAID') THEN COALESCE(pbi.approved_amount, 0) - COALESCE(pbi.paid_amount, 0) ELSE 0 END) as unpaid_payout_exposure,
+                    SUM(CASE WHEN pbi.status = 'PARTIALLY_PAID' THEN COALESCE(pbi.paid_amount, 0) ELSE 0 END) as partial_payout_exposure,
+                    SUM(COALESCE(pbi.variance_amount, 0)) as variance_exposure
+                FROM payout_batch_items pbi
+                INNER JOIN scoped_users su ON pbi.payee_user_id = su.agent_id
+                WHERE pbi.status NOT IN ('CANCELLED', 'DRAFT')
+                GROUP BY pbi.payee_user_id
+            )
+            SELECT 
+                ${selectGroup},
+                
+                SUM(COALESCE(pm.issued_policies, 0))::int as issued_policies,
+                SUM(COALESCE(pm.active_policies, 0))::int as active_policies,
+                
+                SUM(COALESCE(pm.eligible_30, 0))::int as eligible_30,
+                SUM(COALESCE(pm.retained_30, 0))::int as retained_30,
+                SUM(COALESCE(pm.eligible_60, 0))::int as eligible_60,
+                SUM(COALESCE(pm.retained_60, 0))::int as retained_60,
+                SUM(COALESCE(pm.eligible_90, 0))::int as eligible_90,
+                SUM(COALESCE(pm.retained_90, 0))::int as retained_90,
+                SUM(COALESCE(pm.eligible_6m, 0))::int as eligible_6m,
+                SUM(COALESCE(pm.retained_6m, 0))::int as retained_6m,
+                SUM(COALESCE(pm.early_lapse_count, 0))::int as early_lapse_count,
+                SUM(COALESCE(pm.reinstatement_count, 0))::int as reinstatement_count,
+
+                SUM(COALESCE(cm.gross_commission, 0))::numeric(12,2) as gross_commission,
+                SUM(COALESCE(cm.paid_commission, 0))::numeric(12,2) as paid_commission,
+                SUM(COALESCE(cm.pending_commission_amount, 0))::numeric(12,2) as pending_commission_amount,
+                SUM(COALESCE(cm.chargeback_amount, 0))::numeric(12,2) as chargeback_amount,
+                SUM(COALESCE(cm.override_spread_generated, 0))::numeric(12,2) as override_spread_generated,
+
+                SUM(COALESCE(pem.unpaid_payout_exposure, 0))::numeric(12,2) as unpaid_payout_exposure,
+                SUM(COALESCE(pem.partial_payout_exposure, 0))::numeric(12,2) as partial_payout_exposure,
+                SUM(COALESCE(pem.variance_exposure, 0))::numeric(12,2) as variance_exposure,
+
+                SUM(COALESCE(am.allocated_ad_spend, 0))::numeric(12,2) as allocated_ad_spend,
+                
+                (SUM(COALESCE(cm.gross_commission, 0)) - SUM(COALESCE(cm.chargeback_amount, 0)))::numeric(12,2) as net_after_chargebacks,
+                (SUM(COALESCE(cm.gross_commission, 0)) - SUM(COALESCE(cm.chargeback_amount, 0)) - SUM(COALESCE(am.allocated_ad_spend, 0)))::numeric(12,2) as net_after_chargebacks_and_ad_spend,
+                
+                CASE WHEN SUM(COALESCE(pm.issued_policies, 0)) > 0 
+                     THEN (SUM(COALESCE(am.allocated_ad_spend, 0)) / SUM(COALESCE(pm.issued_policies, 0)))::numeric(12,2) 
+                     ELSE 0.00 END as cpa_issued
+
+            FROM scoped_users su
+            ${joinGroup}
+            LEFT JOIN policy_metrics pm ON su.agent_id = pm.agent_id
+            LEFT JOIN commission_metrics cm ON su.agent_id = cm.agent_id
+            LEFT JOIN ad_spend_metrics am ON su.agent_id = am.agent_id
+            LEFT JOIN payout_exposure_metrics pem ON su.agent_id = pem.agent_id
+            
+            ${groupByClause}
+            ORDER BY net_after_chargebacks_and_ad_spend DESC NULLS LAST
+        `;
+
+        return { query, params };
+    }
+
+    public static async getHierarchyOverview(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY') {
+        const { query, params } = this.buildRollupQuery(user, filters, scopeType, 'global');
+        const res = await pool.query(query, params);
+        return res.rows[0] || null;
+    }
+
+    public static async getProducerEconomics(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY') {
+        const { query, params } = this.buildRollupQuery(user, filters, scopeType, 'agent_id');
+        const res = await pool.query(query, params);
+        return res.rows;
+    }
+
+    public static async getManagerRollups(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY') {
+        const { query, params } = this.buildRollupQuery(user, filters, scopeType, 'manager_id');
+        const res = await pool.query(query, params);
+        return res.rows;
+    }
+
+    public static async getAgencyRollups(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY') {
+        const { query, params } = this.buildRollupQuery(user, filters, scopeType, 'organization_id');
+        const res = await pool.query(query, params);
+        return res.rows;
+    }
+
+    public static async getCarrierRollups(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY') {
+        const params: any[] = [];
+        let dateFilter = '';
+        if (filters.issue_date_from) {
+            params.push(filters.issue_date_from);
+            dateFilter += ` AND (p.effective_date::timestamp ${this.timezoneOffset})::date >= $${params.length}::date`;
+        }
+        if (filters.issue_date_to) {
+            params.push(filters.issue_date_to);
+            dateFilter += ` AND (p.effective_date::timestamp ${this.timezoneOffset})::date <= $${params.length}::date`;
+        }
+
+        const query = `
+            ${this.getScopeCte(user, scopeType, params)},
+            policy_metrics AS (
+                SELECT 
+                    p.carrier_id,
+                    COUNT(p.id) as issued_policies,
+                    COUNT(CASE WHEN p.retention_status = 'IN_FORCE' THEN 1 END) as active_policies,
+                    COUNT(CASE WHEN p.retention_status = 'LAPSED' THEN 1 END) as early_lapse_count,
+                    COUNT(CASE WHEN p.reinstatement_date IS NOT NULL THEN 1 END) as reinstatement_count
+                FROM policies p
+                INNER JOIN scoped_users su ON p.agent_id = su.agent_id
+                WHERE 1=1 ${dateFilter}
+                GROUP BY p.carrier_id
+            ),
+            commission_metrics AS (
+                SELECT 
+                    p.carrier_id,
+                    SUM(COALESCE(pc.estimated_commission, 0)) as gross_commission,
+                    SUM(CASE WHEN pc.commission_status = 'PAID' THEN COALESCE(pc.paid_commission, 0) ELSE 0 END) as paid_commission,
+                    SUM(CASE WHEN pc.commission_status = 'PENDING' THEN COALESCE(pc.estimated_commission, 0) ELSE 0 END) as pending_commission_amount,
+                    SUM(CASE WHEN pc.commission_status = 'CHARGEBACK' THEN COALESCE(pc.paid_commission, 0) ELSE 0 END) as chargeback_amount,
+                    SUM(COALESCE(pc.agency_net_override_spread, 0)) as override_spread_generated
+                FROM policy_commissions pc
+                INNER JOIN policies p ON pc.policy_id = p.id
+                INNER JOIN scoped_users su ON pc.agent_id = su.agent_id
+                WHERE 1=1 ${dateFilter}
+                GROUP BY p.carrier_id
+            )
+            SELECT 
+                c.id as grouping_id,
+                c.name as grouping_name,
+                COALESCE(pm.issued_policies, 0)::int as issued_policies,
+                COALESCE(pm.active_policies, 0)::int as active_policies,
+                COALESCE(pm.early_lapse_count, 0)::int as early_lapse_count,
+                COALESCE(pm.reinstatement_count, 0)::int as reinstatement_count,
+                COALESCE(cm.gross_commission, 0)::numeric(12,2) as gross_commission,
+                COALESCE(cm.paid_commission, 0)::numeric(12,2) as paid_commission,
+                COALESCE(cm.pending_commission_amount, 0)::numeric(12,2) as pending_commission_amount,
+                COALESCE(cm.chargeback_amount, 0)::numeric(12,2) as chargeback_amount,
+                COALESCE(cm.override_spread_generated, 0)::numeric(12,2) as override_spread_generated,
+                (COALESCE(cm.gross_commission, 0) - COALESCE(cm.chargeback_amount, 0))::numeric(12,2) as net_after_chargebacks
+            FROM carriers c
+            INNER JOIN policy_metrics pm ON c.id = pm.carrier_id
+            LEFT JOIN commission_metrics cm ON c.id = cm.carrier_id
+            ORDER BY net_after_chargebacks DESC NULLS LAST
+        `;
+        const res = await pool.query(query, params);
+        return res.rows;
+    }
+    
+    public static async getOverrideEconomics(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY') {
+        return this.getManagerRollups(user, filters, scopeType);
+    }
+
+    public static async getChargebackExposure(user: AppUser, filters: any, scopeType: 'GLOBAL' | 'ORG_DOWNLINE' | 'MANAGER_DOWNLINE' | 'SELF_ONLY') {
+        return this.getProducerEconomics(user, filters, scopeType);
+    }
+}
+
+```
+

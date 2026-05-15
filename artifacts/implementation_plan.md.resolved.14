@@ -1,0 +1,48 @@
+# Alert Service Core Implementation Plan
+
+This plan details the implementation for the `BookIntelligenceAlertsService` engine, covering deterministic idempotency, state transitions, auto-resolution, system health rules, and integration.
+
+## Proposed Changes
+
+### 1. Hardcoded Table Validation
+Ensure the service only queries certified tables (`book_value_snapshots`, `book_cohort_snapshots`, `book_concentration_snapshots`, `book_snapshot_runs`, `book_alert_rules`). If a rule specifies an invalid `metadata.source`, it will be explicitly skipped.
+
+### 2. Idempotency Behavior
+Update the `ON CONFLICT (dedupe_key) DO UPDATE` query logic. Because `dedupe_key` includes `alert_date`, this provides strictly *same-day* idempotency.
+- **OPEN / ACKNOWLEDGED**: The `WHERE EXCLUDED.status IN ('OPEN', 'ACKNOWLEDGED')` condition will be used to apply updates.
+- **DISMISSED / RESOLVED**: Same-day alerts in these states will safely ignore regeneration attempts.
+
+### 3. System Health Alerts
+System health metrics are evaluated differently than snapshot table thresholds. We will implement four targeted queries against `book_snapshot_runs`:
+- `system_last_run_failed`: Checks if the latest run status is `FAILED`.
+- `system_snapshot_stale`: Checks if `MAX(started_at)` for `SUCCESS` runs is older than the threshold (hours).
+- `system_missing_table_rows`: Checks if the latest `SUCCESS` run recorded `0` rows for any core table.
+- `system_running_stuck`: Checks if a `RUNNING` run has been executing longer than the threshold (minutes).
+All emitted system health alerts will be hardcoded to `scope_type = 'GLOBAL'`.
+
+### 4. Auto-Resolution Pass
+After the main generation loop, the service will perform a cleanup sweep:
+- It will query all `OPEN` or `ACKNOWLEDGED` alerts where `alert_date < CURRENT_DATE`.
+- For each older alert, it checks if a corresponding alert was generated *today* for the exact same `rule_key`, `scope_type`, and identifiers.
+- If no matching alert was generated today, it implies the condition no longer fired. The engine will mark the older alert as `RESOLVED` and append `{"auto_resolved": true}` to its metadata.
+
+### 5. RBAC & State Transitions
+- **`getOpenAlertsForUser`**: Will implement strict downline RBAC:
+  - `ADMIN`/`OPS`: Returns all alerts.
+  - `AGENCY`: Returns `ORG` scope alerts for `user.organization_id`.
+  - `MANAGER`: Returns `MANAGER` and `AGENT` scope alerts for `user.organization_id`.
+  - `PRODUCER`: Returns `AGENT` scope alerts strictly matching `user.id`.
+- **State Methods**: `acknowledgeAlert`, `dismissAlert`, `resolveAlert` will be implemented with role authorization enforcement as requested.
+
+### 6. Integration & Verification
+- `book-value-intelligence.service.ts`: Will integrate the alert call into `generateBookSnapshotsWithAudit`, capturing alert generation errors into `metadata.alert_error` without failing the snapshot transaction itself.
+- `scratch_verify_phase38_alerts.ts`: Will be built to rigorously test generation, idempotency bounds, auto-resolution sweeping, and permissions.
+
+---
+
+> [!IMPORTANT]
+> **Open Question: Daily Duplicate Alerts**
+> The requested `dedupe_key` includes `alert_date`. This means if a metric remains in a warning state across multiple days, a **new** alert will be generated every single day. The `auto-resolution` rule specified "if the condition no longer fires, mark RESOLVED". This implies yesterday's alert remains `OPEN` alongside today's newly generated `OPEN` alert since the condition *did* fire today. 
+> 
+> **Are you sure you want daily duplicate `OPEN` alerts if a metric stays critical?** 
+> *Alternative*: We can omit `alert_date` from the `dedupe_key` so the engine just repeatedly updates the *same* persistent alert each day until it resolves, which is the standard operational pattern for ongoing incidents. Let me know if you want to keep `alert_date` in the dedupe key or remove it to prevent identical daily backlog spam!

@@ -1,0 +1,162 @@
+{
+  "metaCoastContracts": [
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+      "product_category": "TERM",
+      "top_contract_percent": 145,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+      "product_category": "FINAL_EXPENSE",
+      "top_contract_percent": 135,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "e33d4ea9-cb95-4633-85ee-6d2bb8d58e79",
+      "product_category": "WHOLE_LIFE",
+      "top_contract_percent": 144,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+      "product_category": "WHOLE_LIFE",
+      "top_contract_percent": 132,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+      "product_category": "TERM",
+      "top_contract_percent": 145,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+      "product_category": "WHOLE_LIFE",
+      "top_contract_percent": 120,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+      "product_category": "IUL",
+      "top_contract_percent": 125,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "product_category": "TERM",
+      "top_contract_percent": 145,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "product_category": "IUL",
+      "top_contract_percent": 130,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "product_category": "WHOLE_LIFE",
+      "top_contract_percent": 100,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "c69fc54e-1336-47ef-910c-463676b967fc",
+      "product_category": "IUL",
+      "top_contract_percent": 110,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "product_category": "FINAL_EXPENSE",
+      "top_contract_percent": 140,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "product_category": "IUL",
+      "top_contract_percent": 120,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "7df1dfac-09c4-4a9a-9a6e-bee982ba9247",
+      "product_category": "TERM",
+      "top_contract_percent": 130,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "7df1dfac-09c4-4a9a-9a6e-bee982ba9247",
+      "product_category": "WHOLE_LIFE",
+      "top_contract_percent": 90,
+      "allowed_agency_retention_percent": 0
+    },
+    {
+      "organization_id": "00000000-0000-0000-0000-000000000001",
+      "carrier_id": "7df1dfac-09c4-4a9a-9a6e-bee982ba9247",
+      "product_category": "FINAL_EXPENSE",
+      "top_contract_percent": 128,
+      "allowed_agency_retention_percent": 0
+    }
+  ],
+  "agentRules": [],
+  "unmappedOrphans": [
+    {
+      "user_id": "de8d6f16-be1c-4e66-8706-99987546c525",
+      "name": "Test Agent",
+      "contract_level": "100",
+      "reason": "No active schedules found for this level"
+    },
+    {
+      "user_id": "2808be69-6db1-45b2-b720-cc8dbbab2c70",
+      "name": "Test Admin",
+      "contract_level": "100",
+      "reason": "No active schedules found for this level"
+    },
+    {
+      "user_id": "eaab4fe6-32bf-4bcc-be93-cf1e7509cd9d",
+      "name": "Kevin Hom",
+      "contract_level": "100",
+      "reason": "No active schedules found for this level"
+    },
+    {
+      "user_id": "5139d138-55f8-4c5a-9d0a-303684c50bce",
+      "name": "Kaleb Ferguson",
+      "contract_level": "100",
+      "reason": "No active schedules found for this level"
+    },
+    {
+      "user_id": "d895bd2a-d9b4-493c-8828-5cfa89ca5ffa",
+      "name": "James Plake",
+      "contract_level": "100",
+      "reason": "No active schedules found for this level"
+    },
+    {
+      "user_id": "9e505aaf-05b4-4ac3-aed8-c18e126f0a67",
+      "name": "Jacob Ferguson",
+      "contract_level": "100",
+      "reason": "No active schedules found for this level"
+    },
+    {
+      "user_id": "99fdbc9b-8e37-4872-8557-83d007fd9fdd",
+      "name": "System Administrator",
+      "contract_level": "100",
+      "reason": "No active schedules found for this level"
+    }
+  ],
+  "conflicts": []
+}

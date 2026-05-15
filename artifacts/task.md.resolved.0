@@ -1,0 +1,11 @@
+- `[ ]` Create and apply database migration (`037_phase31_chargeback_accounting.sql`)
+- `[ ]` Create `lib/services/chargeback-accounting.service.ts`
+- `[ ]` Create Admin API Routes (`/api/admin/chargebacks/*`)
+- `[ ]` Create Agency API Routes (`/api/agency/chargebacks/*`)
+- `[ ]` Create Chargeback UI Components (`ChargebackOverviewCards.tsx`, tables, filters)
+- `[ ]` Create Admin & Agency Pages (`app/(dashboard)/admin/chargebacks/page.tsx`, etc.)
+- `[ ]` Update Hierarchy / Economics Integration to consume accounting chargebacks
+- `[ ]` Security Hardening: Apply AGENT entity validation on `POST`/`PUT`/`PATCH`/`DELETE` routes
+- `[ ]` Write and run `scratch_verify_phase31.ts` to prove all acceptance conditions
+- `[ ]` Run `npx tsc --noEmit` and `npm run build`
+- `[ ]` Output Final Artifact Pack & Walkthrough

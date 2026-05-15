@@ -1,0 +1,35 @@
+{
+  "events": [
+    {
+      "action": "GET_COMP_RULES",
+      "status": 200
+    },
+    {
+      "action": "POST_COMP_RULE",
+      "status": 200,
+      "json": {
+        "ok": true,
+        "rule": {
+          "id": "71faf0e5-cb72-442b-b3b5-4d207ae5b7fa",
+          "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+          "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+          "carrier_id": null,
+          "product_type": "FINAL_EXPENSE",
+          "payout_percent": "85.0000",
+          "advance_months": null,
+          "payout_role": "AGENT",
+          "contract_assignment_type": "INTERNAL_PAYOUT",
+          "effective_start_date": "2026-05-01T00:00:00.000Z",
+          "effective_end_date": null,
+          "created_by_user_id": "fcc4423d-3068-4219-ac75-34e1ac90d9e9",
+          "created_at": "2026-05-10T18:31:40.034Z",
+          "updated_at": "2026-05-10T18:31:40.034Z"
+        }
+      }
+    },
+    {
+      "action": "DELETE_COMP_RULE",
+      "status": 200
+    }
+  ]
+}

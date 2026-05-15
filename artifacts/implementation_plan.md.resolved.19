@@ -1,0 +1,24 @@
+# UI Proof & Invite Generation Plan
+
+To provide concrete visual evidence of the Book Intelligence UI working across all roles and to verify the email invite flow, we will create an automated Playwright script that interacts with the real environment.
+
+## Proposed Steps
+
+1. **Email Invite Test**:
+   - We will write a small backend script to programmatically trigger the system's "Invite User" flow to send an onboarding invitation to your seed email: `a.siegel.ads@gmail.com`.
+   
+2. **Playwright Visual Verification**:
+   - We will develop `scratch_generate_ui_proof.ts`.
+   - **Admin Proof**: Playwright will log in as an ADMIN, navigate to `Admin -> Book Intelligence`, capture a screenshot (PDF/PNG), navigate to `Diagnostics`, and capture another screenshot to prove System Health rendering.
+   - **Agency/Manager/Producer Proof**: Playwright will sequentially log in as these roles, navigate to their respective dashboards (`/agency/book`, `/manager/book`), and capture visual proof that the UI correctly bounds their visibility and hides forbidden tabs (like Rule Tuning).
+   - **Alert / Note Actions**: We will capture a screenshot of an open Drilldown Modal and a Decision Note creation.
+
+3. **Backend Data Proof**:
+   - We will output the final backend verification logs into a `backend_proof.txt` file detailing the specific rule triggers and DB states observed during the visual verification.
+
+4. **Package Delivery**:
+   - All screenshots (converted to PDFs if requested, or high-res PNGs) and the backend data file will be zipped into `phase41_ui_proof.zip` and placed on your Desktop for easy distribution to the other developer.
+
+## User Review Required
+
+Does this plan accurately cover the proof you need for the other developer? Once approved, I'll execute the script and generate the zip file.

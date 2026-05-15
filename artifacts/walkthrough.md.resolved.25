@@ -1,0 +1,30 @@
+# Phase 40: Executive Dashboard Polish & Decision Workflow Complete
+
+Phase 40 transformed the static dashboard into a fully functional operational hub. Operations and administrative staff can now build custom Watchlists, manage shared Decision Notes tied directly to alerts or entities, and utilize an array of high-level Executive Summary Cards.
+
+## What Was Accomplished
+
+### 1. Database Migrations
+- **`book_watchlists`:** Created to allow tracking of key entities (`CARRIER`, `ORG`, `MANAGER`, `AGENT`) across the ecosystem. Implemented `UNIQUE(user_id, entity_type, entity_id)` to keep watchlists strictly personalized to the user.
+- **`book_decision_notes`:** Created as a polymorphic log capable of anchoring to either `ALERT` IDs or general `ENTITY` objects. Decision Notes are shared across Admin/Ops, ensuring unified operational awareness. Includes `deleted_at` for safe soft deletion.
+
+### 2. Service & API Layer
+- **`BookWorkspaceService`:** Engineered with strict RBAC:
+  - Validates `entity_id` against correct database domains (e.g., `CARRIER` maps to `carriers.id`, `MANAGER` maps to `users.id`).
+  - Implements the `MANAGER_DOWNLINE_CTE` to guarantee managers can only view or note on agents squarely inside their downline.
+  - Implements the `AGENCY` constraint to isolate queries entirely within `organization_id` bounds.
+- **API Routes:** Implemented standard RESTful endpoints for frontend integration (`/api/book/watchlist` and `/api/book/decision-notes`).
+
+### 3. Executive Dashboard Enhancements
+- **Dynamic Executive Summary Cards:** Rebuilt `BookOverviewCards.tsx` to surface real-time actionable metrics: Active/Critical Alerts, Pipeline System Health, Carrier Risk (60-Day), Max Manager/Producer Chargeback Rates, and Global Realized Margin.
+- **Saved Views:** Introduced hardcoded executive views: "Carrier Risk", "System Health", "Watchlist", etc. Modifying the view persists cleanly across the URL parameters.
+- **Drilldown & Investigation:** Upgraded the `AlertDrilldownModal` with a dedicated "Investigate" flow that directly injects URL filters (e.g., `?carrier_id=X`) to narrow the tables natively without breaking authorization boundaries.
+- **Watchlist & Notes Modals:** Deployed `BookWatchlistPanel` to render pinned targets and the `BookDecisionNotesModal` to allow inline jotting of CRM-safe notes from the investigation flow.
+
+## Verification Results
+
+The comprehensive `scratch_verify_phase40_smoke.ts` script successfully passed with a clean bill of health:
+1. **Migration Verification:** Required fields and columns initialized successfully.
+2. **RBAC & CRUD Bounds:** Attempting to force-inject invalid `entity_id` configurations failed natively with server guards. Agency attempts to watch arbitrary out-of-bounds agents were rejected securely.
+3. **Decision Notes Logic:** Note generation accurately bifurcated into `ALERT` or `ENTITY` constraints correctly, and soft deletions succeeded.
+4. **Build Health:** The TypeScript compiler emitted `0` errors. The `Vercel` production build successfully evaluated all Server/Client boundary trees with a `Exit code: 0`.

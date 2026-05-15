@@ -1,0 +1,10 @@
+=== Migration & Schema Check ===
+Table book_snapshot_runs: EXISTS
+Table book_alert_rules: EXISTS
+Table book_intelligence_alerts: EXISTS
+Table book_watchlists: EXISTS
+Table book_decision_notes: EXISTS
+Table book_alert_rule_audit: EXISTS
+Table commission_ledger_entries: EXISTS
+organizations.manager_comp_override_enabled: EXISTS
+trg_commission_ledger_immutability: EXISTS

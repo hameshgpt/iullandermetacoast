@@ -1,0 +1,71 @@
+# Executive Book Intelligence Real Environment Validation Plan
+
+This plan outlines the verification strategy for the Phase 41 production-readiness pass. The goal is to comprehensively test the entire Book Intelligence stack in the real environment without adding any new features, relying on discrete validation scripts (simulated terminal sub-agents) and visual UI verification (browser sub-agents).
+
+## User Review Required
+
+Please review the proposed testing boundaries. If any specific test scenarios are missing or if you'd like the browser subagent to focus on particular edge cases not listed below, please indicate so.
+
+## Proposed Changes / Sub-Agent Operations
+
+Since this is purely a verification phase, no architectural changes will be made. Instead, we will construct and execute a suite of validation agents.
+
+### Sub-Agent 1: Snapshot + Cron Pipeline Validation
+**Method**: Node.js script (`subagent1_cron_pipeline.ts`)
+- Hit the local `/api/cron/snapshots` endpoint with valid and invalid `CRON_SECRET`.
+- Query `book_value_snapshots`, `book_cohort_snapshots`, and `book_concentration_snapshots` for row counts.
+- Inspect `book_snapshot_runs` to verify `RUNNING -> SUCCESS` transition and `CONCURRENCY_LOCKED` (`SKIPPED`) handling.
+- Verify the latest snapshot date matches NY business time.
+
+### Sub-Agent 2: Alert Engine Validation
+**Method**: Node.js script (`subagent2_alert_engine.ts`)
+- Re-run snapshot generation to ensure alert deduplication prevents redundant open alerts.
+- Verify state transitions (ACKNOWLEDGED remains ACKNOWLEDGED, DISMISSED remains DISMISSED).
+- Verify system health alerts trigger appropriately on forced failure states (using transaction rollbacks to simulate).
+- Ensure `alert_date` matches `snapshot_date`.
+
+### Sub-Agent 3: RBAC / Scope Boundary Validation
+**Method**: Node.js script (`subagent3_rbac_boundaries.ts`)
+- Impersonate ADMIN, OPS, AGENCY, MANAGER, and PRODUCER roles via direct service calls.
+- Verify payload isolation: Agency restricted to `organization_id`, Manager restricted to `MANAGER_DOWNLINE_CTE`.
+- Verify out-of-bounds cross-org and non-downline access attempts return explicit unauthorized errors or empty sets.
+
+### Sub-Agent 4: UI Dashboard Validation
+**Method**: Browser Subagent (`browser_subagent` tool)
+- Spin up the local development server (`npm run dev`).
+- Command the browser subagent to navigate to:
+  - `Admin -> Book Intelligence`
+  - `Admin -> Book Intelligence -> Diagnostics`
+- Instruct the subagent to visually confirm:
+  - Executive overview cards rendering
+  - Freshness indicator states
+  - Active Alerts and History tabs
+  - Rule Tuning tab visibility
+  - Alert drilldown modal functionality and "Investigate Metrics" routing.
+  - "Saved Views" toggles.
+
+### Sub-Agent 5: Rule Tuning Validation
+**Method**: Node.js script (`subagent5_rule_tuning.ts`)
+- Validate Admin rule updates (`is_enabled`, `severity`, `threshold_value`, `lookback_days`).
+- Verify input boundary rejection (e.g., `lookback_days` > 365, invalid severity).
+- Verify non-admin (Manager/Agency) rejection.
+- Validate `book_alert_rule_audit` inserts capture `previous_values` and `new_values`.
+
+### Sub-Agent 6: Watchlist + Decision Notes Validation
+**Method**: Node.js script (`subagent6_workspace_notes.ts`)
+- Perform CRUD operations for Watchlists across different roles, verifying duplicate handling and invalid entity rejection.
+- Enforce Agency cross-org blocking and Manager non-downline blocking.
+- Perform CRUD for Decision Notes (ALERT and ENTITY targets), verifying soft-delete (`deleted_at`) prevents normal reads.
+
+### Sub-Agent 7: Build / Deployment / Runtime Validation
+**Method**: Terminal Commands
+- Execute `npx tsc --noEmit`.
+- Execute `npm run build`.
+- Check environment variables (`CRON_SECRET`, DB connection).
+
+## Verification Plan
+
+### Final Report Compilation
+Once all sub-agents complete their executions, their proofs (logs, DB snapshots, API responses, browser subagent recordings) will be aggregated into a final comprehensive markdown artifact: **Executive Book Intelligence Real Environment Validation Report**.
+
+This report will explicitly declare a final status: `PASS`, `PASS WITH NON-BLOCKING ISSUES`, or `FAIL`.

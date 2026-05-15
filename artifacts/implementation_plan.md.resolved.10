@@ -1,0 +1,38 @@
+# Phase 35 Final Certification Fixes Plan
+
+The following updates will systematically resolve the remaining blockers preventing certification.
+
+## 1. Manager Membership Consistency
+**Problem:** `manager_downline` uses raw `organization_memberships`, circumventing the `primary_memberships` rule used by `ORG` and `AGENT`.
+**Change:** The `WITH RECURSIVE` block will be restructured. `primary_memberships` will be defined first (as a non-recursive CTE within the block), and `manager_downline` will exclusively `JOIN primary_memberships` for both root and child resolutions, guaranteeing absolute 1-to-1 org matching across all scopes.
+
+## 2. Org-Leakage in `MANAGER_DOWNLINE` Reads
+**Problem:** `getProducerBookQuality` does not force `b.organization_id = user.organization_id` when resolving downlines.
+**Change:** Added strict org scoping. 
+`b.organization_id = $orgId` and `b.target_user_id IN (SELECT agent_id FROM manager_downline WHERE root_manager_id = $targetId AND organization_id = $orgId)`.
+
+## 3. Parameterize Concentration Scope
+**Problem:** `${sc}` interpolation remains.
+**Change:** Convert `scope_type = '${sc}'` to `scope_type = $2` passing the scope array parameter perfectly.
+
+## 4. Base As-Of Policy Filters (Zero-Row Prevention)
+**Problem:** Joining all policies causes future-only policies to create grouped snapshot rows (and carrier slices) consisting of all zeros.
+**Change:** Inject a strict base filter into `policy_metrics`, `policy_cohort_metrics`, and `chargeback_metrics`:
+`WHERE COALESCE(p.issue_date, p.effective_date, p.created_at::date) <= $1::date`
+This prunes future policies from entering the pipeline.
+
+## 5. Policy-Side As-Of Filters in Commissions & Chargebacks
+**Problem:** Commissions generated early for future policies pull those future policies into historical snapshots.
+**Change:** Inject the same `COALESCE(p.issue_date, p.effective_date, p.created_at::date) <= $1::date` policy-time-boundary into `commission_metrics`, `commission_cohort_metrics`, and `chargeback_metrics`.
+
+## 6. Definition of `active_producer_count`
+**Problem:** Currently counting any agent attached to any policy.
+**Change:** We will define an "Active Producer" strictly as an agent who has at least one active, in-force policy on the snapshot date.
+`COUNT(DISTINCT CASE WHEN p.retention_status = 'IN_FORCE' AND p.effective_date <= $1::date THEN su.agent_id END) as active_producer_count`
+
+## 7. Normalize Producer Role Eligibility
+**Problem:** `ADMIN` or `OPS` users who act as selling producers are excluded from `AGENT` and `ORG` scopes because `scoped_users` strictly filters `u.role IN ('AGENT', 'MANAGER')`.
+**Change:** We will remove the arbitrary `role IN` restriction from `scoped_users` entirely. Any user mapping to a valid `primary_membership` who owns a policy will naturally aggregate as a producer in the `AGENT` and `ORG` scopes. Role-based restrictions will only apply to who can *be* a root manager in `manager_downline`.
+
+## User Review Required
+Please confirm the definition for `active_producer_count` (in-force only) and the decision to remove producer role restrictions entirely in favor of organic aggregation (if they write a policy, they count). Once approved, I will implement and run the 7-part proof.

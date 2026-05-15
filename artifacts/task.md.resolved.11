@@ -1,0 +1,7 @@
+- `[ ]` 1. Update `getExecutiveOverview` and `getTrendSeries` reads to be org-scoped.
+- `[ ]` 2. Update `generateBenchmarks` to use `primary_memberships` CTE.
+- `[ ]` 3. Create API endpoint `app/api/admin/executive/snapshots/generate/route.ts`.
+- `[ ]` 4. Run `typecheck` and `build`.
+- `[ ]` 5. Execute 039 clean, 040 repair, and double verify `scratch_verify_phase33.ts`.
+- `[ ]` 6. Execute smoke test script to prove Master, Agency, Manager, and Agent scopes.
+- `[ ]` 7. Prepare final launch proof pack.

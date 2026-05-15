@@ -1,0 +1,1 @@
+System events are not required for Phase 48 since no async SQS background processing is part of this test scope (all tested workflows are synchronous API calls and synchronous cron endpoints).

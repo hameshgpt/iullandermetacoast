@@ -1,0 +1,34 @@
+{
+  "events": [
+    {
+      "action": "NAVIGATE_/ADMIN/AD-PERFORMANCE",
+      "status": 200,
+      "currentUrl": "https://www.metacoastfinancial.com/admin/ad-performance",
+      "isBlocked": true,
+      "showsErrorState": true,
+      "role": "AGENT"
+    },
+    {
+      "action": "NAVIGATE_/ADMIN",
+      "status": 404,
+      "currentUrl": "https://www.metacoastfinancial.com/admin",
+      "isBlocked": true,
+      "showsErrorState": false,
+      "role": "AGENT"
+    },
+    {
+      "action": "NAVIGATE_/AGENCY/TEAM",
+      "status": 200,
+      "currentUrl": "https://www.metacoastfinancial.com/agency/team",
+      "isBlocked": true,
+      "showsErrorState": true,
+      "role": "AGENT"
+    },
+    {
+      "action": "API_FETCH_OTHER_STATEMENT",
+      "status": 403,
+      "isBlocked": true,
+      "role": "AGENT"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+=== Phase 51 Cleanup Proof ===
+active Phase 51 users = 0
+active Phase 51 orgs = 0
+active Phase 51 memberships = 0
+active Phase 51 carriers = 0
+active Phase 51 contracts = 0
+active Phase 51 comp rules = 0
+active Phase 51 policies = 0
+pending Phase 51 invites = 0
+Phase 51 ledger rows isolated to inactive orgs = 16

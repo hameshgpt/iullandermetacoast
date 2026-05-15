@@ -1,0 +1,7 @@
+=== Phase 48 Statement Math ===
+Agency Gross: 1006.50 (Expected 1006.50)
+Agent Payout: 392.54 (Expected 392.53)
+Manager Override: 150.98 (Expected 150.98)
+Agency Spread: 462.98 (Expected 462.99)
+
+SUCCESS: Zero duplicate ledgers generated on rerun.

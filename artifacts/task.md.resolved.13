@@ -1,0 +1,24 @@
+# Phase 34: Book Composition, Carrier Mix, and Lifetime Value Visibility
+
+- `[ ]` 1. Create Migration `041_phase34_book_intelligence.sql`
+  - `[ ]` Define `book_value_snapshots` with required fields and strict partial unique indexes (differentiating `carrier_id IS NULL` vs `carrier_id IS NOT NULL`).
+  - `[ ]` Define `book_cohort_snapshots`.
+  - `[ ]` Define `book_concentration_snapshots` including both financial and book exposure denominators.
+- `[ ]` 2. Create Service `lib/services/book-value-intelligence.service.ts`
+  - `[ ]` Implement `generateBookSnapshots` (canonical SQL aggregation grouping by `carrier_id`).
+  - `[ ]` Implement `generateBookCohortSnapshots`.
+  - `[ ]` Implement `generateBookConcentrationSnapshots`.
+  - `[ ]` Implement read methods matching UI component requirements.
+- `[ ]` 3. Create API Routes
+  - `[ ]` Create Admin endpoints (`/api/admin/book/...`).
+  - `[ ]` Create Agency endpoints (`/api/agency/book/...`).
+- `[ ]` 4. Create UI Components
+  - `[ ]` Create `BookOverviewCards.tsx`, `CarrierMixTable.tsx`, `AgencyBookQualityTable.tsx`, etc.
+  - `[ ]` Integrate dynamic filtering capabilities.
+- `[ ]` 5. Create Dashboard Pages
+  - `[ ]` Create `app/(dashboard)/admin/book/page.tsx`.
+  - `[ ]` Create `app/(dashboard)/agency/book/page.tsx`.
+- `[ ]` 6. Verification and Validation
+  - `[ ]` Create and execute `scratch_verify_phase34.ts`.
+  - `[ ]` Prove zero duplicate records on rerun.
+  - `[ ]` Run `npx tsc --noEmit` and `npm run build`.

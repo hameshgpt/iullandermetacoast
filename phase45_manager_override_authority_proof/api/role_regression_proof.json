@@ -1,0 +1,108 @@
+{
+  "admin": {
+    "events": [
+      {
+        "action": "GET_COMP_RULES",
+        "status": 200
+      },
+      {
+        "action": "POST_COMP_RULE",
+        "status": 200,
+        "json": {
+          "ok": true,
+          "rule": {
+            "id": "68eb0ce3-5b68-4bbf-aa30-059fd3feae16",
+            "organization_id": "d1b46b39-bc59-49a2-912e-13c77bdd12bc",
+            "user_id": "0d38255b-a9bd-4c42-8d20-248990a2fec9",
+            "carrier_id": "c341dad2-35fd-4b99-acf9-f92b92c62c6c",
+            "product_type": "FINAL_EXPENSE",
+            "payout_percent": "85.0000",
+            "advance_months": null,
+            "payout_role": "AGENT",
+            "contract_assignment_type": "INTERNAL_PAYOUT",
+            "effective_start_date": "2026-06-01T07:00:00.000Z",
+            "effective_end_date": null,
+            "created_by_user_id": "69b343ee-a508-43bd-836b-cfc10c3a48d3",
+            "created_at": "2026-05-10T20:44:48.344Z",
+            "updated_at": "2026-05-10T20:44:48.344Z"
+          }
+        }
+      },
+      {
+        "action": "DELETE_COMP_RULE",
+        "status": 200
+      }
+    ]
+  },
+  "ops": {
+    "events": [
+      {
+        "action": "GET_COMP_RULES",
+        "status": 200
+      },
+      {
+        "action": "POST_COMP_RULE",
+        "status": 403
+      },
+      {
+        "action": "DELETE_COMP_RULE",
+        "status": 403
+      }
+    ]
+  },
+  "agency": {
+    "events": [
+      {
+        "action": "GET_OWN_ORG_USER",
+        "status": 200
+      },
+      {
+        "action": "POST_INSIDE_CAP",
+        "status": 200
+      },
+      {
+        "action": "POST_ABOVE_CAP",
+        "status": 422,
+        "json": {
+          "ok": false,
+          "error": {
+            "message": "Payout exceeds effective agency cap of 90%",
+            "code": "UNPROCESSABLE_ENTITY"
+          }
+        }
+      },
+      {
+        "action": "POST_OUTSIDE_ORG",
+        "status": 403
+      },
+      {
+        "action": "DELETE_INSIDE_ORG",
+        "status": 200
+      }
+    ]
+  },
+  "agent": {
+    "events": [
+      {
+        "action": "GET_OWN",
+        "status": 200
+      },
+      {
+        "action": "POST_OWN_DENIED",
+        "status": 403
+      },
+      {
+        "action": "DELETE_OWN_DENIED",
+        "status": 403
+      },
+      {
+        "action": "GET_OTHER_DENIED",
+        "status": 403
+      },
+      {
+        "action": "POST_OTHER_DENIED",
+        "status": 403
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+Disabled temporary validation users and memberships: 9e925818-b6c1-4d28-a57d-3b2268af4675, 5f0cb9a0-2be6-4475-a5fd-7f774c99747d, 097fc819-e89d-46bf-b08e-8bb3b8518121, b4eb8b46-1b84-4a8a-bde5-4dce93acd29a, 70a57356-b9a4-4137-b371-2b570b200dc0

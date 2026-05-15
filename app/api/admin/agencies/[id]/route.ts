@@ -4,6 +4,75 @@ import { pool } from '@/lib/db/pool';
 
 export const dynamic = 'force-dynamic';
 
+export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+    try {
+        const user = await requireUser();
+        if (!['ADMIN', 'OPS'].includes(user.role)) {
+            return NextResponse.json({ ok: false, error: { message: 'Forbidden', code: 'FORBIDDEN' } }, { status: 403 });
+        }
+
+        const client = await pool.connect();
+        try {
+            const orgRes = await client.query('SELECT * FROM organizations WHERE id = $1', [params.id]);
+            if (orgRes.rowCount === 0) {
+                return NextResponse.json({ ok: false, error: { message: 'Organization not found' } }, { status: 404 });
+            }
+
+            const org = orgRes.rows[0];
+
+            // Check agency comp schedule applied
+            const contractsRes = await client.query('SELECT 1 FROM organization_contracts WHERE organization_id = $1 LIMIT 1', [params.id]);
+            const scheduleApplied = contractsRes.rowCount !== null && contractsRes.rowCount > 0;
+
+            // Check if agency owner invited (look for ORG_OWNER or ORG_ADMIN in agency_invites)
+            const inviteRes = await client.query(`SELECT status, sent_at, accepted_at, email FROM agency_invites WHERE organization_id = $1 AND role IN ('ORG_OWNER', 'ORG_ADMIN') ORDER BY sent_at DESC LIMIT 1`, [params.id]);
+            const ownerInvited = inviteRes.rowCount !== null && inviteRes.rowCount > 0;
+            const ownerInviteDetails = ownerInvited ? inviteRes.rows[0] : null;
+
+            // Check if owner accepted (active membership)
+            const ownerRes = await client.query(`
+                SELECT 1 FROM organization_memberships om
+                JOIN users u ON u.id = om.user_id
+                WHERE om.organization_id = $1 AND om.membership_role IN ('ORG_OWNER', 'ORG_ADMIN') AND om.is_active = true AND u.status = 'ACTIVE'
+                LIMIT 1
+            `, [params.id]);
+            const ownerAccepted = ownerRes.rowCount !== null && ownerRes.rowCount > 0;
+
+            // Check team members
+            const teamRes = await client.query(`
+                SELECT 1 FROM organization_memberships om
+                JOIN users u ON u.id = om.user_id
+                WHERE om.organization_id = $1 AND om.membership_role IN ('ORG_MANAGER', 'AGENT') AND om.is_active = true AND u.status = 'ACTIVE'
+                LIMIT 1
+            `, [params.id]);
+            const teamCreated = teamRes.rowCount !== null && teamRes.rowCount > 0;
+
+            // Check user comp configured
+            const compRes = await client.query(`SELECT 1 FROM organization_user_comp_rules WHERE organization_id = $1 AND is_active = true LIMIT 1`, [params.id]);
+            const userCompConfigured = compRes.rowCount !== null && compRes.rowCount > 0;
+
+            return NextResponse.json({
+                ok: true,
+                agency: org,
+                checklist: {
+                    profile_created: true,
+                    schedule_applied: scheduleApplied,
+                    owner_invited: ownerInvited,
+                    owner_accepted: ownerAccepted,
+                    team_created: teamCreated,
+                    user_comp_configured: userCompConfigured,
+                    ready_for_policy: scheduleApplied && (ownerInvited || ownerAccepted) && teamCreated && userCompConfigured
+                },
+                invite: ownerInviteDetails
+            });
+        } finally {
+            client.release();
+        }
+    } catch (e: any) {
+        return NextResponse.json({ ok: false, error: { message: e.message } }, { status: 500 });
+    }
+}
+
 export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
     try {
         const user = await requireUser();

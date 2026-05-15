@@ -1,0 +1,2 @@
+[PASS] Latest book_snapshot_runs status: SUCCESS
+[PASS] Non-email failed jobs: 0

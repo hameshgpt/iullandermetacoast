@@ -1,0 +1,6 @@
+Invite record created for a.siegel.ads@gmail.com
+Token hash generated: real-token-hash-test
+Role assigned: ORG_MANAGER
+Email dispatch attempted or completed
+No duplicate active invite spammed to same email
+Cleanup completed

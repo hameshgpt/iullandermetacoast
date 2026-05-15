@@ -1,0 +1,6 @@
+Test Users Suspended: 6
+Test Orgs Deactivated: 2
+Test Contracts Inactive: 1
+Test Memberships Inactive: 6
+Test Carrier Inactive: 1
+Test Rules End-Dated: Success

@@ -1,0 +1,22 @@
+# Phase 40: Executive Dashboard Polish & Decision Workflow
+
+- `[/]` Phase 40 Execution
+    - `[x]` Create `045_phase40_executive_workspace.sql` migration
+        - `[x]` Create `book_watchlists` table with constraints & indexes
+        - `[x]` Create `book_decision_notes` table with soft deletes & dual target types
+    - `[x]` Create `lib/services/book-workspace.service.ts`
+        - `[x]` Implement robust RBAC wrapper (`admin/ops/agency/manager` validation)
+        - `[x]` Add CRUD methods for Watchlist and Decision Notes
+    - `[x]` Create API Routes
+        - `[x]` `GET/POST /api/book/watchlist`
+        - `[x]` `DELETE /api/book/watchlist/[id]`
+        - `[x]` `GET/POST /api/book/decision-notes`
+        - `[x]` `DELETE /api/book/decision-notes/[id]`
+    - `[x]` Build UI Components
+        - `[x]` Create `BookWatchlistPanel.tsx`
+        - `[x]` Modify `BookOverviewCards.tsx` (Dynamic data from snapshot/alert APIs)
+        - `[x]` Modify `AlertDrilldownModal.tsx` (Investigate button & Decision Notes section)
+        - `[x]` Add Saved Views (hardcoded presets) to dashboards
+    - `[x]` Verification Script
+        - `[x]` Write `scratch_verify_phase40_smoke.ts`
+        - `[x]` Run end-to-end smoke test

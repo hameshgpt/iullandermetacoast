@@ -1,0 +1,57 @@
+# Phase 35 Source-of-Truth and Concurrency Overhaul Plan
+
+This plan addresses the final proof requirements to certify the snapshot generation engine. It includes necessary code fixes to ensure full transaction safety, strict single-date evaluation, and recursive manager hierarchy calculation.
+
+## 1. Join Fanout Prevention (No Code Change Needed)
+**Analysis:** `BookValueIntelligenceService` already prevents fanout correctly. 
+- It uses independent pre-aggregated CTEs (`policy_metrics`, `commission_metrics`, `chargeback_metrics`, `spend_metrics`). 
+- Each CTE aggregates its respective source tables (`policies`, `policy_commissions`, etc.) grouped tightly by `(scope_type, organization_id, target_user_id, carrier_id)`.
+- The final `INSERT ... SELECT` simply `LEFT JOIN`s these single-row-per-scope results together. There is no mathematical possibility of row-multiplication/fanout.
+- *Proof will be demonstrated in the final test script.*
+
+## 2. Independent Reconciliation Against Source Tables
+I will author a new proof section in our verification script that queries the raw underlying tables (`SUM(estimated_commission) FROM policy_commissions`, etc.) and proves they exactly match the `GLOBAL` row generated in `book_value_snapshots`. This will definitively prove internal vs external consistency.
+
+## 3. Cohort Proof Output
+I will expand the verification script to print the exact row shapes for `book_cohort_snapshots`, explicitly showing `GLOBAL`, `ORG`, `MANAGER`, `AGENT` sizes and confirming `cohort_month` mapping matches `p.effective_date`.
+
+## 4. Manager Hierarchy Correctness [NEW]
+**Analysis:** You correctly identified a flaw. The current `scoped_users` CTE only links direct reports (`u.manager_id as target_user_id, u.id as agent_id`). It does not capture infinite-depth downlines.
+**Proposed Change in `BookValueIntelligenceService.ts`:**
+I will replace the static `MANAGER` scope union with a recursive CTE `manager_downline`.
+
+```sql
+WITH RECURSIVE manager_downline AS (
+    -- Base: every manager is responsible for themselves and their direct reports
+    SELECT id as root_manager_id, id as agent_id FROM users WHERE role IN ('MANAGER')
+    UNION
+    -- Recursive: walk down the hierarchy
+    SELECT md.root_manager_id, u.id as agent_id 
+    FROM users u
+    INNER JOIN manager_downline md ON u.manager_id = md.agent_id
+)
+```
+This guarantees the `MANAGER` scopes correctly aggregate full downline production.
+
+## 5. Transaction and Concurrency Safety [MODIFY]
+**Analysis:** The service currently uses `BEGIN` / `COMMIT`, meaning atomic rollbacks are safe. However, concurrent triggers could interleave if multiple requests hit simultaneously.
+**Proposed Change in `BookValueIntelligenceService.ts`:**
+I will add an advisory transaction lock immediately after `BEGIN`:
+```sql
+await client.query('SELECT pg_advisory_xact_lock(3435)');
+```
+This blocks any secondary concurrent run at the database level until the primary run either commits or rolls back, enforcing strict 100% serial execution without deadlocks.
+
+## 6. Single Business Date Constant [MODIFY]
+**Analysis:** While Postgres `NOW()` is transaction-frozen, we want absolute Javascript-level determinism.
+**Proposed Change in `BookValueIntelligenceService.ts`:**
+I will calculate the `America/New_York` date *once* in Node.js before the query starts, and pass it as `$1` into *all* queries.
+
+```typescript
+const { rows } = await pool.query(`SELECT (NOW() AT TIME ZONE 'America/New_York')::date as ny_date`);
+const effectiveDate = snapshotDate || rows[0].ny_date.toISOString().split('T')[0];
+// Use strictly $1 everywhere.
+```
+
+## User Review Required
+Please review the proposed SQL and hierarchy fixes (specifically the recursive `manager_downline` CTE and `pg_advisory_xact_lock`). Once approved, I will implement these changes, execute the comprehensive math proof script, and provide the final Phase 35 Certification.

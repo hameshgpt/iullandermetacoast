@@ -1,0 +1,49 @@
+# Phase 37: Production Launch Hardening
+
+This phase locked in the operational reliability and observability of the intelligence engine by fully separating the state of execution (RUNNING, FAILED, SKIPPED, SUCCESS) from the underlying generation transaction. 
+
+## Accomplishments
+
+### 1. Persistent Observability Layer
+Created the `book_snapshot_runs` audit table via a robust migration to record all cron and manual snapshot runs independent of Vercel logs.
+
+### 2. Transaction Isolation
+Implemented `generateBookSnapshotsWithAudit` which acts as an audited transaction boundary around the certified `generateBookSnapshots` method. 
+- A `RUNNING` row is immediately committed.
+- The generation is executed in a self-contained transaction.
+- Whether it succeeds, fails, or throws `CONCURRENCY_LOCKED`, the audit row captures the respective outcome securely without rolling back with the data failure.
+
+### 3. Semantic Freshness Integration
+Upgraded `BookFreshnessIndicator` to natively read the most recent `book_snapshot_runs` row and the data state to yield absolute visibility into pipeline behavior:
+- `Healthy`: The snapshot completed successfully and is fresh.
+- `Generating`: A run is currently executing.
+- `Warning`: Data exists but is out-of-date.
+- `Error`: Generation failed or tables are missing.
+
+### 4. Admin Diagnostic Console
+Built a protected `/admin/book/diagnostics` interface that provides ops-level insight into:
+- Current freshness health
+- Cron schedule
+- Last successful/failed completion times
+- The comprehensive list of historical pipeline executions and their duration, trigger source, and row counts.
+
+## Final Verification Result
+All testing constraints were verified via `scratch_verify_book_dashboard_health.ts`.
+
+```text
+--- Phase 37 Observability & Health Proof ---
+
+Running Manual Snapshot Generation...
+Healthy State resolved: PASSED
+Audit row exists and completed SUCCESS: PASSED
+Audit row captured row counts natively: PASSED
+Triggering Concurrent Lock (SKIPPED)...
+Audit row survived rollback with SKIPPED status: PASSED
+SKIPPED row triggered by CRON correctly: PASSED
+Running Data Quality Checks...
+No duplicate dimension rows exist: PASSED
+True GLOBAL roll-up row exists natively: PASSED
+Running RBAC Route Simulation Checks...
+Admin 'GLOBAL' pulls full organization aggregation: PASSED
+Agency 'ORG_DOWNLINE' pulls constrained aggregation (no throw): PASSED
+```

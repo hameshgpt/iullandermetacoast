@@ -1,0 +1,24 @@
+{
+  "events": [
+    {
+      "action": "GET_OWN",
+      "status": 200
+    },
+    {
+      "action": "POST_OWN_DENIED",
+      "status": 403
+    },
+    {
+      "action": "DELETE_OWN_DENIED",
+      "status": 403
+    },
+    {
+      "action": "GET_OTHER_DENIED",
+      "status": 403
+    },
+    {
+      "action": "POST_OTHER_DENIED",
+      "status": 403
+    }
+  ]
+}

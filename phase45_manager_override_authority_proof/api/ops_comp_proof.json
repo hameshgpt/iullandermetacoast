@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "action": "GET_COMP_RULES",
+      "status": 200
+    },
+    {
+      "action": "POST_COMP_RULE",
+      "status": 403
+    },
+    {
+      "action": "DELETE_COMP_RULE",
+      "status": 403
+    }
+  ]
+}

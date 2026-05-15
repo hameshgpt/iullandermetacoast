@@ -1,0 +1,30 @@
+app/api/admin/executive/agencies/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/admin/executive/agencies/route.ts(20,1): error TS1005: '}' expected.
+app/api/admin/executive/benchmarks/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/admin/executive/benchmarks/route.ts(20,1): error TS1005: '}' expected.
+app/api/admin/executive/cohorts/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/admin/executive/cohorts/route.ts(20,1): error TS1005: '}' expected.
+app/api/admin/executive/concentration/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/admin/executive/concentration/route.ts(20,1): error TS1005: '}' expected.
+app/api/admin/executive/managers/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/admin/executive/managers/route.ts(20,1): error TS1005: '}' expected.
+app/api/admin/executive/overview/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/admin/executive/overview/route.ts(20,1): error TS1005: '}' expected.
+app/api/admin/executive/producers/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/admin/executive/producers/route.ts(20,1): error TS1005: '}' expected.
+app/api/admin/executive/trends/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/admin/executive/trends/route.ts(20,1): error TS1005: '}' expected.
+app/api/agency/executive/benchmarks/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/agency/executive/benchmarks/route.ts(20,1): error TS1005: '}' expected.
+app/api/agency/executive/cohorts/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/agency/executive/cohorts/route.ts(20,1): error TS1005: '}' expected.
+app/api/agency/executive/concentration/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/agency/executive/concentration/route.ts(20,1): error TS1005: '}' expected.
+app/api/agency/executive/managers/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/agency/executive/managers/route.ts(20,1): error TS1005: '}' expected.
+app/api/agency/executive/overview/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/agency/executive/overview/route.ts(20,1): error TS1005: '}' expected.
+app/api/agency/executive/producers/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/agency/executive/producers/route.ts(20,1): error TS1005: '}' expected.
+app/api/agency/executive/trends/route.ts(19,2): error TS1472: 'catch' or 'finally' expected.
+app/api/agency/executive/trends/route.ts(20,1): error TS1005: '}' expected.

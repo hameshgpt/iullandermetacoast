@@ -1,0 +1,14 @@
+# Phase 35 Execution Tasks
+
+- `[x]` **Implement Service Logic Updates** (`lib/services/book-value-intelligence.service.ts`)
+  - `[x]` Add `pg_try_advisory_xact_lock` transaction lock to prevent concurrent triggers.
+  - `[x]` Replace `MANAGER` scope with a rigorous `WITH RECURSIVE manager_downline` CTE carrying `organization_id`, path detection for cycles, and manager self-production inclusion.
+  - `[x]` Ensure single `America/New_York` date calculation passed to all queries as `$1`.
+- `[x]` **Update API Route** (`app/api/admin/book/snapshots/generate/route.ts`)
+  - `[x]` Handle concurrency lock exceptions and return `409 Already Running`.
+- `[x]` **Verification & Proof**
+  - `[x]` Update `scratch_verify_phase35_generation.ts` to include full source-table independent reconciliation logic.
+  - `[x]` Add concurrent endpoint trigger test to prove `409` response and xact locking.
+  - `[x]` Run the proof and verify fanout prevention, row counts, transaction rollback safety, and hierarchy correctness.
+- `[x]` **Finalize Walkthrough**
+  - `[x]` Present the verified Phase 35 proof output to the user.

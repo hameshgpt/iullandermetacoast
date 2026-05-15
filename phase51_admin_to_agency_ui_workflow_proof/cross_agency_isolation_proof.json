@@ -1,0 +1,52 @@
+{
+  "events": [
+    {
+      "action": "ISOLATION_CHECK",
+      "passed": true
+    },
+    {
+      "action": "AGENCY_A_ADMIN_SEES_B",
+      "blocked": true
+    },
+    {
+      "action": "AGENCY_B_ADMIN_SEES_A",
+      "blocked": true
+    },
+    {
+      "action": "MANAGER_A_ACCESS_AGENT_B",
+      "actual_status": 404,
+      "expected_statuses": [
+        403,
+        404
+      ],
+      "result": "PASS"
+    },
+    {
+      "action": "MANAGER_B_ACCESS_AGENT_A",
+      "actual_status": 404,
+      "expected_statuses": [
+        403,
+        404
+      ],
+      "result": "PASS"
+    },
+    {
+      "action": "AGENT_A_ACCESS_AGENT_B",
+      "actual_status": 404,
+      "expected_statuses": [
+        403,
+        404
+      ],
+      "result": "PASS"
+    },
+    {
+      "action": "AGENT_B_ACCESS_AGENT_A",
+      "actual_status": 404,
+      "expected_statuses": [
+        403,
+        404
+      ],
+      "result": "PASS"
+    }
+  ]
+}

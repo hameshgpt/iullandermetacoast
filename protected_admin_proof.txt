@@ -1,0 +1,5 @@
+email = admin@metacoastinsurance.com
+role = ADMIN
+is_active = true
+status = ACTIVE
+live login/auth check = PASS

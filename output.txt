@@ -1,0 +1,32 @@
+[dotenv@17.3.1] injecting env (23) from .env.local -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }
+
+--- Commencing Phase 26 Exception Ops Verification ---
+
+✅ RBAC: ORG_OWNER / ORG_ADMIN correctly blocked from Exception Ops Queues.
+✅ RBAC: ORG_OWNER / ORG_ADMIN correctly blocked from Repair History.
+✅ RBAC: ORG_OWNER / ORG_ADMIN correctly blocked from Repair Mutation.
+✅ RBAC: ORG_MANAGER correctly blocked from Exception Ops Queues.
+✅ RBAC: ORG_MANAGER correctly blocked from Repair History.
+✅ RBAC: ORG_MANAGER correctly blocked from Repair Mutation.
+✅ RBAC: ORG_AGENT correctly blocked from Exception Ops Queues.
+✅ RBAC: ORG_AGENT correctly blocked from Repair History.
+✅ RBAC: ORG_AGENT correctly blocked from Repair Mutation.
+✅ RBAC: ADMIN correctly allowed to access Exception Ops Queues.
+✅ Queues: Case Exception accurately detected.
+✅ Queues: Payout Exception accurately detected.
+✅ Queues: Job Exception accurately detected.
+✅ Queues: Integrity Exception accurately detected.
+✅ Repair Action: Missing operator note correctly rejected.
+✅ RBAC: OPS correctly allowed to access Exception Ops Queues.
+✅ RBAC: OPS correctly allowed to access Repair History.
+✅ Filters: Server-side filtering by reason_code correctly applied.
+✅ RBAC: OPS correctly allowed to run repair action (failed as expected).
+✅ Repair Action: Failed repair correctly captured with FAILED status and error_message.
+✅ Ledger: Repair entry exists with status SUCCEEDED
+   Note: "Fixing derived state manually for testing"
+   Before Snapshot Captured: YES
+   After Snapshot Captured: YES
+   Requested By: fd21e048-79e9-4a3f-a585-281b95a0a728
+✅ Ledger: System Event OPERATOR_REPAIR_EXECUTED was emitted.
+
+--- Phase 26 Exception Ops Verification Complete ---

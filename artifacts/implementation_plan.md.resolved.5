@@ -1,0 +1,38 @@
+# Phase 33 Hardening Fixes
+
+This plan outlines the fixes required to accurately calculate canonical active counts for revenue per agent, and strictly enforce `organization_id` boundaries for downline reads.
+
+## Proposed Changes
+
+### [MODIFY] `lib/services/executive-command-center.service.ts`
+
+**1. Accurate Active Counts in `insertMetrics`**
+- Remove reliance on `row.agent_count` or `row.agency_count` which are absent from scorecard returns.
+- Dynamically compute counts using exact canonical DB queries inside `insertMetrics`:
+  - `GLOBAL`: `SELECT COUNT(*) FROM organizations` and `SELECT COUNT(*) FROM users WHERE role = 'AGENT'`
+  - `ORG`: `SELECT COUNT(user_id) FROM organization_memberships WHERE organization_id = $1 AND is_primary = true`
+  - `MANAGER`: Resolve downline via recursive CTE bound to the `organization_id`.
+- Recompute `revenue_per_agent` using these verified canonical counts.
+
+**2. Strict Manager Scoping in `getProducerBenchmarks`**
+- Update the `MANAGER_DOWNLINE` condition to strictly require both `user.id` AND `user.organization_id`.
+- Ensure the recursive CTE filters out any downline members that do not share the active `organization_id` using a safe inner join to `organization_memberships`.
+
+**3. Strict Manager Scoping in `getCohortEconomics`**
+- Update the `MANAGER_DOWNLINE` condition to push both `user.id` and `user.organization_id` into the parameters.
+- Add `AND su.organization_id = $2` to the where clause explicitly to prevent cross-organization cohort pollution.
+
+**4. Utility Scoping (`buildScopeWhere`)**
+- Correct the helper method so `MANAGER_DOWNLINE` and `SELF_ONLY` correctly append both `organization_id` and `target_user_id` into the returned query structure.
+
+## Verification Plan
+1. Re-run `npx tsc --noEmit` and `npm run build` to confirm TS type integrity.
+2. Run the `039` clean and `040` repair script again.
+3. Execute `scratch_verify_phase33.ts` twice sequentially, explicitly confirming:
+   - Zero duplicate rows
+   - Zero constraint failures
+   - Output contains non-zero `revenue_per_agent` and accurate benchmark distributions.
+4. Execute `scratch_verify_scopes.ts` to guarantee Manager read separation.
+
+## User Review Required
+Please review this plan. Once approved, I will implement these changes and deliver the final proof log output as requested.

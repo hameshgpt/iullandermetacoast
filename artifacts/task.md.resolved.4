@@ -1,0 +1,40 @@
+# Phase 32 Tasks
+
+- `[x]` 1. **Database Schema**
+  - `[x]` Create `migrations/038_phase32_scorecards.sql`
+  - `[x]` Apply migration to database
+- `[x]` 2. **Service Layer**
+  - `[x]` Create `lib/services/performance-scorecard.service.ts`
+  - `[x]` Implement standard evaluations and metric CTEs (with `chargeback_case_rate`, `chargeback_reversal_rate`, and `placed_policies` logic).
+- `[x]` 3. **API Routes (Admin)**
+  - `[x]` `app/api/admin/performance/overview/route.ts`
+  - `[x]` `app/api/admin/performance/producers/route.ts`
+  - `[x]` `app/api/admin/performance/producers/[id]/route.ts`
+  - `[x]` `app/api/admin/performance/managers/route.ts`
+  - `[x]` `app/api/admin/performance/agencies/route.ts`
+  - `[x]` `app/api/admin/performance/underperformance/route.ts`
+  - `[x]` `app/api/admin/performance/standards/route.ts`
+  - `[x]` `app/api/admin/performance/standards/[id]/route.ts`
+- `[x]` 4. **API Routes (Agency)**
+  - `[x]` `app/api/agency/performance/overview/route.ts`
+  - `[x]` `app/api/agency/performance/producers/route.ts`
+  - `[x]` `app/api/agency/performance/producers/[id]/route.ts`
+  - `[x]` `app/api/agency/performance/managers/route.ts`
+  - `[x]` `app/api/agency/performance/underperformance/route.ts`
+- `[/]` 5. **UI Components**
+  - `[ ]` `PerformanceOverviewCards.tsx`
+  - `[ ]` `ProducerScorecardTable.tsx`
+  - `[ ]` `ManagerScorecardTable.tsx`
+  - `[ ]` `AgencyScorecardTable.tsx`
+  - `[ ]` `UnderperformanceQueueTable.tsx`
+  - `[ ]` `PerformanceFilters.tsx`
+  - `[ ]` `ProducerScorecardDetail.tsx`
+  - `[ ]` `StandardsRuleTable.tsx`
+- `[ ]` 6. **UI Pages**
+  - `[ ]` Admin Performance Dashboard & Detail
+  - `[ ]` Agency Performance Dashboard & Detail
+- `[ ]` 7. **Verification**
+  - `[ ]` Create `scratch_verify_phase32.ts`
+  - `[ ]` Execute RBAC checks
+  - `[ ]` Execute hierarchy accountability checks
+  - `[ ]` Confirm build succeeds (`npm run build`)

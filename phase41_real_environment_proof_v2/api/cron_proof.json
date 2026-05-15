@@ -1,0 +1,46 @@
+{
+  "tests": [
+    {
+      "test": "Invalid CRON_SECRET",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "test": "Valid CRON_SECRET",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "db_runs": [
+    {
+      "id": "c2f027df-452c-4aac-a669-f707780bc0b6",
+      "status": "SUCCESS",
+      "started_at": "2026-05-09T19:41:30.271Z",
+      "completed_at": "2026-05-09T19:41:30.548Z"
+    },
+    {
+      "id": "6ef6737d-8533-4846-bda8-0f07a6d374f1",
+      "status": "SUCCESS",
+      "started_at": "2026-05-09T19:40:15.798Z",
+      "completed_at": "2026-05-09T19:40:16.086Z"
+    },
+    {
+      "id": "429378dc-e2ed-4c80-afd7-95dd31107e8f",
+      "status": "SUCCESS",
+      "started_at": "2026-05-09T19:38:15.251Z",
+      "completed_at": "2026-05-09T19:38:15.539Z"
+    },
+    {
+      "id": "9dc8b2da-527b-4397-8912-103df8ba6337",
+      "status": "SUCCESS",
+      "started_at": "2026-05-09T19:33:06.307Z",
+      "completed_at": "2026-05-09T19:33:06.623Z"
+    },
+    {
+      "id": "58eeaed0-4e62-4ab4-9996-0e3ccfb6d682",
+      "status": "SUCCESS",
+      "started_at": "2026-05-09T19:32:19.657Z",
+      "completed_at": "2026-05-09T19:32:20.246Z"
+    }
+  ]
+}

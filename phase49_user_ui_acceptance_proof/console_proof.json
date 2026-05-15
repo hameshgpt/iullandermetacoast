@@ -1,0 +1,26 @@
+[
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 404 ()",
+    "location": "https://www.metacoastfinancial.com/admin",
+    "classification": "expected_forbidden_route_errors"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 403 ()",
+    "location": "https://www.metacoastfinancial.com/api/agency/team?limit=50&offset=0&search=",
+    "classification": "expected_forbidden_route_errors"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 403 ()",
+    "location": "https://www.metacoastfinancial.com/api/admin/agencies/a1af3558-5d7a-4492-8ecf-696b4a102a32/statements",
+    "classification": "expected_forbidden_route_errors"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 404 ()",
+    "location": "https://www.metacoastfinancial.com/agent/statements/99999999-9999-4999-9999-999999999999",
+    "classification": "expected_forbidden_route_errors"
+  }
+]

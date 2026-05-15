@@ -1,0 +1,14 @@
+{
+  "events": [
+    {
+      "action": "SET_CONTRACT",
+      "org": "Agency A",
+      "cap": "110.00"
+    },
+    {
+      "action": "SET_CONTRACT",
+      "org": "Agency B",
+      "cap": "120.00"
+    }
+  ]
+}

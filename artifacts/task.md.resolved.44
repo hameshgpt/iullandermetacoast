@@ -1,0 +1,7 @@
+# Phase 41: Executive Book Intelligence Launch Certification
+
+- `[/]` Phase 41 Execution
+    - `[x]` Seeded demo state cleanup (remove test watchlists, notes, alerts, rules)
+    - `[ ]` Final production smoke test & RBAC hard-block proof (`scratch_verify_phase41_launch.ts`)
+    - `[ ]` Final Vercel deployment proof (build passes)
+    - `[ ]` Final operational walkthrough artifact

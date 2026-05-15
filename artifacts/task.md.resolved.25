@@ -1,0 +1,9 @@
+# Phase 38 Execution Checklist
+
+- `[ ]` 1. **Schema Migration**: Create `migrations/043_phase38_executive_alerts.sql` to establish `book_alert_rules` and `book_intelligence_alerts` tables with strict ENUM checks, partial unique indexes for idempotency, and seed the default rules (Persistency, Chargebacks, Concentration, Margin, Active Producers, Cohort Survivorship). Run the migration.
+- `[ ]` 2. **Alert Service Engine**: Create `lib/services/book-intelligence-alerts.service.ts` to deterministically evaluate active rules against the materialized snapshot tables. Enforce strict `DO UPDATE`/`ON CONFLICT` logic to ensure multiple runs do not duplicate OPEN alerts.
+- `[ ]` 3. **Snapshot Chaining**: Modify `generateBookSnapshotsWithAudit` in `lib/services/book-value-intelligence.service.ts` to automatically call `BookIntelligenceAlertsService.generateAlertsForSnapshot()` upon successful generation.
+- `[ ]` 4. **Alert API Endpoints**: Implement standard route controllers for fetching, acknowledging, and dismissing alerts, strictly enforced by caller role/scope.
+- `[ ]` 5. **UI Component (BookAlertsPanel)**: Build `components/book/BookAlertsPanel.tsx` to list prioritized alerts (`CRITICAL` > `WARNING` > `INFO`) with action buttons to acknowledge or dismiss.
+- `[ ]` 6. **UI Integration**: Embed `BookAlertsPanel` into `/admin/book/page.tsx`, `/agency/book/page.tsx`, and `/admin/book/diagnostics/page.tsx`.
+- `[ ]` 7. **Verification**: Execute `scratch_verify_phase38_alerts.ts` to prove database constraints, idempotency under concurrent/duplicate runs, functional evaluation of metric thresholds, and strict RBAC isolation.

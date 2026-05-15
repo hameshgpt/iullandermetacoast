@@ -1,0 +1,10 @@
+# Phase 35 Certification Execution
+
+- `[/]` 1. **Manager Membership Consistency**: Refactor `SCOPING_CTES` to anchor `manager_downline` entirely on `primary_memberships`.
+- `[ ]` 2. **Manager Downline Org-Leak**: Enforce strict `organization_id` boundaries inside `getProducerBookQuality` sub-queries.
+- `[ ]` 3. **Parameterize Concentration**: Convert `${sc}` interpolation to parameterized binding.
+- `[ ]` 4. **Base As-Of Policy Filters**: Add `<=$1` block to prevent zero-row creation in `policy_metrics`.
+- `[ ]` 5. **Policy-Side Commission/Chargeback Filters**: Ensure backward/forward bleeding doesn't happen in nested arrays.
+- `[ ]` 6. **Active Producer Count**: Redefine to `IN_FORCE` strict qualification.
+- `[ ]` 7. **Organic Role Eligibility**: Open producer scopes to any user matching a `primary_membership`.
+- `[ ]` 8. **Final Proof Matrix Execution**.

@@ -1,0 +1,8 @@
+{
+  "events": [
+    {
+      "action": "AGENCY_ADMIN_DB_SETUP",
+      "note": "Initial Agency Admin seeded for proof because SES production access is pending and Admin cross-org user creation UI is not implemented."
+    }
+  ]
+}

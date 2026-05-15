@@ -1,0 +1,2 @@
+Phase 41-51 Artifacts = 0
+All active tenant data destroyed.

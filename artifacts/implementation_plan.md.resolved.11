@@ -1,0 +1,39 @@
+# Phase 36: Cron Wiring & Dashboard Integration
+
+This plan outlines the steps to securely wire the Phase 35 `BookValueIntelligenceService` into the Vercel cron pipeline and existing dashboard surfaces.
+
+## Proposed Changes
+
+### 1. Cron Job Implementation
+- **Create** `app/api/cron/snapshots/route.ts` 
+  - Protect via `process.env.CRON_SECRET` using Bearer auth matching Vercel's standard.
+  - Calculate the current `America/New_York` business date via SQL.
+  - Call `BookValueIntelligenceService.generateBookSnapshots(ny_date)`.
+  - Safely catch `CONCURRENCY_LOCKED` and return `HTTP 409` (or `200` with a notice) to prevent Vercel from indefinitely retrying a collision as a hard crash.
+- **Update** `vercel.json`
+  - Add a new cron schedule for `/api/cron/snapshots` to run nightly.
+
+### 2. Dashboard Freshness & Operations UI
+- **Create** `components/book/BookFreshnessIndicator.tsx`
+  - Display the `snapshot_date` and the physical DB `created_at` timestamp of the latest generation.
+  - Display a red/orange "Stale Data Warning" if the most recent snapshot is older than 48 business hours.
+- **Create** `components/book/ForceGenerateButton.tsx` (Client Component)
+  - Admin/Ops only button to manually POST to `/api/admin/book/snapshots/generate`.
+  - Include a loading spinner and 409 UI handling.
+
+### 3. Server-Side Dashboard Read Integration
+- **Modify** `app/(dashboard)/admin/book/page.tsx` & `app/(dashboard)/agency/book/page.tsx`
+  - Fully replace the mocked `{}` / `[]` props with true Server-Side data fetching.
+  - Enforce hardcoded scopes natively at the controller level (`GLOBAL` for Admin, `ORG_DOWNLINE` for Agency).
+  - Explicitly call `getBookOverview`, `getCarrierBookQuality`, `getCohortSurvivorship`, etc., passing the hardcoded scope. 
+
+## Verification Plan
+
+We will append a final test harness `scratch_verify_phase36.ts` executing the following proofs:
+1. **Cron Execution & Auth Proof:** Send valid and invalid tokens to the cron router function to prove execution and 401 rejection.
+2. **Dashboard RBAC & No-Dynamic-Scope Proof:** Prove the Server Components strictly inject the hardcoded scope without accepting URL query params for scope.
+3. **Data Freshness Proof:** Run a generation and confirm the `BookFreshnessIndicator` successfully registers a sub-minute delta.
+4. **Dashboard Read Proof:** Prove the `page.tsx` correctly unwraps the nested data shapes into the standard UI table props without crashing.
+
+> [!IMPORTANT]
+> The generic table components in `components/book/` currently map keys like `name` or `first_name` directly in `Array.isArray(data)`. If the `BookValueIntelligenceService` returns slightly different keys (e.g. `carrier_name` vs `name`), we may need minor adjustments to the generic table row mappers.

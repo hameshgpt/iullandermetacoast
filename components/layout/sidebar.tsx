@@ -29,9 +29,7 @@ export function Sidebar() {
         { label: 'Earnings', href: '/commissions', icon: CreditCard, show: isNotRecruiter },
 
         // Admins & Ops exclusive
-        { label: 'Ad Performance', href: '/admin/ad-performance', icon: Activity, show: isOps },
-        { label: 'Replacement Attribution', href: '/reporting/intercept', icon: Target, show: isOps },
-        { label: 'Carrier Flip Analytics', href: '/reporting/carrier-flips', icon: PieChart, show: isOps },
+        { label: 'Marketing Analytics', href: '/admin/marketing/ad-performance', icon: Activity, show: isOps },
         { label: 'Agency Management', href: '/admin/agencies', icon: Briefcase, show: isOps },
         { label: 'User Management', href: '/admin/users', icon: Shield, show: isOps },
         { label: 'Lead Sources', href: '/admin/lead-sources', icon: GitMerge, show: isOps },

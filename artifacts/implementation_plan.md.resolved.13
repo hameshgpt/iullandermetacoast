@@ -1,0 +1,61 @@
+# Phase 38: Executive Book Intelligence Alerts Implementation Plan
+
+## Overview
+Phase 38 introduces a deterministic, threshold-based alert engine built on top of the established `book_value_snapshots`, `book_cohort_snapshots`, and `book_concentration_snapshots`. This engine will proactively flag business deterioration regarding persistency, cash-flow (chargebacks), carrier concentration, and production margins.
+
+## 1. Schema Migration (`migrations/043_phase38_executive_alerts.sql`)
+
+### `book_alert_rules` Table
+Stores threshold logic to allow non-code configuration.
+- Fields: `id`, `rule_key` (UNIQUE), `is_enabled`, `severity`, `scope_type`, `metric_name`, `operator`, `threshold_value`, `lookback_days`, `metadata`, `created_at`, `updated_at`.
+- Will include default seeded data for rules outlined in the prompt (Persistency, Chargebacks, Concentration, Margin, Active Producers, Cohort).
+
+### `book_intelligence_alerts` Table
+Stores the actual emitted instances of alerts.
+- Fields: `id`, `alert_date`, `snapshot_date`, `alert_type`, `severity`, `scope_type`, `organization_id`, `target_user_id`, `carrier_id`, `cohort_month`, `metric_name`, `metric_value`, `threshold_value`, `comparison_value`, `title`, `message`, `status` (OPEN, ACKNOWLEDGED, RESOLVED, DISMISSED), `created_at`, `acknowledged_at`, `acknowledged_by_user_id`, `resolved_at`, `metadata`.
+- **Idempotency Strategy**: A `UNIQUE INDEX` on `(alert_date, alert_type, scope_type, COALESCE(organization_id, '00000000-0000-0000-0000-000000000000'), COALESCE(target_user_id, '00000000-0000-0000-0000-000000000000'), COALESCE(carrier_id, '00000000-0000-0000-0000-000000000000'), COALESCE(cohort_month, '1900-01-01'), metric_name)` to enforce deterministic "one alert per metric/scope per day".
+
+## 2. Alerts Service (`lib/services/book-intelligence-alerts.service.ts`)
+
+### `generateAlertsForSnapshot(snapshotDate: string)`
+1. Read active rules from `book_alert_rules`.
+2. Evaluate rules against `book_value_snapshots`, `book_cohort_snapshots`, and `book_concentration_snapshots` for the given `snapshotDate`.
+3. Compare against `snapshotDate - lookback_days` where required (e.g., DELTA_DOWN).
+4. Emits alerts into `book_intelligence_alerts` using `ON CONFLICT DO NOTHING` or `DO UPDATE` to preserve idempotency and prevent duplicate generation.
+
+### Interaction Methods
+- `getOpenAlertsForUser(user, scopeType)`: Fetches `status = 'OPEN'` alerts strictly bound by RBAC.
+- `acknowledgeAlert(alertId, user)`: Sets status to ACKNOWLEDGED.
+- `dismissAlert(alertId, user)`: Sets status to DISMISSED.
+- `resolveAlert(alertId, user)`: Sets status to RESOLVED.
+
+## 3. Snapshot Engine Integration
+
+### `lib/services/book-value-intelligence.service.ts`
+- Inside `generateBookSnapshotsWithAudit`, immediately following a `SUCCESS` commit, invoke `BookIntelligenceAlertsService.generateAlertsForSnapshot(effectiveDate)`.
+- This ensures any trigger (cron or manual) will universally chain the alert evaluation pipeline exactly once per successful snapshot execution.
+
+## 4. User Interface
+
+### `components/book/BookAlertsPanel.tsx`
+- Fetches and displays alerts visually.
+- Sort order: `CRITICAL` -> `WARNING` -> `INFO`.
+- Exposes quick action buttons for Acknowledge / Dismiss (only if Admin/Ops, or matching scope manager).
+
+### Integration Sites
+- `/admin/book/page.tsx`
+- `/agency/book/page.tsx`
+- `/admin/book/diagnostics/page.tsx`
+
+## 5. Verification Strategy (`scratch_verify_phase38_alerts.ts`)
+
+- Validate table schemas and constraints.
+- Trigger manual snapshot generation.
+- Ensure the alert generation pipeline was fired.
+- Run an idempotency proof: double-trigger snapshot generation and assert the alert count remains static.
+- Read RBAC simulated alerts for `ADMIN` vs `AGENCY` bounds.
+- Trigger an intentional resolution state machine update (`OPEN` -> `ACKNOWLEDGED`).
+
+## User Review Required
+1. Should `ACKNOWLEDGE` / `DISMISS` actions be restricted purely to `ADMIN/OPS`, or can an Agency Manager acknowledge alerts pertaining strictly to their `ORG_DOWNLINE`?
+2. Are the seeded lookback thresholds acceptable? (e.g. comparing today's snapshot to `snapshot_date - 7 days` for DELTA calculations).

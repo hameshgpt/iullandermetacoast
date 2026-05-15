@@ -1,0 +1,19 @@
+{
+  "events": [
+    {
+      "action": "POST_ABOVE_AGENCY_CAP",
+      "status": 422,
+      "message": "Payout exceeds effective agency cap of 90%"
+    },
+    {
+      "action": "POST_ABOVE_MANAGER_CAP",
+      "status": 422,
+      "message": "Payout exceeds manager's own effective cap of 85%"
+    },
+    {
+      "action": "POST_NO_MANAGER_CAP",
+      "status": 422,
+      "message": "Manager has no active compensation authority for this product/date."
+    }
+  ]
+}

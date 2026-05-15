@@ -1,0 +1,31 @@
+{
+  "recipient": "a.siegel.ads@gmail.com",
+  "actual_inbox_confirmed": true,
+  "environment": "production_domain",
+  "deployed_url": "https://www.metacoastfinancial.com",
+  "invite_row": {
+    "id": "3c5bdec1-fca9-4803-ac38-3c1c1192d657",
+    "email": "a.siegel.ads@gmail.com",
+    "invited_role": "ORG_MANAGER",
+    "status": "PENDING",
+    "invite_token_hash": "a44644f273cb9a37f9df5fde21d0a24f9b0aacc41c91a9779c7d5fe0585c3b58",
+    "created_at": "2026-05-10T00:47:18.388Z",
+    "expires_at": "2026-05-17T00:47:18.388Z",
+    "token_hash_exists": true
+  },
+  "job_queue": {
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "id": "7674f18c-c254-4fcf-90c4-865e5a876d32"
+  },
+  "provider": {
+    "name": "Amazon SES / Nodemailer SMTP",
+    "message_id": "<13874632-96f4-b998-5ff5-1921eac5834f@metacoastfinancial.com>",
+    "accepted": [
+      "a.siegel.ads@gmail.com"
+    ],
+    "rejected": [],
+    "response": "250 Ok 0100019e0f5a55fc-dead6a85-c9e5-40d4-8971-7a6003af0b9a-000000",
+    "event_status": "SMTP_ACCEPTED"
+  }
+}

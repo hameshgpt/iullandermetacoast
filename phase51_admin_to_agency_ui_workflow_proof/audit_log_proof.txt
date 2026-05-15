@@ -1,0 +1,480 @@
+[
+  {
+    "action_type": "STATEMENT_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMMISSION_LEDGER_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "STATEMENT_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMMISSION_LEDGER_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "001b5d5a-a6a0-44af-9a35-b1b192b30d81",
+      "user_id": "ef23b0eb-ab3f-4e85-97eb-ca6c2a600eb0",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "85.0000",
+      "organization_id": "78df8236-3666-4691-8933-1a789906a6fc",
+      "created_by_user_id": "08445134-4d09-400f-88e7-804e7ffe2ad3",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "001d0a31-3499-45b5-9c87-ae94ea89ea94",
+      "user_id": "1bdb9943-4751-4aac-9b49-54d1fee50b17",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "75.0000",
+      "organization_id": "58951ef8-1666-4191-bc20-98c2ea7ec126",
+      "created_by_user_id": "82f1b970-317c-4aa3-8fde-9fd35064b4a7",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "STATEMENT_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMMISSION_LEDGER_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMMISSION_LEDGER_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "STATEMENT_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "a87b744b-2ce0-4541-ba02-a935a94c034a",
+      "user_id": "ef23b0eb-ab3f-4e85-97eb-ca6c2a600eb0",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "70.0000",
+      "organization_id": "78df8236-3666-4691-8933-1a789906a6fc",
+      "created_by_user_id": "7c7d40b0-fb6d-4569-93ab-e85dd7ea0de4",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "fb53929d-0aed-472e-80f8-22ef6a90d92c",
+      "user_id": "08445134-4d09-400f-88e7-804e7ffe2ad3",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "90.0000",
+      "organization_id": "78df8236-3666-4691-8933-1a789906a6fc",
+      "created_by_user_id": "7c7d40b0-fb6d-4569-93ab-e85dd7ea0de4",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "INVITE_CREATED",
+    "entity_type": "USER",
+    "new_values": {
+      "role": "ORG_AGENT",
+      "email": "phase51_agentb_run_1778688438557@metacoastfinancial.com"
+    }
+  },
+  {
+    "action_type": "INVITE_CREATED",
+    "entity_type": "USER",
+    "new_values": {
+      "role": "ORG_MANAGER",
+      "email": "phase51_managerb_run_1778688438557@metacoastfinancial.com"
+    }
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "6795da0a-6884-4de1-94e3-7ad2d6d8e37a",
+      "user_id": "1bdb9943-4751-4aac-9b49-54d1fee50b17",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "60.0000",
+      "organization_id": "58951ef8-1666-4191-bc20-98c2ea7ec126",
+      "created_by_user_id": "38481be3-1fdc-449a-be79-e1a18fac9cf1",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "d2f2128f-825c-46f0-af01-47b0d8c198fb",
+      "user_id": "82f1b970-317c-4aa3-8fde-9fd35064b4a7",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "80.0000",
+      "organization_id": "58951ef8-1666-4191-bc20-98c2ea7ec126",
+      "created_by_user_id": "38481be3-1fdc-449a-be79-e1a18fac9cf1",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "INVITE_ACCEPTED",
+    "entity_type": "USER",
+    "new_values": {
+      "status": "ACCEPTED",
+      "invite_id": "f8d2089e-5d3f-4d31-86a1-322d750ef3cd"
+    }
+  },
+  {
+    "action_type": "INVITE_CREATED",
+    "entity_type": "USER",
+    "new_values": {
+      "role": "ORG_AGENT",
+      "email": "phase51_agenta_run_1778688438557@gmail.com"
+    }
+  },
+  {
+    "action_type": "INVITE_CREATED",
+    "entity_type": "USER",
+    "new_values": {
+      "role": "ORG_MANAGER",
+      "email": "phase51_managera_run_1778688438557@metacoastfinancial.com"
+    }
+  },
+  {
+    "action_type": "CONTRACT_CREATED",
+    "entity_type": "ORGANIZATION_CONTRACT",
+    "new_values": {
+      "id": "fc701879-07b8-48b9-b13a-992a6dbffb8d",
+      "is_active": true,
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "product_type": "FINAL_EXPENSE",
+      "organization_id": "78df8236-3666-4691-8933-1a789906a6fc",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "top_contract_percent": "120.0000",
+      "allowed_agency_retention_percent": null
+    }
+  },
+  {
+    "action_type": "CONTRACT_CREATED",
+    "entity_type": "ORGANIZATION_CONTRACT",
+    "new_values": {
+      "id": "b6222873-dd9a-49b1-a6d0-214fb4ab9248",
+      "is_active": true,
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "product_type": "FINAL_EXPENSE",
+      "organization_id": "58951ef8-1666-4191-bc20-98c2ea7ec126",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "top_contract_percent": "110.0000",
+      "allowed_agency_retention_percent": null
+    }
+  },
+  {
+    "action_type": "COMMISSION_LEDGER_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "STATEMENT_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "STATEMENT_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMMISSION_LEDGER_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "94087ffd-5b13-4596-af94-9ba744022c56",
+      "user_id": "a2d15b6c-4c20-4a5d-89db-a09e6a7d3c1f",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "85.0000",
+      "organization_id": "6abfdc68-d439-4ad5-bac2-ae8619f64648",
+      "created_by_user_id": "ff04fa5d-9f42-40e5-ae7a-7150850046f0",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "6d7d681d-f144-4684-8d8e-9ef784175cda",
+      "user_id": "834dd979-1e2f-4b7b-9f7d-b590cc9c8a56",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "75.0000",
+      "organization_id": "27412316-0155-45c7-a6a8-59db15c971a3",
+      "created_by_user_id": "babf5849-1dc1-4297-9690-a4726c011b2b",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "STATEMENT_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMMISSION_LEDGER_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "STATEMENT_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMMISSION_LEDGER_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "e29b2f68-cf56-4b56-bcad-3d176c0c461f",
+      "user_id": "a2d15b6c-4c20-4a5d-89db-a09e6a7d3c1f",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "70.0000",
+      "organization_id": "6abfdc68-d439-4ad5-bac2-ae8619f64648",
+      "created_by_user_id": "6e705898-1eca-410c-9bc2-98cc71897e42",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "0c1ab7fc-c5d3-4ac0-86d4-55067405efb3",
+      "user_id": "ff04fa5d-9f42-40e5-ae7a-7150850046f0",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "90.0000",
+      "organization_id": "6abfdc68-d439-4ad5-bac2-ae8619f64648",
+      "created_by_user_id": "6e705898-1eca-410c-9bc2-98cc71897e42",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "INVITE_CREATED",
+    "entity_type": "USER",
+    "new_values": {
+      "role": "ORG_AGENT",
+      "email": "phase51_agentb_run_1778686624918@metacoastfinancial.com"
+    }
+  },
+  {
+    "action_type": "INVITE_CREATED",
+    "entity_type": "USER",
+    "new_values": {
+      "role": "ORG_MANAGER",
+      "email": "phase51_managerb_run_1778686624918@metacoastfinancial.com"
+    }
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "4d981f25-c053-4678-ab99-38cc8f549783",
+      "user_id": "834dd979-1e2f-4b7b-9f7d-b590cc9c8a56",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "60.0000",
+      "organization_id": "27412316-0155-45c7-a6a8-59db15c971a3",
+      "created_by_user_id": "441f1854-d695-486b-b007-ee71bcf39a50",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "bfaf70dc-a182-4cc5-bed2-84f7ac2cf068",
+      "user_id": "babf5849-1dc1-4297-9690-a4726c011b2b",
+      "carrier_id": "2c5a2c28-9844-482a-a9e9-123456789012",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "80.0000",
+      "organization_id": "27412316-0155-45c7-a6a8-59db15c971a3",
+      "created_by_user_id": "441f1854-d695-486b-b007-ee71bcf39a50",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "INVITE_ACCEPTED",
+    "entity_type": "USER",
+    "new_values": {
+      "status": "ACCEPTED",
+      "invite_id": "c8ec41ab-8305-4074-80d7-0071fb42db8d"
+    }
+  }
+]

@@ -1,0 +1,591 @@
+[
+  {
+    "timestamp": "2026-05-10T23:52:26.574Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 200,
+    "duration_ms": 700,
+    "request_body": {
+      "policy_commission_id": "480eab42-6c63-4774-9c1a-51719261d0fe",
+      "statement_period": "2026-05",
+      "period_start": "2026-05-01",
+      "period_end": "2026-05-31",
+      "phase46_run_id": "run_1778457141578"
+    },
+    "response_body": {
+      "ok": true,
+      "generatedCount": 1
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:27.200Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 200,
+    "duration_ms": 626,
+    "request_body": {
+      "policy_commission_id": "9107c648-7661-4d72-b364-18b30895771a",
+      "statement_period": "2026-06",
+      "period_start": "2026-06-01",
+      "period_end": "2026-06-30",
+      "phase46_run_id": "run_1778457141578"
+    },
+    "response_body": {
+      "ok": true,
+      "generatedCount": 1
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:27.919Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 200,
+    "duration_ms": 719,
+    "request_body": {
+      "policy_commission_id": "480eab42-6c63-4774-9c1a-51719261d0fe",
+      "statement_period": "2026-05",
+      "period_start": "2026-05-01",
+      "period_end": "2026-05-31",
+      "phase46_run_id": "run_1778457141578"
+    },
+    "response_body": {
+      "ok": true,
+      "generatedCount": 1
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:28.526Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 200,
+    "duration_ms": 432,
+    "request_body": {
+      "chargeback_entry_id": "683c5d42-06f9-4c91-bda6-5bbf9a7362d9",
+      "statement_period": "2026-07",
+      "period_start": "2026-07-01",
+      "period_end": "2026-07-31",
+      "phase46_run_id": "run_1778457141578"
+    },
+    "response_body": {
+      "ok": true,
+      "generatedCount": 1
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:29.137Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 200,
+    "duration_ms": 518,
+    "request_body": {
+      "recovery_entry_id": "fd2f83bf-16ed-43a3-94ad-d59bc9d907ec",
+      "statement_period": "2026-08",
+      "period_start": "2026-08-01",
+      "period_end": "2026-08-31",
+      "phase46_run_id": "run_1778457141578"
+    },
+    "response_body": {
+      "ok": true,
+      "generatedCount": 1
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:29.577Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 422,
+    "duration_ms": 395,
+    "request_body": {
+      "recovery_entry_id": "e5fa00a0-6395-48bf-8062-95e12497d54e",
+      "statement_period": "2026-08",
+      "period_start": "2026-08-01",
+      "period_end": "2026-08-31",
+      "phase46_run_id": "run_1778457141578"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Recovery exceeds prior chargeback debits without adjustment flag",
+        "code": "UNPROCESSABLE_ENTITY"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:29.674Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements",
+    "status": 200,
+    "duration_ms": 96,
+    "response_body": {
+      "ok": true,
+      "statements": [
+        {
+          "statement_period": "2026-08",
+          "period_start": "2026-08-01T07:00:00.000Z",
+          "period_end": "2026-08-31T07:00:00.000Z",
+          "gross_commission": null,
+          "agent_payout": null,
+          "manager_override": null,
+          "agency_spread": null,
+          "chargeback_debit": null,
+          "recovery_credit": "211.37",
+          "gross_premium": null
+        },
+        {
+          "statement_period": "2026-07",
+          "period_start": "2026-07-01T07:00:00.000Z",
+          "period_end": "2026-07-31T07:00:00.000Z",
+          "gross_commission": null,
+          "agent_payout": null,
+          "manager_override": null,
+          "agency_spread": null,
+          "chargeback_debit": "-211.37",
+          "recovery_credit": null,
+          "gross_premium": null
+        },
+        {
+          "statement_period": "2026-06",
+          "period_start": "2026-06-01T07:00:00.000Z",
+          "period_end": "2026-06-30T07:00:00.000Z",
+          "gross_commission": "1450.00",
+          "agent_payout": "300.00",
+          "manager_override": "225.00",
+          "agency_spread": "925.00",
+          "chargeback_debit": null,
+          "recovery_credit": null,
+          "gross_premium": "1000.00"
+        },
+        {
+          "statement_period": "2026-05",
+          "period_start": "2026-05-01T07:00:00.000Z",
+          "period_end": "2026-05-31T07:00:00.000Z",
+          "gross_commission": "1167.54",
+          "agent_payout": "211.37",
+          "manager_override": "211.37",
+          "agency_spread": "744.80",
+          "chargeback_debit": null,
+          "recovery_credit": null,
+          "gross_premium": "805.20"
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:29.769Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements",
+    "status": 200,
+    "duration_ms": 95,
+    "response_body": {
+      "ok": true,
+      "statements": [
+        {
+          "statement_period": "2026-08",
+          "period_start": "2026-08-01T07:00:00.000Z",
+          "period_end": "2026-08-31T07:00:00.000Z",
+          "gross_commission": null,
+          "agent_payout": null,
+          "manager_override": null,
+          "agency_spread": null,
+          "chargeback_debit": null,
+          "recovery_credit": "211.37",
+          "gross_premium": null
+        },
+        {
+          "statement_period": "2026-07",
+          "period_start": "2026-07-01T07:00:00.000Z",
+          "period_end": "2026-07-31T07:00:00.000Z",
+          "gross_commission": null,
+          "agent_payout": null,
+          "manager_override": null,
+          "agency_spread": null,
+          "chargeback_debit": "-211.37",
+          "recovery_credit": null,
+          "gross_premium": null
+        },
+        {
+          "statement_period": "2026-06",
+          "period_start": "2026-06-01T07:00:00.000Z",
+          "period_end": "2026-06-30T07:00:00.000Z",
+          "gross_commission": "1450.00",
+          "agent_payout": "300.00",
+          "manager_override": "225.00",
+          "agency_spread": "925.00",
+          "chargeback_debit": null,
+          "recovery_credit": null,
+          "gross_premium": "1000.00"
+        },
+        {
+          "statement_period": "2026-05",
+          "period_start": "2026-05-01T07:00:00.000Z",
+          "period_end": "2026-05-31T07:00:00.000Z",
+          "gross_commission": "1167.54",
+          "agent_payout": "211.37",
+          "manager_override": "211.37",
+          "agency_spread": "744.80",
+          "chargeback_debit": null,
+          "recovery_credit": null,
+          "gross_premium": "805.20"
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:29.865Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements",
+    "status": 200,
+    "duration_ms": 97,
+    "response_body": {
+      "ok": true,
+      "statements": [
+        {
+          "statement_period": "2026-08",
+          "period_start": "2026-08-01T07:00:00.000Z",
+          "period_end": "2026-08-31T07:00:00.000Z",
+          "gross_commission": null,
+          "agent_payout": null,
+          "manager_override": null,
+          "agency_spread": null,
+          "chargeback_debit": null,
+          "recovery_credit": "211.37",
+          "gross_premium": null
+        },
+        {
+          "statement_period": "2026-07",
+          "period_start": "2026-07-01T07:00:00.000Z",
+          "period_end": "2026-07-31T07:00:00.000Z",
+          "gross_commission": null,
+          "agent_payout": null,
+          "manager_override": null,
+          "agency_spread": null,
+          "chargeback_debit": "-211.37",
+          "recovery_credit": null,
+          "gross_premium": null
+        },
+        {
+          "statement_period": "2026-06",
+          "period_start": "2026-06-01T07:00:00.000Z",
+          "period_end": "2026-06-30T07:00:00.000Z",
+          "gross_commission": "1450.00",
+          "agent_payout": "300.00",
+          "manager_override": "225.00",
+          "agency_spread": "925.00",
+          "chargeback_debit": null,
+          "recovery_credit": null,
+          "gross_premium": "1000.00"
+        },
+        {
+          "statement_period": "2026-05",
+          "period_start": "2026-05-01T07:00:00.000Z",
+          "period_end": "2026-05-31T07:00:00.000Z",
+          "gross_commission": "1167.54",
+          "agent_payout": "211.37",
+          "manager_override": "211.37",
+          "agency_spread": "744.80",
+          "chargeback_debit": null,
+          "recovery_credit": null,
+          "gross_premium": "805.20"
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:30.016Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/1a042f97-9b4f-471e-aa8e-920d1c66f8bd/statements",
+    "status": 403,
+    "duration_ms": 150,
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Insufficient permissions",
+        "code": "FORBIDDEN"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:30.114Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements",
+    "status": 403,
+    "duration_ms": 98,
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Insufficient permissions",
+        "code": "FORBIDDEN"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:30.251Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/users/b0a80177-6d8d-4c43-8791-c850e66d2c12/statements",
+    "status": 200,
+    "duration_ms": 137,
+    "response_body": {
+      "ok": true,
+      "statements": [
+        {
+          "statement_period": "2026-08",
+          "period_start": "2026-08-01T07:00:00.000Z",
+          "period_end": "2026-08-31T07:00:00.000Z",
+          "agent_payout": null,
+          "manager_override": null,
+          "chargeback_debit": null,
+          "recovery_credit": "211.37"
+        },
+        {
+          "statement_period": "2026-07",
+          "period_start": "2026-07-01T07:00:00.000Z",
+          "period_end": "2026-07-31T07:00:00.000Z",
+          "agent_payout": null,
+          "manager_override": null,
+          "chargeback_debit": "-211.37",
+          "recovery_credit": null
+        },
+        {
+          "statement_period": "2026-06",
+          "period_start": "2026-06-01T07:00:00.000Z",
+          "period_end": "2026-06-30T07:00:00.000Z",
+          "agent_payout": "300.00",
+          "manager_override": null,
+          "chargeback_debit": null,
+          "recovery_credit": null
+        },
+        {
+          "statement_period": "2026-05",
+          "period_start": "2026-05-01T07:00:00.000Z",
+          "period_end": "2026-05-31T07:00:00.000Z",
+          "agent_payout": "211.37",
+          "manager_override": null,
+          "chargeback_debit": null,
+          "recovery_credit": null
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:30.389Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/users/fe5af34d-7a1e-4ae0-8c80-295ac23595a8/statements",
+    "status": 403,
+    "duration_ms": 138,
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Insufficient permissions",
+        "code": "FORBIDDEN"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:30.540Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/users/b0a80177-6d8d-4c43-8791-c850e66d2c12/statements",
+    "status": 200,
+    "duration_ms": 151,
+    "response_body": {
+      "ok": true,
+      "statements": [
+        {
+          "statement_period": "2026-08",
+          "period_start": "2026-08-01T07:00:00.000Z",
+          "period_end": "2026-08-31T07:00:00.000Z",
+          "agent_payout": null,
+          "manager_override": null,
+          "chargeback_debit": null,
+          "recovery_credit": "211.37"
+        },
+        {
+          "statement_period": "2026-07",
+          "period_start": "2026-07-01T07:00:00.000Z",
+          "period_end": "2026-07-31T07:00:00.000Z",
+          "agent_payout": null,
+          "manager_override": null,
+          "chargeback_debit": "-211.37",
+          "recovery_credit": null
+        },
+        {
+          "statement_period": "2026-06",
+          "period_start": "2026-06-01T07:00:00.000Z",
+          "period_end": "2026-06-30T07:00:00.000Z",
+          "agent_payout": "300.00",
+          "manager_override": null,
+          "chargeback_debit": null,
+          "recovery_credit": null
+        },
+        {
+          "statement_period": "2026-05",
+          "period_start": "2026-05-01T07:00:00.000Z",
+          "period_end": "2026-05-31T07:00:00.000Z",
+          "agent_payout": "211.37",
+          "manager_override": null,
+          "chargeback_debit": null,
+          "recovery_credit": null
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:30.639Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/users/a9bba209-6eef-414c-ba60-30c04a8feb5d/statements",
+    "status": 403,
+    "duration_ms": 99,
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Insufficient permissions",
+        "code": "FORBIDDEN"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:30.652Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/not-uuid/statements",
+    "status": 400,
+    "duration_ms": 13,
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Invalid UUID",
+        "code": "BAD_REQUEST"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:30.707Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 422,
+    "duration_ms": 55,
+    "request_body": {
+      "policy_commission_id": "480eab42-6c63-4774-9c1a-51719261d0fe"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Missing statement period data",
+        "code": "UNPROCESSABLE_ENTITY"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:30.724Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/users/invalid-uuid-here/comp",
+    "status": 400,
+    "duration_ms": 17,
+    "request_body": null,
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Invalid UUID",
+        "code": "BAD_REQUEST"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:30.862Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 400,
+    "duration_ms": 138,
+    "request_body": {
+      "policy_commission_id": "invalid-uuid",
+      "statement_period": "2026-05",
+      "period_start": "2026-05-01",
+      "period_end": "2026-05-31"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Invalid policy_commission_id",
+        "code": "BAD_REQUEST"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:31.061Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 400,
+    "duration_ms": 199,
+    "request_body": {
+      "chargeback_entry_id": "invalid-uuid",
+      "statement_period": "2026-05",
+      "period_start": "2026-05-01",
+      "period_end": "2026-05-31"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Invalid chargeback_entry_id",
+        "code": "BAD_REQUEST"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:31.197Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 400,
+    "duration_ms": 136,
+    "request_body": {
+      "recovery_entry_id": "invalid-uuid",
+      "statement_period": "2026-05",
+      "period_start": "2026-05-01",
+      "period_end": "2026-05-31"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Invalid recovery_entry_id",
+        "code": "BAD_REQUEST"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:31.256Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 422,
+    "duration_ms": 59,
+    "request_body": {
+      "policy_commission_id": "480eab42-6c63-4774-9c1a-51719261d0fe",
+      "statement_period": "2026-05",
+      "period_start": "2026-05-31",
+      "period_end": "2026-05-01"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "period_start cannot be after period_end",
+        "code": "UNPROCESSABLE_ENTITY"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-10T23:52:31.352Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/73a05f90-852e-4309-85a2-2c7ae39b06e3/statements/generate",
+    "status": 403,
+    "duration_ms": 96,
+    "request_body": {
+      "policy_commission_id": "480eab42-6c63-4774-9c1a-51719261d0fe",
+      "statement_period": "2026-05",
+      "period_start": "2026-05-01",
+      "period_end": "2026-05-31"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Insufficient permissions",
+        "code": "FORBIDDEN"
+      }
+    }
+  }
+]

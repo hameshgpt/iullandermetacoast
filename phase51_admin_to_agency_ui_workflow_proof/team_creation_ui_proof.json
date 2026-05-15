@@ -1,0 +1,22 @@
+{
+  "events": [
+    {
+      "action": "CREATED_MANAGER_A",
+      "success": true
+    },
+    {
+      "action": "CREATED_AGENT_A",
+      "reportsTo": "Manager A",
+      "success": true
+    },
+    {
+      "action": "CREATED_MANAGER_B",
+      "success": true
+    },
+    {
+      "action": "CREATED_AGENT_B",
+      "reportsTo": "Manager B",
+      "success": true
+    }
+  ]
+}

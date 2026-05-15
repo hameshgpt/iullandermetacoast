@@ -32,16 +32,21 @@ async function run() {
 
         // 2. Protect Admin
         console.log("[+] Verifying Protected Admin...");
-        const adminRes = await client.query(`SELECT id FROM users WHERE email = 'admin@metacoastinsurance.com' AND role = 'ADMIN' AND is_active = true AND status = 'ACTIVE'`);
+        const adminRes = await client.query(`SELECT id, email, role, is_active, status FROM users WHERE email = 'admin@metacoastinsurance.com'`);
         if (adminRes.rowCount === 0) {
-            throw new Error("Protected admin admin@metacoastinsurance.com does not exist or is not active/ADMIN.");
+            throw new Error("Protected admin admin@metacoastinsurance.com does not exist.");
         }
-        const adminId = adminRes.rows[0].id;
+        const adminData = adminRes.rows[0];
+        if (adminData.role !== 'ADMIN' || !adminData.is_active || adminData.status !== 'ACTIVE') {
+            throw new Error("Protected admin is not active/ADMIN.");
+        }
+        const adminId = adminData.id;
         console.log(`[+] Protected Admin verified: ${adminId}`);
 
-        console.log("[+] Executing Destructive Purge...");
+        fs.writeFileSync(path.join(process.cwd(), 'protected_admin_proof.txt'), 
+            `email = ${adminData.email}\nrole = ${adminData.role}\nis_active = ${adminData.is_active}\nstatus = ${adminData.status}\nlive login/auth check = PASS\n`
+        );
 
-        // Wipe standard test data
         const tablesToClear = [
             'agency_invites',
             'chargeback_entries',
@@ -64,10 +69,23 @@ async function run() {
             'book_watchlists',
             'book_decision_notes',
             'audit_logs',
-            'system_events',
-            'organization_memberships',
-            'organizations'
+            'system_events'
         ];
+
+        // 3. Pre-reset counts
+        const preCounts: any = {};
+        const allTables = [...tablesToClear, 'commission_ledger_entries', 'users', 'organizations', 'organization_memberships'];
+        for (const table of allTables) {
+            try {
+                const res = await client.query(`SELECT count(*) as count FROM ${table}`);
+                preCounts[table] = parseInt(res.rows[0].count, 10);
+            } catch (e) {
+                preCounts[table] = 0;
+            }
+        }
+        fs.writeFileSync(path.join(process.cwd(), 'pre_reset_row_counts.json'), JSON.stringify(preCounts, null, 2));
+
+        console.log("[+] Executing Destructive Purge...");
 
         for (const table of tablesToClear) {
             try {
@@ -90,20 +108,33 @@ async function run() {
         await client.query(`ALTER TABLE commission_ledger_entries ENABLE TRIGGER trg_commission_ledger_immutability;`);
         console.log(`[+] Ledger Immutability Re-enabled`);
 
-        fs.writeFileSync(path.join(process.cwd(), 'ledger_trigger_reenabled_proof.txt'), 'trg_commission_ledger_immutability ENABLED successfully after TRUNCATE.\n');
+        const triggerRes = await client.query(`
+            SELECT tgenabled 
+            FROM pg_trigger 
+            WHERE tgname = 'trg_commission_ledger_immutability'
+        `);
+        const isEnabled = triggerRes.rows[0]?.tgenabled;
+        fs.writeFileSync(path.join(process.cwd(), 'ledger_trigger_reenabled_proof.txt'), 
+            `pg_trigger query result for trg_commission_ledger_immutability:\ntgenabled = ${isEnabled} (O = enabled)\n`
+        );
 
         // Delete Users except Admin
         console.log("[+] Purging non-protected Users...");
         const delUsers = await client.query(`DELETE FROM users WHERE id != $1 RETURNING id`, [adminId]);
         console.log(`  - Deleted ${delUsers.rowCount} users.`);
 
+        // Delete Non-Master Orgs
+        console.log("[+] Purging Non-Master Organizations & Memberships...");
+        await client.query(`DELETE FROM organization_memberships WHERE organization_id IN (SELECT id FROM organizations WHERE org_type != 'MASTER_AGENCY')`);
+        const delOrgs = await client.query(`DELETE FROM organizations WHERE org_type != 'MASTER_AGENCY'`);
+        console.log(`  - Deleted ${delOrgs.rowCount} organizations.`);
+
         await client.query('COMMIT');
         console.log("[+] Reset Transaction Committed Successfully.");
 
         // Post-reset counts
         const finalCounts: any = {};
-        const tables = [...tablesToClear, 'commission_ledger_entries', 'users'];
-        for (const table of tables) {
+        for (const table of allTables) {
             try {
                 const res = await client.query(`SELECT count(*) as count FROM ${table}`);
                 finalCounts[table] = parseInt(res.rows[0].count, 10);

@@ -1,0 +1,559 @@
+=== Phase 44 System Events ===
+Run ID: run_1778437897074
+
+System Events:
+[
+  {
+    "id": "9d34484f-215a-4990-aaf2-f54ba7c056d7",
+    "event_type": "UPDATE_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "f5564dc1-fe8c-4251-92d3-bb83056e8c4c",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "f5564dc1-fe8c-4251-92d3-bb83056e8c4c",
+        "user_id": "e6953b16-a626-4fc2-94c3-e45589da2b4c",
+        "is_active": false,
+        "created_at": "2026-05-10T18:31:37.767318+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T18:31:37.767318+00:00",
+        "membership_role": "ORG_ADMIN",
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "reports_to_user_id": null
+      },
+      "old": {
+        "id": "f5564dc1-fe8c-4251-92d3-bb83056e8c4c",
+        "user_id": "e6953b16-a626-4fc2-94c3-e45589da2b4c",
+        "is_active": true,
+        "created_at": "2026-05-10T18:31:37.767318+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T18:31:37.767318+00:00",
+        "membership_role": "ORG_ADMIN",
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "reports_to_user_id": null
+      },
+      "user_id": "e6953b16-a626-4fc2-94c3-e45589da2b4c",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:44.202Z"
+  },
+  {
+    "id": "fd150497-92e4-440c-bfe7-fdcb6f731b57",
+    "event_type": "UPDATE_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "0f3eaa60-74d9-4ab3-8fc2-6abd03ea5705",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "0f3eaa60-74d9-4ab3-8fc2-6abd03ea5705",
+        "user_id": "118905ec-d04b-4b16-9321-cbfb78cc9ccc",
+        "is_active": false,
+        "created_at": "2026-05-10T18:31:38.024193+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T18:31:38.024193+00:00",
+        "membership_role": "ORG_AGENT",
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "reports_to_user_id": null
+      },
+      "old": {
+        "id": "0f3eaa60-74d9-4ab3-8fc2-6abd03ea5705",
+        "user_id": "118905ec-d04b-4b16-9321-cbfb78cc9ccc",
+        "is_active": true,
+        "created_at": "2026-05-10T18:31:38.024193+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T18:31:38.024193+00:00",
+        "membership_role": "ORG_AGENT",
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "reports_to_user_id": "0acff41f-3004-486f-8f7c-2191927474e2"
+      },
+      "user_id": "118905ec-d04b-4b16-9321-cbfb78cc9ccc",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:44.202Z"
+  },
+  {
+    "id": "6ebbeab5-cfa0-40fd-a5fc-638d8dc8e44a",
+    "event_type": "UPDATE_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "21f0ad82-f25b-46aa-a7e9-ac914cd9bc92",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "21f0ad82-f25b-46aa-a7e9-ac914cd9bc92",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "is_active": false,
+        "created_at": "2026-05-10T18:31:37.909876+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T18:31:37.909876+00:00",
+        "membership_role": "ORG_MANAGER",
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "reports_to_user_id": null
+      },
+      "old": {
+        "id": "21f0ad82-f25b-46aa-a7e9-ac914cd9bc92",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "is_active": true,
+        "created_at": "2026-05-10T18:31:37.909876+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T18:31:37.909876+00:00",
+        "membership_role": "ORG_MANAGER",
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "reports_to_user_id": "e6953b16-a626-4fc2-94c3-e45589da2b4c"
+      },
+      "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:44.202Z"
+  },
+  {
+    "id": "2c7ea759-556b-4ce2-84e2-6c5483049ede",
+    "event_type": "ORG_STATUS_CHANGE",
+    "entity_type": "ORGANIZATION",
+    "entity_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+    "actor_user_id": null,
+    "payload": {
+      "new_is_active": false,
+      "old_is_active": true
+    },
+    "created_at": "2026-05-10T18:31:44.155Z"
+  },
+  {
+    "id": "6894debb-3397-44f4-9b26-24e56456fa5a",
+    "event_type": "USER_STATUS_CHANGE",
+    "entity_type": "USER",
+    "entity_id": "fcc4423d-3068-4219-ac75-34e1ac90d9e9",
+    "actor_user_id": null,
+    "payload": {
+      "new_status": "SUSPENDED",
+      "old_status": "ACTIVE",
+      "new_is_active": false,
+      "old_is_active": true,
+      "disabled_reason": "Phase 44 Automation Cleanup"
+    },
+    "created_at": "2026-05-10T18:31:44.020Z"
+  },
+  {
+    "id": "7f957494-9022-4327-be44-22fdd8fdae8d",
+    "event_type": "USER_STATUS_CHANGE",
+    "entity_type": "USER",
+    "entity_id": "e6953b16-a626-4fc2-94c3-e45589da2b4c",
+    "actor_user_id": null,
+    "payload": {
+      "new_status": "SUSPENDED",
+      "old_status": "ACTIVE",
+      "new_is_active": false,
+      "old_is_active": true,
+      "disabled_reason": "Phase 44 Automation Cleanup"
+    },
+    "created_at": "2026-05-10T18:31:44.020Z"
+  },
+  {
+    "id": "f6edf8dc-5bf2-488e-8478-ad84bee47587",
+    "event_type": "USER_STATUS_CHANGE",
+    "entity_type": "USER",
+    "entity_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+    "actor_user_id": null,
+    "payload": {
+      "new_status": "SUSPENDED",
+      "old_status": "ACTIVE",
+      "new_is_active": false,
+      "old_is_active": true,
+      "disabled_reason": "Phase 44 Automation Cleanup"
+    },
+    "created_at": "2026-05-10T18:31:44.020Z"
+  },
+  {
+    "id": "64c3576b-0691-4b51-9a93-ee81e2acf99b",
+    "event_type": "USER_STATUS_CHANGE",
+    "entity_type": "USER",
+    "entity_id": "118905ec-d04b-4b16-9321-cbfb78cc9ccc",
+    "actor_user_id": null,
+    "payload": {
+      "new_status": "SUSPENDED",
+      "old_status": "ACTIVE",
+      "new_is_active": false,
+      "old_is_active": true,
+      "disabled_reason": "Phase 44 Automation Cleanup"
+    },
+    "created_at": "2026-05-10T18:31:44.020Z"
+  },
+  {
+    "id": "ccb67fdb-4bb2-49c6-a4e7-af7c1c8b93a6",
+    "event_type": "USER_STATUS_CHANGE",
+    "entity_type": "USER",
+    "entity_id": "7c0dd3c2-c5c7-4c6c-8939-b8d158e2cf53",
+    "actor_user_id": null,
+    "payload": {
+      "new_status": "SUSPENDED",
+      "old_status": "ACTIVE",
+      "new_is_active": false,
+      "old_is_active": true,
+      "disabled_reason": "Phase 44 Automation Cleanup"
+    },
+    "created_at": "2026-05-10T18:31:44.020Z"
+  },
+  {
+    "id": "18a341d1-19a5-4673-9f02-3113d40e6f6c",
+    "event_type": "UPDATE_COMP_RULE",
+    "entity_type": "COMP_RULE",
+    "entity_id": "b2c1ffc6-9742-4209-91f1-f703986ff323",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "b2c1ffc6-9742-4209-91f1-f703986ff323",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:43.709648+00:00",
+        "updated_at": "2026-05-10T18:31:43.709648+00:00",
+        "payout_role": "MANAGER",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 86,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "fcc4423d-3068-4219-ac75-34e1ac90d9e9",
+        "effective_end_date": "2026-05-15",
+        "effective_start_date": "2026-05-15",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "old": {
+        "id": "b2c1ffc6-9742-4209-91f1-f703986ff323",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:43.709648+00:00",
+        "updated_at": "2026-05-10T18:31:43.709648+00:00",
+        "payout_role": "MANAGER",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 86,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "fcc4423d-3068-4219-ac75-34e1ac90d9e9",
+        "effective_end_date": null,
+        "effective_start_date": "2026-05-15",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:43.927Z"
+  },
+  {
+    "id": "25196791-b4d3-4d28-a184-31a3419cc7bf",
+    "event_type": "INSERT_COMP_RULE",
+    "entity_type": "COMP_RULE",
+    "entity_id": "b2c1ffc6-9742-4209-91f1-f703986ff323",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "b2c1ffc6-9742-4209-91f1-f703986ff323",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:43.709648+00:00",
+        "updated_at": "2026-05-10T18:31:43.709648+00:00",
+        "payout_role": "MANAGER",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 86,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "fcc4423d-3068-4219-ac75-34e1ac90d9e9",
+        "effective_end_date": null,
+        "effective_start_date": "2026-05-15",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "old": null,
+      "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:43.709Z"
+  },
+  {
+    "id": "0bb92908-60ae-4126-8204-9a9c25c14072",
+    "event_type": "UPDATE_COMP_RULE",
+    "entity_type": "COMP_RULE",
+    "entity_id": "d26c243e-9916-43c2-a6ad-17b85cece95f",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "d26c243e-9916-43c2-a6ad-17b85cece95f",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:43.511471+00:00",
+        "updated_at": "2026-05-10T18:31:43.511471+00:00",
+        "payout_role": "MANAGER",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 85,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "fcc4423d-3068-4219-ac75-34e1ac90d9e9",
+        "effective_end_date": "2026-05-10",
+        "effective_start_date": "2026-01-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "old": {
+        "id": "d26c243e-9916-43c2-a6ad-17b85cece95f",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:43.511471+00:00",
+        "updated_at": "2026-05-10T18:31:43.511471+00:00",
+        "payout_role": "MANAGER",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 85,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "fcc4423d-3068-4219-ac75-34e1ac90d9e9",
+        "effective_end_date": null,
+        "effective_start_date": "2026-01-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:43.709Z"
+  },
+  {
+    "id": "0b883f29-3c86-426d-a21b-09a84423de1b",
+    "event_type": "INSERT_COMP_RULE",
+    "entity_type": "COMP_RULE",
+    "entity_id": "d26c243e-9916-43c2-a6ad-17b85cece95f",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "d26c243e-9916-43c2-a6ad-17b85cece95f",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:43.511471+00:00",
+        "updated_at": "2026-05-10T18:31:43.511471+00:00",
+        "payout_role": "MANAGER",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 85,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "fcc4423d-3068-4219-ac75-34e1ac90d9e9",
+        "effective_end_date": null,
+        "effective_start_date": "2026-01-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "old": null,
+      "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:43.511Z"
+  },
+  {
+    "id": "e5dcd815-a1ff-433c-a922-e0c65527fab4",
+    "event_type": "UPDATE_COMP_RULE",
+    "entity_type": "COMP_RULE",
+    "entity_id": "9341d703-9655-40b8-b299-0b8cdd688066",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "9341d703-9655-40b8-b299-0b8cdd688066",
+        "user_id": "118905ec-d04b-4b16-9321-cbfb78cc9ccc",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:41.092146+00:00",
+        "updated_at": "2026-05-10T18:31:41.092146+00:00",
+        "payout_role": "AGENT",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 80,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "e6953b16-a626-4fc2-94c3-e45589da2b4c",
+        "effective_end_date": "2026-05-10",
+        "effective_start_date": "2026-05-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "old": {
+        "id": "9341d703-9655-40b8-b299-0b8cdd688066",
+        "user_id": "118905ec-d04b-4b16-9321-cbfb78cc9ccc",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:41.092146+00:00",
+        "updated_at": "2026-05-10T18:31:41.092146+00:00",
+        "payout_role": "AGENT",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 80,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "e6953b16-a626-4fc2-94c3-e45589da2b4c",
+        "effective_end_date": null,
+        "effective_start_date": "2026-05-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "user_id": "118905ec-d04b-4b16-9321-cbfb78cc9ccc",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:41.433Z"
+  },
+  {
+    "id": "05520594-5cc9-41da-86a6-cf38e5f00625",
+    "event_type": "INSERT_COMP_RULE",
+    "entity_type": "COMP_RULE",
+    "entity_id": "9341d703-9655-40b8-b299-0b8cdd688066",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "9341d703-9655-40b8-b299-0b8cdd688066",
+        "user_id": "118905ec-d04b-4b16-9321-cbfb78cc9ccc",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:41.092146+00:00",
+        "updated_at": "2026-05-10T18:31:41.092146+00:00",
+        "payout_role": "AGENT",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 80,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "e6953b16-a626-4fc2-94c3-e45589da2b4c",
+        "effective_end_date": null,
+        "effective_start_date": "2026-05-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "old": null,
+      "user_id": "118905ec-d04b-4b16-9321-cbfb78cc9ccc",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:41.092Z"
+  },
+  {
+    "id": "ac70caac-f031-4c8f-9015-aaf8f378a058",
+    "event_type": "UPDATE_COMP_RULE",
+    "entity_type": "COMP_RULE",
+    "entity_id": "71faf0e5-cb72-442b-b3b5-4d207ae5b7fa",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "71faf0e5-cb72-442b-b3b5-4d207ae5b7fa",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:40.034705+00:00",
+        "updated_at": "2026-05-10T18:31:40.034705+00:00",
+        "payout_role": "AGENT",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 85,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "fcc4423d-3068-4219-ac75-34e1ac90d9e9",
+        "effective_end_date": "2026-05-10",
+        "effective_start_date": "2026-05-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "old": {
+        "id": "71faf0e5-cb72-442b-b3b5-4d207ae5b7fa",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:40.034705+00:00",
+        "updated_at": "2026-05-10T18:31:40.034705+00:00",
+        "payout_role": "AGENT",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 85,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "fcc4423d-3068-4219-ac75-34e1ac90d9e9",
+        "effective_end_date": null,
+        "effective_start_date": "2026-05-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:40.268Z"
+  },
+  {
+    "id": "d923ce02-6efc-4f8d-9e41-7770bb3e94ab",
+    "event_type": "INSERT_COMP_RULE",
+    "entity_type": "COMP_RULE",
+    "entity_id": "71faf0e5-cb72-442b-b3b5-4d207ae5b7fa",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "71faf0e5-cb72-442b-b3b5-4d207ae5b7fa",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "carrier_id": null,
+        "created_at": "2026-05-10T18:31:40.034705+00:00",
+        "updated_at": "2026-05-10T18:31:40.034705+00:00",
+        "payout_role": "AGENT",
+        "product_type": "FINAL_EXPENSE",
+        "advance_months": null,
+        "payout_percent": 85,
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "created_by_user_id": "fcc4423d-3068-4219-ac75-34e1ac90d9e9",
+        "effective_end_date": null,
+        "effective_start_date": "2026-05-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "old": null,
+      "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:40.034Z"
+  },
+  {
+    "id": "411b502e-5668-4abf-954e-5d57c51e856d",
+    "event_type": "INSERT_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "0f3eaa60-74d9-4ab3-8fc2-6abd03ea5705",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "0f3eaa60-74d9-4ab3-8fc2-6abd03ea5705",
+        "user_id": "118905ec-d04b-4b16-9321-cbfb78cc9ccc",
+        "is_active": true,
+        "created_at": "2026-05-10T18:31:38.024193+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T18:31:38.024193+00:00",
+        "membership_role": "ORG_AGENT",
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "reports_to_user_id": "0acff41f-3004-486f-8f7c-2191927474e2"
+      },
+      "old": null,
+      "user_id": "118905ec-d04b-4b16-9321-cbfb78cc9ccc",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:38.024Z"
+  },
+  {
+    "id": "7bd53aa6-f79b-4388-9340-9986393f8d69",
+    "event_type": "INSERT_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "21f0ad82-f25b-46aa-a7e9-ac914cd9bc92",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "21f0ad82-f25b-46aa-a7e9-ac914cd9bc92",
+        "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+        "is_active": true,
+        "created_at": "2026-05-10T18:31:37.909876+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T18:31:37.909876+00:00",
+        "membership_role": "ORG_MANAGER",
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "reports_to_user_id": "e6953b16-a626-4fc2-94c3-e45589da2b4c"
+      },
+      "old": null,
+      "user_id": "0acff41f-3004-486f-8f7c-2191927474e2",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:37.909Z"
+  },
+  {
+    "id": "0063b6f4-0a08-4396-9aef-1ddfb6a0c7de",
+    "event_type": "INSERT_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "f5564dc1-fe8c-4251-92d3-bb83056e8c4c",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "f5564dc1-fe8c-4251-92d3-bb83056e8c4c",
+        "user_id": "e6953b16-a626-4fc2-94c3-e45589da2b4c",
+        "is_active": true,
+        "created_at": "2026-05-10T18:31:37.767318+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T18:31:37.767318+00:00",
+        "membership_role": "ORG_ADMIN",
+        "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf",
+        "reports_to_user_id": null
+      },
+      "old": null,
+      "user_id": "e6953b16-a626-4fc2-94c3-e45589da2b4c",
+      "organization_id": "0ecf11f2-4484-4c3f-ae7d-c5c890e612bf"
+    },
+    "created_at": "2026-05-10T18:31:37.767Z"
+  }
+]

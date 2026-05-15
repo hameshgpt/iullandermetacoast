@@ -1,0 +1,5 @@
+[PASS] DATABASE_URL verified (value hidden)
+[PASS] CRON_SECRET verified (value hidden)
+[PASS] SMTP_HOST verified (value hidden)
+[PASS] NEXT_PUBLIC_APP_URL verified (value hidden)
+[PASS] SMTP_FROM verified (value hidden)

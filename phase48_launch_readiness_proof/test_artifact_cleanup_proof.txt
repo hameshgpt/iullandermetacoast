@@ -1,0 +1,9 @@
+=== Cleanup Verification Counts ===
+Active phase48 test users = 0
+Active phase48 test orgs = 0
+Active phase48 test memberships = 0
+Active phase48 test contracts = 0
+Active phase48 test carriers = 0
+Active phase48 comp rules = 0
+Phase48 test ledger rows isolated to inactive test org = 4
+No active test policies remain = YES

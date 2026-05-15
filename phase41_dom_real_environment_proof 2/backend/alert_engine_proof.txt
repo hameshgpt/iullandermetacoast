@@ -1,0 +1,21 @@
+{
+  "total_alerts": "2852",
+  "breakdown": [
+    {
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "count": "2093"
+    },
+    {
+      "severity": "WARNING",
+      "status": "OPEN",
+      "count": "758"
+    },
+    {
+      "severity": "CRITICAL",
+      "status": "RESOLVED",
+      "count": "1"
+    }
+  ],
+  "dedupe_collision_check": []
+}

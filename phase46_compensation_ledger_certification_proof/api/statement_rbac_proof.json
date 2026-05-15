@@ -1,0 +1,40 @@
+{
+  "events": [
+    {
+      "action": "ADMIN_READ_ALL",
+      "status": 200
+    },
+    {
+      "action": "OPS_READ_ALL",
+      "status": 200
+    },
+    {
+      "action": "AGENCY_READ_OWN",
+      "status": 200
+    },
+    {
+      "action": "AGENCY_READ_OTHER",
+      "status": 403
+    },
+    {
+      "action": "MANAGER_READ_TOP",
+      "status": 403
+    },
+    {
+      "action": "MANAGER_READ_DOWNLINE",
+      "status": 200
+    },
+    {
+      "action": "MANAGER_READ_OTHER",
+      "status": 403
+    },
+    {
+      "action": "PRODUCER_READ_OWN",
+      "status": 200
+    },
+    {
+      "action": "PRODUCER_READ_OTHER",
+      "status": 403
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Book Intelligence Snapshot Generation Service
+
+The goal is to implement the deterministic source-of-truth population logic for the Phase 34 tables (`book_value_snapshots`, `book_cohort_snapshots`, `book_concentration_snapshots`). 
+
+## Context
+
+During the initial schema design and testing phase, we proactively built and hardened the `BookValueIntelligenceService`. This service already contains the exact aggregation logic required to fulfill this phase. It uses high-performance Postgres `GROUPING SETS` to execute the full matrix of RBAC scopes (`GLOBAL`, `ORG`, `MANAGER`, `AGENT`) and `carrier_id` slices in a single deterministic pass.
+
+## Proposed Changes
+
+Since the core engine is already built in `lib/services/book-value-intelligence.service.ts`, this phase will focus on formalizing its logic and ensuring it's wired correctly.
+
+### 1. `lib/services/book-value-intelligence.service.ts`
+The service performs three major passes:
+- **Value Snapshots**: Aggregates canonical metrics from `policies` (issued, placed, in-force, premium), `policy_commissions` (gross/paid), `chargeback_cases` (reversals/recoveries), and `spend_allocations` (ad spend). Uses a CTE hierarchy (`scoped_users`) joined to these tables.
+- **Cohort Snapshots**: Aggregates the same base truth, but slices by `DATE_TRUNC('month', p.effective_date)` to track longitudinal retention behavior.
+- **Concentration Snapshots**: Processes the generated `book_value_snapshots` to calculate `top_1_carrier_share`, `top_5_agency_share`, etc., explicitly limited to the `GLOBAL` and `ORG` scopes.
+
+**No immediate changes are required here** as the logic was already confirmed to comply with the locked `041` migration constraints in our prior verification run.
+
+### 2. API Generation Endpoint
+- Ensure `app/api/admin/book/snapshots/generate/route.ts` is deployed and restricted strictly to `ADMIN` and `OPS`. 
+- This endpoint simply calls `BookValueIntelligenceService.generateBookSnapshots()`.
+
+### 3. Cron Registration
+- Verify the snapshot generation logic is hooked into the nightly omnibus cron job (or establish a pattern to trigger it daily) so the dashboards always reflect `America/New_York` business-time truth.
+
+## User Review Required
+
+Because the service was proactively built during the schema testing, the primary question is: **Do you want to review the SQL logic inside `BookValueIntelligenceService.ts` before I formally mark this population logic phase as complete, or should I proceed with final cron wiring and UI integration?**
+
+## Verification Plan
+
+### Automated Tests
+- Re-run `scratch_verify_phase34.ts` to ensure the mathematical sums (carrier mix vs global net) and idempotency checks pass cleanly.
+- Verify `America/New_York` timezone rules are respected during generation.

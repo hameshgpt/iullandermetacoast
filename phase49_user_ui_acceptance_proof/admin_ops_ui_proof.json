@@ -1,0 +1,26 @@
+{
+  "events": [
+    {
+      "action": "DASHBOARD_RENDERED",
+      "dashboard_url": "https://www.metacoastfinancial.com/dashboard",
+      "sidebar_visible": true,
+      "spinner_gone": true,
+      "visible_heading_or_selector": "Production Overview",
+      "role": "ADMIN",
+      "screenshot_file": "admin_dashboard.png"
+    },
+    {
+      "action": "DASHBOARD_RENDERED",
+      "dashboard_url": "https://www.metacoastfinancial.com/dashboard",
+      "sidebar_visible": true,
+      "spinner_gone": true,
+      "visible_heading_or_selector": "Production Overview",
+      "role": "OPS",
+      "screenshot_file": "ops_dashboard.png"
+    },
+    {
+      "action": "OPS_MUTATION_UI_HIDDEN_OR_BLOCKED",
+      "verified": true
+    }
+  ]
+}

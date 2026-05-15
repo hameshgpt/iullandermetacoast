@@ -1,0 +1,13 @@
+=== Phase 46 Math Reconciliation ===
+Run ID: run_1778457141578
+
+Policy 1 (Premium 805.20, Agent 35%, Manager 70%, Agency 145%, Adv 9mo):
+- Gross: 1167.54 (Expected 1167.54)
+- Payout: 211.37 (Expected 211.37)
+- Override: 211.37 (Expected 211.37)
+- Spread: 744.80 (Expected 744.80)
+
+Policy 2 (Premium 1000.00, Agent 40% (New Rule), Manager 70%, Agency 145%, Adv 9mo):
+- Payout: 300.00 (Expected 300.00)
+- Override: 225.00 (Expected 225.00)
+

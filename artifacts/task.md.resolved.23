@@ -1,0 +1,8 @@
+# Phase 37 Execution Checklist
+
+- `[ ]` 1. **Schema Migration**: Create `migrations/042_phase37_production_observability.sql` with the `book_snapshot_runs` table containing `triggered_by_user_id`, `run_source`, `error_code`, `metadata`, explicit CHECK constraints, and optimized indexes. Run the migration.
+- `[ ]` 2. **Service Audit Wrapper**: Implement `generateBookSnapshotsWithAudit` in `BookValueIntelligenceService` to ensure independent audit row commits (RUNNING -> SUCCESS | SKIPPED | FAILED) irrespective of snapshot generation rollbacks.
+- `[ ]` 3. **Cron & Manual Route Refactor**: Update `/api/cron/snapshots/route.ts` and `/api/admin/book/snapshots/generate/route.ts` to call the new `generateBookSnapshotsWithAudit` method instead of the raw generation engine, and pass the correct trigger identities.
+- `[ ]` 4. **Freshness Indicator Refactor**: Upgrade `BookFreshnessIndicator.tsx` to handle visual semantic states: `Healthy`, `Generating`, `Warning`, `Error` based on data presence and the new audit log state.
+- `[ ]` 5. **Admin Diagnostics Console**: Create `app/(dashboard)/admin/book/diagnostics/page.tsx` displaying full observability details, audit history, cron state, and manual controls. Lock to Admin/Ops.
+- `[ ]` 6. **Production Verification Script**: Write and execute `scratch_verify_book_dashboard_health.ts` proving that audit rows survive intentional rollback, RBAC routes enforce scopes, duplicate rows don't exist, and the four semantic freshness states correctly resolve.

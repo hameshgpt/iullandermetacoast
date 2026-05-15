@@ -1,0 +1,656 @@
+[
+  {
+    "timestamp": "2026-05-12T01:36:17.556Z",
+    "method": "POST",
+    "endpoint": "/api/auth/login",
+    "status": 200,
+    "duration_ms": 386,
+    "request_headers": {
+      "Cookie": ""
+    },
+    "response_headers": {
+      "Set-Cookie": "[REDACTED]"
+    },
+    "request_body": {
+      "email": "phase48_admin_run_1778549775725@metacoastfinancial.com",
+      "password": "[REDACTED]"
+    },
+    "response_body": {
+      "ok": true,
+      "data": {
+        "id": "fee3e812-de09-457a-a08e-3214169a2dbd",
+        "role": "ADMIN"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:17.935Z",
+    "method": "POST",
+    "endpoint": "/api/auth/login",
+    "status": 200,
+    "duration_ms": 379,
+    "request_headers": {
+      "Cookie": ""
+    },
+    "response_headers": {
+      "Set-Cookie": "[REDACTED]"
+    },
+    "request_body": {
+      "email": "phase48_ops_run_1778549775725@metacoastfinancial.com",
+      "password": "[REDACTED]"
+    },
+    "response_body": {
+      "ok": true,
+      "data": {
+        "id": "be19971f-0339-4452-9467-371a56a2e40d",
+        "role": "OPS"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:18.098Z",
+    "method": "POST",
+    "endpoint": "/api/auth/login",
+    "status": 200,
+    "duration_ms": 163,
+    "request_headers": {
+      "Cookie": ""
+    },
+    "response_headers": {
+      "Set-Cookie": "[REDACTED]"
+    },
+    "request_body": {
+      "email": "phase48_agency_run_1778549775725@metacoastfinancial.com",
+      "password": "[REDACTED]"
+    },
+    "response_body": {
+      "ok": true,
+      "data": {
+        "id": "b6add5c9-43a2-4c2d-99c6-bfd2df765d1d",
+        "role": "AGENT"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:18.272Z",
+    "method": "POST",
+    "endpoint": "/api/auth/login",
+    "status": 200,
+    "duration_ms": 174,
+    "request_headers": {
+      "Cookie": ""
+    },
+    "response_headers": {
+      "Set-Cookie": "[REDACTED]"
+    },
+    "request_body": {
+      "email": "phase48_manager_run_1778549775725@metacoastfinancial.com",
+      "password": "[REDACTED]"
+    },
+    "response_body": {
+      "ok": true,
+      "data": {
+        "id": "5f5f0721-b4e8-4e88-8580-bf8cbd5c8b24",
+        "role": "AGENT"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:18.448Z",
+    "method": "POST",
+    "endpoint": "/api/auth/login",
+    "status": 200,
+    "duration_ms": 176,
+    "request_headers": {
+      "Cookie": ""
+    },
+    "response_headers": {
+      "Set-Cookie": "[REDACTED]"
+    },
+    "request_body": {
+      "email": "phase48_producer_run_1778549775725@metacoastfinancial.com",
+      "password": "[REDACTED]"
+    },
+    "response_body": {
+      "ok": true,
+      "data": {
+        "id": "0ff1ddda-5f70-4d37-a395-097f7fa0f96f",
+        "role": "AGENT"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:18.539Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/statements",
+    "status": 200,
+    "duration_ms": 91,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "response_body": {
+      "ok": true,
+      "statements": []
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:18.745Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/users/5f5f0721-b4e8-4e88-8580-bf8cbd5c8b24/comp",
+    "status": 200,
+    "duration_ms": 159,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "request_body": {
+      "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+      "product_type": "FINAL_EXPENSE",
+      "payout_role": "AGENT",
+      "contract_assignment_type": "INTERNAL_PAYOUT",
+      "payout_percent": 90,
+      "effective_start_date": "2026-01-01",
+      "phase45_run_id": "run_1778549775725"
+    },
+    "response_body": {
+      "ok": true,
+      "rule": {
+        "id": "e7eae0a4-c18d-4461-a7c2-859b6d1b6cf7",
+        "organization_id": "484a3295-a09a-4af0-accf-d76d117bf1ae",
+        "user_id": "5f5f0721-b4e8-4e88-8580-bf8cbd5c8b24",
+        "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+        "product_type": "FINAL_EXPENSE",
+        "payout_percent": "90.0000",
+        "advance_months": null,
+        "payout_role": "AGENT",
+        "contract_assignment_type": "INTERNAL_PAYOUT",
+        "effective_start_date": "2026-01-01T00:00:00.000Z",
+        "effective_end_date": null,
+        "created_by_user_id": "b6add5c9-43a2-4c2d-99c6-bfd2df765d1d",
+        "created_at": "2026-05-12T01:36:18.675Z",
+        "updated_at": "2026-05-12T01:36:18.675Z"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:18.977Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/users/0ff1ddda-5f70-4d37-a395-097f7fa0f96f/comp",
+    "status": 200,
+    "duration_ms": 232,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "request_body": {
+      "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+      "product_type": "FINAL_EXPENSE",
+      "payout_role": "AGENT",
+      "contract_assignment_type": "INTERNAL_PAYOUT",
+      "payout_percent": 70,
+      "effective_start_date": "2026-01-01",
+      "phase45_run_id": "run_1778549775725"
+    },
+    "response_body": {
+      "ok": true,
+      "rule": {
+        "id": "a4fda996-af2a-4039-a0ff-92077ef605a2",
+        "organization_id": "484a3295-a09a-4af0-accf-d76d117bf1ae",
+        "user_id": "0ff1ddda-5f70-4d37-a395-097f7fa0f96f",
+        "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+        "product_type": "FINAL_EXPENSE",
+        "payout_percent": "70.0000",
+        "advance_months": null,
+        "payout_role": "AGENT",
+        "contract_assignment_type": "INTERNAL_PAYOUT",
+        "effective_start_date": "2026-01-01T00:00:00.000Z",
+        "effective_end_date": null,
+        "created_by_user_id": "b6add5c9-43a2-4c2d-99c6-bfd2df765d1d",
+        "created_at": "2026-05-12T01:36:18.843Z",
+        "updated_at": "2026-05-12T01:36:18.843Z"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:19.086Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/users/0ff1ddda-5f70-4d37-a395-097f7fa0f96f/comp",
+    "status": 422,
+    "duration_ms": 109,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "request_body": {
+      "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+      "product_type": "FINAL_EXPENSE",
+      "payout_role": "AGENT",
+      "contract_assignment_type": "INTERNAL_PAYOUT",
+      "payout_percent": 130,
+      "effective_start_date": "2026-01-02",
+      "phase45_run_id": "run_1778549775725"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Payout exceeds effective agency cap of 125%",
+        "code": "UNPROCESSABLE_ENTITY"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:19.441Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/users/0ff1ddda-5f70-4d37-a395-097f7fa0f96f/comp",
+    "status": 200,
+    "duration_ms": 217,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "request_body": {
+      "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+      "product_type": "FINAL_EXPENSE",
+      "payout_role": "AGENT",
+      "contract_assignment_type": "INTERNAL_PAYOUT",
+      "payout_percent": 65,
+      "effective_start_date": "2026-02-01",
+      "phase45_run_id": "run_1778549775725"
+    },
+    "response_body": {
+      "ok": true,
+      "rule": {
+        "id": "fbd2a673-2704-4503-9e42-d0315d1d7842",
+        "organization_id": "484a3295-a09a-4af0-accf-d76d117bf1ae",
+        "user_id": "0ff1ddda-5f70-4d37-a395-097f7fa0f96f",
+        "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+        "product_type": "FINAL_EXPENSE",
+        "payout_percent": "65.0000",
+        "advance_months": null,
+        "payout_role": "AGENT",
+        "contract_assignment_type": "INTERNAL_PAYOUT",
+        "effective_start_date": "2026-02-01T00:00:00.000Z",
+        "effective_end_date": null,
+        "created_by_user_id": "5f5f0721-b4e8-4e88-8580-bf8cbd5c8b24",
+        "created_at": "2026-05-12T01:36:19.369Z",
+        "updated_at": "2026-05-12T01:36:19.369Z"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:19.626Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/users/0ff1ddda-5f70-4d37-a395-097f7fa0f96f/comp",
+    "status": 422,
+    "duration_ms": 185,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "request_body": {
+      "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+      "product_type": "FINAL_EXPENSE",
+      "payout_role": "AGENT",
+      "contract_assignment_type": "INTERNAL_PAYOUT",
+      "payout_percent": 95,
+      "effective_start_date": "2026-02-02",
+      "phase45_run_id": "run_1778549775725"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Payout exceeds manager's own effective cap of 90%",
+        "code": "UNPROCESSABLE_ENTITY"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:19.842Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/users/0ff1ddda-5f70-4d37-a395-097f7fa0f96f/comp",
+    "status": 422,
+    "duration_ms": 216,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "request_body": {
+      "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+      "product_type": "FINAL_EXPENSE",
+      "payout_role": "AGENT",
+      "contract_assignment_type": "INTERNAL_PAYOUT",
+      "payout_percent": 130,
+      "effective_start_date": "2026-02-03",
+      "phase45_run_id": "run_1778549775725"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Payout exceeds effective agency cap of 125%",
+        "code": "UNPROCESSABLE_ENTITY"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:19.963Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/users/0ff1ddda-5f70-4d37-a395-097f7fa0f96f/comp",
+    "status": 403,
+    "duration_ms": 121,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "request_body": {
+      "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+      "product_type": "FINAL_EXPENSE",
+      "payout_role": "AGENT",
+      "contract_assignment_type": "INTERNAL_PAYOUT",
+      "payout_percent": 35,
+      "effective_start_date": "2026-03-01",
+      "phase45_run_id": "run_1778549775725"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "OPS cannot mutate compensation rules",
+        "code": "FORBIDDEN"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:20.054Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/users/0ff1ddda-5f70-4d37-a395-097f7fa0f96f/comp",
+    "status": 403,
+    "duration_ms": 91,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "request_body": {
+      "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+      "product_type": "FINAL_EXPENSE",
+      "payout_role": "AGENT",
+      "contract_assignment_type": "INTERNAL_PAYOUT",
+      "payout_percent": 35,
+      "effective_start_date": "2026-03-01",
+      "phase45_run_id": "run_1778549775725"
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Agents cannot mutate compensation rules",
+        "code": "FORBIDDEN"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:20.419Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/statements/generate",
+    "status": 200,
+    "duration_ms": 223,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "request_body": {
+      "policy_commission_id": "5121a60b-dba8-4a33-9a12-abaf856cefd6",
+      "statement_period": "2026-05",
+      "period_start": "2026-05-01",
+      "period_end": "2026-05-31",
+      "phase46_run_id": "run_1778549775725"
+    },
+    "response_body": {
+      "ok": true,
+      "generatedCount": 1
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:20.685Z",
+    "method": "POST",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/statements/generate",
+    "status": 200,
+    "duration_ms": 221,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "request_body": {
+      "policy_commission_id": "5121a60b-dba8-4a33-9a12-abaf856cefd6",
+      "statement_period": "2026-05",
+      "period_start": "2026-05-01",
+      "period_end": "2026-05-31",
+      "phase46_run_id": "run_1778549775725"
+    },
+    "response_body": {
+      "ok": true,
+      "generatedCount": 1
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:21.997Z",
+    "method": "POST",
+    "endpoint": "/api/admin/book/snapshots/generate",
+    "status": 200,
+    "duration_ms": 1266,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "request_body": {},
+    "response_body": {
+      "success": true
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:22.131Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/statements",
+    "status": 200,
+    "duration_ms": 88,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "response_body": {
+      "ok": true,
+      "statements": [
+        {
+          "statement_period": "2026-05",
+          "period_start": "2026-05-01T00:00:00.000Z",
+          "period_end": "2026-05-31T00:00:00.000Z",
+          "gross_commission": "1006.50",
+          "agent_payout": "392.54",
+          "manager_override": "150.98",
+          "agency_spread": "462.98",
+          "chargeback_debit": null,
+          "recovery_credit": null,
+          "gross_premium": "805.20"
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:22.212Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/statements",
+    "status": 200,
+    "duration_ms": 81,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "response_body": {
+      "ok": true,
+      "statements": [
+        {
+          "statement_period": "2026-05",
+          "period_start": "2026-05-01T00:00:00.000Z",
+          "period_end": "2026-05-31T00:00:00.000Z",
+          "gross_commission": "1006.50",
+          "agent_payout": "392.54",
+          "manager_override": "150.98",
+          "agency_spread": "462.98",
+          "chargeback_debit": null,
+          "recovery_credit": null,
+          "gross_premium": "805.20"
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:22.302Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/statements",
+    "status": 200,
+    "duration_ms": 91,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "response_body": {
+      "ok": true,
+      "statements": [
+        {
+          "statement_period": "2026-05",
+          "period_start": "2026-05-01T00:00:00.000Z",
+          "period_end": "2026-05-31T00:00:00.000Z",
+          "gross_commission": "1006.50",
+          "agent_payout": "392.54",
+          "manager_override": "150.98",
+          "agency_spread": "462.98",
+          "chargeback_debit": null,
+          "recovery_credit": null,
+          "gross_premium": "805.20"
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:22.387Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/statements",
+    "status": 403,
+    "duration_ms": 84,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Insufficient permissions",
+        "code": "FORBIDDEN"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:22.500Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/users/0ff1ddda-5f70-4d37-a395-097f7fa0f96f/statements",
+    "status": 200,
+    "duration_ms": 113,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "response_body": {
+      "ok": true,
+      "statements": [
+        {
+          "statement_period": "2026-05",
+          "period_start": "2026-05-01T00:00:00.000Z",
+          "period_end": "2026-05-31T00:00:00.000Z",
+          "agent_payout": "392.54",
+          "manager_override": null,
+          "chargeback_debit": null,
+          "recovery_credit": null
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:22.583Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/users/0ff1ddda-5f70-4d37-a395-097f7fa0f96f/statements",
+    "status": 200,
+    "duration_ms": 83,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "response_body": {
+      "ok": true,
+      "statements": [
+        {
+          "statement_period": "2026-05",
+          "period_start": "2026-05-01T00:00:00.000Z",
+          "period_end": "2026-05-31T00:00:00.000Z",
+          "agent_payout": "392.54",
+          "manager_override": null,
+          "chargeback_debit": null,
+          "recovery_credit": null
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-05-12T01:36:22.683Z",
+    "method": "GET",
+    "endpoint": "/api/admin/agencies/484a3295-a09a-4af0-accf-d76d117bf1ae/users/5f5f0721-b4e8-4e88-8580-bf8cbd5c8b24/statements",
+    "status": 403,
+    "duration_ms": 100,
+    "request_headers": {
+      "Cookie": "[REDACTED]"
+    },
+    "response_headers": {
+      "Set-Cookie": null
+    },
+    "response_body": {
+      "ok": false,
+      "error": {
+        "message": "Insufficient permissions",
+        "code": "FORBIDDEN"
+      }
+    }
+  }
+]

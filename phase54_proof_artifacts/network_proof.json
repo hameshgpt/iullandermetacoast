@@ -1,0 +1,6 @@
+{
+  "target_domain": "https://www.metacoastfinancial.com",
+  "unexpected_500s": 0,
+  "no_unexpected_500s": true,
+  "total_requests": 289
+}

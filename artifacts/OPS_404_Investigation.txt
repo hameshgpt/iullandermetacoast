@@ -1,0 +1,19 @@
+# OPS 404 Investigation
+
+**Role:** OPS
+**Route/Page:** `/admin/agencies/[organizationId]`
+**Exact Failed URL:** 
+- Local validation rerun: `http://localhost:3000/admin/agencies/[organizationId]`
+- Production run: `https://www.metacoastfinancial.com/admin/agencies/[organizationId]`
+**Status:** 404 Not Found
+**Resource Type:** Application Route
+
+## Classification
+**Broken validation-script route, not a production app authorization failure.**
+The automated test script (`scripts/generate_phase42_authority.ts`) was explicitly navigating the browser to `${BASE_URL}/admin/agencies/${tempIds.org}` for the OPS role to verify that contract edit controls were hidden. However, the Next.js `app` router structure defines the agency detail page specifically at `app/(dashboard)/admin/agencies/[organizationId]/contracts/page.tsx`. 
+
+Because there is no default `page.tsx` at the `[organizationId]` root level, the server correctly responded with a `404` for the page request itself, and subsequently threw console errors when attempting to load the fallback error boundary scripts. 
+
+## Fix Applied
+This is patched in `scripts/generate_phase43_audit_hardening.ts` by updating the OPS navigation instruction to the correct existing app route:
+`await page.goto('${BASE_URL}/admin/agencies/${tempIds.org}/contracts');`

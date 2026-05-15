@@ -1,0 +1,22 @@
+{
+  "events": [
+    {
+      "action": "DASHBOARD_RENDERED",
+      "dashboard_url": "https://www.metacoastfinancial.com/dashboard",
+      "sidebar_visible": true,
+      "spinner_gone": true,
+      "visible_heading_or_selector": "Production Overview",
+      "role": "AGENT",
+      "screenshot_file": "agent_dashboard.png"
+    },
+    {
+      "action": "DASHBOARD_RENDERED",
+      "dashboard_url": "https://www.metacoastfinancial.com/agent/statements",
+      "sidebar_visible": true,
+      "spinner_gone": true,
+      "visible_heading_or_selector": "My Statements",
+      "role": "AGENT_STATEMENT",
+      "screenshot_file": "agent_statement_page.png"
+    }
+  ]
+}

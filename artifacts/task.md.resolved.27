@@ -1,0 +1,28 @@
+# Phase 38: Executive Alert Engine Execution
+
+- [x] 1. **Dedupe Key & Idempotency**
+  - [x] Remove `alert_date` from `dedupe_key` string build.
+  - [x] Update `ON CONFLICT` to preserve `DISMISSED`.
+  - [x] Reopen `RESOLVED` to `OPEN`.
+  - [x] Maintain `ACKNOWLEDGED`.
+  - [x] Update `metadata` to track `occurrence_count`, `first_detected_snapshot_date`, and `last_seen_snapshot_date`.
+
+- [x] 2. **Auto-Resolution Sweep**
+  - [x] Accumulate fired `dedupe_key`s into memory or temp table during generation loop.
+  - [x] Run cleanup query to transition `OPEN` or `ACKNOWLEDGED` alerts to `RESOLVED` if their `dedupe_key` is absent from the fired set (ignoring system-health ones or scoped correctly).
+
+- [x] 3. **System Health Alerts**
+  - [x] Implement `system_snapshot_stale` using latest `SUCCESS` run `completed_at`.
+  - [x] Implement `system_missing_table_rows` from latest `SUCCESS` run.
+  - [x] Implement `system_last_run_failed`.
+  - [x] Implement `system_running_stuck`.
+  - [x] Emit explicitly as `GLOBAL`.
+
+- [x] 4. **RBAC & State Transitions**
+  - [x] Update `getOpenAlertsForUser` to use recursive CTE for Manager's downline agents based on `organization_memberships`.
+  - [x] Implement `acknowledgeAlert`.
+  - [x] Implement `dismissAlert`.
+  - [x] Implement `resolveAlert`.
+
+- [x] 5. **Verification Script**
+  - [x] Build `scratch_verify_phase38_alerts.ts` testing all idempotency, auto-resolution, and RBAC requirements.

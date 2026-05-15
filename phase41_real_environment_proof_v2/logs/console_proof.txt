@@ -1,0 +1,11 @@
+[MANAGER] Console Error: TypeError: Cannot read properties of undefined (reading 'toFixed')
+    at D (https://mcfcompanysite.vercel.app/_next/static/chunks/app/(dashboard)/dashboard/page-ee5522558f1d91a5.js?dpl=dpl_CMF9v6MwbMye75iLQc9DKhYqtmj6:1:20710)
+    at rE (https://mcfcompanysite.vercel.app/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_CMF9v6MwbMye75iLQc9DKhYqtmj6:1:40344)
+    at iZ (https://mcfcompanysite.vercel.app/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_CMF9v6MwbMye75iLQc9DKhYqtmj6:1:117029)
+    at ia (https://mcfcompanysite.vercel.app/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_CMF9v6MwbMye75iLQc9DKhYqtmj6:1:95165)
+    at https://mcfcompanysite.vercel.app/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_CMF9v6MwbMye75iLQc9DKhYqtmj6:1:94987
+    at il (https://mcfcompanysite.vercel.app/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_CMF9v6MwbMye75iLQc9DKhYqtmj6:1:94994)
+    at oJ (https://mcfcompanysite.vercel.app/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_CMF9v6MwbMye75iLQc9DKhYqtmj6:1:92350)
+    at nb (https://mcfcompanysite.vercel.app/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_CMF9v6MwbMye75iLQc9DKhYqtmj6:1:26836)
+    at nw (https://mcfcompanysite.vercel.app/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_CMF9v6MwbMye75iLQc9DKhYqtmj6:1:27574)
+    at https://mcfcompanysite.vercel.app/_next/static/chunks/fd9d1056-910789d129e10e0c.js?dpl=dpl_CMF9v6MwbMye75iLQc9DKhYqtmj6:1:28608

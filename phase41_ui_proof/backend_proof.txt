@@ -1,0 +1,3 @@
+Latest Run Status: SUCCESS
+Snapshot Rows: 2667
+Active Alerts: CRITICAL: 2093, WARNING: 758

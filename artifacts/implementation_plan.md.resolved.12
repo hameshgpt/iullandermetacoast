@@ -1,0 +1,57 @@
+# Phase 37: Book Intelligence Production Launch Hardening
+
+This phase hardens the Phase 36 release by introducing deep production observability, comprehensive dashboard health indicators, and robust runtime route RBAC validation to ensure zero organizational boundary bleed in production.
+
+## 1. Production Observability Migration
+We will create a permanent audit log to ensure generation state is fully observable even beyond Vercel log retention.
+
+### `migrations/042_phase37_production_observability.sql`
+- Create `book_snapshot_runs` table.
+- Columns:
+  - `id` (UUID)
+  - `snapshot_date` (DATE)
+  - `started_at` (TIMESTAMPTZ)
+  - `completed_at` (TIMESTAMPTZ, Nullable)
+  - `duration_ms` (INTEGER, Nullable)
+  - `triggered_by` (TEXT: 'CRON' | 'MANUAL')
+  - `status` (TEXT: 'RUNNING' | 'SUCCESS' | 'FAILED' | 'SKIPPED')
+  - `value_rows` (INTEGER, DEFAULT 0)
+  - `cohort_rows` (INTEGER, DEFAULT 0)
+  - `concentration_rows` (INTEGER, DEFAULT 0)
+  - `error_message` (TEXT, Nullable)
+
+### `lib/services/book-value-intelligence.service.ts`
+- Wrap `generateBookSnapshots` in execution timing tracking.
+- First insert a `RUNNING` row in `book_snapshot_runs`.
+- Update the row dynamically via `finally {}` blocks on success or failure.
+
+## 2. Full Dashboard Health Indicator
+We will refactor `BookFreshnessIndicator` to display four distinct semantic states based on `book_snapshot_runs` and the data presence:
+
+### `components/book/BookFreshnessIndicator.tsx`
+- **Healthy**: Generation complete, rows > 0, age < 48 hours.
+- **Generating**: A run is currently listed as `status = 'RUNNING'` in the audit table.
+- **Warning**: Data exists but age > 48 hours.
+- **Error**: Latest snapshot has missing rows in one of the 3 tables, or the last run `FAILED`.
+
+## 3. Admin Diagnostics Page
+We will build a specialized Admin-only view to debug the internal engine operations.
+
+### `app/(dashboard)/admin/book/diagnostics/page.tsx`
+- Lock route to Admin/Ops using `requireAdmin()`.
+- Display latest snapshot date, last successful run, last failed run, table row counts, freshness state, and cron schedule.
+- Expose the manual generation triggering control natively here.
+- Extract `book_snapshot_runs` history.
+
+## 4. RBAC Smoke Tests and Data Guard
+We will produce executable proof artifacts that lock the route behaviors.
+
+### `scratch_verify_book_dashboard_health.ts`
+- Validate `book_snapshot_runs` integration.
+- Ensure all three tables have rows without duplicates for the global `ny_date` snapshot.
+- Run tests on null carrier handling.
+- Send mock `GET` requests to mock controllers passing different roles (`ADMIN`, `AGENCY`, `MANAGER`, `PRODUCER`) to prove they map absolutely to the assigned scopes (`GLOBAL`, `ORG_DOWNLINE`, `MANAGER_DOWNLINE`, `SELF_ONLY`) without bleeding.
+
+## User Review Required
+1. Does the schema for `book_snapshot_runs` fully encompass your operational requirements?
+2. Should the `BookFreshnessIndicator` be placed exclusively on the diagnostic page or across all `AdminBookPage` and `AgencyBookPage` dashboards as a permanent banner? (Assuming on all for now).

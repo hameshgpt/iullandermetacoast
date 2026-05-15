@@ -1,0 +1,68 @@
+# Phase 32: Producer Scorecards, Manager Accountability, and Performance Standards
+
+## Goal Description
+
+Build the deterministic performance-management layer on top of the existing truth systems (commission, persistency, attribution, chargebacks). This phase turns the operational truth into performance accountability through deterministic scorecards and configurable standards for producers, managers, and agencies. 
+
+## Proposed Changes
+
+### 1. Database Schema
+#### [NEW] `migrations/038_phase32_scorecards.sql`
+Creates the schema for configurable standards:
+- `performance_standard_sets`: Groups of rules (scope: GLOBAL, ORG, MANAGER, AGENT)
+- `performance_standard_rules`: Explicit thresholds (e.g. `persistency_30 >= 0.70`, `cpa_issued <= 500`) with severity (`INFO`, `WARN`, `FAIL`).
+
+### 2. Service Layer
+#### [NEW] `lib/services/performance-scorecard.service.ts`
+Creates a deterministic scorecard engine pulling exclusively from existing canonical sources.
+- **Metric Extraction CTEs**: Will heavily reuse the pattern from `HierarchyRollupService` to ensure 0% double counting and full truth alignment.
+- **New Metrics Grouping**:
+  - `case_metrics`: `open_case_count` (apps needing action), `unresolved_requirements_count`
+  - `policy_metrics`: `issued_policies`, `placed_policies` (retention_status in FORCE/LAPSED/CANCELLED), `active_in_force`, persistency (30/60/90), early lapses
+  - `commission_metrics`: `gross_commission`, `paid_commission`, `pending_commission_amount`
+  - `chargeback_metrics`: `chargeback_case_count`, `total_reversal_amount`, `total_recovered_amount`, `outstanding_chargeback_amount`, `chargeback_rate`
+  - `attribution_metrics`: `allocated_ad_spend`, `cpa_issued`, `cpa_placed`
+  - `payout_metrics`: `unpaid_payout_exposure`
+- **Evaluation Engine**: Maps raw metrics against matching standard sets.
+  - Status mapping: 
+    - At least one FAIL rule -> `FAILING`
+    - At least one WARN rule -> `AT_RISK`
+    - INFO rules only -> `WATCH`
+    - No triggers -> `ON_TRACK`
+
+### 3. API Layer
+Implement strict RBAC scoped routes (ADMIN/OPS vs ORG_OWNER/ADMIN/MANAGER).
+- **Admin**: `overview`, `producers`, `producers/[id]`, `managers`, `agencies`, `underperformance`, `standards`, `standards/[id]`
+- **Agency**: `overview`, `producers`, `producers/[id]`, `managers`, `underperformance`
+
+### 4. UI Layer
+- **Pages**:
+  - `app/(dashboard)/admin/performance/page.tsx` & `[id]/page.tsx`
+  - `app/(dashboard)/agency/performance/page.tsx` & `[id]/page.tsx`
+- **Components**:
+  - `PerformanceOverviewCards.tsx`, `ProducerScorecardTable.tsx`, `ManagerScorecardTable.tsx`, `AgencyScorecardTable.tsx`
+  - `UnderperformanceQueueTable.tsx` (filtering for AT_RISK or FAILING)
+  - `PerformanceFilters.tsx`, `ProducerScorecardDetail.tsx`, `StandardsRuleTable.tsx`
+
+## Open Questions
+
+> [!IMPORTANT]
+> **Definition of `chargeback_rate`**: Should we define this on a volume basis (`chargeback_case_count / NULLIF(placed_policies, 0)`) or on a financial basis (`total_reversal_amount / NULLIF(gross_commission, 0)`)?
+
+> [!NOTE]
+> **Definition of `placed_policies`**: I will define `placed_policies` as any policy that has moved beyond just "issued" to having a known retention state (`IN_FORCE`, `LAPSED`, `CANCELLED`), whereas `active_in_force` is strictly `IN_FORCE`. Does this align with your definition of placed?
+
+> [!NOTE]
+> **Underperformance Queue Default State**: I will make the underperformance queue fetch everyone who evaluates to `FAILING` or `AT_RISK` across the active time window, returning their exact triggered rules. 
+
+## Verification Plan
+
+### Automated Tests
+- `npx tsc --noEmit` and `npm run build`
+
+### Manual Verification
+Create `scratch_verify_phase32.ts` to execute and print the results of:
+1. `ADMIN` retrieving global performance tables.
+2. `ORG_ADMIN` retrieving strictly scoped downline manager and producer scorecards.
+3. Seeding standards (`persistency_60 >= 0.65`, `cpa_issued <= 300`) and verifying the deterministic evaluation status outputs `FAILING`, `AT_RISK`, `WATCH`, or `ON_TRACK`.
+4. Pulling the underperformance queue to ensure it isolates producers with rule violations.

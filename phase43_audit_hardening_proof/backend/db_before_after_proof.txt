@@ -1,0 +1,69 @@
+=== Phase 43 DB Snapshot ===
+Run ID: run_1778421386347
+
+Organization:
+{
+  "id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+  "name": "Phase 43 Test Org run_1778421386347",
+  "legal_name": null,
+  "org_type": "DOWNLINE_AGENCY",
+  "parent_organization_id": null,
+  "owner_user_id": "4936fd87-36ce-4238-8acc-97eaedc466f6",
+  "is_active": true,
+  "created_at": "2026-05-10T13:56:26.833Z",
+  "updated_at": "2026-05-10T13:56:26.833Z"
+}
+
+Memberships:
+[
+  {
+    "user_id": "4936fd87-36ce-4238-8acc-97eaedc466f6",
+    "membership_role": "ORG_OWNER"
+  },
+  {
+    "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+    "membership_role": "ORG_MANAGER"
+  },
+  {
+    "user_id": "7be16f4d-8a61-46c4-a572-468f10ea4c3d",
+    "membership_role": "ORG_AGENT"
+  }
+]
+
+Contracts:
+[
+  {
+    "id": "4207191e-7c62-4009-98b6-c1e3f15666ef",
+    "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "carrier_id": "0ad966fe-d2b0-4a2c-abf6-ff83c7f04aa7",
+    "product_type": "LIFE",
+    "top_contract_percent": "110.0000",
+    "allowed_agency_retention_percent": "10.0000",
+    "effective_start_date": "2025-01-01T08:00:00.000Z",
+    "effective_end_date": null,
+    "is_active": true,
+    "created_at": "2026-05-10T13:56:28.446Z",
+    "updated_at": "2026-05-10T13:56:28.446Z"
+  }
+]
+
+Comp Rules:
+[
+  {
+    "id": "d42943f6-37b0-4e81-aa5a-08d95d732cf5",
+    "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+    "carrier_id": "0ad966fe-d2b0-4a2c-abf6-ff83c7f04aa7",
+    "product_type": "LIFE",
+    "payout_percent": "100.0000",
+    "advance_months": null,
+    "payout_role": "AGENT",
+    "contract_assignment_type": "INTERNAL_PAYOUT",
+    "effective_start_date": "2025-01-01T08:00:00.000Z",
+    "effective_end_date": null,
+    "created_by_user_id": "5e9794a6-d0cc-429b-a34c-0ebed6c900bf",
+    "created_at": "2026-05-10T13:56:29.294Z",
+    "updated_at": "2026-05-10T13:56:29.294Z"
+  }
+]
+

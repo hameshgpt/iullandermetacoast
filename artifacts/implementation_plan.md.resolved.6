@@ -1,0 +1,99 @@
+# Phase 34: Book Composition, Carrier Mix, and Lifetime Value Visibility
+
+Phase 34 builds the deterministic book-quality and value layer on top of the established truth systems. It introduces realized lifetime value, carrier mix concentration, and cohort survivorship metrics scoped by hierarchical boundaries.
+
+## User Review Required
+
+- **Schema Check**: The design for `book_value_snapshots` and `book_cohort_snapshots` includes a `carrier_id` column. When a snapshot row represents the overall book performance across *all* carriers for a given agent/manager/org/global scope, `carrier_id` will be `NULL`. When it represents a specific carrier slice, `carrier_id` will be populated. Does this align with the intent?
+- **Concentration Risk**: The concentration snapshot calculates top percentages. It relies on `net_after_chargebacks_and_spend` or `active_in_force` as the base denominator. The plan uses `net_after_chargebacks_and_spend` to calculate concentration risk by default, as it represents true financial value. Is this correct?
+
+## Proposed Changes
+
+### Database Migration
+
+#### [NEW] `migrations/041_phase34_book_intelligence.sql`
+- Create `book_value_snapshots` table with specific fields and deterministic partial unique constraints (`snapshot_date, scope_type, organization_id, target_user_id, carrier_id`).
+- Create `book_cohort_snapshots` table with similar constraints + `cohort_month`.
+- Create `book_concentration_snapshots` for top 1/3/5/10 concentration metrics.
+
+---
+
+### Service Layer
+
+#### [NEW] `lib/services/book-value-intelligence.service.ts`
+- **`generateBookSnapshots(snapshotDate)`**: 
+  - Extracts canonical data from `policies`, `policy_commissions`, `chargeback_entries`, and `paid_media_allocations`.
+  - Generates aggregations grouped by `(scope_type, target_id, carrier_id)`.
+  - Calculates `persistency_30/60/90`, `chargeback_rates`, and `net_after_chargebacks_and_spend` exactly.
+  - Generates `book_cohort_snapshots` grouped by `TO_CHAR(effective_date, 'YYYY-MM')`.
+  - Calculates and inserts `book_concentration_snapshots`.
+- **Read Methods**: 
+  - `getBookOverview(user, filters)`
+  - `getCarrierBookQuality(user, filters)`
+  - `getAgencyBookQuality(user, filters)`
+  - `getManagerBookQuality(user, filters)`
+  - `getProducerBookQuality(user, filters)`
+  - `getBookConcentrationRisk(user, filters)`
+  - `getCohortSurvivorship(user, filters)`
+  - `getBookComposition(user, filters)`
+
+---
+
+### API Layer
+
+#### [NEW] Admin Routes
+- `app/api/admin/book/overview/route.ts`
+- `app/api/admin/book/carriers/route.ts`
+- `app/api/admin/book/agencies/route.ts`
+- `app/api/admin/book/managers/route.ts`
+- `app/api/admin/book/producers/route.ts`
+- `app/api/admin/book/concentration/route.ts`
+- `app/api/admin/book/cohorts/route.ts`
+- `app/api/admin/book/composition/route.ts`
+- `app/api/admin/book/snapshots/generate/route.ts`
+
+#### [NEW] Agency Routes
+- `app/api/agency/book/overview/route.ts`
+- `app/api/agency/book/carriers/route.ts`
+- `app/api/agency/book/managers/route.ts`
+- `app/api/agency/book/producers/route.ts`
+- `app/api/agency/book/concentration/route.ts`
+- `app/api/agency/book/cohorts/route.ts`
+- `app/api/agency/book/composition/route.ts`
+
+---
+
+### UI Layer
+
+#### [NEW] Pages
+- `app/(dashboard)/admin/book/page.tsx`
+- `app/(dashboard)/agency/book/page.tsx`
+
+#### [NEW] Components
+- `components/book/BookOverviewCards.tsx`
+- `components/book/CarrierMixTable.tsx`
+- `components/book/AgencyBookQualityTable.tsx`
+- `components/book/ManagerBookQualityTable.tsx`
+- `components/book/ProducerBookQualityTable.tsx`
+- `components/book/ConcentrationRiskTable.tsx`
+- `components/book/CohortSurvivorshipTable.tsx`
+- `components/book/BookCompositionTable.tsx`
+- `components/book/BookFilters.tsx`
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- Run `npx tsc --noEmit` and `npm run build` to confirm type safety and production readiness.
+
+### Scripted Verification
+- **`scratch_verify_phase34.ts`**:
+  - Insert deterministic seed data (high-retention vs fragile carriers, chargeback-heavy vs durable producers, dominant agencies).
+  - Assert ADMIN / OPS global access.
+  - Assert ORG_OWNER / ORG_ADMIN scoped access.
+  - Assert out-of-scope agency denial.
+  - Verify exact carrier mix math and concentration risk math.
+  - Verify cohort survivorship and net book value match canonical logic.
+  - Execute idempotent generation twice and prove zero duplicates / constraint failures.
+  - Prove `America/New_York` timestamp evaluations.

@@ -1,0 +1,22 @@
+- `[/]` Phase 39 Execution
+    - `[ ]` Create `044_phase39_alert_tuning_audit.sql` migration for `book_alert_rule_audit`
+    - `[ ]` Update `lib/services/book-intelligence-alerts.service.ts`
+        - `[ ]` Refactor `getAlertsForUser` (was `getOpenAlertsForUser`) to support `statuses` array
+        - `[ ]` Add `organization_id = $2` to `MANAGER` downline `AGENT` reads
+        - `[ ]` Enforce strict status transitions (`OPEN` -> `ACKNOWLEDGED`, `OPEN/ACKNOWLEDGED` -> `DISMISSED/RESOLVED`)
+        - `[ ]` Add `getAlertRules()` and `updateAlertRule()` with audit trail and strict validation
+    - `[ ]` Create/Update API Routes
+        - `[ ]` `GET /api/book/alerts`
+        - `[ ]` `GET /api/book/alert-rules`
+        - `[ ]` `PATCH /api/book/alert-rules/[id]`
+        - `[ ]` Verify `POST /api/book/alerts/[id]/status`
+    - `[ ]` Build UI Components
+        - `[ ]` `components/book/BookAlertTuningPanel.tsx`
+        - `[ ]` `components/book/AlertDrilldownModal.tsx`
+        - `[ ]` Refactor `components/book/BookAlertsPanel.tsx` (Tabs: Active, History, Tuning)
+    - `[ ]` Integrate into Dashboards
+        - `[ ]` `admin/book/page.tsx`
+        - `[ ]` `agency/book/page.tsx`
+        - `[ ]` `admin/diagnostics/page.tsx`
+    - `[ ]` Verification Script
+        - `[ ]` Update `scratch_verify_phase38_alerts.ts` to `scratch_verify_phase39_ui.ts` to prove tuning, history, and transitions

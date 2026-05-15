@@ -1,0 +1,44 @@
+# Phase 33 Final Production-Readiness Hardening
+
+This plan outlines the final hardening steps to ensure Phase 33 reads strictly respect organizational boundaries and that existing legacy features remain untouched before launch.
+
+## Proposed Changes
+
+### Service Layer
+
+#### [MODIFY] `lib/services/executive-command-center.service.ts`
+- **Read Scoping**: Update `getExecutiveOverview` and `getTrendSeries` so that `MANAGER_DOWNLINE` and `SELF_ONLY` explicitly require both `target_user_id` AND `organization_id` in their queries, perfectly matching the Phase 33 index design and preventing any cross-org leakage.
+- **Deterministic Benchmark Generation**: Update `generateBenchmarks` to use a `primary_memberships` CTE with `DISTINCT ON (user_id)` when building `ORG` and `MANAGER_GROUP` percentiles. This prevents duplicate rows if a user happens to have multiple primary orgs, mirroring the deterministic patch applied in `040`.
+
+### Snapshot Trigger
+
+#### [NEW] `app/api/admin/executive/snapshots/generate/route.ts`
+- **Mechanism**: Create a secure endpoint that invokes `ExecutiveCommandCenterService.generateExecutiveSnapshots()`.
+- **Security**: Bound by `requireUser` with explicit `ADMIN` / `OPS` role checks.
+- **Scheduling**: This provides the surface for Vercel Cron to ping the endpoint nightly (e.g., `59 23 * * *` NY time), matching operational standards.
+
+## Verification Plan
+
+### Legacy Feature Preservation
+- **Live Leaderboards**: Confirmed that `leaderboards.service.ts` queries raw transaction repositories (`fetchWrittenMetrics`, `fetchPlacedMetrics`) rather than snapshots. Phase 33 does not break or replace live leaderboard arrays.
+- **Milestones**: Confirmed that `achievements.service.ts` simulates the live leaderboard service directly and is completely isolated from the executive snapshot engine. Agent achievements remain portal-scoped.
+
+### Final Verification Sequence
+I will execute the exact required proof sequence:
+1. `npm run typecheck` & `npm run build`
+2. Apply `039` (clean).
+3. Apply `040` (repair, confirming metric deletes, CTEs, and `public.` schema-qualified drops are intact).
+4. Run `scratch_verify_phase33.ts` (pass 1).
+5. Run `scratch_verify_phase33.ts` (pass 2 - verifying zero dupes, zero conflict errors).
+
+### Role-Based Smoke Tests
+I will execute role-based tests directly against the DB/service layer to prove:
+- **Master Admin**: Full global visibility.
+- **Agency Owner**: Scoped rigidly to their specific `organization_id`.
+- **Manager**: Scoped strictly to their downline agents within their `organization_id`.
+- **Agent**: Self-production visibility only.
+
+## User Review Required
+> [!IMPORTANT]
+> - `ORG_MANAGER` is treated as downline leadership (`MANAGER_DOWNLINE` scope), not full-office leadership (`ORG_DOWNLINE`), meaning they only see their direct downline agents, not peers. Please confirm this meets your intention for managers.
+> - Please approve this final hardening pass to begin the API creation, service edits, and final proof generation.

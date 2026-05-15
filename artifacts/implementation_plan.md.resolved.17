@@ -1,0 +1,81 @@
+# Phase 40: Executive Dashboard Polish & Decision Workflow
+
+This phase transforms the book intelligence dashboards from a static data display into a daily executive operating system, introducing watchlists, decision notes, custom views, and drilldowns.
+
+## User Review Required
+
+Please review the proposed database schema for Watchlists and Decision Notes, as well as the behavior for saved views. 
+
+> [!IMPORTANT]
+> The drilldown flow from alerts will utilize URL fragments and state to jump to the relevant UI table and apply necessary filters. Watchlists and Decision Notes will require a new database migration (`045_phase40_executive_workspace.sql`).
+
+## Open Questions
+1. **Decision Notes Target**: Should Decision Notes on `WATCHLIST` items be bound to the specific *user's* watchlist entry (so each admin has their own notes), or should they be bound directly to the *entity* (e.g., the Carrier or Manager) so all Admins share the same notes about a specific producer/carrier? The plan currently assumes binding to the *entity* so notes are shared amongst Ops/Admins.
+2. **Saved Views Scope**: Should "Saved Views" just be pre-defined filter presets exposed as a toggle row at the top of the dashboard, or should they be customizable/savable per user in the database? The plan assumes predefined hardcoded tabs for simplicity and stability unless dynamic saving is required.
+
+## Proposed Changes
+
+### Database Layer
+
+#### [NEW] `migrations/045_phase40_executive_workspace.sql`
+Create tables for tracking watchlists and decision notes.
+```sql
+CREATE TABLE public.book_watchlists (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES public.users(id),
+    entity_type TEXT NOT NULL CHECK (entity_type IN ('CARRIER', 'ORG', 'MANAGER', 'AGENT')),
+    entity_id UUID NOT NULL, 
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE(user_id, entity_type, entity_id)
+);
+
+CREATE TABLE public.book_decision_notes (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    author_id UUID NOT NULL REFERENCES public.users(id),
+    target_type TEXT NOT NULL CHECK (target_type IN ('ALERT', 'ENTITY')),
+    target_id UUID NOT NULL, -- Alert ID or Entity ID (Carrier/User)
+    note TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_book_decision_notes_target ON public.book_decision_notes(target_type, target_id);
+```
+
+### Services Layer
+
+#### [NEW] `lib/services/book-workspace.service.ts`
+Implement standard CRUD wrappers for Watchlists and Decision Notes, scoped by the user. 
+- `addToWatchlist`, `removeFromWatchlist`, `getWatchlist`
+- `addDecisionNote`, `getDecisionNotes`
+
+### UI Components
+
+#### [MODIFY] `components/book/BookOverviewCards.tsx`
+Expand the cards to compute and display dynamic metrics rather than just aggregate counts:
+- Total active / critical alerts
+- Worst persistency carrier / highest chargeback producer
+- Margin trend evaluation
+
+#### [MODIFY] `components/book/BookAlertsPanel.tsx` & `AlertDrilldownModal.tsx`
+- Add a "Investigate" button to the alert drilldown modal.
+- On click, it will route the user to `?carrier_id=X&target_user_id=Y#drilldown` and auto-filter the corresponding data tables.
+- Add an inline "Decision Notes" section directly inside the `AlertDrilldownModal` to allow Admin/Ops to quickly jot down CRM-contained notes.
+
+#### [NEW] `components/book/BookWatchlistPanel.tsx`
+A new panel at the top of the dashboard displaying pinned entities, querying their current active persistency/chargeback metrics to surface them immediately.
+
+#### [MODIFY] `app/(dashboard)/admin/book/page.tsx`
+Implement "Saved Views" as a quick-filter bar:
+- "Default", "Carrier Risk", "Chargeback Risk", "Persistency Risk", "Producer Quality".
+- Clicking these toggles URL parameters which instantly sort and filter the existing data tables.
+- Integrate the `BookWatchlistPanel`.
+
+### Verification Plan
+
+#### Automated Tests
+- Create `scratch_verify_phase40_smoke.ts`.
+- Execute a full end-to-end smoke test of the pipeline: Snapshot generation -> Alert evaluation -> Tuning validation -> RBAC boundary verification -> Watchlist insertion -> Decision note creation.
+
+#### Manual Verification
+- Deploy to Vercel.
+- Verify the ability to add notes to alerts.
+- Verify drilldown behavior by clicking "Investigate" on an alert and confirming the data tables filter accordingly.

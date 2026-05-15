@@ -62,10 +62,10 @@ export default function AgencyAdminLayout({ children, params }: { children: Reac
             {!hasContracts && (
                 <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-center justify-between">
                     <p className="text-sm font-medium text-amber-800">
-                        Next: Set this agency’s contract cap
+                        Next: Apply agency comp schedule
                     </p>
                     <Link href={`/admin/agencies/${params.organizationId}/contracts`} className="text-xs font-semibold bg-white border border-amber-200 text-amber-800 px-3 py-1.5 rounded-md hover:bg-amber-100 transition-colors">
-                        Go to Contracts
+                        Go to Agency Comp Schedule
                     </Link>
                 </div>
             )}
@@ -84,10 +84,16 @@ export default function AgencyAdminLayout({ children, params }: { children: Reac
             <div className="border-b border-slate-200">
                 <nav className="-mb-px flex space-x-8">
                     <Link
+                        href={`/admin/agencies/${params.organizationId}`}
+                        className={`${pathname === `/admin/agencies/${params.organizationId}` ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
+                    >
+                        Overview
+                    </Link>
+                    <Link
                         href={`/admin/agencies/${params.organizationId}/contracts`}
                         className={`${isContracts ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
                     >
-                        Contracts
+                        Agency Comp Schedule
                     </Link>
                     <Link
                         href={`/admin/agencies/${params.organizationId}/team`}

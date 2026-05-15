@@ -1,0 +1,107 @@
+[
+  {
+    "action_type": "STATEMENT_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMMISSION_LEDGER_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "STATEMENT_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMMISSION_LEDGER_GENERATED",
+    "entity_type": "ORGANIZATION",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "fbd2a673-2704-4503-9e42-d0315d1d7842",
+      "user_id": "0ff1ddda-5f70-4d37-a395-097f7fa0f96f",
+      "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "65.0000",
+      "organization_id": "484a3295-a09a-4af0-accf-d76d117bf1ae",
+      "created_by_user_id": "5f5f0721-b4e8-4e88-8580-bf8cbd5c8b24",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "COMP_RULE_MUTATION_DENIED",
+    "entity_type": "COMP_RULE",
+    "new_values": null
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "a4fda996-af2a-4039-a0ff-92077ef605a2",
+      "user_id": "0ff1ddda-5f70-4d37-a395-097f7fa0f96f",
+      "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "70.0000",
+      "organization_id": "484a3295-a09a-4af0-accf-d76d117bf1ae",
+      "created_by_user_id": "b6add5c9-43a2-4c2d-99c6-bfd2df765d1d",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  },
+  {
+    "action_type": "COMP_RULE_CREATED",
+    "entity_type": "COMP_RULE",
+    "new_values": {
+      "id": "e7eae0a4-c18d-4461-a7c2-859b6d1b6cf7",
+      "user_id": "5f5f0721-b4e8-4e88-8580-bf8cbd5c8b24",
+      "carrier_id": "8b0df9d5-6628-4b50-af3b-d0f8f3e960ad",
+      "created_at": {},
+      "updated_at": {},
+      "payout_role": "AGENT",
+      "product_type": "FINAL_EXPENSE",
+      "advance_months": null,
+      "payout_percent": "90.0000",
+      "organization_id": "484a3295-a09a-4af0-accf-d76d117bf1ae",
+      "created_by_user_id": "b6add5c9-43a2-4c2d-99c6-bfd2df765d1d",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "contract_assignment_type": "INTERNAL_PAYOUT"
+    }
+  }
+]

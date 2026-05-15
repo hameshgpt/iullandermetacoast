@@ -1,0 +1,42 @@
+=== Phase 42 Audit Logs ===
+Run ID: run_1778386788496
+
+Audit Logs:
+[
+  {
+    "action_type": "INVITE_CREATED",
+    "entity_type": "USER",
+    "new_values": {
+      "role": "ORG_AGENT",
+      "email": "a.siegel.ads+run_1778386788496_cross@gmail.com"
+    }
+  },
+  {
+    "action_type": "INVITE_CREATED",
+    "entity_type": "USER",
+    "new_values": {
+      "role": "ORG_AGENT",
+      "email": "a.siegel.ads+run_1778386788496_agent@gmail.com"
+    }
+  },
+  {
+    "action_type": "INVITE_CREATED",
+    "entity_type": "USER",
+    "new_values": {
+      "role": "ORG_MANAGER",
+      "email": "a.siegel.ads+run_1778386788496_1@gmail.com"
+    }
+  }
+]
+
+System Events:
+[]
+
+--- AUDIT LOG TECHNICAL DEBT ---
+The system currently successfully audits INVITE_CREATED events.
+The following events are NOT currently generating audit_logs entries (Not Implemented):
+- Contract mutation (POST/PUT/PATCH/DELETE)
+- Comp rule creation
+- Denied OPS mutation attempts (403s)
+- Membership role changes
+- Cleanup/Deactivation events

@@ -1,0 +1,17 @@
+# Phase 38 Alert Engine Fixes
+
+- [x] 1. **Alert Service Core Implementation**
+  - [x] Implement `ALLOWED_SOURCES` and skip invalid rules.
+  - [x] Implement nearest prior successful snapshot query for delta rules.
+  - [x] Refactor auto-resolution to strictly use `successfullyEvaluatedRuleIds`.
+  - [x] Rewrite zero-baseline percent logic.
+  - [x] Replace `CURRENT_DATE` with `$1::date` for `alert_date`.
+  - [x] Implement public `generateSystemHealthAlerts`.
+  - [x] Update Manager RBAC CTE to canonical `manager_id` and cycle protection.
+  - [x] Enforce manager downline validation inside `acknowledgeAlert`.
+
+- [x] 2. **Snapshot Engine Integration**
+  - [x] Hook `generateSystemHealthAlerts` into `FAILED` and `SKIPPED` catch blocks in `BookValueIntelligenceService`.
+
+- [x] 3. **Verification**
+  - [x] Rewrite and execute `scratch_verify_phase38_alerts.ts` to assert all validation rules, lookbacks, RBAC restrictions, and system health hooks.

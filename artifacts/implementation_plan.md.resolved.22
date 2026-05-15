@@ -1,0 +1,55 @@
+# Goal Description
+Phase 43 focuses on "Production Authority Audit Hardening" to close all non-blocking issues identified in Phase 42. We will expand our audit log coverage (including denied mutation attempts), resolve the final OPS 404 console error, prepare the SES Sandbox production plan, and document a rigorous technical design for future user-compensation APIs. No major new features will be shipped—only security, auditing, and observability improvements.
+
+## Proposed Changes
+
+### 1. Database Schema & Triggers (`migrations/047_phase43_audit_hardening.sql`)
+#### [NEW] `migrations/047_phase43_audit_hardening.sql`
+- Add requested fields to the `audit_logs` table: `actor_role (VARCHAR)`, `organization_id (UUID)`, `target_user_id (UUID)`, `denied_reason (TEXT)`, and `metadata (JSONB)`.
+- Create new automated PostgreSQL triggers to write to `system_events` for:
+  - `organization_user_comp_rules` (`INSERT`, `UPDATE`, `DELETE`)
+  - `organization_memberships` (`INSERT`, `UPDATE`, `DELETE`)
+  - `users` (status change updates, tracking deactivation/suspension)
+  - `organizations` (deactivation updates)
+
+### 2. Audit Instrumentation
+#### [MODIFY] `lib/audit/write-audit-log.ts`
+- Update the `writeAuditLog` interface to support the new `actor_role`, `organization_id`, `target_user_id`, `denied_reason`, and `metadata` parameters.
+- Default to `NULL` for backward compatibility where not provided.
+
+#### [MODIFY] `app/api/admin/agencies/[id]/contracts/route.ts`
+- Inject `writeAuditLog` to capture **successful** `POST`, `PUT`, `PATCH`, and `DELETE` contract mutations.
+- Inject `writeAuditLog` to capture **denied (403)** attempts from `OPS` or unauthorized roles, filling the `denied_reason` column to ensure security audibility.
+
+### 3. Investigation & Artifacts
+#### [NEW] `artifacts/User_Comp_API_Technical_Design.md`
+- Create the technical architecture for the requested User Compensation API. 
+- The design will cover the explicit rules requested: Master contract limits, explicit manager override flags, agent-blocking, org/downline scoping, and robust `audit_logs` tracking for all modifications.
+
+#### [NEW] `artifacts/SES_Sandbox_Status.md`
+- Document the current SES status: the sender domain is verified, the recipient test passed, and outline the exact requirement to file for AWS production SES access so arbitrary emails can receive invites.
+
+#### [NEW] `artifacts/OPS_404_Investigation.txt`
+- Investigate the specific `[OPS] Failed to load resource: 404` error found during the Phase 42 test run. 
+- Determine the URL/Resource triggering the error.
+- Classify as a harmless missing asset or patch the code if it's a broken API/route.
+
+### 4. Verification Script
+#### [NEW] `scripts/generate_phase43_audit_hardening.ts`
+- Write the final certification script that runs the newly instrumented workflows.
+- It will explicitly assert that:
+  - ADMIN contract mutations produce valid `audit_logs`.
+  - OPS/Manager denied mutation attempts produce valid `audit_logs` with a `denied_reason`.
+  - Cleanup user suspensions and comp-rule deactivations produce valid `system_events` via the new DB triggers.
+- The script will package the required proof files into `phase43_audit_hardening_proof.zip`.
+
+## Verification Plan
+
+### Automated Certification
+Run `CRON_SECRET=test npx tsx --env-file=.env.production.test scripts/generate_phase43_audit_hardening.ts` to output the final `.zip` proof package with `PASS`.
+
+### Deliverables
+1. `phase43_audit_hardening_proof.zip`
+2. `User_Comp_API_Technical_Design.md`
+3. `SES_Sandbox_Status.md`
+4. Deployed migration and API updates.

@@ -1,0 +1,17 @@
+# Phase 35 Math Fixes Execution Tasks
+
+- `[/]` **Implement As-Of-Date Filters**
+  - `[ ]` `policies`: `COALESCE(issue_date, created_at)` for issued, `effective_date` for placed/in-force.
+  - `[ ]` `policy_commissions`: `created_at` for gross, `COALESCE(payment_confirmed_at, created_at)` for paid.
+  - `[ ]` `chargeback_entries`: `COALESCE(effective_at, created_at)` inside the LEFT JOIN. `chargeback_cases` using `opened_at`.
+  - `[ ]` `spend_allocations`: `allocated_at`.
+- `[ ]` **Implement Concentration Corrections**
+  - `[ ]` Carrier concentration uses `net_after_chargebacks` for numerator and denominator.
+  - `[ ]` Manager concentration uses non-overlapping `manager_id` buckets mapped from `AGENT` rows.
+- `[ ]` **Read Query Fixes**
+  - `[ ]` Safe YYYY-MM-DD date representation via `TO_CHAR`.
+  - `[ ]` Parameterize read queries.
+  - `[ ]` `getProducerBookQuality` uses recursive CTE for `MANAGER_DOWNLINE`.
+- `[ ]` **Verification**
+  - `[ ]` Run independent math proof scripts.
+  - `[ ]` Confirm concurrency and snapshot shape constraints.

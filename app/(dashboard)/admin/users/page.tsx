@@ -135,7 +135,7 @@ export default function AdminUsersPage() {
         <div className="w-full relative space-y-6" data-testid="admin-users-page">
             <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-4">
                 <p className="text-sm font-medium text-amber-800">
-                    User Management is for platform-level identities only. To create an agency, agency owner, manager, or agent, go to Agency Management.
+                    Create agencies, agency owners, managers, and agents from Agency Management. Use this page only to manage platform-level identities.
                 </p>
             </div>
             <EntityHeader 

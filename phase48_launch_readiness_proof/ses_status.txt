@@ -1,0 +1,12 @@
+=== SES Production Access Status ===
+Sender domain verified: YES
+Verified test recipient delivery works: YES
+SES sandbox still blocks arbitrary unverified recipients: YES
+Broad onboarding should not begin until SES production access is approved.
+
+Post-approval validation steps:
+1. invite unverified external email
+2. job_queue = SUCCEEDED
+3. SES accepted
+4. inbox delivery confirmed
+5. close Phase 41 operational issue

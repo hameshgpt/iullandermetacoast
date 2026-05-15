@@ -1,0 +1,71 @@
+app/api/admin/executive/agencies/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/admin/executive/agencies/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/admin/executive/agencies/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/admin/executive/benchmarks/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/admin/executive/benchmarks/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/admin/executive/benchmarks/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/admin/executive/cohorts/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/admin/executive/cohorts/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/admin/executive/cohorts/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/admin/executive/concentration/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/admin/executive/concentration/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/admin/executive/concentration/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/admin/executive/managers/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/admin/executive/managers/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/admin/executive/managers/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/admin/executive/overview/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/admin/executive/overview/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/admin/executive/overview/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/admin/executive/producers/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/admin/executive/producers/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/admin/executive/producers/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/admin/executive/trends/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/admin/executive/trends/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/admin/executive/trends/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/agency/executive/benchmarks/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/agency/executive/benchmarks/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/agency/executive/benchmarks/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/agency/executive/cohorts/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/agency/executive/cohorts/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/agency/executive/cohorts/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/agency/executive/concentration/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/agency/executive/concentration/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/agency/executive/concentration/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/agency/executive/managers/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/agency/executive/managers/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/agency/executive/managers/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/agency/executive/overview/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/agency/executive/overview/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/agency/executive/overview/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/agency/executive/producers/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/agency/executive/producers/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/agency/executive/producers/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+app/api/agency/executive/trends/route.ts(2,10): error TS2305: Module '"@/lib/db/with-db-session"' has no exported member 'withDbSession'.
+app/api/agency/executive/trends/route.ts(5,41): error TS7006: Parameter 'request' implicitly has an 'any' type.
+app/api/agency/executive/trends/route.ts(5,52): error TS7031: Binding element 'user' implicitly has an 'any' type.
+components/executive/AgencyBenchmarkTable.tsx(3,58): error TS2307: Cannot find module '@/components/ui/card' or its corresponding type declarations.
+components/executive/AgencyBenchmarkTable.tsx(4,79): error TS2307: Cannot find module '@/components/ui/table' or its corresponding type declarations.
+components/executive/CohortEconomicsTable.tsx(3,58): error TS2307: Cannot find module '@/components/ui/card' or its corresponding type declarations.
+components/executive/CohortEconomicsTable.tsx(4,79): error TS2307: Cannot find module '@/components/ui/table' or its corresponding type declarations.
+components/executive/ConcentrationRiskTable.tsx(3,58): error TS2307: Cannot find module '@/components/ui/card' or its corresponding type declarations.
+components/executive/ExecutiveOverviewCards.tsx(3,58): error TS2307: Cannot find module '@/components/ui/card' or its corresponding type declarations.
+components/executive/ManagerBenchmarkTable.tsx(3,58): error TS2307: Cannot find module '@/components/ui/card' or its corresponding type declarations.
+components/executive/ManagerBenchmarkTable.tsx(4,79): error TS2307: Cannot find module '@/components/ui/table' or its corresponding type declarations.
+components/executive/ProducerBenchmarkTable.tsx(3,58): error TS2307: Cannot find module '@/components/ui/card' or its corresponding type declarations.
+components/executive/ProducerBenchmarkTable.tsx(4,79): error TS2307: Cannot find module '@/components/ui/table' or its corresponding type declarations.
+components/executive/RevenueQualityTable.tsx(3,58): error TS2307: Cannot find module '@/components/ui/card' or its corresponding type declarations.
+components/executive/RevenueQualityTable.tsx(4,79): error TS2307: Cannot find module '@/components/ui/table' or its corresponding type declarations.
+components/executive/TrendSeriesTable.tsx(3,58): error TS2307: Cannot find module '@/components/ui/card' or its corresponding type declarations.
+components/executive/TrendSeriesTable.tsx(4,79): error TS2307: Cannot find module '@/components/ui/table' or its corresponding type declarations.
+lib/services/executive-command-center.service.ts(14,75): error TS2322: Type 'null' is not assignable to type 'string | undefined'.
+lib/services/executive-command-center.service.ts(29,46): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+lib/services/executive-command-center.service.ts(34,71): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+lib/services/executive-command-center.service.ts(40,71): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+lib/services/executive-command-center.service.ts(46,70): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+lib/services/executive-command-center.service.ts(50,51): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+lib/services/performance-scorecard.service.ts(393,80): error TS2339: Property 'manager_id' does not exist on type 'AppUser'.

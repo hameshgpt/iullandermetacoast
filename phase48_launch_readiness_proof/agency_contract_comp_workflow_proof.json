@@ -1,0 +1,36 @@
+{
+  "events": [
+    {
+      "action": "AGENCY_ADMIN_SETS_MANAGER_COMP",
+      "status": 200
+    },
+    {
+      "action": "AGENCY_ADMIN_SETS_AGENT_COMP",
+      "status": 200
+    },
+    {
+      "action": "AGENCY_ADMIN_SETS_AGENT_130",
+      "status": 422
+    },
+    {
+      "action": "MANAGER_SETS_AGENT_COMP_65",
+      "status": 200
+    },
+    {
+      "action": "MANAGER_SETS_AGENT_COMP_95",
+      "status": 422
+    },
+    {
+      "action": "MANAGER_SETS_AGENT_COMP_130",
+      "status": 422
+    },
+    {
+      "action": "OPS_MUTATE_COMP",
+      "status": 403
+    },
+    {
+      "action": "AGENT_MUTATE_COMP",
+      "status": 403
+    }
+  ]
+}

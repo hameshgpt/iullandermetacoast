@@ -1,0 +1,22 @@
+[
+  {
+    "role": "ADMIN",
+    "status": "SUCCESS"
+  },
+  {
+    "role": "OPS",
+    "status": "SUCCESS"
+  },
+  {
+    "role": "AGENCY_ADMIN",
+    "status": "SUCCESS"
+  },
+  {
+    "role": "MANAGER",
+    "status": "SUCCESS"
+  },
+  {
+    "role": "AGENT",
+    "status": "SUCCESS"
+  }
+]

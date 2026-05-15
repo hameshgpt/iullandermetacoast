@@ -1,0 +1,74 @@
+[
+  {
+    "type": "error",
+    "text": "Failed to fetch RSC payload for https://www.metacoastfinancial.com/recruiting. Falling back to browser navigation. TypeError: Failed to fetch\n    at s (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:45941)\n    at https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:59492\n    at Object.u [as task] (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32257)\n    at c.s (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32962)\n    at c.enqueue (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32387)\n    at s (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:59455)\n    at i (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:58995)\n    at a (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:65821)\n    at f (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:75771)\n    at Object.action (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:2:7102)",
+    "location": "https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc",
+    "classification": "benign_next_warning"
+  },
+  {
+    "type": "error",
+    "text": "Failed to fetch RSC payload for https://www.metacoastfinancial.com/reporting/carrier-flips. Falling back to browser navigation. TypeError: Failed to fetch\n    at s (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:45941)\n    at https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:59492\n    at Object.u [as task] (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32257)\n    at c.s (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32962)\n    at Object.u [as task] (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32319)",
+    "location": "https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc",
+    "classification": "benign_next_warning"
+  },
+  {
+    "type": "error",
+    "text": "Failed to fetch RSC payload for https://www.metacoastfinancial.com/admin/ad-performance. Falling back to browser navigation. TypeError: Failed to fetch\n    at s (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:45941)\n    at https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:59492\n    at Object.u [as task] (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32257)\n    at c.s (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32962)\n    at Object.u [as task] (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32319)",
+    "location": "https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc",
+    "classification": "benign_next_warning"
+  },
+  {
+    "type": "error",
+    "text": "Failed to fetch RSC payload for https://www.metacoastfinancial.com/commissions. Falling back to browser navigation. TypeError: Failed to fetch\n    at s (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:45941)\n    at https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:59492\n    at Object.u [as task] (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32257)\n    at c.s (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32962)\n    at c.enqueue (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:32387)\n    at s (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:59455)\n    at i (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:58995)\n    at a (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:65821)\n    at f (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:1:75771)\n    at Object.action (https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc:2:7102)",
+    "location": "https://www.metacoastfinancial.com/_next/static/chunks/2117-0b35d339e85ad2b3.js?dpl=dpl_5Thd3bcitdgvFCGJxaKwz14jcTqc",
+    "classification": "benign_next_warning"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 422 ()",
+    "location": "https://www.metacoastfinancial.com/api/admin/agencies/58951ef8-1666-4191-bc20-98c2ea7ec126/users/1bdb9943-4751-4aac-9b49-54d1fee50b17/comp",
+    "classification": "expected_boundary_proof"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 422 ()",
+    "location": "https://www.metacoastfinancial.com/api/admin/agencies/78df8236-3666-4691-8933-1a789906a6fc/users/ef23b0eb-ab3f-4e85-97eb-ca6c2a600eb0/comp",
+    "classification": "expected_boundary_proof"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 422 ()",
+    "location": "https://www.metacoastfinancial.com/api/admin/agencies/58951ef8-1666-4191-bc20-98c2ea7ec126/users/1bdb9943-4751-4aac-9b49-54d1fee50b17/comp",
+    "classification": "expected_boundary_proof"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 422 ()",
+    "location": "https://www.metacoastfinancial.com/api/admin/agencies/78df8236-3666-4691-8933-1a789906a6fc/users/ef23b0eb-ab3f-4e85-97eb-ca6c2a600eb0/comp",
+    "classification": "expected_boundary_proof"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 404 ()",
+    "location": "https://www.metacoastfinancial.com/admin/agencies/58951ef8-1666-4191-bc20-98c2ea7ec126/users",
+    "classification": "expected_boundary_proof"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 404 ()",
+    "location": "https://www.metacoastfinancial.com/admin/agencies/78df8236-3666-4691-8933-1a789906a6fc/users",
+    "classification": "expected_boundary_proof"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 404 ()",
+    "location": "https://www.metacoastfinancial.com/admin/finance",
+    "classification": "expected_boundary_proof"
+  },
+  {
+    "type": "error",
+    "text": "Loading the image 'https://connect.facebook.net//log/error?p=pixel&sl=2&v=2.9.319&e=%5BMeta%20pixel%5D%20Bot%20traffic%20detected%20and%20blocked%20-%20pixel_id%3A%20853225947788976&ue=0&rs=stable&rqm=FGET' violates the following Content Security Policy directive: \"img-src 'self' data: blob: https://www.facebook.com\". The action has been blocked.",
+    "location": "https://www.metacoastfinancial.com/admin/finance",
+    "classification": "benign_analytics_blocked"
+  }
+]

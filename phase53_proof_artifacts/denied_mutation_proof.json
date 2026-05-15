@@ -1,0 +1,7 @@
+{
+  "pass": true,
+  "agent_cannot_mutate_comp": true,
+  "owner_cannot_mutate_master_schedule": true,
+  "agent_req_status": 403,
+  "owner_req_status": 403
+}

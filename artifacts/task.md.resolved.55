@@ -1,0 +1,32 @@
+# Phase 44: User Compensation API Tasks
+
+- `[ ]` **A. API Route: User Comp Root**
+  - `[ ]` Create `app/api/admin/agencies/[id]/users/[userId]/comp/route.ts`
+  - `[ ]` Implement `GET` with RBAC (Admin/Ops see all, Agency sees org, Manager sees downline, Agent sees self).
+  - `[ ]` Implement `POST` with strict RBAC (Admin, Agency Admin only).
+  - `[ ]` Implement Cap validation in POST.
+  - `[ ]` Implement overlapping rule end-dating logic.
+  - `[ ]` Instrument `writeAuditLog` for `COMP_RULE_CREATED` and `COMP_RULE_MUTATION_DENIED`.
+
+- `[ ]` **B. API Route: User Comp Detail**
+  - `[ ]` Create `app/api/admin/agencies/[id]/users/[userId]/comp/[ruleId]/route.ts`
+  - `[ ]` Implement `DELETE` with soft-delete (`effective_end_date = NOW()`).
+  - `[ ]` Implement strict RBAC.
+  - `[ ]` Instrument `writeAuditLog` for `COMP_RULE_DEACTIVATED` and `COMP_RULE_MUTATION_DENIED`.
+
+- `[ ]` **C. Automated Certification Script**
+  - `[ ]` Create `scripts/generate_phase44_user_comp_authority.ts`.
+  - `[ ]` Scaffold Phase 44 isolated temp users, contracts, carriers, rules.
+  - `[ ]` Test Admin successful/denied flows.
+  - `[ ]` Test OPS denied flows.
+  - `[ ]` Test Agency Admin success and cap-exceeded flows.
+  - `[ ]` Test Manager denied flows.
+  - `[ ]` Test Agent denied flows.
+  - `[ ]` Assert Input validation (400, 422).
+  - `[ ]` Assert DB Audit Logs / System Events.
+  - `[ ]` Execute safe cleanup.
+
+- `[ ]` **D. Verification**
+  - `[ ]` Run build and typecheck.
+  - `[ ]` Deploy to Vercel (or run script locally first to verify).
+  - `[ ]` Generate `phase44_user_comp_authority_proof.zip` showing PASS.

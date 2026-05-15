@@ -1,0 +1,4 @@
+=== Chargeback & Recovery Proof ===
+Debit Entry: -211.37 for user 8b841dfc-4642-428a-8782-a857e012eac3
+Recovery Success: Attempted recovery 211.37 returned 200
+Over-Recovery Failure: Attempted excess recovery returned 422

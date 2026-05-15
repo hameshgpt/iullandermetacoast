@@ -1,0 +1,24 @@
+{
+  "events": [
+    {
+      "role": "ADMIN",
+      "status": 200
+    },
+    {
+      "role": "OPS",
+      "status": 200
+    },
+    {
+      "role": "AGENCY_ADMIN",
+      "status": 200
+    },
+    {
+      "role": "MANAGER",
+      "status": 200
+    },
+    {
+      "role": "PRODUCER",
+      "status": 200
+    }
+  ]
+}

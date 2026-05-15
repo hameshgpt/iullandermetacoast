@@ -1,0 +1,20 @@
+# Phase 41 Real Environment Proof Package V2
+
+## 1. Backend Fixes & Modifications
+- `[x]` Patch `email.service.ts` and `job-handlers.service.ts` to store raw Nodemailer `info` (messageId, accepted, etc.) in the job queue `result_payload`.
+- `[x]` Patch Book Intelligence alert routes/services to gracefully handle invalid UUID strings by returning `400 Bad Request` instead of `500 Internal Server Error`.
+
+## 2. Refactor Automation Script (`scratch_generate_ui_proof.ts`)
+- `[x]` Update Invite flow to use exact APIs (`POST /api/agency/team/invites` and `POST /api/admin/jobs/run-pending`) instead of DB mocks.
+- `[x]` Query and dump full `agency_invites` and `job_queue` records, including raw SMTP `info`.
+- `[x]` Inject the visible `PHASE 41 PROOF` HTML banner into every screenshot.
+- `[x]` Remove `goto` for Rule Tuning and click the tab instead to fix 404s.
+- `[x]` Implement robust API Abuse testing (both malformed UUID strings for `400` and valid unauthorized UUIDs for `403`/`200 empty`).
+- `[x]` Implement strict Row-Scope iteration checks for every returned alert (validating `target_user_id` and `organization_id` downlines).
+- `[x]` Add comprehensive Network response tracking to log and classify 404s (e.g. non-blocking assets).
+- `[x]` Structure final ZIP payload precisely as requested (`phase41_real_environment_proof_v2.zip`) with `manifest.md`, `traces/`, `api/`, `backend/`, and `logs/`.
+
+## 3. Execution & Verification
+- `[x]` Deploy backend fixes to Vercel production environment (`npx vercel --prod`).
+- `[x]` Run `scratch_generate_ui_proof.ts`.
+- `[x]` Verify final ZIP structure and file contents.

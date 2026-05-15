@@ -1,0 +1,135 @@
+{
+  "latest_runs": [
+    {
+      "id": "c2f027df-452c-4aac-a669-f707780bc0b6",
+      "snapshot_date": "2026-05-09T07:00:00.000Z",
+      "started_at": "2026-05-09T19:41:30.271Z",
+      "completed_at": "2026-05-09T19:41:30.548Z",
+      "duration_ms": 249,
+      "triggered_by": "CRON",
+      "triggered_by_user_id": null,
+      "run_source": "BOOK_INTELLIGENCE",
+      "status": "SUCCESS",
+      "value_rows": 600,
+      "cohort_rows": 713,
+      "concentration_rows": 76,
+      "error_code": null,
+      "error_message": null,
+      "metadata": {
+        "alert_status": "SUCCESS"
+      }
+    },
+    {
+      "id": "6ef6737d-8533-4846-bda8-0f07a6d374f1",
+      "snapshot_date": "2026-05-09T07:00:00.000Z",
+      "started_at": "2026-05-09T19:40:15.798Z",
+      "completed_at": "2026-05-09T19:40:16.086Z",
+      "duration_ms": 259,
+      "triggered_by": "CRON",
+      "triggered_by_user_id": null,
+      "run_source": "BOOK_INTELLIGENCE",
+      "status": "SUCCESS",
+      "value_rows": 600,
+      "cohort_rows": 713,
+      "concentration_rows": 76,
+      "error_code": null,
+      "error_message": null,
+      "metadata": {
+        "alert_status": "SUCCESS"
+      }
+    },
+    {
+      "id": "429378dc-e2ed-4c80-afd7-95dd31107e8f",
+      "snapshot_date": "2026-05-09T07:00:00.000Z",
+      "started_at": "2026-05-09T19:38:15.251Z",
+      "completed_at": "2026-05-09T19:38:15.539Z",
+      "duration_ms": 259,
+      "triggered_by": "CRON",
+      "triggered_by_user_id": null,
+      "run_source": "BOOK_INTELLIGENCE",
+      "status": "SUCCESS",
+      "value_rows": 600,
+      "cohort_rows": 713,
+      "concentration_rows": 76,
+      "error_code": null,
+      "error_message": null,
+      "metadata": {
+        "alert_status": "SUCCESS"
+      }
+    },
+    {
+      "id": "9dc8b2da-527b-4397-8912-103df8ba6337",
+      "snapshot_date": "2026-05-09T07:00:00.000Z",
+      "started_at": "2026-05-09T19:33:06.307Z",
+      "completed_at": "2026-05-09T19:33:06.623Z",
+      "duration_ms": 283,
+      "triggered_by": "MANUAL",
+      "triggered_by_user_id": "7a8b6c8b-b773-4c5a-b2ee-ff8e278f3a05",
+      "run_source": "BOOK_INTELLIGENCE",
+      "status": "SUCCESS",
+      "value_rows": 600,
+      "cohort_rows": 713,
+      "concentration_rows": 76,
+      "error_code": null,
+      "error_message": null,
+      "metadata": {
+        "alert_status": "SUCCESS"
+      }
+    },
+    {
+      "id": "58eeaed0-4e62-4ab4-9996-0e3ccfb6d682",
+      "snapshot_date": "2026-05-09T07:00:00.000Z",
+      "started_at": "2026-05-09T19:32:19.657Z",
+      "completed_at": "2026-05-09T19:32:20.246Z",
+      "duration_ms": 522,
+      "triggered_by": "CRON",
+      "triggered_by_user_id": null,
+      "run_source": "BOOK_INTELLIGENCE",
+      "status": "SUCCESS",
+      "value_rows": 600,
+      "cohort_rows": 713,
+      "concentration_rows": 76,
+      "error_code": null,
+      "error_message": null,
+      "metadata": {
+        "alert_status": "SUCCESS"
+      }
+    }
+  ],
+  "value_count": "2667",
+  "cohort_count": "3141",
+  "concentration_count": "333",
+  "duplicate_check": [],
+  "snapshot_sample": {
+    "id": "6ae3a71d-8ec7-4bba-b660-917ba96e9cdc",
+    "snapshot_date": "2026-05-09T07:00:00.000Z",
+    "scope_type": "AGENT",
+    "organization_id": "00000000-0000-0000-0000-000000000001",
+    "target_user_id": "37405b5b-495f-4dc0-93e0-9b77578a7ba7",
+    "carrier_id": null,
+    "issued_policies": 6,
+    "placed_policies": 4,
+    "active_in_force": 2,
+    "lapsed_policies": 2,
+    "cancelled_policies": 0,
+    "annual_premium_total": "6000.00",
+    "face_amount_total": "0.00",
+    "gross_commission": "0.00",
+    "paid_commission": "0.00",
+    "total_reversal_amount": "0.00",
+    "total_recovered_amount": "0.00",
+    "outstanding_chargeback_amount": "0.00",
+    "net_after_chargebacks": "0.00",
+    "allocated_ad_spend": "0.00",
+    "net_after_chargebacks_and_spend": "0.00",
+    "persistency_30": "0.500000",
+    "persistency_60": "0.500000",
+    "persistency_90": "0.500000",
+    "chargeback_case_count": 0,
+    "chargeback_case_rate": "0.000000",
+    "chargeback_reversal_rate": "0.000000",
+    "active_producer_count": 1,
+    "active_agency_count": 0,
+    "created_at": "2026-05-09T19:41:30.286Z"
+  }
+}

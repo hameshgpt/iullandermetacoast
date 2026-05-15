@@ -1,0 +1,38 @@
+[dotenv@17.3.1] injecting env (23) from .env.local -- tip: ⚡️ secrets for agents: https://dotenvx.com/as2
+--- Commencing Phase 24 Payout Operations Verification ---
+1. Creating Payout Batch...
+2. Generating Batch Items from Locked Statements...
+--- CALC_SNAPSHOT PROOF ---
+{
+  "totals": {
+    "adjustments": "0.00",
+    "chargebacks": "0.00",
+    "net_payable": "1500.00",
+    "gross_commission": "0.00"
+  },
+  "statement_id": "5d281379-5393-4d64-965b-9eff44254b28",
+  "pay_period_id": "52bb155b-168b-4e4a-ab35-48985cd38578",
+  "payee_user_id": "8f4f934f-44d6-4eb0-8868-b522cc5da287",
+  "statement_type": "PRODUCER",
+  "expected_amount": "1500.00",
+  "organization_id": "00000000-0000-0000-0000-000000000001"
+}
+---------------------------
+3. Verifying Duplicate Statement Prevention...
+✅ Duplicate statement generation correctly blocked by unique index.
+4. Approving Batch...
+5. Recording and Allocating Partial Disbursement...
+✅ Partial allocation correctly produces PARTIALLY_PAID
+6. Adding second disbursement to same item (1 item -> Many disbursements)...
+✅ Full allocation correctly produces PAID status
+✅ Multiple disbursements to single item verified
+✅ Single disbursement allocated to multiple items verified
+7. Verifying Reconciliation Visibility...
+✅ Mismatch correctly retains reconciliation visibility (Item status: VARIANCE)
+✅ Reconciliation resolution updates item to RECONCILED
+8. Verifying Batch Detail Disbursement State (UI Proof)...
+Disbursement 0e0ffdc6: Gross=1300, Allocated=1300, UI Available=0
+✅ AllocateDisbursementDrawer correctly disabled (Fully Allocated)
+Disbursement 28a53edf: Gross=1000, Allocated=1000, UI Available=0
+✅ AllocateDisbursementDrawer correctly disabled (Fully Allocated)
+--- Phase 24 Verification Complete ---

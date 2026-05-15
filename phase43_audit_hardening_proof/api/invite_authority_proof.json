@@ -1,0 +1,35 @@
+{
+  "events": [
+    {
+      "action": "AGENCY_INVITE_MANAGER",
+      "status": 200
+    },
+    {
+      "action": "AGENCY_INVITE_AGENT",
+      "status": 200
+    },
+    {
+      "action": "AGENCY_CROSS_ORG_INVITE",
+      "submitted_organization_id": "00000000-0000-0000-0000-000000000001",
+      "actual_invite_organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+      "expected_agency_organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+      "result": "PASS"
+    },
+    {
+      "action": "MANAGER_INVITE_AGENT",
+      "status": 403,
+      "result": "Not Enabled"
+    },
+    {
+      "action": "MANAGER_CROSS_ORG_INVITE",
+      "status": 403
+    },
+    {
+      "action": "PRODUCER_INVITE_AGENT",
+      "status": 403
+    }
+  ],
+  "job_queue_status": "SUCCEEDED",
+  "ses_message_id": "<5b4f0743-fa9d-c822-d255-e85c297f027b@metacoastfinancial.com>",
+  "invite_db_role": "ORG_MANAGER"
+}

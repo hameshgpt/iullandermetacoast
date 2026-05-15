@@ -1,0 +1,13 @@
+- `[ ]` Scrape API endpoints for compensation and invites to ensure accurate fetch calls in test script.
+- `[ ]` Write `scripts/generate_phase42_authority.ts`.
+  - `[ ]` Scaffolding & exact ID tracking.
+  - `[ ]` Temporary organization and user setup with strict hierarchy.
+  - `[ ]` Compensation API Boundary Proofs (Admin, Ops, Agency, Manager, Agent).
+  - `[ ]` Invite Authority Proofs (Agency, Manager, Agent).
+  - `[ ]` Negative Authorization Proofs (Cross-org, bad inputs expecting 400 not 500).
+  - `[ ]` UI/DOM Proof generation with Playwright.
+  - `[ ]` Safe DB cleanup using exact IDs and `UPDATE`/`DELETE` based on schema immutability.
+- `[ ]` Run `generate_phase42_authority.ts` against `https://www.metacoastfinancial.com`.
+- `[ ]` Monitor script output and fix any endpoints returning 500 instead of 400.
+- `[ ]` Package `phase42_role_comp_authority_proof.zip`.
+- `[ ]` Create `walkthrough.md` artifact to present the finalized package.

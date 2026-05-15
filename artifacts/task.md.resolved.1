@@ -1,0 +1,10 @@
+# Phase 31 Chargeback Accounting Engine Checklist
+
+- [x] Run `037_phase31_chargeback_accounting.sql` using custom migration runner script.
+- [x] Implement `ChargebackAccountingService`.
+- [x] Create Admin API Routes (`/api/admin/chargebacks/*`).
+- [x] Create Agency API Routes (`/api/agency/chargebacks/*`).
+- [x] Integrate canonical `accounting_metrics` into `HierarchyRollupService` so `net_after_chargebacks` relies on ledger truth.
+- [x] Implement UI Components (Overview Cards, Case/Entry/Exposure Tables).
+- [x] Security Hardening Sweep: Inject explicit entity-ownership verification in `Applications`, `Policies`, `Communications`, `Documents`, and `Notes` endpoints.
+- [x] Write and run verification suite `scratch_verify_phase31.ts`.

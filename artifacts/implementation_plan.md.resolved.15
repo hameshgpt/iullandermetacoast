@@ -1,0 +1,57 @@
+# Phase 38 Alert Engine Certification Plan
+
+To address the 8 blockers preventing Phase 38 certification, the following exact implementations will be performed:
+
+## Proposed Changes
+
+### 1. Strict Allowlist in Alert Engine
+In `lib/services/book-intelligence-alerts.service.ts`, we will define a strict `ALLOWED_SOURCES` mapping:
+```typescript
+const ALLOWED_SOURCES: Record<string, Set<string>> = {
+  book_value_snapshots: new Set(['persistency_30', 'persistency_60', 'persistency_90', 'chargeback_reversal_rate', 'chargeback_case_rate', 'total_reversal_amount', 'net_after_chargebacks_and_spend', 'active_producer_count']),
+  book_cohort_snapshots: new Set(['persistency_60', 'persistency_90', 'net_after_chargebacks', 'active_in_force']),
+  book_concentration_snapshots: new Set(['top_1_carrier_share', 'top_3_carrier_share', 'top_1_producer_share', 'top_5_manager_share']),
+};
+```
+If a rule's table or metric is not strictly inside this allowlist, it will be added to `skippedRuleIds` and `continue`.
+
+### 2. Nearest Prior Successful Snapshot
+Delta rules will dynamically fetch the nearest successful global snapshot:
+```typescript
+const priorDateRes = await client.query(`
+    SELECT snapshot_date 
+    FROM book_snapshot_runs 
+    WHERE status = 'SUCCESS' AND snapshot_date <= ($1::date - INTERVAL '${lookback} days')::date
+    ORDER BY snapshot_date DESC LIMIT 1
+`, [snapshotDate]);
+```
+If `priorDateRes` returns 0 rows, the rule will be added to `skippedRuleIds` and skipped due to insufficient history.
+
+### 3. Safe Auto-Resolution
+We will track `successfullyEvaluatedRuleIds`. The auto-resolution loop will ONLY update alerts where `rule_id = ANY(successfullyEvaluatedRuleIds)`. Rules skipped for missing data, bad mapping, or insufficient history will bypass auto-resolution to preserve their previous alert state.
+
+### 4. Zero-Baseline Delta Handling
+The delta percentage division will be rewritten as requested:
+```sql
+CASE
+  WHEN p.val = 0 AND c.val > 0 THEN 1
+  WHEN p.val = 0 THEN 0
+  ELSE (c.val::numeric - p.val::numeric) / ABS(p.val::numeric)
+END
+```
+
+### 5. Proper RBAC and Permission Enforcement
+We will use the canonical hierarchy (`users.manager_id` + `primary_memberships` with path arrays for cycle prevention).
+- `getOpenAlertsForUser` will be updated for `MANAGER` scopes to explicitly utilize this CTE.
+- `acknowledgeAlert` will be rewritten. If the user is a `MANAGER`, the engine will verify that the alert's `target_user_id` resolves inside their recursive downline CTE before permitting the acknowledgment.
+
+### 6. Accurate Alert Dates
+`CURRENT_DATE` will be replaced with `$1::date` (the `snapshotDate`) when inserting the `alert_date` to ensure proper chronological backfills.
+
+### 7. Explicit System Health Evaluation Hook
+We will decouple system health logic into:
+`BookIntelligenceAlertsService.generateSystemHealthAlerts(snapshotDate: string)`
+In `BookValueIntelligenceService.ts`, we will call this *after* writing `FAILED` or `SKIPPED` status records to the `book_snapshot_runs` audit table.
+
+## User Review Required
+No open questions exist—the requested implementations are exact and will be executed immediately upon your approval.

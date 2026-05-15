@@ -150,7 +150,7 @@ export default function AdminAgenciesPage() {
                     </div>
                     <h3 className="text-sm font-semibold text-slate-900 mb-1">No agencies yet</h3>
                     <p className="text-[13px] text-slate-500 mb-6 text-center max-w-md">
-                        No agencies yet. Create your first downline agency to begin setting contracts, agency owners, managers, and agents.
+                        No agencies yet. Create your first downline agency to begin setting comp schedules, inviting agency owners, and onboarding managers/agents.
                     </p>
                     <button 
                         onClick={() => setShowCreate(true)}

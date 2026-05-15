@@ -1,0 +1,50 @@
+# Phase 31: Chargeback Accounting Engine and Security Hardening
+
+This walkthrough documents the completion of Phase 31, successfully migrating the system from status-based commission reversals to a deterministic, append-only Chargeback Accounting Engine.
+
+## Completed Tasks
+
+### Database Schema Applied
+- Successfully ran `037_phase31_chargeback_accounting.sql` via the custom `scratch_apply_migration.js` script.
+- Created `chargeback_cases` directly linked to source business (`policy_commission_id`, `policy_id`, or `application_id`).
+- Created `chargeback_entries` as an append-only ledger enforcing a positive absolute magnitude sign convention for `REVERSAL`, `RECOVERY`, and `WRITE_OFF` entry types.
+
+### ChargebackAccountingService
+- Created `ChargebackAccountingService` handling creation of cases, appending ledger entries, and dynamically recomputing statuses (`OPEN`, `PARTIALLY_RECOVERED`, `RECOVERED`, `WRITTEN_OFF`).
+- Engineered localized CTE logic to dynamically compute:
+  - `total_reversal_amount`
+  - `total_recovered_amount`
+  - `written_off_amount`
+  - `outstanding_chargeback_amount`
+  - `net_negative_impact`
+- Enforced strict Data Access Layer scoping rules (`GLOBAL`, `ORG_DOWNLINE`, `MANAGER_DOWNLINE`).
+
+### UI & API Exposure Surfaces
+- Generated Next.js React UI components for the Chargeback dashboard (`ChargebackOverviewCards`, `ChargebackCaseTable`, `ChargebackEntryTable`, `AgentChargebackExposureTable`, `ManagerChargebackExposureTable`, `AgencyChargebackExposureTable`).
+- Hooked the UI into new backend API surfaces exposed under `/api/admin/chargebacks/*` and `/api/agency/chargebacks/*`.
+
+### Hierarchy Economics Rollup Engine Updates
+- Updated `HierarchyRollupService` logic to decouple standard commission status logic from actual financial ledger truth.
+- `net_after_chargebacks_and_ad_spend` now uses `accounting_reversal_amount` minus `accounting_recovery_amount` ensuring non-overlapping true accounting logic.
+
+### Mandatory Target-Entity Validation Sweep
+- Injected strict explicit ownership checking in outer route-handler layers for all agent mutations.
+- **Affected Routes Hardened:**
+  - `app/api/applications/[id]/route.ts`
+  - `app/api/policies/[id]/route.ts`
+  - `app/api/communications/[id]/route.ts`
+  - `app/api/documents/[id]/route.ts`
+  - `app/api/notes/[id]/route.ts`
+
+> [!NOTE]
+> The target-entity sweep ensures that agents attempting cross-organization or cross-manager manipulation of resources via direct URL IDs are universally blocked at the first line of the API route layer, preventing IDOR (Insecure Direct Object Reference) vulnerabilities even if inner services forget to check.
+
+## Verification Run
+
+The system was verified via `scratch_verify_phase31.ts` successfully proving:
+- **Case Lifecycle:** Transitioning from `OPEN` -> `PARTIALLY_RECOVERED` -> `WRITTEN_OFF` via ledger entries.
+- **Math Accuracy:** Outstanding balances calculated perfectly.
+- **RBAC Security Barrier:** External agents querying out of scope are explicitly thrown a `403 FORBIDDEN`.
+- **Target-Entity Sweep Hardening:** Cross-org payload mutations were successfully rejected by the new route-layer entity checks.
+
+Phase 31 is complete and ready for production deployment.

@@ -1,0 +1,26 @@
+# Phase 31: Next Phase Planning
+
+Phase 30 (Marketing Attribution Engine) has been successfully finalized and closed. All deterministic spend allocation, scoped unallocated queues, and canonical CPA denominator logic are complete.
+
+The project is now ready to proceed to the next phase.
+
+## Open Questions
+
+> [!IMPORTANT]
+> **Requirements Needed for Phase 31**
+> Please provide the explicit objectives, requirements, and scope for the next phase of development. 
+> 
+> Based on the `dev_handoff_report.md`, the remaining architectural follow-up items are:
+> 1. **Chargeback Accounting Engine**: Designing and implementing a formal chargeback accounting model for true negative financial reconciliation in dashboards/executive reporting.
+> 2. **Entity Validation**: Enforcing explicit target-entity ownership validation in outer route handlers for all mutations exposed to the `AGENT` role.
+>
+> Should Phase 31 tackle the Chargeback Accounting Engine, Entity Validation, or do you have a different set of objectives planned (e.g., a new CRM feature, UI overhaul, or reporting capability)?
+
+## Proposed Approach (Pending Feedback)
+
+Once the objectives for Phase 31 are confirmed:
+1. I will research the necessary schema changes or API routes required.
+2. I will update this implementation plan with concrete technical steps (e.g., new tables, updated services, modified React components).
+3. We will iterate on the plan before execution begins.
+
+Please provide the requirements for the next phase so we can proceed!

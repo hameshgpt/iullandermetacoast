@@ -1,0 +1,69 @@
+# Phase 42: Agency Role, Invite, and Compensation Authority Certification
+
+This plan details the implementation of a deterministic automation suite (`generate_phase42_authority.ts`) designed to validate the strict hierarchical access and modification boundaries of the Agency RBAC and Compensation engine.
+
+## User Review Required
+
+> [!IMPORTANT]
+> The automated suite will use temporary email tags (`temp_<role>_<timestamp>@example.com`) to generate isolated sessions for testing. All created users, memberships, and contracts will be forcefully suspended/disabled at the end of the run to preserve immutable audit trails.
+
+## Proposed Changes
+
+We will create a new standalone testing script and output the results as a clean zip package.
+
+### `scripts/generate_phase42_authority.ts`
+
+This script will be modeled after the Phase 41 DOM automation script, but tightly focused on hierarchy, comp bounds, and invite limitations. It will output to the `phase42_role_comp_authority_proof/` directory.
+
+The script execution flow will consist of:
+
+**1. Scaffolding & Cleanup**
+- Purge any previous `phase42_role_comp_authority_proof` directory.
+- Create temporary users (`ADMIN`, `OPS`, `AGENCY`, `MANAGER`, `PRODUCER`).
+- Establish relationships: `AGENCY` owns the org. `MANAGER` is downline of `AGENCY`. `PRODUCER` is downline of `MANAGER`.
+
+**2. Compensation Boundary Engine Tests (API Proofs)**
+- **Master Admin (`ADMIN`)**: Assigns a top-level agency contract (`organization_contracts`).
+- **Agency Owner (`AGENCY_ADMIN`)**: Attempts to set the `MANAGER`'s compensation via `organization_user_comp_rules` within limits (Passes). Attempts to exceed limits (Fails 400/403).
+- **Manager (`MANAGER`)**: Attempts to set the `PRODUCER`'s compensation within limits (Passes). Attempts to exceed limits (Fails). Attempts to edit another agency's producer (Fails).
+- **Producer (`AGENT`)**: Attempts to edit their own or another's compensation (Fails).
+
+**3. Invite Flow & Hierarchy Tests (Invite Proofs)**
+- **Agency Owner (`AGENCY_ADMIN`)**: Invites a manager successfully. Attempts to invite someone to a different org ID (Fails).
+- **Manager (`MANAGER`)**: Invites an agent (Passes).
+- **Producer (`AGENT`)**: Attempts to invite an agent (Fails).
+- Verify SES delivery payload in the `job_queue` using tagged testing emails.
+
+**4. Negative Authorization (Abuse Proofs)**
+- Agency Admin calls `/api/admin/agencies` to list all agencies (Fails 403).
+- Manager calls `/api/admin/agencies` (Fails 403).
+- Agent calls `/api/agency/team/[id]` for an agent outside their downline (Fails 403/404).
+
+**5. Database Verification & Audit Tracking**
+- Capture before and after snapshots of `organizations`, `organization_contracts`, `organization_user_comp_rules`, `users`, and `organization_memberships`.
+- Scan `audit_logs` and `system_events` for the specific entity actions to ensure mutation traceability.
+
+**6. UI/DOM Captures**
+- Playwright logs into each role.
+- For Admin: Dashboard -> Compensation settings view.
+- For Ops: Ops dashboard, capturing the presence (or lack thereof) of contract edit permissions.
+- For Agency: Agency dashboard -> My Team view.
+- For Manager: Manager dashboard -> Downline view.
+- For Producer: Producer dashboard.
+- Saves clean `.webm` traces and screenshots with the role banner.
+
+**7. Final Manifest Generation**
+- Generates `manifest.md` adhering to the required pass conditions and automatic fail gates.
+- Compress output into `phase42_role_comp_authority_proof.zip`.
+
+## Open Questions
+
+> [!WARNING]
+> 1. Does the `OPS` role have the authority to edit Agency Compensation Contracts, or should this result in a `403 Forbidden`? We currently assume `OPS` can view but not modify contracts.
+> 2. Does the `MANAGER` (ORG_MANAGER) role have the ability to invite agents, or is that strictly reserved for `AGENCY_ADMIN` (ORG_OWNER)? We currently assume managers can invite agents.
+
+## Verification Plan
+
+### Automated Verification
+Run `npx tsx --env-file=.env.production.test generate_phase42_authority.ts`.
+This script is self-verifying; if an unhandled exception or failed constraint check occurs, it will exit with a `FAIL` status. If it succeeds, the zip file generated will act as the final, immutable proof package for the certification.

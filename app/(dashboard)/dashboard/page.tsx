@@ -46,8 +46,9 @@ export default function DashboardPage() {
     if (isError && user?.role !== 'RECRUITER') {
         return (
             <div className="w-full h-96 flex items-center justify-center">
-                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center max-w-lg">
-                    <p className="text-sm font-semibold text-slate-500">No production yet — activity will reflect here.</p>
+                <div className="bg-white rounded-xl shadow-sm border border-rose-200 p-12 text-center max-w-lg">
+                    <p className="text-sm font-semibold text-rose-500">Failed to load dashboard data.</p>
+                    <p className="text-xs text-slate-400 mt-2">{error?.message || 'Please try again later.'}</p>
                 </div>
             </div>
         );
@@ -56,6 +57,47 @@ export default function DashboardPage() {
     if (!user) return null;
 
     const kpis = response?.data as any;
+
+    if (user.role === 'ADMIN' && kpis?.admin_metrics) {
+        const admin = kpis.admin_metrics;
+        const totalAgencies = admin.roster?.total_agencies || 0;
+        const totalPolicies = kpis.kpi_summary?.written_deal_count || 0;
+        const totalStatements = admin.roster?.total_statements || 0;
+
+        if (totalAgencies === 0) {
+            return (
+                <div className="w-full h-96 flex flex-col items-center justify-center fade-in">
+                    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center max-w-lg">
+                        <h2 className="text-lg font-semibold text-slate-800 mb-2">Clean System</h2>
+                        <p className="text-sm font-medium text-slate-500 mb-6">Waiting for first agency</p>
+                        <a href="/admin/agencies" className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-slate-800 transition-colors">
+                            Provision Agency
+                        </a>
+                    </div>
+                </div>
+            );
+        } else if (totalPolicies === 0) {
+            return (
+                <div className="w-full h-[80vh] flex flex-col items-center justify-center fade-in">
+                    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center max-w-lg">
+                        <h2 className="text-lg font-semibold text-slate-800 mb-2">Platform Active</h2>
+                        <p className="text-sm font-medium text-slate-500">Waiting for first policy...</p>
+                        <p className="text-[13px] text-slate-400 mt-2">Agencies are provisioned, but no applications have been submitted.</p>
+                    </div>
+                </div>
+            );
+        } else if (totalStatements === 0) {
+            return (
+                <div className="w-full h-[80vh] flex flex-col items-center justify-center fade-in">
+                    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center max-w-lg">
+                        <h2 className="text-lg font-semibold text-slate-800 mb-2">Production Active</h2>
+                        <p className="text-sm font-medium text-slate-500">Waiting for first statement...</p>
+                        <p className="text-[13px] text-slate-400 mt-2">Policies exist, but no commission statements have been imported.</p>
+                    </div>
+                </div>
+            );
+        }
+    }
 
     if (user.role === 'RECRUITER') {
         return <RecruiterDashboard user={user} counts={{ /* In a real scenario, this fetches from /api/recruiting/stats */ }} />;

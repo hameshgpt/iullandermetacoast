@@ -1,0 +1,8 @@
+{
+  "total_rows": "374",
+  "total_product_combinations": "22",
+  "duplicates": "0",
+  "null_carrier_product_names": "0",
+  "pass": true,
+  "note": "374 rows represents exactly 22 defined product combinations matrixed across 17 standard FFL contract levels (145 down to 65)."
+}

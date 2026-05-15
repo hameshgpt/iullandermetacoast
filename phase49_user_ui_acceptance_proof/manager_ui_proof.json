@@ -1,0 +1,26 @@
+{
+  "events": [
+    {
+      "action": "DASHBOARD_RENDERED",
+      "dashboard_url": "https://www.metacoastfinancial.com/dashboard",
+      "sidebar_visible": true,
+      "spinner_gone": true,
+      "visible_heading_or_selector": "Production Overview",
+      "role": "MANAGER",
+      "screenshot_file": "manager_dashboard.png"
+    },
+    {
+      "action": "DASHBOARD_RENDERED",
+      "dashboard_url": "https://www.metacoastfinancial.com/dashboard",
+      "sidebar_visible": true,
+      "spinner_gone": true,
+      "visible_heading_or_selector": "Production Overview",
+      "role": "MANAGER_DOWNLINE",
+      "screenshot_file": "manager_downline_page.png"
+    },
+    {
+      "action": "MANAGER_OVERRIDE_UI",
+      "status": "Not Implemented / API Certified by Phase 45/48"
+    }
+  ]
+}

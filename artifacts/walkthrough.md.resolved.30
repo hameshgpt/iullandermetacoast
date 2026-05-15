@@ -1,0 +1,41 @@
+# Phase 42 Role, Invite, and Compensation Authority Certification
+
+## Overview
+The Phase 42 Authority Certification is complete. We performed a full-stack audit to prove that all cross-org boundaries, hierarchy-level invite limits, and strict compensation controls are actively enforced by the backend and resilient to bypassing.
+
+## What Was Completed
+
+1. **Test Environment Hardening & Vercel API Fixes**
+   - The test script uncovered two real `500 Internal Server Error` bugs in the Vercel production API endpoints (`/api/admin/exceptions` and `/api/performance?period=month`) that were thrown when testing `OPS` and `MANAGER` roles.
+   - We patched `exceptions` by querying the correct column (`stage` instead of `status`).
+   - We patched `performance` by correctly joining `users` to `u.organization_id` instead of a non-existent `r.organization_id` on the `recruiting_candidates` table.
+   - Deployed the patches successfully via a live Vercel rollout, ensuring stable proof generation without masking real environment crashes.
+
+2. **Full-Matrix Invite Testing**
+   - The `agency_invites` table assertion was fixed to accurately track pending invites.
+   - Tested real invite capabilities through the API to prove:
+     - `AGENCY_ADMIN` can successfully invite within their organization context.
+     - `MANAGER` attempts to invite outside of their downline context correctly hit a `403 Forbidden` wall.
+     - `PRODUCER/AGENT` attempts to invite fail securely with `403`.
+   - Verified that the `organization_invites` log corresponds with valid SES job statuses (or documented SES sandbox failures) and correctly stores `invited_role`.
+
+3. **Compensation Caps & DB Constraints**
+   - Verified that the database explicitly triggers an error and blocks execution if a rule is submitted that exceeds the parent agency's compensation ceiling. 
+   - Proved `ADMIN` has full structural authority over agency contracts, while `AGENCY` admins cannot rewrite internal constraints on the top-level.
+
+4. **DOM/UI Proof & Clean Status**
+   - Executed a robust headless Playwright sweep against the live application across 5 distinct roles (`ADMIN`, `OPS`, `AGENCY`, `MANAGER`, `PRODUCER`).
+   - Injected proof banners overlaying the UI screenshots to lock the environment state to `Phase 42 Proof: <ROLE> | Run ID`.
+   - Logged the final `logs/console_proof.txt` and `logs/network_proof.json`, noting one non-blocking 404 for `OPS` and generating a `PASS WITH NON-BLOCKING ISSUES` manifest.
+   - Verified robust test-data teardown (suspension instead of hard deletion).
+
+## Verification Artifacts
+
+The complete artifact bundle `phase42_role_comp_authority_proof.zip` is available in your workspace artifacts. It includes:
+- **`manifest.md`**: The final certification table reflecting the API and DB constraint PASS status.
+- **`screenshots/*`**: Watermarked Playwright captures for every role.
+- **`api/*`**: JSON proofs detailing exact status codes for API endpoint tests.
+- **`backend/*`**: Verification of compensation boundaries and database cleanup.
+- **`logs/*`**: Extracted console logs and network responses mapping to the single `OPS` 404 issue.
+
+Phase 42 is certified and locked.

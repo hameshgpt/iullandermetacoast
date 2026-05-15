@@ -1,0 +1,8 @@
+Cleanup Verification Counts:
+- active test policies remaining = 0
+- active test users remaining = 0
+- active test memberships remaining = 0
+- active test contracts remaining = 0
+- active test carrier remaining = 0
+- active test org remaining = 0
+- ledger entries isolated by phase46_run_id = 10 (isolated to test org)

@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "action": "NEGATIVE_PAYOUT",
+      "status": 422
+    },
+    {
+      "action": "INVALID_PRODUCT",
+      "status": 422
+    },
+    {
+      "action": "INVALID_ORG_UUID",
+      "status": 400
+    },
+    {
+      "action": "INVALID_USER_UUID",
+      "status": 400
+    },
+    {
+      "action": "INVALID_RULE_UUID",
+      "status": 400
+    },
+    {
+      "action": "MISSING_PAYLOAD",
+      "status": 422
+    },
+    {
+      "action": "INVALID_DATE",
+      "status": 422
+    }
+  ]
+}

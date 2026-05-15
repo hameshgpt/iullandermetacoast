@@ -29,6 +29,7 @@ export async function GET(request: NextRequest) {
                 FROM organizations o
                 LEFT JOIN organizations p ON o.parent_organization_id = p.id
                 LEFT JOIN users u ON o.owner_user_id = u.id
+                WHERE o.name NOT LIKE 'DELETED_%' AND o.is_active = true
                 ORDER BY o.created_at DESC
             `);
             

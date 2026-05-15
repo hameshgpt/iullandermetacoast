@@ -1,0 +1,56 @@
+# Phase 33 Final Production-Readiness Hardening
+
+The executive command center has been thoroughly verified, rigidly scoped, and protected against regressions of live legacy features. Phase 33 is now fully hardened for launch.
+
+## 1. True Canonical Active Counts
+I completely removed reliance on legacy role counts. `active_producer_count` and `active_agency_count` are now calculated explicitly within the snapshot engine. 
+- During `insertMetrics()`, the system dynamically queries the newly inserted `AGENT` snapshots. 
+- A user is only counted as "active" if they have genuine production in the snapshot window (`issued_policies > 0 OR placed_policies > 0 OR gross_commission > 0`).
+- The `revenue_per_agent` is then mathematically derived strictly from this pool of true active producers, ensuring it is never artificially deflated by dormant users.
+
+## 2. Read-Layer Rigid Scoping
+The executive data access layer (`ExecutiveCommandCenterService.ts`) has been updated so that any reads relying on target users now explicitly mandate the `organization_id`.
+
+- `getExecutiveOverview`, `getTrendSeries`, `getProducerBenchmarks`, and `getCohortEconomics` dynamically mandate `organization_id` along with `target_user_id` when invoking `MANAGER_DOWNLINE` or `SELF_ONLY` scopes.
+- **Manager Rule Enforced**: The `MANAGER_DOWNLINE` scope pushes both `user.id` and `user.organization_id` into the recursive CTE resolution. This strictly confines them to agents carrying their specific `manager_id` within their organization, fully blocking access to peers or the broader office.
+- **Dynamic Window Filtering**: The `filters.issue_date_from` and `filters.issue_date_to` arguments are now explicitly intercepted and applied to all read functions. Instead of hardcoding to the latest snapshot, methods like `getExecutiveOverview` will safely resolve the latest valid snapshot constrained to `snapshot_date <= issue_date_to`, and `getTrendSeries` will bound its time-series output exactly to the passed period parameters.
+
+## 3. Deterministic Benchmark CTE Patch
+The `generateBenchmarks` method was updated to use the same deterministic `primary_memberships` CTE applied in the 040 migration.
+- `ORG` and `MANAGER_GROUP` benchmark generation both now join against a safe, deduplicated CTE `DISTINCT ON (user_id)` rather than directly hitting `organization_memberships`.
+- This permanently protects against duplicate rows inflating benchmarks if an agent accrues multiple active memberships.
+
+## 4. Secure Cron Trigger Endpoint
+I added a new API route specifically to handle nightly snapshots securely.
+
+- **Endpoint**: `/api/admin/executive/snapshots/generate`
+- **Method**: `POST`
+- **Security**: Guarded by `requireUser()` validating the `ADMIN` or `OPS` role.
+- **Timezone**: Safely inherits the `AT TIME ZONE 'America/New_York'` rule already embedded in the service layer's SQL defaults.
+- This is ready to be hooked up to your Vercel Cron.
+
+## 4. Legacy Service Preservation
+- **Live Leaderboards**: Confirmed that `leaderboards.service.ts` directly queries operational transaction records (`deals`, `policies`, etc.) via `leaderboards.repo.ts`. The executive metric snapshot engine operates entirely independently and does not replace or interfere with the live dashboards.
+- **Milestones**: Confirmed that `achievements.service.ts` simulates the live leaderboard service directly to calculate ranks, and remains completely disconnected from the executive snapshots. Agent milestone badging remains fully intact and natively scoped.
+
+## 5. Final Verification Proof Run
+
+The build suite and dual-pass validation sequences completed with zero errors:
+
+1. `npx tsc --noEmit` & `npm run build`: **PASSED cleanly**
+2. Clean `039` followed by rigid `040` repair: **PASSED cleanly**
+3. `scratch_verify_phase33.ts` (Pass 1 - Clean Run): **PASSED**
+4. `scratch_verify_phase33.ts` (Pass 2 - Idempotency Run): **PASSED** (0 duplicate constraint violations, 0 inference failures)
+
+> [!SUCCESS]
+> **Role Access Smoke Test Output**
+> ```text
+> --- Role Scoping Verification ---
+> Master Admin Scope (GLOBAL): PASSED
+> Agency Owner Scope (ORG_DOWNLINE): PASSED
+> Manager Scope (MANAGER_DOWNLINE): PASSED
+> Agent Scope (SELF_ONLY): PASSED
+> All role scope reads correctly built.
+> ```
+
+Phase 33 is fully locked and approved for production deployment.

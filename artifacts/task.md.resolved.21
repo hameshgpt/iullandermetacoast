@@ -1,0 +1,11 @@
+# Phase 36 Execution Checklist
+
+- `[ ]` 1. **Cron Endpoint Formulation**: Create `app/api/cron/snapshots/route.ts` with strict `CRON_SECRET` Bearer auth, America/New_York date extraction, and `200` HTTP handling for `CONCURRENCY_LOCKED`.
+- `[ ]` 2. **Vercel Cron Registration**: Append the `30 8 * * *` snapshot trigger to `vercel.json`.
+- `[ ]` 3. **Freshness Service Engine**: Extend the backend to compute 3-table exact freshness metrics (latest dates, row counts, and stale-warning boundary logic).
+- `[ ]` 4. **Freshness Indicator UI**: Build `BookFreshnessIndicator` capturing the exact 3-table output and resolving the 48-hour `is_stale` UI state.
+- `[ ]` 5. **Force Generate Button UI**: Build the Admin/Ops-only client component pushing `POST` to `/api/admin/book/snapshots/generate` with zero payload body.
+- `[ ]` 6. **Generic Table Mapper Stabilization**: Modify `BookOverviewCards`, `CarrierMixTable`, `AgencyBookQualityTable`, `ManagerBookQualityTable`, and `ProducerBookQualityTable` to strictly map exact domain properties (e.g. `carrier_name`, `organization_name`, `first_name` + `last_name`).
+- `[ ]` 7. **Admin Dashboard Integration**: Replace hardcoded mocks in `app/(dashboard)/admin/book/page.tsx` with true Server Component API hooks locked natively to the `GLOBAL` scope.
+- `[ ]` 8. **Agency Dashboard Integration**: Replace hardcoded mocks in `app/(dashboard)/agency/book/page.tsx` with true Server Component API hooks locked natively to the `ORG_DOWNLINE` scope.
+- `[ ]` 9. **Phase 36 Proof Matrix Construction**: Build and run `scratch_verify_phase36.ts` validating cron auth logic, 401/200 HTTP statuses, hardcoded scope immutability, 3-table freshness logic, and mapper schema verification.

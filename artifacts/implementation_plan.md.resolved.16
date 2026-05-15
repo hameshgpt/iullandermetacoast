@@ -1,0 +1,83 @@
+# Phase 39: In-App Alert UI, Tuning, and Executive Filters
+
+This plan details the implementation of a comprehensive in-app UI for managing, analyzing, and tuning Executive Book Intelligence Alerts. It also includes the defense-in-depth authorization fix requested for the backend.
+
+## User Review Required
+
+- **Placement of Tuning UI:** The tuning UI will be restricted to Admin/Ops roles. I propose placing the `BookAlertTuningPanel` inside the Admin Diagnostics (`/admin/diagnostics/page.tsx`) dashboard or inside a dedicated tab in the `BookAlertsPanel` itself when viewed by an Admin. The plan defaults to embedding it as a tab within the `BookAlertsPanel` for localized context. Please confirm if this is acceptable.
+- **Rule Tuning Capabilities:** The tuning UI will allow Admin/Ops to toggle `is_enabled`, adjust `severity`, `threshold_value`, and `lookback_days`.
+
+## Proposed Changes
+
+---
+
+### Backend Service Updates
+
+#### [MODIFY] `lib/services/book-intelligence-alerts.service.ts`
+- **Defense-in-Depth:** Update the `MANAGER_DOWNLINE_CTE` read logic in `getOpenAlertsForUser` to enforce `organization_id = $2` on the `AGENT` scope branch.
+- **Expanded Fetching:** Create a new `getAlertsForUser(user, scopeType, filters)` method that replaces `getOpenAlertsForUser` (or extends it). It will support filtering by:
+  - `status` array (e.g., `['OPEN', 'ACKNOWLEDGED']` vs `['RESOLVED', 'DISMISSED']`)
+  - `severity`
+  - `scope_type`
+  - `carrier_id`, `organization_id`, `target_user_id`
+- **Rule Management:** Implement `getAlertRules()` and `updateAlertRule(ruleId, updates, user)` to support the tuning UI.
+
+---
+
+### API Routes
+
+#### [NEW] `app/api/book/alerts/route.ts`
+- Exposes `GET` endpoint for the frontend to fetch alerts with arbitrary filters using `getAlertsForUser`.
+
+#### [NEW] `app/api/book/alert-rules/route.ts`
+- Exposes `GET` endpoint to list all `book_alert_rules` for Admin/Ops.
+
+#### [NEW] `app/api/book/alert-rules/[id]/route.ts`
+- Exposes `PATCH` endpoint for Admin/Ops to tune rule parameters (`is_enabled`, `severity`, `threshold_value`, `lookback_days`).
+
+#### [MODIFY] `app/api/book/alerts/[id]/status/route.ts`
+- Ensure it properly enforces Admin/Ops only for `DISMISSED` and `RESOLVED` status transitions.
+
+---
+
+### Frontend Components
+
+#### [MODIFY] `components/book/BookAlertsPanel.tsx`
+- Convert into a tabbed interface:
+  - **Tab 1: Active Alerts** (OPEN, ACKNOWLEDGED)
+  - **Tab 2: Alert History** (RESOLVED, DISMISSED)
+  - **Tab 3: Rule Tuning** (Admin/Ops only)
+- Integrate a robust filtering sidebar or top-bar for severity, scope, carrier, etc.
+
+#### [NEW] `components/book/AlertDrilldownModal.tsx`
+- A modal that opens when clicking "View Details" on an alert.
+- Displays: `metric_name`, `metric_value`, `comparison_value`, `threshold_value`, `snapshot_date`, `rule_key`, and JSON `metadata` context (e.g., occurrence count, first detected date).
+
+#### [NEW] `components/book/BookAlertTuningPanel.tsx`
+- A data grid displaying all `book_alert_rules`.
+- Inline editing capabilities for `threshold_value`, `lookback_days`, `severity`, and an enable/disable toggle.
+- Submits updates via the `PATCH` API.
+
+---
+
+### Dashboard Integrations
+
+#### [MODIFY] `app/(dashboard)/admin/book/page.tsx`
+- Ensure `BookAlertsPanel` is properly instantiated.
+
+#### [MODIFY] `app/(dashboard)/agency/book/page.tsx`
+- Ensure `BookAlertsPanel` is properly instantiated for Agency scoped visibility.
+
+#### [MODIFY] `app/(dashboard)/admin/diagnostics/page.tsx`
+- Embed `BookAlertsPanel` (or a global system health focused version) to expose `GLOBAL` system health alerts alongside existing diagnostics.
+
+## Verification Plan
+
+### Automated Tests
+- Run `scratch_verify_phase38_alerts.ts` (or a Phase 39 variant) to ensure the defense-in-depth SQL change does not break existing MANAGER downline access.
+
+### Manual Verification
+- **RBAC Checks:** Log in as Admin, Agency, Manager, and Producer. Verify `BookAlertsPanel` only shows permitted alerts via API.
+- **Actions:** Confirm Managers can Acknowledge but not Dismiss/Resolve. Confirm Admin can Dismiss/Resolve.
+- **Tuning:** Log in as Admin, modify a rule's threshold via the Tuning Panel, and verify the `book_alert_rules` DB table reflects the change.
+- **History:** Verify dismissing an alert moves it from Active to History tabs without requiring a page reload.

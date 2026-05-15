@@ -1,0 +1,27 @@
+=== Phase 51 Commission Math ===
+
+[BASELINE] Agency A (Cap: 110%, Manager: 80%, Agent: 60%, Prem: 1000, Adv: 9)
+Agency Gross = 1100.00 (Expected 1100.00)
+Agent Payout = 450.00 (Expected 450.00)
+Manager Override = 150.00 (Expected 150.00)
+Agency Spread = 500.00 (Expected 500.00)
+
+[BASELINE] Agency B (Cap: 120%, Manager: 90%, Agent: 70%, Prem: 1000, Adv: 9)
+Agency Gross = 1200.00 (Expected 1200.00)
+Agent Payout = 525.00 (Expected 525.00)
+Manager Override = 150.00 (Expected 150.00)
+Agency Spread = 525.00 (Expected 525.00)
+
+[FINAL] Agency A (Cap: 110%, Manager: 80%, Agent: 75%, Prem: 1000, Adv: 9)
+Agency Gross = 1100.00 (Expected 1100.00)
+Agent Payout = 562.50 (Expected 562.50)
+Manager Override = 37.50 (Expected 37.50)
+Agency Spread = 500.00 (Expected 500.00)
+
+Agency B (Cap: 120%, Manager: 90%, Agent: 70%, Prem: 1000, Adv: 9)
+Agency B (Cap: 120%, Manager: 90%, Agent: 85%, Prem: 1000, Adv: 9)
+Agency Gross = 1200.00 (Expected 1200.00)
+Agent Payout = 637.50 (Expected 637.50)
+Manager Override = 37.50 (Expected 37.50)
+Agency Spread = 525.00 (Expected 525.00)
+

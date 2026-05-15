@@ -1,0 +1,505 @@
+=== Phase 43 Audit Logs ===
+Run ID: run_1778421386347
+
+Audit Logs:
+[
+  {
+    "id": "e74c7f6f-8803-4bf1-8500-13e19cc03e1b",
+    "user_id": "7be16f4d-8a61-46c4-a572-468f10ea4c3d",
+    "action_type": "CONTRACT_MUTATION_DENIED",
+    "entity_type": "ORGANIZATION_CONTRACT",
+    "entity_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "old_values": null,
+    "new_values": null,
+    "source": "UI_ADMIN",
+    "created_at": "2026-05-10T13:56:29.246Z",
+    "actor_role": "AGENT",
+    "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "target_user_id": null,
+    "denied_reason": "Only ADMIN may mutate agency contracts",
+    "metadata": {
+      "route": "/api/admin/agencies/[id]/contracts",
+      "method": "POST"
+    }
+  },
+  {
+    "id": "a7781d35-7bd3-4a35-a9c0-4b5f3d8867db",
+    "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+    "action_type": "CONTRACT_MUTATION_DENIED",
+    "entity_type": "ORGANIZATION_CONTRACT",
+    "entity_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "old_values": null,
+    "new_values": null,
+    "source": "UI_ADMIN",
+    "created_at": "2026-05-10T13:56:29.158Z",
+    "actor_role": "MANAGER",
+    "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "target_user_id": null,
+    "denied_reason": "Only ADMIN may mutate agency contracts",
+    "metadata": {
+      "route": "/api/admin/agencies/[id]/contracts",
+      "method": "POST"
+    }
+  },
+  {
+    "id": "fcce6794-9aca-421a-a9cb-699674b462e6",
+    "user_id": "4936fd87-36ce-4238-8acc-97eaedc466f6",
+    "action_type": "CONTRACT_MUTATION_DENIED",
+    "entity_type": "ORGANIZATION_CONTRACT",
+    "entity_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "old_values": null,
+    "new_values": null,
+    "source": "UI_ADMIN",
+    "created_at": "2026-05-10T13:56:29.081Z",
+    "actor_role": "MANAGER",
+    "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "target_user_id": null,
+    "denied_reason": "Only ADMIN may mutate agency contracts",
+    "metadata": {
+      "route": "/api/admin/agencies/[id]/contracts",
+      "method": "POST"
+    }
+  },
+  {
+    "id": "b7ae48b6-cda5-4587-9296-0ff18ad81428",
+    "user_id": "02bc122f-465e-4a14-9422-6f6343af8183",
+    "action_type": "CONTRACT_MUTATION_DENIED",
+    "entity_type": "ORGANIZATION_CONTRACT",
+    "entity_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "old_values": null,
+    "new_values": null,
+    "source": "UI_ADMIN",
+    "created_at": "2026-05-10T13:56:28.965Z",
+    "actor_role": "OPS",
+    "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "target_user_id": null,
+    "denied_reason": "Only ADMIN may mutate agency contracts",
+    "metadata": {
+      "route": "/api/admin/agencies/[id]/contracts",
+      "method": "DELETE"
+    }
+  },
+  {
+    "id": "585c6f51-0d0c-41c2-9f79-33505bfe2fd5",
+    "user_id": "02bc122f-465e-4a14-9422-6f6343af8183",
+    "action_type": "CONTRACT_MUTATION_DENIED",
+    "entity_type": "ORGANIZATION_CONTRACT",
+    "entity_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "old_values": null,
+    "new_values": null,
+    "source": "UI_ADMIN",
+    "created_at": "2026-05-10T13:56:28.838Z",
+    "actor_role": "OPS",
+    "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "target_user_id": null,
+    "denied_reason": "Only ADMIN may mutate agency contracts",
+    "metadata": {
+      "route": "/api/admin/agencies/[id]/contracts",
+      "method": "PATCH"
+    }
+  },
+  {
+    "id": "004e8954-d20b-48cd-a678-0734e9ba68e0",
+    "user_id": "02bc122f-465e-4a14-9422-6f6343af8183",
+    "action_type": "CONTRACT_MUTATION_DENIED",
+    "entity_type": "ORGANIZATION_CONTRACT",
+    "entity_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "old_values": null,
+    "new_values": null,
+    "source": "UI_ADMIN",
+    "created_at": "2026-05-10T13:56:28.740Z",
+    "actor_role": "OPS",
+    "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "target_user_id": null,
+    "denied_reason": "Only ADMIN may mutate agency contracts",
+    "metadata": {
+      "route": "/api/admin/agencies/[id]/contracts",
+      "method": "PUT"
+    }
+  },
+  {
+    "id": "b22b0a05-1b21-45d1-a9df-d4740b178873",
+    "user_id": "02bc122f-465e-4a14-9422-6f6343af8183",
+    "action_type": "CONTRACT_MUTATION_DENIED",
+    "entity_type": "ORGANIZATION_CONTRACT",
+    "entity_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "old_values": null,
+    "new_values": null,
+    "source": "UI_ADMIN",
+    "created_at": "2026-05-10T13:56:28.653Z",
+    "actor_role": "OPS",
+    "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "target_user_id": null,
+    "denied_reason": "Only ADMIN may mutate agency contracts",
+    "metadata": {
+      "route": "/api/admin/agencies/[id]/contracts",
+      "method": "POST"
+    }
+  },
+  {
+    "id": "7aafad70-4e5e-465d-b953-4f50f18c42f4",
+    "user_id": "5e9794a6-d0cc-429b-a34c-0ebed6c900bf",
+    "action_type": "CONTRACT_CREATED",
+    "entity_type": "ORGANIZATION_CONTRACT",
+    "entity_id": "4207191e-7c62-4009-98b6-c1e3f15666ef",
+    "old_values": null,
+    "new_values": {
+      "id": "4207191e-7c62-4009-98b6-c1e3f15666ef",
+      "is_active": true,
+      "carrier_id": "0ad966fe-d2b0-4a2c-abf6-ff83c7f04aa7",
+      "created_at": {},
+      "updated_at": {},
+      "product_type": "LIFE",
+      "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+      "effective_end_date": null,
+      "effective_start_date": {},
+      "top_contract_percent": "110.0000",
+      "allowed_agency_retention_percent": "10.0000"
+    },
+    "source": "UI_ADMIN",
+    "created_at": "2026-05-10T13:56:28.482Z",
+    "actor_role": "ADMIN",
+    "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "target_user_id": null,
+    "denied_reason": null,
+    "metadata": {}
+  }
+]
+
+System Events:
+[
+  {
+    "id": "88b9b8a7-7c34-4b1d-8d56-007d09508942",
+    "event_type": "ORG_STATUS_CHANGE",
+    "entity_type": "ORGANIZATION",
+    "entity_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+    "actor_user_id": null,
+    "payload": {
+      "new_is_active": false,
+      "old_is_active": true
+    },
+    "created_at": "2026-05-10T13:56:51.836Z"
+  },
+  {
+    "id": "aaf3afea-4720-48d4-b398-616e0e43cd3f",
+    "event_type": "USER_STATUS_CHANGE",
+    "entity_type": "USER",
+    "entity_id": "5e9794a6-d0cc-429b-a34c-0ebed6c900bf",
+    "actor_user_id": null,
+    "payload": {
+      "new_status": "SUSPENDED",
+      "old_status": "ACTIVE",
+      "new_is_active": false,
+      "old_is_active": true,
+      "disabled_reason": "Phase 43 Automation Cleanup"
+    },
+    "created_at": "2026-05-10T13:56:51.700Z"
+  },
+  {
+    "id": "db2dbfb1-70bf-4f29-8c5a-afa822b857b4",
+    "event_type": "USER_STATUS_CHANGE",
+    "entity_type": "USER",
+    "entity_id": "7be16f4d-8a61-46c4-a572-468f10ea4c3d",
+    "actor_user_id": null,
+    "payload": {
+      "new_status": "SUSPENDED",
+      "old_status": "ACTIVE",
+      "new_is_active": false,
+      "old_is_active": true,
+      "disabled_reason": "Phase 43 Automation Cleanup"
+    },
+    "created_at": "2026-05-10T13:56:51.700Z"
+  },
+  {
+    "id": "16dfeefc-eded-4ff7-834e-fa90640b0bb5",
+    "event_type": "USER_STATUS_CHANGE",
+    "entity_type": "USER",
+    "entity_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+    "actor_user_id": null,
+    "payload": {
+      "new_status": "SUSPENDED",
+      "old_status": "ACTIVE",
+      "new_is_active": false,
+      "old_is_active": true,
+      "disabled_reason": "Phase 43 Automation Cleanup"
+    },
+    "created_at": "2026-05-10T13:56:51.700Z"
+  },
+  {
+    "id": "28eef2df-0897-4514-8160-508d8c304347",
+    "event_type": "USER_STATUS_CHANGE",
+    "entity_type": "USER",
+    "entity_id": "4936fd87-36ce-4238-8acc-97eaedc466f6",
+    "actor_user_id": null,
+    "payload": {
+      "new_status": "SUSPENDED",
+      "old_status": "ACTIVE",
+      "new_is_active": false,
+      "old_is_active": true,
+      "disabled_reason": "Phase 43 Automation Cleanup"
+    },
+    "created_at": "2026-05-10T13:56:51.700Z"
+  },
+  {
+    "id": "06486c90-502f-4fcb-bdb6-880fa0e138f1",
+    "event_type": "USER_STATUS_CHANGE",
+    "entity_type": "USER",
+    "entity_id": "02bc122f-465e-4a14-9422-6f6343af8183",
+    "actor_user_id": null,
+    "payload": {
+      "new_status": "SUSPENDED",
+      "old_status": "ACTIVE",
+      "new_is_active": false,
+      "old_is_active": true,
+      "disabled_reason": "Phase 43 Automation Cleanup"
+    },
+    "created_at": "2026-05-10T13:56:51.700Z"
+  },
+  {
+    "id": "2c03cc8f-9416-476f-8507-626bafb6b073",
+    "event_type": "UPDATE_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "5cd8b749-5dc9-4c55-938a-afd670621364",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "5cd8b749-5dc9-4c55-938a-afd670621364",
+        "user_id": "4936fd87-36ce-4238-8acc-97eaedc466f6",
+        "is_active": false,
+        "created_at": "2026-05-10T13:56:26.877621+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T13:56:26.877621+00:00",
+        "membership_role": "ORG_OWNER",
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "reports_to_user_id": null
+      },
+      "old": {
+        "id": "5cd8b749-5dc9-4c55-938a-afd670621364",
+        "user_id": "4936fd87-36ce-4238-8acc-97eaedc466f6",
+        "is_active": true,
+        "created_at": "2026-05-10T13:56:26.877621+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T13:56:26.877621+00:00",
+        "membership_role": "ORG_OWNER",
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "reports_to_user_id": null
+      },
+      "user_id": "4936fd87-36ce-4238-8acc-97eaedc466f6",
+      "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55"
+    },
+    "created_at": "2026-05-10T13:56:51.653Z"
+  },
+  {
+    "id": "80a510ed-a898-49bc-8900-b326e216eddb",
+    "event_type": "UPDATE_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "113b5f5c-918a-4722-9505-a36b685c0291",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "113b5f5c-918a-4722-9505-a36b685c0291",
+        "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+        "is_active": false,
+        "created_at": "2026-05-10T13:56:26.967435+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T13:56:26.967435+00:00",
+        "membership_role": "ORG_MANAGER",
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "reports_to_user_id": "4936fd87-36ce-4238-8acc-97eaedc466f6"
+      },
+      "old": {
+        "id": "113b5f5c-918a-4722-9505-a36b685c0291",
+        "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+        "is_active": true,
+        "created_at": "2026-05-10T13:56:26.967435+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T13:56:26.967435+00:00",
+        "membership_role": "ORG_MANAGER",
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "reports_to_user_id": "4936fd87-36ce-4238-8acc-97eaedc466f6"
+      },
+      "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+      "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55"
+    },
+    "created_at": "2026-05-10T13:56:51.610Z"
+  },
+  {
+    "id": "4eac4743-77d3-4a47-b769-020b27f3ad31",
+    "event_type": "UPDATE_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "7c382bb0-aab8-4372-87a0-ed350cdaf942",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "7c382bb0-aab8-4372-87a0-ed350cdaf942",
+        "user_id": "7be16f4d-8a61-46c4-a572-468f10ea4c3d",
+        "is_active": false,
+        "created_at": "2026-05-10T13:56:27.057659+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T13:56:27.057659+00:00",
+        "membership_role": "ORG_AGENT",
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "reports_to_user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0"
+      },
+      "old": {
+        "id": "7c382bb0-aab8-4372-87a0-ed350cdaf942",
+        "user_id": "7be16f4d-8a61-46c4-a572-468f10ea4c3d",
+        "is_active": true,
+        "created_at": "2026-05-10T13:56:27.057659+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T13:56:27.057659+00:00",
+        "membership_role": "ORG_AGENT",
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "reports_to_user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0"
+      },
+      "user_id": "7be16f4d-8a61-46c4-a572-468f10ea4c3d",
+      "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55"
+    },
+    "created_at": "2026-05-10T13:56:51.561Z"
+  },
+  {
+    "id": "31c54e11-2169-463b-b000-a3941e8f7dd7",
+    "event_type": "UPDATE_COMP_RULE",
+    "entity_type": "COMP_RULE",
+    "entity_id": "d42943f6-37b0-4e81-aa5a-08d95d732cf5",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "d42943f6-37b0-4e81-aa5a-08d95d732cf5",
+        "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+        "carrier_id": "0ad966fe-d2b0-4a2c-abf6-ff83c7f04aa7",
+        "created_at": "2026-05-10T13:56:29.2949+00:00",
+        "updated_at": "2026-05-10T13:56:29.2949+00:00",
+        "payout_role": "AGENT",
+        "product_type": "LIFE",
+        "advance_months": null,
+        "payout_percent": 100,
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "created_by_user_id": "5e9794a6-d0cc-429b-a34c-0ebed6c900bf",
+        "effective_end_date": "2026-05-10",
+        "effective_start_date": "2025-01-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "old": {
+        "id": "d42943f6-37b0-4e81-aa5a-08d95d732cf5",
+        "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+        "carrier_id": "0ad966fe-d2b0-4a2c-abf6-ff83c7f04aa7",
+        "created_at": "2026-05-10T13:56:29.2949+00:00",
+        "updated_at": "2026-05-10T13:56:29.2949+00:00",
+        "payout_role": "AGENT",
+        "product_type": "LIFE",
+        "advance_months": null,
+        "payout_percent": 100,
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "created_by_user_id": "5e9794a6-d0cc-429b-a34c-0ebed6c900bf",
+        "effective_end_date": null,
+        "effective_start_date": "2025-01-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+      "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55"
+    },
+    "created_at": "2026-05-10T13:56:51.346Z"
+  },
+  {
+    "id": "7c03cbab-49ce-41b6-87d4-9bd131fc4e42",
+    "event_type": "INSERT_COMP_RULE",
+    "entity_type": "COMP_RULE",
+    "entity_id": "d42943f6-37b0-4e81-aa5a-08d95d732cf5",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "d42943f6-37b0-4e81-aa5a-08d95d732cf5",
+        "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+        "carrier_id": "0ad966fe-d2b0-4a2c-abf6-ff83c7f04aa7",
+        "created_at": "2026-05-10T13:56:29.2949+00:00",
+        "updated_at": "2026-05-10T13:56:29.2949+00:00",
+        "payout_role": "AGENT",
+        "product_type": "LIFE",
+        "advance_months": null,
+        "payout_percent": 100,
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "created_by_user_id": "5e9794a6-d0cc-429b-a34c-0ebed6c900bf",
+        "effective_end_date": null,
+        "effective_start_date": "2025-01-01",
+        "contract_assignment_type": "INTERNAL_PAYOUT"
+      },
+      "old": null,
+      "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+      "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55"
+    },
+    "created_at": "2026-05-10T13:56:29.294Z"
+  },
+  {
+    "id": "1b7f7f6b-997d-4ace-be1f-9d90c59e0e3b",
+    "event_type": "INSERT_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "7c382bb0-aab8-4372-87a0-ed350cdaf942",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "7c382bb0-aab8-4372-87a0-ed350cdaf942",
+        "user_id": "7be16f4d-8a61-46c4-a572-468f10ea4c3d",
+        "is_active": true,
+        "created_at": "2026-05-10T13:56:27.057659+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T13:56:27.057659+00:00",
+        "membership_role": "ORG_AGENT",
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "reports_to_user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0"
+      },
+      "old": null,
+      "user_id": "7be16f4d-8a61-46c4-a572-468f10ea4c3d",
+      "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55"
+    },
+    "created_at": "2026-05-10T13:56:27.057Z"
+  },
+  {
+    "id": "53b6bf4c-e5de-41c2-a45b-68d083fe3d13",
+    "event_type": "INSERT_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "113b5f5c-918a-4722-9505-a36b685c0291",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "113b5f5c-918a-4722-9505-a36b685c0291",
+        "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+        "is_active": true,
+        "created_at": "2026-05-10T13:56:26.967435+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T13:56:26.967435+00:00",
+        "membership_role": "ORG_MANAGER",
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "reports_to_user_id": "4936fd87-36ce-4238-8acc-97eaedc466f6"
+      },
+      "old": null,
+      "user_id": "c4f29589-c784-4ec1-b625-915e34eab4d0",
+      "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55"
+    },
+    "created_at": "2026-05-10T13:56:26.967Z"
+  },
+  {
+    "id": "58dd2499-3898-491b-a2ac-48a29c52ed0b",
+    "event_type": "INSERT_MEMBERSHIP",
+    "entity_type": "MEMBERSHIP",
+    "entity_id": "5cd8b749-5dc9-4c55-938a-afd670621364",
+    "actor_user_id": null,
+    "payload": {
+      "new": {
+        "id": "5cd8b749-5dc9-4c55-938a-afd670621364",
+        "user_id": "4936fd87-36ce-4238-8acc-97eaedc466f6",
+        "is_active": true,
+        "created_at": "2026-05-10T13:56:26.877621+00:00",
+        "is_primary": true,
+        "updated_at": "2026-05-10T13:56:26.877621+00:00",
+        "membership_role": "ORG_OWNER",
+        "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55",
+        "reports_to_user_id": null
+      },
+      "old": null,
+      "user_id": "4936fd87-36ce-4238-8acc-97eaedc466f6",
+      "organization_id": "ccd0e68a-207a-4b1d-977f-a6fe0e908d55"
+    },
+    "created_at": "2026-05-10T13:56:26.877Z"
+  }
+]

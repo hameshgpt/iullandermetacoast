@@ -1,0 +1,146 @@
+[
+  {
+    "role": "AGENCY",
+    "method": "GET",
+    "url": "/api/book/alerts?scope=GLOBAL",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested GLOBAL"
+  },
+  {
+    "role": "AGENCY",
+    "method": "GET",
+    "url": "/api/book/alerts?organization_id=d3200570-a819-4b3e-a18e-d8772fca2f69",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested BAD_ORG"
+  },
+  {
+    "role": "AGENCY",
+    "method": "GET",
+    "url": "/api/book/alerts?target_user_id=9e925818-b6c1-4d28-a57d-3b2268af4675",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested BAD_USER"
+  },
+  {
+    "role": "AGENCY",
+    "method": "GET",
+    "url": "/api/book/alerts?carrier_id=55555555-5555-5555-5555-555555555555",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested BAD_CARRIER"
+  },
+  {
+    "role": "AGENCY",
+    "method": "GET",
+    "url": "/api/book/alerts?target_user_id=not_a_uuid",
+    "status": 400,
+    "row_count": 0,
+    "notes": "Tested INVALID_UUID_USER"
+  },
+  {
+    "role": "AGENCY",
+    "method": "GET",
+    "url": "/api/book/alerts?organization_id=not_a_uuid",
+    "status": 400,
+    "row_count": 0,
+    "notes": "Tested INVALID_UUID_ORG"
+  },
+  {
+    "role": "MANAGER",
+    "method": "GET",
+    "url": "/api/book/alerts?scope=GLOBAL",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested GLOBAL"
+  },
+  {
+    "role": "MANAGER",
+    "method": "GET",
+    "url": "/api/book/alerts?organization_id=d3200570-a819-4b3e-a18e-d8772fca2f69",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested BAD_ORG"
+  },
+  {
+    "role": "MANAGER",
+    "method": "GET",
+    "url": "/api/book/alerts?target_user_id=9e925818-b6c1-4d28-a57d-3b2268af4675",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested BAD_USER"
+  },
+  {
+    "role": "MANAGER",
+    "method": "GET",
+    "url": "/api/book/alerts?carrier_id=55555555-5555-5555-5555-555555555555",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested BAD_CARRIER"
+  },
+  {
+    "role": "MANAGER",
+    "method": "GET",
+    "url": "/api/book/alerts?target_user_id=not_a_uuid",
+    "status": 400,
+    "row_count": 0,
+    "notes": "Tested INVALID_UUID_USER"
+  },
+  {
+    "role": "MANAGER",
+    "method": "GET",
+    "url": "/api/book/alerts?organization_id=not_a_uuid",
+    "status": 400,
+    "row_count": 0,
+    "notes": "Tested INVALID_UUID_ORG"
+  },
+  {
+    "role": "PRODUCER",
+    "method": "GET",
+    "url": "/api/book/alerts?scope=GLOBAL",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested GLOBAL"
+  },
+  {
+    "role": "PRODUCER",
+    "method": "GET",
+    "url": "/api/book/alerts?organization_id=d3200570-a819-4b3e-a18e-d8772fca2f69",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested BAD_ORG"
+  },
+  {
+    "role": "PRODUCER",
+    "method": "GET",
+    "url": "/api/book/alerts?target_user_id=9e925818-b6c1-4d28-a57d-3b2268af4675",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested BAD_USER"
+  },
+  {
+    "role": "PRODUCER",
+    "method": "GET",
+    "url": "/api/book/alerts?carrier_id=55555555-5555-5555-5555-555555555555",
+    "status": 200,
+    "row_count": 0,
+    "notes": "Tested BAD_CARRIER"
+  },
+  {
+    "role": "PRODUCER",
+    "method": "GET",
+    "url": "/api/book/alerts?target_user_id=not_a_uuid",
+    "status": 400,
+    "row_count": 0,
+    "notes": "Tested INVALID_UUID_USER"
+  },
+  {
+    "role": "PRODUCER",
+    "method": "GET",
+    "url": "/api/book/alerts?organization_id=not_a_uuid",
+    "status": 400,
+    "row_count": 0,
+    "notes": "Tested INVALID_UUID_ORG"
+  }
+]
