@@ -10,6 +10,7 @@ export default function AgencyAdminLayout({ children, params }: { children: Reac
     const [agencyName, setAgencyName] = useState('Agency Details');
     const [hasContracts, setHasContracts] = useState(true); // default true to avoid flicker
     const [hasOwner, setHasOwner] = useState(true);
+    const [orgType, setOrgType] = useState('DOWNLINE_AGENCY');
     
     useEffect(() => {
         // Fetch agency name
@@ -20,8 +21,8 @@ export default function AgencyAdminLayout({ children, params }: { children: Reac
                     const ag = data.agencies.find((a: any) => a.id === params.organizationId);
                     if (ag) {
                         setAgencyName(ag.name);
-                        // If they don't have an owner user ID mapped, or just generally check
                         setHasOwner(!!ag.owner_user_id);
+                        setOrgType(ag.org_type);
                     }
                 }
             })
@@ -93,13 +94,13 @@ export default function AgencyAdminLayout({ children, params }: { children: Reac
                         href={`/admin/agencies/${params.organizationId}/contracts`}
                         className={`${isContracts ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
                     >
-                        Agency Comp Schedule
+                        {orgType === 'MASTER_AGENCY' ? 'Direct Agent Comp' : 'Agency Comp Schedule'}
                     </Link>
                     <Link
                         href={`/admin/agencies/${params.organizationId}/team`}
                         className={`${isTeam ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
                     >
-                        Team
+                        {orgType === 'MASTER_AGENCY' ? 'Internal Team' : 'Agency Team'}
                     </Link>
                 </nav>
             </div>

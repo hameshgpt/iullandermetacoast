@@ -34,12 +34,13 @@ async function runTest() {
 
     await pool.query(`INSERT INTO organizations (id, name, org_type) VALUES ($1, 'Privacy Test Agency', 'DOWNLINE_AGENCY')`, [orgId]);
     await pool.query(`
-        INSERT INTO users (id, email, first_name, last_name, role, membership_role, organization_id, status, session_version)
+        INSERT INTO users (id, email, first_name, last_name, role, organization_id, status, session_version)
         VALUES 
-        ($1, 'owner_priv@test.com', 'Owner', 'Priv', 'AGENCY_OWNER', 'AGENCY_OWNER', $5, 'ACTIVE', 1),
-        ($2, 'mgr_priv@test.com', 'Manager', 'Priv', 'MANAGER', 'MANAGER', $5, 'ACTIVE', 1),
-        ($3, 'agent_priv@test.com', 'Agent', 'Priv', 'AGENT', 'AGENT', $5, 'ACTIVE', 1)
-    `, [ownerId, managerId, agentId, null, orgId]);
+        ($1, 'owner_priv@test.com', 'Owner', 'Priv', 'MANAGER', $4, 'ACTIVE', 1),
+        ($2, 'mgr_priv@test.com', 'Manager', 'Priv', 'MANAGER', $4, 'ACTIVE', 1),
+        ($3, 'agent_priv@test.com', 'Agent', 'Priv', 'AGENT', $4, 'ACTIVE', 1)
+    `, [ownerId, managerId, agentId, orgId]);
+    await pool.query(`UPDATE organizations SET owner_user_id = $1 WHERE id = $2`, [ownerId, orgId]);
 
     const { rows: adminRows } = await pool.query(`SELECT id, session_version FROM users WHERE role='ADMIN' AND status='ACTIVE' LIMIT 1`);
     const adminId = adminRows[0].id;

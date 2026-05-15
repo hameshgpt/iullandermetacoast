@@ -1,0 +1,12 @@
+{
+  "target_domain": "https://www.metacoastfinancial.com",
+  "timestamp": "2026-05-15T20:07:53.471Z",
+  "role_verifications": {
+    "admin_can_see_master_comp_grid": true,
+    "agency_owner_hidden_ffl": true,
+    "manager_hidden_ffl": true,
+    "agent_hidden_ffl": true
+  },
+  "no_ffl_terms_in_downline": true,
+  "pass": true
+}

@@ -11,6 +11,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [showForm, setShowForm] = useState(false);
+    const [orgType, setOrgType] = useState('DOWNLINE_AGENCY');
     
     // Grid Options
     const [gridRows, setGridRows] = useState<any[]>([]);
@@ -33,9 +34,21 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
     const fflLevels = [145, 140, 135, 130, 125, 120, 115, 110, 105, 100, 95, 90, 85, 80, 75, 70, 65];
 
     useEffect(() => {
+        fetchOrg();
         fetchContracts();
         fetchGrid();
     }, [params.organizationId]);
+
+    async function fetchOrg() {
+        try {
+            const res = await fetch(`/api/admin/agencies`);
+            const data = await res.json();
+            if (data.ok) {
+                const ag = data.agencies.find((a: any) => a.id === params.organizationId);
+                if (ag) setOrgType(ag.org_type);
+            }
+        } catch (e) {}
+    }
 
     async function fetchContracts() {
         try {
@@ -140,12 +153,16 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
     return (
         <div className="w-full relative space-y-6">
             <div className="flex justify-between items-center">
-                <h2 className="text-xl font-semibold text-slate-800">Agency Comp Schedule</h2>
+                <h2 className="text-xl font-semibold text-slate-800">
+                    {orgType === 'MASTER_AGENCY' ? 'House Available Comp Schedule' : 'Agency Comp Schedule'}
+                </h2>
                 
                 {isAdmin && (
                     <div className="flex flex-col items-end gap-2">
                         <div className="text-[12px] text-slate-500 max-w-[300px] text-right">
-                            Select the agency’s contract level. The system will apply the corresponding carrier/product max comp rows from the master compensation grid.
+                            {orgType === 'MASTER_AGENCY' 
+                                ? "Select the house contract level. The system will apply the corresponding carrier/product max comp rows for direct agent caps."
+                                : "Select the agency’s contract level. The system will apply the corresponding carrier/product max comp rows from the master compensation grid."}
                         </div>
                         <div className="flex space-x-4 items-center">
                             <div className="flex bg-slate-50 border border-slate-200 rounded-lg overflow-hidden">
@@ -163,7 +180,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                                 disabled={applyingBulk}
                                 className="px-4 py-2 bg-brand-navy text-white text-sm font-medium hover:bg-brand-navy/90 transition-colors disabled:opacity-50"
                             >
-                                {applyingBulk ? 'Applying...' : 'Apply Master Comp Grid'}
+                                {applyingBulk ? 'Applying...' : orgType === 'MASTER_AGENCY' ? 'Apply Master Available Comp Grid' : 'Apply Master Comp Grid'}
                             </button>
                         </div>
 
@@ -303,7 +320,8 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                             {contracts.length === 0 && (
                                 <tr>
                                     <td colSpan={isAdmin ? 7 : 6} className="px-6 py-12 text-center text-slate-500 bg-slate-50/50">
-                                        No agency comp schedule configured. {isAdmin && "Select a Contract Level and click 'Apply Master Comp Grid' to get started."}
+                                        {orgType === 'MASTER_AGENCY' ? 'No house comp schedule configured. ' : 'No agency comp schedule configured. '}
+                                        {isAdmin && "Select a Contract Level and click 'Apply Master Comp Grid' to get started."}
                                     </td>
                                 </tr>
                             )}
