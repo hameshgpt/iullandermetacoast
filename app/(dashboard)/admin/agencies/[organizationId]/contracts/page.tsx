@@ -41,11 +41,10 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
 
     async function fetchOrg() {
         try {
-            const res = await fetch(`/api/admin/agencies`);
+            const res = await fetch(`/api/admin/agencies/${params.organizationId}`);
             const data = await res.json();
-            if (data.ok) {
-                const ag = data.agencies.find((a: any) => a.id === params.organizationId);
-                if (ag) setOrgType(ag.org_type);
+            if (data.ok && data.agency) {
+                setOrgType(data.agency.org_type);
             }
         } catch (e) {}
     }

@@ -6,12 +6,11 @@ export default function AgencyTeamAdminPage({ params }: { params: { organization
     const [orgType, setOrgType] = useState('DOWNLINE_AGENCY');
     
     useEffect(() => {
-        fetch(`/api/admin/agencies`)
+        fetch(`/api/admin/agencies/${params.organizationId}`)
             .then(res => res.json())
             .then(data => {
-                if (data.ok) {
-                    const ag = data.agencies.find((a: any) => a.id === params.organizationId);
-                    if (ag) setOrgType(ag.org_type);
+                if (data.ok && data.agency) {
+                    setOrgType(data.agency.org_type);
                 }
             })
             .catch(() => {});

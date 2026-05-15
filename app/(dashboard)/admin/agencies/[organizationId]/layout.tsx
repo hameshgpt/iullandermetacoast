@@ -14,16 +14,13 @@ export default function AgencyAdminLayout({ children, params }: { children: Reac
     
     useEffect(() => {
         // Fetch agency name
-        fetch('/api/admin/agencies')
+        fetch(`/api/admin/agencies/${params.organizationId}`)
             .then(res => res.json())
             .then(data => {
-                if (data.ok) {
-                    const ag = data.agencies.find((a: any) => a.id === params.organizationId);
-                    if (ag) {
-                        setAgencyName(ag.name);
-                        setHasOwner(!!ag.owner_user_id);
-                        setOrgType(ag.org_type);
-                    }
+                if (data.ok && data.agency) {
+                    setAgencyName(data.agency.name);
+                    setHasOwner(!!data.agency.owner_user_id);
+                    setOrgType(data.agency.org_type);
                 }
             })
             .catch(() => {});
