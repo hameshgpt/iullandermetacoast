@@ -48,7 +48,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
             const teamCreated = teamRes.rowCount !== null && teamRes.rowCount > 0;
 
             // Check user comp configured
-            const compRes = await client.query(`SELECT 1 FROM organization_user_comp_rules WHERE organization_id = $1 AND is_active = true LIMIT 1`, [params.id]);
+            const compRes = await client.query(`SELECT 1 FROM organization_user_comp_rules WHERE organization_id = $1 LIMIT 1`, [params.id]);
             const userCompConfigured = compRes.rowCount !== null && compRes.rowCount > 0;
 
             return NextResponse.json({

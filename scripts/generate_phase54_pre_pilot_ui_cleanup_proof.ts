@@ -116,7 +116,8 @@ async function runTest() {
             target_domain: url,
             unexpected_500s: unexpected500s.length,
             no_unexpected_500s: unexpected500s.length === 0,
-            total_requests: networkRequests.length
+            total_requests: networkRequests.length,
+            failed_requests: unexpected500s
         }, null, 2));
 
     } catch (e) {

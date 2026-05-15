@@ -1,20 +1,23 @@
 Retrieving project…
 Deploying meta-coasts-projects/mcfcompanysite
-Uploading [--------------------] (0.0B/647B)
-Uploading [====================] (647.0B/647B)
-Inspect: https://vercel.com/meta-coasts-projects/mcfcompanysite/ECuwotF3TUBXyJArKxA5QvoeF1Ve [7s]
-Production: https://mcfcompanysite-ew2q9x77t-meta-coasts-projects.vercel.app [7s]
-https://mcfcompanysite-ew2q9x77t-meta-coasts-projects.vercel.appBuilding...
+Uploading [--------------------] (0.0B/2MB)
+Uploading [=====---------------] (528.0KB/2MB)
+Uploading [==========----------] (1.0MB/2MB)
+Uploading [===============-----] (1.5MB/2MB)
+Uploading [====================] (2.0MB/2MB)
+Inspect: https://vercel.com/meta-coasts-projects/mcfcompanysite/6D9FDtMkjzeDga1kbtNrbnJXkrcu [6s]
+Production: https://mcfcompanysite-7pxp7lgwd-meta-coasts-projects.vercel.app [6s]
+https://mcfcompanysite-7pxp7lgwd-meta-coasts-projects.vercel.appBuilding...
 Building...
 Building: Running build in Washington, D.C., USA (East) – iad1 (Turbo Build Machine)
 Building: Build machine configuration: 30 cores, 60 GB
 Building: Retrieving list of deployment files...
-Building: Downloading 2373 deployment files...
-Building: Restored build cache from previous deployment (5oREy1pfCY4y3SM8MdwHijXftQiN)
+Building: Downloading 2376 deployment files...
+Building: Restored build cache from previous deployment (ECuwotF3TUBXyJArKxA5QvoeF1Ve)
 Building: Running "vercel build"
 Building: Vercel CLI 53.3.2
 Building: Installing dependencies...
-Building: up to date in 959ms
+Building: up to date in 975ms
 Building: 172 packages are looking for funding
 Building: run `npm fund` for details
 Building: Detected Next.js version: 14.2.29
@@ -61,6 +64,48 @@ Building: info  - Need to disable some ESLint rules? Learn more here: https://ne
 Building: Collecting page data ...
 Building: ⚠ Using edge runtime on a page currently disables static generation for that page
 Building: Generating static pages (0/255) ...
+Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/admin/analytics/risk couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
+Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
+Building: at d (/vercel/path0/.next/server/app/api/admin/analytics/risk/route.js:1:1521)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/admin/analytics/risk couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
+Building: n [Error]: Dynamic server usage: Route /api/admin/executive/concentration couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at c (/vercel/path0/.next/server/app/api/admin/book/concentration/route.js:7:1094)
+Building: at u (/vercel/path0/.next/server/app/api/admin/book/concentration/route.js:1:2229)
+Building: at c (/vercel/path0/.next/server/app/api/admin/executive/concentration/route.js:1:1603)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/admin/executive/concentration couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
+Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/admin/analytics/cash couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
+Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
+Building: at d (/vercel/path0/.next/server/app/api/admin/analytics/cash/route.js:1:1519)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/admin/analytics/cash couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
 Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/admin/analytics/aging couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
@@ -75,39 +120,11 @@ Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/co
 Building: description: "Route /api/admin/analytics/aging couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
-Building: n [Error]: Dynamic server usage: Route /api/admin/executive/managers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/book/cohorts/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/cohorts/route.js:1:2196)
-Building: at p (/vercel/path0/.next/server/app/api/admin/executive/managers/route.js:1:1580)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/executive/managers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
-Building: n [Error]: Dynamic server usage: Route /api/admin/executive/cohorts couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
-Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
-Building: at c (/vercel/path0/.next/server/app/api/admin/executive/cohorts/route.js:1:1575)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/executive/cohorts couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
 Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/admin/analytics/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/book/snapshots/generate/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/snapshots/generate/route.js:1:2283)
+Building: at c (/vercel/path0/.next/server/app/api/admin/cases/metrics/route.js:7:1094)
+Building: at _ (/vercel/path0/.next/server/app/api/admin/cases/metrics/route.js:1:2169)
 Building: at d (/vercel/path0/.next/server/app/api/admin/analytics/overview/route.js:1:1539)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
@@ -117,53 +134,25 @@ Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/co
 Building: description: "Route /api/admin/analytics/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
-Building: n [Error]: Dynamic server usage: Route /api/admin/executive/benchmarks couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/admin/analytics/capacity couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/book/agencies/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/agencies/route.js:1:2198)
-Building: at c (/vercel/path0/.next/server/app/api/admin/executive/benchmarks/route.js:1:1589)
+Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
+Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
+Building: at c (/vercel/path0/.next/server/app/api/admin/analytics/capacity/route.js:1:1541)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
 Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
 Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
 Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/executive/benchmarks couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
-Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/admin/analytics/agencies couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at c (/vercel/path0/.next/server/app/api/admin/cases/metrics/route.js:7:1094)
-Building: at _ (/vercel/path0/.next/server/app/api/admin/cases/metrics/route.js:1:2169)
-Building: at d (/vercel/path0/.next/server/app/api/admin/analytics/agencies/route.js:1:1541)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/analytics/agencies couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
-Building: n [Error]: Dynamic server usage: Route /api/admin/executive/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at c (/vercel/path0/.next/server/app/api/admin/book/concentration/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/concentration/route.js:1:2229)
-Building: at u (/vercel/path0/.next/server/app/api/admin/executive/overview/route.js:1:1579)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/executive/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: description: "Route /api/admin/analytics/capacity couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
 Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/admin/analytics/pipeline couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/book/producers/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/producers/route.js:1:2207)
+Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
+Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
 Building: at p (/vercel/path0/.next/server/app/api/admin/analytics/pipeline/route.js:1:1539)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
@@ -173,25 +162,25 @@ Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/co
 Building: description: "Route /api/admin/analytics/pipeline couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
-Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/admin/analytics/cash couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: n [Error]: Dynamic server usage: Route /api/admin/executive/cohorts couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/book/overview/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/overview/route.js:1:2195)
-Building: at d (/vercel/path0/.next/server/app/api/admin/analytics/cash/route.js:1:1519)
+Building: at d (/vercel/path0/.next/server/app/api/admin/book/carriers/route.js:7:1094)
+Building: at u (/vercel/path0/.next/server/app/api/admin/book/carriers/route.js:1:2201)
+Building: at c (/vercel/path0/.next/server/app/api/admin/executive/cohorts/route.js:1:1575)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
 Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
 Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
 Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/analytics/cash couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: description: "Route /api/admin/executive/cohorts couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
 Building: n [Error]: Dynamic server usage: Route /api/admin/executive/agencies couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/automations/run-pending/route.js:13:1094)
-Building: at _ (/vercel/path0/.next/server/app/api/admin/automations/run-pending/route.js:7:487)
+Building: at d (/vercel/path0/.next/server/app/api/admin/book/cohorts/route.js:7:1094)
+Building: at u (/vercel/path0/.next/server/app/api/admin/book/cohorts/route.js:1:2196)
 Building: at c (/vercel/path0/.next/server/app/api/admin/executive/agencies/route.js:1:1580)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
@@ -201,18 +190,74 @@ Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/co
 Building: description: "Route /api/admin/executive/agencies couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
-Building: n [Error]: Dynamic server usage: Route /api/admin/executive/concentration couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: n [Error]: Dynamic server usage: Route /api/admin/executive/benchmarks couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/book/managers/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/managers/route.js:1:2201)
-Building: at c (/vercel/path0/.next/server/app/api/admin/executive/concentration/route.js:1:1603)
+Building: at d (/vercel/path0/.next/server/app/api/admin/automations/run-pending/route.js:13:1094)
+Building: at _ (/vercel/path0/.next/server/app/api/admin/automations/run-pending/route.js:7:487)
+Building: at c (/vercel/path0/.next/server/app/api/admin/executive/benchmarks/route.js:1:1589)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
 Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
 Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
 Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/executive/concentration couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: description: "Route /api/admin/executive/benchmarks couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
+Building: n [Error]: Dynamic server usage: Route /api/admin/executive/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at d (/vercel/path0/.next/server/app/api/admin/book/managers/route.js:7:1094)
+Building: at u (/vercel/path0/.next/server/app/api/admin/book/managers/route.js:1:2201)
+Building: at u (/vercel/path0/.next/server/app/api/admin/executive/overview/route.js:1:1579)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/admin/executive/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
+Building: n [Error]: Dynamic server usage: Route /api/admin/executive/producers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at d (/vercel/path0/.next/server/app/api/admin/book/overview/route.js:7:1094)
+Building: at u (/vercel/path0/.next/server/app/api/admin/book/overview/route.js:1:2195)
+Building: at u (/vercel/path0/.next/server/app/api/admin/executive/producers/route.js:1:1585)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/admin/executive/producers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
+Building: n [Error]: Dynamic server usage: Route /api/admin/executive/managers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at d (/vercel/path0/.next/server/app/api/admin/book/agencies/route.js:7:1094)
+Building: at u (/vercel/path0/.next/server/app/api/admin/book/agencies/route.js:1:2198)
+Building: at p (/vercel/path0/.next/server/app/api/admin/executive/managers/route.js:1:1580)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/admin/executive/managers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
+Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/admin/analytics/agencies couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
+Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
+Building: at d (/vercel/path0/.next/server/app/api/admin/analytics/agencies/route.js:1:1541)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/admin/analytics/agencies couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
 Building: n [Error]: Dynamic server usage: Route /api/admin/executive/trends couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
@@ -229,25 +274,11 @@ Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/co
 Building: description: "Route /api/admin/executive/trends couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
-Building: n [Error]: Dynamic server usage: Route /api/admin/executive/producers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
-Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
-Building: at u (/vercel/path0/.next/server/app/api/admin/executive/producers/route.js:1:1585)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/executive/producers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
 Building: Ad Performance endpoint error: n [Error]: Dynamic server usage: Route /api/admin/keyword-intelligence couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/book/overview/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/overview/route.js:1:2195)
+Building: at d (/vercel/path0/.next/server/app/api/admin/automations/run-pending/route.js:13:1094)
+Building: at _ (/vercel/path0/.next/server/app/api/admin/automations/run-pending/route.js:7:487)
 Building: at d (/vercel/path0/.next/server/app/api/admin/keyword-intelligence/route.js:1:1551)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
@@ -257,68 +288,12 @@ Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/co
 Building: description: "Route /api/admin/keyword-intelligence couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
-Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/admin/analytics/capacity couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
-Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
-Building: at c (/vercel/path0/.next/server/app/api/admin/analytics/capacity/route.js:1:1541)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/analytics/capacity couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
 Building: Generating static pages (63/255)
-Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/agency/analytics/pipeline couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
-Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
-Building: at p (/vercel/path0/.next/server/app/api/agency/analytics/pipeline/route.js:1:1546)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/agency/analytics/pipeline couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
-Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/agency/analytics/cash couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/book/overview/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/overview/route.js:1:2195)
-Building: at c (/vercel/path0/.next/server/app/api/agency/analytics/cash/route.js:1:1526)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/agency/analytics/cash couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
-Building: [/api/admin/reporting/intercept] Error: n [Error]: Dynamic server usage: Route /api/admin/reporting/attribution couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at c (/vercel/path0/.next/server/app/api/admin/cases/metrics/route.js:7:1094)
-Building: at _ (/vercel/path0/.next/server/app/api/admin/cases/metrics/route.js:1:2169)
-Building: at _ (/vercel/path0/.next/server/app/api/admin/reporting/attribution/route.js:1:1565)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/reporting/attribution couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
 Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/agency/analytics/capacity couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
-Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
+Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
+Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
 Building: at c (/vercel/path0/.next/server/app/api/agency/analytics/capacity/route.js:1:1545)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
@@ -326,34 +301,6 @@ Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compi
 Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
 Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
 Building: description: "Route /api/agency/analytics/capacity couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
-Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/agency/analytics/aging couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
-Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
-Building: at c (/vercel/path0/.next/server/app/api/agency/analytics/aging/route.js:1:1531)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/agency/analytics/aging couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
-Building: [/api/admin/reporting/carrier-flips] Error: n [Error]: Dynamic server usage: Route /api/admin/reporting/carrier-flips couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/book/producers/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/producers/route.js:1:2207)
-Building: at o (/vercel/path0/.next/server/app/api/admin/reporting/carrier-flips/route.js:1:1560)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/reporting/carrier-flips couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
 Building: [/api/admin/reporting/intercept] Error: n [Error]: Dynamic server usage: Route /api/admin/reporting/intercept couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
@@ -370,11 +317,25 @@ Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/co
 Building: description: "Route /api/admin/reporting/intercept couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
+Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/agency/analytics/cash couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
+Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
+Building: at c (/vercel/path0/.next/server/app/api/agency/analytics/cash/route.js:1:1526)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/agency/analytics/cash couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
 Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/agency/analytics/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
-Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
+Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
+Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
 Building: at c (/vercel/path0/.next/server/app/api/agency/analytics/overview/route.js:1:1544)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
@@ -384,53 +345,67 @@ Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/co
 Building: description: "Route /api/agency/analytics/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
-Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/admin/analytics/risk couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
-Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
-Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
-Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
-Building: at d (/vercel/path0/.next/server/app/api/admin/analytics/risk/route.js:1:1521)
-Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
-Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
-Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
-Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
-Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/admin/analytics/risk couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
-Building: digest: 'DYNAMIC_SERVER_USAGE'
-Building: }
-Building: n [Error]: Dynamic server usage: Route /api/agency/executive/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: [/api/admin/reporting/carrier-flips] Error: n [Error]: Dynamic server usage: Route /api/admin/reporting/carrier-flips couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
 Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
 Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
-Building: at c (/vercel/path0/.next/server/app/api/agency/executive/overview/route.js:1:1585)
+Building: at o (/vercel/path0/.next/server/app/api/admin/reporting/carrier-flips/route.js:1:1560)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
 Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
 Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
 Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/agency/executive/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: description: "Route /api/admin/reporting/carrier-flips couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
-Building: n [Error]: Dynamic server usage: Route /api/agency/executive/managers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/agency/analytics/pipeline couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/book/managers/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/managers/route.js:1:2201)
-Building: at c (/vercel/path0/.next/server/app/api/agency/executive/managers/route.js:1:1585)
+Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
+Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
+Building: at p (/vercel/path0/.next/server/app/api/agency/analytics/pipeline/route.js:1:1546)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
 Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
 Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
 Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/agency/executive/managers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: description: "Route /api/agency/analytics/pipeline couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
+Building: Analytics Route Error: n [Error]: Dynamic server usage: Route /api/agency/analytics/aging couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
+Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
+Building: at c (/vercel/path0/.next/server/app/api/agency/analytics/aging/route.js:1:1531)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/agency/analytics/aging couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
+Building: [/api/admin/reporting/intercept] Error: n [Error]: Dynamic server usage: Route /api/admin/reporting/attribution couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at d (/vercel/path0/.next/server/app/api/admin/automations/run-pending/route.js:13:1094)
+Building: at _ (/vercel/path0/.next/server/app/api/admin/automations/run-pending/route.js:7:487)
+Building: at _ (/vercel/path0/.next/server/app/api/admin/reporting/attribution/route.js:1:1565)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/admin/reporting/attribution couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
 Building: n [Error]: Dynamic server usage: Route /api/agency/executive/producers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at d (/vercel/path0/.next/server/app/api/admin/book/producers/route.js:7:1094)
-Building: at u (/vercel/path0/.next/server/app/api/admin/book/producers/route.js:1:2207)
+Building: at c (/vercel/path0/.next/server/app/api/admin/cases/metrics/route.js:7:1094)
+Building: at _ (/vercel/path0/.next/server/app/api/admin/cases/metrics/route.js:1:2169)
 Building: at c (/vercel/path0/.next/server/app/api/agency/executive/producers/route.js:1:1590)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
@@ -440,25 +415,25 @@ Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/co
 Building: description: "Route /api/agency/executive/producers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
-Building: n [Error]: Dynamic server usage: Route /api/agency/executive/concentration couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: n [Error]: Dynamic server usage: Route /api/agency/executive/trends couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
-Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
-Building: at c (/vercel/path0/.next/server/app/api/agency/executive/concentration/route.js:1:1610)
+Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
+Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
+Building: at c (/vercel/path0/.next/server/app/api/agency/executive/trends/route.js:1:1575)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
 Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
 Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
 Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/agency/executive/concentration couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: description: "Route /api/agency/executive/trends couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
 Building: n [Error]: Dynamic server usage: Route /api/agency/executive/cohorts couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
-Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
+Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
+Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
 Building: at c (/vercel/path0/.next/server/app/api/agency/executive/cohorts/route.js:1:1580)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
@@ -482,26 +457,53 @@ Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/co
 Building: description: "Route /api/agency/executive/benchmarks couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
-Building: Generating static pages (127/255)
-Building: n [Error]: Dynamic server usage: Route /api/agency/executive/trends couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: n [Error]: Dynamic server usage: Route /api/agency/executive/managers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
-Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
-Building: at c (/vercel/path0/.next/server/app/api/agency/executive/trends/route.js:1:1575)
+Building: at d (/vercel/path0/.next/server/app/api/admin/book/overview/route.js:7:1094)
+Building: at u (/vercel/path0/.next/server/app/api/admin/book/overview/route.js:1:2195)
+Building: at c (/vercel/path0/.next/server/app/api/agency/executive/managers/route.js:1:1585)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
 Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
 Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
 Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
-Building: description: "Route /api/agency/executive/trends couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: description: "Route /api/agency/executive/managers couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
+Building: n [Error]: Dynamic server usage: Route /api/agency/executive/concentration couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at d (/vercel/path0/.next/server/app/api/admin/book/carriers/route.js:7:1094)
+Building: at u (/vercel/path0/.next/server/app/api/admin/book/carriers/route.js:1:2201)
+Building: at c (/vercel/path0/.next/server/app/api/agency/executive/concentration/route.js:1:1610)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/agency/executive/concentration couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+Building: digest: 'DYNAMIC_SERVER_USAGE'
+Building: }
+Building: n [Error]: Dynamic server usage: Route /api/agency/executive/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
+Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
+Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
+Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
+Building: at c (/vercel/path0/.next/server/app/api/agency/executive/overview/route.js:1:1585)
+Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+Building: at NoopContextManager.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+Building: at ContextAPI.with (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093) {
+Building: description: "Route /api/agency/executive/overview couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
 Building: GET /api/book/alerts Error n [Error]: Dynamic server usage: Route /api/book/alerts couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at c (/vercel/path0/.next/server/app/api/admin/cases/metrics/route.js:7:1094)
-Building: at _ (/vercel/path0/.next/server/app/api/admin/cases/metrics/route.js:1:2169)
+Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
+Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
 Building: at u (/vercel/path0/.next/server/app/api/book/alerts/route.js:1:1476)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
@@ -514,8 +516,8 @@ Building: }
 Building: GET /api/book/alert-rules Error n [Error]: Dynamic server usage: Route /api/book/alert-rules couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
 Building: at l (/vercel/path0/.next/server/chunks/38948.js:1:37222)
 Building: at Object.p (/vercel/path0/.next/server/chunks/96897.js:1:1694)
-Building: at _ (/vercel/path0/.next/server/chunks/71788.js:7:1094)
-Building: at d (/vercel/path0/.next/server/chunks/71788.js:1:284)
+Building: at E (/vercel/path0/.next/server/chunks/18485.js:7:1094)
+Building: at o (/vercel/path0/.next/server/chunks/18485.js:1:284)
 Building: at u (/vercel/path0/.next/server/app/api/book/alert-rules/route.js:1:1499)
 Building: at /vercel/path0/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
 Building: at /vercel/path0/node_modules/next/dist/server/lib/trace/tracer.js:140:36
@@ -525,6 +527,7 @@ Building: at NoopTracer.startActiveSpan (/vercel/path0/node_modules/next/dist/co
 Building: description: "Route /api/book/alert-rules couldn't be rendered statically because it used `cookies`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
 Building: digest: 'DYNAMIC_SERVER_USAGE'
 Building: }
+Building: Generating static pages (127/255)
 Building: Generating static pages (191/255)
 Building: ✓ Generating static pages (255/255)
 Building: Finalizing page optimization ...
@@ -960,22 +963,25 @@ Building: ├ ○ /sitemap.xml                                           0 B    
 Building: ├ ƒ /terms                                                 193 B           102 kB
 Building: └ ○ /thank-you                                             2.42 kB        98.6 kB
 Building: + First Load JS shared by all                              87.5 kB
-Building: ├ chunks/2117-cba33470d8b0c0dd.js                        31.9 kB
+Building: ├ chunks/2117-5eb13f24cc7eaab9.js                        31.9 kB
 Building: ├ chunks/fd9d1056-910789d129e10e0c.js                    53.6 kB
 Building: └ other shared chunks (total)                            1.91 kB
 Building: ○  (Static)   prerendered as static content
 Building: ƒ  (Dynamic)  server-rendered on demand
-Building: Traced Next.js server files in: 21.576ms
-Building: Created all serverless functions in: 429.574ms
-Building: Collected static files (public/, static/, .next/static): 11.697ms
-Building: Build Completed in /vercel/output [40s]
+Building: Traced Next.js server files in: 29.712ms
+Building: Created all serverless functions in: 445.73ms
+Building: Collected static files (public/, static/, .next/static): 12.159ms
+Building: Build Completed in /vercel/output [42s]
 Building: Deploying outputs...
 Building: Deployment completed
 Building: Creating build cache...
-[2K[1A[2K[GProduction: https://mcfcompanysite-ew2q9x77t-meta-coasts-projects.vercel.app [1m]
+Building: Created build cache: 6s
+Building: Uploading build cache [289.62 MB]
+Building: Build cache uploaded: 3.739s
+[2K[1A[2K[GProduction: https://mcfcompanysite-7pxp7lgwd-meta-coasts-projects.vercel.app [1m]
 Completing...
 Aliased: https://mcfcompanysite.vercel.app [1m]
 
 Common next commands:
-- `vercel inspect mcfcompanysite-ew2q9x77t-meta-coasts-projects.vercel.app --logs`
-- `vercel redeploy mcfcompanysite-ew2q9x77t-meta-coasts-projects.vercel.app`
+- `vercel inspect mcfcompanysite-7pxp7lgwd-meta-coasts-projects.vercel.app --logs`
+- `vercel redeploy mcfcompanysite-7pxp7lgwd-meta-coasts-projects.vercel.app`

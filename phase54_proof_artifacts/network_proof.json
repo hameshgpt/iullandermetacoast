@@ -1,6 +1,12 @@
 {
   "target_domain": "https://www.metacoastfinancial.com",
-  "unexpected_500s": 3,
+  "unexpected_500s": 1,
   "no_unexpected_500s": false,
-  "total_requests": 318
+  "total_requests": 317,
+  "failed_requests": [
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/agencies/5042ce77-5a78-42c9-9fc4-b997d96c2450",
+      "status": 500
+    }
+  ]
 }
