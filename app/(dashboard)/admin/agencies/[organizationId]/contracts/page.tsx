@@ -64,7 +64,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
     }
 
     async function handleBulkApply() {
-        if (!confirm(`Are you sure you want to apply FFL Contract Level ${bulkLevel} to this agency? This will overwrite standard values.`)) return;
+        if (!confirm(`Are you sure you want to apply Contract Level ${bulkLevel} to this agency? This will overwrite standard values.`)) return;
         setApplyingBulk(true);
         setError('');
         try {
@@ -145,7 +145,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                 {isAdmin && (
                     <div className="flex flex-col items-end gap-2">
                         <div className="text-[12px] text-slate-500 max-w-[300px] text-right">
-                            Select the agency’s FFL Contract Level. The system will apply the corresponding carrier/product max comp rows from the FFL Comp Grid.
+                            Select the agency’s contract level. The system will apply the corresponding carrier/product max comp rows from the master compensation grid.
                         </div>
                         <div className="flex space-x-4 items-center">
                             <div className="flex bg-slate-50 border border-slate-200 rounded-lg overflow-hidden">
@@ -163,7 +163,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                                 disabled={applyingBulk}
                                 className="px-4 py-2 bg-brand-navy text-white text-sm font-medium hover:bg-brand-navy/90 transition-colors disabled:opacity-50"
                             >
-                                {applyingBulk ? 'Applying...' : 'Apply FFL Comp Grid'}
+                                {applyingBulk ? 'Applying...' : 'Apply Master Comp Grid'}
                             </button>
                         </div>
 
@@ -219,7 +219,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                             <input required type="number" step="0.01" value={maxAgencyComp} onChange={e => setMaxAgencyComp(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" placeholder="e.g. 115.00" />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
-                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">FFL Contract Level (Reference)</label>
+                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Contract Level (Reference)</label>
                             <input type="number" step="0.01" value={fflContractLevel} onChange={e => setFflContractLevel(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" placeholder="e.g. 120" />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
@@ -258,7 +258,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                                 <th className="px-6 py-4 whitespace-nowrap">Carrier</th>
                                 <th className="px-6 py-4 whitespace-nowrap">Carrier Product</th>
                                 <th className="px-6 py-4 whitespace-nowrap">Coverage Family</th>
-                                <th className="px-6 py-4 whitespace-nowrap text-right">FFL Contract Level</th>
+                                {isAdmin && <th className="px-6 py-4 whitespace-nowrap text-right">Contract Level</th>}
                                 <th className="px-6 py-4 whitespace-nowrap text-right">Max Agency Comp %</th>
                                 <th className="px-6 py-4 whitespace-nowrap">Effective Date</th>
                                 {isAdmin && <th className="px-6 py-4 whitespace-nowrap text-right">Actions</th>}
@@ -279,10 +279,8 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                                     <td className="px-6 py-4 text-slate-600">
                                         {c.product_type}
                                     </td>
-                                    <td className="px-6 py-4 text-right font-mono text-slate-600">
-                                        {c.ffl_contract_level || '-'}
-                                    </td>
-                                    <td className="px-6 py-4 text-right font-mono font-medium text-slate-800">
+                                    {isAdmin && <td className="px-6 py-4 text-right font-mono text-slate-500">{c.ffl_contract_level || '-'}</td>}
+                                    <td className="px-6 py-4 text-right font-mono font-medium text-brand-navy">
                                         {parseFloat(c.top_contract_percent).toFixed(2)}%
                                     </td>
                                     <td className="px-6 py-4 text-[13px] text-slate-500">
@@ -305,7 +303,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                             {contracts.length === 0 && (
                                 <tr>
                                     <td colSpan={isAdmin ? 7 : 6} className="px-6 py-12 text-center text-slate-500 bg-slate-50/50">
-                                        No agency comp schedule configured. {isAdmin && "Select an FFL Contract Level and click 'Apply FFL Comp Grid' to get started."}
+                                        No agency comp schedule configured. {isAdmin && "Select a Contract Level and click 'Apply Master Comp Grid' to get started."}
                                     </td>
                                 </tr>
                             )}

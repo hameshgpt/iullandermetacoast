@@ -10,8 +10,8 @@ The onboarding of a new agency is a strict, sequential process managed entirely 
    - Click into the newly created agency. The **Overview** tab displays a real-time setup checklist. Use this as your source of truth for the onboarding status.
 3. **Apply Agency Comp Schedule**
    - Switch to the **Agency Comp Schedule** tab.
-   - Select the agreed-upon FFL Contract Level (ranging from Level 65 to 145).
-   - Click **Apply FFL Comp Grid** to bulk-populate the agency's maximum compensation caps by carrier and product.
+   - Select the agreed-upon Contract Level (ranging from Level 65 to 145).
+   - Click **Apply Master Comp Grid** to bulk-populate the agency's maximum compensation caps by carrier and product.
 4. **Send Agency Owner Invite**
    - Return to the **Overview** tab.
    - Use the **Invite Agency Owner** form to provision the primary organizational administrator. This utilizes the production SES delivery system.
