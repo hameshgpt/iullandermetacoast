@@ -11,9 +11,10 @@ export async function GET(request: NextRequest) {
         }
 
         // Fetch comp rules for the agency
+        // Fetch comp rules for the agency
         const { rows } = await pool.query(`
             SELECT 
-                r.id, r.user_id, r.carrier_id, r.product_type, r.payout_percent, r.contract_assignment_type as assignment_type,
+                r.id, r.user_id, r.carrier_id, r.carrier_product_name, r.product_type, r.payout_percent, r.contract_assignment_type as assignment_type,
                 r.effective_start_date, r.effective_end_date, r.created_at,
                 u.first_name, u.last_name,
                 c.name as carrier_name
@@ -24,7 +25,15 @@ export async function GET(request: NextRequest) {
             ORDER BY u.last_name ASC, c.name ASC
         `, [user.organization_id]);
 
-        return NextResponse.json({ ok: true, data: { rules: rows, organization_id: user.organization_id } });
+        const contractRes = await pool.query(`
+            SELECT oc.id, oc.carrier_id, oc.carrier_product_name, oc.product_type, oc.top_contract_percent as max_agency_comp_percent, c.name as carrier_name
+            FROM organization_contracts oc
+            JOIN carriers c ON c.id = oc.carrier_id
+            WHERE oc.organization_id = $1 AND oc.is_active = true
+            ORDER BY c.name ASC, oc.carrier_product_name ASC
+        `, [user.organization_id]);
+
+        return NextResponse.json({ ok: true, data: { rules: rows, organization_id: user.organization_id, contracts: contractRes.rows } });
     } catch (e: any) {
         return NextResponse.json({ ok: false, error: { message: e.message } }, { status: 500 });
     }

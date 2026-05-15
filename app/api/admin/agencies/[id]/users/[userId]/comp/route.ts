@@ -73,8 +73,10 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
         const user = await requireUser();
         // 1. Payload Validation
         const body = await request.json();
-        const { product_type, carrier_id, payout_percent, effective_start_date, payout_role, contract_assignment_type, phase44_run_id, phase45_run_id } = body;
+        const { product_type, carrier_id, carrier_product_name, payout_percent, effective_start_date, payout_role, contract_assignment_type, phase44_run_id, phase45_run_id, phase53_run_id } = body;
         if (!product_type) return NextResponse.json({ ok: false, error: { message: 'product_type required', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+        if (!carrier_id) return NextResponse.json({ ok: false, error: { message: 'carrier_id required', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+        if (!carrier_product_name) return NextResponse.json({ ok: false, error: { message: 'carrier_product_name required', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
         if (typeof payout_percent !== 'number' || payout_percent < 0) return NextResponse.json({ ok: false, error: { message: 'payout_percent must be >= 0', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
         if (!effective_start_date || isNaN(Date.parse(effective_start_date))) return NextResponse.json({ ok: false, error: { message: 'effective_start_date invalid', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
         if (!payout_role) return NextResponse.json({ ok: false, error: { message: 'payout_role required', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
@@ -151,15 +153,16 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
             FROM organization_contracts
             WHERE organization_id = $1
               AND product_type = $2
-              AND carrier_id IS NOT DISTINCT FROM $4::uuid
+              AND carrier_id = $4::uuid
+              AND carrier_product_name = $5
               AND is_active = true
               AND daterange($3::date, 'infinity', '[)') && daterange(effective_start_date, COALESCE(effective_end_date, 'infinity'), '[)')
             ORDER BY effective_start_date DESC LIMIT 1
-        `, [orgId, product_type, effective_start_date, carrier_id || null]);
+        `, [orgId, product_type, effective_start_date, carrier_id, carrier_product_name]);
 
         if (capRes.rowCount === 0) {
-            await writeAuditLog(pool, user.id, 'COMP_RULE_MUTATION_DENIED', 'COMP_RULE', targetUserId, null, null, 'UI_ADMIN', user.role, orgId, targetUserId, 'No active agency contract found for product', { method: 'POST', route: '/api/admin/agencies/[id]/users/[userId]/comp', phase44_run_id, phase45_run_id, manager_override_enabled: managerOverrideEnabled, can_edit_agent_comp: managerCanEditAgentComp, effective_role: user.membership_role || user.role, target_membership_role: targetMembershipRole, is_downline: isDownlineResult });
-            return NextResponse.json({ ok: false, error: { message: 'No active agency contract found for product', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+            await writeAuditLog(pool, user.id, 'COMP_RULE_MUTATION_DENIED', 'COMP_RULE', targetUserId, null, null, 'UI_ADMIN', user.role, orgId, targetUserId, 'No active agency contract found for product', { method: 'POST', route: '/api/admin/agencies/[id]/users/[userId]/comp', phase53_run_id, manager_override_enabled: managerOverrideEnabled, can_edit_agent_comp: managerCanEditAgentComp, effective_role: user.membership_role || user.role, target_membership_role: targetMembershipRole, is_downline: isDownlineResult });
+            return NextResponse.json({ ok: false, error: { message: 'No agency compensation schedule exists for this carrier/product. Contact Master Admin.', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
         }
 
         const effectiveCap = capRes.rows[0].allowed_agency_retention_percent !== null 
@@ -176,10 +179,11 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                 SELECT MAX(payout_percent) as max_payout
                 FROM organization_user_comp_rules
                 WHERE user_id = $1 AND organization_id = $2 AND product_type = $3
-                AND carrier_id IS NOT DISTINCT FROM $5::uuid
+                AND carrier_id = $5::uuid
+                AND carrier_product_name = $7
                 AND contract_assignment_type = $6
                 AND daterange($4::date, 'infinity', '[)') && daterange(effective_start_date, COALESCE(effective_end_date, 'infinity'), '[)')
-            `, [user.id, orgId, product_type, effective_start_date, carrier_id || null, contract_assignment_type]);
+            `, [user.id, orgId, product_type, effective_start_date, carrier_id, contract_assignment_type, carrier_product_name]);
             
             managerCap = mCapRes.rows[0]?.max_payout !== null ? Number(mCapRes.rows[0].max_payout) : null;
             if (managerCap === null) {
@@ -200,8 +204,8 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
             // Find overlapping active rule and end-date it
             const activeRes = await client.query(`
                 SELECT id FROM organization_user_comp_rules
-                WHERE organization_id = $1 AND user_id = $2 AND product_type = $3 AND payout_role = $4 AND carrier_id IS NOT DISTINCT FROM $5::uuid AND effective_end_date IS NULL
-            `, [orgId, targetUserId, product_type, payout_role, carrier_id || null]);
+                WHERE organization_id = $1 AND user_id = $2 AND product_type = $3 AND payout_role = $4 AND carrier_id = $5::uuid AND carrier_product_name = $6 AND effective_end_date IS NULL
+            `, [orgId, targetUserId, product_type, payout_role, carrier_id, carrier_product_name]);
 
             for (const row of activeRes.rows) {
                 await client.query(`UPDATE organization_user_comp_rules SET effective_end_date = GREATEST(effective_start_date, NOW()) WHERE id = $1`, [row.id]);
@@ -209,10 +213,10 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
 
             // Insert new rule
             const insertRes = await client.query(`
-                INSERT INTO organization_user_comp_rules (organization_id, user_id, product_type, carrier_id, payout_role, contract_assignment_type, payout_percent, effective_start_date, created_by_user_id)
-                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+                INSERT INTO organization_user_comp_rules (organization_id, user_id, product_type, carrier_id, carrier_product_name, payout_role, contract_assignment_type, payout_percent, effective_start_date, created_by_user_id)
+                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
                 RETURNING *
-            `, [orgId, targetUserId, product_type, carrier_id || null, payout_role, contract_assignment_type, payout_percent, effective_start_date, user.id]);
+            `, [orgId, targetUserId, product_type, carrier_id, carrier_product_name, payout_role, contract_assignment_type, payout_percent, effective_start_date, user.id]);
 
             const newRule = insertRes.rows[0];
 

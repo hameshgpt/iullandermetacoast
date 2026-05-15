@@ -13,7 +13,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
         }
 
         const contracts = await getOrganizationContractsService(params.id);
-        return NextResponse.json({ ok: true, contracts });
+        return NextResponse.json({ ok: true, contracts, isAdmin: user.role === 'ADMIN' });
     } catch (e: any) {
         console.error('GET Contracts error:', e);
         return NextResponse.json({ ok: false, error: { message: e.message, code: 'INTERNAL_ERROR' } }, { status: 500 });
@@ -33,11 +33,23 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
         }
 
         const body = await request.json();
+        
+        // Map UI max_agency_comp_percent back to top_contract_percent if present
+        if (body.max_agency_comp_percent !== undefined) {
+            body.top_contract_percent = body.max_agency_comp_percent;
+        }
+
+        if (!body.carrier_product_name) {
+             return NextResponse.json({ ok: false, error: { message: 'carrier_product_name is required', code: 'BAD_REQUEST' } }, { status: 400 });
+        }
+
+        body.is_manual_override = true; // Any POST to this manual endpoint is considered a manual override
+
         const contract = await createOrganizationContractService(params.id, body);
         await writeAuditLog(
             null, user.id, 'CONTRACT_CREATED', 'ORGANIZATION_CONTRACT', contract.id,
-            null, contract, 'UI_ADMIN', user.role, params.id, null, null,
-            { phase43_run_id: body.phase43_run_id }
+            null, contract, 'UI_ADMIN', user.role, params.id, null, 'Manual contract creation',
+            { phase53_run_id: body.phase53_run_id }
         );
         return NextResponse.json({ ok: true, contract });
     } catch (e: any) {
@@ -61,13 +73,22 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
         const body = await request.json();
         const { id: contractId, ...data } = body;
         
+        // Map UI max_agency_comp_percent back to top_contract_percent if present
+        if (data.max_agency_comp_percent !== undefined) {
+            data.top_contract_percent = data.max_agency_comp_percent;
+        }
+
         if (!contractId) return NextResponse.json({ ok: false, error: { message: 'ID required', code: 'BAD_REQUEST' } }, { status: 400 });
+
+        if (data.top_contract_percent !== undefined) {
+            data.is_manual_override = true;
+        }
 
         const contract = await updateOrganizationContractService(contractId, params.id, data);
         await writeAuditLog(
             null, user.id, 'CONTRACT_UPDATED', 'ORGANIZATION_CONTRACT', contract.id,
-            null, contract, 'UI_ADMIN', user.role, params.id, null, null,
-            { phase43_run_id: data.phase43_run_id }
+            null, contract, 'UI_ADMIN', user.role, params.id, null, 'Manual contract update',
+            { phase53_run_id: data.phase53_run_id }
         );
         return NextResponse.json({ ok: true, contract });
     } catch (e: any) {

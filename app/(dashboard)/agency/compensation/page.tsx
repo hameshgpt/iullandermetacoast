@@ -24,11 +24,11 @@ export default function AgencyCompensationPage() {
     const [createError, setCreateError] = useState('');
     const [createSuccess, setCreateSuccess] = useState('');
 
-    // In a real app we'd fetch carriers. Hardcoding a few for the proof per requirement.
-    const activeCarriers = [
-        { id: '2c5a2c28-9844-482a-a9e9-123456789012', name: 'Americo' },
-        { id: '3c5a2c28-9844-482a-a9e9-123456789013', name: 'Mutual of Omaha' }
-    ];
+    const [carrierProductName, setCarrierProductName] = useState('');
+    const [availableContracts, setAvailableContracts] = useState<any[]>([]);
+
+    const uniqueCarriers = Array.from(new Set(availableContracts.map(c => JSON.stringify({id: c.carrier_id, name: c.carrier_name})))).map((s: any) => JSON.parse(s));
+    const availableProducts = availableContracts.filter(c => c.carrier_id === carrierId);
 
     useEffect(() => {
         fetchData();
@@ -50,6 +50,7 @@ export default function AgencyCompensationPage() {
             
             setRules(compData.data?.rules || []);
             setOrgId(compData.data?.organization_id || '');
+            setAvailableContracts(compData.data?.contracts || []);
             setTeam(teamData.data?.team || []);
         } catch (err: any) {
             setError(err.message);
@@ -73,12 +74,13 @@ export default function AgencyCompensationPage() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     carrier_id: carrierId || null,
+                    carrier_product_name: carrierProductName || null,
                     product_type: productType,
                     payout_role: payoutRole,
                     contract_assignment_type: assignmentType,
                     payout_percent: parseFloat(payoutPercent),
                     effective_start_date: startDate,
-                    phase45_run_id: 'ui_proof_run'
+                    phase53_run_id: 'ui_proof_run'
                 })
             });
             const data = await res.json();
@@ -133,22 +135,34 @@ export default function AgencyCompensationPage() {
                             </select>
                         </div>
                         <div className="col-span-2 sm:col-span-1">
-                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Carrier (Optional)</label>
-                            <select value={carrierId} onChange={e => setCarrierId(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
-                                <option value="">-- All Carriers --</option>
-                                {activeCarriers.map(c => (
+                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Carrier</label>
+                            <select required value={carrierId} onChange={e => {
+                                setCarrierId(e.target.value);
+                                setCarrierProductName('');
+                                setProductType('');
+                            }} className="w-full border rounded-lg p-2.5 text-[14px]">
+                                <option value="">-- Select Carrier --</option>
+                                {uniqueCarriers.map((c: any) => (
                                     <option key={c.id} value={c.id}>{c.name}</option>
                                 ))}
                             </select>
                         </div>
                         <div className="col-span-2 sm:col-span-1">
-                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Product Category</label>
-                            <select value={productType} onChange={e => setProductType(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
-                                <option value="ALL">ALL</option>
-                                <option value="FINAL_EXPENSE">Final Expense</option>
-                                <option value="TERM">Term Life</option>
-                                <option value="IUL">IUL</option>
+                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Carrier Product</label>
+                            <select required value={carrierProductName} onChange={e => {
+                                setCarrierProductName(e.target.value);
+                                const match = availableProducts.find(p => p.carrier_product_name === e.target.value);
+                                if (match) setProductType(match.product_type);
+                            }} className="w-full border rounded-lg p-2.5 text-[14px]" disabled={!carrierId}>
+                                <option value="">-- Select Product --</option>
+                                {Array.from(new Set(availableProducts.map(p => p.carrier_product_name))).map((name: any) => (
+                                    <option key={name} value={name}>{name}</option>
+                                ))}
                             </select>
+                        </div>
+                        <div className="col-span-2 sm:col-span-1">
+                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Coverage Family</label>
+                            <input required readOnly value={productType} className="w-full border bg-slate-50 rounded-lg p-2.5 text-[14px]" placeholder="Auto-populated" />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
                             <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Payout %</label>
@@ -198,7 +212,10 @@ export default function AgencyCompensationPage() {
                                     <td className="px-6 py-4 font-medium text-slate-800">
                                         {rule.first_name} {rule.last_name}
                                     </td>
-                                    <td className="px-6 py-4 text-slate-500">{rule.carrier_name || 'All Carriers'}</td>
+                                    <td className="px-6 py-4 text-slate-500">
+                                        <div className="text-slate-800">{rule.carrier_name || 'All Carriers'}</div>
+                                        <div className="text-[12px]">{rule.carrier_product_name || 'All Products'}</div>
+                                    </td>
                                     <td className="px-6 py-4 text-slate-500">{rule.product_type}</td>
                                     <td className="px-6 py-4 text-right font-mono font-medium text-brand-navy">
                                         {parseFloat(rule.payout_percent).toFixed(2)}%
