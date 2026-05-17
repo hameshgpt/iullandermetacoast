@@ -1,0 +1,4 @@
+{
+  "pass": true,
+  "reason": "Override generated using explicit MANAGER_OVERRIDE rule, not spread"
+}

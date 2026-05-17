@@ -30,6 +30,9 @@ export default function AgencyCompensationPage() {
     const [createSuccess, setCreateSuccess] = useState('');
 
     const [templates, setTemplates] = useState<any[]>([]);
+    const [managerPersonalPercent, setManagerPersonalPercent] = useState('');
+    const [managerOverridePercent, setManagerOverridePercent] = useState('');
+    const [agentPersonalPercent, setAgentPersonalPercent] = useState('');
     const [selectedTemplateId, setSelectedTemplateId] = useState('');
     const [previewRules, setPreviewRules] = useState<any[]>([]);
     const [loadingPreview, setLoadingPreview] = useState(false);
@@ -158,7 +161,7 @@ export default function AgencyCompensationPage() {
             
             setCreateSuccess(activeTab === 'BULK' ? 'Template applied across all active products successfully!' : 'Manual compensation rule applied successfully!');
             fetchData();
-            if (activeTab === 'BULK') setSelectedTemplateId('');
+            if (activeTab === 'BULK') setSelectedTemplateId(''); setManagerPersonalPercent(''); setManagerOverridePercent(''); setAgentPersonalPercent('');
             setShowCreate(false);
         } catch (err: any) {
             setCreateError(err.message);
@@ -238,7 +241,7 @@ export default function AgencyCompensationPage() {
                             <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Target User</label>
                             <select id="targetUserId" required value={targetUserId} onChange={e => {
                                 setTargetUserId(e.target.value);
-                                setSelectedTemplateId('');
+                                setSelectedTemplateId(''); setManagerPersonalPercent(''); setManagerOverridePercent(''); setAgentPersonalPercent('');
                             }} className="w-full border rounded-lg p-2.5 text-[14px]">
                                 <option value="">-- Select Team Member --</option>
                                 {team.map(m => (
@@ -288,8 +291,11 @@ export default function AgencyCompensationPage() {
                                                         <th className="px-4 py-2 whitespace-nowrap">Carrier Product</th>
                                                         <th className="px-4 py-2 whitespace-nowrap">Coverage Family</th>
                                                         <th className="px-4 py-2 whitespace-nowrap text-right">Agency Max Comp %</th>
-                                                        <th className="px-4 py-2 whitespace-nowrap text-right">Selected Payout %</th>
-                                                        {isManager && <th className="px-4 py-2 whitespace-nowrap text-right">Projected Override</th>}
+                                                        <th className="px-4 py-2 whitespace-nowrap text-right">Agent Personal %</th>
+                                                        {isManager && <th className="px-4 py-2 whitespace-nowrap text-right">Manager Personal %</th>}
+                                                        {isManager && <th className="px-4 py-2 whitespace-nowrap text-right">Manager Override %</th>}
+                                                        <th className="px-4 py-2 whitespace-nowrap text-right">Total Used %</th>
+                                                        <th className="px-4 py-2 whitespace-nowrap text-right">Remaining Spread %</th>
                                                         <th className="px-4 py-2 whitespace-nowrap text-right">Effective Date</th>
                                                     </tr>
                                                 </thead>

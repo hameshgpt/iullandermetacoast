@@ -1,0 +1,4 @@
+{
+  "constraint_def": "CHECK ((payout_role = ANY (ARRAY['AGENT'::text, 'MANAGER'::text, 'MANAGER_OVERRIDE'::text])))",
+  "has_manager_override": true
+}

@@ -74,40 +74,52 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
         const user = await requireUser();
         // 1. Payload Validation
         const body = await request.json();
-        const { template_id, product_type, carrier_id, carrier_product_name, payout_percent, effective_start_date, payout_role, contract_assignment_type, phase44_run_id, phase45_run_id, phase53_run_id, mode } = body;
+        const { 
+            template_id, manager_personal_template_id, manager_override_template_id, 
+            product_type, carrier_id, carrier_product_name, 
+            payout_percent, manager_personal_payout_percent, manager_override_percent,
+            effective_start_date, payout_role, contract_assignment_type, 
+            phase44_run_id, phase45_run_id, phase53_run_id, mode 
+        } = body;
         
-        let final_payout_percent = payout_percent;
-        let final_payout_role = payout_role;
-        let final_advance_months = 9;
+        let rulesToProcess: { percent: number, role: string, template_id?: string }[] = [];
 
         if (template_id) {
             const tmplRes = await pool.query(`SELECT * FROM comp_payout_templates WHERE id = $1 AND is_active = true`, [template_id]);
-            if (tmplRes.rowCount === 0) return NextResponse.json({ ok: false, error: { message: 'Invalid or inactive template', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
-            const tmpl = tmplRes.rows[0];
-            final_payout_percent = parseFloat(tmpl.payout_percent);
-            final_payout_role = tmpl.role_type;
-            final_advance_months = tmpl.advance_months;
+            if ((tmplRes.rowCount ?? 0) === 0) return NextResponse.json({ ok: false, error: { message: 'Invalid or inactive template', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+            rulesToProcess.push({ percent: parseFloat(tmplRes.rows[0].payout_percent), role: tmplRes.rows[0].role_type, template_id });
+        } else if (manager_personal_template_id || manager_override_template_id) {
+            if (manager_personal_template_id) {
+                const tmplRes = await pool.query(`SELECT * FROM comp_payout_templates WHERE id = $1 AND is_active = true`, [manager_personal_template_id]);
+                if ((tmplRes.rowCount ?? 0) > 0) rulesToProcess.push({ percent: parseFloat(tmplRes.rows[0].payout_percent), role: 'MANAGER', template_id: manager_personal_template_id });
+            }
+            if (manager_override_template_id) {
+                const tmplRes = await pool.query(`SELECT * FROM comp_payout_templates WHERE id = $1 AND is_active = true`, [manager_override_template_id]);
+                if ((tmplRes.rowCount ?? 0) > 0) rulesToProcess.push({ percent: parseFloat(tmplRes.rows[0].payout_percent), role: 'MANAGER_OVERRIDE', template_id: manager_override_template_id });
+            }
         } else {
-            if (!product_type) return NextResponse.json({ ok: false, error: { message: 'product_type required', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
-            if (!carrier_id) return NextResponse.json({ ok: false, error: { message: 'carrier_id required', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
-            const parsed_payout_percent = typeof payout_percent === 'string' ? parseFloat(payout_percent) : payout_percent;
-        if (typeof parsed_payout_percent !== 'number' || isNaN(parsed_payout_percent) || parsed_payout_percent < 0) {
-            return NextResponse.json({ ok: false, error: { message: 'payout_percent must be >= 0', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+            if (manager_personal_payout_percent !== undefined) rulesToProcess.push({ percent: parseFloat(manager_personal_payout_percent), role: 'MANAGER' });
+            if (manager_override_percent !== undefined) rulesToProcess.push({ percent: parseFloat(manager_override_percent), role: 'MANAGER_OVERRIDE' });
+            if (payout_percent !== undefined && payout_role) rulesToProcess.push({ percent: parseFloat(payout_percent), role: payout_role });
         }
-        final_payout_percent = parsed_payout_percent;
 
-            if (!payout_role) return NextResponse.json({ ok: false, error: { message: 'payout_role required', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+        if (rulesToProcess.length === 0) return NextResponse.json({ ok: false, error: { message: 'No valid rules provided', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+
+        for (const r of rulesToProcess) {
+            if (isNaN(r.percent) || r.percent < 0) return NextResponse.json({ ok: false, error: { message: 'payout_percent must be >= 0', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
         }
 
         if (!effective_start_date || isNaN(Date.parse(effective_start_date))) return NextResponse.json({ ok: false, error: { message: 'effective_start_date invalid', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
         if (!contract_assignment_type) return NextResponse.json({ ok: false, error: { message: 'contract_assignment_type required', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+        if (!['INTERNAL_PAYOUT', 'DIRECT_DOWNLINE_CONTRACT'].includes(contract_assignment_type)) {
+            return NextResponse.json({ ok: false, error: { message: `Invalid contract_assignment_type: ${contract_assignment_type}`, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+        }
 
         // 2. Authorization
         let canMutate = false;
         let deniedReason = 'Insufficient permissions';
         let managerOverrideEnabled = false;
         let managerCanEditAgentComp = false;
-        let managerCap: number | null = null;
         let isDownlineResult = false;
         let targetMembershipRole = null;
 
@@ -116,7 +128,6 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
         } else if (user.role === 'OPS') {
             deniedReason = 'OPS cannot mutate compensation rules';
         } else {
-            // Organization-level checks
             if (user.organization_id !== orgId) {
                 deniedReason = 'Cannot mutate users outside your organization';
             } else if (user.membership_role === 'ORG_OWNER' || user.membership_role === 'ORG_ADMIN') {
@@ -156,39 +167,32 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
             await writeAuditLog(
                 null, user.id, 'COMP_RULE_MUTATION_DENIED', 'COMP_RULE', targetUserId,
                 null, null, 'UI_ADMIN', user.role, orgId, targetUserId, deniedReason,
-                { method: 'POST', route: '/api/admin/agencies/[id]/users/[userId]/comp', phase44_run_id, phase45_run_id, effective_role: user.membership_role || user.role, manager_override_enabled: managerOverrideEnabled, can_edit_agent_comp: managerCanEditAgentComp, is_downline: isDownlineResult, target_membership_role: targetMembershipRole }
+                { method: 'POST', route: '/api/admin/agencies/[id]/users/[userId]/comp', effective_role: user.membership_role || user.role }
             );
             return NextResponse.json({ ok: false, error: { message: deniedReason, code: 'FORBIDDEN' } }, { status: 403 });
         }
 
         // Verify target user belongs to org
         const memCheck = await pool.query(`SELECT 1 FROM organization_memberships WHERE organization_id = $1 AND user_id = $2 AND is_active = true`, [orgId, targetUserId]);
-        if (memCheck.rowCount === 0) {
-            return NextResponse.json({ ok: false, error: { message: 'User does not belong to organization', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
-        }
+        if ((memCheck.rowCount ?? 0) === 0) return NextResponse.json({ ok: false, error: { message: 'User does not belong to organization', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
 
         let expansionProducts = [];
-        if (template_id || !carrier_product_name) {
+        if (template_id || manager_personal_template_id || manager_override_template_id || !carrier_product_name) {
             const contractQuery = `
                 SELECT c.carrier_id, c.carrier_product_name, c.product_type, carr.name as carrier_name
                 FROM organization_contracts c
                 LEFT JOIN carriers carr ON carr.id = c.carrier_id
                 WHERE c.organization_id = $1 AND c.is_active = true
-                ${(!template_id && carrier_id) ? 'AND c.carrier_id = $2::uuid' : ''}
-                AND daterange($${(!template_id && carrier_id) ? 3 : 2}::date, 'infinity', '[)') && daterange(c.effective_start_date, COALESCE(c.effective_end_date, 'infinity'), '[)')
+                ${(!template_id && !manager_personal_template_id && !manager_override_template_id && carrier_id) ? 'AND c.carrier_id = $2::uuid' : ''}
+                AND daterange(${(!template_id && !manager_personal_template_id && !manager_override_template_id && carrier_id) ? 3 : 2}::date, 'infinity', '[)') && daterange(c.effective_start_date, COALESCE(c.effective_end_date, 'infinity'), '[)')
             `;
-            const contractParams = (!template_id && carrier_id) ? [orgId, carrier_id, effective_start_date] : [orgId, effective_start_date];
+            const contractParams = (!template_id && !manager_personal_template_id && !manager_override_template_id && carrier_id) ? [orgId, carrier_id, effective_start_date] : [orgId, effective_start_date];
             const contractsRes = await pool.query(contractQuery, contractParams);
-            if (contractsRes.rowCount === 0) {
-                return NextResponse.json({ ok: false, error: { message: 'No agency comp schedule exists for this selection to expand.', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
-            }
+            if ((contractsRes.rowCount ?? 0) === 0) return NextResponse.json({ ok: false, error: { message: 'No agency comp schedule exists for this selection to expand.', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
             
-            // Filter to matching product_type if provided from UI and not a full template expansion
-            if (!template_id && product_type) {
+            if (!template_id && !manager_personal_template_id && !manager_override_template_id && product_type) {
                 expansionProducts = contractsRes.rows.filter(r => r.product_type === product_type);
-                if (expansionProducts.length === 0) {
-                    return NextResponse.json({ ok: false, error: { message: 'No agency comp schedule exists matching this product type to expand.', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
-                }
+                if (expansionProducts.length === 0) return NextResponse.json({ ok: false, error: { message: 'No matching product type to expand.', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
             } else {
                 expansionProducts = contractsRes.rows;
             }
@@ -199,33 +203,24 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
 
         const client = await pool.connect();
         try {
-            if (mode !== 'preview') {
-                await client.query('BEGIN');
-            }
+            if (mode !== 'preview') await client.query('BEGIN');
             
             let insertedRules = [];
             let projectedRules = [];
 
             for (const prod of expansionProducts) {
-                const p_carrier_id = prod.carrier_id;
-                const p_carrier_product_name = prod.carrier_product_name;
-                const p_product_type = prod.product_type;
-                const p_carrier_name = prod.carrier_name;
+                const { carrier_id: p_carrier_id, carrier_product_name: p_carrier_product_name, product_type: p_product_type, carrier_name: p_carrier_name } = prod;
 
-                // 3. Cap Enforcement per product
+                // 3. Cap Enforcement
                 const capRes = await client.query(`
                     SELECT top_contract_percent, allowed_agency_retention_percent
                     FROM organization_contracts
-                    WHERE organization_id = $1
-                      AND product_type = $2
-                      AND carrier_id = $4::uuid
-                      AND carrier_product_name = $5
-                      AND is_active = true
+                    WHERE organization_id = $1 AND product_type = $2 AND carrier_id = $4::uuid AND carrier_product_name = $5 AND is_active = true
                       AND daterange($3::date, 'infinity', '[)') && daterange(effective_start_date, COALESCE(effective_end_date, 'infinity'), '[)')
                     ORDER BY effective_start_date DESC LIMIT 1
                 `, [orgId, p_product_type, effective_start_date, p_carrier_id, p_carrier_product_name]);
 
-                if (capRes.rowCount === 0) {
+                if ((capRes.rowCount ?? 0) === 0) {
                     if (mode !== 'preview') await client.query('ROLLBACK');
                     return NextResponse.json({ ok: false, error: { message: `No agency comp schedule exists for ${p_carrier_product_name}. Contact Master Admin.`, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
                 }
@@ -234,31 +229,77 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                     ? Number(capRes.rows[0].top_contract_percent) - Number(capRes.rows[0].allowed_agency_retention_percent)
                     : Number(capRes.rows[0].top_contract_percent);
 
-                if (final_payout_percent > effectiveCap) {
-                    if (mode !== 'preview') await client.query('ROLLBACK');
-                    return NextResponse.json({ ok: false, error: { message: `Payout cannot exceed your agency max comp of ${effectiveCap}% for ${p_carrier_product_name}.`, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+                // Fetch current active rules to validate caps against existing states if partial updates
+                let agentPercent = 0;
+                let managerOverridePercent = 0;
+                let managerPersonalPercent = 0;
+
+                // For Cap A: agent payout + manager override <= org max
+                // We are setting MANAGER_OVERRIDE
+                for (const rule of rulesToProcess) {
+                    if (rule.role === 'MANAGER') managerPersonalPercent = rule.percent;
+                    if (rule.role === 'MANAGER_OVERRIDE') managerOverridePercent = rule.percent;
+                    if (rule.role === 'AGENT') agentPercent = rule.percent;
                 }
 
-                let specificManagerCap = null;
+                if (managerPersonalPercent > 0 && managerPersonalPercent > effectiveCap) {
+                    if (mode !== 'preview') await client.query('ROLLBACK');
+                    return NextResponse.json({ ok: false, error: { message: `Manager personal payout cannot exceed your agency max comp of ${effectiveCap}% for ${p_carrier_product_name}.`, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+                }
+
+                if (agentPercent > 0 || managerOverridePercent > 0) {
+                    // Fetch existing missing component if one is being updated
+                    if (agentPercent > 0 && managerOverridePercent === 0) {
+                        // Find active manager above that agent
+                        const mgrRes = await client.query(`
+                            SELECT ucr.payout_percent 
+                            FROM organization_user_comp_rules ucr
+                            JOIN organization_memberships om ON ucr.user_id = om.reports_to_user_id
+                            WHERE om.user_id = $1 AND om.organization_id = $2 AND om.is_active = true
+                            AND ucr.organization_id = $2 AND ucr.carrier_id = $3::uuid AND ucr.carrier_product_name = $4 AND ucr.payout_role = 'MANAGER_OVERRIDE'
+                            AND ucr.effective_end_date IS NULL
+                            LIMIT 1
+                        `, [targetUserId, orgId, p_carrier_id, p_carrier_product_name]);
+                        if ((mgrRes.rowCount ?? 0) > 0) managerOverridePercent = Number(mgrRes.rows[0].payout_percent);
+                    } else if (managerOverridePercent > 0 && agentPercent === 0) {
+                        // We are setting manager override for a manager. Check agents reporting to this manager.
+                        const agRes = await client.query(`
+                            SELECT MAX(ucr.payout_percent) as max_agent_payout
+                            FROM organization_user_comp_rules ucr
+                            JOIN organization_memberships om ON ucr.user_id = om.user_id
+                            WHERE om.reports_to_user_id = $1 AND om.organization_id = $2 AND om.is_active = true
+                            AND ucr.organization_id = $2 AND ucr.carrier_id = $3::uuid AND ucr.carrier_product_name = $4 AND ucr.payout_role = 'AGENT'
+                            AND ucr.effective_end_date IS NULL
+                        `, [targetUserId, orgId, p_carrier_id, p_carrier_product_name]);
+                        if ((agRes.rowCount ?? 0) > 0 && agRes.rows[0].max_agent_payout !== null) agentPercent = Number(agRes.rows[0].max_agent_payout);
+                    }
+
+                    if (agentPercent + managerOverridePercent > effectiveCap) {
+                        if (mode !== 'preview') await client.query('ROLLBACK');
+                        return NextResponse.json({ ok: false, error: { message: `Agent payout plus manager override cannot exceed agency max comp of ${effectiveCap}% for ${p_carrier_product_name}.`, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+                    }
+                }
+
+                // If user is ORG_MANAGER, we must also enforce manager's specific authority cap
                 if (user.membership_role === 'ORG_MANAGER') {
                     const mCapRes = await client.query(`
                         SELECT MAX(payout_percent) as max_payout
                         FROM organization_user_comp_rules
                         WHERE user_id = $1 AND organization_id = $2 AND product_type = $3
-                        AND carrier_id = $5::uuid
-                        AND carrier_product_name = $7
-                        AND contract_assignment_type = $6
+                        AND carrier_id = $5::uuid AND carrier_product_name = $7 AND contract_assignment_type = $6
                         AND daterange($4::date, 'infinity', '[)') && daterange(effective_start_date, COALESCE(effective_end_date, 'infinity'), '[)')
                     `, [user.id, orgId, p_product_type, effective_start_date, p_carrier_id, contract_assignment_type, p_carrier_product_name]);
                     
-                    specificManagerCap = mCapRes.rows[0]?.max_payout !== null ? Number(mCapRes.rows[0].max_payout) : null;
+                    const specificManagerCap = mCapRes.rows[0]?.max_payout !== null ? Number(mCapRes.rows[0].max_payout) : null;
                     if (specificManagerCap === null) {
                         if (mode !== 'preview') await client.query('ROLLBACK');
                         return NextResponse.json({ ok: false, error: { message: `Manager has no active compensation authority for ${p_carrier_product_name}.`, code: 'INTERNAL_ERROR' } }, { status: 422 });
                     }
-                    if (final_payout_percent > specificManagerCap) {
-                        if (mode !== 'preview') await client.query('ROLLBACK');
-                        return NextResponse.json({ ok: false, error: { message: `Manager cannot set agent payout above manager authority cap of ${specificManagerCap}% for ${p_carrier_product_name}.`, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+                    for (const rule of rulesToProcess) {
+                        if (rule.percent > specificManagerCap) {
+                            if (mode !== 'preview') await client.query('ROLLBACK');
+                            return NextResponse.json({ ok: false, error: { message: `Manager cannot set agent payout above manager authority cap of ${specificManagerCap}% for ${p_carrier_product_name}.`, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+                        }
                     }
                 }
 
@@ -268,28 +309,32 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                         carrier_product_name: p_carrier_product_name,
                         product_type: p_product_type,
                         effectiveCap,
-                        final_payout_percent,
+                        agentPercent,
+                        managerPersonalPercent,
+                        managerOverridePercent,
+                        totalUsed: agentPercent + managerOverridePercent,
+                        remainingSpread: effectiveCap - (agentPercent + managerOverridePercent),
                         effective_start_date,
                     });
                 } else {
-                    // 4. Data Handling & Overlap per product
-                    const activeRes = await client.query(`
-                        SELECT id FROM organization_user_comp_rules
-                        WHERE organization_id = $1 AND user_id = $2 AND product_type = $3 AND payout_role = $4 AND carrier_id = $5::uuid AND carrier_product_name = $6 AND effective_end_date IS NULL
-                    `, [orgId, targetUserId, p_product_type, final_payout_role, p_carrier_id, p_carrier_product_name]);
+                    for (const rule of rulesToProcess) {
+                        const activeRes = await client.query(`
+                            SELECT id FROM organization_user_comp_rules
+                            WHERE organization_id = $1 AND user_id = $2 AND product_type = $3 AND payout_role = $4 AND carrier_id = $5::uuid AND carrier_product_name = $6 AND effective_end_date IS NULL
+                        `, [orgId, targetUserId, p_product_type, rule.role, p_carrier_id, p_carrier_product_name]);
 
-                    for (const row of activeRes.rows) {
-                        await client.query(`UPDATE organization_user_comp_rules SET effective_end_date = GREATEST(effective_start_date, NOW()) WHERE id = $1`, [row.id]);
+                        for (const row of activeRes.rows) {
+                            await client.query(`UPDATE organization_user_comp_rules SET effective_end_date = GREATEST(effective_start_date, NOW()) WHERE id = $1`, [row.id]);
+                        }
+
+                        const insertRes = await client.query(`
+                            INSERT INTO organization_user_comp_rules (organization_id, user_id, product_type, carrier_id, carrier_product_name, payout_role, contract_assignment_type, payout_percent, effective_start_date, created_by_user_id)
+                            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+                            RETURNING *
+                        `, [orgId, targetUserId, p_product_type, p_carrier_id, p_carrier_product_name, rule.role, contract_assignment_type, rule.percent, effective_start_date, user.id]);
+
+                        insertedRules.push(insertRes.rows[0]);
                     }
-
-                    // Insert new rule
-                    const insertRes = await client.query(`
-                        INSERT INTO organization_user_comp_rules (organization_id, user_id, product_type, carrier_id, carrier_product_name, payout_role, contract_assignment_type, payout_percent, effective_start_date, created_by_user_id)
-                        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-                        RETURNING *
-                    `, [orgId, targetUserId, p_product_type, p_carrier_id, p_carrier_product_name, final_payout_role, contract_assignment_type, final_payout_percent, effective_start_date, user.id]);
-
-                    insertedRules.push(insertRes.rows[0]);
                 }
             }
 
@@ -299,36 +344,29 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
 
             await client.query('COMMIT');
 
-            // 5. Audit Logging
             await writeAuditLog(
                 pool, user.id, 'COMP_RULE_CREATED', 'COMP_RULE',
-                insertedRules[0].id, null, { insertedRules }, 'UI_ADMIN', user.role, orgId, targetUserId, null,
-                { method: 'POST', route: '/api/admin/agencies/[id]/users/[userId]/comp', phase44_run_id, phase45_run_id, effective_role: user.membership_role || user.role, manager_override_enabled: managerOverrideEnabled, can_edit_agent_comp: managerCanEditAgentComp, target_membership_role: targetMembershipRole, is_downline: isDownlineResult }
+                insertedRules[0]?.id, null, { insertedRules }, 'UI_ADMIN', user.role, orgId, targetUserId, null,
+                { method: 'POST', route: '/api/admin/agencies/[id]/users/[userId]/comp', effective_role: user.membership_role || user.role }
             );
 
             return NextResponse.json({ ok: true, rule: insertedRules[0], expanded_count: insertedRules.length });
 
         } catch (dbError: any) {
-            console.error('INNER CATCH dbError:', typeof dbError, dbError, 'Message:', dbError?.message);
+            console.error('INNER CATCH dbError:', dbError);
             await client.query('ROLLBACK');
             
-            // Map DB Trigger exceptions to 422
-            if (dbError?.message?.includes('exceed')) {
-                return NextResponse.json({ ok: false, error: { message: dbError.message, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
-            }
-            if (dbError?.message?.includes('Overlapping')) {
-                return NextResponse.json({ ok: false, error: { message: dbError.message, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
-            }
-            if (dbError?.message?.includes('No agency comp schedule exists')) {
-                return NextResponse.json({ ok: false, error: { message: dbError.message, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
-            }
+            if (dbError?.message?.includes('exceed')) return NextResponse.json({ ok: false, error: { message: dbError.message, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+            if (dbError?.message?.includes('Overlapping')) return NextResponse.json({ ok: false, error: { message: dbError.message, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+            if (dbError?.message?.includes('No agency comp schedule exists')) return NextResponse.json({ ok: false, error: { message: dbError.message, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+            
             throw dbError;
         } finally {
             client.release();
         }
-
     } catch (e: any) {
         console.error('POST User Comp error:', e);
         return NextResponse.json({ ok: false, error: { message: e.message, code: 'INTERNAL_ERROR' } }, { status: 500 });
     }
 }
+

@@ -1,5 +1,5 @@
 {
   "pass": true,
-  "error_message": "Payout cannot exceed your agency max comp",
+  "error_message": "Payout cannot exceed your agency max comp of 105% for Final Expense.",
   "blocked": true
 }

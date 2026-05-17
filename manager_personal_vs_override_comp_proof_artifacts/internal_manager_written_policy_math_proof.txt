@@ -1,0 +1,2 @@
+Producer payout to manager = 375.00
+MANAGER_OVERRIDE = 0 / no override row

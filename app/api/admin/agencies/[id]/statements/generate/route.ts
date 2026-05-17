@@ -148,11 +148,12 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                     WHERE organization_id = $1 AND user_id = $2 AND product_type = $3
                     AND carrier_id = $4
                     AND carrier_product_name = $6
-                    AND payout_role = 'AGENT'
+                    AND payout_role IN ('MANAGER', 'AGENT')
                     AND daterange(effective_start_date, COALESCE(effective_end_date, 'infinity'), '[)') @> $5::date
-                    ORDER BY effective_start_date DESC
+                    ORDER BY effective_start_date DESC, CASE WHEN payout_role = 'MANAGER' THEN 1 ELSE 2 END ASC
                     LIMIT 1
                 `, [orgId, pc.agent_id, pc.product_type, pc.carrier_id, effDate, pc.carrier_product_name]);
+                console.log("AGENT_RULE_VARS:", { orgId, agentId: pc.agent_id, productType: pc.product_type, carrierId: pc.carrier_id, effDate, carrierProductName: pc.carrier_product_name });
 
                 if (agentRuleRes.rowCount === 0) {
                     await client.query('ROLLBACK');
@@ -172,9 +173,9 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                         WHERE organization_id = $1 AND user_id = $2 AND product_type = $3
                         AND carrier_id = $4
                         AND carrier_product_name = $6
-                        AND payout_role IN ('MANAGER', 'AGENT') -- Manager's own effective payout rule
+                        AND payout_role = 'MANAGER_OVERRIDE'
                         AND daterange(effective_start_date, COALESCE(effective_end_date, 'infinity'), '[)') @> $5::date
-                        ORDER BY effective_start_date DESC, CASE WHEN payout_role = 'MANAGER' THEN 1 ELSE 2 END ASC
+                        ORDER BY effective_start_date DESC
                         LIMIT 1
                     `, [orgId, managerId, pc.product_type, pc.carrier_id, effDate, pc.carrier_product_name]);
 
@@ -191,10 +192,10 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                 const agentPayout = round2(premium * (agentPayoutPercent / 100) * advanceFactor);
                 
                 let managerOverride = 0;
-                if (hasManagerRule && managerOverridePercent > agentPayoutPercent) {
-                    managerOverride = round2(premium * ((managerOverridePercent - agentPayoutPercent) / 100) * advanceFactor);
+                if (hasManagerRule && managerOverridePercent > 0) {
+                    managerOverride = round2(premium * (managerOverridePercent / 100) * advanceFactor);
                 } else {
-                    managerOverridePercent = 0; // If they don't beat the producer, they don't get an override on this policy
+                    managerOverridePercent = 0;
                 }
 
                 const agencySpread = round2(agencyGross - agentPayout - managerOverride);

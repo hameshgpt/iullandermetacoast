@@ -1,0 +1,5 @@
+{
+  "pass": true,
+  "error_message": "Manager cannot set agent payout above manager authority cap of 70% for Final Expense.",
+  "blocked": true
+}

@@ -1,0 +1,10 @@
+{
+  "status": 500,
+  "data": {
+    "ok": false,
+    "error": {
+      "message": "new row for relation \"organization_user_comp_rules\" violates check constraint \"organization_user_comp_rules_contract_assignment_type_check\"",
+      "code": "INTERNAL_ERROR"
+    }
+  }
+}

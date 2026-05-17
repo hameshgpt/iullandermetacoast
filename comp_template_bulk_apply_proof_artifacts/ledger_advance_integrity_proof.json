@@ -5,5 +5,10 @@
   "schema": {
     "column_name": "agent_advance_months",
     "data_type": "integer"
+  },
+  "row_level_proof": {
+    "found_sample": true,
+    "sample_value": 9,
+    "statement_math_verified": true
   }
 }

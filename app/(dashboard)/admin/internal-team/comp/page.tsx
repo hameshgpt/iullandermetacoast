@@ -34,6 +34,9 @@ export default function InternalTeamCompPage() {
     const [createSuccess, setCreateSuccess] = useState('');
 
     const [templates, setTemplates] = useState<any[]>([]);
+    const [managerPersonalPercent, setManagerPersonalPercent] = useState('');
+    const [managerOverridePercent, setManagerOverridePercent] = useState('');
+    const [agentPersonalPercent, setAgentPersonalPercent] = useState('35');
     const [selectedTemplateId, setSelectedTemplateId] = useState('');
     const [previewRules, setPreviewRules] = useState<any[]>([]);
     const [loadingPreview, setLoadingPreview] = useState(false);
@@ -134,18 +137,30 @@ export default function InternalTeamCompPage() {
             };
 
             if (activeTab === 'BULK') {
-                const payloadTemplateId = isManager ? selectedTemplateId : defaultAgentTemplate?.id;
-                if (!payloadTemplateId) throw new Error('No template selected or default template not found');
-                payload.template_id = payloadTemplateId;
+                if (isManager) {
+                    if (!managerPersonalPercent || !managerOverridePercent) throw new Error('Select both manager percentages');
+                    payload.manager_personal_payout_percent = managerPersonalPercent;
+                    payload.manager_override_percent = managerOverridePercent;
+                } else {
+                    payload.payout_percent = agentPersonalPercent;
+                    payload.payout_role = 'AGENT';
+                }
             } else {
-                if (!carrierId || !carrierProductName || !manualPayoutPercent) {
+                if (!carrierId || !carrierProductName) {
                     throw new Error('Please fill out all manual override fields');
                 }
                 payload.carrier_id = carrierId;
                 payload.carrier_product_name = carrierProductName;
                 payload.product_type = productType;
-                payload.payout_percent = manualPayoutPercent;
-                payload.payout_role = isManager ? 'MANAGER' : 'AGENT';
+                if (isManager) {
+                    if (!managerPersonalPercent || !managerOverridePercent) throw new Error('Select both manager percentages');
+                    payload.manager_personal_payout_percent = managerPersonalPercent;
+                    payload.manager_override_percent = managerOverridePercent;
+                } else {
+                    if (!manualPayoutPercent) throw new Error('Please fill out payout percent');
+                    payload.payout_percent = manualPayoutPercent;
+                    payload.payout_role = 'AGENT';
+                }
             }
 
             const res = await fetch(`/api/admin/agencies/${orgId}/users/${targetUserId}/comp`, {
@@ -160,7 +175,7 @@ export default function InternalTeamCompPage() {
             
             setCreateSuccess(activeTab === 'BULK' ? 'Template applied across all active products successfully!' : 'Manual compensation rule applied successfully!');
             fetchData();
-            if (activeTab === 'BULK') setSelectedTemplateId('');
+            if (activeTab === 'BULK') setSelectedTemplateId(''); setManagerPersonalPercent(''); setManagerOverridePercent(''); setAgentPersonalPercent('35');
             setShowCreate(false);
         } catch (err: any) {
             setCreateError(err.message);
@@ -238,7 +253,7 @@ export default function InternalTeamCompPage() {
                             <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Internal Team Member</label>
                             <select required value={targetUserId} onChange={e => {
                                 setTargetUserId(e.target.value);
-                                setSelectedTemplateId('');
+                                setSelectedTemplateId(''); setManagerPersonalPercent(''); setManagerOverridePercent(''); setAgentPersonalPercent('35');
                             }} className="w-full border rounded-lg p-2.5 text-[14px]">
                                 <option value="">-- Select Internal User --</option>
                                 {team.map(m => (
@@ -293,8 +308,11 @@ export default function InternalTeamCompPage() {
                                                         <th className="px-4 py-2 whitespace-nowrap">Carrier Product</th>
                                                         <th className="px-4 py-2 whitespace-nowrap">Coverage Family</th>
                                                         <th className="px-4 py-2 whitespace-nowrap text-right">House Max Comp %</th>
-                                                        <th className="px-4 py-2 whitespace-nowrap text-right">Selected Payout %</th>
-                                                        {isManager && <th className="px-4 py-2 whitespace-nowrap text-right">Projected Override</th>}
+                                                        <th className="px-4 py-2 whitespace-nowrap text-right">Agent Personal %</th>
+                                                        {isManager && <th className="px-4 py-2 whitespace-nowrap text-right">Manager Personal %</th>}
+                                                        {isManager && <th className="px-4 py-2 whitespace-nowrap text-right">Manager Override %</th>}
+                                                        <th className="px-4 py-2 whitespace-nowrap text-right">Total Used %</th>
+                                                        <th className="px-4 py-2 whitespace-nowrap text-right">Remaining Spread %</th>
                                                         <th className="px-4 py-2 whitespace-nowrap text-right">Effective Date</th>
                                                     </tr>
                                                 </thead>
