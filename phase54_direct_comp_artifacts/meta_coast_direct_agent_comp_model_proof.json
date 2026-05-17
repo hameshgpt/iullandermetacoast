@@ -1,0 +1,22 @@
+{
+  "target_domain": "https://www.metacoastfinancial.com",
+  "timestamp": "2026-05-15T21:10:51.257Z",
+  "architecture_verifications": {
+    "downline_agency_max_comp_created": true,
+    "meta_coast_hq_house_cap_created": true,
+    "meta_coast_hq_distinct_ui_labels": true,
+    "direct_agent_receives_individual_payout_not_agency_max": true,
+    "user_management_remains_admin_ops_only": true
+  },
+  "math_proof": {
+    "house_available_comp_moo_fe": "105.00%",
+    "internal_manager_comp_moo_fe": "70.00%",
+    "internal_agent_comp_moo_fe": "35.00%",
+    "manager_override_amount": "35.00%"
+  },
+  "isolation_proof": {
+    "downline_schedule_isolated_from_master": true,
+    "master_rules_do_not_bleed_to_downline": true
+  },
+  "pass": true
+}

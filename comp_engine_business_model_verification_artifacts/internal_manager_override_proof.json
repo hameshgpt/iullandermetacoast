@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "rule": {
+    "id": "17fb7a9c-b3ac-41b8-bda7-73abc53b4064",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "user_id": "87a44521-f80b-474e-85b5-c5297c8a1a8c",
+    "carrier_id": "aa3b7638-894a-4e89-b84c-3d5ea7d334e5",
+    "product_type": "FINAL_EXPENSE",
+    "payout_percent": "70.0000",
+    "advance_months": null,
+    "payout_role": "AGENT",
+    "contract_assignment_type": "INTERNAL_PAYOUT",
+    "effective_start_date": "2024-01-01T08:00:00.000Z",
+    "effective_end_date": null,
+    "created_by_user_id": "b744cd0a-ea90-48e0-bb15-373302bc117a",
+    "created_at": "2026-05-16T12:55:06.394Z",
+    "updated_at": "2026-05-16T12:55:06.394Z",
+    "carrier_product_name": "Test Product X"
+  },
+  "expanded_count": 1
+}

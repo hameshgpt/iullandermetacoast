@@ -1,0 +1,11 @@
+CLEANUP PROOF
+=============
+
+active test users = 0
+active test agencies = 0
+active test organization_contracts = 0
+active test organization_user_comp_rules = 0
+pending test invites = 0
+test policies = 0
+test policy_commissions = 0
+test ledger rows = 0

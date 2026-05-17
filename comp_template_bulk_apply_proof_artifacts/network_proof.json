@@ -1,0 +1,612 @@
+{
+  "production_url": "https://www.metacoastfinancial.com",
+  "has_localhost_traffic": false,
+  "unexpected_500s": 1,
+  "no_unexpected_500s": false,
+  "logs": [
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/comp?userId=",
+      "status": 200,
+      "request": null,
+      "response": {
+        "ok": true,
+        "data": {
+          "organization_id": "11111111-1111-1111-1111-111111111111",
+          "contracts": [
+            {
+              "id": "419bf40d-ae1e-47fb-a242-025b1d1611bf",
+              "organization_id": "11111111-1111-1111-1111-111111111111",
+              "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+              "product_type": "FINAL_EXPENSE",
+              "top_contract_percent": "105.0000",
+              "allowed_agency_retention_percent": null,
+              "effective_start_date": "2026-05-16T00:00:00.000Z",
+              "effective_end_date": null,
+              "is_active": true,
+              "created_at": "2026-05-16T02:23:16.727Z",
+              "updated_at": "2026-05-16T02:23:16.727Z",
+              "carrier_product_name": "Final Expense",
+              "ffl_contract_level": null,
+              "is_manual_override": false,
+              "manual_override_reason": null,
+              "source_grid_id": null,
+              "carrier_name": "Mutual of Omaha"
+            }
+          ],
+          "rules": [],
+          "team": [
+            {
+              "id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+              "first_name": "Alexander",
+              "last_name": "Siegel",
+              "membership_role": "ORG_MANAGER"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/comp?userId=e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "status": 200,
+      "request": null,
+      "response": {
+        "ok": true,
+        "data": {
+          "organization_id": "11111111-1111-1111-1111-111111111111",
+          "contracts": [
+            {
+              "id": "419bf40d-ae1e-47fb-a242-025b1d1611bf",
+              "organization_id": "11111111-1111-1111-1111-111111111111",
+              "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+              "product_type": "FINAL_EXPENSE",
+              "top_contract_percent": "105.0000",
+              "allowed_agency_retention_percent": null,
+              "effective_start_date": "2026-05-16T00:00:00.000Z",
+              "effective_end_date": null,
+              "is_active": true,
+              "created_at": "2026-05-16T02:23:16.727Z",
+              "updated_at": "2026-05-16T02:23:16.727Z",
+              "carrier_product_name": "Final Expense",
+              "ffl_contract_level": null,
+              "is_manual_override": false,
+              "manual_override_reason": null,
+              "source_grid_id": null,
+              "carrier_name": "Mutual of Omaha"
+            }
+          ],
+          "rules": [
+            {
+              "id": "78398819-c7f1-4e22-a6ea-4e025e74db46",
+              "organization_id": "11111111-1111-1111-1111-111111111111",
+              "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+              "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+              "product_type": "FINAL_EXPENSE",
+              "payout_percent": "50.0000",
+              "advance_months": null,
+              "payout_role": "MANAGER",
+              "contract_assignment_type": "INTERNAL_PAYOUT",
+              "effective_start_date": "2026-05-17T00:00:00.000Z",
+              "effective_end_date": null,
+              "created_by_user_id": "22222222-2222-2222-2222-222222222222",
+              "created_at": "2026-05-17T01:23:01.994Z",
+              "updated_at": "2026-05-17T01:23:01.994Z",
+              "carrier_product_name": "Final Expense",
+              "first_name": "Alexander",
+              "last_name": "Siegel",
+              "carrier_name": "Mutual of Omaha",
+              "membership_role": "ORG_MANAGER"
+            }
+          ],
+          "team": [
+            {
+              "id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+              "first_name": "Alexander",
+              "last_name": "Siegel",
+              "membership_role": "ORG_MANAGER"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/agencies/11111111-1111-1111-1111-111111111111/users/e64ded28-5b58-47b2-b004-b98c0a8d8a9c/comp",
+      "status": 200,
+      "request": {
+        "template_id": "8f43c05f-d076-4919-bec9-6bbe00a57a3d",
+        "contract_assignment_type": "INTERNAL_PAYOUT",
+        "effective_start_date": "2026-05-17",
+        "mode": "preview"
+      },
+      "response": {
+        "ok": true,
+        "projected_rules": [
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Final Expense",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 105,
+            "final_payout_percent": 50,
+            "effective_start_date": "2026-05-17"
+          }
+        ],
+        "expanded_count": 1
+      }
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/agencies/11111111-1111-1111-1111-111111111111/users/e64ded28-5b58-47b2-b004-b98c0a8d8a9c/comp",
+      "status": 200,
+      "request": {
+        "template_id": "8f43c05f-d076-4919-bec9-6bbe00a57a3d",
+        "contract_assignment_type": "INTERNAL_PAYOUT",
+        "effective_start_date": "2026-05-17",
+        "mode": "preview"
+      },
+      "response": {
+        "ok": true,
+        "projected_rules": [
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Final Expense",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 105,
+            "final_payout_percent": 50,
+            "effective_start_date": "2026-05-17"
+          }
+        ],
+        "expanded_count": 1
+      }
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/agencies/11111111-1111-1111-1111-111111111111/users/e64ded28-5b58-47b2-b004-b98c0a8d8a9c/comp",
+      "status": 500,
+      "request": {
+        "contract_assignment_type": "INTERNAL_PAYOUT",
+        "effective_start_date": "2026-05-17",
+        "phase53_run_id": "internal_comp_proof_run",
+        "template_id": "8f43c05f-d076-4919-bec9-6bbe00a57a3d"
+      },
+      "response": {
+        "ok": false,
+        "error": {
+          "message": "No agency comp schedule exists for this carrier/product. Contact Master Admin.",
+          "code": "INTERNAL_ERROR"
+        }
+      }
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/agencies/11111111-1111-1111-1111-111111111111/users/e64ded28-5b58-47b2-b004-b98c0a8d8a9c/comp",
+      "status": 422,
+      "request": {
+        "contract_assignment_type": "INTERNAL_PAYOUT",
+        "effective_start_date": "2026-05-17",
+        "phase53_run_id": "internal_comp_proof_run",
+        "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+        "carrier_product_name": "Final Expense",
+        "product_type": "FINAL_EXPENSE",
+        "payout_percent": "10"
+      },
+      "response": {
+        "ok": false,
+        "error": {
+          "message": "payout_percent must be >= 0",
+          "code": "UNPROCESSABLE_ENTITY"
+        }
+      }
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/agencies/8346c555-91c2-44f9-b5af-806d84be990a/users/210a0665-c14f-4f7e-a6ac-d616f62f7516/comp",
+      "status": 200,
+      "request": {
+        "template_id": "7d076632-a95f-460a-b049-ea982a0f9dce",
+        "contract_assignment_type": "INTERNAL_PAYOUT",
+        "effective_start_date": "2026-05-17",
+        "mode": "preview"
+      },
+      "response": {
+        "ok": true,
+        "projected_rules": [
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Final Expense",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 105,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Term Life Express",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "IUL",
+            "product_type": "IUL",
+            "effectiveCap": 105,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Children’s Whole Life",
+            "product_type": "WHOLE_LIFE",
+            "effectiveCap": 90,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "IULE",
+            "product_type": "IUL",
+            "effectiveCap": 110,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Term Life Answers",
+            "product_type": "TERM",
+            "effectiveCap": 90,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Accidental Death",
+            "product_type": "TERM",
+            "effectiveCap": 110,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Americo",
+            "carrier_product_name": "HMS 125",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Americo",
+            "carrier_product_name": "Eagle Premier",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Aetna",
+            "carrier_product_name": "Whole Life",
+            "product_type": "WHOLE_LIFE",
+            "effectiveCap": 110,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Aflac",
+            "carrier_product_name": "Final EX",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Corebridge",
+            "carrier_product_name": "Term",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "TruStage",
+            "carrier_product_name": "Term",
+            "product_type": "TERM",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "American Amicable",
+            "carrier_product_name": "Term Made Simple",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Foresters",
+            "carrier_product_name": "PlanRight",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 110,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "InstaBrain",
+            "carrier_product_name": "Term",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Liberty Bankers",
+            "carrier_product_name": "SIMPL",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Ladder Life",
+            "carrier_product_name": "Term",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "NLG",
+            "carrier_product_name": "FlexLife",
+            "product_type": "IUL",
+            "effectiveCap": 110,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Royal Neighbors",
+            "carrier_product_name": "Final Expense",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Transamerica",
+            "carrier_product_name": "Trendsetter",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "United Home Life",
+            "carrier_product_name": "Express Issue",
+            "product_type": "TERM",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          }
+        ],
+        "expanded_count": 22
+      }
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/agencies/8346c555-91c2-44f9-b5af-806d84be990a/users/210a0665-c14f-4f7e-a6ac-d616f62f7516/comp",
+      "status": 200,
+      "request": {
+        "template_id": "7d076632-a95f-460a-b049-ea982a0f9dce",
+        "contract_assignment_type": "INTERNAL_PAYOUT",
+        "effective_start_date": "2026-05-17",
+        "mode": "preview"
+      },
+      "response": {
+        "ok": true,
+        "projected_rules": [
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Final Expense",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 105,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Term Life Express",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "IUL",
+            "product_type": "IUL",
+            "effectiveCap": 105,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Children’s Whole Life",
+            "product_type": "WHOLE_LIFE",
+            "effectiveCap": 90,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "IULE",
+            "product_type": "IUL",
+            "effectiveCap": 110,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Term Life Answers",
+            "product_type": "TERM",
+            "effectiveCap": 90,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Mutual of Omaha",
+            "carrier_product_name": "Accidental Death",
+            "product_type": "TERM",
+            "effectiveCap": 110,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Americo",
+            "carrier_product_name": "HMS 125",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Americo",
+            "carrier_product_name": "Eagle Premier",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Aetna",
+            "carrier_product_name": "Whole Life",
+            "product_type": "WHOLE_LIFE",
+            "effectiveCap": 110,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Aflac",
+            "carrier_product_name": "Final EX",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Corebridge",
+            "carrier_product_name": "Term",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "TruStage",
+            "carrier_product_name": "Term",
+            "product_type": "TERM",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "American Amicable",
+            "carrier_product_name": "Term Made Simple",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Foresters",
+            "carrier_product_name": "PlanRight",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 110,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "InstaBrain",
+            "carrier_product_name": "Term",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Liberty Bankers",
+            "carrier_product_name": "SIMPL",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Ladder Life",
+            "carrier_product_name": "Term",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "NLG",
+            "carrier_product_name": "FlexLife",
+            "product_type": "IUL",
+            "effectiveCap": 110,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Royal Neighbors",
+            "carrier_product_name": "Final Expense",
+            "product_type": "FINAL_EXPENSE",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "Transamerica",
+            "carrier_product_name": "Trendsetter",
+            "product_type": "TERM",
+            "effectiveCap": 120,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          },
+          {
+            "carrier_name": "United Home Life",
+            "carrier_product_name": "Express Issue",
+            "product_type": "TERM",
+            "effectiveCap": 115,
+            "final_payout_percent": 35,
+            "effective_start_date": "2026-05-17"
+          }
+        ],
+        "expanded_count": 22
+      }
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/agencies/8346c555-91c2-44f9-b5af-806d84be990a/users/210a0665-c14f-4f7e-a6ac-d616f62f7516/comp",
+      "status": 200,
+      "request": {
+        "template_id": "7d076632-a95f-460a-b049-ea982a0f9dce",
+        "contract_assignment_type": "INTERNAL_PAYOUT",
+        "effective_start_date": "2026-05-17",
+        "phase53_run_id": "ui_proof_run"
+      },
+      "response": {
+        "ok": true,
+        "rule": {
+          "id": "323bcba9-6a8b-424d-91f4-7d6b60582297",
+          "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+          "user_id": "210a0665-c14f-4f7e-a6ac-d616f62f7516",
+          "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+          "product_type": "FINAL_EXPENSE",
+          "payout_percent": "35.0000",
+          "advance_months": null,
+          "payout_role": "AGENT",
+          "contract_assignment_type": "INTERNAL_PAYOUT",
+          "effective_start_date": "2026-05-17T00:00:00.000Z",
+          "effective_end_date": null,
+          "created_by_user_id": "9278938c-a10c-4a6b-b760-cf43268a35a0",
+          "created_at": "2026-05-17T01:37:42.260Z",
+          "updated_at": "2026-05-17T01:37:42.260Z",
+          "carrier_product_name": "Final Expense"
+        },
+        "expanded_count": 22
+      }
+    }
+  ]
+}

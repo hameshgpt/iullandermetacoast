@@ -1,0 +1,3 @@
+expected_validation_422_count = 2
+unexpected_console_errors = 0
+page_errors = 0

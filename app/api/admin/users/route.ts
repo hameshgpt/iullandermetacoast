@@ -14,9 +14,14 @@ export async function GET() {
         }
 
         const { rows } = await pool.query(`
-            SELECT id, first_name, last_name, email, role, (status = 'ACTIVE') as is_active, created_at, last_login_at
-            FROM users
-            ORDER BY created_at DESC
+            SELECT 
+                u.id, u.first_name, u.last_name, u.email, u.role, 
+                (u.status = 'ACTIVE') as is_active, u.created_at, u.last_login_at,
+                m.membership_role, o.org_type, o.name as org_name
+            FROM users u
+            LEFT JOIN organization_memberships m ON m.user_id = u.id AND m.is_primary = true AND m.is_active = true
+            LEFT JOIN organizations o ON o.id = m.organization_id
+            ORDER BY u.created_at DESC
         `);
         return NextResponse.json({ users: rows });
     } catch (e: any) {
@@ -39,9 +44,9 @@ export async function POST(req: Request) {
         }
 
         // Enforce valid roles natively firmly
-        const validRoles = ['AGENT', 'MANAGER', 'OPS', 'ADMIN', 'RECRUITER'];
+        const validRoles = ['OPS', 'ADMIN'];
         if (!validRoles.includes(role)) {
-            return NextResponse.json({ error: 'Invalid role' }, { status: 400 });
+            return NextResponse.json({ error: 'Only ADMIN and OPS platform roles can be created here' }, { status: 400 });
         }
 
         const defaultHash = await bcrypt.hash(password, 10);

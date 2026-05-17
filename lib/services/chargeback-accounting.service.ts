@@ -158,7 +158,7 @@ export class ChargebackAccountingService {
             return `
                 scoped_orgs AS (SELECT id as organization_id FROM organizations WHERE id = '${user.organization_id}'),
                 scoped_users AS (
-                    SELECT id as user_id FROM users WHERE manager_id = '${user.id}' OR id = '${user.id}'
+                    SELECT user_id FROM organization_memberships WHERE reports_to_user_id = '${user.id}' OR user_id = '${user.id}'
                 )
             `;
         }
@@ -290,7 +290,7 @@ export class ChargebackAccountingService {
             WITH ${this.getScopeCte(user, scopeType)},
             ${this.getMetricsCte()}
             SELECT 
-                u.manager_id,
+                om.reports_to_user_id as manager_id,
                 COALESCE(m.first_name || ' ' || m.last_name, 'No Manager') as manager_name,
                 COUNT(cc.id) as case_count,
                 COALESCE(SUM(cm.total_reversal_amount), 0) as total_reversals,
@@ -300,10 +300,11 @@ export class ChargebackAccountingService {
             FROM chargeback_cases cc
             JOIN case_metrics cm ON cc.id = cm.id
             JOIN users u ON cc.agent_id = u.id
-            LEFT JOIN users m ON u.manager_id = m.id
+            LEFT JOIN organization_memberships om ON u.id = om.user_id AND cc.organization_id = om.organization_id
+            LEFT JOIN users m ON om.reports_to_user_id = m.id
             WHERE cc.agent_id IS NOT NULL 
               AND (cc.organization_id IN (SELECT organization_id FROM scoped_orgs))
-            GROUP BY u.manager_id, manager_name
+            GROUP BY om.reports_to_user_id, manager_name
             ORDER BY total_outstanding DESC
         `;
         const { rows } = await pool.query(sql);

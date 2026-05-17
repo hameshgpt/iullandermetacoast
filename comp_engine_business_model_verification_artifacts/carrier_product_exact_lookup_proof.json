@@ -1,0 +1,7 @@
+{
+  "pass": true,
+  "test": "missing/wrong carrier_product_name is rejected",
+  "expected_status": 422,
+  "actual_status": 422,
+  "expected_error": "No active agency contract found for effective date"
+}

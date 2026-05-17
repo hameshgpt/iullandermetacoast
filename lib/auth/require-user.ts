@@ -4,10 +4,10 @@ import { getSessionCookie } from './session';
 import { pool } from '@/lib/db/pool';
 
 export async function requireUser(): Promise<AppUser> {
-    if (process.env.TEST_MOCK_USER) {
+    const payload = await getSessionCookie();
+    if (process.env.TEST_MOCK_USER && !payload?.sub) {
         return JSON.parse(process.env.TEST_MOCK_USER);
     }
-    const payload = await getSessionCookie();
     
     if (!payload?.sub) {
         throw new ApiErrorResponse('Unauthorized request - No valid session structure.', AppErrorCodes.UNAUTHORIZED, 401);

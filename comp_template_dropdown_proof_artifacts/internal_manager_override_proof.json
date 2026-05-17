@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "rule": {
+    "id": "355d21d7-60e6-407a-8222-2a47166c26d0",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "user_id": "b5503480-04d9-4186-9ad9-dd4695007048",
+    "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+    "product_type": "FINAL_EXPENSE",
+    "payout_percent": "70.0000",
+    "advance_months": null,
+    "payout_role": "MANAGER",
+    "contract_assignment_type": "INTERNAL_PAYOUT",
+    "effective_start_date": "2024-01-01T08:00:00.000Z",
+    "effective_end_date": null,
+    "created_by_user_id": "22222222-2222-2222-2222-222222222222",
+    "created_at": "2026-05-16T14:11:15.980Z",
+    "updated_at": "2026-05-16T14:11:15.980Z",
+    "carrier_product_name": "Final Expense"
+  },
+  "expanded_count": 3
+}

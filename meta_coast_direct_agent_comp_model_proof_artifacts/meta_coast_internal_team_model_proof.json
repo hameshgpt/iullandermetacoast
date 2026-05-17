@@ -1,0 +1,11 @@
+{
+  "target_domain": "https://www.metacoastfinancial.com",
+  "timestamp": "2026-05-16T02:58:32.554Z",
+  "house_cap": 105,
+  "manager_comp": 70,
+  "agent_comp": 35,
+  "override_percent": 35,
+  "formula": "manager_comp - agent_comp",
+  "direct_agent_receives_individual_payout_not_house_cap": true,
+  "pass": true
+}

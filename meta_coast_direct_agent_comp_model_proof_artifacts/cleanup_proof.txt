@@ -1,0 +1,9 @@
+active test internal agents = 0
+active test internal managers = 0
+active test comp rules = 0
+active test downline agencies = 0
+visible DELETED_ agencies = 0
+visible Test Agency records = 0
+pending test invites = 0
+active test memberships = 0
+test users = 0 active

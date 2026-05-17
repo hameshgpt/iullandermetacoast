@@ -1,0 +1,17 @@
+{
+  "test": "Internal manager template expands to all products",
+  "dbRows": [
+    {
+      "carrier_product_name": "Test Product Y",
+      "payout_percent": "70.0000"
+    },
+    {
+      "carrier_product_name": "Final Expense",
+      "payout_percent": "70.0000"
+    },
+    {
+      "carrier_product_name": "Test Product X",
+      "payout_percent": "70.0000"
+    }
+  ]
+}

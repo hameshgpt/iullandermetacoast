@@ -1,0 +1,11 @@
+{
+  "expected_status": 422,
+  "actual_status": 422,
+  "error": {
+    "ok": false,
+    "error": {
+      "message": "Manager cannot set agent payout above manager authority cap of 80% for Test Product X.",
+      "code": "UNPROCESSABLE_ENTITY"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+LEGACY MANAGER ID REPLACEMENT PROOF
+=================================
+
+book-value-intelligence.service.ts contains 'users.manager_id': false
+book-value-intelligence.service.ts contains 'u.manager_id': false
+book-value-intelligence.service.ts contains 'reports_to_user_id': true
+chargeback-accounting.service.ts contains 'users.manager_id': false
+chargeback-accounting.service.ts contains 'u.manager_id': false
+chargeback-accounting.service.ts contains 'reports_to_user_id': true

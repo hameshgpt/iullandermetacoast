@@ -1,0 +1,31 @@
+{
+  "apiResponse": {
+    "ok": true,
+    "rule": {
+      "id": "31d220da-e935-42df-8ddb-94d234832a87",
+      "organization_id": "ceea45d0-3290-4dca-851e-61c4bf36dc41",
+      "user_id": "a2d06d1d-5c0a-4037-943f-baad02da1015",
+      "carrier_id": "aa3b7638-894a-4e89-b84c-3d5ea7d334e5",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": "90.0000",
+      "advance_months": null,
+      "payout_role": "AGENT",
+      "contract_assignment_type": "INTERNAL_PAYOUT",
+      "effective_start_date": "2024-01-01T08:00:00.000Z",
+      "effective_end_date": null,
+      "created_by_user_id": "b744cd0a-ea90-48e0-bb15-373302bc117a",
+      "created_at": "2026-05-16T12:55:08.189Z",
+      "updated_at": "2026-05-16T12:55:08.189Z",
+      "carrier_product_name": "Test Product X"
+    },
+    "expanded_count": 2
+  },
+  "dbRows": [
+    {
+      "carrier_product_name": "Test Product X"
+    },
+    {
+      "carrier_product_name": "Test Product Y"
+    }
+  ]
+}

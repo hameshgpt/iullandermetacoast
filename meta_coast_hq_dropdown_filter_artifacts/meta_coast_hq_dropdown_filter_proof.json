@@ -1,0 +1,24 @@
+{
+  "admin_in_internal_team_dashboard": {
+    "id": "22222222-2222-2222-2222-222222222222",
+    "role": "ADMIN",
+    "membership_role": "ORG_OWNER",
+    "present": true,
+    "expected_frontend_label": "Master Admin"
+  },
+  "admin_in_direct_agent_comp_dropdown": {
+    "present": false
+  },
+  "comp_dropdown_users": [
+    {
+      "id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "name": "Alexander Siegel",
+      "membership_role": "ORG_MANAGER"
+    }
+  ],
+  "assertions": {
+    "admin_excluded_from_comp_dropdown": true,
+    "admin_has_no_org_agent_membership": true,
+    "no_unexpected_500s": true
+  }
+}

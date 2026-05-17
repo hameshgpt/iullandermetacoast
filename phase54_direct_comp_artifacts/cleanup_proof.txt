@@ -1,0 +1,4 @@
+Cleanup successful: true
+Users remaining: 0
+Rules remaining: 0
+Orgs remaining: 0

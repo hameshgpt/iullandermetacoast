@@ -13,6 +13,9 @@ type UserRow = {
     is_active: boolean;
     created_at: string;
     last_login_at: string | null;
+    membership_role?: string;
+    org_type?: string;
+    org_name?: string;
 };
 
 export default function AdminUsersPage() {
@@ -20,6 +23,7 @@ export default function AdminUsersPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [showCreate, setShowCreate] = useState(false);
+    const [viewTab, setViewTab] = useState<'PLATFORM' | 'AUDIT'>('PLATFORM');
     const [filter, setFilter] = useState<'ACTIVE' | 'DISABLED' | 'ALL'>('ACTIVE');
 
     // Form
@@ -159,11 +163,27 @@ export default function AdminUsersPage() {
                 }
             />
 
-            {/* Filters */}
-            <div className="flex items-center space-x-2 border-b border-slate-200 pb-2">
-                <button onClick={() => setFilter('ACTIVE')} className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${filter === 'ACTIVE' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Active</button>
-                <button onClick={() => setFilter('DISABLED')} className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${filter === 'DISABLED' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Disabled</button>
-                <button onClick={() => setFilter('ALL')} className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${filter === 'ALL' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:bg-slate-100'}`}>All</button>
+            {/* Tabs & Filters */}
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 pb-2">
+                <div className="flex space-x-6">
+                    <button 
+                        onClick={() => setViewTab('PLATFORM')} 
+                        className={`pb-2 text-sm font-medium border-b-2 transition-colors ${viewTab === 'PLATFORM' ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                    >
+                        Platform Identities
+                    </button>
+                    <button 
+                        onClick={() => setViewTab('AUDIT')} 
+                        className={`pb-2 text-sm font-medium border-b-2 transition-colors ${viewTab === 'AUDIT' ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+                    >
+                        All Users Audit
+                    </button>
+                </div>
+                <div className="flex items-center space-x-2">
+                    <button onClick={() => setFilter('ACTIVE')} className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${filter === 'ACTIVE' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Active</button>
+                    <button onClick={() => setFilter('DISABLED')} className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${filter === 'DISABLED' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:bg-slate-100'}`}>Disabled</button>
+                    <button onClick={() => setFilter('ALL')} className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${filter === 'ALL' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:bg-slate-100'}`}>All</button>
+                </div>
             </div>
 
             {/* Reset Password Modal */}
@@ -254,16 +274,41 @@ export default function AdminUsersPage() {
                             </tr>
                         </thead>
                         <tbody className="bg-transparent divide-y divide-slate-50">
-                            {users.filter(u => filter === 'ALL' ? true : filter === 'ACTIVE' ? u.is_active : !u.is_active).map(u => {
+                            {users.filter(u => {
+                                if (viewTab === 'PLATFORM') {
+                                    if (u.role !== 'ADMIN' && u.role !== 'OPS') return false;
+                                }
+                                return filter === 'ALL' ? true : filter === 'ACTIVE' ? u.is_active : !u.is_active;
+                            }).map(u => {
                                 const isHighlighted = highlightId === u.id;
+                                
+                                let mappedRole = u.role;
+                                if (viewTab === 'AUDIT') {
+                                    if (u.role === 'ADMIN') mappedRole = 'Platform Admin';
+                                    else if (u.role === 'OPS') mappedRole = 'Platform Ops';
+                                    else if (u.org_type === 'MASTER_AGENCY') {
+                                        if (u.membership_role === 'ORG_MANAGER') mappedRole = 'Meta Coast Internal Manager';
+                                        else if (u.membership_role === 'ORG_AGENT') mappedRole = 'Meta Coast Internal Agent';
+                                        else mappedRole = `Meta Coast Internal ${u.membership_role}`;
+                                    } else if (u.org_type === 'DOWNLINE_AGENCY') {
+                                        if (u.membership_role === 'ORG_OWNER') mappedRole = 'Downline Agency Owner';
+                                        else if (u.membership_role === 'ORG_MANAGER') mappedRole = 'Downline Agency Manager';
+                                        else if (u.membership_role === 'ORG_AGENT') mappedRole = 'Downline Agency Agent';
+                                        else mappedRole = `Downline ${u.membership_role}`;
+                                    }
+                                }
+
                                 return (
                                 <tr key={u.id} className={`${isHighlighted ? 'bg-amber-50/60 shadow-inner border-l-2 border-amber-400' : 'hover:bg-slate-50/50'} transition-all duration-700`}>
                                     <td className="px-6 py-4">
                                         <div className="font-medium text-[14px] text-slate-800 tracking-tight">{u.first_name} {u.last_name}</div>
                                         <div className="text-[13px] font-normal text-slate-500 mt-0.5">{u.email}</div>
+                                        {viewTab === 'AUDIT' && u.org_name && (
+                                            <div className="text-[11px] font-medium text-brand-navy/70 mt-1 uppercase tracking-wider">{u.org_name}</div>
+                                        )}
                                     </td>
                                     <td className="px-6 py-4">
-                                        <span className="inline-flex px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200">{u.role}</span>
+                                        <span className="inline-flex px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200">{mappedRole}</span>
                                     </td>
                                     <td className="px-6 py-4">
                                         {u.is_active ? (

@@ -1,0 +1,22 @@
+{
+  "target_domain": "https://www.metacoastfinancial.com",
+  "timestamp": "2026-05-15T22:08:32.944Z",
+  "architecture_verifications": {
+    "agency_owner_readonly_schedule": true,
+    "agency_owner_sets_manager_comp": true,
+    "agency_owner_sets_agent_comp": true,
+    "agency_owner_above_cap_blocked": true,
+    "agency_owner_cannot_edit_agency_max": true,
+    "agency_owner_cannot_set_other_agency": true,
+    "manager_cannot_set_above_own_cap": true,
+    "agent_cannot_edit_comp": true,
+    "no_ffl_language_visible": true,
+    "audit_logs_exist": true
+  },
+  "math_proof": {
+    "manager_comp": "70.00%",
+    "agent_comp": "35.00%",
+    "override_math_valid": true
+  },
+  "pass": true
+}

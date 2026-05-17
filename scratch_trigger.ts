@@ -1,8 +1,17 @@
-import { neon } from '@neondatabase/serverless';
-import 'dotenv/config';
-const sql = neon(process.env.DATABASE_URL!);
+import * as dotenv from 'dotenv';
+dotenv.config({ path: '.env.production.local' });
+import { Pool } from 'pg';
+
 async function run() {
-    const res = await sql`SELECT pg_get_triggerdef(oid) as def FROM pg_trigger WHERE tgname LIKE '%comp%'`;
-    console.log(res.map(r => r.def).join('\n'));
+    const pool = new Pool({ connectionString: process.env.POSTGRES_URL_NON_POOLING, ssl: true });
+    
+    const { rows } = await pool.query(`
+        SELECT pg_get_functiondef(oid) 
+        FROM pg_proc 
+        WHERE proname = 'validate_comp_rules_strict'
+    `);
+    console.log(rows[0].pg_get_functiondef);
+
+    await pool.end();
 }
 run();

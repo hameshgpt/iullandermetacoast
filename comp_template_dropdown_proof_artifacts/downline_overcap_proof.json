@@ -1,0 +1,11 @@
+{
+  "expected_status": 422,
+  "actual_status": 422,
+  "error": {
+    "ok": false,
+    "error": {
+      "message": "Payout cannot exceed your agency max comp of 105% for Test Product X.",
+      "code": "UNPROCESSABLE_ENTITY"
+    }
+  }
+}

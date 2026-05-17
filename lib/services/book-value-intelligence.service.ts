@@ -81,7 +81,7 @@ export class BookValueIntelligenceService {
     // Constant CTE definition matching the exact membership requirements
     private static readonly SCOPING_CTES = `
         WITH RECURSIVE primary_memberships AS (
-            SELECT DISTINCT ON (user_id) user_id, organization_id
+            SELECT DISTINCT ON (user_id) user_id, organization_id, reports_to_user_id
             FROM public.organization_memberships
             WHERE is_active = true
             ORDER BY user_id, is_primary DESC, created_at DESC
@@ -102,7 +102,7 @@ export class BookValueIntelligenceService {
                     JOIN primary_memberships child_om
                         ON child_om.user_id = child.id
                        AND child_om.organization_id = om.organization_id
-                    WHERE child.manager_id = m.id
+                    WHERE child_om.reports_to_user_id = m.id
                 )
                 OR m.role IN ('MANAGER', 'ADMIN', 'OPS')
             UNION ALL
@@ -115,7 +115,7 @@ export class BookValueIntelligenceService {
             JOIN primary_memberships child_om
                 ON child_om.user_id = child.id
             JOIN manager_downline md
-                ON child.manager_id = md.agent_id
+                ON child_om.reports_to_user_id = md.agent_id
                AND child_om.organization_id = md.organization_id
             WHERE NOT child.id = ANY(md.path)
         ),
@@ -546,8 +546,9 @@ export class BookValueIntelligenceService {
                                ROW_NUMBER() OVER(PARTITION BY ${orgGroupTable} ORDER BY SUM(b.active_in_force) DESC) as rn_aif
                         FROM book_value_snapshots b
                         JOIN users u ON b.target_user_id = u.id
-                        WHERE b.snapshot_date = $1 AND b.scope_type = 'AGENT' AND b.carrier_id IS NULL AND u.manager_id IS NOT NULL
-                        GROUP BY ${orgGroupTable}, u.manager_id
+                        JOIN organization_memberships om ON u.id = om.user_id AND b.organization_id = om.organization_id
+                        WHERE b.snapshot_date = $1 AND b.scope_type = 'AGENT' AND b.carrier_id IS NULL AND om.reports_to_user_id IS NOT NULL AND om.is_active = true
+                        GROUP BY ${orgGroupTable}, om.reports_to_user_id
                     ),
                     producer_ranks AS (
                         SELECT ${orgGroup} as org_id, 

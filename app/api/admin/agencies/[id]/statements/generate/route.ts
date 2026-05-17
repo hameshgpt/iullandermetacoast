@@ -6,7 +6,7 @@ import { writeAuditLog } from '@/lib/audit/write-audit-log';
 export const dynamic = 'force-dynamic';
 
 function isValidUUID(uuid: string) {
-    const regex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    const regex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     return regex.test(uuid);
 }
 
@@ -100,7 +100,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                 // 1. Fetch Policy & Commission Data
                 const pcRes = await client.query(`
                     SELECT pc.*, p.annual_premium as pol_annual_premium, p.carrier_id, COALESCE(p.issued_product_variant, 'FINAL_EXPENSE') as product_type, p.effective_date,
-                           p.client_id, om.reports_to_user_id as manager_id, pc.agent_advance_months
+                           p.client_id, om.reports_to_user_id as manager_id, pc.agent_advance_months, COALESCE(pc.carrier_product_name, p.carrier_product_name) as carrier_product_name
                     FROM policy_commissions pc
                     JOIN policies p ON pc.policy_id = p.id
                     JOIN users u ON pc.agent_id = u.id
@@ -114,6 +114,10 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                 }
 
                 const pc = pcRes.rows[0];
+                if (!pc.carrier_product_name) {
+                    await client.query('ROLLBACK');
+                    return NextResponse.json({ ok: false, error: { message: 'Missing carrier product for compensation calculation.', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+                }
                 const premium = Number(pc.pol_annual_premium) || 0;
                 const effDate = pc.effective_date;
                 const advanceMonths = pc.agent_advance_months !== null ? Number(pc.agent_advance_months) : 9;
@@ -124,11 +128,12 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                     SELECT top_contract_percent, allowed_agency_retention_percent
                     FROM organization_contracts
                     WHERE organization_id = $1 AND product_type = $2 AND is_active = true
-                    AND (carrier_id = $3 OR carrier_id IS NULL)
+                    AND carrier_id = $3
+                    AND carrier_product_name = $5
                     AND daterange(effective_start_date, COALESCE(effective_end_date, 'infinity'), '[)') @> $4::date
-                    ORDER BY carrier_id ASC NULLS LAST
+                    ORDER BY effective_start_date DESC
                     LIMIT 1
-                `, [orgId, pc.product_type, pc.carrier_id, effDate]);
+                `, [orgId, pc.product_type, pc.carrier_id, effDate, pc.carrier_product_name]);
 
                 if (orgContractRes.rowCount === 0) {
                     await client.query('ROLLBACK');
@@ -141,12 +146,13 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                     SELECT payout_percent
                     FROM organization_user_comp_rules
                     WHERE organization_id = $1 AND user_id = $2 AND product_type = $3
-                    AND (carrier_id = $4 OR carrier_id IS NULL)
+                    AND carrier_id = $4
+                    AND carrier_product_name = $6
                     AND payout_role = 'AGENT'
                     AND daterange(effective_start_date, COALESCE(effective_end_date, 'infinity'), '[)') @> $5::date
-                    ORDER BY carrier_id ASC NULLS LAST
+                    ORDER BY effective_start_date DESC
                     LIMIT 1
-                `, [orgId, pc.agent_id, pc.product_type, pc.carrier_id, effDate]);
+                `, [orgId, pc.agent_id, pc.product_type, pc.carrier_id, effDate, pc.carrier_product_name]);
 
                 if (agentRuleRes.rowCount === 0) {
                     await client.query('ROLLBACK');
@@ -164,12 +170,13 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                         SELECT payout_percent
                         FROM organization_user_comp_rules
                         WHERE organization_id = $1 AND user_id = $2 AND product_type = $3
-                        AND (carrier_id = $4 OR carrier_id IS NULL)
-                        AND payout_role = 'AGENT' -- Manager's own effective payout rule
+                        AND carrier_id = $4
+                        AND carrier_product_name = $6
+                        AND payout_role IN ('MANAGER', 'AGENT') -- Manager's own effective payout rule
                         AND daterange(effective_start_date, COALESCE(effective_end_date, 'infinity'), '[)') @> $5::date
-                        ORDER BY carrier_id ASC NULLS LAST
+                        ORDER BY effective_start_date DESC, CASE WHEN payout_role = 'MANAGER' THEN 1 ELSE 2 END ASC
                         LIMIT 1
-                    `, [orgId, managerId, pc.product_type, pc.carrier_id, effDate]);
+                    `, [orgId, managerId, pc.product_type, pc.carrier_id, effDate, pc.carrier_product_name]);
 
                     if (managerRuleRes.rowCount && managerRuleRes.rowCount > 0) {
                         managerOverridePercent = Number(managerRuleRes.rows[0].payout_percent);

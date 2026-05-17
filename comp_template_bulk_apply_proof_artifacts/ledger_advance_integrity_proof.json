@@ -1,0 +1,9 @@
+{
+  "table": "policy_commissions",
+  "column_verified": "agent_advance_months",
+  "exists": true,
+  "schema": {
+    "column_name": "agent_advance_months",
+    "data_type": "integer"
+  }
+}

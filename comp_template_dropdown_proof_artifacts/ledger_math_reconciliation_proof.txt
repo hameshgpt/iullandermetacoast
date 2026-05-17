@@ -1,0 +1,64 @@
+LEDGER RECONCILIATION PROOF
+===========================
+
+[Meta Coast Internal Math Verification]
+Premium: 1000
+Advance: 9 Months
+Agent %: 35%
+Manager %: 70%
+House Cap %: 145%
+
+Ledger:
+[
+  {
+    "entry_type": "COMMISSION_EARNED",
+    "amount": "1450.00",
+    "payee_type": "AGENCY"
+  },
+  {
+    "entry_type": "AGENT_PAYOUT",
+    "amount": "262.50",
+    "payee_type": "PRODUCER"
+  },
+  {
+    "entry_type": "MANAGER_OVERRIDE",
+    "amount": "262.50",
+    "payee_type": "MANAGER"
+  },
+  {
+    "entry_type": "AGENCY_SPREAD",
+    "amount": "925.00",
+    "payee_type": "AGENCY"
+  }
+]
+
+[Downline Agency Math Verification]
+Premium: 1000
+Advance: 9 Months
+Agent %: 50%
+Manager %: 80%
+Agency Cap %: 105%
+
+Ledger:
+[
+  {
+    "entry_type": "COMMISSION_EARNED",
+    "amount": "1050.00",
+    "payee_type": "AGENCY"
+  },
+  {
+    "entry_type": "AGENT_PAYOUT",
+    "amount": "375.00",
+    "payee_type": "PRODUCER"
+  },
+  {
+    "entry_type": "MANAGER_OVERRIDE",
+    "amount": "225.00",
+    "payee_type": "MANAGER"
+  },
+  {
+    "entry_type": "AGENCY_SPREAD",
+    "amount": "450.00",
+    "payee_type": "AGENCY"
+  }
+]

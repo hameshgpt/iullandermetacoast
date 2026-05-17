@@ -1,0 +1,19 @@
+{
+  "adminUserInUserManagement": {
+    "email": "admin@metacoastinsurance.com",
+    "role": "ADMIN",
+    "status": "ACTIVE"
+  },
+  "adminUserInMetaCoastHQ": {
+    "email": "admin@metacoastinsurance.com",
+    "role": "ADMIN",
+    "membership_role": "ORG_OWNER",
+    "expected_display": "Master Admin"
+  },
+  "directAgentCompDropdownIncludesAdmin": false,
+  "directAgentCompDropdownRoles": [
+    "ORG_MANAGER"
+  ],
+  "status": "PASS",
+  "errors": []
+}
