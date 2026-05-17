@@ -289,7 +289,7 @@ async function run() {
             return { status: res.status, data };
         }, { orgId: dlOrgId, agtId: dlAgent.id, carrierId: mutualOfOmahaId });
         
-        capEnfReq = capRes;
+        capEnfReq = { pass: capRes.status === 422, ...capRes };
 
         const successRes = await page.evaluate(async (params) => {
             const res = await fetch(`/api/admin/agencies/${params.orgId}/users/${params.agtId}/comp`, {
