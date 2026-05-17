@@ -244,10 +244,21 @@ async function run() {
                     // Select template
                     const templateSelects = await page.$$('select');
                     if (templateSelects.length > 1) {
+                        // First submit a valid one to get the downlineApplyReq
                         await templateSelects[1].selectOption({ index: 1 });
                         await page.waitForTimeout(2000);
-                        
                         await page.screenshot({ path: path.join(ARTIFACT_DIR, 'downline_bulk_apply_template_section.png') });
+                        await page.click('button:has-text("Preview Rules")');
+                        await page.waitForTimeout(2000);
+                        await page.click('[data-testid="set-comp-form"] button[type="submit"]');
+                        await page.waitForTimeout(2000); // Wait for success
+
+                        // Now attempt to trigger above-cap
+                        await page.click('button:has-text("Set Compensation")');
+                        await page.waitForSelector('[data-testid="set-comp-form"]');
+                        const templateSelectsCap = await page.$$('select');
+                        await templateSelectsCap[1].selectOption({ label: 'Manager 120%' });
+                        await page.waitForTimeout(2000);
                         await page.click('button:has-text("Preview Rules")');
                         await page.waitForTimeout(2000);
                         

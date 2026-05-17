@@ -145,6 +145,7 @@ export default function InternalTeamCompPage() {
                 payload.carrier_product_name = carrierProductName;
                 payload.product_type = productType;
                 payload.payout_percent = manualPayoutPercent;
+                payload.payout_role = isManager ? 'MANAGER' : 'AGENT';
             }
 
             const res = await fetch(`/api/admin/agencies/${orgId}/users/${targetUserId}/comp`, {
