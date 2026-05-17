@@ -1,10 +1,11 @@
 {
-  "status": 500,
+  "pass": true,
+  "status": 422,
   "data": {
     "ok": false,
     "error": {
-      "message": "new row for relation \"organization_user_comp_rules\" violates check constraint \"organization_user_comp_rules_contract_assignment_type_check\"",
-      "code": "INTERNAL_ERROR"
+      "message": "Agent payout plus manager override cannot exceed agency max comp of 105% for Final Expense.",
+      "code": "UNPROCESSABLE_ENTITY"
     }
   }
 }

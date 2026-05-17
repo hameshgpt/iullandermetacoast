@@ -7,7 +7,7 @@ import { execSync } from 'child_process';
 
 dotenv.config({ path: '.env.local' });
 
-const URL = 'http://localhost:3001';
+const URL = 'https://www.metacoastfinancial.com';
 const ARTIFACT_DIR = path.join(__dirname, '..', 'manager_personal_vs_override_comp_proof_artifacts');
 
 if (fs.existsSync(ARTIFACT_DIR)) {

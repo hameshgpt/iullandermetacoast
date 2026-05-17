@@ -58,12 +58,12 @@ export default function InternalTeamCompPage() {
     }, [targetUserId]);
 
     useEffect(() => {
-        if (activeTab === 'BULK' && targetUserId && (selectedTemplateId || !isManager)) {
+        if (activeTab === 'BULK' && targetUserId && (!isManager || (managerPersonalPercent && managerOverridePercent))) {
             fetchPreview();
         } else {
             setPreviewRules([]);
         }
-    }, [activeTab, targetUserId, selectedTemplateId, isManager]);
+    }, [activeTab, targetUserId, managerPersonalPercent, managerOverridePercent, isManager]);
 
     async function fetchData() {
         setLoading(true);
@@ -93,18 +93,24 @@ export default function InternalTeamCompPage() {
         setLoadingPreview(true);
         setCreateError('');
         try {
-            const payloadTemplateId = isManager ? selectedTemplateId : defaultAgentTemplate?.id;
-            if (!payloadTemplateId) return;
+            let payload: any = {
+                contract_assignment_type: assignmentType,
+                effective_start_date: startDate,
+                mode: 'preview'
+            };
+            if (isManager) {
+                if (!managerPersonalPercent || !managerOverridePercent) return;
+                payload.manager_personal_payout_percent = managerPersonalPercent;
+                payload.manager_override_percent = managerOverridePercent;
+            } else {
+                if (!defaultAgentTemplate?.id) return;
+                payload.template_id = defaultAgentTemplate.id;
+            }
 
             const res = await fetch(`/api/admin/agencies/${orgId}/users/${targetUserId}/comp`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    template_id: payloadTemplateId,
-                    contract_assignment_type: assignmentType,
-                    effective_start_date: startDate,
-                    mode: 'preview'
-                })
+                body: JSON.stringify(payload)
             });
             const data = await res.json();
             if (!res.ok) {
@@ -274,14 +280,43 @@ export default function InternalTeamCompPage() {
                                         </div>
                                     </div>
                                 ) : (
-                                    <div>
-                                        <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Internal Manager Payout Options</label>
-                                        <select required value={selectedTemplateId} onChange={e => setSelectedTemplateId(e.target.value)} className="w-full sm:w-1/2 border rounded-lg p-2.5 text-[14px]">
-                                            <option value="">-- Select Manager Template --</option>
-                                            {managerTemplates.map(t => (
-                                                <option key={t.id} value={t.id}>{t.label}</option>
-                                            ))}
-                                        </select>
+                                    <div className="grid grid-cols-2 gap-x-6 gap-y-5">
+                                        <div className="col-span-2 sm:col-span-1">
+                                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Manager Personal Production Payout %</label>
+                                            <div className="flex items-center gap-2">
+                                                <select required={!managerPersonalPercent} value={['40', '45', '50', '55', '60', '65', '70', '75', '80'].includes(managerPersonalPercent) || managerPersonalPercent === '' ? managerPersonalPercent : 'Custom'} onChange={e => {
+                                                    if (e.target.value === 'Custom') setManagerPersonalPercent('custom_pending');
+                                                    else setManagerPersonalPercent(e.target.value);
+                                                }} className="w-full border rounded-lg p-2.5 text-[14px]">
+                                                    <option value="">-- Select Payout --</option>
+                                                    {['40', '45', '50', '55', '60', '65', '70', '75', '80'].map(o => (
+                                                        <option key={o} value={o}>{o}%</option>
+                                                    ))}
+                                                    <option value="Custom">Custom</option>
+                                                </select>
+                                                {(!['40', '45', '50', '55', '60', '65', '70', '75', '80', ''].includes(managerPersonalPercent)) && (
+                                                    <input required type="number" step="0.01" placeholder="%" value={managerPersonalPercent === 'custom_pending' ? '' : managerPersonalPercent} onChange={e => setManagerPersonalPercent(e.target.value)} className="w-24 border rounded-lg p-2.5 text-[14px]" />
+                                                )}
+                                            </div>
+                                        </div>
+                                        <div className="col-span-2 sm:col-span-1">
+                                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Override on Assigned Agents %</label>
+                                            <div className="flex items-center gap-2">
+                                                <select required={!managerOverridePercent} value={['0', '5', '10', '15', '20', '25'].includes(managerOverridePercent) || managerOverridePercent === '' ? managerOverridePercent : 'Custom'} onChange={e => {
+                                                    if (e.target.value === 'Custom') setManagerOverridePercent('custom_pending');
+                                                    else setManagerOverridePercent(e.target.value);
+                                                }} className="w-full border rounded-lg p-2.5 text-[14px]">
+                                                    <option value="">-- Select Override --</option>
+                                                    {['0', '5', '10', '15', '20', '25'].map(o => (
+                                                        <option key={o} value={o}>{o}%</option>
+                                                    ))}
+                                                    <option value="Custom">Custom</option>
+                                                </select>
+                                                {(!['0', '5', '10', '15', '20', '25', ''].includes(managerOverridePercent)) && (
+                                                    <input required type="number" step="0.01" placeholder="%" value={managerOverridePercent === 'custom_pending' ? '' : managerOverridePercent} onChange={e => setManagerOverridePercent(e.target.value)} className="w-24 border rounded-lg p-2.5 text-[14px]" />
+                                                )}
+                                            </div>
+                                        </div>
                                     </div>
                                 )}
 
@@ -308,9 +343,9 @@ export default function InternalTeamCompPage() {
                                                         <th className="px-4 py-2 whitespace-nowrap">Carrier Product</th>
                                                         <th className="px-4 py-2 whitespace-nowrap">Coverage Family</th>
                                                         <th className="px-4 py-2 whitespace-nowrap text-right">House Max Comp %</th>
-                                                        <th className="px-4 py-2 whitespace-nowrap text-right">Agent Personal %</th>
                                                         {isManager && <th className="px-4 py-2 whitespace-nowrap text-right">Manager Personal %</th>}
                                                         {isManager && <th className="px-4 py-2 whitespace-nowrap text-right">Manager Override %</th>}
+                                                        <th className="px-4 py-2 whitespace-nowrap text-right">{isManager ? 'Highest Assigned Agent %' : 'Agent Personal %'}</th>
                                                         <th className="px-4 py-2 whitespace-nowrap text-right">Total Used %</th>
                                                         <th className="px-4 py-2 whitespace-nowrap text-right">Remaining Spread %</th>
                                                         <th className="px-4 py-2 whitespace-nowrap text-right">Effective Date</th>
@@ -323,12 +358,23 @@ export default function InternalTeamCompPage() {
                                                             <td className="px-4 py-2 text-slate-600">{pr.carrier_product_name}</td>
                                                             <td className="px-4 py-2 text-slate-500">{pr.product_type}</td>
                                                             <td className="px-4 py-2 text-right font-medium text-slate-700">{pr.effectiveCap}%</td>
-                                                            <td className="px-4 py-2 text-right font-medium text-brand-navy">{pr.final_payout_percent}%</td>
                                                             {isManager && (
-                                                                <td className="px-4 py-2 text-right font-medium text-emerald-600">
-                                                                    vs Internal Agent {defaultAgentPayout}% = {pr.final_payout_percent - defaultAgentPayout}%
-                                                                </td>
+                                                                <td className="px-4 py-2 text-right font-medium text-brand-navy">{pr.managerPersonalPercent}%</td>
                                                             )}
+                                                            {isManager && (
+                                                                <td className="px-4 py-2 text-right font-medium text-amber-600">{pr.managerOverridePercent}%</td>
+                                                            )}
+                                                            <td className="px-4 py-2 text-right font-medium text-slate-600">
+                                                                {isManager ? (
+                                                                    pr.agentPercentFound ? `${pr.agentPercent}%` : <span className="text-slate-400 italic font-normal" title="Projected using default agent template">Projected {defaultAgentPayout}%</span>
+                                                                ) : `${pr.agentPercent}%`}
+                                                            </td>
+                                                            <td className="px-4 py-2 text-right font-medium text-slate-700">
+                                                                {isManager ? (pr.agentPercentFound ? pr.agentPercent : defaultAgentPayout) + pr.managerOverridePercent : pr.agentPercent}%
+                                                            </td>
+                                                            <td className="px-4 py-2 text-right font-medium text-emerald-600">
+                                                                {pr.effectiveCap - (isManager ? (pr.agentPercentFound ? pr.agentPercent : defaultAgentPayout) + pr.managerOverridePercent : pr.agentPercent)}%
+                                                            </td>
                                                             <td className="px-4 py-2 text-right text-slate-500">{new Date(pr.effective_start_date).toLocaleDateString()}</td>
                                                         </tr>
                                                     ))}
@@ -339,10 +385,10 @@ export default function InternalTeamCompPage() {
                                 )}
                                 
                                 <div className="mt-4 pt-4 border-t border-slate-100 flex items-center space-x-4">
-                                    <button type="submit" disabled={submitting || (isManager && !selectedTemplateId) || loadingPreview} className="px-8 py-3 rounded-lg text-white font-bold tracking-wide text-[13px] bg-brand-navy disabled:opacity-50 transition-colors shadow-sm uppercase">
+                                    <button type="submit" disabled={submitting || (isManager && (!managerPersonalPercent || !managerOverridePercent)) || loadingPreview} className="px-8 py-3 rounded-lg text-white font-bold tracking-wide text-[13px] bg-brand-navy disabled:opacity-50 transition-colors shadow-sm uppercase">
                                         {submitting ? 'Saving...' : 'Apply Template Across All Products'}
                                     </button>
-                                    <button type="button" onClick={fetchPreview} disabled={loadingPreview || (isManager && !selectedTemplateId)} className="px-6 py-3 rounded-lg text-brand-navy font-bold tracking-wide text-[13px] bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-50 transition-colors shadow-sm uppercase">
+                                    <button type="button" onClick={fetchPreview} disabled={loadingPreview || (isManager && (!managerPersonalPercent || !managerOverridePercent))} className="px-6 py-3 rounded-lg text-brand-navy font-bold tracking-wide text-[13px] bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-50 transition-colors shadow-sm uppercase">
                                         {loadingPreview ? 'Loading...' : 'Preview Rules'}
                                     </button>
                                 </div>

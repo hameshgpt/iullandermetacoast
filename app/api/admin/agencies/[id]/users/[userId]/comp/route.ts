@@ -184,7 +184,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                 LEFT JOIN carriers carr ON carr.id = c.carrier_id
                 WHERE c.organization_id = $1 AND c.is_active = true
                 ${(!template_id && !manager_personal_template_id && !manager_override_template_id && carrier_id) ? 'AND c.carrier_id = $2::uuid' : ''}
-                AND daterange(${(!template_id && !manager_personal_template_id && !manager_override_template_id && carrier_id) ? 3 : 2}::date, 'infinity', '[)') && daterange(c.effective_start_date, COALESCE(c.effective_end_date, 'infinity'), '[)')
+                AND daterange($${(!template_id && !manager_personal_template_id && !manager_override_template_id && carrier_id) ? 3 : 2}::date, 'infinity', '[)') && daterange(c.effective_start_date, COALESCE(c.effective_end_date, 'infinity'), '[)')
             `;
             const contractParams = (!template_id && !manager_personal_template_id && !manager_override_template_id && carrier_id) ? [orgId, carrier_id, effective_start_date] : [orgId, effective_start_date];
             const contractsRes = await pool.query(contractQuery, contractParams);
@@ -247,9 +247,13 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                     return NextResponse.json({ ok: false, error: { message: `Manager personal payout cannot exceed your agency max comp of ${effectiveCap}% for ${p_carrier_product_name}.`, code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
                 }
 
-                if (agentPercent > 0 || managerOverridePercent > 0) {
+                let isManagerOverrideSet = rulesToProcess.some(r => r.role === 'MANAGER_OVERRIDE');
+                let isAgentSet = rulesToProcess.some(r => r.role === 'AGENT');
+                let agentPercentFound = isAgentSet;
+
+                if (isAgentSet || isManagerOverrideSet) {
                     // Fetch existing missing component if one is being updated
-                    if (agentPercent > 0 && managerOverridePercent === 0) {
+                    if (isAgentSet && !isManagerOverrideSet) {
                         // Find active manager above that agent
                         const mgrRes = await client.query(`
                             SELECT ucr.payout_percent 
@@ -261,7 +265,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                             LIMIT 1
                         `, [targetUserId, orgId, p_carrier_id, p_carrier_product_name]);
                         if ((mgrRes.rowCount ?? 0) > 0) managerOverridePercent = Number(mgrRes.rows[0].payout_percent);
-                    } else if (managerOverridePercent > 0 && agentPercent === 0) {
+                    } else if (isManagerOverrideSet && !isAgentSet) {
                         // We are setting manager override for a manager. Check agents reporting to this manager.
                         const agRes = await client.query(`
                             SELECT MAX(ucr.payout_percent) as max_agent_payout
@@ -271,7 +275,10 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                             AND ucr.organization_id = $2 AND ucr.carrier_id = $3::uuid AND ucr.carrier_product_name = $4 AND ucr.payout_role = 'AGENT'
                             AND ucr.effective_end_date IS NULL
                         `, [targetUserId, orgId, p_carrier_id, p_carrier_product_name]);
-                        if ((agRes.rowCount ?? 0) > 0 && agRes.rows[0].max_agent_payout !== null) agentPercent = Number(agRes.rows[0].max_agent_payout);
+                        if ((agRes.rowCount ?? 0) > 0 && agRes.rows[0].max_agent_payout !== null) {
+                            agentPercent = Number(agRes.rows[0].max_agent_payout);
+                            agentPercentFound = true;
+                        }
                     }
 
                     if (agentPercent + managerOverridePercent > effectiveCap) {
@@ -310,6 +317,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
                         product_type: p_product_type,
                         effectiveCap,
                         agentPercent,
+                        agentPercentFound,
                         managerPersonalPercent,
                         managerOverridePercent,
                         totalUsed: agentPercent + managerOverridePercent,
