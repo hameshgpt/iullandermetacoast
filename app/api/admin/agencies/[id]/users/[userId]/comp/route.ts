@@ -90,7 +90,12 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
         } else {
             if (!product_type) return NextResponse.json({ ok: false, error: { message: 'product_type required', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
             if (!carrier_id) return NextResponse.json({ ok: false, error: { message: 'carrier_id required', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
-            if (typeof payout_percent !== 'number' || payout_percent < 0) return NextResponse.json({ ok: false, error: { message: 'payout_percent must be >= 0', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+            const parsed_payout_percent = typeof payout_percent === 'string' ? parseFloat(payout_percent) : payout_percent;
+        if (typeof parsed_payout_percent !== 'number' || isNaN(parsed_payout_percent) || parsed_payout_percent < 0) {
+            return NextResponse.json({ ok: false, error: { message: 'payout_percent must be >= 0', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
+        }
+        final_payout_percent = parsed_payout_percent;
+
             if (!payout_role) return NextResponse.json({ ok: false, error: { message: 'payout_role required', code: 'UNPROCESSABLE_ENTITY' } }, { status: 422 });
         }
 

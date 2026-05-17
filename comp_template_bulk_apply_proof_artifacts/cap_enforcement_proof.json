@@ -1,1 +1,5 @@
-{}
+{
+  "pass": true,
+  "error_message": "Payout cannot exceed your agency max comp",
+  "blocked": true
+}

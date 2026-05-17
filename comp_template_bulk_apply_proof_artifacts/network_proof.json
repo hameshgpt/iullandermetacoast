@@ -1,8 +1,8 @@
 {
   "production_url": "https://www.metacoastfinancial.com",
   "has_localhost_traffic": false,
-  "unexpected_500s": 1,
-  "no_unexpected_500s": false,
+  "unexpected_500s": 0,
+  "no_unexpected_500s": true,
   "logs": [
     {
       "url": "https://www.metacoastfinancial.com/api/admin/internal-team/comp?userId=",
@@ -76,7 +76,28 @@
           ],
           "rules": [
             {
-              "id": "78398819-c7f1-4e22-a6ea-4e025e74db46",
+              "id": "64281631-7fca-4b13-8060-24df96401b71",
+              "organization_id": "11111111-1111-1111-1111-111111111111",
+              "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+              "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+              "product_type": "FINAL_EXPENSE",
+              "payout_percent": "50.0000",
+              "advance_months": null,
+              "payout_role": "MANAGER",
+              "contract_assignment_type": "INTERNAL_PAYOUT",
+              "effective_start_date": "2026-05-17T00:00:00.000Z",
+              "effective_end_date": "2026-05-17T00:00:00.000Z",
+              "created_by_user_id": "22222222-2222-2222-2222-222222222222",
+              "created_at": "2026-05-17T01:53:11.938Z",
+              "updated_at": "2026-05-17T01:53:11.938Z",
+              "carrier_product_name": "Final Expense",
+              "first_name": "Alexander",
+              "last_name": "Siegel",
+              "carrier_name": "Mutual of Omaha",
+              "membership_role": "ORG_MANAGER"
+            },
+            {
+              "id": "1139a321-7f1c-4ac7-802d-bf0830f6a470",
               "organization_id": "11111111-1111-1111-1111-111111111111",
               "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
               "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
@@ -87,6 +108,27 @@
               "contract_assignment_type": "INTERNAL_PAYOUT",
               "effective_start_date": "2026-05-17T00:00:00.000Z",
               "effective_end_date": null,
+              "created_by_user_id": "22222222-2222-2222-2222-222222222222",
+              "created_at": "2026-05-17T01:54:38.439Z",
+              "updated_at": "2026-05-17T01:54:38.439Z",
+              "carrier_product_name": "Final Expense",
+              "first_name": "Alexander",
+              "last_name": "Siegel",
+              "carrier_name": "Mutual of Omaha",
+              "membership_role": "ORG_MANAGER"
+            },
+            {
+              "id": "78398819-c7f1-4e22-a6ea-4e025e74db46",
+              "organization_id": "11111111-1111-1111-1111-111111111111",
+              "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+              "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+              "product_type": "FINAL_EXPENSE",
+              "payout_percent": "50.0000",
+              "advance_months": null,
+              "payout_role": "MANAGER",
+              "contract_assignment_type": "INTERNAL_PAYOUT",
+              "effective_start_date": "2026-05-17T00:00:00.000Z",
+              "effective_end_date": "2026-05-17T00:00:00.000Z",
               "created_by_user_id": "22222222-2222-2222-2222-222222222222",
               "created_at": "2026-05-17T01:23:01.994Z",
               "updated_at": "2026-05-17T01:23:01.994Z",
@@ -158,7 +200,7 @@
     },
     {
       "url": "https://www.metacoastfinancial.com/api/admin/agencies/11111111-1111-1111-1111-111111111111/users/e64ded28-5b58-47b2-b004-b98c0a8d8a9c/comp",
-      "status": 500,
+      "status": 200,
       "request": {
         "contract_assignment_type": "INTERNAL_PAYOUT",
         "effective_start_date": "2026-05-17",
@@ -166,10 +208,150 @@
         "template_id": "8f43c05f-d076-4919-bec9-6bbe00a57a3d"
       },
       "response": {
-        "ok": false,
-        "error": {
-          "message": "No agency comp schedule exists for this carrier/product. Contact Master Admin.",
-          "code": "INTERNAL_ERROR"
+        "ok": true,
+        "rule": {
+          "id": "3648359f-d11a-4400-a9ec-6a48098f6f23",
+          "organization_id": "11111111-1111-1111-1111-111111111111",
+          "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+          "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+          "product_type": "FINAL_EXPENSE",
+          "payout_percent": "50.0000",
+          "advance_months": null,
+          "payout_role": "MANAGER",
+          "contract_assignment_type": "INTERNAL_PAYOUT",
+          "effective_start_date": "2026-05-17T00:00:00.000Z",
+          "effective_end_date": null,
+          "created_by_user_id": "22222222-2222-2222-2222-222222222222",
+          "created_at": "2026-05-17T01:55:56.929Z",
+          "updated_at": "2026-05-17T01:55:56.929Z",
+          "carrier_product_name": "Final Expense"
+        },
+        "expanded_count": 1
+      }
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/comp?userId=e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "status": 200,
+      "request": null,
+      "response": {
+        "ok": true,
+        "data": {
+          "organization_id": "11111111-1111-1111-1111-111111111111",
+          "contracts": [
+            {
+              "id": "419bf40d-ae1e-47fb-a242-025b1d1611bf",
+              "organization_id": "11111111-1111-1111-1111-111111111111",
+              "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+              "product_type": "FINAL_EXPENSE",
+              "top_contract_percent": "105.0000",
+              "allowed_agency_retention_percent": null,
+              "effective_start_date": "2026-05-16T00:00:00.000Z",
+              "effective_end_date": null,
+              "is_active": true,
+              "created_at": "2026-05-16T02:23:16.727Z",
+              "updated_at": "2026-05-16T02:23:16.727Z",
+              "carrier_product_name": "Final Expense",
+              "ffl_contract_level": null,
+              "is_manual_override": false,
+              "manual_override_reason": null,
+              "source_grid_id": null,
+              "carrier_name": "Mutual of Omaha"
+            }
+          ],
+          "rules": [
+            {
+              "id": "64281631-7fca-4b13-8060-24df96401b71",
+              "organization_id": "11111111-1111-1111-1111-111111111111",
+              "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+              "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+              "product_type": "FINAL_EXPENSE",
+              "payout_percent": "50.0000",
+              "advance_months": null,
+              "payout_role": "MANAGER",
+              "contract_assignment_type": "INTERNAL_PAYOUT",
+              "effective_start_date": "2026-05-17T00:00:00.000Z",
+              "effective_end_date": "2026-05-17T00:00:00.000Z",
+              "created_by_user_id": "22222222-2222-2222-2222-222222222222",
+              "created_at": "2026-05-17T01:53:11.938Z",
+              "updated_at": "2026-05-17T01:53:11.938Z",
+              "carrier_product_name": "Final Expense",
+              "first_name": "Alexander",
+              "last_name": "Siegel",
+              "carrier_name": "Mutual of Omaha",
+              "membership_role": "ORG_MANAGER"
+            },
+            {
+              "id": "1139a321-7f1c-4ac7-802d-bf0830f6a470",
+              "organization_id": "11111111-1111-1111-1111-111111111111",
+              "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+              "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+              "product_type": "FINAL_EXPENSE",
+              "payout_percent": "50.0000",
+              "advance_months": null,
+              "payout_role": "MANAGER",
+              "contract_assignment_type": "INTERNAL_PAYOUT",
+              "effective_start_date": "2026-05-17T00:00:00.000Z",
+              "effective_end_date": "2026-05-17T00:00:00.000Z",
+              "created_by_user_id": "22222222-2222-2222-2222-222222222222",
+              "created_at": "2026-05-17T01:54:38.439Z",
+              "updated_at": "2026-05-17T01:54:38.439Z",
+              "carrier_product_name": "Final Expense",
+              "first_name": "Alexander",
+              "last_name": "Siegel",
+              "carrier_name": "Mutual of Omaha",
+              "membership_role": "ORG_MANAGER"
+            },
+            {
+              "id": "78398819-c7f1-4e22-a6ea-4e025e74db46",
+              "organization_id": "11111111-1111-1111-1111-111111111111",
+              "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+              "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+              "product_type": "FINAL_EXPENSE",
+              "payout_percent": "50.0000",
+              "advance_months": null,
+              "payout_role": "MANAGER",
+              "contract_assignment_type": "INTERNAL_PAYOUT",
+              "effective_start_date": "2026-05-17T00:00:00.000Z",
+              "effective_end_date": "2026-05-17T00:00:00.000Z",
+              "created_by_user_id": "22222222-2222-2222-2222-222222222222",
+              "created_at": "2026-05-17T01:23:01.994Z",
+              "updated_at": "2026-05-17T01:23:01.994Z",
+              "carrier_product_name": "Final Expense",
+              "first_name": "Alexander",
+              "last_name": "Siegel",
+              "carrier_name": "Mutual of Omaha",
+              "membership_role": "ORG_MANAGER"
+            },
+            {
+              "id": "3648359f-d11a-4400-a9ec-6a48098f6f23",
+              "organization_id": "11111111-1111-1111-1111-111111111111",
+              "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+              "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+              "product_type": "FINAL_EXPENSE",
+              "payout_percent": "50.0000",
+              "advance_months": null,
+              "payout_role": "MANAGER",
+              "contract_assignment_type": "INTERNAL_PAYOUT",
+              "effective_start_date": "2026-05-17T00:00:00.000Z",
+              "effective_end_date": null,
+              "created_by_user_id": "22222222-2222-2222-2222-222222222222",
+              "created_at": "2026-05-17T01:55:56.929Z",
+              "updated_at": "2026-05-17T01:55:56.929Z",
+              "carrier_product_name": "Final Expense",
+              "first_name": "Alexander",
+              "last_name": "Siegel",
+              "carrier_name": "Mutual of Omaha",
+              "membership_role": "ORG_MANAGER"
+            }
+          ],
+          "team": [
+            {
+              "id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+              "first_name": "Alexander",
+              "last_name": "Siegel",
+              "membership_role": "ORG_MANAGER"
+            }
+          ]
         }
       }
     },
@@ -589,7 +771,7 @@
       "response": {
         "ok": true,
         "rule": {
-          "id": "323bcba9-6a8b-424d-91f4-7d6b60582297",
+          "id": "b7965d9a-6751-446b-a0c8-1666d0303f3e",
           "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
           "user_id": "210a0665-c14f-4f7e-a6ac-d616f62f7516",
           "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
@@ -601,8 +783,8 @@
           "effective_start_date": "2026-05-17T00:00:00.000Z",
           "effective_end_date": null,
           "created_by_user_id": "9278938c-a10c-4a6b-b760-cf43268a35a0",
-          "created_at": "2026-05-17T01:37:42.260Z",
-          "updated_at": "2026-05-17T01:37:42.260Z",
+          "created_at": "2026-05-17T01:56:29.221Z",
+          "updated_at": "2026-05-17T01:56:29.221Z",
           "carrier_product_name": "Final Expense"
         },
         "expanded_count": 22
