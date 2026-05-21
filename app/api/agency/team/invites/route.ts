@@ -37,6 +37,17 @@ export async function POST(request: NextRequest) {
         try {
             await client.query('BEGIN');
 
+            // Check if user already exists in the system
+            const { rows: existingUser } = await client.query('SELECT id, status, is_active FROM users WHERE email = $1', [normalizedEmail]);
+            if (existingUser.length > 0) {
+                await client.query('ROLLBACK');
+                if (existingUser[0].is_active) {
+                    return NextResponse.json({ ok: false, error: { message: 'An active user with this email already exists.', code: 'USER_ACTIVE_EXISTS' } }, { status: 409 });
+                } else {
+                    return NextResponse.json({ ok: false, error: { message: 'A disabled user with this email already exists. Reactivate this user?', code: 'USER_DISABLED_EXISTS' } }, { status: 409 });
+                }
+            }
+
             // Reports-to validation if provided
             if (data.reports_to_user_id) {
                 const { rowCount } = await client.query(

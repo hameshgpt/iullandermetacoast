@@ -268,9 +268,22 @@ export default function AdminUsersPage() {
                         <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
                             <tr>
                                 <th className="px-6 py-3.5 whitespace-nowrap">User</th>
-                                <th className="px-6 py-3.5 whitespace-nowrap">Role</th>
+                                {viewTab === 'PLATFORM' && <th className="px-6 py-3.5 whitespace-nowrap">Role</th>}
+                                {viewTab === 'AUDIT' && (
+                                    <>
+                                        <th className="px-6 py-3.5 whitespace-nowrap">Platform Role</th>
+                                        <th className="px-6 py-3.5 whitespace-nowrap">Organization</th>
+                                        <th className="px-6 py-3.5 whitespace-nowrap">Membership Role</th>
+                                    </>
+                                )}
                                 <th className="px-6 py-3.5 whitespace-nowrap">Status</th>
-                                <th className="px-6 py-3.5 whitespace-nowrap text-right">Controls</th>
+                                {viewTab === 'AUDIT' && (
+                                    <>
+                                        <th className="px-6 py-3.5 whitespace-nowrap">Last Login</th>
+                                        <th className="px-6 py-3.5 whitespace-nowrap">Created At</th>
+                                    </>
+                                )}
+                                {viewTab === 'PLATFORM' && <th className="px-6 py-3.5 whitespace-nowrap text-right">Controls</th>}
                             </tr>
                         </thead>
                         <tbody className="bg-transparent divide-y divide-slate-50">
@@ -286,16 +299,7 @@ export default function AdminUsersPage() {
                                 if (viewTab === 'AUDIT') {
                                     if (u.role === 'ADMIN') mappedRole = 'Platform Admin';
                                     else if (u.role === 'OPS') mappedRole = 'Platform Ops';
-                                    else if (u.org_type === 'MASTER_AGENCY') {
-                                        if (u.membership_role === 'ORG_MANAGER') mappedRole = 'Meta Coast Internal Manager';
-                                        else if (u.membership_role === 'ORG_AGENT') mappedRole = 'Meta Coast Internal Agent';
-                                        else mappedRole = `Meta Coast Internal ${u.membership_role}`;
-                                    } else if (u.org_type === 'DOWNLINE_AGENCY') {
-                                        if (u.membership_role === 'ORG_OWNER') mappedRole = 'Downline Agency Owner';
-                                        else if (u.membership_role === 'ORG_MANAGER') mappedRole = 'Downline Agency Manager';
-                                        else if (u.membership_role === 'ORG_AGENT') mappedRole = 'Downline Agency Agent';
-                                        else mappedRole = `Downline ${u.membership_role}`;
-                                    }
+                                    else mappedRole = u.role;
                                 }
 
                                 return (
@@ -303,13 +307,27 @@ export default function AdminUsersPage() {
                                     <td className="px-6 py-4">
                                         <div className="font-medium text-[14px] text-slate-800 tracking-tight">{u.first_name} {u.last_name}</div>
                                         <div className="text-[13px] font-normal text-slate-500 mt-0.5">{u.email}</div>
-                                        {viewTab === 'AUDIT' && u.org_name && (
-                                            <div className="text-[11px] font-medium text-brand-navy/70 mt-1 uppercase tracking-wider">{u.org_name}</div>
-                                        )}
                                     </td>
-                                    <td className="px-6 py-4">
-                                        <span className="inline-flex px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200">{mappedRole}</span>
-                                    </td>
+                                    {viewTab === 'PLATFORM' && (
+                                        <td className="px-6 py-4">
+                                            <span className="inline-flex px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200">{mappedRole}</span>
+                                        </td>
+                                    )}
+                                    {viewTab === 'AUDIT' && (
+                                        <>
+                                            <td className="px-6 py-4">
+                                                <span className="inline-flex px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200">{mappedRole}</span>
+                                            </td>
+                                            <td className="px-6 py-4 text-slate-700 text-[13px]">
+                                                {u.org_name || '--'}
+                                            </td>
+                                            <td className="px-6 py-4">
+                                                {u.membership_role ? (
+                                                    <span className="inline-flex px-2.5 py-1 rounded-md text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200/60">{u.membership_role}</span>
+                                                ) : '--'}
+                                            </td>
+                                        </>
+                                    )}
                                     <td className="px-6 py-4">
                                         {u.is_active ? (
                                             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
@@ -321,15 +339,27 @@ export default function AdminUsersPage() {
                                             </span>
                                         )}
                                     </td>
-                                    <td className="px-6 py-4 text-right space-x-2">
-                                        <button onClick={() => openResetModal(u)} className="text-[12px] font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 px-3 py-1.5 rounded-md shadow-sm transition-colors">Reset Pwd</button>
-                                        <button 
-                                            onClick={() => toggleStatus(u.id, u.is_active)} 
-                                            className={`text-[12px] font-medium px-3 py-1.5 rounded-md shadow-sm transition-colors border ${u.is_active ? 'text-red-600 hover:text-red-700 bg-white hover:bg-red-50 border-red-200' : 'text-slate-600 hover:text-slate-700 bg-white hover:bg-slate-50 border-slate-200'}`}
-                                        >
-                                            {u.is_active ? 'Disable' : 'Reactivate'}
-                                        </button>
-                                    </td>
+                                    {viewTab === 'AUDIT' && (
+                                        <>
+                                            <td className="px-6 py-4 text-[13px] text-slate-500">
+                                                {u.last_login_at ? new Date(u.last_login_at).toLocaleDateString() : 'Never'}
+                                            </td>
+                                            <td className="px-6 py-4 text-[13px] text-slate-500">
+                                                {new Date(u.created_at).toLocaleDateString()}
+                                            </td>
+                                        </>
+                                    )}
+                                    {viewTab === 'PLATFORM' && (
+                                        <td className="px-6 py-4 text-right space-x-2">
+                                            <button onClick={() => openResetModal(u)} className="text-[12px] font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 px-3 py-1.5 rounded-md shadow-sm transition-colors">Reset Pwd</button>
+                                            <button 
+                                                onClick={() => toggleStatus(u.id, u.is_active)} 
+                                                className={`text-[12px] font-medium px-3 py-1.5 rounded-md shadow-sm transition-colors border ${u.is_active ? 'text-red-600 hover:text-red-700 bg-white hover:bg-red-50 border-red-200' : 'text-slate-600 hover:text-slate-700 bg-white hover:bg-slate-50 border-slate-200'}`}
+                                            >
+                                                {u.is_active ? 'Disable' : 'Reactivate'}
+                                            </button>
+                                        </td>
+                                    )}
                                 </tr>
                                 );
                             })}

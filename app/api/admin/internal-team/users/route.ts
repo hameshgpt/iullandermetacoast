@@ -61,14 +61,24 @@ export async function POST(req: NextRequest) {
         try {
             await client.query('BEGIN');
             
+            const { rows: existingUser } = await client.query('SELECT id, status, is_active FROM users WHERE email = $1', [email.toLowerCase()]);
+            if (existingUser.length > 0) {
+                await client.query('ROLLBACK');
+                if (existingUser[0].is_active) {
+                    return NextResponse.json({ ok: false, error: { message: 'An active user with this email already exists.', code: 'USER_ACTIVE_EXISTS' } }, { status: 409 });
+                } else {
+                    return NextResponse.json({ ok: false, error: { message: 'A disabled user with this email already exists. Reactivate this user?', code: 'USER_DISABLED_EXISTS' } }, { status: 409 });
+                }
+            }
+            
             const defaultHash = await bcrypt.hash('temp_password', 10);
             
             // Map membership_role to user role
             const userRole = membership_role === 'ORG_MANAGER' ? 'MANAGER' : 'AGENT';
 
             const { rows: userRows } = await client.query(`
-                INSERT INTO users (first_name, last_name, email, role, password_hash, status)
-                VALUES ($1, $2, $3, $4, $5, 'ACTIVE')
+                INSERT INTO users (first_name, last_name, email, role, password_hash, status, is_active)
+                VALUES ($1, $2, $3, $4, $5, 'ACTIVE', true)
                 RETURNING id, first_name, last_name, email, role
             `, [first_name, last_name, email.toLowerCase(), userRole, defaultHash]);
 

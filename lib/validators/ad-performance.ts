@@ -1,7 +1,6 @@
 import { z } from 'zod';
 
 export const webhookFactSchema = z.object({
-    agent_id: z.string().uuid(),
     attribution_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Must be YYYY-MM-DD'),
     google_customer_id: z.string().optional().default('UNSPECIFIED'),
     campaign_id: z.string().optional().default('UNSPECIFIED'),
@@ -16,12 +15,12 @@ export const webhookFactSchema = z.object({
     sold_deals_attributed: z.number().int().min(0).default(0),
     did_number: z.string().nullable().optional(),
     did_label: z.string().nullable().optional(),
+    landing_url: z.string().nullable().optional(),
 });
 
 export type WebhookFactDto = z.infer<typeof webhookFactSchema>;
 
 export const webhookIntelligenceSchema = z.object({
-    agent_id: z.string().uuid(),
     attribution_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Must be YYYY-MM-DD'),
     google_customer_id: z.string().optional().default('UNSPECIFIED'),
     campaign_id: z.string().optional().default('UNSPECIFIED'),
@@ -37,6 +36,7 @@ export const webhookIntelligenceSchema = z.object({
     sold_deals_attributed: z.number().int().min(0).default(0),
     did_number: z.string().nullable().optional(),
     did_label: z.string().nullable().optional(),
+    landing_url: z.string().nullable().optional(),
 });
 
 export type WebhookIntelligenceDto = z.infer<typeof webhookIntelligenceSchema>;

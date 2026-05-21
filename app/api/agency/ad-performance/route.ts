@@ -181,7 +181,7 @@ export async function GET(request: NextRequest) {
             const lastSync = syncRows[0]?.last_sync ? new Date(syncRows[0].last_sync).toISOString() : new Date().toISOString();
             const lastAttr = syncRows[0]?.last_attr ? new Date(syncRows[0].last_attr).toISOString() : null;
 
-            const responseDto: AdPerformanceResponseDto = {
+            const responseDto: any = {
                 rows: dtoRows,
                 summary: {
                     total_spend,
@@ -195,9 +195,16 @@ export async function GET(request: NextRequest) {
                     total_net_margin,
                     blended_margin_per_dollar_spent: total_spend > 0 ? total_net_margin / total_spend : 0,
                     last_sync_time: lastSync,
-                    latest_attribution_date: lastAttr || undefined
+                    latest_attribution_date: lastAttr || undefined,
+                    spend: total_spend,
+                    policies: total_sold_deals,
+                    cpa: total_sold_deals > 0 ? total_spend / total_sold_deals : null
                 }
             };
+
+            if (dtoRows.length === 0) {
+                responseDto.message = "No paid media data available for this agency yet.";
+            }
 
             return NextResponse.json({ ok: true, data: responseDto });
 

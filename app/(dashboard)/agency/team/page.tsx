@@ -27,6 +27,112 @@ export default function AgencyTeamPage() {
     const [createError, setCreateError] = useState('');
     const [createSuccess, setCreateSuccess] = useState('');
     const [inviteUrl, setInviteUrl] = useState('');
+    
+    const [reactivateModal, setReactivateModal] = useState<{ open: boolean, email: string, role: string, reportsTo: string } | null>(null);
+    const [changeRoleModal, setChangeRoleModal] = useState<{ open: boolean, userId: string, userName: string, currentRole: string, newRole: string, reassignManagerId: string, reportsTo: string } | null>(null);
+
+    const handleCreate = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setCreateSubmitting(true);
+        setCreateError('');
+        try {
+            const res = await fetch('/api/agency/team/invites', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ first_name: fName, last_name: lName, email, role, reports_to_user_id: reportsTo })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.error?.code === 'USER_DISABLED_EXISTS') {
+                    setReactivateModal({ open: true, email, role, reportsTo });
+                    return;
+                }
+                throw new Error(data.error?.message || 'Failed to create invite');
+            }
+            setCreateSuccess(`Invitation created for ${fName} ${lName}`);
+            if (data.inviteUrl) setInviteUrl(data.inviteUrl);
+            setFName(''); setLName(''); setEmail('');
+            fetchTeam();
+        } catch (err: any) {
+            setCreateError(err.message);
+        } finally {
+            setCreateSubmitting(false);
+        }
+    };
+
+    const handleReactivate = async () => {
+        if (!reactivateModal) return;
+        setCreateSubmitting(true);
+        setCreateError('');
+        try {
+            const res = await fetch('/api/agency/team/users/reactivate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: reactivateModal.email,
+                    membership_role: reactivateModal.role,
+                    reports_to_user_id: reactivateModal.role === 'ORG_AGENT' ? (reactivateModal.reportsTo || null) : null
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error?.message || 'Failed to reactivate user');
+            
+            setCreateSuccess('User reactivated successfully!');
+            setFName(''); setLName(''); setEmail(''); setReportsTo('');
+            fetchTeam();
+            setShowCreate(false);
+            setReactivateModal(null);
+        } catch (err: any) {
+            setCreateError(err.message);
+            setReactivateModal(null);
+        } finally {
+            setCreateSubmitting(false);
+        }
+    };
+
+    const handleChangeRole = async () => {
+        if (!changeRoleModal) return;
+        setActionLoading(changeRoleModal.userId);
+        try {
+            const res = await fetch(`/api/agency/team/users/${changeRoleModal.userId}/role`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    new_membership_role: changeRoleModal.newRole,
+                    reports_to_user_id: changeRoleModal.newRole === 'ORG_AGENT' ? (changeRoleModal.reportsTo || null) : null,
+                    reassignment_user_id: changeRoleModal.reassignManagerId || null
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                if (data.error?.code === 'REQUIRES_REASSIGNMENT') {
+                    throw new Error(data.error.message);
+                }
+                throw new Error(data.error?.message || 'Failed to change role');
+            }
+            alert('Role changed successfully!');
+            setChangeRoleModal(null);
+            fetchTeam();
+        } catch (err: any) {
+            alert(err.message);
+        } finally {
+            setActionLoading(null);
+        }
+    };
+
+    const handleExport = () => {
+        if (!team.length) return;
+        const csvData = team.map((member: any) => ({
+            "First Name": member.first_name,
+            "Last Name": member.last_name,
+            "Email": member.email,
+            "Status": member.status,
+            "Role": member.membership_role,
+            "Manager": member.manager_first_name ? `${member.manager_first_name} ${member.manager_last_name}` : "None",
+            "Joined At": new Date(member.joined_at).toLocaleDateString()
+        }));
+        exportToCsv("agency_team_export.csv", csvData);
+    };
 
     useEffect(() => {
         fetchTeam();
@@ -47,65 +153,59 @@ export default function AgencyTeamPage() {
         }
     }
 
-    async function handleAction(userId: string, action: string) {
-        if (!confirm(`Are you sure you want to perform action: ${action}?`)) return;
-        
+    const [lifecycleModal, setLifecycleModal] = useState<{ open: boolean; action: string; userId: string; userName: string; } | null>(null);
+    const [reassignManagerId, setReassignManagerId] = useState('');
+
+    const handleActionSelect = async (userId: string, userName: string, action: string) => {
+        if (!action) return;
+
+        if (action === 'REASSIGN_DIRECT_REPORTS' || action === 'DISABLE' || action === 'REMOVE_FROM_AGENCY') {
+            setLifecycleModal({ open: true, action, userId, userName });
+            return;
+        }
+
+        if (action === 'CHANGE_ROLE') {
+            const member = team.find(m => m.id === userId);
+            setChangeRoleModal({ 
+                open: true, 
+                userId, 
+                userName, 
+                currentRole: member?.membership_role || '', 
+                newRole: member?.membership_role === 'ORG_MANAGER' ? 'ORG_AGENT' : 'ORG_MANAGER',
+                reassignManagerId: '',
+                reportsTo: ''
+            });
+            return;
+        }
+
+        if (!confirm(`Are you sure you want to execute action: ${action} on ${userName}?`)) return;
+        executeAction(userId, action);
+    };
+
+    const executeAction = async (userId: string, action: string, newManagerId?: string) => {
         setActionLoading(userId);
         try {
             const res = await fetch(`/api/agency/team/${userId}/action`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action })
+                body: JSON.stringify({ action, new_manager_id: newManagerId })
             });
             const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'Action failed');
-            
-            alert(data.message);
+            if (!res.ok) {
+                if (data.error?.code === 'REQUIRES_REASSIGNMENT') {
+                    setLifecycleModal({ open: true, action, userId, userName: 'User' });
+                    throw new Error(data.error.message);
+                }
+                throw new Error(data.error?.message || 'Action failed');
+            }
+            alert(`Success: ${action}`);
+            setLifecycleModal(null);
             fetchTeam();
         } catch (err: any) {
             alert(err.message);
         } finally {
             setActionLoading(null);
         }
-    }
-
-    async function handleCreate(e: React.FormEvent) {
-        e.preventDefault();
-        if (createSubmitting) return;
-        setCreateSubmitting(true);
-        setCreateError('');
-        setCreateSuccess('');
-        setInviteUrl('');
-
-        try {
-            const res = await fetch('/api/agency/team/invites', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    first_name: fName,
-                    last_name: lName,
-                    email,
-                    invited_role: role,
-                    reports_to_user_id: reportsTo || null
-                })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || 'Failed to create invite');
-            
-            setCreateSuccess('Invite created successfully!');
-            if (data.inviteUrl) {
-                setInviteUrl(data.inviteUrl);
-            }
-            setFName(''); setLName(''); setEmail(''); setReportsTo('');
-        } catch (err: any) {
-            setCreateError(err.message);
-        } finally {
-            setCreateSubmitting(false);
-        }
-    }
-
-    const handleExport = () => {
-        exportToCsv('agency_team.csv', team);
     };
 
     return (
@@ -122,6 +222,126 @@ export default function AgencyTeamPage() {
                     </button>
                 }
             />
+
+            {reactivateModal?.open && (
+                <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center" onClick={() => setReactivateModal(null)}>
+                    <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md mx-4 relative" onClick={e => e.stopPropagation()}>
+                        <h3 className="text-xl font-normal text-slate-900 mb-1">Reactivate User?</h3>
+                        <p className="text-sm text-slate-500 mb-6">A disabled user with the email <span className="font-bold text-slate-800">{reactivateModal.email}</span> already exists in the system. Would you like to reactivate them and add them to your Agency?</p>
+                        
+                        <div className="flex gap-3">
+                            <button onClick={() => setReactivateModal(null)} className="flex-1 py-2.5 rounded-lg text-[13px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">Cancel</button>
+                            <button onClick={handleReactivate} disabled={createSubmitting} className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-brand-navy hover:bg-slate-800 disabled:opacity-50 transition-colors">
+                                {createSubmitting ? 'Processing...' : 'Reactivate User'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {changeRoleModal?.open && (
+                <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center" onClick={() => setChangeRoleModal(null)}>
+                    <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md mx-4 relative" onClick={e => e.stopPropagation()}>
+                        <h3 className="text-xl font-normal text-slate-900 mb-1">Change Agency Role</h3>
+                        <p className="text-sm text-slate-500 mb-6">You are changing the role for <span className="font-bold text-slate-800">{changeRoleModal.userName}</span>.</p>
+                        
+                        <div className="mb-4">
+                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">New Role</label>
+                            <select 
+                                value={changeRoleModal.newRole} 
+                                onChange={e => setChangeRoleModal({...changeRoleModal, newRole: e.target.value})}
+                                className="w-full border border-slate-300 rounded-lg p-2.5 text-[13px] focus:border-brand-navy outline-none"
+                            >
+                                <option value="ORG_MANAGER">Manager</option>
+                                <option value="ORG_AGENT">Agent</option>
+                                <option value="ORG_ADMIN">Admin</option>
+                            </select>
+                        </div>
+
+                        {changeRoleModal.newRole === 'ORG_AGENT' && (
+                            <div className="mb-4">
+                                <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Reports To (New Manager)</label>
+                                <select 
+                                    value={changeRoleModal.reportsTo} 
+                                    onChange={e => setChangeRoleModal({...changeRoleModal, reportsTo: e.target.value})}
+                                    className="w-full border border-slate-300 rounded-lg p-2.5 text-[13px] focus:border-brand-navy outline-none"
+                                >
+                                    <option value="">-- Direct to Agency --</option>
+                                    {team.filter(m => (m.membership_role === 'ORG_MANAGER' || m.membership_role === 'ORG_OWNER') && m.id !== changeRoleModal.userId).map(m => (
+                                        <option key={m.id} value={m.id}>{m.first_name} {m.last_name}</option>
+                                    ))}
+                                </select>
+                            </div>
+                        )}
+
+                        {changeRoleModal.currentRole === 'ORG_MANAGER' && changeRoleModal.newRole === 'ORG_AGENT' && (
+                            <div className="mb-6">
+                                <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Reassign Direct Reports To (Required if they have reports)</label>
+                                <select 
+                                    value={changeRoleModal.reassignManagerId} 
+                                    onChange={e => setChangeRoleModal({...changeRoleModal, reassignManagerId: e.target.value})}
+                                    className="w-full border border-slate-300 rounded-lg p-2.5 text-[13px] focus:border-brand-navy outline-none"
+                                >
+                                    <option value="">-- None / Select Replacement Manager --</option>
+                                    {team.filter(m => (m.membership_role === 'ORG_MANAGER' || m.membership_role === 'ORG_OWNER') && m.id !== changeRoleModal.userId).map(m => (
+                                        <option key={m.id} value={m.id}>{m.first_name} {m.last_name}</option>
+                                    ))}
+                                </select>
+                            </div>
+                        )}
+                        
+                        <div className="flex gap-3 mt-6">
+                            <button onClick={() => setChangeRoleModal(null)} className="flex-1 py-2.5 rounded-lg text-[13px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">Cancel</button>
+                            <button onClick={handleChangeRole} disabled={actionLoading === changeRoleModal.userId} className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-brand-navy hover:bg-slate-800 disabled:opacity-50 transition-colors">
+                                {actionLoading === changeRoleModal.userId ? 'Processing...' : 'Confirm Role Change'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {lifecycleModal?.open && (
+                <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center" onClick={() => setLifecycleModal(null)}>
+                    <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md mx-4 relative" onClick={e => e.stopPropagation()}>
+                        <h3 className="text-xl font-normal text-slate-900 mb-1">Confirm Lifecycle Action</h3>
+                        <p className="text-sm text-slate-500 mb-6">You are performing <span className="font-bold text-slate-800">{lifecycleModal.action}</span> on <span className="font-medium text-slate-700">{lifecycleModal.userName}</span>.</p>
+                        
+                        {(lifecycleModal.action === 'REASSIGN_DIRECT_REPORTS' || lifecycleModal.action === 'DISABLE' || lifecycleModal.action === 'REMOVE_FROM_AGENCY') && (
+                            <div className="mb-6">
+                                <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Reassign Direct Reports To (Optional unless required)</label>
+                                <select 
+                                    value={reassignManagerId} 
+                                    onChange={e => setReassignManagerId(e.target.value)}
+                                    className="w-full border border-slate-300 rounded-lg p-2.5 text-[13px] focus:border-brand-navy outline-none"
+                                >
+                                    <option value="">-- None / Do Not Reassign --</option>
+                                    {team.filter(m => (m.membership_role === 'ORG_MANAGER' || m.membership_role === 'ORG_OWNER') && m.id !== lifecycleModal.userId).map(m => (
+                                        <option key={m.id} value={m.id}>{m.first_name} {m.last_name}</option>
+                                    ))}
+                                </select>
+                            </div>
+                        )}
+
+                        <div className="flex gap-3">
+                            <button
+                                type="button"
+                                onClick={() => setLifecycleModal(null)}
+                                className="flex-1 py-2.5 rounded-lg text-[13px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => executeAction(lifecycleModal.userId, lifecycleModal.action, reassignManagerId)}
+                                disabled={actionLoading === lifecycleModal.userId}
+                                className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-brand-navy hover:bg-slate-800 disabled:opacity-50 transition-colors"
+                            >
+                                {actionLoading === lifecycleModal.userId ? 'Processing...' : 'Confirm Action'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {showCreate && (
                 <div className="bg-transparent rounded-2xl border border-brand-accent/20 border-dashed overflow-hidden p-8" data-testid="new-member-form">
@@ -230,21 +450,29 @@ export default function AgencyTeamPage() {
                                             {member.status}
                                         </span>
                                     </td>
-                                    <td className="px-6 py-4 text-right space-x-3">
-                                        <button 
-                                            onClick={() => handleAction(member.id, member.status === 'ACTIVE' ? 'DISABLE' : 'ENABLE')}
+                                    <td className="px-6 py-4 text-right">
+                                        <select 
+                                            className="bg-transparent border border-slate-200 rounded text-[12px] font-medium text-slate-700 px-2 py-1 focus:outline-none focus:border-brand-navy"
+                                            onChange={(e) => {
+                                                handleActionSelect(member.id, `${member.first_name} ${member.last_name}`, e.target.value);
+                                                e.target.value = '';
+                                            }}
                                             disabled={actionLoading === member.id}
-                                            className={`text-[12px] font-medium hover:underline ${member.status === 'ACTIVE' ? 'text-red-600' : 'text-emerald-600'}`}
                                         >
-                                            {member.status === 'ACTIVE' ? 'Disable' : 'Enable'}
-                                        </button>
-                                        <button 
-                                            onClick={() => handleAction(member.id, 'RESET_PASSWORD')}
-                                            disabled={actionLoading === member.id}
-                                            className="text-[12px] font-medium text-brand-navy hover:underline"
-                                        >
-                                            Reset PW
-                                        </button>
+                                            <option value="">Actions...</option>
+                                            {member.status === 'ACTIVE' ? (
+                                                <option value="DISABLE">Disable User</option>
+                                            ) : (
+                                                <option value="ENABLE">Enable User</option>
+                                            )}
+                                            <option value="CHANGE_ROLE">Change Role</option>
+                                            <option value="RESET_PASSWORD">Reset PW</option>
+                                            <option value="REVOKE_SESSIONS">Revoke Sessions</option>
+                                            {member.membership_role === 'ORG_MANAGER' && (
+                                                <option value="REASSIGN_DIRECT_REPORTS">Reassign Direct Reports</option>
+                                            )}
+                                            <option value="REMOVE_FROM_AGENCY">Remove From Agency</option>
+                                        </select>
                                     </td>
                                 </tr>
                             ))}
