@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { apiClient } from '@/lib/api-client';
@@ -109,12 +110,24 @@ function TableSkeleton() {
 function EmptyTableState() {
     return (
         <div className={tableWrapperClass}>
-            <div className="py-24 flex flex-col items-center justify-center text-center px-4">
-                <div className="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
-                    <BarChart3 className="w-6 h-6 text-slate-300" />
+            <div className="py-24 flex flex-col items-center justify-center text-center px-6">
+                <div className="w-14 h-14 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center mb-4 shadow-sm animate-pulse">
+                    <BarChart3 className="w-6 h-6 text-slate-400" />
                 </div>
-                <p className="text-[14px] font-semibold text-slate-700">No Performance Data Found</p>
-                <p className="text-[13px] text-slate-500 mt-1 max-w-sm">Adjust your filters to view ad performance across agents.</p>
+                <p className="text-[15px] font-semibold text-slate-800 leading-tight">
+                    No mapped ad performance data found
+                </p>
+                <p className="text-[13px] text-slate-500 mt-2 max-w-md mx-auto leading-relaxed">
+                    Imported Google Ads spend may be waiting in Paid Media Mapping &rarr; Unmapped Spend.
+                </p>
+                <div className="mt-6">
+                    <Link
+                        href="/admin/marketing/mapping"
+                        className="inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-brand-navy hover:bg-brand-navy/90 transition-all rounded-xl shadow-sm hover:shadow active:scale-95 duration-150"
+                    >
+                        View Unmapped Spend
+                    </Link>
+                </div>
             </div>
         </div>
     );

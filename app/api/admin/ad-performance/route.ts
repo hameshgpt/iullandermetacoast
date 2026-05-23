@@ -76,7 +76,7 @@ export async function GET(request: NextRequest) {
             filterClauseFacts += ` AND agent_id = $${values.length + 1}`;
             filterClauseApps += ` AND a.agent_id = $${values.length + 1}`;
             filterClauseComms += ` AND pc.agent_id = $${values.length + 1}`;
-            filterClauseLedger += ` AND cle.payee_id = $${values.length + 1}`;
+            filterClauseLedger += ` AND cle.payee_user_id = $${values.length + 1}`;
             values.push(agentId);
         }
         if (organizationId) {
@@ -120,7 +120,7 @@ export async function GET(request: NextRequest) {
                 selectGroupFacts = "agent_id::text as group_id, agent_id::text as group_name";
                 selectGroupApps = "a.agent_id::text as group_id, a.agent_id::text as group_name";
                 selectGroupComms = "pc.agent_id::text as group_id, pc.agent_id::text as group_name";
-                selectGroupLedger = "cle.payee_id::text as group_id, cle.payee_id::text as group_name";
+                selectGroupLedger = "cle.payee_user_id::text as group_id, cle.payee_user_id::text as group_name";
             }
 
             const query = `
@@ -139,8 +139,8 @@ export async function GET(request: NextRequest) {
                         ${selectGroupApps},
                         COUNT(a.id) FILTER (WHERE a.status IN ('SUBMITTED', 'APPROVED')) as policies_submitted,
                         SUM(a.annual_premium) FILTER (WHERE a.status IN ('SUBMITTED', 'APPROVED')) as ap_submitted,
-                        COUNT(p.id) FILTER (WHERE p.status = 'ISSUED') as policies_issued,
-                        SUM(p.annual_premium) FILTER (WHERE p.status = 'ISSUED') as ap_issued
+                        COUNT(p.id) FILTER (WHERE p.status = 'ACTIVE') as policies_issued,
+                        SUM(p.annual_premium) FILTER (WHERE p.status = 'ACTIVE') as ap_issued
                     FROM applications a
                     LEFT JOIN leads l on a.lead_source_id = l.id
                     LEFT JOIN policies p on p.application_id = a.id
