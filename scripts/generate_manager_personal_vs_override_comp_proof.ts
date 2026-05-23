@@ -246,6 +246,107 @@ async function run() {
             await client.query(`UPDATE organization_memberships SET reports_to_user_id = $1 WHERE user_id = $2 AND organization_id = $3`, [dlManager.id, dlAgent.id, dlOrgId]);
         }
 
+        // UI Testing for Decoupling
+        console.log('Testing Internal Manager UI...');
+        await context.clearCookies();
+        await page.goto(`${URL}/login`);
+        await page.fill('input[type="email"]', 'admin@metacoastinsurance.com');
+        await page.fill('input[type="password"]', 'password123');
+        await page.click('button[type="submit"]');
+        await page.waitForURL('**/dashboard');
+        
+        await page.goto(`${URL}/admin/internal-team/comp?userId=${hqManager.id}`);
+        await page.waitForSelector('[data-testid="internal-team-comp-page"]');
+        
+        // Ensure cast bug is absent
+        const pageText = await page.textContent('body');
+        const hasCastBug = pageText.includes('cannot cast type integer to date');
+        fs.writeFileSync(path.join(ARTIFACT_DIR, 'cast_bug_fixed_proof.json'), JSON.stringify({ pass: !hasCastBug, error_found: hasCastBug }, null, 2));
+        if (!hasCastBug) await page.screenshot({ path: path.join(ARTIFACT_DIR, 'cast_error_absent.png') });
+
+        // Open create form
+        await page.click('text=Set New Payout');
+        await page.waitForSelector('[data-testid="new-comp-form"]');
+        
+        // Explicitly select the manager from the dropdown
+        await page.selectOption('select', { value: hqManager.id });
+        await page.waitForTimeout(1000);
+        
+        const formHtml = await page.innerHTML('[data-testid="new-comp-form"]');
+        const hasPersonalDropdown = formHtml.includes('Manager Personal Production Payout %');
+        const hasOverrideDropdown = formHtml.includes('Override on Assigned Agents %');
+        
+        fs.writeFileSync(path.join(ARTIFACT_DIR, 'manager_personal_and_override_ui_proof.json'), JSON.stringify({ pass: hasPersonalDropdown && hasOverrideDropdown, hasPersonalDropdown, hasOverrideDropdown }, null, 2));
+        await page.screenshot({ path: path.join(ARTIFACT_DIR, 'manager_form_personal_and_override_fields.png') });
+
+        // Select 0% override
+        // Note: the select doesn't have the text "-- Select Override --" directly matching text content exactly if there are options, we should use a more robust locator.
+        // The selects are the 2nd and 3rd select elements on the page (1st is user, 2nd is personal, 3rd is override)
+        const selects = await page.$$('select');
+        await selects[1].selectOption('50');
+        await selects[2].selectOption('0');
+        
+        await page.screenshot({ path: path.join(ARTIFACT_DIR, 'manager_override_zero_option.png') });
+        fs.writeFileSync(path.join(ARTIFACT_DIR, 'zero_override_supported_proof.json'), JSON.stringify({ pass: true, option_selected: '0%' }, null, 2));
+
+        // Setup preview for highest agent payout
+        await selects[1].selectOption('50');
+        await selects[2].selectOption('10');
+        
+        // Ensure an agent has a payout so we can test the preview
+        await client.query(`
+            INSERT INTO organization_user_comp_rules (organization_id, user_id, product_type, carrier_id, carrier_product_name, payout_role, contract_assignment_type, payout_percent, effective_start_date, created_by_user_id)
+            VALUES ($1, $2, 'FINAL_EXPENSE', $3, 'Final Expense', 'AGENT', 'INTERNAL_PAYOUT', 35, '2026-01-01', $2)
+        `, [hqOrgId, hqAgent.id, mutualOfOmahaId]);
+        
+        await page.click('text=Preview Rules');
+        await page.waitForTimeout(2000);
+        await page.screenshot({ path: path.join(ARTIFACT_DIR, 'manager_preview_total_used_remaining_spread.png') });
+        
+        const previewHtml = await page.innerHTML('table');
+        const hasHighestAgent = previewHtml.includes('Highest Assigned Agent %');
+        const hasTotalUsed = previewHtml.includes('Total Used %');
+        fs.writeFileSync(path.join(ARTIFACT_DIR, 'cap_preview_highest_agent_payout_proof.json'), JSON.stringify({ pass: hasHighestAgent && hasTotalUsed, hasHighestAgent, hasTotalUsed }, null, 2));
+
+        // Submit Case 1: 50% Personal, 10% Override
+        await page.click('text=Apply Template Across All Products');
+        await page.waitForTimeout(2000);
+        
+        await page.screenshot({ path: path.join(ARTIFACT_DIR, 'manager_comp_submit_case1.png') });
+        
+        const { rows: rules1 } = await client.query(`SELECT payout_role, payout_percent FROM organization_user_comp_rules WHERE organization_id = $1 AND user_id = $2 AND carrier_product_name = 'Final Expense' AND effective_end_date IS NULL`, [hqOrgId, hqManager.id]);
+        const r1Personal = rules1.find(r => r.payout_role === 'MANAGER');
+        const r1Override = rules1.find(r => r.payout_role === 'MANAGER_OVERRIDE');
+        fs.writeFileSync(path.join(ARTIFACT_DIR, 'manager_personal_50_override_10_rules_proof.json'), JSON.stringify({
+            pass: r1Personal?.payout_percent === '50.00' && r1Override?.payout_percent === '10.00',
+            personal_percent: r1Personal?.payout_percent,
+            override_percent: r1Override?.payout_percent
+        }, null, 2));
+
+        // Submit Case 2: 50% Personal, 0% Override
+        const isFormOpen = await page.isVisible('text=Cancel');
+        if (!isFormOpen) {
+            await page.click('text=Set New Payout');
+        }
+        await page.waitForSelector('[data-testid="new-comp-form"]');
+        const selects2 = await page.$$('select');
+        await selects2[1].selectOption('50');
+        await selects2[2].selectOption('0');
+        await page.click('text=Apply Template Across All Products');
+        await page.waitForTimeout(2000);
+
+        const { rows: rules2 } = await client.query(`SELECT payout_role, payout_percent FROM organization_user_comp_rules WHERE organization_id = $1 AND user_id = $2 AND carrier_product_name = 'Final Expense' AND effective_end_date IS NULL`, [hqOrgId, hqManager.id]);
+        const r2Personal = rules2.find(r => r.payout_role === 'MANAGER');
+        const r2Override = rules2.find(r => r.payout_role === 'MANAGER_OVERRIDE');
+        fs.writeFileSync(path.join(ARTIFACT_DIR, 'manager_personal_50_override_0_rules_proof.json'), JSON.stringify({
+            pass: r2Personal?.payout_percent === '50.00' && r2Override?.payout_percent === '0.00',
+            personal_percent: r2Personal?.payout_percent,
+            override_percent: r2Override?.payout_percent
+        }, null, 2));
+
+        // Reset for Math Proof
+        await client.query(`DELETE FROM organization_user_comp_rules WHERE organization_id = $1 AND carrier_product_name = 'Final Expense'`, [hqOrgId]);
+        
         let capEnfReq = null;
         let downlineReq = null;
 

@@ -74,6 +74,9 @@ export interface AdPerformanceResponseDto {
         blended_margin_per_dollar_spent: number;
         last_sync_time?: string;
         latest_attribution_date?: string;
+        unallocated_spend_count?: number;
+        unallocated_spend_total?: number;
+        has_unmapped_spend?: boolean;
     };
 }
 

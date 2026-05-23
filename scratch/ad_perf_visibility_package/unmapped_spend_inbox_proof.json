@@ -1,0 +1,170 @@
+{
+  "description": "Counts and ranges of remaining unallocated rows in the Paid Media Mapping -> Unmapped Spend Inbox",
+  "total_unallocated_rows_inbox": 146,
+  "total_unallocated_spend_inbox": 34122.94,
+  "date_range_shown": {
+    "min_spend_date": "2026-04-23",
+    "max_spend_date": "2026-05-22"
+  },
+  "campaigns_ad_groups_present": [
+    {
+      "campaign_name": "TruStage - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "has_campaign_id": true,
+      "has_ad_group_id": true
+    },
+    {
+      "campaign_name": "American General AIG - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "has_campaign_id": true,
+      "has_ad_group_id": true
+    },
+    {
+      "campaign_name": "Lincoln Heritage - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "has_campaign_id": true,
+      "has_ad_group_id": true
+    },
+    {
+      "campaign_name": "Colonial Penn - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "has_campaign_id": true,
+      "has_ad_group_id": true
+    },
+    {
+      "campaign_name": "Foresters - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "has_campaign_id": true,
+      "has_ad_group_id": true
+    },
+    {
+      "campaign_name": "American Amicable - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "has_campaign_id": true,
+      "has_ad_group_id": true
+    },
+    {
+      "campaign_name": "Pacific Life - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "has_campaign_id": true,
+      "has_ad_group_id": true
+    },
+    {
+      "campaign_name": "Transamerica - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "has_campaign_id": true,
+      "has_ad_group_id": true
+    },
+    {
+      "campaign_name": "Primerica - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "has_campaign_id": true,
+      "has_ad_group_id": true
+    },
+    {
+      "campaign_name": "American Income Life - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "has_campaign_id": true,
+      "has_ad_group_id": true
+    },
+    {
+      "campaign_name": "Liberty Bankers - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "has_campaign_id": true,
+      "has_ad_group_id": true
+    }
+  ],
+  "top_10_campaigns": [
+    {
+      "campaign_id": "23752207091",
+      "campaign_name": "TruStage - Search - Exact",
+      "ad_group_id": "195738589575",
+      "ad_group_name": "Ad group 1",
+      "rows_count": 25,
+      "total_spend": 12459.62,
+      "ids_present": true
+    },
+    {
+      "campaign_id": "23746780470",
+      "campaign_name": "American General AIG - Search - Exact",
+      "ad_group_id": "194105767646",
+      "ad_group_name": "Ad group 1",
+      "rows_count": 23,
+      "total_spend": 9158.84,
+      "ids_present": true
+    },
+    {
+      "campaign_id": "23746746852",
+      "campaign_name": "Lincoln Heritage - Search - Exact",
+      "ad_group_id": "195065856163",
+      "ad_group_name": "Ad group 1",
+      "rows_count": 22,
+      "total_spend": 4303.77,
+      "ids_present": true
+    },
+    {
+      "campaign_id": "23746813659",
+      "campaign_name": "Colonial Penn - Search - Exact",
+      "ad_group_id": "201091221971",
+      "ad_group_name": "Ad group 1",
+      "rows_count": 24,
+      "total_spend": 4031.17,
+      "ids_present": true
+    },
+    {
+      "campaign_id": "23752007702",
+      "campaign_name": "Foresters - Search - Exact",
+      "ad_group_id": "197904892240",
+      "ad_group_name": "Ad group 1",
+      "rows_count": 15,
+      "total_spend": 1229.95,
+      "ids_present": true
+    },
+    {
+      "campaign_id": "23799711292",
+      "campaign_name": "American Amicable - Search - Exact",
+      "ad_group_id": "197595463124",
+      "ad_group_name": "Ad group 1",
+      "rows_count": 7,
+      "total_spend": 998.84,
+      "ids_present": true
+    },
+    {
+      "campaign_id": "23746914384",
+      "campaign_name": "Pacific Life - Search - Exact",
+      "ad_group_id": "194104448374",
+      "ad_group_name": "Ad group 1",
+      "rows_count": 12,
+      "total_spend": 751.14,
+      "ids_present": true
+    },
+    {
+      "campaign_id": "23851361928",
+      "campaign_name": "Transamerica - Search - Exact",
+      "ad_group_id": "203393056784",
+      "ad_group_name": "Ad group 1",
+      "rows_count": 4,
+      "total_spend": 566.78,
+      "ids_present": true
+    },
+    {
+      "campaign_id": "23752038365",
+      "campaign_name": "Primerica - Search - Exact",
+      "ad_group_id": "197028979604",
+      "ad_group_name": "Ad group 1",
+      "rows_count": 9,
+      "total_spend": 468.96,
+      "ids_present": true
+    },
+    {
+      "campaign_id": "23751965444",
+      "campaign_name": "American Income Life - Search - Exact",
+      "ad_group_id": "202180227824",
+      "ad_group_name": "Ad group 1",
+      "rows_count": 3,
+      "total_spend": 90.2,
+      "ids_present": true
+    }
+  ],
+  "can_be_resolved_to_mapping": true
+}

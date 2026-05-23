@@ -1,0 +1,49 @@
+{
+  "metrics": [
+    {
+      "metric": "Total ad spend company-wide",
+      "status": "Available now",
+      "reason": "We can SUM(spend_attributed) across agent_paid_media_facts without organization_id limits."
+    },
+    {
+      "metric": "Ad spend by campaign",
+      "status": "Available now",
+      "reason": "Stored natively in agent_paid_media_facts (campaign_id, campaign_name)."
+    },
+    {
+      "metric": "Ad spend by source",
+      "status": "Available now",
+      "reason": "Implicitly Google Ads, though source differentiation isn't heavily modeled if mixed."
+    },
+    {
+      "metric": "Ad spend by agent",
+      "status": "Available now",
+      "reason": "Agent ID is the primary grain key of agent_paid_media_facts."
+    },
+    {
+      "metric": "Ad spend by downline agency",
+      "status": "Not available",
+      "reason": "agent_paid_media_facts lacks organization_id, and joining to users table breaks historical snapshots if an agent moves organizations."
+    },
+    {
+      "metric": "CPA company-wide",
+      "status": "Available now",
+      "reason": "Calculated successfully in /api/admin/ad-performance/route.ts."
+    },
+    {
+      "metric": "CPA by agent",
+      "status": "Available now",
+      "reason": "Calculated successfully in /api/admin/ad-performance/route.ts."
+    },
+    {
+      "metric": "CPA by downline agency",
+      "status": "Not available",
+      "reason": "The /api/agency/ad-performance/route.ts query attempts to filter agent_paid_media_facts by organization_id, which does not exist, causing a SQL crash."
+    },
+    {
+      "metric": "CPA by campaign/source",
+      "status": "Available now",
+      "reason": "Both spend and deal sources (via leads table) track campaign UTMs and can be joined."
+    }
+  ]
+}

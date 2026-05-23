@@ -1,0 +1,24 @@
+{
+  "storage_locations": {
+    "submitted_policies": "applications table (status = 'APPROVED')",
+    "issued_policies": "policies table (status = 'ISSUED')",
+    "annual_premium": "applications.annual_premium and policies.annual_premium"
+  },
+  "ap_logic": "Stored directly as annual_premium NUMERIC(12,2). There is no automated monthly premium × 12 calculation in the DB schema triggers; it expects the AP to be explicitly provided at insertion.",
+  "relationships": {
+    "agent_id": "Yes (applications.agent_id)",
+    "organization_id": "Yes (applications.organization_id)",
+    "carrier_id": "Yes (applications.carrier_id)",
+    "product": "Yes (applications.product_type)",
+    "source": "Yes (via lead_source_id -> leads.raw_source_data)",
+    "date_submitted": "Yes (applications.submission_date)",
+    "issued_date": "Yes (policies.issue_date)",
+    "status": "Yes (policies.status)"
+  },
+  "distinguishability": {
+    "submitted_premium": "Yes (SUM(annual_premium) WHERE status='APPROVED')",
+    "issued_premium": "Yes (SUM(annual_premium) WHERE status='ISSUED')",
+    "paid_placed_premium": "Yes (via policy_commissions and ledger)",
+    "cancelled_chargeback": "Yes (via commission_ledger_entries entry_type = 'CHARGEBACK_DEBIT')"
+  }
+}

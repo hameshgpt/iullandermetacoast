@@ -1,0 +1,74 @@
+[
+  {
+    "table_name": "users",
+    "purpose": "Platform identity",
+    "has_org_id": false,
+    "has_user_id": true,
+    "has_date": true,
+    "has_campaign": false,
+    "gaps": "Platform level only; org mapping handled by memberships."
+  },
+  {
+    "table_name": "organization_memberships",
+    "purpose": "Maps users to agencies and internal teams",
+    "has_org_id": true,
+    "has_user_id": true,
+    "has_date": true,
+    "has_campaign": false,
+    "gaps": "None."
+  },
+  {
+    "table_name": "applications",
+    "purpose": "Tracks submitted deals and annual premium",
+    "has_org_id": true,
+    "has_user_id": true,
+    "has_date": true,
+    "has_campaign": true,
+    "gaps": "None."
+  },
+  {
+    "table_name": "policies",
+    "purpose": "Tracks issued policies",
+    "has_org_id": true,
+    "has_user_id": true,
+    "has_date": true,
+    "has_campaign": false,
+    "gaps": "Inherits campaign indirectly from applications->leads."
+  },
+  {
+    "table_name": "commission_ledger_entries",
+    "purpose": "Immutable financial accounting",
+    "has_org_id": true,
+    "has_user_id": true,
+    "has_date": true,
+    "has_campaign": false,
+    "gaps": "None."
+  },
+  {
+    "table_name": "agency_statements",
+    "purpose": "Rollup of agency financials",
+    "has_org_id": true,
+    "has_user_id": false,
+    "has_date": true,
+    "has_campaign": false,
+    "gaps": "None."
+  },
+  {
+    "table_name": "agent_paid_media_facts",
+    "purpose": "Old Google Ads spend tracking",
+    "has_org_id": false,
+    "has_user_id": true,
+    "has_date": true,
+    "has_campaign": true,
+    "gaps": "CRITICAL: Missing organization_id breaks downline agency CPA reporting."
+  },
+  {
+    "table_name": "agent_paid_media_intelligence",
+    "purpose": "New Google Ads keyword-level tracking",
+    "has_org_id": false,
+    "has_user_id": true,
+    "has_date": true,
+    "has_campaign": true,
+    "gaps": "CRITICAL: Missing organization_id breaks downline agency CPA reporting."
+  }
+]

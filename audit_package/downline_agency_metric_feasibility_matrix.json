@@ -1,0 +1,83 @@
+{
+  "metrics": [
+    {
+      "metric": "Average annual premium/AP company-wide",
+      "status": "Available now",
+      "reason": "Calculable by averaging annual_premium from applications/policies tables."
+    },
+    {
+      "metric": "Average AP by agent",
+      "status": "Available now",
+      "reason": "Joined natively via applications.agent_id."
+    },
+    {
+      "metric": "Average AP by downline agency",
+      "status": "Available now",
+      "reason": "Joined natively via applications.organization_id."
+    },
+    {
+      "metric": "Submitted AP vs issued AP",
+      "status": "Available now",
+      "reason": "Queryable via applications vs policies tables and statuses."
+    },
+    {
+      "metric": "Policy count by agent",
+      "status": "Available now",
+      "reason": "Natively supported by applications.agent_id."
+    },
+    {
+      "metric": "Policy count by downline agency",
+      "status": "Available now",
+      "reason": "Natively supported by applications.organization_id."
+    },
+    {
+      "metric": "Close rate by agent",
+      "status": "Partially available",
+      "reason": "Requires reliable 'Lead' counts vs 'Issued Policy' counts. Lead counts depend on external CRM imports (Vanillasoft) matching our leads table reliably."
+    },
+    {
+      "metric": "Gross commission by agent",
+      "status": "Available now",
+      "reason": "Natively supported by commission_ledger_entries and policy_commissions."
+    },
+    {
+      "metric": "Agent payout",
+      "status": "Available now",
+      "reason": "Natively supported by entry_type='COMMISSION_PAYABLE'."
+    },
+    {
+      "metric": "Manager override",
+      "status": "Available now",
+      "reason": "Natively supported by Phase 55 comp template rules."
+    },
+    {
+      "metric": "House/agency spread",
+      "status": "Available now",
+      "reason": "Supported by agency_net_override_spread field."
+    },
+    {
+      "metric": "Net profit after ad spend",
+      "status": "Available now (Company/Agent level)",
+      "reason": "Agency-level breaks due to missing organization_id in spend facts."
+    },
+    {
+      "metric": "Net profit after chargebacks",
+      "status": "Available now",
+      "reason": "Ledger supports CHARGEBACK_DEBIT and RECOVERY_CREDIT entry types."
+    },
+    {
+      "metric": "Chargeback-adjusted profitability by agent",
+      "status": "Available now",
+      "reason": "Fully supported by ledger entries and statements."
+    },
+    {
+      "metric": "Chargeback-adjusted profitability by agency",
+      "status": "Available now",
+      "reason": "Fully supported by agency_statements."
+    }
+  ],
+  "downline_agency_separation": {
+    "supported": true,
+    "method": "organization_memberships table maps users to ORG_OWNER, ORG_MANAGER, ORG_AGENT roles."
+  }
+}

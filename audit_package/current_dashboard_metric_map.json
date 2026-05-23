@@ -1,0 +1,26 @@
+[
+  {
+    "dashboard": "Admin Ad Performance",
+    "route": "/api/admin/ad-performance/route.ts",
+    "metrics": ["spend_attributed", "sold_deals_attributed", "cpa", "written_premium", "paid_commission", "net_margin"],
+    "tables_used": ["agent_paid_media_facts", "applications", "policy_commissions", "policies", "leads", "users"],
+    "accuracy": "Accurate for Company/Agent levels, assuming webhooks are receiving data.",
+    "supported_roles": ["ADMIN", "OPS", "MANAGER"]
+  },
+  {
+    "dashboard": "Agency Ad Performance",
+    "route": "/api/agency/ad-performance/route.ts",
+    "metrics": ["spend_attributed", "sold_deals_attributed", "cpa", "written_premium", "paid_commission", "net_margin"],
+    "tables_used": ["agent_paid_media_facts", "applications", "policy_commissions", "policies", "leads", "users"],
+    "accuracy": "CRITICAL ERROR: Fails immediately due to SQL exception (organization_id does not exist on agent_paid_media_facts). Partial/Broken.",
+    "supported_roles": ["ORG_OWNER", "ORG_MANAGER"]
+  },
+  {
+    "dashboard": "Agency Statements",
+    "route": "/api/admin/agencies/[id]/statements/route.ts",
+    "metrics": ["gross_premium", "total_commission", "total_override", "total_chargeback"],
+    "tables_used": ["agency_statements", "commission_ledger_entries"],
+    "accuracy": "Highly accurate. Fully supported by ledger immutability.",
+    "supported_roles": ["ADMIN", "OPS", "ORG_OWNER"]
+  }
+]

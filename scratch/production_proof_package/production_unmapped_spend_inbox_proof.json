@@ -1,0 +1,34 @@
+{
+  "description": "Production verification of Marketing Analytics -> Paid Media Mapping -> Unmapped Spend Inbox",
+  "inbox_statistics": {
+    "total_unallocated_rows": 163,
+    "total_unallocated_spend": 37399.24,
+    "date_range": "2026-04-23 to 2026-05-22",
+    "top_unmapped_campaigns": [
+      {
+        "campaign_id": "23752207091",
+        "name": "TruStage - Search - Exact",
+        "rows": 25,
+        "spend": 12459.62
+      },
+      {
+        "campaign_id": "23746780470",
+        "name": "American General AIG - Search - Exact",
+        "rows": 23,
+        "spend": 9158.84
+      },
+      {
+        "campaign_id": "23746746852",
+        "name": "Lincoln Heritage - Search - Exact",
+        "rows": 22,
+        "spend": 4303.77
+      },
+      {
+        "campaign_id": "23746813659",
+        "name": "Colonial Penn - Search - Exact",
+        "rows": 24,
+        "spend": 4031.17
+      }
+    ]
+  }
+}

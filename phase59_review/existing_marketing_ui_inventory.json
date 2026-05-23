@@ -1,0 +1,6 @@
+[
+  { "route": "/admin/ad-performance", "file": "app/(dashboard)/admin/ad-performance/page.tsx", "audience": "Admin", "status": "working", "overlap": "High overlap with marketing pages" },
+  { "route": "/admin/marketing/*", "file": "app/(dashboard)/admin/marketing/*", "audience": "Admin", "status": "duplicate", "overlap": "Should be merged" },
+  { "route": "/admin/analytics", "file": "app/(dashboard)/admin/analytics/page.tsx", "audience": "Admin", "status": "duplicate", "overlap": "Should be merged into marketing or performance" },
+  { "route": "/agency/performance", "file": "app/(dashboard)/agency/performance/page.tsx", "audience": "Agency", "status": "working", "overlap": "Agency-scoped equivalent of ad-performance" }
+]

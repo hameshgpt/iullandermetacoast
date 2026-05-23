@@ -1,0 +1,15 @@
+{
+  "description": "Live database spend batches, rows, and dollar totals verification",
+  "total_spend_batches_imported": 5,
+  "total_spend_rows_imported": 163,
+  "total_spend_dollars_imported": 37399.24,
+  "min_spend_date": "2026-04-23",
+  "max_spend_date": "2026-05-22",
+  "count_mapped_rows": 17,
+  "count_unallocated_rows": 146,
+  "unmapped_spend_inbox_shows_rows": true,
+  "ad_performance_excludes_unallocated_rows_by_design": {
+    "behavior": "Yes. By design, the Ad Performance dashboard attributes and aggregates media efficiency across agents. Spend rows that are UNALLOCATED do not have an agent associated (agent_id = NULL) and are filtered out from the agent table groupings to keep it focused on active agent production. Once resolved in the mapping inbox, they dynamically appear on the dashboard.",
+    "scoping_validation": "Unallocated rows are cleanly excluded from the agent-level DTO rows returned to page.tsx, and instead display in the Unmapped Spend Inbox where they can be resolved to active mapping rules."
+  }
+}

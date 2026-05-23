@@ -1,0 +1,6 @@
+{
+  "script_exists_in_repo": false,
+  "automation_status": "Unknown / External",
+  "daily_manual_action_required": true,
+  "reason": "There are no cron jobs, GitHub Actions, or local Google Apps Script files in the codebase that pull Google Ads data. The backend only exposes a passive webhook endpoint (/api/webhooks/google-ads/stable and /intelligence). If the user does not have an external automation actively pushing data to this webhook, it must be run manually or set up externally."
+}

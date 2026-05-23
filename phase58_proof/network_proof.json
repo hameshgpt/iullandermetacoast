@@ -1,0 +1,14 @@
+{
+  "production_url": "https://www.metacoastfinancial.com",
+  "has_localhost_traffic": false,
+  "unexpected_500s": 0,
+  "no_unexpected_500s": true,
+  "sampled_admin_routes": [
+    200,
+    200,
+    200
+  ],
+  "sampled_agency_routes": [
+    200
+  ]
+}

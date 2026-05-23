@@ -1,0 +1,11 @@
+{
+  "verified": true,
+  "columns": [
+    "Name",
+    "Platform Role",
+    "Organization",
+    "Membership Role",
+    "Status",
+    "Last Login"
+  ]
+}

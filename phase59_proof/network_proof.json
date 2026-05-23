@@ -1,0 +1,7 @@
+{
+  "production_url": "https://www.metacoastfinancial.com",
+  "unexpected_500s": 0,
+  "no_unexpected_500s": true,
+  "has_localhost_traffic": false,
+  "pass": true
+}

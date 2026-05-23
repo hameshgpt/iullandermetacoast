@@ -1,0 +1,33 @@
+{
+  "ad_spend_storage": [
+    "agent_paid_media_facts (Old)",
+    "agent_paid_media_intelligence (New)",
+    "paid_media_spend_batches",
+    "paid_media_spend_rows",
+    "spend_allocations"
+  ],
+  "stored_fields": [
+    "attribution_date",
+    "google_customer_id",
+    "campaign_id",
+    "campaign_name",
+    "ad_group_id",
+    "ad_group_name",
+    "keyword_id",
+    "keyword_text",
+    "spend_attributed",
+    "calls_attributed",
+    "qualified_calls_attributed",
+    "leads_attributed",
+    "sold_deals_attributed",
+    "did_number",
+    "did_label"
+  ],
+  "relationships": {
+    "agent": "Yes (agent_id)",
+    "organization": "No (Missing organization_id field, causing errors)",
+    "campaign": "Yes",
+    "source": "Yes (Implicitly Google Ads)",
+    "policy": "No direct policy_id link, relies on attribution window via agent_id"
+  }
+}

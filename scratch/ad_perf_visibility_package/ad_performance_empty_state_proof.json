@@ -1,0 +1,11 @@
+{
+  "description": "Fortified EmptyTableState details for the Ad Performance dashboard",
+  "visible_text_rendered": "No mapped ad performance data found. Imported Google Ads spend may be waiting in Paid Media Mapping → Unmapped Spend.",
+  "added_components": {
+    "component": "Link from next/link",
+    "destination_url": "/admin/marketing/mapping",
+    "label_text": "View Unmapped Spend",
+    "css_classes": "inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-brand-navy hover:bg-brand-navy/90 transition-all rounded-xl shadow-sm"
+  },
+  "behavior_under_unallocated_only": "When no campaign mappings are active (only UNALLOCATED rows exist), the agent table list evaluates to an empty array. The page cleanly handles this case without crashing and renders the gorgeous view-unmapped empty state, guiding admins directly to rule configuration."
+}

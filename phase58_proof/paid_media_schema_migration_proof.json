@@ -1,0 +1,14 @@
+{
+  "verified": true,
+  "agent_paid_media_intelligence_has_organization_id": true,
+  "agent_paid_media_facts_exposes_organization_id": true,
+  "agent_paid_media_facts_is_view": true,
+  "base_table": "spend_allocations",
+  "required_indexes_exist": {
+    "idx_spend_allocations_org_id": true,
+    "idx_agent_paid_media_intel_org_date": true,
+    "idx_agent_paid_media_intel_org_agent_date": true,
+    "idx_agent_paid_media_intel_campaign_date": true,
+    "idx_agent_paid_media_intel_agent_date": true
+  }
+}

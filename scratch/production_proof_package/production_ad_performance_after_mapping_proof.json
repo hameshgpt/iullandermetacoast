@@ -1,0 +1,28 @@
+{
+  "description": "Aggregation DTO rollup shape if TruStage campaign were mapped to Test Agent",
+  "simulated_mapped_rows": [
+    {
+      "agent_id": "8f64a4fd-e208-4779-b58b-1495d040da1f",
+      "first_name": "Test",
+      "last_name": "Agent",
+      "spend_attributed": 12459.62,
+      "calls_attributed": 0,
+      "qualified_calls_attributed": 0,
+      "sold_deals_attributed": 0,
+      "cpa": 0,
+      "cost_per_qualified_call": 0,
+      "written_premium": 0,
+      "paid_commission": 0,
+      "net_margin": -12459.62,
+      "margin_per_dollar_spent": -1
+    }
+  ],
+  "simulated_mapped_summary": {
+    "total_spend": 12459.62,
+    "total_net_margin": -12459.62,
+    "blended_margin_per_dollar_spent": -1,
+    "unallocated_spend_count": 138,
+    "unallocated_spend_total": 24939.62,
+    "has_unmapped_spend": true
+  }
+}

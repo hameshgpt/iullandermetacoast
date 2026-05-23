@@ -7,7 +7,7 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { apiClient } from '@/lib/api-client';
 import { EntityHeader } from '@/components/ui/entity-header';
 import { ErrorState } from '@/components/ui/error-state';
-import { Download, RefreshCw, BarChart3, Clock } from 'lucide-react';
+import { Download, RefreshCw, BarChart3, Clock, AlertCircle } from 'lucide-react';
 import { hasCapability, useUser } from '@/hooks/use-user';
 import type { AdPerformanceResponseDto, AdPerformanceRowDto } from '@/lib/validators/ad-performance';
 
@@ -285,6 +285,32 @@ export default function AdPerformancePage() {
                 </button>
                 </div>
             </div>
+
+            {res?.data?.summary && res?.data?.summary?.has_unmapped_spend && (
+                <div className="mb-6 p-6 rounded-2xl bg-amber-50/50 border border-amber-200/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm hover:shadow transition-shadow">
+                    <div className="flex gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-amber-100/70 flex items-center justify-center flex-shrink-0 text-amber-800">
+                            <AlertCircle className="w-6 h-6 animate-pulse" />
+                        </div>
+                        <div>
+                            <h4 className="text-[15px] font-semibold text-slate-800">Unmapped Google Ads Spend Waiting</h4>
+                            <p className="text-[13px] text-slate-600 mt-1 max-w-2xl leading-relaxed">
+                                Google Ads spend has been imported, but it has not been mapped to an agent or organization yet. Go to Paid Media Mapping to assign campaigns.
+                            </p>
+                            <div className="flex gap-6 mt-3 text-[12px] font-medium text-slate-500">
+                                <span>Unmapped Spend: <strong className="text-amber-800 font-semibold">{fmt(res.data.summary.unallocated_spend_total)}</strong></span>
+                                <span>Unmapped Rows: <strong className="text-amber-800 font-semibold">{res.data.summary.unallocated_spend_count}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    <Link
+                        href="/admin/marketing/mapping?tab=unmapped"
+                        className="inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-brand-navy hover:bg-brand-navy/90 transition-all rounded-xl shadow-sm hover:shadow whitespace-nowrap active:scale-95 duration-150"
+                    >
+                        View Unmapped Spend
+                    </Link>
+                </div>
+            )}
 
             <AdPerformanceTable rows={res?.data?.rows} isLoading={isLoading} />
             <div className="h-32" />

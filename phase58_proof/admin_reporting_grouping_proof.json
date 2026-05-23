@@ -1,0 +1,41 @@
+{
+  "company": [
+    {
+      "group_name": "Meta Coast Financial",
+      "spend": 1250
+    }
+  ],
+  "organization": [
+    {
+      "group_name": "Phase58_Agency_B_1779050580",
+      "spend": 750
+    },
+    {
+      "group_name": "Phase58_Agency_A_1779050580",
+      "spend": 500
+    }
+  ],
+  "agent": [
+    {
+      "group_name": "Agent B",
+      "spend": 750
+    },
+    {
+      "group_name": "Agent A",
+      "spend": 500
+    }
+  ],
+  "campaign": [
+    {
+      "group_name": "Organic",
+      "spend": 1250
+    }
+  ],
+  "date": [
+    {
+      "group_name": "2026-05-17",
+      "spend": 1250
+    }
+  ],
+  "pass": true
+}

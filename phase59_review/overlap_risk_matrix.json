@@ -1,0 +1,3 @@
+[
+  { "area": "Marketing UI", "existing": "Scattered across /admin/marketing, /admin/analytics, /admin/ad-performance", "proposed": "Consolidate to a single Marketing Analytics dashboard", "risk": "High overlap and confusion", "recommendation": "Merge UI into /admin/ad-performance and remove redundant routes" }
+]

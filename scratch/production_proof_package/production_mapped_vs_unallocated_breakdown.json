@@ -1,0 +1,18 @@
+{
+  "description": "Final breakdown of mapped vs unallocated rows and dollars in production database after proof mapping cleanup",
+  "mapped_spend": {
+    "rows": 0,
+    "dollars": 0,
+    "explanation": "All test campaign mapping rules (TruStage and Bankers Life) have been successfully deleted from paid_media_campaign_mappings, and their corresponding allocations reverted back to UNALLOCATED to ensure no real production spend is left assigned to test users."
+  },
+  "unallocated_spend": {
+    "rows": 163,
+    "dollars": 37399.24,
+    "status": "All imported spend is successfully sitting in the Paid Media Mapping -> Unmapped Spend Inbox awaiting real production campaign rules."
+  },
+  "verification": {
+    "sum_of_spend_matches": true,
+    "sum_of_rows_matches": true,
+    "double_counting_prevented": true
+  }
+}

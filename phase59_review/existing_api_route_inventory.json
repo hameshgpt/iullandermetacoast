@@ -1,0 +1,6 @@
+[
+  { "route": "/api/webhooks/google-ads/stable", "method": "POST", "status": "working", "payload": "Array of facts with hardcoded DEFAULT_AGENT_ID" },
+  { "route": "/api/webhooks/google-ads/intelligence", "method": "POST", "status": "working", "payload": "Array of intelligence facts with hardcoded DEFAULT_AGENT_ID" },
+  { "route": "/api/admin/ad-performance", "method": "GET", "status": "working", "payload": "Query params for grouping" },
+  { "route": "/api/agency/ad-performance", "method": "GET", "status": "working", "payload": "Query params for agency scope" }
+]

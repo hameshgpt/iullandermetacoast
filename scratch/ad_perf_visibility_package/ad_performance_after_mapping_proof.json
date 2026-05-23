@@ -1,0 +1,11 @@
+{
+  "description": "Live SQL dataset showing attributed spend to Phase Owner after applying one mapping rule",
+  "agent_id": "9278938c-a10c-4a6b-b760-cf43268a35a0",
+  "agent_name": "Phase Owner",
+  "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "organization_name": "Meta Coast Direct",
+  "attributed_spend": 3276.3,
+  "total_agent_performance_rows": 5,
+  "net_margin": -3276.3,
+  "cpa": 0
+}

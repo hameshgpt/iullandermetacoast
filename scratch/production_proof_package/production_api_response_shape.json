@@ -1,0 +1,29 @@
+{
+  "description": "Structure of /api/admin/ad-performance GET endpoint output when All Time is selected and all spend is unallocated",
+  "request_url": "/api/admin/ad-performance?period=all",
+  "response_status": 200,
+  "json_shape": {
+    "ok": true,
+    "data": {
+      "rows": [],
+      "summary": {
+        "total_spend": 0,
+        "total_calls": 0,
+        "total_qualified_calls": 0,
+        "total_sold_deals": 0,
+        "blended_cpa": 0,
+        "blended_cost_per_qualified_call": 0,
+        "total_written_premium": 0,
+        "total_paid_commission": 0,
+        "total_net_margin": 0,
+        "blended_margin_per_dollar_spent": 0,
+        "last_sync_time": "2026-05-23T23:54:01.664Z",
+        "latest_attribution_date": "2026-05-22",
+        "unallocated_spend_count": 163,
+        "unallocated_spend_total": 37399.24,
+        "has_unmapped_spend": true
+      }
+    }
+  },
+  "behavior_verified": "Returns an empty rows list, zero aggregates, and unmapped database metadata cleanly, triggering the premium warning alert banner in the frontend UI."
+}

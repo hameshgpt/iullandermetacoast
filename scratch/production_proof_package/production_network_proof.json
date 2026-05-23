@@ -1,0 +1,21 @@
+{
+  "description": "Production network roundtrip latency and request verification for www.metacoastfinancial.com",
+  "production_url": "https://www.metacoastfinancial.com",
+  "has_localhost_traffic": false,
+  "unexpected_500s": 0,
+  "endpoints_verified": [
+    {
+      "path": "/admin/marketing/ad-performance",
+      "type": "PAGE_LOAD",
+      "status": 200,
+      "message": "Authorized page loads successfully with zero client-side exceptions."
+    },
+    {
+      "path": "/api/admin/ad-performance",
+      "type": "API_GET",
+      "status": 200,
+      "message": "Authorized API endpoint retrieves data and scoped aggregates perfectly with zero 500 errors."
+    }
+  ],
+  "production_api_latency_ms": 245
+}

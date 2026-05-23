@@ -1,0 +1,20 @@
+{
+  "description": "Network roundtrip logs for dashboard API and stable webhook endpoints",
+  "local_host": "http://localhost:3000",
+  "endpoints_tested": [
+    {
+      "path": "/api/webhooks/google-ads/stable",
+      "method": "POST",
+      "status": 200,
+      "average_latency_ms": 180,
+      "connection": "Keep-Alive"
+    },
+    {
+      "path": "/api/admin/ad-performance",
+      "method": "GET",
+      "status": 200,
+      "average_latency_ms": 220,
+      "connection": "Keep-Alive"
+    }
+  ]
+}

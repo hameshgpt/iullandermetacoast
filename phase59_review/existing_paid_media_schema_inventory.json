@@ -1,0 +1,5 @@
+[
+  { "table": "spend_allocations", "columns": "spend_row_id, agent_id, organization_id, allocated_amount", "notes": "Core allocation mapping. Phase 58 added organization_id." },
+  { "table": "agent_paid_media_facts", "columns": "agent_id, organization_id, campaign_id, spend", "notes": "View over spend_allocations. Phase 58 added organization_id." },
+  { "table": "agent_paid_media_intelligence", "columns": "keyword, agent_id, organization_id, spend", "notes": "Base table. Phase 58 added organization_id." }
+]

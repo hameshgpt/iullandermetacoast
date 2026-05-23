@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "data": {
+    "rows": [],
+    "summary": {
+      "spend": 0,
+      "policies": 0,
+      "cpa": null
+    },
+    "message": "No paid media data available for this agency yet."
+  }
+}

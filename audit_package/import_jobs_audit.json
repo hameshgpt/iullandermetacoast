@@ -1,0 +1,18 @@
+{
+  "scheduled_jobs": [
+    {
+      "path": "/api/retry-vanillasoft",
+      "schedule": "*/5 * * * *",
+      "purpose": "Retries failed Vanillasoft lead posts."
+    },
+    {
+      "path": "/api/cron/snapshots",
+      "schedule": "30 8 * * *",
+      "purpose": "Generates daily book of business snapshots."
+    }
+  ],
+  "missing_jobs": [
+    "Google Ads spend import (Missing from Vercel crons)",
+    "Dialer import (Excluded from this audit)"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "active_mappings": true,
+  "add_mapping": true,
+  "edit_mapping": true,
+  "end_date_mapping": true,
+  "csv_import": true,
+  "preview": true,
+  "inventory": true
+}

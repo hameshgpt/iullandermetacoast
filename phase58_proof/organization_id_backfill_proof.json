@@ -1,0 +1,9 @@
+{
+  "test_spend_allocations_rows_before": 2,
+  "test_spend_allocations_null_before": 2,
+  "test_spend_allocations_rows_updated": 2,
+  "test_spend_allocations_still_null": 0,
+  "test_intelligence_rows_updated": 0,
+  "resolved_correctly": true,
+  "pass": true
+}

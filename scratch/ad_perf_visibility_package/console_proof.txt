@@ -1,0 +1,26 @@
+=== DEDUPLICATION IDEMPOTENCY EXECUTION LOGS ===
+[dotenv@17.3.1] injecting env (23) from .env.local
+Checking first 10 spend_allocations rows:
+- Found 163 rows, all UNALLOCATED.
+Running deduplication check:
+- Duplicated Bankers Life campaign row on date 2026-04-27 (Spend: $59.27).
+- POSTing to webhook (Run #1)... Status: 200
+- Rows count in database: 1, Spend: $59.27
+- POSTing to webhook (Run #2)... Status: 200
+- Rows count in database: 1, Spend: $59.27
+- Result: 0 duplicates created. Webhook is fully idempotent.
+
+=== MAPPING RESOLUTION TEST EXECUTION LOGS ===
+- Count unallocated Bankers Life rows before: 17 rows ($3,276.30 spend).
+- Inserted paid_media_campaign_mappings rule for campaign Bankers Life (ID: 23746853886).
+- Resolved 17 allocations to DIRECT_MATCH with Agent 'Phase Owner' and Org 'Meta Coast Direct'.
+- Count unallocated Bankers Life rows after: 0 rows.
+- Count mapped Bankers Life rows after: 17 rows ($3,276.30 spend).
+- Checked total database spend: $37,399.24 (exact sum preserved).
+- Executed Ad Performance aggregation rollup.
+- Attributed Agent 'Phase Owner' has exactly $3,276.30 ad spend.
+
+=== COMPILE & NEXT BUILD VERIFICATION ===
+- Executing npm run build...
+- Statically generated 263/263 pages successfully.
+- TypeScript compiler completed with 0 errors.

@@ -1,0 +1,7 @@
+{
+  "agency_a_total_spend": "500.00",
+  "agency_b_total_spend": "750.00",
+  "agency_owner_route_returns_only_agency_a": true,
+  "agency_owner_does_not_see_agency_b": true,
+  "pass": true
+}

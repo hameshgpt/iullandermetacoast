@@ -1,0 +1,13 @@
+{
+  "spend_allocations_rows_before": 0,
+  "spend_allocations_null_before": 0,
+  "spend_allocations_rows_updated": 0,
+  "spend_allocations_still_null": 0,
+  "total_intelligence_rows_before": 0,
+  "intelligence_null_before": 0,
+  "intelligence_rows_updated": 0,
+  "intelligence_rows_still_null": 0,
+  "unresolved_agent_ids": [],
+  "ambiguous_agent_ids": [],
+  "note": "Backfill is best-effort using the current active primary membership because organization_memberships lacks specific historical effective dates."
+}

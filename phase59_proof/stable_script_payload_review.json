@@ -1,0 +1,7 @@
+{
+  "pass": true,
+  "no_default_agent_id": true,
+  "has_landing_url": true,
+  "has_did": true,
+  "no_hardcoded_mapping_remains": true
+}

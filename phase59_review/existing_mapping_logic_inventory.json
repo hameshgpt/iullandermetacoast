@@ -1,0 +1,4 @@
+[
+  { "location": "Google Ads Scripts", "type": "agent_id", "logic": "Hardcoded DEFAULT_AGENT_ID", "recommendation": "Remove and replace with dynamic mapping in CRM" },
+  { "location": "Google Ads Scripts", "type": "DID / carrier", "logic": "Hardcoded arrays", "recommendation": "Move to CRM mapping table" }
+]

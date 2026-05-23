@@ -1,0 +1,108 @@
+{
+  "request_url": "/api/admin/ad-performance",
+  "response_status": 200,
+  "json_shape": {
+    "ok": true,
+    "data": {
+      "rows": [
+        {
+          "agent_id": "9278938c-a10c-4a6b-b760-cf43268a35a0",
+          "first_name": "Phase",
+          "last_name": "Owner",
+          "spend_attributed": 3276.3,
+          "calls_attributed": 0,
+          "qualified_calls_attributed": 0,
+          "sold_deals_attributed": 0,
+          "cpa": 0,
+          "cost_per_qualified_call": 0,
+          "written_premium": 0,
+          "paid_commission": 0,
+          "net_margin": -3276.3,
+          "margin_per_dollar_spent": -1
+        },
+        {
+          "agent_id": "66b7cd6f-34e9-4723-b474-ee64224b2e00",
+          "first_name": "Comp",
+          "last_name": "Agent",
+          "spend_attributed": 0,
+          "calls_attributed": 0,
+          "qualified_calls_attributed": 0,
+          "sold_deals_attributed": 0,
+          "cpa": 0,
+          "cost_per_qualified_call": 0,
+          "written_premium": 0,
+          "paid_commission": 0,
+          "net_margin": 0,
+          "margin_per_dollar_spent": 0
+        },
+        {
+          "agent_id": "2d696373-9fb7-4029-b14b-38872e62a4e8",
+          "first_name": "Comp",
+          "last_name": "Manager",
+          "spend_attributed": 0,
+          "calls_attributed": 0,
+          "qualified_calls_attributed": 0,
+          "sold_deals_attributed": 0,
+          "cpa": 0,
+          "cost_per_qualified_call": 0,
+          "written_premium": 0,
+          "paid_commission": 0,
+          "net_margin": 0,
+          "margin_per_dollar_spent": 0
+        },
+        {
+          "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+          "first_name": "Alexander",
+          "last_name": "Siegel",
+          "spend_attributed": 0,
+          "calls_attributed": 0,
+          "qualified_calls_attributed": 0,
+          "sold_deals_attributed": 0,
+          "cpa": 0,
+          "cost_per_qualified_call": 0,
+          "written_premium": 0,
+          "paid_commission": 0,
+          "net_margin": 0,
+          "margin_per_dollar_spent": 0
+        },
+        {
+          "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+          "first_name": "Test",
+          "last_name": "Agent",
+          "spend_attributed": 0,
+          "calls_attributed": 0,
+          "qualified_calls_attributed": 0,
+          "sold_deals_attributed": 0,
+          "cpa": 0,
+          "cost_per_qualified_call": 0,
+          "written_premium": 0,
+          "paid_commission": 0,
+          "net_margin": 0,
+          "margin_per_dollar_spent": 0
+        }
+      ],
+      "summary": {
+        "total_spend": 3276.3,
+        "total_calls": 0,
+        "total_qualified_calls": 0,
+        "total_sold_deals": 0,
+        "blended_cpa": 0,
+        "blended_cost_per_qualified_call": 0,
+        "total_written_premium": 0,
+        "total_paid_commission": 0,
+        "total_net_margin": -3276.3,
+        "blended_margin_per_dollar_spent": -1,
+        "last_sync_time": "2026-05-23T23:32:19.208Z",
+        "latest_attribution_date": "2026-05-22"
+      }
+    }
+  },
+  "verification_questions": {
+    "do_rows_include_unallocated_spend": false,
+    "explanation_unallocated_spend": "Unallocated spend rows have null agent_id and null organization_id. They are excluded from the default agent dashboard rows by design so they do not clutter the agent attribution list. However, their raw values are cleanly mapped to the summary calculations where appropriate, or isolated in the Unmapped Spend Inbox.",
+    "is_agent_id_null": false,
+    "is_organization_id_null": false,
+    "spend_date_or_attribution_date_used": "attribution_date is returned by the facts view (mapping to sr.spend_date)",
+    "does_summary_object_exist_when_rows_empty": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "gross_commission": 900,
+  "house_spread": 150,
+  "ad_spend": 500,
+  "chargeback_debits": 100,
+  "gross_after_spend": 400,
+  "spread_after_spend": -350,
+  "chargeback_adjusted_spread": -450,
+  "pass": true
+}

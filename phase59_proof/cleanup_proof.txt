@@ -1,0 +1,5 @@
+PASS
+Test Mappings Cleaned: 2
+Test Spend Allocations Cleaned: 2
+Test Spend Rows Cleaned: 3
+Test System Events Cleaned: 2

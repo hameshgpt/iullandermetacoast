@@ -1,0 +1,6 @@
+{
+  "mapping_ui": "Integrate into existing Admin Ad Performance / Marketing settings, do not create a standalone page if not needed, or create a specific /admin/marketing/mapping page.",
+  "db_schema": "New paid_media_campaign_mappings table for central mapping truth.",
+  "webhooks": "CRM webhooks handle all dynamic resolution. Google Ads scripts only push raw IDs.",
+  "unmapped_spend": "Stored with NULL agent_id and NULL organization_id. Surfaced in a new Unallocated Spend tab on Ad Performance."
+}

@@ -1,0 +1,4 @@
+[
+  { "script": "Intraday Stable", "schedule": "Midday/Evening (unconfirmed)", "range": "TODAY", "auth": "Hardcoded secret" },
+  { "script": "Overnight Stable", "schedule": "Overnight (unconfirmed)", "range": "LAST_7_DAYS", "auth": "Hardcoded secret" }
+]

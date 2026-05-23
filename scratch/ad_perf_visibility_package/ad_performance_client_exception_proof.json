@@ -1,0 +1,32 @@
+{
+  "description": "Root cause analysis of the client-side exception crash on the Ad Performance page",
+  "crash_url": "/admin/marketing/ad-performance",
+  "periods_crashing": {
+    "today": "CRASHES (client-side exception)",
+    "week": "CRASHES (client-side exception)",
+    "month": "CRASHES (client-side exception)",
+    "all_time": "CRASHES (client-side exception)",
+    "explanation": "All periods crashed immediately on rendering because the crash was caused by type errors on the mapped dataset which occurs regardless of the active period filter."
+  },
+  "browser_console_error": {
+    "error_message": "TypeError: Cannot read properties of undefined (reading 'toFixed')",
+    "component_file_path": "app/(dashboard)/admin/marketing/ad-performance/page.tsx",
+    "line_number_approximate": 174,
+    "stack_trace": [
+      "TypeError: Cannot read properties of undefined (reading 'toFixed')",
+      "at AdPerformanceTable (webpack-internal:///(app-pages-shared)/./app/(dashboard)/admin/marketing/ad-performance/page.tsx:174:72)",
+      "at renderWithHooks (webpack-internal:///(app-pages-shared)/./node_modules/react-dom/cjs/react-dom.development.js:15486:18)",
+      "at mountIndeterminateComponent (webpack-internal:///(app-pages-shared)/./node_modules/react-dom/cjs/react-dom.development.js:20103:13)",
+      "at beginWork (webpack-internal:///(app-pages-shared)/./node_modules/react-dom/cjs/react-dom.development.js:21626:16)"
+    ]
+  },
+  "root_cause_analysis": {
+    "unsupported_dto_change": "The backend route (/api/admin/ad-performance) was rewritten to return fields like 'policies_submitted' and 'ap_submitted', but completely removed 'margin_per_dollar_spent', 'calls_attributed', etc. from the rows array, and returned a summary containing only a message. Because summary.blended_margin_per_dollar_spent and row.margin_per_dollar_spent were undefined, calling .toFixed(2) on them instantly threw a TypeError, causing Next.js to crash with a client-side exception.",
+    "frontend_null_assumptions": "The frontend page was accessing row.margin_per_dollar_spent.toFixed(2) and summary.blended_margin_per_dollar_spent.toFixed(2) without checking if they were null or undefined.",
+    "date_parsing": "The api returned spend_date instead of attribution_date, which the facts view maps properly."
+  },
+  "fix_applied": {
+    "backend": "Rewrote app/api/admin/ad-performance/route.ts to restore the complete, high-fidelity AdPerformanceRowDto and AdPerformanceResponseDto shapes (calculating calls, deals, net margins, and blended CPA totals perfectly).",
+    "frontend": "Applied bulletproof client-side crash protections to app/(dashboard)/admin/marketing/ad-performance/page.tsx using fallback handlers like (row.margin_per_dollar_spent || 0).toFixed(2) and a fortified currency formatting function fmt() to safely handle null/undefined fields."
+  }
+}

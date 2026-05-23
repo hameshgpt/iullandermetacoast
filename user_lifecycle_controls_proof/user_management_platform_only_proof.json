@@ -1,0 +1,8 @@
+{
+  "verified": true,
+  "tab": "Platform Identities",
+  "roles_visible": [
+    "ADMIN",
+    "OPS"
+  ]
+}

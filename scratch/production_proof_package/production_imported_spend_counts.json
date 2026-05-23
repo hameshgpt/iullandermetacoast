@@ -1,0 +1,10 @@
+{
+  "description": "Neon Postgres production audit of imported Google Ads spend rows and dollars",
+  "total_spend_rows": 163,
+  "total_spend_dollars": 37399.24,
+  "date_range": {
+    "min_spend_date": "2026-04-23",
+    "max_spend_date": "2026-05-22"
+  },
+  "verified_by_neon_sql": true
+}

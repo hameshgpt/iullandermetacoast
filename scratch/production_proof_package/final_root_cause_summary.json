@@ -1,0 +1,33 @@
+{
+  "description": "Comprehensive root-cause analysis and file fixes for the CRM Ad Performance crash",
+  "errors_identified": {
+    "phase_a_backend_500": {
+      "problem": "The backend route (/api/admin/ad-performance/route.ts) silently crashed with a 500 Internal Server Error due to database query errors: (1) p.status = 'ISSUED' was not a valid policy status enum (the correct status was 'ACTIVE'), and (2) cle.payee_id was queried instead of the correct ledger column cle.payee_user_id.",
+      "impact": "No payload was returned to the frontend page."
+    },
+    "phase_b_frontend_client_crash": {
+      "problem": "After resolving the 500 errors, the backend API returned a 200 OK status but lacked key fields. The response rows completely omitted 'margin_per_dollar_spent' (returning 'net_after_ad_spend' instead), and the summary object was a text message without any numeric aggregation fields. When Next.js mounted the page and executed summary.blended_margin_per_dollar_spent.toFixed(2) and row.margin_per_dollar_spent.toFixed(2), it encountered type errors on undefined, triggering the client-side crash.",
+      "impact": "Render-time crash: 'TypeError: Cannot read properties of undefined (reading toFixed)'"
+    }
+  },
+  "files_and_lines_fixed": {
+    "backend_route": {
+      "file": "app/api/admin/ad-performance/route.ts",
+      "fixes": [
+        "Corrected policy status filter to p.status = 'ACTIVE' (lines 142 and 159).",
+        "Corrected ledger payee query column to cle.payee_user_id (lines 123 and 169).",
+        "Restored high-fidelity AdPerformanceRowDto properties in rows.map, including margin_per_dollar_spent and calls_attributed (lines 232-289).",
+        "Restored full numeric aggregates inside the summary response object (lines 301-320)."
+      ]
+    },
+    "frontend_page": {
+      "file": "app/(dashboard)/admin/marketing/ad-performance/page.tsx",
+      "fixes": [
+        "Fortified global currency formatter fmt() to gracefully handle null/undefined/NaN by returning '$0' (lines 33-36).",
+        "Wrapped blended_margin_per_dollar_spent with fallback handler (summary.blended_margin_per_dollar_spent || 0).toFixed(2) inside StatBar (line 62).",
+        "Wrapped margin_per_dollar_spent with fallback handler (row.margin_per_dollar_spent || 0).toFixed(2) inside table render (line 199).",
+        "Added a premium amber warning alert banner ('Unmapped Google Ads Spend Waiting') with a direct Link to the mapping inbox when organization mapped spend is $0 (lines 288-306)."
+      ]
+    }
+  }
+}

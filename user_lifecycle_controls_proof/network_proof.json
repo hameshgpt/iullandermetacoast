@@ -1,0 +1,120 @@
+{
+  "production_url": "https://www.metacoastfinancial.com",
+  "has_localhost_traffic": false,
+  "unexpected_500s": 0,
+  "no_unexpected_500s": true,
+  "logs": [
+    {
+      "url": "https://www.metacoastfinancial.com/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "postData": "{\"email\":\"admin@metacoastinsurance.com\",\"password\":\"[REDACTED]\"}",
+      "response": "{\"ok\":true,\"data\":{\"id\":\"22222222-2222-2222-2222-222222222222\",\"role\":\"ADMIN\"}}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/me",
+      "method": "GET",
+      "status": 200,
+      "postData": null,
+      "response": ""
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/me",
+      "method": "GET",
+      "status": 200,
+      "postData": null,
+      "response": "{\"ok\":true,\"data\":{\"id\":\"22222222-2222-2222-2222-222222222222\",\"role\":\"ADMIN\",\"organization_id\":\"11111111-1111-1111-1111-111111111111\",\"membership_role\":\"ORG_OWNER\"}}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/achievements",
+      "method": "GET",
+      "status": 200,
+      "postData": null,
+      "response": "{\"ok\":true,\"data\":[]}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/achievements/live",
+      "method": "GET",
+      "status": 200,
+      "postData": null,
+      "response": "{\"ok\":true,\"data\":[]}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/users",
+      "method": "GET",
+      "status": 200,
+      "postData": null,
+      "response": "{\"ok\":true,\"data\":{\"team\":[{\"id\":\"ab7e5137-3c08-4105-b4ff-7fa3d14683b2\",\"first_name\":\"Test\",\"last_name\":\"Agent\",\"email\":\"lifecycle_agent_1779035184.320132@metacoast.com\",\"status\":\"ACTIVE\",\"role\":\"AGENT\",\"membership_role\":\"ORG_AGENT\",\"joined_at\":\"2026-05-17T16:26:24.365Z\",\"manager_first_name\":\"Test\",\"manager_last_name\":\"Manager\"},{\"id\":\"13800033-657e-4aae-ac9f-81db24cbbec5\",\"first_name\":\"Test\",\"last_name\":\"Manager\",\"email\":\"lifecycle_manager_1779035184.229370@metacoast.com\",\"status\":\"ACTIVE\",\"role\":\"MANAGER\",\"membership_role\":\"ORG_MANAGER\",\"joined_at\":\"2026-05-17T16:26:24.275Z\",\"manager_first_name\":null,\"manager_last_name\":null},{\"id\":\"22222222-2222-2222-2222-222222222222\",\"first_name\":\"Admin\",\"last_name\":\"User\",\"email\":\"admin@metacoastinsurance.com\",\"status\":\"ACTIVE\",\"role\":\"ADMIN\",\"membership_role\":\"ORG_OWNER\",\"joined_at\":\"2026-05-13T22:03:12.288Z\",\"manager_first_name\":null,\"manager_last_name\":null}]}}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/notifications",
+      "method": "GET",
+      "status": 200,
+      "postData": null,
+      "response": "{\"ok\":true,\"data\":{\"notifications\":[],\"nextCursor\":null,\"unreadCount\":0}}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/users/ab7e5137-3c08-4105-b4ff-7fa3d14683b2/action",
+      "method": "POST",
+      "status": 200,
+      "postData": "{\"action\":\"DISABLE_USER\",\"new_manager_id\":\"\"}",
+      "response": "{\"ok\":true,\"message\":\"Action DISABLE_USER successful\"}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/users",
+      "method": "GET",
+      "status": 200,
+      "postData": null,
+      "response": "{\"ok\":true,\"data\":{\"team\":[{\"id\":\"13800033-657e-4aae-ac9f-81db24cbbec5\",\"first_name\":\"Test\",\"last_name\":\"Manager\",\"email\":\"lifecycle_manager_1779035184.229370@metacoast.com\",\"status\":\"ACTIVE\",\"role\":\"MANAGER\",\"membership_role\":\"ORG_MANAGER\",\"joined_at\":\"2026-05-17T16:26:24.275Z\",\"manager_first_name\":null,\"manager_last_name\":null},{\"id\":\"22222222-2222-2222-2222-222222222222\",\"first_name\":\"Admin\",\"last_name\":\"User\",\"email\":\"admin@metacoastinsurance.com\",\"status\":\"ACTIVE\",\"role\":\"ADMIN\",\"membership_role\":\"ORG_OWNER\",\"joined_at\":\"2026-05-13T22:03:12.288Z\",\"manager_first_name\":null,\"manager_last_name\":null}]}}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/users",
+      "method": "POST",
+      "status": 409,
+      "postData": "{\"first_name\":\"Test\",\"last_name\":\"Agent\",\"email\":\"lifecycle_agent_1779035184.320132@metacoast.com\",\"membership_role\":\"ORG_AGENT\",\"reports_to_user_id\":\"13800033-657e-4aae-ac9f-81db24cbbec5\"}",
+      "response": "{\"ok\":false,\"error\":{\"message\":\"A disabled user with this email already exists. Reactivate this user?\",\"code\":\"USER_DISABLED_EXISTS\"}}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/users/reactivate",
+      "method": "POST",
+      "status": 200,
+      "postData": "{\"email\":\"lifecycle_agent_1779035184.320132@metacoast.com\",\"membership_role\":\"ORG_AGENT\",\"reports_to_user_id\":\"13800033-657e-4aae-ac9f-81db24cbbec5\"}",
+      "response": "{\"ok\":true,\"user\":{\"id\":\"ab7e5137-3c08-4105-b4ff-7fa3d14683b2\",\"status\":\"ACTIVE\",\"is_active\":true}}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/users",
+      "method": "GET",
+      "status": 200,
+      "postData": null,
+      "response": "{\"ok\":true,\"data\":{\"team\":[{\"id\":\"ab7e5137-3c08-4105-b4ff-7fa3d14683b2\",\"first_name\":\"Test\",\"last_name\":\"Agent\",\"email\":\"lifecycle_agent_1779035184.320132@metacoast.com\",\"status\":\"ACTIVE\",\"role\":\"AGENT\",\"membership_role\":\"ORG_AGENT\",\"joined_at\":\"2026-05-17T16:26:24.365Z\",\"manager_first_name\":\"Test\",\"manager_last_name\":\"Manager\"},{\"id\":\"13800033-657e-4aae-ac9f-81db24cbbec5\",\"first_name\":\"Test\",\"last_name\":\"Manager\",\"email\":\"lifecycle_manager_1779035184.229370@metacoast.com\",\"status\":\"ACTIVE\",\"role\":\"MANAGER\",\"membership_role\":\"ORG_MANAGER\",\"joined_at\":\"2026-05-17T16:26:24.275Z\",\"manager_first_name\":null,\"manager_last_name\":null},{\"id\":\"22222222-2222-2222-2222-222222222222\",\"first_name\":\"Admin\",\"last_name\":\"User\",\"email\":\"admin@metacoastinsurance.com\",\"status\":\"ACTIVE\",\"role\":\"ADMIN\",\"membership_role\":\"ORG_OWNER\",\"joined_at\":\"2026-05-13T22:03:12.288Z\",\"manager_first_name\":null,\"manager_last_name\":null}]}}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/users/ab7e5137-3c08-4105-b4ff-7fa3d14683b2/role",
+      "method": "POST",
+      "status": 200,
+      "postData": "{\"new_membership_role\":\"ORG_MANAGER\",\"reports_to_user_id\":null,\"reassignment_user_id\":null}",
+      "response": "{\"ok\":true}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/users",
+      "method": "GET",
+      "status": 200,
+      "postData": null,
+      "response": "{\"ok\":true,\"data\":{\"team\":[{\"id\":\"ab7e5137-3c08-4105-b4ff-7fa3d14683b2\",\"first_name\":\"Test\",\"last_name\":\"Agent\",\"email\":\"lifecycle_agent_1779035184.320132@metacoast.com\",\"status\":\"ACTIVE\",\"role\":\"AGENT\",\"membership_role\":\"ORG_MANAGER\",\"joined_at\":\"2026-05-17T16:26:24.365Z\",\"manager_first_name\":null,\"manager_last_name\":null},{\"id\":\"13800033-657e-4aae-ac9f-81db24cbbec5\",\"first_name\":\"Test\",\"last_name\":\"Manager\",\"email\":\"lifecycle_manager_1779035184.229370@metacoast.com\",\"status\":\"ACTIVE\",\"role\":\"MANAGER\",\"membership_role\":\"ORG_MANAGER\",\"joined_at\":\"2026-05-17T16:26:24.275Z\",\"manager_first_name\":null,\"manager_last_name\":null},{\"id\":\"22222222-2222-2222-2222-222222222222\",\"first_name\":\"Admin\",\"last_name\":\"User\",\"email\":\"admin@metacoastinsurance.com\",\"status\":\"ACTIVE\",\"role\":\"ADMIN\",\"membership_role\":\"ORG_OWNER\",\"joined_at\":\"2026-05-13T22:03:12.288Z\",\"manager_first_name\":null,\"manager_last_name\":null}]}}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/users/13800033-657e-4aae-ac9f-81db24cbbec5/role",
+      "method": "POST",
+      "status": 422,
+      "postData": "{\"new_membership_role\":\"ORG_AGENT\",\"reports_to_user_id\":null,\"reassignment_user_id\":null}",
+      "response": "{\"ok\":false,\"error\":{\"message\":\"This manager has active direct reports. Reassign agents before demoting this manager.\",\"code\":\"REQUIRES_REASSIGNMENT\"}}"
+    },
+    {
+      "url": "https://www.metacoastfinancial.com/api/admin/internal-team/users/13800033-657e-4aae-ac9f-81db24cbbec5/role",
+      "method": "POST",
+      "status": 422,
+      "postData": "{\"new_membership_role\":\"ORG_AGENT\",\"reports_to_user_id\":null}",
+      "response": "{\"ok\":false,\"error\":{\"message\":\"This manager has active direct reports. Reassign agents before demoting this manager.\",\"code\":\"REQUIRES_REASSIGNMENT\"}}"
+    }
+  ]
+}

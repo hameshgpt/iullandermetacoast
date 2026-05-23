@@ -1,0 +1,38 @@
+{
+  "pass": true,
+  "created": {
+    "id": "221ce8ea-73f2-40a3-bcdd-677de1dc415a",
+    "carrier_id": null,
+    "carrier_name": "Test Carrier",
+    "did_number": "(888) 999-0000",
+    "did_number_normalized": "(888) 999-0000",
+    "did_number_e164": "+(888) 999-0000",
+    "did_label": "Test TV",
+    "landing_url": null,
+    "landing_domain": "",
+    "landing_path": null,
+    "is_active": true,
+    "effective_start_date": "2026-05-19T07:00:00.000Z",
+    "effective_end_date": null,
+    "created_at": "2026-05-19T15:29:41.412Z",
+    "updated_at": "2026-05-19T15:29:41.412Z"
+  },
+  "edited": {
+    "id": "221ce8ea-73f2-40a3-bcdd-677de1dc415a",
+    "carrier_id": null,
+    "carrier_name": "Updated Carrier",
+    "did_number": "8889990000",
+    "did_number_normalized": "8889990000",
+    "did_number_e164": "+18889990000",
+    "did_label": "",
+    "landing_url": null,
+    "landing_domain": "",
+    "landing_path": null,
+    "is_active": false,
+    "effective_start_date": "2026-05-19T07:00:00.000Z",
+    "effective_end_date": null,
+    "created_at": "2026-05-19T15:29:41.412Z",
+    "updated_at": "2026-05-19T15:29:41.599Z"
+  },
+  "normalization_applied": true
+}

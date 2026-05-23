@@ -1,0 +1,5 @@
+{
+  "pass": true,
+  "no_hardcoded_carrier_mapping_remains": true,
+  "no_default_agent_id_remains": true
+}

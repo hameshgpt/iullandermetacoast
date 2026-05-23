@@ -1,0 +1,7 @@
+{
+  "spend": 500,
+  "policy_count": 2,
+  "expected_cpa": 250,
+  "actual_cpa": 250,
+  "pass": true
+}

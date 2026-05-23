@@ -298,6 +298,16 @@ export async function GET(request: NextRequest) {
             const lastSync = syncRows[0]?.last_sync ? new Date(syncRows[0].last_sync).toISOString() : new Date().toISOString();
             const lastAttr = syncRows[0]?.last_attr ? new Date(syncRows[0].last_attr).toISOString() : null;
 
+            // Fetch unallocated spend metadata
+            const unmappedRes = await client.query(`
+                SELECT COUNT(*)::int as count, COALESCE(SUM(allocated_amount)::float, 0) as total
+                FROM spend_allocations
+                WHERE allocation_basis = 'UNALLOCATED'
+            `);
+            const unallocated_spend_count = unmappedRes.rows[0].count;
+            const unallocated_spend_total = unmappedRes.rows[0].total;
+            const has_unmapped_spend = unallocated_spend_count > 0;
+
             return NextResponse.json({
                 ok: true,
                 data: {
@@ -314,7 +324,10 @@ export async function GET(request: NextRequest) {
                         total_net_margin,
                         blended_margin_per_dollar_spent: total_spend > 0 ? total_net_margin / total_spend : 0,
                         last_sync_time: lastSync,
-                        latest_attribution_date: lastAttr || undefined
+                        latest_attribution_date: lastAttr || undefined,
+                        unallocated_spend_count,
+                        unallocated_spend_total,
+                        has_unmapped_spend
                     }
                 }
             });

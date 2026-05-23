@@ -1,0 +1,4 @@
+[
+  { "feature": "organization_id in facts", "impact": "Provides the destination for the Phase 59 dynamic mapping logic." },
+  { "feature": "Agency CPA Route", "impact": "Already strictly isolated. Relies on mapping being correct." }
+]

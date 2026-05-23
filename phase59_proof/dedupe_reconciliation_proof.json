@@ -1,0 +1,6 @@
+{
+  "pass": true,
+  "rows_after_dedupe": 1,
+  "double_counted": false,
+  "dedupe_prevents_double_counting": true
+}
