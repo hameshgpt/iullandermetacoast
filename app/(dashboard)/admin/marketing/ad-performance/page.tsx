@@ -30,7 +30,10 @@ function exportCsv(rows: any[], cols: { label: string; key: string; format?: (v:
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
 
-const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
+const fmt = (n: number | null | undefined) => {
+    if (n === null || n === undefined || isNaN(n)) return '$0';
+    return `$${Math.round(n).toLocaleString()}`;
+};
 
 const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-[#fafafb]";
 const tableWrapperClass = "bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden";
@@ -56,7 +59,7 @@ function StatBar({ summary }: { summary: AdPerformanceResponseDto['summary'] | u
         { label: 'Written Premium', value: fmt(summary.total_written_premium), highlight: 'emerald' },
         { label: 'Paid Commission', value: fmt(summary.total_paid_commission) },
         { label: 'Net Margin', value: fmt(summary.total_net_margin), highlight: 'navy' },
-        { label: 'Margin / $ Spent', value: `$${summary.blended_margin_per_dollar_spent.toFixed(2)}` }
+        { label: 'Margin / $ Spent', value: `$${(summary.blended_margin_per_dollar_spent || 0).toFixed(2)}` }
     ];
     
     const freshness = getFreshnessStatus(summary.latest_attribution_date);
@@ -171,7 +174,7 @@ function AdPerformanceTable({ rows, isLoading }: { rows: AdPerformanceRowDto[] |
                                 <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-700">{fmt(row.written_premium)}</td>
                                 <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.paid_commission)}</td>
                                 <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-brand-navy">{fmt(row.net_margin)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">${row.margin_per_dollar_spent.toFixed(2)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">${(row.margin_per_dollar_spent || 0).toFixed(2)}</td>
                             </tr>
                         ))}
                     </tbody>

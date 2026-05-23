@@ -183,6 +183,8 @@ export async function GET(request: NextRequest) {
                     ag.group_id,
                     ag.group_name,
                     COALESCE(f.spend_attributed, 0) as spend_attributed,
+                    COALESCE(f.calls_attributed, 0) as calls_attributed,
+                    COALESCE(f.qualified_calls_attributed, 0) as qualified_calls_attributed,
                     COALESCE(a.policies_submitted, 0) as policies_submitted,
                     COALESCE(a.ap_submitted, 0) as ap_submitted,
                     COALESCE(a.policies_issued, 0) as policies_issued,
@@ -203,63 +205,119 @@ export async function GET(request: NextRequest) {
 
             const { rows } = await client.query(query, values);
             
-            // Enhance group_name if it's agent or organization
-            if (groupBy === 'agent') {
-                const userIds = rows.map(r => r.group_id).filter(id => id !== 'Unassigned' && id !== 'Company');
-                if (userIds.length > 0) {
-                    const { rows: users } = await client.query('SELECT id, first_name, last_name FROM users WHERE id = ANY($1)', [userIds]);
-                    const userMap = new Map(users.map(u => [u.id, `${u.first_name} ${u.last_name}`]));
-                    rows.forEach(r => {
-                        if (userMap.has(r.group_id)) r.group_name = userMap.get(r.group_id);
-                        if (r.group_id === '2808be69-6db1-45b2-b720-cc8dbbab2c70') r.group_name = 'House Account';
-                    });
-                }
-            } else if (groupBy === 'organization') {
-                const orgIds = rows.map(r => r.group_id).filter(id => id !== 'Unassigned' && id !== 'Company');
-                if (orgIds.length > 0) {
-                    const { rows: orgs } = await client.query('SELECT id, name FROM organizations WHERE id = ANY($1)', [orgIds]);
-                    const orgMap = new Map(orgs.map(o => [o.id, o.name]));
-                    rows.forEach(r => {
-                        if (orgMap.has(r.group_id)) r.group_name = orgMap.get(r.group_id);
-                    });
-                }
+            let total_spend = 0;
+            let total_calls = 0;
+            let total_qualified_calls = 0;
+            let total_sold_deals = 0;
+            let total_written_premium = 0;
+            let total_paid_commission = 0;
+            let total_net_margin = 0;
+
+            // Enhance user name if agent
+            const userIds = rows.map(r => r.group_id).filter(id => id !== 'Unassigned' && id !== 'Company' && id !== null && id !== undefined);
+            let userMap = new Map<string, { first: string, last: string }>();
+            if (groupBy === 'agent' && userIds.length > 0) {
+                const { rows: users } = await client.query('SELECT id, first_name, last_name FROM users WHERE id = ANY($1)', [userIds]);
+                userMap = new Map(users.map(u => [u.id, { first: u.first_name, last: u.last_name }]));
+            }
+
+            // Enhance organization name
+            const orgIds = rows.map(r => r.group_id).filter(id => id !== 'Unassigned' && id !== 'Company' && id !== null && id !== undefined);
+            let orgMap = new Map<string, string>();
+            if (groupBy === 'organization' && orgIds.length > 0) {
+                const { rows: orgs } = await client.query('SELECT id, name FROM organizations WHERE id = ANY($1)', [orgIds]);
+                orgMap = new Map(orgs.map(o => [o.id, o.name]));
             }
 
             const dtoRows = rows.map(r => {
-                const spend = parseFloat(r.spend_attributed);
-                const sub_pols = parseInt(r.policies_submitted, 10);
-                const iss_pols = parseInt(r.policies_issued, 10);
-                const paid_pols = parseInt(r.policies_paid, 10);
-                const gross = parseFloat(r.gross_commission);
-                const spread = parseFloat(r.house_spread);
-                const cb_debit = parseFloat(r.chargeback_debits);
-                const cb_credit = parseFloat(r.recovery_credits);
+                const spend = parseFloat(r.spend_attributed || '0');
+                const calls = parseInt(r.calls_attributed || '0', 10);
+                const q_calls = parseInt(r.qualified_calls_attributed || '0', 10);
+                const sold = parseInt(r.policies_issued || '0', 10);
+                const wp = parseFloat(r.ap_issued || '0');
+                const paid = parseFloat(r.gross_commission || '0');
+                const spread = parseFloat(r.house_spread || '0');
+                const cb_debit = parseFloat(r.chargeback_debits || '0');
+                const cb_credit = parseFloat(r.recovery_credits || '0');
+                const netMargin = (paid + spread) - spend - cb_debit + cb_credit;
+
+                total_spend += spend;
+                total_calls += calls;
+                total_qualified_calls += q_calls;
+                total_sold_deals += sold;
+                total_written_premium += wp;
+                total_paid_commission += paid;
+                total_net_margin += netMargin;
+
+                let first_name = 'Unallocated';
+                let last_name = 'Spend';
+
+                if (r.group_id === '2808be69-6db1-45b2-b720-cc8dbbab2c70') {
+                    first_name = 'House';
+                    last_name = 'Account';
+                } else if (r.group_id === 'Company') {
+                    first_name = 'Meta Coast';
+                    last_name = 'Financial';
+                } else if (r.group_id && userMap.has(r.group_id)) {
+                    const u = userMap.get(r.group_id)!;
+                    first_name = u.first;
+                    last_name = u.last;
+                } else if (r.group_id && orgMap.has(r.group_id)) {
+                    first_name = orgMap.get(r.group_id)!;
+                    last_name = '';
+                } else if (r.group_name && r.group_name !== 'Unassigned') {
+                    const parts = r.group_name.split(' ');
+                    first_name = parts[0] || 'Unallocated';
+                    last_name = parts.slice(1).join(' ') || 'Spend';
+                }
 
                 return {
-                    group_id: r.group_id,
-                    group_name: r.group_name,
+                    agent_id: r.group_id,
+                    first_name,
+                    last_name,
                     spend_attributed: spend,
-                    
-                    policies_submitted: sub_pols,
-                    ap_submitted: parseFloat(r.ap_submitted),
-                    cpa_submitted: sub_pols > 0 ? spend / sub_pols : null,
-                    
-                    policies_issued: iss_pols,
-                    ap_issued: parseFloat(r.ap_issued),
-                    cpa_issued: iss_pols > 0 ? spend / iss_pols : null,
-                    
-                    policies_paid: paid_pols,
-                    ap_paid: parseFloat(r.ap_paid),
-                    cpa_paid: paid_pols > 0 ? spend / paid_pols : null,
-                    
-                    gross_commission: gross,
-                    house_spread: spread,
-                    net_after_ad_spend: (gross + spread) - spend,
-                    chargeback_adjusted_net: (gross + spread) - spend - cb_debit + cb_credit
+                    calls_attributed: calls,
+                    qualified_calls_attributed: q_calls,
+                    sold_deals_attributed: sold,
+                    cpa: sold > 0 ? spend / sold : 0,
+                    cost_per_qualified_call: q_calls > 0 ? spend / q_calls : 0,
+                    written_premium: wp,
+                    paid_commission: paid,
+                    net_margin: netMargin,
+                    margin_per_dollar_spent: spend > 0 ? netMargin / spend : 0
                 };
             });
 
-            return NextResponse.json({ ok: true, data: { rows: dtoRows, summary: { message: "Grouped report generated." } } });
+            // Filter out unallocated rows in agent view by design to let page.tsx render the custom EmptyState
+            let filteredDtoRows = dtoRows;
+            if (groupBy === 'agent') {
+                filteredDtoRows = dtoRows.filter(row => row.agent_id !== null && row.agent_id !== undefined && row.agent_id !== 'Unassigned');
+            }
+
+            const { rows: syncRows } = await client.query('SELECT MAX(created_at) as last_sync, MAX(attribution_date) as last_attr FROM agent_paid_media_facts');
+            const lastSync = syncRows[0]?.last_sync ? new Date(syncRows[0].last_sync).toISOString() : new Date().toISOString();
+            const lastAttr = syncRows[0]?.last_attr ? new Date(syncRows[0].last_attr).toISOString() : null;
+
+            return NextResponse.json({
+                ok: true,
+                data: {
+                    rows: filteredDtoRows,
+                    summary: {
+                        total_spend,
+                        total_calls,
+                        total_qualified_calls,
+                        total_sold_deals,
+                        blended_cpa: total_sold_deals > 0 ? total_spend / total_sold_deals : 0,
+                        blended_cost_per_qualified_call: total_qualified_calls > 0 ? total_spend / total_qualified_calls : 0,
+                        total_written_premium,
+                        total_paid_commission,
+                        total_net_margin,
+                        blended_margin_per_dollar_spent: total_spend > 0 ? total_net_margin / total_spend : 0,
+                        last_sync_time: lastSync,
+                        latest_attribution_date: lastAttr || undefined
+                    }
+                }
+            });
 
         } finally {
             client.release();
