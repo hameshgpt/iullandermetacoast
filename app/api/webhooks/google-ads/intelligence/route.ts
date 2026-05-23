@@ -102,19 +102,21 @@ export async function POST(request: NextRequest) {
                 }
 
                 // Insert Row
-                await client.query(`
-                    INSERT INTO public.agent_paid_media_intelligence (
-                        agent_id, organization_id, attribution_date, google_customer_id, campaign_id, campaign_name, 
-                        ad_group_id, ad_group_name, keyword_id, keyword_text, spend_attributed, calls_attributed, 
-                        qualified_calls_attributed, leads_attributed, sold_deals_attributed, did_number, did_label
-                    ) VALUES (
-                        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17
-                    )
-                `, [
-                    mappedAgentId, mappedOrgId, fact.attribution_date, fact.google_customer_id, fact.campaign_id, fact.campaign_name,
-                    fact.ad_group_id, fact.ad_group_name, fact.keyword_id, fact.keyword_text, fact.spend_attributed, fact.calls_attributed,
-                    fact.qualified_calls_attributed, fact.leads_attributed, fact.sold_deals_attributed, fact.did_number, fact.did_label
-                ]);
+                if (mappedOrgId) {
+                    await client.query(`
+                        INSERT INTO public.agent_paid_media_intelligence (
+                            agent_id, organization_id, attribution_date, google_customer_id, campaign_id, campaign_name, 
+                            ad_group_id, ad_group_name, keyword_id, keyword_text, spend_attributed, calls_attributed, 
+                            qualified_calls_attributed, leads_attributed, sold_deals_attributed, did_number, did_label
+                        ) VALUES (
+                            $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17
+                        )
+                    `, [
+                        mappedAgentId, mappedOrgId, fact.attribution_date, fact.google_customer_id, fact.campaign_id, fact.campaign_name,
+                        fact.ad_group_id, fact.ad_group_name, fact.keyword_id, fact.keyword_text, fact.spend_attributed, fact.calls_attributed,
+                        fact.qualified_calls_attributed, fact.leads_attributed, fact.sold_deals_attributed, fact.did_number, fact.did_label
+                    ]);
+                }
             }
             
             await client.query('COMMIT');
