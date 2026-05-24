@@ -106,7 +106,7 @@ export async function GET(request: NextRequest) {
                 selectGroupComms = "COALESCE(pc.organization_id::text, 'Unassigned') as group_id, COALESCE(pc.organization_id::text, 'Unassigned') as group_name";
                 selectGroupLedger = "COALESCE(cle.organization_id::text, 'Unassigned') as group_id, COALESCE(cle.organization_id::text, 'Unassigned') as group_name";
             } else if (groupBy === 'campaign') {
-                selectGroupFacts = "campaign_id as group_id, MAX(campaign_name) as group_name";
+                selectGroupFacts = "campaign_id as group_id, campaign_name as group_name";
                 selectGroupApps = "COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as group_id, COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as group_name";
                 selectGroupComms = "COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as group_id, COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as group_name";
                 selectGroupLedger = "'N/A' as group_id, 'Ledger does not track campaign directly' as group_name";
@@ -131,7 +131,7 @@ export async function GET(request: NextRequest) {
                         SUM(calls_attributed) as calls_attributed,
                         SUM(qualified_calls_attributed) as qualified_calls_attributed
                     FROM agent_paid_media_facts
-                    WHERE 1=1 ${dateClauseFacts} ${filterClauseFacts}
+                    WHERE 1=1 AND id NOT IN (SELECT id FROM spend_allocations WHERE allocation_basis = 'UNALLOCATED') ${dateClauseFacts} ${filterClauseFacts}
                     GROUP BY 1, 2
                 ),
                 Apps AS (
@@ -196,10 +196,10 @@ export async function GET(request: NextRequest) {
                     COALESCE(l.chargeback_debits, 0) as chargeback_debits,
                     COALESCE(l.recovery_credits, 0) as recovery_credits
                 FROM AllGroups ag
-                LEFT JOIN Facts f ON f.group_id = ag.group_id
-                LEFT JOIN Apps a ON a.group_id = ag.group_id
-                LEFT JOIN Comms c ON c.group_id = ag.group_id
-                LEFT JOIN Ledger l ON l.group_id = ag.group_id
+                LEFT JOIN Facts f ON f.group_id IS NOT DISTINCT FROM ag.group_id
+                LEFT JOIN Apps a ON a.group_id IS NOT DISTINCT FROM ag.group_id
+                LEFT JOIN Comms c ON c.group_id IS NOT DISTINCT FROM ag.group_id
+                LEFT JOIN Ledger l ON l.group_id IS NOT DISTINCT FROM ag.group_id
                 ORDER BY spend_attributed DESC, ap_submitted DESC;
             `;
 
@@ -249,8 +249,8 @@ export async function GET(request: NextRequest) {
                 total_paid_commission += paid;
                 total_net_margin += netMargin;
 
-                let first_name = 'Unallocated';
-                let last_name = 'Spend';
+                let first_name = 'Company Spend';
+                let last_name = '/ No Agent Yet';
 
                 if (r.group_id === '2808be69-6db1-45b2-b720-cc8dbbab2c70') {
                     first_name = 'House';
@@ -258,17 +258,17 @@ export async function GET(request: NextRequest) {
                 } else if (r.group_id === 'Company') {
                     first_name = 'Meta Coast';
                     last_name = 'Financial';
-                } else if (r.group_id && userMap.has(r.group_id)) {
+                } else if (r.group_id && r.group_id !== 'null' && userMap.has(r.group_id)) {
                     const u = userMap.get(r.group_id)!;
                     first_name = u.first;
                     last_name = u.last;
-                } else if (r.group_id && orgMap.has(r.group_id)) {
+                } else if (r.group_id && r.group_id !== 'null' && orgMap.has(r.group_id)) {
                     first_name = orgMap.get(r.group_id)!;
                     last_name = '';
-                } else if (r.group_name && r.group_name !== 'Unassigned') {
+                } else if (r.group_name && r.group_name !== 'Unassigned' && r.group_name !== 'null') {
                     const parts = r.group_name.split(' ');
-                    first_name = parts[0] || 'Unallocated';
-                    last_name = parts.slice(1).join(' ') || 'Spend';
+                    first_name = parts[0] || 'Company Spend';
+                    last_name = parts.slice(1).join(' ') || '/ No Agent Yet';
                 }
 
                 return {
@@ -288,10 +288,10 @@ export async function GET(request: NextRequest) {
                 };
             });
 
-            // Filter out unallocated rows in agent view by design to let page.tsx render the custom EmptyState
+            // Keep mapped DIRECT_ORG spend (where spend_attributed > 0 but agent_id is NULL) so it's not hidden!
             let filteredDtoRows = dtoRows;
             if (groupBy === 'agent') {
-                filteredDtoRows = dtoRows.filter(row => row.agent_id !== null && row.agent_id !== undefined && row.agent_id !== 'Unassigned');
+                filteredDtoRows = dtoRows.filter(row => (row.agent_id !== null && row.agent_id !== 'null' && row.agent_id !== undefined && row.agent_id !== 'Unassigned') || row.spend_attributed > 0);
             }
 
             const { rows: syncRows } = await client.query('SELECT MAX(created_at) as last_sync, MAX(attribution_date) as last_attr FROM agent_paid_media_facts');

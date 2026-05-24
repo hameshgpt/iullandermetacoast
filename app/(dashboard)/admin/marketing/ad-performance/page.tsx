@@ -136,7 +136,7 @@ function EmptyTableState() {
     );
 }
 
-function AdPerformanceTable({ rows, isLoading }: { rows: AdPerformanceRowDto[] | undefined, isLoading: boolean }) {
+function AdPerformanceTable({ rows, isLoading, groupBy }: { rows: AdPerformanceRowDto[] | undefined, isLoading: boolean, groupBy: 'agent' | 'campaign' }) {
     if (isLoading) return <TableSkeleton />;
     if (!rows?.length) return <EmptyTableState />;
 
@@ -146,7 +146,9 @@ function AdPerformanceTable({ rows, isLoading }: { rows: AdPerformanceRowDto[] |
                 <table className="min-w-full text-left align-middle border-collapse">
                     <thead className="border-b border-slate-100">
                         <tr>
-                            <th className={`${tableHeaderClass} whitespace-nowrap`}>Agent</th>
+                            <th className={`${tableHeaderClass} whitespace-nowrap`}>
+                                {groupBy === 'campaign' ? 'Campaign / Carrier' : 'Agent'}
+                            </th>
                             <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Spend</th>
                             <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Calls</th>
                             <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Qual Calls</th>
@@ -169,8 +171,20 @@ function AdPerformanceTable({ rows, isLoading }: { rows: AdPerformanceRowDto[] |
                                 <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.calls_attributed}</td>
                                 <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.qualified_calls_attributed}</td>
                                 <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.sold_deals_attributed}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-brand-navy">{fmt(row.cpa)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.cost_per_qualified_call)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-brand-navy">
+                                    {row.sold_deals_attributed === 0 && row.spend_attributed > 0 ? (
+                                        <span className="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/50 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                            Pending Call Attrib
+                                        </span>
+                                    ) : fmt(row.cpa)}
+                                </td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">
+                                    {row.qualified_calls_attributed === 0 && row.spend_attributed > 0 ? (
+                                        <span className="text-[11px] font-semibold text-slate-500 bg-slate-50 border border-slate-200/50 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                            Pending
+                                        </span>
+                                    ) : fmt(row.cost_per_qualified_call)}
+                                </td>
                                 <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-700">{fmt(row.written_premium)}</td>
                                 <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.paid_commission)}</td>
                                 <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-brand-navy">{fmt(row.net_margin)}</td>
@@ -189,6 +203,7 @@ export default function AdPerformancePage() {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const { data: user, isLoading: userLoading } = useUser();
+    const [groupBy, setGroupBy] = React.useState<'agent' | 'campaign'>('agent');
 
     const filters = React.useMemo(() => ({
         dateFrom: searchParams.get('dateFrom') || '',
@@ -198,9 +213,10 @@ export default function AdPerformancePage() {
     }), [searchParams]);
 
     const { data: res, isLoading, refetch, isRefetching } = useQuery({
-        queryKey: ['admin_ad_performance', filters],
+        queryKey: ['admin_ad_performance', filters, groupBy],
         queryFn: () => {
             const p = new URLSearchParams(filters as any);
+            p.set('groupBy', groupBy);
             return apiClient<AdPerformanceResponseDto>(`/api/admin/ad-performance?${p.toString()}`);
         },
         enabled: hasCapability(user, ['ADMIN', 'OPS']),
@@ -249,21 +265,38 @@ export default function AdPerformancePage() {
             </div>
 
             <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
-                <div className={`flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full sm:w-auto overflow-x-auto ${hasCustomDates ? 'opacity-50 pointer-events-none' : ''}`}>
-                    {[
-                        { id: 'today', label: 'Today' },
-                        { id: 'week', label: 'Week' },
-                        { id: 'month', label: 'Month' },
-                        { id: 'all', label: 'All Time' }
-                    ].map(p => (
-                        <button
-                            key={p.id}
-                            onClick={() => handlePeriodChange(p.id)}
-                            className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap ${currentPeriod === p.id && !hasCustomDates ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
-                        >
-                            {p.label}
-                        </button>
-                    ))}
+                <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+                    <div className={`flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto ${hasCustomDates ? 'opacity-50 pointer-events-none' : ''}`}>
+                        {[
+                            { id: 'today', label: 'Today' },
+                            { id: 'week', label: 'Week' },
+                            { id: 'month', label: 'Month' },
+                            { id: 'all', label: 'All Time' }
+                        ].map(p => (
+                            <button
+                                key={p.id}
+                                onClick={() => handlePeriodChange(p.id)}
+                                className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap ${currentPeriod === p.id && !hasCustomDates ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
+                            >
+                                {p.label}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto">
+                        {[
+                            { id: 'agent', label: 'Group by Agent' },
+                            { id: 'campaign', label: 'Group by Campaign/Carrier' }
+                        ].map(g => (
+                            <button
+                                key={g.id}
+                                onClick={() => setGroupBy(g.id as any)}
+                                className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap ${groupBy === g.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
+                            >
+                                {g.label}
+                            </button>
+                        ))}
+                    </div>
                 </div>
                 
                 <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
@@ -312,7 +345,16 @@ export default function AdPerformancePage() {
                 </div>
             )}
 
-            <AdPerformanceTable rows={res?.data?.rows} isLoading={isLoading} />
+            {groupBy === 'agent' && res?.data?.rows?.some(r => r.agent_id === null) && (
+                <div className="mb-6 p-4 rounded-2xl bg-brand-navy/[0.03] border border-brand-navy/10 flex items-center gap-3 shadow-sm">
+                    <AlertCircle className="w-5 h-5 text-brand-navy flex-shrink-0" />
+                    <p className="text-[13px] text-slate-700 font-medium">
+                        Company ad spend is mapped at the campaign level. Agent-level CPA is pending call report attribution.
+                    </p>
+                </div>
+            )}
+
+            <AdPerformanceTable rows={res?.data?.rows} isLoading={isLoading} groupBy={groupBy} />
             <div className="h-32" />
         </div>
     );
