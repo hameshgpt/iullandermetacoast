@@ -63,6 +63,9 @@ export interface AdPerformanceResponseDto {
     rows: AdPerformanceRowDto[];
     summary: {
         total_spend: number;
+        total_google_ads_spend?: number;
+        agent_allocated_spend?: number;
+        company_review_spend?: number;
         total_calls: number;
         total_qualified_calls: number;
         total_sold_deals: number;

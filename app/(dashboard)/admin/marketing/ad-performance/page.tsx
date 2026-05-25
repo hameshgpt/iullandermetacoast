@@ -48,18 +48,27 @@ function getFreshnessStatus(latestAttrDate?: string) {
     return { label: 'Stale', color: 'text-red-700 bg-red-50 border-red-200' };
 }
 
-function StatBar({ summary }: { summary: AdPerformanceResponseDto['summary'] | undefined }) {
+function StatBar({ summary, groupBy }: { summary: any | undefined, groupBy?: string }) {
     if (!summary) return null;
+    const googleSpend = (summary as any).total_google_ads_spend || summary.total_spend;
+    const agentSpend = (summary as any).agent_allocated_spend ?? summary.total_spend;
+    const companySpend = (summary as any).company_review_spend ?? 0;
     const stats = [
-        { label: 'Total Spend', value: fmt(summary.total_spend) },
+        { label: 'Total Google Ads Spend', value: fmt(googleSpend) },
+        ...(groupBy !== 'campaign' ? [
+            { label: 'Agent Allocated Spend', value: fmt(agentSpend) },
+        ] : []),
         { label: 'Sold Deals', value: summary.total_sold_deals.toLocaleString() },
-        { label: 'Blended CPA', value: fmt(summary.blended_cpa), highlight: 'navy' },
+        { label: 'Spend / Sold Deal', value: fmt(summary.blended_cpa), highlight: 'navy' },
         { label: 'Qualified Calls', value: summary.total_qualified_calls.toLocaleString() },
         { label: 'Cost / Qual Call', value: fmt(summary.blended_cost_per_qualified_call) },
         { label: 'Written Premium', value: fmt(summary.total_written_premium), highlight: 'emerald' },
         { label: 'Paid Commission', value: fmt(summary.total_paid_commission) },
         { label: 'Net Margin', value: fmt(summary.total_net_margin), highlight: 'navy' },
-        { label: 'Margin / $ Spent', value: `$${(summary.blended_margin_per_dollar_spent || 0).toFixed(2)}` }
+        { label: 'Margin / $ Spent', value: `$${(summary.blended_margin_per_dollar_spent || 0).toFixed(2)}` },
+        ...(companySpend > 0 ? [
+            { label: 'Company Review Spend', value: fmt(companySpend) }
+        ] : []),
     ];
     
     const freshness = getFreshnessStatus(summary.latest_attribution_date);
@@ -261,7 +270,7 @@ export default function AdPerformancePage() {
 
     return (
         <div>            <div className="mt-8 mb-4">
-                <StatBar summary={res?.data?.summary} />
+                <StatBar summary={res?.data?.summary} groupBy={groupBy} />
             </div>
 
             <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">

@@ -26,311 +26,292 @@ export async function GET(request: NextRequest) {
             organizationId = user.organization_id || null;
         }
         
-        let dateClauseFacts = '';
-        let dateClauseApps = '';
-        let dateClauseComms = '';
-        let dateClauseLedger = '';
+        // Build date clause for call_facts
+        let dateClause = '';
         const values: any[] = [];
-        
+
         if (dateFrom) {
-            dateClauseFacts += ` AND attribution_date >= $${values.length + 1}`;
-            dateClauseApps += ` AND submission_date >= $${values.length + 1}`;
-            dateClauseComms += ` AND pc.created_at >= $${values.length + 1}`;
-            dateClauseLedger += ` AND cle.created_at >= $${values.length + 1}`;
+            dateClause += ` AND cf.call_date >= $${values.length + 1}`;
             values.push(dateFrom);
         }
         if (dateTo) {
-            dateClauseFacts += ` AND attribution_date <= $${values.length + 1}`;
-            dateClauseApps += ` AND submission_date <= $${values.length + 1}`;
-            dateClauseComms += ` AND pc.created_at <= $${values.length + 1}`;
-            dateClauseLedger += ` AND cle.created_at <= $${values.length + 1}`;
+            dateClause += ` AND cf.call_date <= $${values.length + 1}`;
             values.push(dateTo);
         }
 
         if (!dateFrom && !dateTo) {
             const period = searchParams.get('period') || 'all';
             if (period === 'today') {
-                dateClauseFacts += ` AND attribution_date >= current_date`;
-                dateClauseApps += ` AND submission_date >= current_date`;
-                dateClauseComms += ` AND pc.created_at >= current_date`;
-                dateClauseLedger += ` AND cle.created_at >= current_date`;
+                dateClause += ` AND cf.call_date >= current_date`;
             } else if (period === 'week') {
-                dateClauseFacts += ` AND attribution_date >= date_trunc('week', current_date)`;
-                dateClauseApps += ` AND submission_date >= date_trunc('week', current_date)`;
-                dateClauseComms += ` AND pc.created_at >= date_trunc('week', current_date)`;
-                dateClauseLedger += ` AND cle.created_at >= date_trunc('week', current_date)`;
+                dateClause += ` AND cf.call_date >= date_trunc('week', current_date)`;
             } else if (period === 'month') {
-                dateClauseFacts += ` AND attribution_date >= date_trunc('month', current_date)`;
-                dateClauseApps += ` AND submission_date >= date_trunc('month', current_date)`;
-                dateClauseComms += ` AND pc.created_at >= date_trunc('month', current_date)`;
-                dateClauseLedger += ` AND cle.created_at >= date_trunc('month', current_date)`;
+                dateClause += ` AND cf.call_date >= date_trunc('month', current_date)`;
             }
         }
-        
-        let filterClauseFacts = '';
-        let filterClauseApps = '';
-        let filterClauseComms = '';
-        let filterClauseLedger = '';
-        
+
+        // Build filter clauses
+        let filterClause = '';
         if (agentId) {
-            filterClauseFacts += ` AND agent_id = $${values.length + 1}`;
-            filterClauseApps += ` AND a.agent_id = $${values.length + 1}`;
-            filterClauseComms += ` AND pc.agent_id = $${values.length + 1}`;
-            filterClauseLedger += ` AND cle.payee_user_id = $${values.length + 1}`;
+            filterClause += ` AND cf.agent_id = $${values.length + 1}`;
             values.push(agentId);
         }
         if (organizationId) {
-            filterClauseFacts += ` AND organization_id = $${values.length + 1}`;
-            filterClauseApps += ` AND a.organization_id = $${values.length + 1}`;
-            filterClauseComms += ` AND pc.organization_id = $${values.length + 1}`;
-            filterClauseLedger += ` AND cle.organization_id = $${values.length + 1}`;
+            filterClause += ` AND cf.organization_id = $${values.length + 1}`;
             values.push(organizationId);
         }
 
         const client = await pool.connect();
         
         try {
-            let selectGroupFacts = '';
-            let selectGroupApps = '';
-            let selectGroupComms = '';
-            let selectGroupLedger = '';
-            
-            if (groupBy === 'company') {
-                selectGroupFacts = "'Company' as group_id, 'Meta Coast Financial' as group_name";
-                selectGroupApps = "'Company' as group_id, 'Meta Coast Financial' as group_name";
-                selectGroupComms = "'Company' as group_id, 'Meta Coast Financial' as group_name";
-                selectGroupLedger = "'Company' as group_id, 'Meta Coast Financial' as group_name";
-            } else if (groupBy === 'organization') {
-                selectGroupFacts = "COALESCE(organization_id::text, 'Unassigned') as group_id, COALESCE(organization_id::text, 'Unassigned') as group_name";
-                selectGroupApps = "COALESCE(a.organization_id::text, 'Unassigned') as group_id, COALESCE(a.organization_id::text, 'Unassigned') as group_name";
-                selectGroupComms = "COALESCE(pc.organization_id::text, 'Unassigned') as group_id, COALESCE(pc.organization_id::text, 'Unassigned') as group_name";
-                selectGroupLedger = "COALESCE(cle.organization_id::text, 'Unassigned') as group_id, COALESCE(cle.organization_id::text, 'Unassigned') as group_name";
-            } else if (groupBy === 'campaign') {
-                selectGroupFacts = "campaign_id as group_id, campaign_name as group_name";
-                selectGroupApps = "COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as group_id, COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as group_name";
-                selectGroupComms = "COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as group_id, COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as group_name";
-                selectGroupLedger = "'N/A' as group_id, 'Ledger does not track campaign directly' as group_name";
-            } else if (groupBy === 'date') {
-                selectGroupFacts = "attribution_date::text as group_id, attribution_date::text as group_name";
-                selectGroupApps = "a.submission_date::text as group_id, a.submission_date::text as group_name";
-                selectGroupComms = "pc.created_at::date::text as group_id, pc.created_at::date::text as group_name";
-                selectGroupLedger = "cle.created_at::date::text as group_id, cle.created_at::date::text as group_name";
-            } else {
-                // default to agent
-                selectGroupFacts = "agent_id::text as group_id, agent_id::text as group_name";
-                selectGroupApps = "a.agent_id::text as group_id, a.agent_id::text as group_name";
-                selectGroupComms = "pc.agent_id::text as group_id, pc.agent_id::text as group_name";
-                selectGroupLedger = "cle.payee_user_id::text as group_id, cle.payee_user_id::text as group_name";
-            }
-
-            const query = `
-                WITH Facts AS (
-                    SELECT 
-                        ${selectGroupFacts},
-                        SUM(spend_attributed) as spend_attributed,
-                        SUM(calls_attributed) as calls_attributed,
-                        SUM(qualified_calls_attributed) as qualified_calls_attributed
-                    FROM agent_paid_media_facts
-                    WHERE 1=1 AND id NOT IN (SELECT id FROM spend_allocations WHERE allocation_basis = 'UNALLOCATED') ${dateClauseFacts} ${filterClauseFacts}
-                    GROUP BY 1, 2
-                ),
-                Apps AS (
-                    SELECT 
-                        ${selectGroupApps},
-                        COUNT(a.id) FILTER (WHERE a.status IN ('SUBMITTED', 'APPROVED')) as policies_submitted,
-                        SUM(a.annual_premium) FILTER (WHERE a.status IN ('SUBMITTED', 'APPROVED')) as ap_submitted,
-                        COUNT(p.id) FILTER (WHERE p.status = 'ACTIVE') as policies_issued,
-                        SUM(p.annual_premium) FILTER (WHERE p.status = 'ACTIVE') as ap_issued
-                    FROM applications a
-                    LEFT JOIN leads l on a.lead_source_id = l.id
-                    LEFT JOIN policies p on p.application_id = a.id
-                    WHERE 1=1 ${dateClauseApps.replace(/submission_date/g, 'a.submission_date')} ${filterClauseApps}
-                    GROUP BY 1, 2
-                ),
-                Comms AS (
-                    SELECT 
-                        ${selectGroupComms},
-                        COUNT(DISTINCT pc.policy_id) as policies_paid,
-                        SUM(p.annual_premium) as ap_paid,
-                        SUM(pc.paid_commission) as gross_commission,
-                        SUM(pc.agency_net_override_spread) as house_spread
-                    FROM policy_commissions pc
-                    JOIN policies p ON p.id = pc.policy_id
-                    JOIN applications a ON a.id = p.application_id
-                    LEFT JOIN leads l on a.lead_source_id = l.id
-                    WHERE 1=1 ${dateClauseComms} ${filterClauseComms}
-                    GROUP BY 1, 2
-                ),
-                Ledger AS (
-                    SELECT 
-                        ${selectGroupLedger},
-                        SUM(cle.amount) FILTER (WHERE cle.entry_type = 'CHARGEBACK_DEBIT') as chargeback_debits,
-                        SUM(cle.amount) FILTER (WHERE cle.entry_type = 'RECOVERY_CREDIT') as recovery_credits
-                    FROM commission_ledger_entries cle
-                    WHERE 1=1 ${dateClauseLedger} ${filterClauseLedger}
-                    GROUP BY 1, 2
-                ),
-                AllGroups AS (
-                    SELECT group_id, group_name FROM Facts
-                    UNION
-                    SELECT group_id, group_name FROM Apps
-                    UNION
-                    SELECT group_id, group_name FROM Comms
-                    UNION
-                    SELECT group_id, group_name FROM Ledger WHERE group_id != 'N/A'
+            // Pre-aggregate ISSUED applications by agent_id — same proven pattern as call-performance
+            const agentBookCTE = `
+                agent_book AS (
+                    SELECT agent_id,
+                           COUNT(*)::int as deals,
+                           COALESCE(SUM(annual_premium), 0)::float as ap
+                    FROM applications
+                    WHERE status = 'ISSUED'
+                    GROUP BY agent_id
                 )
-                SELECT 
-                    ag.group_id,
-                    ag.group_name,
-                    COALESCE(f.spend_attributed, 0) as spend_attributed,
-                    COALESCE(f.calls_attributed, 0) as calls_attributed,
-                    COALESCE(f.qualified_calls_attributed, 0) as qualified_calls_attributed,
-                    COALESCE(a.policies_submitted, 0) as policies_submitted,
-                    COALESCE(a.ap_submitted, 0) as ap_submitted,
-                    COALESCE(a.policies_issued, 0) as policies_issued,
-                    COALESCE(a.ap_issued, 0) as ap_issued,
-                    COALESCE(c.policies_paid, 0) as policies_paid,
-                    COALESCE(c.ap_paid, 0) as ap_paid,
-                    COALESCE(c.gross_commission, 0) as gross_commission,
-                    COALESCE(c.house_spread, 0) as house_spread,
-                    COALESCE(l.chargeback_debits, 0) as chargeback_debits,
-                    COALESCE(l.recovery_credits, 0) as recovery_credits
-                FROM AllGroups ag
-                LEFT JOIN Facts f ON f.group_id IS NOT DISTINCT FROM ag.group_id
-                LEFT JOIN Apps a ON a.group_id IS NOT DISTINCT FROM ag.group_id
-                LEFT JOIN Comms c ON c.group_id IS NOT DISTINCT FROM ag.group_id
-                LEFT JOIN Ledger l ON l.group_id IS NOT DISTINCT FROM ag.group_id
-                ORDER BY spend_attributed DESC, ap_submitted DESC;
             `;
 
-            const { rows } = await client.query(query, values);
-            
-            let total_spend = 0;
-            let total_calls = 0;
-            let total_qualified_calls = 0;
-            let total_sold_deals = 0;
-            let total_written_premium = 0;
-            let total_paid_commission = 0;
-            let total_net_margin = 0;
+            // Get total Google Ads spend from source-of-truth table (always)
+            const { rows: [spendTotals] } = await client.query(
+                'SELECT COALESCE(SUM(spend_amount), 0)::float as total_google_ads_spend FROM paid_media_spend_rows'
+            );
+            const totalGoogleAdsSpend = spendTotals.total_google_ads_spend;
 
-            // Enhance user name if agent
-            const userIds = rows.map(r => r.group_id).filter(id => id !== 'Unassigned' && id !== 'Company' && id !== null && id !== undefined);
-            let userMap = new Map<string, { first: string, last: string }>();
-            if (groupBy === 'agent' && userIds.length > 0) {
-                const { rows: users } = await client.query('SELECT id, first_name, last_name FROM users WHERE id = ANY($1)', [userIds]);
-                userMap = new Map(users.map(u => [u.id, { first: u.first_name, last: u.last_name }]));
-            }
-
-            // Enhance organization name
-            const orgIds = rows.map(r => r.group_id).filter(id => id !== 'Unassigned' && id !== 'Company' && id !== null && id !== undefined);
-            let orgMap = new Map<string, string>();
-            if (groupBy === 'organization' && orgIds.length > 0) {
-                const { rows: orgs } = await client.query('SELECT id, name FROM organizations WHERE id = ANY($1)', [orgIds]);
-                orgMap = new Map(orgs.map(o => [o.id, o.name]));
-            }
-
-            const dtoRows = rows.map(r => {
-                const spend = parseFloat(r.spend_attributed || '0');
-                const calls = parseInt(r.calls_attributed || '0', 10);
-                const q_calls = parseInt(r.qualified_calls_attributed || '0', 10);
-                const sold = parseInt(r.policies_issued || '0', 10);
-                const wp = parseFloat(r.ap_issued || '0');
-                const paid = parseFloat(r.gross_commission || '0');
-                const spread = parseFloat(r.house_spread || '0');
-                const cb_debit = parseFloat(r.chargeback_debits || '0');
-                const cb_credit = parseFloat(r.recovery_credits || '0');
-                const netMargin = (paid + spread) - spend - cb_debit + cb_credit;
-
-                total_spend += spend;
-                total_calls += calls;
-                total_qualified_calls += q_calls;
-                total_sold_deals += sold;
-                total_written_premium += wp;
-                total_paid_commission += paid;
-                total_net_margin += netMargin;
-
-                let first_name = 'Company Spend';
-                let last_name = '/ No Agent Yet';
-
-                if (r.group_id === '2808be69-6db1-45b2-b720-cc8dbbab2c70') {
-                    first_name = 'House';
-                    last_name = 'Account';
-                } else if (r.group_id === 'Company') {
-                    first_name = 'Meta Coast';
-                    last_name = 'Financial';
-                } else if (r.group_id && r.group_id !== 'null' && userMap.has(r.group_id)) {
-                    const u = userMap.get(r.group_id)!;
-                    first_name = u.first;
-                    last_name = u.last;
-                } else if (r.group_id && r.group_id !== 'null' && orgMap.has(r.group_id)) {
-                    first_name = orgMap.get(r.group_id)!;
-                    last_name = '';
-                } else if (r.group_name && r.group_name !== 'Unassigned' && r.group_name !== 'null') {
-                    const parts = r.group_name.split(' ');
-                    first_name = parts[0] || 'Company Spend';
-                    last_name = parts.slice(1).join(' ') || '/ No Agent Yet';
-                }
-
-                return {
-                    agent_id: r.group_id,
-                    first_name,
-                    last_name,
-                    spend_attributed: spend,
-                    calls_attributed: calls,
-                    qualified_calls_attributed: q_calls,
-                    sold_deals_attributed: sold,
-                    cpa: sold > 0 ? spend / sold : 0,
-                    cost_per_qualified_call: q_calls > 0 ? spend / q_calls : 0,
-                    written_premium: wp,
-                    paid_commission: paid,
-                    net_margin: netMargin,
-                    margin_per_dollar_spent: spend > 0 ? netMargin / spend : 0
-                };
-            });
-
-            // Keep mapped DIRECT_ORG spend (where spend_attributed > 0 but agent_id is NULL) so it's not hidden!
-            let filteredDtoRows = dtoRows;
-            if (groupBy === 'agent') {
-                filteredDtoRows = dtoRows.filter(row => (row.agent_id !== null && row.agent_id !== 'null' && row.agent_id !== undefined && row.agent_id !== 'Unassigned') || row.spend_attributed > 0);
-            }
-
-            const { rows: syncRows } = await client.query('SELECT MAX(created_at) as last_sync, MAX(attribution_date) as last_attr FROM agent_paid_media_facts');
+            // Get last sync time
+            const { rows: syncRows } = await client.query('SELECT MAX(created_at) as last_sync FROM call_spend_allocations');
             const lastSync = syncRows[0]?.last_sync ? new Date(syncRows[0].last_sync).toISOString() : new Date().toISOString();
-            const lastAttr = syncRows[0]?.last_attr ? new Date(syncRows[0].last_attr).toISOString() : null;
 
-            // Fetch unallocated spend metadata
-            const unmappedRes = await client.query(`
-                SELECT COUNT(*)::int as count, COALESCE(SUM(allocated_amount)::float, 0) as total
-                FROM spend_allocations
-                WHERE allocation_basis = 'UNALLOCATED'
-            `);
-            const unallocated_spend_count = unmappedRes.rows[0].count;
-            const unallocated_spend_total = unmappedRes.rows[0].total;
-            const has_unmapped_spend = unallocated_spend_count > 0;
+            if (groupBy === 'agent' || groupBy === 'company') {
+                // ═══════════════════════════════════════════════════════════
+                // AGENT / COMPANY view — uses call_facts + agent_book (proven pattern)
+                // Includes Company Review row for unattributed spend
+                // ═══════════════════════════════════════════════════════════
 
-            return NextResponse.json({
-                ok: true,
-                data: {
-                    rows: filteredDtoRows,
-                    summary: {
-                        total_spend,
-                        total_calls,
-                        total_qualified_calls,
-                        total_sold_deals,
-                        blended_cpa: total_sold_deals > 0 ? total_spend / total_sold_deals : 0,
-                        blended_cost_per_qualified_call: total_qualified_calls > 0 ? total_spend / total_qualified_calls : 0,
-                        total_written_premium,
-                        total_paid_commission,
-                        total_net_margin,
-                        blended_margin_per_dollar_spent: total_spend > 0 ? total_net_margin / total_spend : 0,
-                        last_sync_time: lastSync,
-                        latest_attribution_date: lastAttr || undefined,
-                        unallocated_spend_count,
-                        unallocated_spend_total,
-                        has_unmapped_spend
+                // Agent-level rows (including agent_id IS NULL for company review)
+                const agentRes = await client.query(`
+                    WITH ${agentBookCTE}
+                    SELECT 
+                        cf.agent_id,
+                        COALESCE(u.first_name, CASE WHEN cf.agent_id IS NULL THEN 'Company Review' ELSE 'Unknown' END) as first_name,
+                        COALESCE(u.last_name, CASE WHEN cf.agent_id IS NULL THEN '/ Unattributed' ELSE '' END) as last_name,
+                        COALESCE(SUM(csa.allocated_spend), 0)::float as spend,
+                        COUNT(cf.id)::int as calls,
+                        COUNT(cf.id) FILTER (WHERE cf.is_qualified_call = true)::int as qualified_calls,
+                        COALESCE(ab.deals, 0)::int as deals,
+                        COALESCE(ab.ap, 0)::float as ap
+                    FROM call_facts cf
+                    LEFT JOIN call_spend_allocations csa ON csa.call_fact_id = cf.id
+                    LEFT JOIN users u ON u.id = cf.agent_id
+                    LEFT JOIN agent_book ab ON ab.agent_id = cf.agent_id
+                    WHERE 1=1 ${dateClause} ${filterClause}
+                    GROUP BY cf.agent_id, u.first_name, u.last_name, ab.deals, ab.ap
+                    ORDER BY spend DESC
+                `, values);
+
+                // Compute totals from the rows
+                let agentAllocatedSpend = 0;
+                let companyReviewSpend = 0;
+                let totalCalls = 0;
+                let totalQualifiedCalls = 0;
+                let totalSoldDeals = 0;
+                let totalWrittenPremium = 0;
+
+                const rows = agentRes.rows.map(r => {
+                    const isCompanyReview = r.agent_id === null;
+                    const spend = +r.spend;
+                    const calls = +r.calls;
+                    const qualifiedCalls = +r.qualified_calls;
+                    const deals = +r.deals;
+                    const ap = +r.ap;
+
+                    totalCalls += calls;
+                    totalQualifiedCalls += qualifiedCalls;
+
+                    if (isCompanyReview) {
+                        companyReviewSpend += spend;
+                    } else {
+                        agentAllocatedSpend += spend;
+                        totalSoldDeals += deals;
+                        totalWrittenPremium += ap;
                     }
+
+                    return {
+                        agent_id: r.agent_id,
+                        first_name: r.first_name,
+                        last_name: r.last_name,
+                        spend_attributed: spend,
+                        calls_attributed: calls,
+                        qualified_calls_attributed: qualifiedCalls,
+                        sold_deals_attributed: deals,
+                        cpa: deals > 0 ? spend / deals : 0,
+                        cost_per_qualified_call: qualifiedCalls > 0 ? spend / qualifiedCalls : 0,
+                        written_premium: ap,
+                        paid_commission: 0,
+                        net_margin: 0,
+                        margin_per_dollar_spent: 0
+                    };
+                }).filter(r => r.agent_id !== null || r.spend_attributed > 0);
+
+                // Also account for Google Ads spend with no call_facts at all
+                const noCallFactsSpend = Math.max(0, totalGoogleAdsSpend - agentAllocatedSpend - companyReviewSpend);
+
+                // The "Total Spend" in the summary = full Google Ads spend
+                const totalSpend = totalGoogleAdsSpend;
+
+                if (groupBy === 'company') {
+                    const companyRow = {
+                        agent_id: 'Company',
+                        first_name: 'Meta Coast',
+                        last_name: 'Financial',
+                        spend_attributed: totalSpend,
+                        calls_attributed: totalCalls,
+                        qualified_calls_attributed: totalQualifiedCalls,
+                        sold_deals_attributed: totalSoldDeals,
+                        cpa: totalSoldDeals > 0 ? totalSpend / totalSoldDeals : 0,
+                        cost_per_qualified_call: totalQualifiedCalls > 0 ? totalSpend / totalQualifiedCalls : 0,
+                        written_premium: totalWrittenPremium,
+                        paid_commission: 0,
+                        net_margin: 0,
+                        margin_per_dollar_spent: 0
+                    };
+
+                    return NextResponse.json({
+                        ok: true,
+                        data: {
+                            rows: [companyRow],
+                            summary: {
+                                total_spend: totalSpend,
+                                total_google_ads_spend: totalGoogleAdsSpend,
+                                agent_allocated_spend: agentAllocatedSpend,
+                                company_review_spend: companyReviewSpend + noCallFactsSpend,
+                                total_calls: totalCalls,
+                                total_qualified_calls: totalQualifiedCalls,
+                                total_sold_deals: totalSoldDeals,
+                                blended_cpa: totalSoldDeals > 0 ? totalSpend / totalSoldDeals : 0,
+                                blended_cost_per_qualified_call: totalQualifiedCalls > 0 ? totalSpend / totalQualifiedCalls : 0,
+                                total_written_premium: totalWrittenPremium,
+                                total_paid_commission: 0,
+                                total_net_margin: 0,
+                                blended_margin_per_dollar_spent: 0,
+                                last_sync_time: lastSync,
+                                unallocated_spend_count: 0,
+                                unallocated_spend_total: 0,
+                                has_unmapped_spend: false
+                            }
+                        }
+                    });
                 }
-            });
+
+                return NextResponse.json({
+                    ok: true,
+                    data: {
+                        rows,
+                        summary: {
+                            total_spend: totalSpend,
+                            total_google_ads_spend: totalGoogleAdsSpend,
+                            agent_allocated_spend: agentAllocatedSpend,
+                            company_review_spend: companyReviewSpend + noCallFactsSpend,
+                            total_calls: totalCalls,
+                            total_qualified_calls: totalQualifiedCalls,
+                            total_sold_deals: totalSoldDeals,
+                            blended_cpa: totalSoldDeals > 0 ? agentAllocatedSpend / totalSoldDeals : 0,
+                            blended_cost_per_qualified_call: totalQualifiedCalls > 0 ? agentAllocatedSpend / totalQualifiedCalls : 0,
+                            total_written_premium: totalWrittenPremium,
+                            total_paid_commission: 0,
+                            total_net_margin: 0,
+                            blended_margin_per_dollar_spent: 0,
+                            last_sync_time: lastSync,
+                            unallocated_spend_count: 0,
+                            unallocated_spend_total: 0,
+                            has_unmapped_spend: false
+                        }
+                    }
+                });
+            } else {
+                // ═══════════════════════════════════════════════════════════
+                // CAMPAIGN / DATE / ORGANIZATION view
+                // Uses call_facts + call_spend_allocations with campaign mapping
+                // Campaign view is spend/call-only (no agent→deal attribution at campaign level)
+                // ═══════════════════════════════════════════════════════════
+
+                // Build campaign-level aggregation from call_spend_allocations + call_facts
+                const campaignRes = await client.query(`
+                    SELECT 
+                        COALESCE(pcm.campaign_id, 'UNSPECIFIED') as campaign_id,
+                        COALESCE(pcm.campaign_name, COALESCE(pcm.carrier, 'Unassigned')) as campaign_name,
+                        COALESCE(SUM(csa.allocated_spend), 0)::float as spend,
+                        COUNT(DISTINCT cf.id)::int as calls,
+                        COUNT(DISTINCT cf.id) FILTER (WHERE cf.is_qualified_call = true)::int as qualified_calls
+                    FROM call_facts cf
+                    LEFT JOIN call_spend_allocations csa ON csa.call_fact_id = cf.id
+                    LEFT JOIN paid_media_campaign_mappings pcm ON csa.paid_media_campaign_mapping_id = pcm.id
+                    WHERE 1=1 ${dateClause} ${filterClause}
+                    GROUP BY COALESCE(pcm.campaign_id, 'UNSPECIFIED'),
+                             COALESCE(pcm.campaign_name, COALESCE(pcm.carrier, 'Unassigned'))
+                    ORDER BY spend DESC
+                `, values);
+
+                let total_spend = 0;
+                let total_calls = 0;
+                let total_qualified_calls = 0;
+
+                const dtoRows = campaignRes.rows.map(r => {
+                    const spend = +r.spend;
+                    const calls = +r.calls;
+                    const q_calls = +r.qualified_calls;
+
+                    total_spend += spend;
+                    total_calls += calls;
+                    total_qualified_calls += q_calls;
+
+                    return {
+                        agent_id: r.campaign_id,
+                        first_name: r.campaign_name || r.campaign_id,
+                        last_name: '',
+                        spend_attributed: spend,
+                        calls_attributed: calls,
+                        qualified_calls_attributed: q_calls,
+                        sold_deals_attributed: 0,
+                        cpa: 0,
+                        cost_per_qualified_call: q_calls > 0 ? spend / q_calls : 0,
+                        written_premium: 0,
+                        paid_commission: 0,
+                        net_margin: 0,
+                        margin_per_dollar_spent: 0
+                    };
+                });
+
+                return NextResponse.json({
+                    ok: true,
+                    data: {
+                        rows: dtoRows,
+                        summary: {
+                            total_spend: totalGoogleAdsSpend,
+                            total_google_ads_spend: totalGoogleAdsSpend,
+                            agent_allocated_spend: total_spend,
+                            company_review_spend: totalGoogleAdsSpend - total_spend,
+                            total_calls,
+                            total_qualified_calls,
+                            total_sold_deals: 0,
+                            blended_cpa: 0,
+                            blended_cost_per_qualified_call: total_qualified_calls > 0 ? total_spend / total_qualified_calls : 0,
+                            total_written_premium: 0,
+                            total_paid_commission: 0,
+                            total_net_margin: 0,
+                            blended_margin_per_dollar_spent: 0,
+                            last_sync_time: lastSync,
+                            unallocated_spend_count: 0,
+                            unallocated_spend_total: 0,
+                            has_unmapped_spend: false
+                        }
+                    }
+                });
+            }
 
         } finally {
             client.release();
