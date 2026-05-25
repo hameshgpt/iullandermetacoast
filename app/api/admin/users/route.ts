@@ -17,6 +17,7 @@ export async function GET() {
             SELECT 
                 u.id, u.first_name, u.last_name, u.email, u.role, 
                 (u.status = 'ACTIVE') as is_active, u.created_at, u.last_login_at,
+                u.login_status, u.invited_at,
                 m.membership_role, o.org_type, o.name as org_name
             FROM users u
             LEFT JOIN organization_memberships m ON m.user_id = u.id AND m.is_primary = true AND m.is_active = true

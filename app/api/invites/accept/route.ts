@@ -59,26 +59,54 @@ export async function POST(request: NextRequest) {
                 }
             }
 
-            // Create User
+            // Check for existing identity to upgrade (NO_LOGIN/INVITE_PENDING → ACTIVE)
             const salt = await bcrypt.genSalt(10);
             const hashedPassword = await bcrypt.hash(password, salt);
-            
-            // Map ORG_MANAGER to MANAGER globally, ORG_AGENT to AGENT globally
-            const globalRole = invite.invited_role === 'ORG_MANAGER' ? 'MANAGER' : 'AGENT';
 
-            const userRes = await client.query(`
-                INSERT INTO users (first_name, last_name, email, password_hash, role, organization_id)
-                VALUES ($1, $2, lower($3), $4, $5, $6)
-                RETURNING id
-            `, [invite.first_name, invite.last_name, invite.email, hashedPassword, globalRole, invite.organization_id]);
+            const { rows: existingUsers } = await client.query(
+                `SELECT id, login_status FROM users WHERE LOWER(email) = LOWER($1) AND login_status IN ('INVITE_PENDING', 'NO_LOGIN')`,
+                [invite.email]
+            );
 
-            const newUserId = userRes.rows[0].id;
+            let userId: string;
 
-            // Create Membership
-            await client.query(`
-                INSERT INTO organization_memberships (organization_id, user_id, membership_role, reports_to_user_id, is_primary, is_active)
-                VALUES ($1, $2, $3, $4, true, true)
-            `, [invite.organization_id, newUserId, invite.invited_role, invite.reports_to_user_id || null]);
+            if (existingUsers.length > 0) {
+                // UPGRADE existing identity — preserve user_id and all attached data
+                userId = existingUsers[0].id;
+                await client.query(`
+                    UPDATE users
+                    SET password_hash = $1,
+                        status = 'ACTIVE',
+                        is_active = true,
+                        login_status = 'ACTIVE',
+                        session_version = COALESCE(session_version, 0) + 1,
+                        updated_at = NOW()
+                    WHERE id = $2
+                `, [hashedPassword, userId]);
+            } else {
+                // Create brand new user (original behavior)
+                const globalRole = invite.invited_role === 'ORG_MANAGER' ? 'MANAGER' : 'AGENT';
+                const userRes = await client.query(`
+                    INSERT INTO users (first_name, last_name, email, password_hash, role, organization_id, login_status)
+                    VALUES ($1, $2, lower($3), $4, $5, $6, 'ACTIVE')
+                    RETURNING id
+                `, [invite.first_name, invite.last_name, invite.email, hashedPassword, globalRole, invite.organization_id]);
+                userId = userRes.rows[0].id;
+            }
+
+            const newUserId = userId;
+
+            // Create Membership only if user doesn't already have one for this org
+            const { rowCount: existingMem } = await client.query(
+                'SELECT 1 FROM organization_memberships WHERE user_id = $1 AND organization_id = $2',
+                [newUserId, invite.organization_id]
+            );
+            if (!existingMem) {
+                await client.query(`
+                    INSERT INTO organization_memberships (organization_id, user_id, membership_role, reports_to_user_id, is_primary, is_active)
+                    VALUES ($1, $2, $3, $4, true, true)
+                `, [invite.organization_id, newUserId, invite.invited_role, invite.reports_to_user_id || null]);
+            }
 
             // Mark Invite Accepted
             await client.query(`

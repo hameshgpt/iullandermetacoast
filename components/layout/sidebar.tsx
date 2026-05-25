@@ -33,6 +33,7 @@ export function Sidebar() {
         { label: 'Agency Management', href: '/admin/agencies', icon: Briefcase, show: isOps },
         { label: 'Meta Coast HQ', href: '/admin/internal-team', icon: Building, show: isOps },
         { label: 'User Management', href: '/admin/users', icon: Shield, show: isOps },
+        { label: 'Agent Onboarding', href: '/admin/agent-onboarding', icon: Users, show: isOps },
         { label: 'Lead Sources', href: '/admin/lead-sources', icon: GitMerge, show: isOps },
         { label: 'Carrier Management', href: '/admin/carriers', icon: Database, show: isOps },
         { label: 'Imports & Sync', href: '/carrier-imports', icon: Database, show: isOps },

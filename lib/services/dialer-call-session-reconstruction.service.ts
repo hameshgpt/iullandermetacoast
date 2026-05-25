@@ -29,9 +29,57 @@ export interface IngestionPreviewResult {
     duplicate_rows: number;
     validation_errors: string[];
     reconstructed_preview: any[];
+    google_ads_sessions_count?: number;
+    internal_non_paid_sessions_count?: number;
+    unclassified_review_sessions_count?: number;
+    excluded_from_cpa_count?: number;
+    eligible_for_agent_cpa_count?: number;
+    unclassified_sources_list?: any[];
 }
 
 export class DialerCallSessionReconstructionService {
+
+    // ── Name Classification Constants ────────────────────────────────────
+    private static QUEUE_NAMES = new Set(['mcf', 'q pacific life', 'new business 3min buffer']);
+    private static SYSTEM_NAMES = new Set(['voice portal', 'service']);
+    private static NEXTIVA_SYSTEM_PATTERN = /^SR\^TeamNode/;
+
+    /** Normalize a name for fuzzy carrier matching: lowercase + strip non-alphanumeric */
+    private static normalizeName(name: string): string {
+        return name.toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    /**
+     * Classify a Nextiva Name field into a functional category.
+     * Used to separate agent legs from call-flow/queue/carrier/system legs.
+     */
+    static classifyLegName(name: string | null | undefined, dbCarriers: any[]): 'CALL_FLOW' | 'QUEUE_OR_RING_GROUP' | 'CARRIER_LINE' | 'SYSTEM' | 'NEXTIVA_INTERNAL_SYSTEM' | 'AGENT' | 'EMPTY' {
+        if (!name || name.trim() === '') return 'EMPTY';
+        const lower = name.toLowerCase().trim();
+        if (lower.startsWith('call flow')) return 'CALL_FLOW';
+        if (this.QUEUE_NAMES.has(lower)) return 'QUEUE_OR_RING_GROUP';
+        if (this.SYSTEM_NAMES.has(lower)) return 'SYSTEM';
+        if (this.NEXTIVA_SYSTEM_PATTERN.test(name)) return 'NEXTIVA_INTERNAL_SYSTEM';
+        // Check if the name matches a known carrier using normalized comparison
+        // This handles mismatches like "American General AIG" vs "American General / AIG"
+        const normalizedInput = this.normalizeName(name);
+        const isCarrier = dbCarriers.some(c => {
+            const cName = c.name?.toLowerCase() || '';
+            // Exact match
+            if (cName === lower) return true;
+            // Normalized match (strip punctuation/spaces)
+            if (this.normalizeName(c.name || '') === normalizedInput) return true;
+            // Alias exact match
+            const validAliases = (c.aliases || []).filter((a: any) => typeof a === 'string' && a.trim() !== '');
+            if (validAliases.some((a: string) => a.toLowerCase() === lower)) return true;
+            // Alias normalized match
+            if (validAliases.some((a: string) => this.normalizeName(a) === normalizedInput)) return true;
+            return false;
+        });
+        if (isCarrier) return 'CARRIER_LINE';
+        return 'AGENT';
+    }
+
     private static normalizePhone(phone: string | null | undefined): string {
         if (!phone) return '';
         const digits = phone.replace(/\D/g, '');
@@ -46,29 +94,62 @@ export class DialerCallSessionReconstructionService {
         return normalized;
     }
 
-    private static reconstructSessions(
+    public static reconstructSessions(
         legs: DialerCallLeg[],
         dbCarriers: any[],
         dbInventory: any[],
         dbUsers: any[],
         dbAliases: any[],
         dbMemberships: any[],
+        dbRegistry: any[] = [],
         timeWindowMinutes: number = 10
     ): any[] {
         // 1. Identify all potential anchors
+        // FIXED: Accept BOTH call-flow anchors AND queue/ring-group anchors (MCF)
+        // so that MCF sessions with agent legs are properly reconstructed.
         const anchors = legs.filter(leg => {
-            const isCallFlow = leg.name?.toLowerCase()?.startsWith('call flow');
+            const nameClass = this.classifyLegName(leg.name, dbCarriers);
+            const isCallFlow = nameClass === 'CALL_FLOW';
+            const isQueue = nameClass === 'QUEUE_OR_RING_GROUP';
             const isExternal = leg.internal?.toLowerCase() === 'no';
             const isInbound = leg.direction?.toLowerCase() === 'inbound' || leg.direction?.toLowerCase() === 'terminating' || leg.call_type?.toLowerCase()?.includes('inbound');
-            return isCallFlow && isExternal && isInbound;
+            // Call-flow legs: require external + inbound (original logic)
+            if (isCallFlow && isExternal && isInbound) return true;
+            // Queue/ring-group legs: accept as anchors if inbound
+            // (MCF queue legs may show Internal=Yes because they're internal routing)
+            if (isQueue && isInbound) return true;
+            return false;
         });
+
+        // Deduplicate anchors: if a call-flow anchor and a queue anchor exist
+        // for the same (from_phone, time), prefer the call-flow anchor.
+        const anchorMap = new Map<string, DialerCallLeg>();
+        for (const A of anchors) {
+            const key = `${this.normalizePhone(A.from)}__${A.time}`;
+            const existing = anchorMap.get(key);
+            if (!existing) {
+                anchorMap.set(key, A);
+            } else {
+                // Prefer call-flow over queue
+                const existingClass = this.classifyLegName(existing.name, dbCarriers);
+                const newClass = this.classifyLegName(A.name, dbCarriers);
+                if (newClass === 'CALL_FLOW' && existingClass !== 'CALL_FLOW') {
+                    anchorMap.set(key, A);
+                }
+                // If both are call-flow, prefer the one with longer duration
+                if (newClass === 'CALL_FLOW' && existingClass === 'CALL_FLOW' && A.duration > existing.duration) {
+                    anchorMap.set(key, A);
+                }
+            }
+        }
+        const dedupedAnchors = Array.from(anchorMap.values());
 
         const timeWindowMs = timeWindowMinutes * 60 * 1000;
         const sessions: any[] = [];
         const uniqueCallersSet = new Set<string>();
 
         // Build anchors and find associated legs
-        for (const A of anchors) {
+        for (const A of dedupedAnchors) {
             const A_start = new Date(A.time).getTime();
             const A_end = A_start + A.duration * 1000;
             const caller_phone = this.normalizePhone(A.from);
@@ -94,7 +175,7 @@ export class DialerCallSessionReconstructionService {
 
             // Ambiguity check: check if any of these legs belong to other anchors too
             let isAmbiguous = false;
-            for (const otherA of anchors) {
+            for (const otherA of dedupedAnchors) {
                 if (otherA === A) continue;
                 const otherPhone = this.normalizePhone(otherA.from);
                 if (otherPhone !== caller_phone) continue;
@@ -102,43 +183,92 @@ export class DialerCallSessionReconstructionService {
                 const otherA_start = new Date(otherA.time).getTime();
                 const otherA_end = otherA_start + otherA.duration * 1000;
 
-                // If other call flow overlaps in time, mark as ambiguous
+                // If other anchor overlaps in time, mark as ambiguous
                 if (otherA_start <= A_end + 5000 && A_start <= otherA_end + 5000) {
                     isAmbiguous = true;
                 }
             }
 
-            // Resolve Carrier
+            // Resolve Carrier & Source Registry Match
             let carrierId: string | null = null;
             let carrierName: string | null = null;
             let didLabel: string | null = null;
 
-            const didMatch = dbInventory.find(i => i.did_number_normalized === to_did);
-            if (didMatch) {
-                didLabel = didMatch.label;
-                carrierId = didMatch.carrier_id;
+            let registryId: string | null = null;
+            let sourceType = 'UNKNOWN_REVIEW';
+            let includeInPaidMediaCpa = false;
+            let includeInAgentActivity = true;
+            let includeInCloseRate = false;
 
-                if (!carrierId && didLabel) {
-                    const parts = didLabel.split(' - ');
-                    if (parts.length >= 2) {
-                        const extractedName = parts[1].trim().toLowerCase();
-                        const c = dbCarriers.find(cr => 
-                            cr.name.toLowerCase() === extractedName || 
-                            (cr.aliases && cr.aliases.some((a: string) => a.toLowerCase() === extractedName))
-                        );
-                        if (c) {
-                            carrierId = c.id;
-                            carrierName = c.name;
-                        }
-                    }
+            const registryMatch = dbRegistry.find(r => 
+                r.did_number_normalized === to_did ||
+                r.did_number_e164 === to_did ||
+                (to_did.startsWith('1') && to_did.substring(1) === r.did_number_normalized) ||
+                (r.did_number_normalized.startsWith('1') && r.did_number_normalized.substring(1) === to_did)
+            );
+
+            if (registryMatch) {
+                registryId = registryMatch.id;
+                sourceType = registryMatch.source_type;
+                includeInPaidMediaCpa = registryMatch.include_in_paid_media_cpa;
+                includeInAgentActivity = registryMatch.include_in_agent_activity;
+                includeInCloseRate = registryMatch.include_in_close_rate;
+                
+                if (registryMatch.carrier_id) {
+                    carrierId = registryMatch.carrier_id;
+                    carrierName = registryMatch.carrier_name;
                 }
-
-                if (carrierId) {
-                    const c = dbCarriers.find(cr => cr.id === carrierId);
-                    carrierName = c ? c.name : (carrierName || 'Unknown');
+                if (registryMatch.did_label) {
+                    didLabel = registryMatch.did_label;
+                }
+            } else {
+                // Default classification for unclassified DIDs/flows
+                const flowLower = A.name?.toLowerCase() || '';
+                const didClean = to_did.replace(/\D/g, '');
+                
+                if (flowLower.includes('mcf') || didClean === '8009762425' || didClean === '18009762425') {
+                    sourceType = 'INTERNAL_MCF';
+                    includeInPaidMediaCpa = false;
+                    includeInAgentActivity = true;
+                    includeInCloseRate = false;
+                } else {
+                    sourceType = 'UNKNOWN_REVIEW';
+                    includeInPaidMediaCpa = false;
+                    includeInAgentActivity = true;
+                    includeInCloseRate = false;
                 }
             }
 
+            // Standard DID mapping as fallback if carrierId still unresolved
+            if (!carrierId) {
+                const didMatch = dbInventory.find(i => i.did_number_normalized === to_did);
+                if (didMatch) {
+                    didLabel = didLabel || didMatch.label;
+                    carrierId = didMatch.carrier_id;
+
+                    if (!carrierId && didLabel) {
+                        const parts = didLabel.split(' - ');
+                        if (parts.length >= 2) {
+                            const extractedName = parts[1].trim().toLowerCase();
+                            const c = dbCarriers.find(cr => 
+                                cr.name.toLowerCase() === extractedName || 
+                                (cr.aliases && cr.aliases.some((a: string) => a.toLowerCase() === extractedName))
+                            );
+                            if (c) {
+                                carrierId = c.id;
+                                carrierName = c.name;
+                            }
+                        }
+                    }
+
+                    if (carrierId) {
+                        const c = dbCarriers.find(cr => cr.id === carrierId);
+                        carrierName = c ? c.name : (carrierName || 'Unknown');
+                    }
+                }
+            }
+
+            // Standard Call Flow Name matching as fallback if carrierId still unresolved
             if (!carrierId) {
                 const flowNameClean = A.name.replace(/^call flow\s*/i, '').trim().toLowerCase();
                 const aliasMatch = dbCarriers.find(c => {
@@ -161,12 +291,11 @@ export class DialerCallSessionReconstructionService {
                 }
             }
 
-
+            // FIXED: Use the name classifier to find real agent legs.
+            // Reject call-flow, queue/ring-group, carrier, system, and empty names.
             const agentLegs = sessionLegs.filter(L => {
-                const isInternalAgent = L.internal?.toLowerCase() === 'yes';
-                const isCallFlowLeg = L.name?.toLowerCase()?.startsWith('call flow');
-                const isCarrierLeg = dbCarriers.some(c => c.name && c.name.toLowerCase() === L.name?.toLowerCase());
-                return isInternalAgent && L.name && !isCallFlowLeg && !isCarrierLeg;
+                const nameClass = this.classifyLegName(L.name, dbCarriers);
+                return nameClass === 'AGENT' && L.name && L.name.trim() !== '';
             });
 
             let matchedAgentName = '';
@@ -175,9 +304,13 @@ export class DialerCallSessionReconstructionService {
             let managerId: string | null = null;
             let membershipRole: string | null = null;
             let confidence = 'HIGH';
-            let needsReview = isAmbiguous || !carrierId;
+            let needsReview = isAmbiguous || !carrierId || !registryMatch;
             let answered = false;
             let durationSeconds = A.duration;
+
+            if (!registryMatch) {
+                confidence = 'LOW';
+            }
 
             if (agentLegs.length > 0) {
                 // Multi-agent leg resolution: Prioritize answered legs with positive duration
@@ -257,7 +390,12 @@ export class DialerCallSessionReconstructionService {
                 is_repeat_call: isRepeat,
                 is_qualified_call: isQualified,
                 needs_review: needsReview,
-                confidence
+                confidence,
+                call_source_registry_id: registryId,
+                source_type: sourceType,
+                include_in_paid_media_cpa: includeInPaidMediaCpa,
+                include_in_agent_activity: includeInAgentActivity,
+                include_in_close_rate: includeInCloseRate
             });
         }
 
@@ -327,8 +465,14 @@ export class DialerCallSessionReconstructionService {
                 WHERE is_active = true AND is_primary = true
             `);
 
+            const { rows: dbRegistry } = await client.query(`
+                SELECT id, source_name, source_type, did_number_normalized, did_number_e164, did_label, call_flow_name, queue_name, carrier_id, carrier_name, organization_id, owner_type, cost_model, include_in_paid_media_cpa, include_in_agent_activity, include_in_close_rate 
+                FROM call_source_registry 
+                WHERE is_active = true
+            `);
+
             // 3. Reconstruct Sessions
-            const sessions = this.reconstructSessions(legs, dbCarriers, dbInventory, dbUsers, dbAliases, dbMemberships);
+            const sessions = this.reconstructSessions(legs, dbCarriers, dbInventory, dbUsers, dbAliases, dbMemberships, dbRegistry);
 
             result.estimated_sessions = sessions.length;
 
@@ -336,16 +480,76 @@ export class DialerCallSessionReconstructionService {
             const unmatchedAgentsSet = new Set<string>();
             const uniqueCallersSet = new Set<string>();
 
+            let googleAdsSessionsCount = 0;
+            let internalNonPaidSessionsCount = 0;
+            let unclassifiedReviewSessionsCount = 0;
+            let excludedFromCpaCount = 0;
+            let eligibleForAgentCpaCount = 0;
+            const unclassifiedSourcesMap = new Map<string, any>();
+
             sessions.forEach(s => {
+                if (s.source_type === 'PAID_MEDIA_GOOGLE_ADS') {
+                    googleAdsSessionsCount++;
+                } else if (s.source_type === 'INTERNAL_MCF' || s.source_type === 'EXISTING_CLIENT_SERVICE') {
+                    internalNonPaidSessionsCount++;
+                } else if (s.source_type === 'UNKNOWN_REVIEW') {
+                    unclassifiedReviewSessionsCount++;
+                }
+
+                if (!s.include_in_paid_media_cpa) {
+                    excludedFromCpaCount++;
+                }
+
+                if (s.include_in_paid_media_cpa && s.is_qualified_call && s.agent_id) {
+                    eligibleForAgentCpaCount++;
+                }
+
                 if (!s.carrier_id) unmatchedCarriersSet.add(s.did || s.anchor.name);
                 if (s.needs_review && s.agent_name && s.agent_name !== 'Unmatched Agent') unmatchedAgentsSet.add(s.agent_name);
                 uniqueCallersSet.add(s.caller_phone);
                 if (s.is_qualified_call) result.qualified_calls++;
+
+                if (!s.call_source_registry_id) {
+                    const key = `${s.did}_${s.anchor.name}`;
+                    const existing = unclassifiedSourcesMap.get(key);
+                    const maskedCaller = s.caller_phone.length >= 10 
+                        ? `${s.caller_phone.substring(0, 4)}***${s.caller_phone.substring(s.caller_phone.length - 4)}`
+                        : s.caller_phone;
+
+                    if (existing) {
+                        existing.raw_call_count++;
+                        if (s.is_unique_caller) existing.unique_caller_count++;
+                        if (s.is_qualified_call) existing.qualified_call_count++;
+                        if (existing.sample_callers.length < 3 && !existing.sample_callers.includes(maskedCaller)) {
+                            existing.sample_callers.push(maskedCaller);
+                        }
+                    } else {
+                        const recType = (s.anchor.name?.toLowerCase().includes('mcf') || s.did === '18009762425' || s.did === '8009762425')
+                            ? 'INTERNAL_MCF'
+                            : 'UNKNOWN_REVIEW';
+                        unclassifiedSourcesMap.set(key, {
+                            did: s.did,
+                            call_flow_name: s.anchor.name,
+                            queue_name: s.anchor.name,
+                            raw_call_count: 1,
+                            unique_caller_count: s.is_unique_caller ? 1 : 0,
+                            qualified_call_count: s.is_qualified_call ? 1 : 0,
+                            sample_callers: [maskedCaller],
+                            recommended_source_type: recType
+                        });
+                    }
+                }
             });
 
             result.unique_callers = uniqueCallersSet.size;
             result.unmatched_carriers = unmatchedCarriersSet.size;
             result.unmatched_agents = unmatchedAgentsSet.size;
+            result.google_ads_sessions_count = googleAdsSessionsCount;
+            result.internal_non_paid_sessions_count = internalNonPaidSessionsCount;
+            result.unclassified_review_sessions_count = unclassifiedReviewSessionsCount;
+            result.excluded_from_cpa_count = excludedFromCpaCount;
+            result.eligible_for_agent_cpa_count = eligibleForAgentCpaCount;
+            result.unclassified_sources_list = Array.from(unclassifiedSourcesMap.values());
 
             result.reconstructed_preview = sessions.slice(0, 15).map(s => ({
                 caller_phone: s.caller_phone,
@@ -359,7 +563,9 @@ export class DialerCallSessionReconstructionService {
                 is_unique: s.is_unique_caller,
                 is_qualified: s.is_qualified_call,
                 confidence: s.confidence,
-                needs_review: s.needs_review
+                needs_review: s.needs_review,
+                source_type: s.source_type,
+                include_in_paid_media_cpa: s.include_in_paid_media_cpa
             }));
 
             return result;
@@ -396,18 +602,23 @@ export class DialerCallSessionReconstructionService {
 
             // 2. Insert raw rows for audit
             console.log(`Ingesting ${legs.length} legs into call_import_rows...`);
-            for (const leg of legs) {
+            const chunkSize = 1000;
+            for (let i = 0; i < legs.length; i += chunkSize) {
+                const chunk = legs.slice(i, i + chunkSize);
+                const values: any[] = [];
+                const placeholders: string[] = [];
+                chunk.forEach((leg, idx) => {
+                    const offset = idx * 15;
+                    placeholders.push(`($${offset+1}, $${offset+2}, $${offset+3}, $${offset+4}, $${offset+5}, $${offset+6}, $${offset+7}, $${offset+8}, $${offset+9}, $${offset+10}, $${offset+11}, $${offset+12}, $${offset+13}, $${offset+14}, $${offset+15}, 'VALID')`);
+                    values.push(batchId, JSON.stringify(leg), leg.call_type, leg.name, leg.time, leg.duration, leg.direction, leg.answered, leg.state, leg.from, this.normalizePhone(leg.from), leg.to, this.normalizeDid(leg.to), leg.internal, leg.external);
+                });
                 await client.query(`
                     INSERT INTO call_import_rows (
                         import_batch_id, raw_row_json, call_type, name, time, duration_seconds,
                         direction, answered, state, from_phone_raw, from_phone_normalized,
                         to_raw, to_normalized, internal, external, validation_status
-                    ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, 'VALID')
-                `, [
-                    batchId, JSON.stringify(leg), leg.call_type, leg.name, leg.time, leg.duration,
-                    leg.direction, leg.answered, leg.state, leg.from, this.normalizePhone(leg.from),
-                    leg.to, this.normalizeDid(leg.to), leg.internal, leg.external
-                ]);
+                    ) VALUES ${placeholders.join(', ')}
+                `, values);
             }
 
             // 3. Resolve master schemas
@@ -442,11 +653,26 @@ export class DialerCallSessionReconstructionService {
                 WHERE is_active = true AND is_primary = true
             `);
 
+            const { rows: dbRegistry } = await client.query(`
+                SELECT id, source_name, source_type, did_number_normalized, did_number_e164, did_label, call_flow_name, queue_name, carrier_id, carrier_name, organization_id, owner_type, cost_model, include_in_paid_media_cpa, include_in_agent_activity, include_in_close_rate 
+                FROM call_source_registry 
+                WHERE is_active = true
+            `);
+
             // 4. Reconstruct sessions and map to call facts
-            const sessions = this.reconstructSessions(legs, dbCarriers, dbInventory, dbUsers, dbAliases, dbMemberships);
+            const sessions = this.reconstructSessions(legs, dbCarriers, dbInventory, dbUsers, dbAliases, dbMemberships, dbRegistry);
 
             console.log(`Compiling ${sessions.length} call sessions...`);
-            for (const s of sessions) {
+            const sessionChunkSize = 1000;
+            for (let i = 0; i < sessions.length; i += sessionChunkSize) {
+                const chunk = sessions.slice(i, i + sessionChunkSize);
+                const values: any[] = [];
+                const placeholders: string[] = [];
+                chunk.forEach((s, idx) => {
+                    const offset = idx * 29;
+                    placeholders.push(`($${offset+1}, $${offset+2}, $${offset+3}, $${offset+4}, $${offset+5}, $${offset+6}, $${offset+7}, $${offset+8}, $${offset+9}, $${offset+10}, $${offset+11}, $${offset+12}, $${offset+13}, $${offset+14}, $${offset+15}, $${offset+16}, $${offset+17}, $${offset+18}, $${offset+19}, $${offset+20}, $${offset+21}, $${offset+22}, $${offset+23}, $${offset+24}, $${offset+25}, 60, $${offset+26}, $${offset+27}, $${offset+28}, $${offset+29})`);
+                    values.push(sourceSystem, batchId, s.session_key, s.call_date, s.call_start_time, s.call_end_time, s.caller_phone, s.did, s.did_label, s.carrier_id, s.carrier_name, s.anchor.name, s.anchor.name, s.agent_id, s.agent_name, s.agent_id ? 'DIRECT_NAME' : 'UNMATCHED', s.organization_id, s.manager_id, s.duration_seconds, s.answered, !s.answered, false, s.is_unique_caller, s.is_repeat_call, s.is_qualified_call, s.needs_review, s.confidence, s.call_source_registry_id, s.source_type);
+                });
                 await client.query(`
                     INSERT INTO call_facts (
                         source_system, import_batch_id, call_session_key, call_date,
@@ -454,14 +680,10 @@ export class DialerCallSessionReconstructionService {
                         did_label, carrier_id, carrier_name, queue_name, call_flow_name,
                         agent_id, agent_name_raw, agent_match_method, organization_id, manager_id,
                         duration_seconds, answered, missed, abandoned, is_unique_caller,
-                        is_repeat_call, is_qualified_call, qualification_threshold_seconds, needs_review, confidence
-                    ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, 60, $26, $27)
-                `, [
-                    sourceSystem, batchId, s.session_key, s.call_date, s.call_start_time, s.call_end_time, s.caller_phone, s.did,
-                    s.did_label, s.carrier_id, s.carrier_name, s.anchor.name, s.anchor.name,
-                    s.agent_id, s.agent_name, s.agent_id ? 'DIRECT_NAME' : 'UNMATCHED', s.organization_id, s.manager_id,
-                    s.duration_seconds, s.answered, !s.answered, false, s.is_unique_caller, s.is_repeat_call, s.is_qualified_call, s.needs_review, s.confidence
-                ]);
+                        is_repeat_call, is_qualified_call, qualification_threshold_seconds, needs_review, confidence,
+                        call_source_registry_id, source_type
+                    ) VALUES ${placeholders.join(', ')}
+                `, values);
             }
 
             // 5. Execute Proportional Spend Allocation
@@ -497,7 +719,7 @@ export class DialerCallSessionReconstructionService {
                 const dailySpend = spendRes.rows[0].spend;
                 if (dailySpend <= 0) continue;
 
-                // Count qualified unique call facts in this daily group
+                // Count qualified unique call facts in this daily group (filtered strictly to PAID_MEDIA_GOOGLE_ADS)
                 const qCallsRes = await client.query(`
                     SELECT id, agent_id, organization_id, paid_media_campaign_mapping_id
                     FROM (
@@ -507,6 +729,7 @@ export class DialerCallSessionReconstructionService {
                         FROM call_facts cf
                         WHERE cf.import_batch_id = $1 AND cf.carrier_id = $2 AND cf.call_date = $3
                           AND cf.is_qualified_call = true AND cf.needs_review = false
+                          AND cf.source_type = 'PAID_MEDIA_GOOGLE_ADS'
                     ) sub
                 `, [batchId, cId, sDate]);
 
@@ -516,19 +739,23 @@ export class DialerCallSessionReconstructionService {
                     const costPerCall = dailySpend / totalQualified;
                     console.log(`Allocating daily spend of $${dailySpend} for carrier ${cId} on ${sDate} across ${totalQualified} qualified calls (Cost/Call: $${costPerCall.toFixed(2)})`);
 
-                    for (const call of qCallsRes.rows) {
+                    const chunkValues: any[] = [];
+                    const chunkPlaceholders: string[] = [];
+                    qCallsRes.rows.forEach((call, idx) => {
                         const targetOrgId = call.organization_id || "11111111-1111-1111-1111-111111111111";
-
+                        const offset = idx * 7;
+                        chunkPlaceholders.push(`($${offset+1}, $${offset+2}, $${offset+3}, $${offset+4}, $${offset+5}, $${offset+6}, $${offset+7}, 'CALL_SHARE')`);
+                        chunkValues.push(call.id, sDate, cId, call.paid_media_campaign_mapping_id, call.agent_id, targetOrgId, costPerCall);
+                    });
+                    
+                    if (chunkValues.length > 0) {
                         await client.query(`
                             INSERT INTO call_spend_allocations (
                                 call_fact_id, spend_date, carrier_id,
                                 paid_media_campaign_mapping_id, agent_id,
                                 organization_id, allocated_spend, allocation_basis
-                            ) VALUES ($1, $2, $3, $4, $5, $6, $7, 'CALL_SHARE')
-                        `, [
-                            call.id, sDate, cId, call.paid_media_campaign_mapping_id,
-                            call.agent_id, targetOrgId, costPerCall
-                        ]);
+                            ) VALUES ${chunkPlaceholders.join(', ')}
+                        `, chunkValues);
                     }
                 } else {
                     // Safety guard: zero qualified calls, divide-by-zero protection!

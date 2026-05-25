@@ -8,6 +8,7 @@ import { emitSystemEvent } from './event.service';
 import { emitNotification } from './notification.service';
 import { sendOnboardingEmail } from './email.service';
 import { RecruitingGuard } from './rules.engine';
+import { applyDefaultManagerIfNeeded } from './default-manager-resolution.service';
 
 export async function ingestPublicApplication(dto: PublicRecruitingApplicationDTO) {
     const candidate = await insertCandidate(dto);
@@ -126,10 +127,23 @@ export async function convertCandidateToAgent(user: AppUser, id: string, dto: Co
         const newUserId = userRows[0].id;
         
         // Insert Organization Membership
-        await client.query(`
+        const { rows: memRows } = await client.query(`
             INSERT INTO organization_memberships (user_id, organization_id, membership_role, reports_to_user_id, is_primary)
             VALUES ($1, $2, $3, $4, true)
+            RETURNING id
         `, [newUserId, dto.organization_id, dto.membership_role, dto.reports_to_user_id || null]);
+
+        // Apply default manager (Admin/House) for Meta Coast internal agents with no explicit manager
+        await applyDefaultManagerIfNeeded(
+            client as any,
+            memRows[0].id,
+            newUserId,
+            dto.organization_id,
+            dto.membership_role,
+            dto.reports_to_user_id || null,
+            user.id,
+            'UI_ADMIN'
+        );
         
         await emitNotification({
             user_id: newUserId,

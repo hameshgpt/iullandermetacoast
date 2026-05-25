@@ -24,8 +24,23 @@ export async function GET(request: NextRequest) {
             dateClause = "AND call_date >= DATE_TRUNC('month', CURRENT_DATE)";
         }
 
+        // Pre-aggregate ISSUED applications by agent_id to avoid row inflation
+        // when joining to call_facts (which can have many rows per agent).
+        // Only ISSUED policies count toward CPA/deals/AP — CANCELLED are excluded.
+        const agentBookCTE = `
+            agent_book AS (
+                SELECT agent_id,
+                       COUNT(*)::int as deals,
+                       COALESCE(SUM(annual_premium), 0)::float as ap
+                FROM applications
+                WHERE status = 'ISSUED'
+                GROUP BY agent_id
+            )
+        `;
+
         // Global metrics rollup
         const summaryRes = await pool.query(`
+            WITH ${agentBookCTE}
             SELECT 
                 COALESCE(SUM(csa.allocated_spend), 0)::float as total_spend,
                 COUNT(cf.id)::int as total_calls,
@@ -34,12 +49,11 @@ export async function GET(request: NextRequest) {
                 COUNT(cf.id) FILTER (WHERE cf.answered = true)::int as answered_calls,
                 COUNT(cf.id) FILTER (WHERE cf.missed = true)::int as missed_calls,
                 COALESCE(AVG(cf.duration_seconds), 0)::float as avg_duration,
-                COUNT(DISTINCT a.id)::int as total_sold_deals,
-                COALESCE(SUM(a.annual_premium), 0)::float as total_written_premium
+                -- Deals/AP: sum the pre-aggregated agent_book for agents present in call_facts
+                (SELECT COUNT(*) FROM applications WHERE status = 'ISSUED' AND agent_id IN (SELECT DISTINCT agent_id FROM call_facts WHERE agent_id IS NOT NULL))::int as total_sold_deals,
+                (SELECT COALESCE(SUM(annual_premium), 0)::float FROM applications WHERE status = 'ISSUED' AND agent_id IN (SELECT DISTINCT agent_id FROM call_facts WHERE agent_id IS NOT NULL)) as total_written_premium
             FROM call_facts cf
             LEFT JOIN call_spend_allocations csa ON csa.call_fact_id = cf.id
-            LEFT JOIN leads l ON l.phone_normalized = cf.from_phone_normalized
-            LEFT JOIN applications a ON a.lead_source_id = l.id AND a.agent_id = cf.agent_id AND a.status IN ('SUBMITTED', 'APPROVED')
             WHERE 1=1 ${dateClause}
         `);
 
@@ -52,6 +66,7 @@ export async function GET(request: NextRequest) {
 
         if (groupBy === 'carrier') {
             const res = await pool.query(`
+                WITH ${agentBookCTE}
                 SELECT 
                     cf.carrier_id,
                     COALESCE(cf.carrier_name, 'Unmatched') as group_name,
@@ -59,12 +74,11 @@ export async function GET(request: NextRequest) {
                     COUNT(cf.id)::int as raw_calls,
                     COUNT(cf.id) FILTER (WHERE cf.is_unique_caller = true)::int as unique_calls,
                     COUNT(cf.id) FILTER (WHERE cf.is_qualified_call = true)::int as qualified_calls,
-                    COUNT(DISTINCT a.id)::int as deals,
-                    COALESCE(SUM(a.annual_premium), 0)::float as ap
+                    -- For carrier view, count ISSUED applications that share the same carrier_id
+                    (SELECT COUNT(*) FROM applications WHERE status = 'ISSUED' AND carrier_id = cf.carrier_id)::int as deals,
+                    (SELECT COALESCE(SUM(annual_premium), 0)::float FROM applications WHERE status = 'ISSUED' AND carrier_id = cf.carrier_id) as ap
                 FROM call_facts cf
                 LEFT JOIN call_spend_allocations csa ON csa.call_fact_id = cf.id
-                LEFT JOIN leads l ON l.phone_normalized = cf.from_phone_normalized
-                LEFT JOIN applications a ON a.lead_source_id = l.id AND a.agent_id = cf.agent_id AND a.status IN ('SUBMITTED', 'APPROVED')
                 WHERE 1=1 ${dateClause}
                 GROUP BY cf.carrier_id, cf.carrier_name
                 ORDER BY spend DESC
@@ -84,12 +98,10 @@ export async function GET(request: NextRequest) {
                     COALESCE(SUM(csa.allocated_spend), 0)::float as spend,
                     COUNT(cf.id)::int as raw_calls,
                     COUNT(cf.id) FILTER (WHERE cf.is_qualified_call = true)::int as qualified_calls,
-                    COUNT(DISTINCT a.id)::int as deals,
-                    COALESCE(SUM(a.annual_premium), 0)::float as ap
+                    0::int as deals,
+                    0::float as ap
                 FROM call_facts cf
                 LEFT JOIN call_spend_allocations csa ON csa.call_fact_id = cf.id
-                LEFT JOIN leads l ON l.phone_normalized = cf.from_phone_normalized
-                LEFT JOIN applications a ON a.lead_source_id = l.id AND a.agent_id = cf.agent_id AND a.status IN ('SUBMITTED', 'APPROVED')
                 WHERE 1=1 ${dateClause}
                 GROUP BY cf.to_did_normalized, cf.carrier_name, cf.did_label
                 ORDER BY spend DESC
@@ -101,19 +113,19 @@ export async function GET(request: NextRequest) {
             }));
         } else if (groupBy === 'agency') {
             const res = await pool.query(`
+                WITH ${agentBookCTE}
                 SELECT 
                     o.id as organization_id,
                     COALESCE(o.name, 'Meta Coast Financial (Direct)') as group_name,
                     COALESCE(SUM(csa.allocated_spend), 0)::float as spend,
                     COUNT(cf.id)::int as raw_calls,
                     COUNT(cf.id) FILTER (WHERE cf.is_qualified_call = true)::int as qualified_calls,
-                    COUNT(DISTINCT a.id)::int as deals,
-                    COALESCE(SUM(a.annual_premium), 0)::float as ap
+                    -- For agency view, sum agent_book for agents belonging to this org
+                    COALESCE((SELECT SUM(ab.deals) FROM agent_book ab JOIN organization_memberships om ON om.user_id = ab.agent_id AND om.organization_id = o.id AND om.is_active = true), 0)::int as deals,
+                    COALESCE((SELECT SUM(ab.ap) FROM agent_book ab JOIN organization_memberships om ON om.user_id = ab.agent_id AND om.organization_id = o.id AND om.is_active = true), 0)::float as ap
                 FROM call_facts cf
                 LEFT JOIN call_spend_allocations csa ON csa.call_fact_id = cf.id
                 LEFT JOIN organizations o ON o.id = cf.organization_id
-                LEFT JOIN leads l ON l.phone_normalized = cf.from_phone_normalized
-                LEFT JOIN applications a ON a.lead_source_id = l.id AND a.agent_id = cf.agent_id AND a.status IN ('SUBMITTED', 'APPROVED')
                 WHERE 1=1 ${dateClause}
                 GROUP BY o.id, o.name
                 ORDER BY spend DESC
@@ -124,8 +136,9 @@ export async function GET(request: NextRequest) {
                 close_rate: r.qualified_calls > 0 ? r.deals / r.qualified_calls : 0
             }));
         } else {
-            // Default to Agent view
+            // Default to Agent view — join pre-aggregated agent_book by agent_id
             const res = await pool.query(`
+                WITH ${agentBookCTE}
                 SELECT 
                     cf.agent_id,
                     COALESCE(u.first_name || ' ' || u.last_name, cf.agent_name_raw, 'Unattributed') as group_name,
@@ -136,15 +149,14 @@ export async function GET(request: NextRequest) {
                     COUNT(cf.id) FILTER (WHERE cf.answered = true)::int as answered_calls,
                     COUNT(cf.id) FILTER (WHERE cf.missed = true)::int as missed_calls,
                     COALESCE(AVG(cf.duration_seconds), 0)::float as avg_duration,
-                    COUNT(DISTINCT a.id)::int as deals,
-                    COALESCE(SUM(a.annual_premium), 0)::float as ap
+                    COALESCE(ab.deals, 0)::int as deals,
+                    COALESCE(ab.ap, 0)::float as ap
                 FROM call_facts cf
                 LEFT JOIN call_spend_allocations csa ON csa.call_fact_id = cf.id
                 LEFT JOIN users u ON u.id = cf.agent_id
-                LEFT JOIN leads l ON l.phone_normalized = cf.from_phone_normalized
-                LEFT JOIN applications a ON a.lead_source_id = l.id AND a.agent_id = cf.agent_id AND a.status IN ('SUBMITTED', 'APPROVED')
+                LEFT JOIN agent_book ab ON ab.agent_id = cf.agent_id
                 WHERE 1=1 ${dateClause}
-                GROUP BY cf.agent_id, u.first_name, u.last_name, cf.agent_name_raw
+                GROUP BY cf.agent_id, u.first_name, u.last_name, cf.agent_name_raw, ab.deals, ab.ap
                 ORDER BY spend DESC
             `);
             rows = res.rows.map(r => ({
