@@ -1,8 +1,10 @@
 if (process.env.NODE_ENV === "production" && process.env.CONFIRM_DANGEROUS_ACTION !== "true") { console.error("DANGEROUS ACTION ABORTED. Set CONFIRM_DANGEROUS_ACTION=true"); process.exit(1); }
 const { Pool } = require('pg');
 
+if (!process.env.DATABASE_URL) { console.error('DATABASE_URL env var required'); process.exit(1); }
+
 const pool = new Pool({
-    connectionString: 'postgresql://neondb_owner:REDACTED_NEON_TOKEN@REDACTED_NEON_POOLER_HOST/neondb?sslmode=require',
+    connectionString: process.env.DATABASE_URL,
     max: 10,
     idleTimeoutMillis: 30000,
 });

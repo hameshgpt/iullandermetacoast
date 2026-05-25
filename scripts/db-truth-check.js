@@ -1,10 +1,9 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
-const pool = new Pool(); // Picks up DATABASE_URL from .env automatically if ran via `npx env-cmd` or Node natively... Wait, dotenv needs to be loaded if using require.
+if (!process.env.DATABASE_URL) { console.error('DATABASE_URL env var required'); process.exit(1); }
 
-// Let's just hardcode the connectionString that was proven specifically earlier to be perfectly reliable to ensure we get a result.
-const directPool = new Pool({ connectionString: 'postgresql://neondb_owner:REDACTED_NEON_TOKEN@REDACTED_NEON_POOLER_HOST/neondb?sslmode=require' });
+const directPool = new Pool({ connectionString: process.env.DATABASE_URL });
 
 async function run() {
     try {

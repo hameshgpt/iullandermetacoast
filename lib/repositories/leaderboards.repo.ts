@@ -14,7 +14,7 @@ function buildDateClause(prefix: string, filters: LeaderboardQueryFilters): { cl
 // 1. Written Premium
 // Rule: Applications submitted during the window
 export async function fetchWrittenMetrics(client: PoolClient, filters: LeaderboardQueryFilters, scopedOrganizationId?: string): Promise<RawAgentMetricDto[]> {
-    const { clause, values } = buildDateClause('COALESCE(a.effective_date, a.created_at)', filters);
+    const { clause, values } = buildDateClause('a.created_at', filters);
     let orgFilter = '';
     if (scopedOrganizationId) {
         orgFilter = `AND a.organization_id = $${values.length + 1}`;
@@ -153,9 +153,9 @@ export interface LiveLeaderboardResponse {
 
 export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod, currentUserId: string, scopedOrganizationId?: string): Promise<LiveLeaderboardResponse> {
     let dateClause = '';
-    if (period === 'DAY') dateClause = "AND COALESCE(a.effective_date, a.created_at) >= current_date";
-    if (period === 'WEEK') dateClause = "AND COALESCE(a.effective_date, a.created_at) >= date_trunc('week', current_date)";
-    if (period === 'MONTH') dateClause = "AND COALESCE(a.effective_date, a.created_at) >= date_trunc('month', current_date)";
+    if (period === 'DAY') dateClause = "AND COALESCE(p.effective_date, a.created_at) >= current_date";
+    if (period === 'WEEK') dateClause = "AND COALESCE(p.effective_date, a.created_at) >= date_trunc('week', current_date)";
+    if (period === 'MONTH') dateClause = "AND COALESCE(p.effective_date, a.created_at) >= date_trunc('month', current_date)";
 
     let factsDateClause = '';
     if (period === 'DAY') factsDateClause = "AND attribution_date >= current_date";

@@ -3,12 +3,14 @@ const { Pool } = require('pg');
 const fs = require('fs');
 const path = require('path');
 
+if (!process.env.DATABASE_URL) { console.error('DATABASE_URL env var required'); process.exit(1); }
+
 const ARTIFACT_DIR = '/Users/alexsiegel/.gemini/antigravity/brain/f00caf02-fcc2-49e2-8c82-f432f7db6e89';
 const PROOF_DIR = path.join(ARTIFACT_DIR, 'proofs');
 if (!fs.existsSync(PROOF_DIR)) fs.mkdirSync(PROOF_DIR);
 
 const pool = new Pool({
-    connectionString: 'postgresql://neondb_owner:REDACTED_NEON_TOKEN@REDACTED_NEON_POOLER_HOST/neondb?sslmode=require',
+    connectionString: process.env.DATABASE_URL,
     max: 20,
     idleTimeoutMillis: 30000,
 });

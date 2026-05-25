@@ -1,9 +1,11 @@
 import { chromium } from 'playwright';
 import { Pool } from 'pg';
 
+if (!process.env.DATABASE_URL) { console.error('DATABASE_URL env var required'); process.exit(1); }
+
 const BASE_URL = 'http://localhost:3001';
 const DIR = './pdfupdatesroles/';
-const dbUrl = 'postgresql://neondb_owner:REDACTED_NEON_TOKEN@REDACTED_NEON_HOST/neondb?sslmode=require';
+const dbUrl = process.env.DATABASE_URL;
 const pool = new Pool({ connectionString: dbUrl });
 
 (async () => {

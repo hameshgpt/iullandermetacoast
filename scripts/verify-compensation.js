@@ -6,7 +6,9 @@
  */
 const { Pool } = require('pg');
 
-const DATABASE_URL = 'postgresql://neondb_owner:REDACTED_NEON_TOKEN@REDACTED_NEON_POOLER_HOST/neondb?sslmode=require';
+if (!process.env.DATABASE_URL) { console.error('DATABASE_URL env var required'); process.exit(1); }
+
+const DATABASE_URL = process.env.DATABASE_URL;
 const pool = new Pool({ connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } });
 
 const AGENT_COMMISSION_PERCENT = 35;

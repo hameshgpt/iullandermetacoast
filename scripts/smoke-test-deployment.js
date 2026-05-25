@@ -1,6 +1,8 @@
 const { Pool } = require('pg');
 
-const pool = new Pool({ connectionString: "postgresql://neondb_owner:REDACTED_NEON_TOKEN@REDACTED_NEON_POOLER_HOST/neondb?sslmode=require" });
+if (!process.env.DATABASE_URL) { console.error('DATABASE_URL env var required'); process.exit(1); }
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
 // Since we cannot run inside the NextJS middleware layer, we emulate the internal policies.service.ts call logic directly against the engine functions.
 // We'll require the engine locally exactly as policies.service.ts does.

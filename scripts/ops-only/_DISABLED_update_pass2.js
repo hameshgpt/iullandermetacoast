@@ -1,6 +1,9 @@
 const { Pool } = require('pg');
 const bcrypt = require('bcryptjs');
-const url = 'postgresql://neondb_owner:REDACTED_NEON_TOKEN@REDACTED_NEON_POOLER_HOST/neondb?sslmode=require';
+
+if (!process.env.DATABASE_URL) { console.error('DATABASE_URL env var required'); process.exit(1); }
+
+const url = process.env.DATABASE_URL;
 const pool = new Pool({ connectionString: url });
 async function updateAdmin() {
     console.log('Starting password update for admin@mcf.local');
