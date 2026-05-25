@@ -123,7 +123,7 @@ export async function POST(req: Request) {
                         matchType = 'ALIAS_MATCH';
                     } else if (rows.length > 1) {
                         // Multiple alias matches - ambiguous
-                        const uniqueUsers = [...new Map(rows.map(r => [r.id, r])).values()];
+                        const uniqueUsers = Array.from(new Map(rows.map((r: any) => [r.id, r])).values());
                         if (uniqueUsers.length === 1) {
                             matchedUser = uniqueUsers[0];
                             matchType = 'ALIAS_MATCH';

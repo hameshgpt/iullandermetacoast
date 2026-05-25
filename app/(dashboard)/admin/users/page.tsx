@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { EntityHeader } from '@/components/ui/entity-header';
-import { Plus, Search, Mail, Send, Copy, RotateCw, UserCheck, Shield, AlertTriangle, Check, X, ChevronDown, ExternalLink } from 'lucide-react';
+import { Plus, Search, Mail, Send, Copy, RotateCw, UserCheck, Shield, AlertTriangle, Check, X, ChevronDown, ExternalLink, Users } from 'lucide-react';
 
 type UserRow = {
     id: string;

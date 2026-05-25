@@ -12,8 +12,6 @@ export default function CallReportsPage() {
     const [loading, setLoading] = useState(false);
     const [batches, setBatches] = useState<any[]>([]);
     const [unmatchedFacts, setUnmatchedFacts] = useState<any[]>([]);
-    const [registry, setRegistry] = useState<any[]>([]);
-    const [activeTab, setActiveTab] = useState<string>('ingestion');
     
     // Alias creation form state
     const [users, setUsers] = useState<any[]>([]);
@@ -26,20 +24,7 @@ export default function CallReportsPage() {
         fetchBatches();
         fetchUnmatched();
         fetchUsers();
-        fetchRegistry();
     }, []);
-
-    const fetchRegistry = async () => {
-        try {
-            const res = await fetch('/api/admin/call-reports/registry');
-            const data = await res.json();
-            if (data.ok) {
-                setRegistry(data.data);
-            }
-        } catch (e) {
-            console.error('Error fetching registry:', e);
-        }
-    };
 
     const fetchBatches = async () => {
         try {
@@ -238,64 +223,11 @@ export default function CallReportsPage() {
         }
     };
 
-    const handleClassifySource = async (did: string, sourceType: string, flowName: string) => {
-        setLoading(true);
-        try {
-            const res = await fetch('/api/admin/call-reports/classify-source', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    did,
-                    source_type: sourceType,
-                    call_flow_name: flowName,
-                    queue_name: flowName
-                })
-            });
-            const data = await res.json();
-            if (data.ok) {
-                toast.success(`Successfully classified DID ${did} as ${sourceType}!`);
-                fetchRegistry();
-                if (file) {
-                    parseAndPreview(file);
-                }
-            } else {
-                toast.error(data.error || 'Classification failed.');
-            }
-        } catch (err: any) {
-            toast.error(err.message || 'Error classifying source.');
-        } finally {
-            setLoading(false);
-        }
-    };
-
     return (
         <div className="space-y-8 max-w-7xl mx-auto">
             <Toaster position="top-right" />
 
-            <div className="flex space-x-6 border-b border-slate-800 mb-6">
-                <button 
-                    onClick={() => setActiveTab('ingestion')} 
-                    className={`pb-3 px-1 border-b-2 font-semibold text-sm transition-colors ${activeTab === 'ingestion' ? 'border-brand-navy text-slate-100' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
-                >
-                    Dialer Ingestion
-                </button>
-                <button 
-                    onClick={() => setActiveTab('sold-list')} 
-                    className={`pb-3 px-1 border-b-2 font-semibold text-sm transition-colors ${activeTab === 'sold-list' ? 'border-brand-navy text-slate-100' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
-                >
-                    Sold List Preview
-                </button>
-                <button 
-                    onClick={() => setActiveTab('reconciliation')} 
-                    className={`pb-3 px-1 border-b-2 font-semibold text-sm transition-colors ${activeTab === 'reconciliation' ? 'border-brand-navy text-slate-100' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
-                >
-                    Reconciliation Dashboard
-                </button>
-            </div>
-
-            {activeTab === 'ingestion' && (
-<div className="space-y-8">
-<div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-8 opacity-5">
                     <Upload className="w-64 h-64 text-brand-navy" />
                 </div>
@@ -378,87 +310,24 @@ export default function CallReportsPage() {
                                 <p className="text-xl font-bold text-slate-200 mt-1">{previewData.raw_row_count}</p>
                             </div>
                             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
-                                <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Google Ads Sessions</p>
-                                <p className="text-xl font-bold text-slate-200 mt-1">{previewData.google_ads_sessions_count || 0}</p>
+                                <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Estimated Sessions</p>
+                                <p className="text-xl font-bold text-slate-200 mt-1">{previewData.estimated_sessions}</p>
                             </div>
                             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
-                                <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Internal / Non-Paid</p>
-                                <p className="text-xl font-bold text-indigo-400 mt-1">{previewData.internal_non_paid_sessions_count || 0}</p>
+                                <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Unique Callers</p>
+                                <p className="text-xl font-bold text-slate-200 mt-1">{previewData.unique_callers}</p>
                             </div>
                             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
-                                <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Unclassified / Review</p>
-                                <p className="text-xl font-bold text-amber-400 mt-1">{previewData.unclassified_review_sessions_count || 0}</p>
+                                <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Qualified Inbound</p>
+                                <p className="text-xl font-bold text-green-400 mt-1">{previewData.qualified_calls}</p>
                             </div>
                             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
-                                <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Eligible Agent CPA</p>
-                                <p className="text-xl font-bold text-emerald-400 mt-1">{previewData.eligible_for_agent_cpa_count || 0}</p>
+                                <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Review Required</p>
+                                <p className="text-xl font-bold text-amber-400 mt-1">
+                                    {previewData.unmatched_agents + previewData.unmatched_carriers}
+                                </p>
                             </div>
                         </div>
-
-                        {/* Unclassified Sources Review Queue */}
-                        {previewData.unclassified_sources_list && previewData.unclassified_sources_list.length > 0 && (
-                            <div className="border border-amber-800 rounded-xl overflow-hidden bg-amber-950/5">
-                                <div className="p-4 bg-amber-950/10 border-b border-amber-900/40 flex items-center justify-between">
-                                    <h4 className="text-sm font-semibold text-amber-300 flex items-center gap-1.5" id="source_review_queue">
-                                        <AlertTriangle className="w-4 h-4 text-amber-400" />
-                                        Unclassified Sources / Source Review Queue ({previewData.unclassified_sources_list.length})
-                                    </h4>
-                                    <span className="text-[10px] text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800 font-medium">ACTION REQUIRED PRIOR TO IMPORT</span>
-                                </div>
-                                <div className="overflow-x-auto">
-                                    <table className="w-full text-left border-collapse text-xs">
-                                        <thead>
-                                            <tr className="bg-amber-950/20 border-b border-amber-900/30 text-amber-400 font-semibold">
-                                                <th className="p-3">DID (Direct Inward Dial)</th>
-                                                <th className="p-3">Call Flow Name</th>
-                                                <th className="p-3">Queue Name</th>
-                                                <th className="p-3 text-center">Raw Calls</th>
-                                                <th className="p-3 text-center">Unique Callers</th>
-                                                <th className="p-3 text-center">Qualified</th>
-                                                <th className="p-3">Sample Callers</th>
-                                                <th className="p-3">Recommended Source</th>
-                                                <th className="p-3 text-right">Classify Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody className="divide-y divide-amber-950/20 text-slate-300">
-                                            {previewData.unclassified_sources_list.map((src: any, idx: number) => (
-                                                <tr key={idx} className="hover:bg-amber-950/10 transition-colors">
-                                                    <td className="p-3 font-mono font-semibold text-slate-200">{src.did}</td>
-                                                    <td className="p-3">{src.call_flow_name}</td>
-                                                    <td className="p-3 text-slate-400">{src.queue_name}</td>
-                                                    <td className="p-3 text-center font-semibold">{src.raw_call_count}</td>
-                                                    <td className="p-3 text-center">{src.unique_caller_count}</td>
-                                                    <td className="p-3 text-center text-emerald-400 font-semibold">{src.qualified_call_count}</td>
-                                                    <td className="p-3 font-mono text-slate-400">{src.sample_callers.join(', ')}</td>
-                                                    <td className="p-3">
-                                                        <span className={`px-2 py-0.5 rounded font-semibold text-[10px] ${src.recommended_source_type === 'INTERNAL_MCF' ? 'bg-indigo-950 text-indigo-400 border border-indigo-900/50' : 'bg-amber-950 text-amber-400 border border-amber-900/50'}`}>
-                                                            {src.recommended_source_type}
-                                                        </span>
-                                                    </td>
-                                                    <td className="p-3 text-right">
-                                                        <select
-                                                            onChange={(e) => handleClassifySource(src.did, e.target.value, src.call_flow_name)}
-                                                            className="bg-slate-950 border border-slate-800 hover:border-slate-700 text-slate-300 rounded p-1.5 focus:outline-none focus:border-brand-navy text-[11px]"
-                                                            defaultValue=""
-                                                        >
-                                                            <option value="" disabled>-- Select Classify --</option>
-                                                            <option value="PAID_MEDIA_GOOGLE_ADS">Google Ads Paid Media</option>
-                                                            <option value="INTERNAL_MCF">Internal MCF / Transfer</option>
-                                                            <option value="REFERRAL">Referral Network</option>
-                                                            <option value="ORGANIC">Organic Search</option>
-                                                            <option value="DIRECT_AGENT">Direct Agent Self-Lead</option>
-                                                            <option value="DOWNLINE_OWNED">Downline Agency Mapped</option>
-                                                            <option value="EXTERNAL_VENDOR">External Vendor Purchased</option>
-                                                            <option value="EXISTING_CLIENT_SERVICE">Existing Client Service</option>
-                                                        </select>
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        )}
 
                         {/* Reconstruction Preview Table */}
                         <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/20">
@@ -683,120 +552,6 @@ export default function CallReportsPage() {
                     )}
                 </div>
             </div>
-
-            {/* Call Source Registry List */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl" id="call_source_registry_section">
-                <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2 border-b border-slate-800 pb-3">
-                    <ShieldAlert className="w-5 h-5 text-indigo-400" />
-                    Call Source Registry Inventory ({registry.length})
-                </h3>
-                <p className="text-slate-400 text-xs mt-1.5">
-                    This registry acts as the source-attribution ledger of our system. It maps individual DIDs and inbound lines to specific acquisition channels, cost models, and owners, deciding which call sessions participate in Google Ads proportionally mapped spend.
-                </p>
-                
-                <div className="mt-4 overflow-hidden border border-slate-800 rounded-xl bg-slate-950/20 max-h-[420px] overflow-y-auto">
-                    {registry.length === 0 ? (
-                        <div className="p-8 text-center text-slate-500 text-sm">
-                            No registered call sources found. Seed sources or classify uploaded DIDs to populate this database.
-                        </div>
-                    ) : (
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left border-collapse text-xs">
-                                <thead>
-                                    <tr className="bg-slate-950/60 border-b border-slate-800 text-slate-400 sticky top-0">
-                                        <th className="p-4">DID Source / Line Label</th>
-                                        <th className="p-4">DID Number</th>
-                                        <th className="p-4">Source Type</th>
-                                        <th className="p-4">Carrier Mapped</th>
-                                        <th className="p-4">Owner Type</th>
-                                        <th className="p-4">Cost Model</th>
-                                        <th className="p-4 text-center">Paid CPA Allocation</th>
-                                        <th className="p-4 text-center">Workload Activity</th>
-                                        <th className="p-4">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y divide-slate-800 text-slate-300">
-                                    {registry.map((src: any) => (
-                                        <tr key={src.id} className="hover:bg-slate-900/40">
-                                            <td className="p-4">
-                                                <div className="font-semibold text-slate-200">{src.source_name}</div>
-                                                <div className="text-[10px] text-slate-500 mt-0.5">{src.did_label || 'No label'}</div>
-                                            </td>
-                                            <td className="p-4 font-mono font-medium text-indigo-300">{src.did_number_e164 || src.did_number_normalized}</td>
-                                            <td className="p-4">
-                                                <span className={`px-2 py-0.5 rounded font-semibold text-[10px] ${
-                                                    src.source_type === 'PAID_MEDIA_GOOGLE_ADS' ? 'bg-green-950 text-green-400 border border-green-900/50' : 
-                                                    src.source_type === 'INTERNAL_MCF' ? 'bg-indigo-950 text-indigo-400 border border-indigo-900/50' : 
-                                                    'bg-slate-800 text-slate-400 border border-slate-700'
-                                                }`}>
-                                                    {src.source_type}
-                                                </span>
-                                            </td>
-                                            <td className="p-4 font-medium text-slate-300">{src.carrier_name || 'N/A'}</td>
-                                            <td className="p-4 font-medium text-slate-400">{src.owner_type}</td>
-                                            <td className="p-4 font-mono text-[10px]">{src.cost_model}</td>
-                                            <td className="p-4 text-center">
-                                                <span className={`px-2.5 py-0.5 rounded-full font-semibold text-[10px] ${src.include_in_paid_media_cpa ? 'bg-green-950 text-green-400 border border-green-800' : 'bg-red-950 text-red-400 border border-red-800'}`}>
-                                                    {src.include_in_paid_media_cpa ? 'Yes' : 'No'}
-                                                </span>
-                                            </td>
-                                            <td className="p-4 text-center">
-                                                <span className={`px-2.5 py-0.5 rounded-full font-semibold text-[10px] ${src.include_in_agent_activity ? 'bg-green-950 text-green-400 border border-green-800' : 'bg-slate-800 text-slate-400 border border-slate-700'}`}>
-                                                    {src.include_in_agent_activity ? 'Yes' : 'No'}
-                                                </span>
-                                            </td>
-                                            <td className="p-4">
-                                                <span className={`px-2.5 py-0.5 rounded font-semibold text-[10px] ${src.is_active ? 'bg-emerald-950 text-emerald-400' : 'bg-slate-800 text-slate-500'}`}>
-                                                    {src.is_active ? 'ACTIVE' : 'INACTIVE'}
-                                                </span>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    )}
-                </div>
-            </div>
-</div>
-</div>
-)}
-
-            {activeTab === 'sold-list' && (
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
-                    <div className="max-w-2xl">
-                        <h2 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-                            <Upload className="w-5 h-5 text-brand-navy" />
-                            Sold List Import & Preview
-                        </h2>
-                        <p className="text-slate-400 mt-2 text-sm">
-                            Upload your latest Google Forms or CRM sold list CSV. The system will preview how these policies map to reconstructed call sessions, active agents, and paid media campaigns before committing any CPA calculations.
-                        </p>
-                    </div>
-                    
-                    <div className="mt-8 p-12 border-2 border-dashed border-slate-800 rounded-xl bg-slate-950/40 text-center">
-                        <p className="text-slate-400 font-medium">Sold List UI stubbed for future implementation.</p>
-                    </div>
-                </div>
-            )}
-
-            {activeTab === 'reconciliation' && (
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
-                    <div className="max-w-2xl">
-                        <h2 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-                            <CheckCircle2 className="w-5 h-5 text-brand-navy" />
-                            Reconciliation Dashboard
-                        </h2>
-                        <p className="text-slate-400 mt-2 text-sm">
-                            Preview the final match between Google Ads spend, reconstructed dialer sessions, and sold policy AP. This dashboard shows the proposed 'If Committed' metrics for Agent CPA, Carrier CPA, and Close Rates.
-                        </p>
-                    </div>
-                    
-                    <div className="mt-8 p-12 border-2 border-dashed border-slate-800 rounded-xl bg-slate-950/40 text-center">
-                        <p className="text-slate-400 font-medium">Reconciliation UI stubbed for future implementation.</p>
-                    </div>
-                </div>
-            )}
         </div>
     );
 }

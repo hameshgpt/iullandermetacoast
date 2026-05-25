@@ -152,8 +152,8 @@ export default function BulkAgentOnboardingPage() {
 
     function copyLink(idx: number, url: string) {
         navigator.clipboard.writeText(url);
-        setCopiedLinks(prev => new Set([...prev, idx]));
-        setTimeout(() => setCopiedLinks(prev => { const n = new Set(prev); n.delete(idx); return n; }), 3000);
+        setCopiedLinks(prev => { const s = new Set(Array.from(prev)); s.add(idx); return s; });
+        setTimeout(() => setCopiedLinks(prev => { const n = new Set(Array.from(prev)); n.delete(idx); return n; }), 3000);
     }
 
     function getActionBadge(action: string) {
