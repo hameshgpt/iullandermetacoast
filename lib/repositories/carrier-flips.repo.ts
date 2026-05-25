@@ -166,7 +166,7 @@ export async function getCarrierFlipAnalytics(filters: CarrierFlipFilters): Prom
             JOIN clients c ON a.client_id = c.id
             LEFT JOIN carriers pc ON a.previous_carrier_id = pc.id
             LEFT JOIN carriers c_app ON c_app.id = a.carrier_id
-            WHERE 1=1
+            WHERE a.status = 'ISSUED'
               ${dateClause}
               ${prevCarrierClause}
               ${agentClause}

@@ -212,7 +212,7 @@ export async function fetchInterceptReport(
             LEFT JOIN leads l_direct ON l_direct.id = a.lead_source_id
             -- Indirect lead via client.source_lead_id (fallback for older records)
             LEFT JOIN leads l_indirect ON l_indirect.id = c.source_lead_id
-            WHERE 1=1
+            WHERE a.status = 'ISSUED'
               ${dateClause}
               ${campaignClause}
               ${carrierClause}
