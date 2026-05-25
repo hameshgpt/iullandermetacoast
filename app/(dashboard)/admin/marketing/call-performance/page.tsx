@@ -116,7 +116,7 @@ export default function CallPerformancePage() {
                         <div className="absolute top-0 right-0 p-4 opacity-5 text-slate-400">
                             <Target className="w-16 h-16" />
                         </div>
-                        <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Blended CPA</p>
+                        <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">CPA (Paid-Call Attribution)</p>
                         <p className="text-2xl font-bold text-slate-100 mt-2">${summary.blended_cpa?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                         <span className="text-[10px] text-slate-500 mt-1 block">Spend / Attribution Deals</span>
                     </div>
@@ -160,7 +160,7 @@ export default function CallPerformancePage() {
                                     <th className="p-4 text-right">Qualified Calls</th>
                                     <th className="p-4 text-right">Deals Closed</th>
                                     <th className="p-4 text-right">Written Premium</th>
-                                    <th className="p-4 text-right">Blended CPA</th>
+                                    <th className="p-4 text-right">CPA (Paid-Call Attribution)</th>
                                     <th className="p-4 text-right">Close Rate</th>
                                 </tr>
                             </thead>

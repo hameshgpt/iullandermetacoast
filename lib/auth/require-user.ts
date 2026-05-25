@@ -6,7 +6,11 @@ import { pool } from '@/lib/db/pool';
 export async function requireUser(): Promise<AppUser> {
     const payload = await getSessionCookie();
     if (process.env.TEST_MOCK_USER && !payload?.sub) {
-        return JSON.parse(process.env.TEST_MOCK_USER);
+        if (process.env.NODE_ENV === 'production') {
+            console.error('[SECURITY] TEST_MOCK_USER is set in production — ignoring. This is a critical misconfiguration.');
+        } else {
+            return JSON.parse(process.env.TEST_MOCK_USER);
+        }
     }
     
     if (!payload?.sub) {

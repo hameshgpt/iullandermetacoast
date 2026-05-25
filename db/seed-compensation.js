@@ -6,8 +6,8 @@
  */
 const { Pool } = require('pg');
 
-const DATABASE_URL = 'postgresql://neondb_owner:REDACTED_NEON_TOKEN@REDACTED_NEON_POOLER_HOST/neondb?sslmode=require';
-const pool = new Pool({ connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } });
+if (!process.env.DATABASE_URL) { console.error('DATABASE_URL not set'); process.exit(1); }
+const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
 
 // ═══════════════════════════════════════════════════════
 // CARRIER DEFINITIONS

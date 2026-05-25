@@ -7,6 +7,10 @@
         {
             "path": "/api/cron/snapshots",
             "schedule": "30 8 * * *"
+        },
+        {
+            "path": "/api/admin/jobs/run-pending",
+            "schedule": "*/5 * * * *"
         }
     ]
 }

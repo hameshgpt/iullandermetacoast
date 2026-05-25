@@ -239,6 +239,9 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
     const values: any[] = [];
     let idx = 1;
 
+    // Exclude test/stub data from production views
+    queryClause += `AND p.policy_number NOT LIKE 'TEST-%' AND COALESCE(c.first_name, '') != 'Test' `;
+
     if (filters.status) { queryClause += `AND pc.commission_status = $${idx++} `; values.push(filters.status); }
     if (filters.compStatus) { queryClause += `AND pc.comp_status = $${idx++} `; values.push(filters.compStatus); }
     if (filters.agentId) { queryClause += `AND pc.agent_id = $${idx++} `; values.push(filters.agentId); }

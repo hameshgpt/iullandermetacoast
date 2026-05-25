@@ -14,7 +14,7 @@ function buildDateClause(prefix: string, filters: LeaderboardQueryFilters): { cl
 // 1. Written Premium
 // Rule: Applications submitted during the window
 export async function fetchWrittenMetrics(client: PoolClient, filters: LeaderboardQueryFilters, scopedOrganizationId?: string): Promise<RawAgentMetricDto[]> {
-    const { clause, values } = buildDateClause('a.submission_date', filters);
+    const { clause, values } = buildDateClause('COALESCE(a.effective_date, a.created_at)', filters);
     let orgFilter = '';
     if (scopedOrganizationId) {
         orgFilter = `AND a.organization_id = $${values.length + 1}`;
@@ -70,7 +70,7 @@ export async function fetchPaidMetrics(client: PoolClient, filters: LeaderboardQ
 // 4. Financial Analytics (Phase 3 Engine)
 // Rule: Calculated margins based strictly on the business date cascade hierarchy
 export async function fetchFinancialLeaderboardMetrics(client: PoolClient, filters: LeaderboardQueryFilters, metricType: 'commission' | 'override', scopedOrganizationId?: string): Promise<RawAgentMetricDto[]> {
-    const businessDateColumn = `COALESCE(p.effective_date, a.submission_date, pc.created_at)`;
+    const businessDateColumn = `COALESCE(p.effective_date, a.created_at)`;
     const { clause, values } = buildDateClause(businessDateColumn, filters);
     
     const metricColumn = metricType === 'commission' ? 'pc.agent_commission_amount' : 'pc.agency_net_override_spread';
@@ -153,9 +153,9 @@ export interface LiveLeaderboardResponse {
 
 export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod, currentUserId: string, scopedOrganizationId?: string): Promise<LiveLeaderboardResponse> {
     let dateClause = '';
-    if (period === 'DAY') dateClause = "AND a.submission_date >= current_date";
-    if (period === 'WEEK') dateClause = "AND a.submission_date >= date_trunc('week', current_date)";
-    if (period === 'MONTH') dateClause = "AND a.submission_date >= date_trunc('month', current_date)";
+    if (period === 'DAY') dateClause = "AND COALESCE(a.effective_date, a.created_at) >= current_date";
+    if (period === 'WEEK') dateClause = "AND COALESCE(a.effective_date, a.created_at) >= date_trunc('week', current_date)";
+    if (period === 'MONTH') dateClause = "AND COALESCE(a.effective_date, a.created_at) >= date_trunc('month', current_date)";
 
     let factsDateClause = '';
     if (period === 'DAY') factsDateClause = "AND attribution_date >= current_date";

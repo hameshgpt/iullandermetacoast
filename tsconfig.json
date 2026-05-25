@@ -36,6 +36,7 @@
     "exclude": [
         "node_modules",
         "scripts",
+        "scratch",
         "run_financial_sweep.ts",
         "test_contracts.ts",
         "db_check.ts"
