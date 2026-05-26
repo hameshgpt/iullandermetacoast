@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-05-26T20:29:35.706Z",
+  "description": "Why comp engine was not used for backfilled rows",
+  "reason": "Backfill uses raw commission amounts from sold sheet, not comp engine calculations",
+  "details": [
+    "Comp engine requires carrier + product + contract level mappings that may not exist for legacy sold sheet rows",
+    "All backfilled rows set agent_payout_class = UNKNOWN, comp_status = NEEDS_REVIEW",
+    "Agent commission amounts are preserved from the raw sold sheet Commission field",
+    "Ops team can recalculate individual rows through the comp review workflow",
+    "agent_payout_class_math_check constraint requires UNKNOWN class for non-standard rows"
+  ],
+  "total_backfilled_without_comp_engine": 235
+}

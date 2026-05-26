@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-05-26T20:29:35.490Z",
+  "description": "Idempotency proof: running backfill again creates zero new rows",
+  "first_pass_created": 235,
+  "second_pass_skipped": 235,
+  "second_pass_created": 0,
+  "total_commission_rows_after": 235,
+  "conclusion": "Backfill is idempotent — second run skipped all rows"
+}

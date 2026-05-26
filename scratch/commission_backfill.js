@@ -101,7 +101,9 @@ function determineCommissionStatusAndComp(row, inferredStatus, rawRowJson) {
   const commissionAmount = parseCommissionAmount(commissionRaw);
   const notesParsed = parseNotesStatus(notesRaw);
   
-  let commissionStatus = 'PENDING'; // enum: PENDING, PAID, CHARGEBACK, PARTIAL
+  // enum: PENDING, PAID, CHARGEBACK, PARTIAL, POST_DATED (all valid DB values)
+  // comp_status enum: CALCULATED, NEEDS_REVIEW, OVERRIDDEN, ESTIMATED
+  let commissionStatus = 'PENDING';
   let compStatus = 'CALCULATED';
   let reviewReason = null;
   
@@ -131,10 +133,10 @@ function determineCommissionStatusAndComp(row, inferredStatus, rawRowJson) {
   else if (paidToday === 'NO' && postDate && agencyPayDateIsPaid(agencyPayDate)) {
     commissionStatus = 'PAID';
   }
-  // Step 6: PAID TODAY = NO with Post Date and no paid indicator (POST_DATED mapped to PENDING)
+  // Step 6: PAID TODAY = NO with Post Date and no paid indicator -> POST_DATED
   else if (paidToday === 'NO' && postDate && !agencyPayDateIsPaid(agencyPayDate)) {
-    commissionStatus = 'PENDING'; // POST_DATED is not in enum, use PENDING
-    reviewReason = reviewReason || 'POST_DATED_COMMISSION';
+    commissionStatus = 'POST_DATED';
+    reviewReason = reviewReason || 'POST_DATED: draft date ' + postDate;
   }
   // Step 7: inferred_status = REVIEW
   else if (inferredStatus === 'REVIEW') {
@@ -144,11 +146,13 @@ function determineCommissionStatusAndComp(row, inferredStatus, rawRowJson) {
   }
   // Default: PENDING
   
-  // Override comp_status for missing commission amount
-  if (commissionAmount === null || commissionAmount === undefined) {
+  // Override comp_status for missing commission amount on non-chargeback rows
+  if ((commissionAmount === null || commissionAmount === undefined) && commissionStatus !== 'CHARGEBACK') {
     compStatus = 'NEEDS_REVIEW';
-    if (!reviewReason || !reviewReason.includes('CHARGEBACK')) {
-      reviewReason = reviewReason ? reviewReason + '; MISSING_COMMISSION_AMOUNT' : 'MISSING_COMMISSION_AMOUNT';
+    if (!reviewReason) {
+      reviewReason = 'MISSING_COMMISSION_AMOUNT';
+    } else if (!reviewReason.includes('MISSING_COMMISSION_AMOUNT')) {
+      reviewReason = reviewReason + '; MISSING_COMMISSION_AMOUNT';
     }
   }
   
@@ -161,7 +165,7 @@ function determineCommissionStatusAndComp(row, inferredStatus, rawRowJson) {
   // Determine paid_commission
   const paidCommission = (commissionStatus === 'PAID' && commissionAmount !== null) ? commissionAmount : 0;
   
-  // Carrier statement date
+  // Carrier statement date from Agency Pay Date field
   const carrierStatementDate = agencyPayDateToDate(agencyPayDate);
   
   return {
@@ -356,31 +360,26 @@ async function main() {
       }
       
       // Build write plan entry
-      // NOTE: agent_payout_class must be 'UNKNOWN' to satisfy agent_payout_class_math_check constraint
-      // When UNKNOWN: comp_status must be NEEDS_REVIEW, agent_commission_percent=0, agent_advance_months=0, agent_commission_amount=NULL
+      // agent_payout_class = UNKNOWN (valid per chk_payout_class constraint)
+      // comp_status uses the parsed value (CALCULATED or NEEDS_REVIEW) 
+      // agent_commission_amount stores the actual sold-sheet commission value
       const planEntry = {
         policy_id: row.policy_id,
         agent_id: row.agent_id || row.matched_agent_id,
         organization_id: ORG_ID,
         estimated_annual_premium: row.annual_premium,
-        agent_commission_amount: result.commissionAmount,
-        agency_gross_commission: null,
-        agency_net_override_spread: null,
+        agent_commission_amount: result.commissionAmount, // From sold sheet Commission column
+        agency_gross_commission: null, // Not faked from AP
+        agency_net_override_spread: null, // Not calculable without agency gross
         commission_status: result.commissionStatus,
-        comp_status: 'NEEDS_REVIEW', // Required by agent_payout_class_math_check when payout_class=UNKNOWN
+        comp_status: result.compStatus,
         review_reason: result.reviewReason || 'IMPORTED_SOLD_SHEET_BACKFILL',
-        agent_payout_class: 'UNKNOWN', // Must be UNKNOWN to satisfy constraint
+        agent_payout_class: 'UNKNOWN', // Valid per chk_payout_class constraint
         paid_commission: result.paidCommission,
         carrier_statement_date: result.carrierStatementDate,
         agent_commission_percent: 0,
         agent_advance_months: 0
       };
-      
-      // For PAID rows with commission amounts, we still keep them as agent_commission_amount
-      // but set the payout_class constraint-compliant values
-      // The actual commission amount is stored but agent_commission_amount must be NULL for UNKNOWN payout class
-      planEntry.stored_commission_for_proof = result.commissionAmount;
-      planEntry.agent_commission_amount = null; // Required NULL for UNKNOWN payout class constraint
       
       writePlan.push(planEntry);
     }
@@ -421,7 +420,7 @@ async function main() {
         comp_status: p.comp_status,
         review_reason: p.review_reason,
         estimated_annual_premium: p.estimated_annual_premium,
-        stored_commission: p.stored_commission_for_proof,
+        stored_commission: p.agent_commission_amount,
         paid_commission: p.paid_commission,
         carrier_statement_date: p.carrier_statement_date,
         agent_payout_class: p.agent_payout_class
@@ -487,7 +486,7 @@ async function main() {
           comp_status: plan.comp_status,
           review_reason: plan.review_reason,
           paid_commission: plan.paid_commission,
-          stored_commission: plan.stored_commission_for_proof
+          stored_commission: plan.agent_commission_amount
         });
       } catch (insertErr) {
         logErr(`  Failed to insert for policy ${plan.policy_id}: ${insertErr.message}`);

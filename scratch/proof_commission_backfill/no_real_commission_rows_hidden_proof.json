@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-05-26T20:29:35.933Z",
+  "description": "Verification: no real commission data was hidden by test flagging",
+  "hidden_real_rows": 0,
+  "rows": [],
+  "passed": true,
+  "logic": "A commission row flagged as test but belonging to a non-test policy AND non-test user would be incorrect"
+}

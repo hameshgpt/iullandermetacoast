@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-05-26T20:29:35.890Z",
+  "description": "Verification: no duplicate commission rows (same policy_id + agent_id)",
+  "duplicate_count": 0,
+  "duplicates": [],
+  "passed": true
+}

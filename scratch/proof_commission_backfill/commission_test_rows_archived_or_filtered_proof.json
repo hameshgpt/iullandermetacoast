@@ -1,0 +1,235 @@
+{
+  "timestamp": "2026-05-26T20:29:01.954Z",
+  "description": "Confirmation that test commission rows are now is_test_data=true",
+  "flagged_by_policy": 25,
+  "flagged_by_agent": 11,
+  "total_flagged": 25,
+  "cleanup_batch_id": "commission_cleanup_v1",
+  "rows": [
+    {
+      "id": "7faec06d-1cc3-4dde-a868-a265c998f942",
+      "policy_id": "d1644fd5-68c9-4541-8a59-3078671ab034",
+      "agent_id": "deae7656-a39c-40da-971a-9fa3a679369e",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "POL123"
+    },
+    {
+      "id": "f8eed06e-6217-4e8a-b3c1-a768bb47748b",
+      "policy_id": "05a99ad3-492a-46b0-9c10-6d2923373140",
+      "agent_id": "0bf8a310-55d1-4f43-9e18-816ab0415c94",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "POL123"
+    },
+    {
+      "id": "74b314a2-6cda-4787-a192-0f2f800526d4",
+      "policy_id": "da4cf5f9-ea81-4e81-ac03-785857daa658",
+      "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.905Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021165420-505"
+    },
+    {
+      "id": "db35484c-0f0f-4f74-8b9d-4fcb06fad75d",
+      "policy_id": "8be88411-3301-4550-8385-8ba5a26d2d84",
+      "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021165546-756"
+    },
+    {
+      "id": "26ce1e08-6d98-4d76-9970-ce8432a310f8",
+      "policy_id": "d19f5727-e3c1-4073-a6c1-0e1c183fa777",
+      "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.905Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021203245-685"
+    },
+    {
+      "id": "d35ba8eb-b3f1-4b1f-a986-8437a7057b85",
+      "policy_id": "0b20d5e0-1361-4f76-9da9-eb70263feb4b",
+      "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021203376-560"
+    },
+    {
+      "id": "897d68c1-947c-4fc8-b58a-038cb5eb8f58",
+      "policy_id": "57786416-a1a5-4d9c-b448-cd1d8a0e6ec2",
+      "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.905Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021242264-434"
+    },
+    {
+      "id": "39fda035-eb7e-4657-b023-ee0d5de77fa2",
+      "policy_id": "ecd2e482-a0d6-4eb8-b63d-adc606e8d47a",
+      "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021242395-968"
+    },
+    {
+      "id": "70781645-9758-4c4e-80e8-7783ca9cee2a",
+      "policy_id": "4c34dfcd-1d1b-44fe-8db0-e833648eb81c",
+      "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.905Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021264345-557"
+    },
+    {
+      "id": "a282a22b-ec23-40b5-80b4-4d6defb081c2",
+      "policy_id": "9ec3c3d8-99b2-467f-904f-2e7e444a9805",
+      "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021264473-543"
+    },
+    {
+      "id": "b717cc60-afb2-4aa9-86d8-c85d2e9c96f8",
+      "policy_id": "426d5392-a597-464d-9db0-e85055f9a51a",
+      "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.905Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021333778-447"
+    },
+    {
+      "id": "db322407-87fd-48fb-811e-d4e71c101159",
+      "policy_id": "93443a49-16ac-4fd5-896e-42f99b5b7a2e",
+      "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021333899-739"
+    },
+    {
+      "id": "00434e5f-0886-4de3-9aee-da388236189d",
+      "policy_id": "9ed35448-2bfb-4573-b3f2-0888bd9181f6",
+      "agent_id": "66b7cd6f-34e9-4723-b474-ee64224b2e00",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "POL123"
+    },
+    {
+      "id": "a559c210-5ab7-43ae-818d-4126eb1b0040",
+      "policy_id": "9b4925fc-324e-461c-aafd-88db39c53af2",
+      "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.905Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021479925-865"
+    },
+    {
+      "id": "2f83eacc-9454-43d2-a642-9ab131c58ffd",
+      "policy_id": "04c0601b-29af-460c-8764-ae783dfd3308",
+      "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779021480046-279"
+    },
+    {
+      "id": "35d0306d-1e8b-4dc5-bd4e-b28875e217a4",
+      "policy_id": "2eafbccf-9ee9-4524-ab1e-94556ea81b94",
+      "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.905Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779022704267-42"
+    },
+    {
+      "id": "c9832f4f-c8ff-4262-8e98-538c25342e93",
+      "policy_id": "812f613e-a5de-4c81-96a1-b4fb7e78d922",
+      "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779022704395-276"
+    },
+    {
+      "id": "9353e0f0-cc6c-47b4-b7c4-69ddfa470e2e",
+      "policy_id": "a4e826dc-8ec1-47ff-9494-be679dbe1408",
+      "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.905Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779022721806-638"
+    },
+    {
+      "id": "beafa42d-2945-4194-977d-e4aa4c9dc087",
+      "policy_id": "64ae6fc0-996a-4ea4-abb5-60b86cef376c",
+      "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779022721942-556"
+    },
+    {
+      "id": "f63c2fa7-5131-44dc-9105-37e60b350e4c",
+      "policy_id": "86e7351d-cd20-46ec-9dfa-68fe08a1ea00",
+      "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.905Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779025132995-147"
+    },
+    {
+      "id": "04315fb7-67e1-4e32-a210-91e8dd64bcfd",
+      "policy_id": "aaa5673f-97ca-4002-a5da-62ee8aeb59ca",
+      "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779025133121-986"
+    },
+    {
+      "id": "23e37c8a-b753-4b3c-bccd-664ee86e228a",
+      "policy_id": "66d884d0-c9ab-4338-86cb-28a99620516c",
+      "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.905Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779025222277-175"
+    },
+    {
+      "id": "ac4cbf4e-ff51-4275-8931-2049cc93d8b2",
+      "policy_id": "451f97d6-0e9a-4164-a27a-304941f01ea5",
+      "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779025222408-747"
+    },
+    {
+      "id": "6e1cd028-307b-4770-a873-0bf120b9178c",
+      "policy_id": "928daea0-9c24-4d75-bd0b-05252b072548",
+      "agent_id": "2f1c4b1e-81ac-4e5d-a3a5-1b255e1843a0",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.905Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779025290076-129"
+    },
+    {
+      "id": "93ca1e40-eb07-4858-a779-5d798e24f8d0",
+      "policy_id": "36c36c76-7b77-4b6a-909d-2dbd462dbd5f",
+      "agent_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "is_test_data": true,
+      "test_archived_at": "2026-05-26T20:29:01.852Z",
+      "test_cleanup_batch_id": "commission_cleanup_v1",
+      "policy_number": "TEST-1779025290205-589"
+    }
+  ]
+}

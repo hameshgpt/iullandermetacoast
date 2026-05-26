@@ -1,0 +1,2124 @@
+{
+  "timestamp": "2026-05-26T20:29:24.389Z",
+  "description": "Commission rows actually created during backfill",
+  "total_created": 235,
+  "total_skipped": 0,
+  "created_rows": [
+    {
+      "policy_id": "97092f2c-910a-4a87-9b90-d239125df9b2",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 623,
+      "stored_commission": 623
+    },
+    {
+      "policy_id": "0b5c05d3-3ad3-49a3-9a8e-0c086589a9dc",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 313,
+      "stored_commission": 313
+    },
+    {
+      "policy_id": "1af33ee5-73a5-4953-9df6-8209dbcc040f",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: funds were returned",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "5cd82a03-678e-4cbd-bca5-f5996472e19a",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 304,
+      "stored_commission": 304
+    },
+    {
+      "policy_id": "9bb8dce1-0229-4451-a91e-392810498be0",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 145,
+      "stored_commission": 145
+    },
+    {
+      "policy_id": "fe9c62ed-575e-45cf-b42d-4c536e9ca713",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: Cancelled because shes scared",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "fc12dc3c-c22a-44c4-b5e6-215b4ed293c4",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 460,
+      "stored_commission": 460
+    },
+    {
+      "policy_id": "5faac119-8884-4ad2-8381-c97bbd87ec35",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 200.65,
+      "stored_commission": 200.65
+    },
+    {
+      "policy_id": "235bb645-4ac4-427f-8c2b-f0f95c08256b",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 64.5,
+      "stored_commission": 64.5
+    },
+    {
+      "policy_id": "27cc89d5-a5b0-4af9-bc54-a490f4925bde",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 30,
+      "stored_commission": 30
+    },
+    {
+      "policy_id": "d7712652-18bb-47ad-99ef-5592b9a629a7",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 327.9,
+      "stored_commission": 327.9
+    },
+    {
+      "policy_id": "a14f4a2d-debf-4204-b918-bf05c47a8f40",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: CHARGBACK",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "7babc4f7-681c-4c9d-ade7-8888b7654604",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 185.27,
+      "stored_commission": 185.27
+    },
+    {
+      "policy_id": "957ed803-ed1f-48cc-8a4b-a2bd87a3651d",
+      "agent_id": "b6dd27b5-1859-494c-961f-c933ef87d09c",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "NOTES_REVIEW: Outstanding requirements; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "22757575-81d5-4542-aa72-7ba3fa74de60",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: Cancelled because hes scared",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "690456a1-a3ef-44e1-bc6f-abd19cc8a7a6",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 73,
+      "stored_commission": 73
+    },
+    {
+      "policy_id": "abc9f718-2d73-414f-9d61-382b97a0f3eb",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "CALCULATED",
+      "review_reason": "POST_DATED: draft date 4/1/2026",
+      "paid_commission": 0,
+      "stored_commission": 129.99
+    },
+    {
+      "policy_id": "0426fdca-c577-42e2-a509-ffff9f7bd2a1",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 268,
+      "stored_commission": 268
+    },
+    {
+      "policy_id": "b2d2a614-a834-4b5c-bde0-a09b72e131aa",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "CALCULATED",
+      "review_reason": "POST_DATED: draft date 3/26/2026",
+      "paid_commission": 0,
+      "stored_commission": 472
+    },
+    {
+      "policy_id": "3665dd6e-85ad-4647-809d-fee09397e6b4",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 192,
+      "stored_commission": 192
+    },
+    {
+      "policy_id": "eaf14f61-d845-49e7-96c9-c4a802adfa0f",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 557.89,
+      "stored_commission": 557.89
+    },
+    {
+      "policy_id": "6f777b89-6b67-487b-ab50-225a1c3ac333",
+      "agent_id": "b6dd27b5-1859-494c-961f-c933ef87d09c",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "NOTES_REVIEW: Rewrite; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "7b505360-50e9-4fc5-908a-16679f388d71",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 302.77,
+      "stored_commission": 302.77
+    },
+    {
+      "policy_id": "fd3c651a-ad15-422e-a739-45ea5e52d247",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 108,
+      "stored_commission": 108
+    },
+    {
+      "policy_id": "8b053a8e-3569-45fd-b988-cadd1c908126",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 120,
+      "stored_commission": 120
+    },
+    {
+      "policy_id": "7661ee25-ab8d-4396-9c29-44595bcbbc32",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: Declined for coverage and kept original policy",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "2eb22e69-0280-4e29-b639-59f2f437bb80",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 4/8/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "e9a9f2dd-40cf-426b-be35-37fce3c284b2",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 26.6,
+      "stored_commission": 26.6
+    },
+    {
+      "policy_id": "e86eda3a-000a-402c-8359-96333c913119",
+      "agent_id": "28480834-a797-4d13-b282-d7def0716d42",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: Charged back",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "160ec54a-2308-4f88-941d-58198ca946d5",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "9e1b625b-0761-4fd1-8cd3-e44f293dfee1",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 144.74,
+      "stored_commission": 144.74
+    },
+    {
+      "policy_id": "190d1cec-2118-42e7-bba0-dee8bd8915e6",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: Declined for coverage and kept original policy",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "0894b8c7-97b4-4632-a4cf-2437d420ad86",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 157.5,
+      "stored_commission": 157.5
+    },
+    {
+      "policy_id": "15d13fd4-47a7-4751-a777-2c59aac2ee90",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: chargedback 5/1",
+      "paid_commission": 0,
+      "stored_commission": 235.96
+    },
+    {
+      "policy_id": "21874246-e2dd-4156-9a20-1fbb0a3b9bcf",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "11208430-648e-4201-9a1f-65dce578a05b",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "4732b3ff-7b58-42d8-bd6b-ba7bedc474bc",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 2/19/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "53c3848c-467a-4dd2-8868-4d3484329c60",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "c36b1605-aa38-4c1b-b56b-a1fcf2e5ed73",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: Ins funds",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "1b073f59-53d1-42c8-97ae-ac6cb04b4722",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "ee5f3ee7-f033-4412-b292-53fd62d2cdd2",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "79588ebf-501c-49b4-b7f4-d619eb3049a9",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "c5504485-3ab1-4e5d-947a-c99c7d80bd04",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "2ddf0a1a-d7f5-4fff-992a-d08cddc74a0d",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "fcfe4b92-579a-4402-b24b-2f48ad0c0de0",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: chargedback ",
+      "paid_commission": 0,
+      "stored_commission": 646.32
+    },
+    {
+      "policy_id": "bbd12238-7c66-44fd-8b28-0a8216437cd3",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: stated they were cancelling",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "4c6a5b46-101f-40eb-8d78-d6dd5dc976af",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: stated they were cancelling",
+      "paid_commission": 0,
+      "stored_commission": 68.13
+    },
+    {
+      "policy_id": "b60f8faa-ff28-4955-b7c6-c99b7b83d5e8",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "78a1b0d0-ddbd-4efb-b738-c52e355d2976",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 764.94,
+      "stored_commission": 764.94
+    },
+    {
+      "policy_id": "43cf5376-3f91-4697-9ac7-72f53586f870",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 634.37,
+      "stored_commission": 634.37
+    },
+    {
+      "policy_id": "fd49056a-7f71-44e4-9635-331beb4cc446",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 631.26,
+      "stored_commission": 631.26
+    },
+    {
+      "policy_id": "81a201ec-096c-459e-9e60-a26be3af40e2",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 4/8/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "8fc3e950-2b75-4abb-879c-510d5fccf49d",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 55.75,
+      "stored_commission": 55.75
+    },
+    {
+      "policy_id": "3021f3f3-3ad0-48dd-9c8a-45134330fc7b",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 188.14,
+      "stored_commission": 188.14
+    },
+    {
+      "policy_id": "06de57ce-aa2a-4a87-b800-8db3bb23493e",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 81.52,
+      "stored_commission": 81.52
+    },
+    {
+      "policy_id": "3b473208-5c77-469c-8c0f-890b1d62b72e",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/3/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "b612a3f2-c7ab-4c94-a4fc-57188f60f747",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "paid_commission": 0,
+      "stored_commission": 215.27
+    },
+    {
+      "policy_id": "35d7cd3a-960b-49b6-8947-d2c3a9a04004",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "f6b00564-b838-4606-bb57-06169610a03c",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 43.7,
+      "stored_commission": 43.7
+    },
+    {
+      "policy_id": "58972fdc-b902-468a-8e5e-b9032433151d",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "ea6301bf-9305-4056-bcd9-07471d1c8ae9",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 754.67,
+      "stored_commission": 754.67
+    },
+    {
+      "policy_id": "77f50190-750f-4697-a59f-932c8bab61c8",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: chargeback 5/14",
+      "paid_commission": 0,
+      "stored_commission": 90.87
+    },
+    {
+      "policy_id": "21212845-fe85-43bc-bb80-0ae2917da7fa",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 191.45,
+      "stored_commission": 191.45
+    },
+    {
+      "policy_id": "b61bc925-d6d4-49d4-a893-9268cc1f65a6",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "a83e002d-4721-453f-a55d-a4b593d9c69f",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 4/20/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "f2443802-68dc-4632-91e9-738d86b88bff",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "NOTES_REVIEW: outstanding req; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "027fcd84-0d1f-4070-9c99-eda39dda9afe",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/22/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "15715c92-6e69-4882-be3c-0c83b03867f3",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 271.15,
+      "stored_commission": 271.15
+    },
+    {
+      "policy_id": "075db5f9-8d9e-434d-99fb-dc271b2ca370",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 336.13,
+      "stored_commission": 336.13
+    },
+    {
+      "policy_id": "413decca-3e5a-40ed-bbea-6d61ec7dcf74",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "a3c5ca45-06a4-4e48-8d64-de45dd9ff32d",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 182.92,
+      "stored_commission": 182.92
+    },
+    {
+      "policy_id": "5a898beb-a576-48c9-8f0e-91d3b155c253",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "30318315-6a7e-4cbf-a2d2-dd520046d1c2",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "e296f719-4c1c-45ea-9e67-8abbf9366fda",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "CALCULATED",
+      "review_reason": "POST_DATED: draft date 4/16/2026",
+      "paid_commission": 0,
+      "stored_commission": 129.71
+    },
+    {
+      "policy_id": "8aac6860-7f0c-4ae0-8e60-209be98e65c3",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 140.64,
+      "stored_commission": 140.64
+    },
+    {
+      "policy_id": "22e913a3-f4e6-4efc-a292-d301c144893a",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 72.98,
+      "stored_commission": 72.98
+    },
+    {
+      "policy_id": "d1b798c5-b695-4947-bc7e-9c9413c4ec4c",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 106.85,
+      "stored_commission": 106.85
+    },
+    {
+      "policy_id": "82f2da32-cd10-44f1-a5e2-9e58622cf5c5",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 260.19,
+      "stored_commission": 260.19
+    },
+    {
+      "policy_id": "3dedb3c8-93c3-47dc-8eab-ffd9c49fb1fd",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 385.27,
+      "stored_commission": 385.27
+    },
+    {
+      "policy_id": "f7967877-5c2b-402e-9c62-d20d8f89f8ee",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 134.41,
+      "stored_commission": 134.41
+    },
+    {
+      "policy_id": "ef05d50b-94ca-451c-9bf1-48ec62a25fde",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "paid_commission": 0,
+      "stored_commission": 327.75
+    },
+    {
+      "policy_id": "d0597d5d-a2a6-49de-9dcc-462738a77670",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 68.41,
+      "stored_commission": 68.41
+    },
+    {
+      "policy_id": "833ac8ca-5682-4c4c-a25e-60355e11e0eb",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 164.08,
+      "stored_commission": 164.08
+    },
+    {
+      "policy_id": "0b1a6f1f-abbe-41c4-aacf-21e7f9f83091",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 671.86,
+      "stored_commission": 671.86
+    },
+    {
+      "policy_id": "4274a8f6-544b-4916-9056-2b73843460b5",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/2/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "82a9c2b8-df5f-4bbc-b345-2e84875b5a4a",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 185.85,
+      "stored_commission": 185.85
+    },
+    {
+      "policy_id": "eb49aea6-38cb-4b46-ab53-bcc81a8a1294",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 105.99,
+      "stored_commission": 105.99
+    },
+    {
+      "policy_id": "1ecf03e6-ec50-423e-89ba-eaabd8843f1e",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 173.75,
+      "stored_commission": 173.75
+    },
+    {
+      "policy_id": "aa8ee20e-03af-4bfb-92c0-ca03e6b8a027",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "df4bfda6-74a8-4c44-9d06-59edc764b275",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PAID",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "f291c9eb-0630-468c-8548-0f36ad393849",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 269.23,
+      "stored_commission": 269.23
+    },
+    {
+      "policy_id": "10db98d6-706c-4b2c-bf60-d63e67a477d7",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 70,
+      "stored_commission": 70
+    },
+    {
+      "policy_id": "916385e1-55e8-4472-b4b3-1665174b40ca",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: CHARGEDBACK 5/7",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "f85740b2-e8b1-44d7-8cce-703bd59de94b",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "74c5f3d7-28b8-4862-b4a1-1553ad7e83f3",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "4aca097c-f466-4d84-8e29-842fe4030433",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "f7386956-075e-4397-b07d-aec6e45030c8",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 888.3,
+      "stored_commission": 888.3
+    },
+    {
+      "policy_id": "1fccba2a-eaaa-40a4-a1a4-c36a1efd5398",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 129.18,
+      "stored_commission": 129.18
+    },
+    {
+      "policy_id": "0f5a33c6-eefe-4571-af2d-86a4a4a7a8e1",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 102.85,
+      "stored_commission": 102.85
+    },
+    {
+      "policy_id": "53baeeb6-95e8-4b16-a36c-e2a31fd85663",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 93.88,
+      "stored_commission": 93.88
+    },
+    {
+      "policy_id": "995341a8-08e0-47a0-b4ef-9c5c55e11d3a",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 532.07,
+      "stored_commission": 532.07
+    },
+    {
+      "policy_id": "5e0380cd-568d-423b-bc3e-f9e18e32f171",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 184.11,
+      "stored_commission": 184.11
+    },
+    {
+      "policy_id": "171231a2-6028-4f00-b4e7-6acaed981adb",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 245.07,
+      "stored_commission": 245.07
+    },
+    {
+      "policy_id": "71d28535-51f7-48f4-8df8-56d8b7d776f4",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "paid_commission": 0,
+      "stored_commission": 134.83
+    },
+    {
+      "policy_id": "90ae3ceb-0c6c-4211-8a5f-32c53fa9a36f",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: charged back 5/12 insufficent funds",
+      "paid_commission": 0,
+      "stored_commission": 0
+    },
+    {
+      "policy_id": "f9c813df-6c41-4352-aa2b-b3c40117f342",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 145.37,
+      "stored_commission": 145.37
+    },
+    {
+      "policy_id": "6301d5dd-4f7c-4c2a-9893-64ed5bef25ec",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "e2b6585b-04bd-4f4e-bed6-dc3f6b9aea7d",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "dd2df53a-cc68-4a7c-9c68-34206ddd0727",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/15/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "4b1850b7-4d72-4c13-8776-28a00002f905",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/6/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "e08090dd-7088-49df-89d6-e91ca326a291",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 206.67,
+      "stored_commission": 206.67
+    },
+    {
+      "policy_id": "c24be4de-799d-478c-bc5b-624ba9ec7a5e",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 175.06,
+      "stored_commission": 175.06
+    },
+    {
+      "policy_id": "980a5b58-99db-4647-a833-943fe2af0d63",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "8b858927-0408-4c11-b460-43deaf19fdb7",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "9131a2fd-a62a-4dce-a1da-7b444dae9b0c",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 138.5,
+      "stored_commission": 138.5
+    },
+    {
+      "policy_id": "ce641b76-249a-45a0-bab5-689ffbc37c07",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "6541a22d-a803-4cca-8d70-0707d4d6deeb",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 630,
+      "stored_commission": 630
+    },
+    {
+      "policy_id": "c70240ce-fc1d-493f-a666-30bd7acb5118",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "128f6d75-d44b-4605-a3b8-23228bc195ba",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/31/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "a002b751-a558-4403-a796-205d01602777",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/31/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "3a080d36-e3bc-4abd-9a64-730b1079458c",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 324.45,
+      "stored_commission": 324.45
+    },
+    {
+      "policy_id": "691980d5-7648-4cea-8e86-eeef788d3d2b",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: chargeback 5/8",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "22c78ec9-8b79-4976-a31a-e884d6ac10c3",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 329.89,
+      "stored_commission": 329.89
+    },
+    {
+      "policy_id": "c675dd5d-7eb8-4e09-984c-d8e768adf99c",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 203.99,
+      "stored_commission": 203.99
+    },
+    {
+      "policy_id": "4ee093dc-688b-41e5-bebb-150cd58102af",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 211.93,
+      "stored_commission": 211.93
+    },
+    {
+      "policy_id": "ff1fbdc2-8e9e-451c-97cc-f0608986f337",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 82.62,
+      "stored_commission": 82.62
+    },
+    {
+      "policy_id": "a9e6f1cf-c281-4e69-9597-ce3efa38afcb",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 346.5,
+      "stored_commission": 346.5
+    },
+    {
+      "policy_id": "c357c611-0f24-4a85-b12d-1a03261b2529",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/4/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "9aadd34b-a4c3-4280-acc5-91006fef4643",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 295.21,
+      "stored_commission": 295.21
+    },
+    {
+      "policy_id": "4fea600a-7400-4890-9466-11d5fa20c9dd",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/14/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "740be578-8c08-4d82-bc8b-0be36f65b679",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "ea3c2cd1-eb6e-45ee-8d9c-af19a102bac0",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 656.25,
+      "stored_commission": 656.25
+    },
+    {
+      "policy_id": "8f6ebfcf-7aa3-4aac-8c7c-b5713897a48e",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 167.7,
+      "stored_commission": 167.7
+    },
+    {
+      "policy_id": "5ffa0664-6dbe-4f8b-bf8a-3403a4f64e43",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "4c3ff4aa-663f-4ff7-aac9-5dbf3b307e26",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "daed01bb-99de-4258-b944-ba8f66a68048",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "c2dab874-d480-44fa-89dd-a723daab3db3",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "57a88bda-6c10-4592-b268-54a8bd0cd030",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 109.27,
+      "stored_commission": 109.27
+    },
+    {
+      "policy_id": "8d72e7f4-6b1d-4eb8-9b7a-e86e8aa90aff",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/3/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "c217062d-aa41-4fc0-a9ef-b3ee0622f0af",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 656.25,
+      "stored_commission": 656.25
+    },
+    {
+      "policy_id": "d6a7837b-439e-4e67-bfeb-a7531f9f3788",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/28/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "1a4b94d9-10d2-4012-a327-2f78a04056a3",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 404.11,
+      "stored_commission": 404.11
+    },
+    {
+      "policy_id": "d58b66a4-45fe-4433-8aa2-c993e8d983a7",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "e5f06f28-4ae4-49e0-b348-daa4bddec3fa",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/22/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "66ba5be5-ab55-4a68-95f2-d2b4b76fe4b2",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 264.56,
+      "stored_commission": 264.56
+    },
+    {
+      "policy_id": "9d1a791d-6213-459c-8c6e-1d22ef653fb3",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/22/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "80d0f8d7-867f-405f-b044-6f9c17e88e86",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/1/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "a6e9931c-0751-485c-bf33-c7d70403d055",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "92f8e57e-ec61-4af8-afb0-f7f2317f7234",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "8f6bb63a-8d4b-4303-b6ef-3417e63b658f",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/14/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "b0ced18a-f27e-4379-a665-c95cfc6b65c4",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/26/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "102c2815-63e4-4f8e-afce-1494c42ab95a",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "cc1de758-71dd-4100-8921-4b9597bd0ee4",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 160.2,
+      "stored_commission": 160.2
+    },
+    {
+      "policy_id": "1248c426-d9bc-4b80-9134-add01cbbd709",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/10/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "91886002-02fc-47bf-9cea-793ebeadc0af",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/25/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "399508cb-5044-44e2-84df-bbe3be01e910",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/15/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "1ea1fbaa-dc5c-457b-b54a-102dc1049e01",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/28/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "73497ec5-f442-4d3c-8bf7-81dd0ddcafb8",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/28/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "54d4c446-2c68-4809-8126-9cbf8f6ab0f4",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 179.55,
+      "stored_commission": 179.55
+    },
+    {
+      "policy_id": "35a0ea5f-904f-4f98-802d-f3553c6df192",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 242.55,
+      "stored_commission": 242.55
+    },
+    {
+      "policy_id": "4cf1e76b-6fae-426b-8f1d-7ab39da4aad5",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "5b268f85-18d0-4dfd-a76c-9eb3d4dce62f",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/3/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "83a715f9-7066-4df8-a334-063fe82c5a43",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "72ee1c6a-ac98-4c93-9512-252cf7a09b1f",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "2680b6d6-1242-4cdb-96f7-36cd2173d3df",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 143.64,
+      "stored_commission": 143.64
+    },
+    {
+      "policy_id": "13e025bc-bf20-456e-b8a2-d75f96036fbb",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/1/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "ddfc0cda-021f-4feb-ad86-5c08b4d066b1",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "7900f865-b2d7-4a02-ac58-38bc012ecf56",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "9d075eae-eb09-468d-ad72-8a3663458277",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/10/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "4388b460-e520-40d2-ae18-005d2c3a2e42",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 115.05,
+      "stored_commission": 115.05
+    },
+    {
+      "policy_id": "f7590b61-8ff2-4316-940b-928075738cda",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 274.01,
+      "stored_commission": 274.01
+    },
+    {
+      "policy_id": "b959feed-8e08-45f2-9fd2-675975ae6dfe",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "d0e08d08-dfd4-4018-9860-04065f2d3565",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "fef16fbf-1fc7-4535-bd5c-229413865bea",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 495.86,
+      "stored_commission": 495.86
+    },
+    {
+      "policy_id": "93f6bc3e-17d2-4909-a276-6742dd173a88",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PAID",
+      "comp_status": "CALCULATED",
+      "review_reason": "IMPORTED_SOLD_SHEET_BACKFILL",
+      "paid_commission": 387.45,
+      "stored_commission": 387.45
+    },
+    {
+      "policy_id": "35ccf73f-7b0c-4f0e-88c5-50376fa2f22e",
+      "agent_id": "85d0a153-f054-40cd-8f4f-d4a0709e8276",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "5b9b72ed-aa96-48da-adbc-c3bfde472fc5",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "9ebaefc6-37a3-465b-b0a2-6816b6169808",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/1/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "40bac58b-8f2c-417b-833b-218db70231e3",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PAID",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "ce1a43e9-2fc4-40f6-a63b-6ee4eebdf0c5",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "168c79cf-b37d-460d-bd31-d4b551c7c86f",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/6/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "0a17f727-6e8b-4e85-919a-9cd9bb03a49c",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "20f3c09e-9988-4624-8e14-c2ef086501f0",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "fae5080f-2f6b-49fd-a52d-c3a8fc22b18b",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "43ab0876-6cb2-4eb8-a06b-3b0449be36a8",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "220b6e2e-c385-4478-8617-f9575728afcf",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "88d4eda0-d9c0-4187-b8e6-e69ac5e8fb0c",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "d27093ce-8973-4651-b2d2-7efe05224808",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "657eb896-b17d-4091-bb93-22eb85ebe422",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/4/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "8b2d087d-503c-4434-977b-80269a8fd293",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/3/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "3281f430-9ac0-462f-a37d-4862bc14205f",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "6af41bcb-ee7c-44a0-87b9-632e12924b65",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "9bd28a9e-0ffb-4c18-ba85-0c92f2d99565",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/3/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "dfa69040-72ae-41f2-8bce-6f30fe5c2121",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "890f024f-bb42-4768-bbb3-2f186b5bbd78",
+      "agent_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "f6c4090d-de4c-4ddb-b797-754260ab4333",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "e68842e7-e126-4d61-a8d9-af2464b28115",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "235d064a-1d1c-4544-a30c-f8b1bfb23dc1",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "21be146a-e902-4312-91c8-4cd079a3dfdc",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "997b56c3-c1da-4230-bb18-783bb5fbb34b",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "701e8981-4f36-4909-91f4-2e05bf3d80e1",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "041ce134-ec49-47f7-9a49-530fd11ccd54",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "4ad9fc39-c5c6-448a-a1ea-a2b407b1e48c",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "c0276d24-4916-49bb-9323-b6dd6c27e1c8",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "2dd4a80e-9fc8-4be6-95f4-3d74f30ff76f",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "d17356fb-281d-410c-87b6-dbfa05cc5f92",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/4/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "5fb1bed3-609d-45c6-9201-fb69286ca5cf",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "621c8f73-f0ba-4de2-aa68-2a818dbea397",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "f18c86b5-9fb1-41da-9e0a-33e00b8b0fe8",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/5/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "a23dbfe0-1ed3-4e91-945f-60df49ebe6e7",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/1/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "2feac72b-9317-4302-9229-fc4ec4b5857e",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "6acdf846-724f-4016-9e26-4947eaf3ec21",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "56bcb5c3-07b0-4cdf-8525-d1758e6dcc75",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "0d39e101-13ec-46a5-92bc-2e2f1007e520",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "129d51b0-c4ff-422d-9695-fdc05dee56a3",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "cf8b7632-9eb9-45ed-8088-692617e79195",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "0d54b197-1723-4092-baa9-aab1002c2abe",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/1/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "367338aa-93e4-4834-b9d0-6c1bc9fb6f92",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "134ba60c-910d-433c-ba83-ced3791aa910",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "a3c3b6f1-04d4-47a0-ae6b-12279db06b00",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/4/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "cf11c91e-9aa6-4727-bd93-a35e8155eb89",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "0eeb5503-c8e0-495c-a1bd-bf8ca1606deb",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "6bed811f-0fb3-4c13-b0d2-22a183375385",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "ced4a565-1922-4db9-be83-3a1c88773176",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 6/3/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "7a55a7ea-2ab3-41ae-bed2-c74665b6aeb6",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "59df603c-8b36-48a6-82cd-201ae9a25c36",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "f4de0641-100e-4d8e-a595-ff64de457b3b",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "1b6b9ff9-fff4-4c59-b267-baf32d3bcdf9",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/28/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "bcef632c-62d7-4bb3-91b7-6f0c19e86ffb",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/28/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "45a87953-8f6d-4551-aba4-b01c0187560a",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "568e657f-c42d-40dd-ad22-5a0a4075bf21",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "commission_status": "POST_DATED",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "POST_DATED: draft date 5/25/2026; MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "463af0ac-915d-457f-9de0-713bda1c4e65",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "8577438c-6e67-4ef8-bcb1-adce50658c3b",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "64872942-3101-4c02-8260-36466860add3",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    },
+    {
+      "policy_id": "55985cd8-fee2-4289-856b-061526eac004",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "commission_status": "PENDING",
+      "comp_status": "NEEDS_REVIEW",
+      "review_reason": "MISSING_COMMISSION_AMOUNT",
+      "paid_commission": 0,
+      "stored_commission": null
+    }
+  ],
+  "skipped_rows": []
+}

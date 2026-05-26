@@ -1,0 +1,55 @@
+✅ Connected to database
+
+══════════════════════════════════════
+PHASE 1: FLAG TEST COMMISSION ROWS
+══════════════════════════════════════
+  Found 25 test commission rows to flag
+  ✅ Wrote remaining_commission_test_rows_inventory_proof.json
+  Flagged 25 commission rows by test policy
+  Flagged 11 commission rows by test agent
+  Verified 25 commission rows now flagged as test data
+  ✅ Wrote commission_test_rows_archived_or_filtered_proof.json
+
+══════════════════════════════════════
+PHASE 2: BACKFILL COMMISSION ROWS FROM SOLD IMPORT
+══════════════════════════════════════
+  Found 235 policies needing commission backfill
+  ✅ Wrote sold_import_rows_commission_source_proof.json
+  ✅ Wrote sold_notes_status_parser_proof.json
+  ✅ Wrote paid_postdated_chargeback_note_detection_proof.json
+  ✅ Wrote commission_backfill_write_plan_proof.json
+
+  Executing 235 commission row inserts...
+  ✅ Created 235 commission rows
+  ⚠️  Skipped 0 rows
+  ✅ Wrote commission_rows_created_or_updated_proof.json
+
+  Running idempotency verification (second pass)...
+  Idempotency: 235 rows skipped on second pass (all already exist)
+  Commission count after backfill: 235
+  ✅ Wrote commission_backfill_idempotency_proof.json
+
+══════════════════════════════════════
+PHASE 3: GENERATING PROOF FILES
+══════════════════════════════════════
+  ✅ Wrote active_policy_commission_rows_proof.json
+  ✅ Wrote cancelled_chargeback_commission_exclusion_proof.json
+  ✅ Wrote review_rows_not_payable_commission_proof.json
+  ✅ Wrote missing_comp_schedule_review_proof.json
+  ✅ Wrote commission_dashboard_summary_after_backfill_proof.json
+  ✅ Wrote no_duplicate_commission_rows_proof.json
+  ✅ Wrote no_real_commission_rows_hidden_proof.json
+  ✅ Wrote commission_amount_source_from_sold_sheet_proof.json
+  ✅ Wrote agency_gross_not_faked_from_ap_proof.json
+
+══════════════════════════════════════
+BACKFILL COMPLETE - SUMMARY
+══════════════════════════════════════
+  Phase 1: Flagged 25 test commission rows
+  Phase 2: Created 235 new commission rows
+  Phase 2: Skipped 0 rows
+  Phase 3: Generated all proof files
+  Total non-test commission rows: 235
+  Duplicates found: 0
+  Real data hidden: 0
+  Idempotency verified: YES

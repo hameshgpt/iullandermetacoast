@@ -1,0 +1,293 @@
+{
+  "timestamp": "2026-05-26T20:29:35.643Z",
+  "description": "Chargeback and cancelled commission rows excluded from payable",
+  "total": 26,
+  "rows": [
+    {
+      "id": "ffb091a6-b2e8-4c37-bf11-4c2140836cfc",
+      "policy_id": "77f50190-750f-4697-a59f-932c8bab61c8",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: chargeback 5/14",
+      "policy_number": "7211200B",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "682b67d0-de4f-4cff-8e9d-146db22ec19f",
+      "policy_id": "413decca-3e5a-40ed-bbea-6d61ec7dcf74",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "policy_number": "252F1D9D",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "3425e4c5-3cb0-489a-b0f3-f1f6ea583a79",
+      "policy_id": "ef05d50b-94ca-451c-9bf1-48ec62a25fde",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "policy_number": "DB1CB8B9",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "e2a30dcf-5e2a-4659-b9cc-def7e692c5a4",
+      "policy_id": "1af33ee5-73a5-4953-9df6-8209dbcc040f",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: funds were returned",
+      "policy_number": "514BDD52",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "62d84cac-1692-45a7-ab77-96dbbd4da777",
+      "policy_id": "fe9c62ed-575e-45cf-b42d-4c536e9ca713",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: Cancelled because shes scared",
+      "policy_number": "3D360698",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "14a70668-c603-4507-ad6b-95eac95166e4",
+      "policy_id": "a14f4a2d-debf-4204-b918-bf05c47a8f40",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: CHARGBACK",
+      "policy_number": "49F9A85B",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "350a0485-4a9f-4db6-87e6-823401794a7c",
+      "policy_id": "22757575-81d5-4542-aa72-7ba3fa74de60",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: Cancelled because hes scared",
+      "policy_number": "98EE22F5",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "c324c9a6-f9c0-4572-9a4c-7b4a980eb98f",
+      "policy_id": "7661ee25-ab8d-4396-9c29-44595bcbbc32",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: Declined for coverage and kept original policy",
+      "policy_number": "450F9503",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "1b0529ec-1de8-44e0-8997-78ab48b5b034",
+      "policy_id": "e86eda3a-000a-402c-8359-96333c913119",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: Charged back",
+      "policy_number": "0D20390B",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "923c230b-f49f-430f-838b-53769e71065c",
+      "policy_id": "190d1cec-2118-42e7-bba0-dee8bd8915e6",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: Declined for coverage and kept original policy",
+      "policy_number": "C79885F1",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "6207acc7-7599-42a0-83fe-eb06c5ea57fe",
+      "policy_id": "15d13fd4-47a7-4751-a777-2c59aac2ee90",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: chargedback 5/1",
+      "policy_number": "2E26D451",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "870b6907-ce4d-461b-8d4e-fe42a39ede88",
+      "policy_id": "c36b1605-aa38-4c1b-b56b-a1fcf2e5ed73",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: Ins funds",
+      "policy_number": "EA5D58D2",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "0c937be7-6193-4fc4-83cf-2253ae3f9e3e",
+      "policy_id": "fcfe4b92-579a-4402-b24b-2f48ad0c0de0",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: chargedback ",
+      "policy_number": "56D83C9B",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "03425475-b6b9-4480-8ae1-c36a2ef13cdb",
+      "policy_id": "bbd12238-7c66-44fd-8b28-0a8216437cd3",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: stated they were cancelling",
+      "policy_number": "B1E59FBD",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "35ddc0d3-74af-43b5-871d-8f4c66c1ac2d",
+      "policy_id": "4c6a5b46-101f-40eb-8d78-d6dd5dc976af",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: stated they were cancelling",
+      "policy_number": "58D9109D",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "0fbd75d6-3253-463e-8e91-cb7bb7a7fe2d",
+      "policy_id": "b612a3f2-c7ab-4c94-a4fc-57188f60f747",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "policy_number": "E6AA65E4",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "558d509b-67b0-4d89-94ab-77240f964a24",
+      "policy_id": "916385e1-55e8-4472-b4b3-1665174b40ca",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: CHARGEDBACK 5/7",
+      "policy_number": "0444D3C1",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "b7dc87c4-c0a7-4526-b021-1e820e3f5526",
+      "policy_id": "4aca097c-f466-4d84-8e29-842fe4030433",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "policy_number": "167C266E",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "df052fb5-2bfa-4d27-8f46-1f8e162a604b",
+      "policy_id": "71d28535-51f7-48f4-8df8-56d8b7d776f4",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "policy_number": "B17E5847",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "09edd736-ae28-43ab-919e-d7be3b87f141",
+      "policy_id": "90ae3ceb-0c6c-4211-8a5f-32c53fa9a36f",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: charged back 5/12 insufficent funds",
+      "policy_number": "A9A6F435",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "985baae5-e0dc-45cc-9ada-2d4f5fbe085a",
+      "policy_id": "691980d5-7648-4cea-8e86-eeef788d3d2b",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: chargeback 5/8",
+      "policy_number": "8EA8EDCE",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "a2a15730-cfb8-4a52-9e24-883e48ceb9af",
+      "policy_id": "5ffa0664-6dbe-4f8b-bf8a-3403a4f64e43",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "policy_number": "90622DAF",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "05985107-7506-4c06-8976-fad48c85c11e",
+      "policy_id": "4c3ff4aa-663f-4ff7-aac9-5dbf3b307e26",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "policy_number": "EF9B5226",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "c33e8e71-0204-41b8-9f88-81065097fbaf",
+      "policy_id": "daed01bb-99de-4258-b944-ba8f66a68048",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "policy_number": "C6C1289A",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "100bcbb1-9134-4625-9800-d64cfb2e776e",
+      "policy_id": "c2dab874-d480-44fa-89dd-a723daab3db3",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "policy_number": "08E23283",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    },
+    {
+      "id": "4582a395-2b29-47fa-add1-9964ca50f557",
+      "policy_id": "56bcb5c3-07b0-4cdf-8525-d1758e6dcc75",
+      "commission_status": "CHARGEBACK",
+      "comp_status": "NEEDS_REVIEW",
+      "paid_commission": "0.00",
+      "review_reason": "CHARGEBACK: inferred from sold sheet status",
+      "policy_number": "B4D5D311",
+      "policy_status": "CANCELLED",
+      "excluded_from_payable": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-05-26T20:29:35.844Z",
+  "description": "Commission dashboard summary after backfill",
+  "total_commission_rows": 260,
+  "test_rows": 25,
+  "real_rows": 235,
+  "by_commission_status": [
+    {
+      "status": "CHARGEBACK",
+      "count": 26,
+      "total_annual_premium": 25592.28,
+      "total_paid_commission": 0
+    },
+    {
+      "status": "PENDING",
+      "count": 83,
+      "total_annual_premium": 78578.68,
+      "total_paid_commission": 0
+    },
+    {
+      "status": "PAID",
+      "count": 81,
+      "total_annual_premium": 89526.78,
+      "total_paid_commission": 21071.43
+    },
+    {
+      "status": "POST_DATED",
+      "count": 45,
+      "total_annual_premium": 44684.84,
+      "total_paid_commission": 0
+    }
+  ],
+  "by_comp_status": [
+    {
+      "status": "CALCULATED",
+      "count": 82
+    },
+    {
+      "status": "NEEDS_REVIEW",
+      "count": 153
+    }
+  ]
+}

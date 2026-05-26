@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-05-26T20:29:36.074Z",
+  "description": "Proof that agency_gross_commission is NULL (not faked from Annual Premium)",
+  "rows_with_non_null_gross": 0,
+  "total_non_test_rows": 235,
+  "rows_with_null_gross": 235,
+  "rows_with_null_spread": 235,
+  "passed": true,
+  "explanation": "All backfilled rows have agency_gross_commission = NULL and agency_net_override_spread = NULL because these values should come from actual carrier statements, not Annual Premium"
+}
