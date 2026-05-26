@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-05-26T20:52:24.756Z",
+  "endpoint": "/api/commissions?period=ALL_TIME",
+  "http_status": 200,
+  "total_rows": 235,
+  "summary": {
+    "total_ap": "238382.58",
+    "total_gross": "0",
+    "total_pending_commission": "0",
+    "total_commission": "23522.26",
+    "total_net_margin": "0",
+    "total_paid": "21071.43",
+    "total_post_dated": "0.00",
+    "total_chargebacks": "0.00",
+    "pending_ops_count": "0",
+    "needs_review_count": "153"
+  },
+  "test_rows_in_result": 0,
+  "passed": true
+}

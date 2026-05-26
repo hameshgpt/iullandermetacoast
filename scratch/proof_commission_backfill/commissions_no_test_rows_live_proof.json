@@ -1,0 +1,114 @@
+{
+  "timestamp": "2026-05-26T20:31:57.107Z",
+  "description": "Verification that /commissions query returns zero test rows",
+  "sample_visible_rows": 15,
+  "test_rows_in_result": 0,
+  "passed": true,
+  "sample": [
+    {
+      "agent": "James Plake",
+      "client": "Rhonda Tietge",
+      "policy_number": "F9CE12FF",
+      "commission_status": "PAID",
+      "is_test_data": false
+    },
+    {
+      "agent": "James Plake",
+      "client": "Christina McPherson",
+      "policy_number": "85CFAACE",
+      "commission_status": "PAID",
+      "is_test_data": false
+    },
+    {
+      "agent": "James Plake",
+      "client": "Germyuah  Rodgers",
+      "policy_number": "90622DAF",
+      "commission_status": "CHARGEBACK",
+      "is_test_data": false
+    },
+    {
+      "agent": "James Plake",
+      "client": "Germyuah Rodgers Jr",
+      "policy_number": "EF9B5226",
+      "commission_status": "CHARGEBACK",
+      "is_test_data": false
+    },
+    {
+      "agent": "James Plake",
+      "client": "Germanii  Rodgers",
+      "policy_number": "C6C1289A",
+      "commission_status": "CHARGEBACK",
+      "is_test_data": false
+    },
+    {
+      "agent": "James Plake",
+      "client": "Marla Abling ",
+      "policy_number": "08E23283",
+      "commission_status": "CHARGEBACK",
+      "is_test_data": false
+    },
+    {
+      "agent": "James Plake",
+      "client": "Germyuah Rodgers",
+      "policy_number": "CA4B2250",
+      "commission_status": "PAID",
+      "is_test_data": false
+    },
+    {
+      "agent": "John Buckley",
+      "client": "Renata Houston",
+      "policy_number": "2DAAF670",
+      "commission_status": "POST_DATED",
+      "is_test_data": false
+    },
+    {
+      "agent": "Danny Belly",
+      "client": "Addie Morgan",
+      "policy_number": "A667CFD0",
+      "commission_status": "PENDING",
+      "is_test_data": false
+    },
+    {
+      "agent": "Danny Belly",
+      "client": "Regina Alexander-Pickney",
+      "policy_number": "F68BF37B",
+      "commission_status": "PENDING",
+      "is_test_data": false
+    },
+    {
+      "agent": "James Plake",
+      "client": "Celia Scales",
+      "policy_number": "37549103",
+      "commission_status": "POST_DATED",
+      "is_test_data": false
+    },
+    {
+      "agent": "John Buckley",
+      "client": "Cheryl Fitzgerald",
+      "policy_number": "4A291224",
+      "commission_status": "POST_DATED",
+      "is_test_data": false
+    },
+    {
+      "agent": "Danny Belly",
+      "client": "Jeremy Thompson",
+      "policy_number": "9E54D2F1",
+      "commission_status": "POST_DATED",
+      "is_test_data": false
+    },
+    {
+      "agent": "James Plake",
+      "client": "James Roblyer",
+      "policy_number": "CDB9A22B",
+      "commission_status": "POST_DATED",
+      "is_test_data": false
+    },
+    {
+      "agent": "James Plake",
+      "client": "Craig Wilson",
+      "policy_number": "4200783C",
+      "commission_status": "POST_DATED",
+      "is_test_data": false
+    }
+  ]
+}
