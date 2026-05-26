@@ -1,0 +1,89 @@
+{
+  "timestamp": "2026-05-26T19:01:11.948Z",
+  "name_fix_applied": "Nixon Pierre and Charleston Wade had full name in first_name field with empty last_name. Fixed to proper first/last split.",
+  "agents": [
+    {
+      "name": "Kaleb Ferguson",
+      "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "found": true,
+      "deals": 87,
+      "ap": 92250.42,
+      "active_policies": 87,
+      "calls": 581,
+      "preserved": true
+    },
+    {
+      "name": "James Plake",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "found": true,
+      "deals": 37,
+      "ap": 34558,
+      "active_policies": 37,
+      "calls": 589,
+      "preserved": true
+    },
+    {
+      "name": "Danny Belly",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "found": true,
+      "deals": 23,
+      "ap": 25393.44,
+      "active_policies": 23,
+      "calls": 199,
+      "preserved": true
+    },
+    {
+      "name": "Nixon Pierre",
+      "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "found": true,
+      "deals": 20,
+      "ap": 19206,
+      "active_policies": 20,
+      "calls": 437,
+      "preserved": true
+    },
+    {
+      "name": "John Buckley",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "found": true,
+      "deals": 10,
+      "ap": 8115.84,
+      "active_policies": 10,
+      "calls": 300,
+      "preserved": true
+    },
+    {
+      "name": "Alex Montague",
+      "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "found": true,
+      "deals": 11,
+      "ap": 14666.64,
+      "active_policies": 11,
+      "calls": 89,
+      "preserved": true
+    },
+    {
+      "name": "Charleston Wade",
+      "user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "found": true,
+      "deals": 1,
+      "ap": 536.88,
+      "active_policies": 1,
+      "calls": 66,
+      "preserved": true
+    },
+    {
+      "name": "Cliff Myrtil",
+      "user_id": "85d0a153-f054-40cd-8f4f-d4a0709e8276",
+      "found": true,
+      "deals": 1,
+      "ap": 864,
+      "active_policies": 1,
+      "calls": 0,
+      "preserved": true
+    }
+  ],
+  "all_found": true,
+  "all_preserved": true,
+  "verdict": "PASS"
+}

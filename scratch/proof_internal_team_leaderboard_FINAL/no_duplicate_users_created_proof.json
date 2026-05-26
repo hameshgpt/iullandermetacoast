@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-05-26T19:01:12.536Z",
+  "total_users": 205,
+  "expected": 205,
+  "duplicates_created": 0,
+  "verdict": "PASS"
+}

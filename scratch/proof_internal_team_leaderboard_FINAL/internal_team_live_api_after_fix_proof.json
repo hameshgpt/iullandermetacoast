@@ -1,0 +1,101 @@
+{
+  "timestamp": "2026-05-26T19:01:10.378Z",
+  "http_status": 200,
+  "total_members": 10,
+  "members": [
+    {
+      "name": "Danny Belly",
+      "email": "weareomw@gmail.com",
+      "role": "AGENT",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_AGENT",
+      "org_name": "Meta Coast Direct"
+    },
+    {
+      "name": "John Buckley",
+      "email": "jpbpbgfl@yahoo.com",
+      "role": "AGENT",
+      "status": "SUSPENDED",
+      "login_status": "INVITE_PENDING",
+      "membership_role": "ORG_AGENT",
+      "org_name": "Meta Coast Direct"
+    },
+    {
+      "name": "Kaleb Ferguson",
+      "email": "kalebferguson02@gmail.com",
+      "role": "AGENT",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_AGENT",
+      "org_name": "Meta Coast Direct"
+    },
+    {
+      "name": "Alex Montague",
+      "email": "alexmontague@icloud.com",
+      "role": "AGENT",
+      "status": "SUSPENDED",
+      "login_status": "INVITE_PENDING",
+      "membership_role": "ORG_AGENT",
+      "org_name": "Meta Coast Direct"
+    },
+    {
+      "name": "Cliff Myrtil",
+      "email": "(no email)",
+      "role": "AGENT",
+      "status": "SUSPENDED",
+      "login_status": "NO_LOGIN",
+      "membership_role": "ORG_AGENT",
+      "org_name": "Meta Coast Direct"
+    },
+    {
+      "name": "Nixon Pierre",
+      "email": "(no email)",
+      "role": "AGENT",
+      "status": "SUSPENDED",
+      "login_status": "NO_LOGIN",
+      "membership_role": "ORG_AGENT",
+      "org_name": "Meta Coast Direct"
+    },
+    {
+      "name": "James Plake",
+      "email": "james.plake.jr@gmail.com",
+      "role": "AGENT",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_AGENT",
+      "org_name": "Meta Coast Direct"
+    },
+    {
+      "name": "Alexander Siegel",
+      "email": "a.siegel.ads@gmail.com",
+      "role": "MANAGER",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_MANAGER",
+      "org_name": "Meta Coast Financial"
+    },
+    {
+      "name": "Admin User",
+      "email": "admin@metacoastinsurance.com",
+      "role": "ADMIN",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_OWNER",
+      "org_name": "Meta Coast Direct"
+    },
+    {
+      "name": "Charleston Wade",
+      "email": "(no email)",
+      "role": "AGENT",
+      "status": "SUSPENDED",
+      "login_status": "NO_LOGIN",
+      "membership_role": "ORG_AGENT",
+      "org_name": "Meta Coast Direct"
+    }
+  ],
+  "phase_users_present": 0,
+  "real_agents_present": 8,
+  "admin_present": true,
+  "verdict": "PASS"
+}

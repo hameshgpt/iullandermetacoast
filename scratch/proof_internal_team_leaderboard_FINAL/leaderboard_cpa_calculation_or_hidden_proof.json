@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-05-26T19:01:12.492Z",
+  "issue": "CPA was always 0 because sold_deals_attributed in agent_paid_media_facts was never populated",
+  "fix": "Changed CPA formula from spend/sold_deals_attributed to spend/COUNT(applications). CPA now correctly calculated as ad spend / application deals.",
+  "cpa_formula": "CASE WHEN COUNT(a.id) > 0 AND spend > 0 THEN spend / COUNT(a.id) ELSE 0 END",
+  "cpa_display": "CPA is not shown as a column in the leaderboard table UI. It is only used for tiebreaking in rankings.",
+  "agents_with_spend": 7,
+  "agents_with_valid_cpa": 7,
+  "sample_cpa_values": [
+    {
+      "name": "Kaleb Ferguson",
+      "spend": "$7525.17",
+      "deals": 87,
+      "cpa": "$86.50"
+    },
+    {
+      "name": "James Plake",
+      "spend": "$7913.93",
+      "deals": 37,
+      "cpa": "$213.89"
+    },
+    {
+      "name": "Danny Belly",
+      "spend": "$3362.37",
+      "deals": 23,
+      "cpa": "$146.19"
+    },
+    {
+      "name": "Nixon Pierre",
+      "spend": "$5059.63",
+      "deals": 20,
+      "cpa": "$252.98"
+    },
+    {
+      "name": "Alex Montague",
+      "spend": "$2215.82",
+      "deals": 11,
+      "cpa": "$201.44"
+    },
+    {
+      "name": "John Buckley",
+      "spend": "$4520.48",
+      "deals": 10,
+      "cpa": "$452.05"
+    },
+    {
+      "name": "Charleston Wade",
+      "spend": "$1210.18",
+      "deals": 1,
+      "cpa": "$1210.18"
+    }
+  ],
+  "verdict": "FIXED — CPA now calculated correctly"
+}

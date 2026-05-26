@@ -1,0 +1,31 @@
+=== Internal Team + Leaderboard Visibility Fix — FINAL ===
+Timestamp: 2026-05-26T19:01:12.537Z
+
+--- Issue 1: Internal Team ---
+Root cause: API queried only MASTER_AGENCY org. Agents were in Meta Coast Direct.
+Fix: Query includes both MASTER_AGENCY AND Meta Coast Direct orgs.
+Before: 1 member (Alexander Siegel)
+After: 10 members (Phase users hidden)
+Phase users: 50 flagged as test_data
+Name fixes: Nixon Pierre, Charleston Wade, Cliff Myrtil, Jonathan Burns
+
+--- Issue 2: Leaderboard ---
+Root cause: Default period was WEEK, no current-week production.
+Fix: Default changed to ALL_TIME.
+CPA fix: Changed from spend/sold_deals_attributed to spend/application_deals.
+WEEK: 0 agents
+MONTH: 10 agents
+ALL_TIME: 10 agents
+  #1 Kaleb Ferguson deals=87 AP=$92,250.42 CPA=$86.50
+  #2 James Plake deals=37 AP=$34,558 CPA=$213.89
+  #3 Danny Belly deals=23 AP=$25,393.44 CPA=$146.19
+  #4 Nixon Pierre deals=20 AP=$19,206 CPA=$252.98
+  #5 Admin User deals=17 AP=$16,154.6 CPA=$0.00
+  #6 Alex Montague deals=11 AP=$14,666.64 CPA=$201.44
+  #7 John Buckley deals=10 AP=$8,115.84 CPA=$452.05
+  #8 Jonathan Burns deals=2 AP=$1,044.48 CPA=$0.00
+  #9 Cliff Myrtil deals=1 AP=$864 CPA=$0.00
+  #10 Charleston Wade deals=1 AP=$536.88 CPA=$1210.18
+
+Duplicate users created: 0
+Production data preserved: YES (all 8 agents verified)

@@ -87,10 +87,12 @@ export default function CommissionsListPage() {
         )},
         { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-brand-navy font-bold hover:underline border-r border-slate-100 pr-4 block">{r.agent_first_name} {r.agent_last_name}</Link> },
         { header: 'Class', cell: (r) => <Badge variant="neutral">{r.agent_payout_class || 'UNKNOWN'}</Badge> },
+        { header: 'AP', cell: (r) => <span className="font-mono text-slate-600 font-medium">${Number(r.estimated_annual_premium || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Agent Comm.', cell: (r) => <span className="font-mono text-slate-600 font-medium">${Number(r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Paid', cell: (r) => <span className={`font-mono font-bold ${r.commission_status === 'PAID' ? 'text-emerald-700' : 'text-slate-400'}`}>${Number(r.commission_status === 'PAID' ? (r.paid_commission || 0) : 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Post-Dated', cell: (r) => r.commission_status === 'POST_DATED' ? <span className="font-mono font-bold text-amber-600">${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-300">—</span> },
         { header: 'Chargeback', cell: (r) => (r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED') ? <span className="font-mono font-bold text-red-600">-${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-300">—</span> },
+        { header: 'Notes', cell: (r) => r.review_reason ? <span className="text-amber-700 text-xs font-medium max-w-[160px] truncate block" title={r.review_reason}>{r.review_reason}</span> : <span className="text-slate-300">—</span> },
         ...(isOps ? [{ header: 'Prior Carrier', cell: (r: any) => <span className="text-slate-600 text-xs font-semibold whitespace-nowrap">{r.previous_carrier || '—'}</span> }] : []),
         ...(isOps ? [{ header: 'Campaign', cell: (r: any) => <span className="text-brand-navy text-xs font-mono bg-brand-slate/10 px-2 py-0.5 rounded max-w-[150px] truncate block">{r.utm_campaign || '—'}</span> }] : []),
         { header: 'Statement', cell: (r) => <span className="text-slate-500 text-xs font-mono whitespace-nowrap">{r.carrier_statement_date ? new Date(r.carrier_statement_date).toLocaleDateString() : '—'}</span> },
@@ -146,29 +148,29 @@ export default function CommissionsListPage() {
 
             {/* Accounting / Dashboard Cards */}
             {isOps ? (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-6">
-                    <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border border-slate-200 shadow-sm relative overflow-hidden group">
-                        <p className="text-[13px] font-medium text-slate-500 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Total Gross</p>
-                        <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${Number(summary.total_gross || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-5 mb-8 mt-6">
+                    <div className="bg-slate-50/50 rounded flex flex-col justify-center px-5 py-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+                        <p className="text-[13px] font-medium text-slate-500 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Submitted Premium</p>
+                        <p className="text-3xl font-extrabold tracking-tighter text-slate-800 z-10">${Number(summary.total_ap || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                     </div>
                     
-                    <div className="bg-emerald-50/50 rounded flex flex-col justify-center px-6 py-8 border border-emerald-100 shadow-sm relative overflow-hidden group">
+                    <div className="bg-emerald-50/50 rounded flex flex-col justify-center px-5 py-6 border border-emerald-100 shadow-sm relative overflow-hidden group">
                         <p className="text-[13px] font-medium text-emerald-700 tracking-wide mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Commissions Pending</p>
-                        <p className="text-4xl font-extrabold tracking-tighter text-emerald-700 z-10">${Number(summary.total_commission || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+                        <p className="text-3xl font-extrabold tracking-tighter text-emerald-700 z-10">${Number(summary.total_pending_commission || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                         <div className="mt-3 text-xs text-emerald-700/70 font-semibold flex gap-4 border-t border-emerald-100 pt-3">
                              <span>Paid: ${Number(summary.total_paid || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
                              <span>Post-Dated: ${Number(summary.total_post_dated || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
                         </div>
                     </div>
 
-                    <div className="bg-brand-navy/5 rounded flex flex-col justify-center px-6 py-8 border border-brand-navy/10 shadow-sm relative overflow-hidden group">
-                        <p className="text-[13px] font-medium text-brand-navy tracking-wide mb-2 z-10 flex items-center gap-1.5"><Trophy className="w-3.5 h-3.5"/> Total Net Margin</p>
-                        <p className="text-4xl font-extrabold tracking-tighter text-brand-navy z-10">${Number(summary.total_net_margin || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
-                        <div className="mt-3 text-xs text-brand-navy/60 font-semibold flex gap-4 border-t border-brand-navy/10 pt-3">
-                             <span className="text-red-500">Chargebacks: -${Number(summary.total_chargebacks || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
-                             <span>Pending Ops: {summary.pending_ops_count || 0}</span>
-                             <span>Needs Review: {summary.needs_review_count || 0}</span>
-                        </div>
+                    <div className="bg-red-50/50 rounded flex flex-col justify-center px-5 py-6 border border-red-100 shadow-sm relative overflow-hidden group">
+                        <p className="text-[13px] font-medium text-red-600 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Chargebacks</p>
+                        <p className="text-3xl font-extrabold tracking-tighter text-red-600 z-10">-${Number(summary.total_chargebacks || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+                    </div>
+
+                    <div className="bg-amber-50/50 rounded flex flex-col justify-center px-5 py-6 border border-amber-100 shadow-sm relative overflow-hidden group">
+                        <p className="text-[13px] font-medium text-amber-700 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Needs Review</p>
+                        <p className="text-3xl font-extrabold tracking-tighter text-amber-700 z-10">{summary.needs_review_count || 0}</p>
                     </div>
                 </div>
             ) : (
@@ -210,10 +212,11 @@ export default function CommissionsListPage() {
                         value: statusFilter,
                         onChange: (val) => { setStatusFilter(val); setPage(1); },
                         options: [
-                            { label: 'Pending Processing', value: 'CALCULATED' },
-                            { label: 'Under Review', value: 'NEEDS_REVIEW' },
-                            { label: 'Carrier Settled', value: 'PAID' },
-                            { label: 'Chargeback', value: 'REJECTED' }
+                            { label: 'Pending', value: 'PENDING' },
+                            { label: 'Paid', value: 'PAID' },
+                            { label: 'Post-Dated', value: 'POST_DATED' },
+                            { label: 'Chargeback', value: 'CHARGEBACK' },
+                            { label: 'Partial', value: 'PARTIAL' }
                         ]
                     }
                 ]}

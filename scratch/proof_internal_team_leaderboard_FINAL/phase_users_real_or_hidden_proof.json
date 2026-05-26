@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-05-26T19:01:10.483Z",
+  "determination": "NOT REAL — synthetic test/scaffold users created during compensation engine testing",
+  "evidence": {
+    "total_phase_users": 50,
+    "all_have_uuid_emails": true,
+    "all_have_zero_apps": true,
+    "all_have_zero_policies": true,
+    "all_have_zero_calls": true,
+    "all_have_zero_ap": true,
+    "all_created_on": "2026-05-15 (comp engine testing day)"
+  },
+  "action": "Flagged is_test_data=true and test_archived_at=NOW() for all Phase users",
+  "samples": [
+    {
+      "id": "ef6bf8b6-22eb-40b8-afc4-e9be55653c1c",
+      "name": "Phase Owner",
+      "is_test_data": true,
+      "archived_at": "2026-05-26T18:56:50.940Z"
+    },
+    {
+      "id": "504bdf8f-ed28-4138-9fbd-b65f67e4f69f",
+      "name": "Phase Manager",
+      "is_test_data": true,
+      "archived_at": "2026-05-26T18:56:50.940Z"
+    },
+    {
+      "id": "a64e567e-203e-4c5e-9995-a0e9f4538b66",
+      "name": "Phase Agent",
+      "is_test_data": true,
+      "archived_at": "2026-05-26T18:56:50.940Z"
+    },
+    {
+      "id": "7320f89a-6540-4e1b-8452-587ca8968798",
+      "name": "Phase Manager",
+      "is_test_data": true,
+      "archived_at": "2026-05-26T18:56:50.940Z"
+    },
+    {
+      "id": "cf1370c8-199e-48b2-8f40-3412a82a343a",
+      "name": "Phase Owner",
+      "is_test_data": true,
+      "archived_at": "2026-05-26T18:56:50.940Z"
+    }
+  ],
+  "now_hidden_from_internal_team": true,
+  "verdict": "HIDDEN — not real production users"
+}

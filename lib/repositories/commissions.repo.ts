@@ -260,7 +260,9 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
     // Capture global summary for the admin metric cards across the filtered set unpaginated
     const summaryQuery = `
         SELECT 
+            COALESCE(SUM(pc.estimated_annual_premium), 0) as total_ap,
             COALESCE(SUM(pc.agency_gross_commission), 0) as total_gross,
+            COALESCE(SUM(CASE WHEN pc.commission_status = 'PENDING' AND pc.comp_status != 'NEEDS_REVIEW' THEN pc.agent_commission_amount ELSE 0 END), 0) as total_pending_commission,
             COALESCE(SUM(pc.agent_commission_amount), 0) as total_commission,
             COALESCE(SUM(pc.agency_net_override_spread), 0) as total_net_margin,
             COALESCE(SUM(CASE WHEN pc.commission_status = 'PAID' THEN pc.paid_commission ELSE 0 END), 0) as total_paid,
