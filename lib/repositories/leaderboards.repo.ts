@@ -42,7 +42,7 @@ export async function fetchPlacedMetrics(client: PoolClient, filters: Leaderboar
         SELECT p.agent_id, SUM(a.annual_premium) AS metric_value, COUNT(DISTINCT p.id) AS deal_count
         FROM policies p
         JOIN applications a ON p.application_id = a.id
-        WHERE p.status = 'IN_FORCE' ${clause} ${orgFilter}
+        WHERE p.status IN ('IN_FORCE','ACTIVE') ${clause} ${orgFilter}
         GROUP BY p.agent_id;
     `, values);
     return rows.map(r => ({ agent_id: r.agent_id, metric_value: parseFloat(r.metric_value), deal_count: parseInt(r.deal_count, 10) }));

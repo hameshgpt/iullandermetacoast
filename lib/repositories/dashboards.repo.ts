@@ -126,7 +126,7 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     const { rows: postDated } = await client.query(`SELECT COALESCE(SUM(annual_premium), 0) as premium FROM applications WHERE 1=1 ${agentFilter} ${orgFilter} ${getDateFilter('submission_date')} AND payment_timing = 'POST_DATED' AND scheduled_draft_date IS NOT NULL AND scheduled_draft_date > CURRENT_DATE;`, paramArgs);
 
     // Placed Production
-    const { rows: placed } = await client.query(`SELECT COUNT(*) as policy_count, COALESCE(SUM(p.annual_premium), 0) as premium FROM policies p WHERE p.status = 'IN_FORCE' ${policyAgentFilter} ${policyOrgFilter} ${getDateFilter('p.effective_date')};`, paramArgs);
+    const { rows: placed } = await client.query(`SELECT COUNT(*) as policy_count, COALESCE(SUM(p.annual_premium), 0) as premium FROM policies p WHERE p.status IN ('IN_FORCE','ACTIVE') ${policyAgentFilter} ${policyOrgFilter} ${getDateFilter('p.effective_date')};`, paramArgs);
 
     // PIF (Policies In Force) strictly non-date bound active ledger count
     const pifParams: any[] = [];
@@ -134,7 +134,7 @@ export async function fetchProductionMetrics(client: PoolClient, filters: Dashbo
     let pifPIdx = 1;
     if (scopedAgentId) { pifFilter += `AND p.agent_id = $${pifPIdx++} `; pifParams.push(scopedAgentId); }
     if (scopedOrganizationId) { pifFilter += `AND p.organization_id = $${pifPIdx++} `; pifParams.push(scopedOrganizationId); }
-    const { rows: pif } = await client.query(`SELECT COUNT(*) as pif_count FROM policies p WHERE p.status = 'IN_FORCE' ${pifFilter};`, pifParams);
+    const { rows: pif } = await client.query(`SELECT COUNT(*) as pif_count FROM policies p WHERE p.status IN ('IN_FORCE','ACTIVE') ${pifFilter};`, pifParams);
 
     // Paid Commissions
     const { rows: comms } = await client.query(`SELECT COALESCE(SUM(c.paid_commission), 0) as paid FROM policy_commissions c JOIN policies p ON c.policy_id = p.id WHERE c.commission_status = 'PAID' ${policyAgentFilter} ${policyOrgFilter} ${getDateFilter('c.carrier_statement_date')};`, paramArgs);
@@ -412,7 +412,7 @@ export async function fetchCompactAttributionSummary(client: PoolClient, scopedO
     const { rows: campaigns } = await client.query(`
         SELECT COALESCE(l.raw_source_data->>'utm_campaign', 'Organic') as name, SUM(p.annual_premium) as premium
         FROM applications a JOIN policies p ON a.id = p.application_id LEFT JOIN leads l ON a.lead_source_id = l.id
-        WHERE p.status = 'IN_FORCE' ${orgFilter}
+        WHERE p.status IN ('IN_FORCE','ACTIVE') ${orgFilter}
         GROUP BY 1 ORDER BY premium DESC LIMIT 1
     `, params);
 
@@ -421,7 +421,7 @@ export async function fetchCompactAttributionSummary(client: PoolClient, scopedO
         FROM applications a 
         JOIN policies p ON a.id = p.application_id
         LEFT JOIN carriers pc ON a.previous_carrier_id = pc.id
-        WHERE p.status = 'IN_FORCE' ${orgFilter}
+        WHERE p.status IN ('IN_FORCE','ACTIVE') ${orgFilter}
         GROUP BY 1 ORDER BY premium DESC LIMIT 1
     `, params);
 
@@ -431,7 +431,7 @@ export async function fetchCompactAttributionSummary(client: PoolClient, scopedO
         JOIN policies p ON a.id = p.application_id 
         LEFT JOIN leads l ON a.lead_source_id = l.id
         LEFT JOIN carriers pc ON a.previous_carrier_id = pc.id
-        WHERE p.status = 'IN_FORCE' ${orgFilter}
+        WHERE p.status IN ('IN_FORCE','ACTIVE') ${orgFilter}
         GROUP BY 1, 2 ORDER BY premium DESC LIMIT 1
     `, params);
 
