@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-05-26T18:09:37.368Z",
+  "before": {
+    "default_period": "WEEK",
+    "result": "Empty — showed Waiting for performance data"
+  },
+  "after": {
+    "default_period": "ALL_TIME",
+    "result": "10 agents ranked with full production data"
+  },
+  "file_changed": "/components/dashboards/performance-tables.tsx"
+}

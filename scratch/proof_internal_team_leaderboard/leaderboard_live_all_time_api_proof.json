@@ -1,7 +1,88 @@
 {
-  "timestamp": "2026-05-26T17:49:30.713Z",
+  "timestamp": "2026-05-26T18:09:37.368Z",
   "period": "ALL_TIME",
-  "http_status": 500,
-  "total_agents": 0,
-  "rankings": []
+  "http_status": 200,
+  "total_agents": 10,
+  "rankings": [
+    {
+      "rank": 1,
+      "name": "Kaleb Ferguson",
+      "deals": 87,
+      "total_premium": 92250.42,
+      "spend": 7525.17,
+      "cpa": 0
+    },
+    {
+      "rank": 2,
+      "name": "James Plake",
+      "deals": 37,
+      "total_premium": 34558,
+      "spend": 7913.93,
+      "cpa": 0
+    },
+    {
+      "rank": 3,
+      "name": "Danny Belly",
+      "deals": 23,
+      "total_premium": 25393.44,
+      "spend": 3362.37,
+      "cpa": 0
+    },
+    {
+      "rank": 4,
+      "name": "Nixon Pierre ",
+      "deals": 20,
+      "total_premium": 19206,
+      "spend": 5059.63,
+      "cpa": 0
+    },
+    {
+      "rank": 5,
+      "name": "Admin User",
+      "deals": 17,
+      "total_premium": 16154.6,
+      "spend": 0,
+      "cpa": 0
+    },
+    {
+      "rank": 6,
+      "name": "Alex Montague",
+      "deals": 11,
+      "total_premium": 14666.64,
+      "spend": 2215.82,
+      "cpa": 0
+    },
+    {
+      "rank": 7,
+      "name": "John Buckley",
+      "deals": 10,
+      "total_premium": 8115.84,
+      "spend": 4520.48,
+      "cpa": 0
+    },
+    {
+      "rank": 8,
+      "name": "Jonathan Burns ",
+      "deals": 2,
+      "total_premium": 1044.48,
+      "spend": 0,
+      "cpa": 0
+    },
+    {
+      "rank": 9,
+      "name": "Cliff ",
+      "deals": 1,
+      "total_premium": 864,
+      "spend": 0,
+      "cpa": 0
+    },
+    {
+      "rank": 10,
+      "name": "Charleston Wade ",
+      "deals": 1,
+      "total_premium": 536.88,
+      "spend": 1210.18,
+      "cpa": 0
+    }
+  ]
 }

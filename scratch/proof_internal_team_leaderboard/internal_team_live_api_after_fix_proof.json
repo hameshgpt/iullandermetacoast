@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-05-26T17:49:29.411Z",
+  "timestamp": "2026-05-26T18:09:37.637Z",
   "http_status": 200,
   "total_members": 13,
   "members": [
@@ -136,5 +136,5 @@
   ],
   "includes_admin": true,
   "includes_imported_agents": 5,
-  "verdict": "PASS — all internal agents visible"
+  "verdict": "PASS"
 }

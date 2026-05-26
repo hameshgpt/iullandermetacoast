@@ -1,12 +1,11 @@
 {
-  "timestamp": "2026-05-26T17:49:30.183Z",
+  "timestamp": "2026-05-26T18:09:38.175Z",
   "agents": [
     {
       "name": "Kaleb Ferguson",
       "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
       "deals": 87,
       "ap": 92250.42,
-      "active_policies": 87,
       "preserved": true
     },
     {
@@ -14,7 +13,6 @@
       "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
       "deals": 37,
       "ap": 34558,
-      "active_policies": 37,
       "preserved": true
     },
     {
@@ -22,7 +20,6 @@
       "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
       "deals": 23,
       "ap": 25393.44,
-      "active_policies": 23,
       "preserved": true
     },
     {
@@ -34,7 +31,6 @@
       "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
       "deals": 10,
       "ap": 8115.84,
-      "active_policies": 10,
       "preserved": true
     },
     {
@@ -42,7 +38,6 @@
       "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
       "deals": 11,
       "ap": 14666.64,
-      "active_policies": 11,
       "preserved": true
     },
     {

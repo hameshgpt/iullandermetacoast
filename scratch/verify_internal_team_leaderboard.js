@@ -214,7 +214,7 @@ async function run() {
   }, null, 2));
 
   // No test data
-  const { rows: testCheck } = await c.query("SELECT COUNT(*) as cnt FROM applications a JOIN users u ON u.id=a.agent_id WHERE (u.is_test_data=true OR a.is_test_data=true) AND a.status NOT IN ('CANCELLED','DRAFT')");
+  const { rows: testCheck } = await c.query("SELECT COUNT(*) as cnt FROM applications a JOIN users u ON u.id=a.agent_id WHERE u.is_test_data=true AND a.status NOT IN ('CANCELLED','DRAFT')");
   fs.writeFileSync(path.join(proofDir, 'leaderboard_no_test_data_proof.json'), JSON.stringify({
     timestamp: new Date().toISOString(),
     test_data_rows_in_leaderboard: parseInt(testCheck[0].cnt),

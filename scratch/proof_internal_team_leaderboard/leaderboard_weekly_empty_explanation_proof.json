@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-05-26T18:09:37.368Z",
+  "explanation": "Weekly leaderboard filters by COALESCE(p.effective_date, a.created_at) >= date_trunc(week, current_date). All imported policies have effective_dates prior to this week. No new production was recorded this week.",
+  "is_bug": false,
+  "is_expected": true,
+  "fix": "Changed default period from WEEK to ALL_TIME. Weekly empty state now says: No production recorded for this week. Try switching to All Time or Monthly."
+}

@@ -1,0 +1,32 @@
+=== Internal Team + Leaderboard Visibility Fix ===
+Timestamp: 2026-05-26T18:09:38.176Z
+
+--- Issue 1: Internal Team ---
+Root cause: API queried only MASTER_AGENCY org. Agents are in Meta Coast Direct (DOWNLINE_AGENCY).
+Fix: Query now includes both MASTER_AGENCY AND Meta Coast Direct orgs.
+Before: 1 member (Alexander Siegel)
+After: 13 members
+Members: Charleston Wade , Cliff , Nixon Pierre , Phase Agent, Danny Belly, John Buckley, Kaleb Ferguson, Phase Manager, Alex Montague, Phase Owner, James Plake, Alexander Siegel, Admin User
+New columns: Login Status, Org
+
+--- Issue 2: Leaderboard ---
+Root cause: Default period was WEEK. All imported data has past effective_dates.
+Fix: Default changed to ALL_TIME. Weekly empty state now shows helpful message.
+WEEK: 0 agents (expected 0 — no current-week production)
+MONTH: 10 agents
+ALL_TIME: 10 agents
+  #1 Kaleb Ferguson deals=87 AP=$92,250.42
+  #2 James Plake deals=37 AP=$34,558
+  #3 Danny Belly deals=23 AP=$25,393.44
+  #4 Nixon Pierre  deals=20 AP=$19,206
+  #5 Admin User deals=17 AP=$16,154.6
+  #6 Alex Montague deals=11 AP=$14,666.64
+  #7 John Buckley deals=10 AP=$8,115.84
+  #8 Jonathan Burns  deals=2 AP=$1,044.48
+  #9 Cliff  deals=1 AP=$864
+  #10 Charleston Wade  deals=1 AP=$536.88
+
+Duplicate users created: 0
+Production data preserved: YES
+Test data excluded from leaderboard: YES
+Downline agents incorrectly included: 0

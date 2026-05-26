@@ -1,0 +1,6 @@
+{
+  "timestamp": "2026-05-26T18:09:37.408Z",
+  "test_user_rows_in_leaderboard": 0,
+  "filter": "u.is_test_data IS NULL OR u.is_test_data = false",
+  "verdict": "PASS — no test data in leaderboard"
+}

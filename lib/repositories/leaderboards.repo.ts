@@ -186,8 +186,8 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
             COUNT(a.id) as deals_count,
             COALESCE(f.spend, 0) as spend_attributed,
             COALESCE(f.deals, 0) as sold_deals_attributed,
-            CASE WHEN COALESCE(f.deals, 0) > 0 THEN COALESCE(f.spend, 0) / f.deals ELSE 0 END as cpa,
-            CASE WHEN COALESCE(f.deals, 0) >= 1 THEN 1 ELSE 0 END as cpa_valid_tiebreaker
+            CASE WHEN COUNT(a.id) > 0 AND COALESCE(f.spend, 0) > 0 THEN COALESCE(f.spend, 0) / COUNT(a.id) ELSE 0 END as cpa,
+            CASE WHEN COALESCE(f.spend, 0) > 0 AND COUNT(a.id) >= 1 THEN 1 ELSE 0 END as cpa_valid_tiebreaker
         FROM applications a
         JOIN users u ON u.id = a.agent_id
         LEFT JOIN policies p ON p.application_id = a.id

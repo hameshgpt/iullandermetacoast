@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-05-26T18:09:37.368Z",
+  "filters": {
+    "excluded_app_statuses": [
+      "CANCELLED",
+      "DRAFT",
+      "DECLINED",
+      "NOT_TAKEN"
+    ],
+    "excluded_policy_statuses": [
+      "CANCELLED",
+      "LAPSED",
+      "SURRENDERED",
+      "DEATH_CLAIM"
+    ],
+    "excluded_commission_statuses": [
+      "CHARGEBACK"
+    ],
+    "excluded_test_users": "u.is_test_data IS NULL OR u.is_test_data = false"
+  },
+  "file": "/lib/repositories/leaderboards.repo.ts"
+}
