@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-05-26T17:49:29.412Z",
+  "before": {
+    "query_filter": "WHERE org_type = 'MASTER_AGENCY'",
+    "members_shown": 1,
+    "only": "Alexander Siegel"
+  },
+  "after": {
+    "query_filter": "WHERE om.organization_id = ANY($1::uuid[]) covering MASTER_AGENCY + Meta Coast Direct",
+    "members_shown": 13,
+    "agents": [
+      "Charleston Wade ",
+      "Cliff ",
+      "Nixon Pierre ",
+      "Phase Agent",
+      "Danny Belly",
+      "John Buckley",
+      "Kaleb Ferguson",
+      "Phase Manager",
+      "Alex Montague",
+      "Phase Owner",
+      "James Plake",
+      "Alexander Siegel",
+      "Admin User"
+    ]
+  },
+  "columns_added": [
+    "login_status",
+    "org_name"
+  ],
+  "filters_added": [
+    "is_test_data exclusion"
+  ],
+  "file": "/app/api/admin/internal-team/users/route.ts",
+  "verdict": "FIXED"
+}

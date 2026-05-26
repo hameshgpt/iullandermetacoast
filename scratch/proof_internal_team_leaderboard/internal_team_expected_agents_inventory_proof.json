@@ -1,0 +1,136 @@
+{
+  "timestamp": "2026-05-26T17:49:29.000Z",
+  "total_expected": 13,
+  "agents": [
+    {
+      "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "name": "Nixon Pierre ",
+      "email": "(no email)",
+      "role": "AGENT",
+      "status": "SUSPENDED",
+      "login_status": "NO_LOGIN",
+      "membership_role": "ORG_AGENT",
+      "org": "Meta Coast Direct"
+    },
+    {
+      "user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "name": "Charleston Wade ",
+      "email": "(no email)",
+      "role": "AGENT",
+      "status": "SUSPENDED",
+      "login_status": "NO_LOGIN",
+      "membership_role": "ORG_AGENT",
+      "org": "Meta Coast Direct"
+    },
+    {
+      "user_id": "85d0a153-f054-40cd-8f4f-d4a0709e8276",
+      "name": "Cliff ",
+      "email": "(no email)",
+      "role": "AGENT",
+      "status": "SUSPENDED",
+      "login_status": "NO_LOGIN",
+      "membership_role": "ORG_AGENT",
+      "org": "Meta Coast Direct"
+    },
+    {
+      "user_id": "210a0665-c14f-4f7e-a6ac-d616f62f7516",
+      "name": "Phase Agent",
+      "email": "210a0665-c14f-4f7e-a6ac-d616f62f7516@metacoast.com",
+      "role": "AGENT",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_AGENT",
+      "org": "Meta Coast Direct"
+    },
+    {
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "name": "Danny Belly",
+      "email": "weareomw@gmail.com",
+      "role": "AGENT",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_AGENT",
+      "org": "Meta Coast Direct"
+    },
+    {
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "name": "John Buckley",
+      "email": "jpbpbgfl@yahoo.com",
+      "role": "AGENT",
+      "status": "SUSPENDED",
+      "login_status": "INVITE_PENDING",
+      "membership_role": "ORG_AGENT",
+      "org": "Meta Coast Direct"
+    },
+    {
+      "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "name": "Kaleb Ferguson",
+      "email": "kalebferguson02@gmail.com",
+      "role": "AGENT",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_AGENT",
+      "org": "Meta Coast Direct"
+    },
+    {
+      "user_id": "7320f89a-6540-4e1b-8452-587ca8968798",
+      "name": "Phase Manager",
+      "email": "7320f89a-6540-4e1b-8452-587ca8968798@metacoast.com",
+      "role": "AGENT",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_MANAGER",
+      "org": "Meta Coast Direct"
+    },
+    {
+      "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "name": "Alex Montague",
+      "email": "alexmontague@icloud.com",
+      "role": "AGENT",
+      "status": "SUSPENDED",
+      "login_status": "INVITE_PENDING",
+      "membership_role": "ORG_AGENT",
+      "org": "Meta Coast Direct"
+    },
+    {
+      "user_id": "9278938c-a10c-4a6b-b760-cf43268a35a0",
+      "name": "Phase Owner",
+      "email": "directowner@metacoastinsurance.com",
+      "role": "AGENT",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_OWNER",
+      "org": "Meta Coast Direct"
+    },
+    {
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "name": "James Plake",
+      "email": "james.plake.jr@gmail.com",
+      "role": "AGENT",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_AGENT",
+      "org": "Meta Coast Direct"
+    },
+    {
+      "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "name": "Alexander Siegel",
+      "email": "a.siegel.ads@gmail.com",
+      "role": "MANAGER",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_MANAGER",
+      "org": "Meta Coast Financial"
+    },
+    {
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "name": "Admin User",
+      "email": "admin@metacoastinsurance.com",
+      "role": "ADMIN",
+      "status": "ACTIVE",
+      "login_status": "ACTIVE",
+      "membership_role": "ORG_OWNER",
+      "org": "Meta Coast Direct"
+    }
+  ]
+}
