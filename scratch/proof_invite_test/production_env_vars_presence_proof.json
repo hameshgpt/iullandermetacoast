@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-05-26T02:03:34.738Z",
+  "source": "vercel env ls production (CLI)",
+  "project": "meta-coasts-projects/mcfcompanysite",
+  "variables": {
+    "SMTP_HOST": {
+      "exists": true,
+      "environment": "Production",
+      "created": "16d ago"
+    },
+    "SMTP_PORT": {
+      "exists": true,
+      "environment": "Production",
+      "created": "16d ago"
+    },
+    "SMTP_USER": {
+      "exists": true,
+      "environment": "Production",
+      "created": "16d ago"
+    },
+    "SMTP_PASS": {
+      "exists": true,
+      "environment": "Production",
+      "created": "16d ago"
+    },
+    "SMTP_FROM": {
+      "exists": true,
+      "environment": "Production",
+      "created": "16d ago"
+    },
+    "SMTP_SECURE": {
+      "exists": true,
+      "environment": "Production",
+      "created": "16d ago"
+    },
+    "CRON_SECRET": {
+      "exists": true,
+      "environment": "Production",
+      "created": "16d ago"
+    },
+    "DATABASE_URL": {
+      "exists": true,
+      "environment": "Production, Preview, Development",
+      "created": "66d ago"
+    }
+  },
+  "all_required_present": true,
+  "note": "Values are encrypted in Vercel. No secrets printed."
+}

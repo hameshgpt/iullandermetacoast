@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-05-25T18:06:07.064Z",
+  "total_applications_in_db": 235,
+  "issued_applications": 209,
+  "cancelled_applications": 26,
+  "issued_ap": 212790.3,
+  "cancelled_ap": 25592.28,
+  "carrier_replacement_now_shows": 209,
+  "campaign_roi_now_shows": 209,
+  "cancelled_correctly_excluded": true,
+  "note": "CANCELLED applications are excluded from active reporting via a.status = ISSUED filter. They are not inflating active book totals."
+}

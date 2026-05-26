@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-05-24T03:39:34.033Z",
+  "mapped": {
+    "allocation_basis": "DIRECT_MATCH",
+    "count": 160,
+    "spend": 37309.04
+  },
+  "unallocated": {
+    "allocation_basis": "UNALLOCATED",
+    "count": 3,
+    "spend": 90.2
+  }
+}

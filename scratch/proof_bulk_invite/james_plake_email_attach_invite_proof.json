@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-05-26T15:40:44.549Z",
+  "name": "James Plake",
+  "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+  "email_attached": "james.plake.jr@gmail.com",
+  "action": "RESEND_INVITE",
+  "invite_url": "https://www.metacoastfinancial.com/invites/accept?token=2f5e9cd7...[MASKED]",
+  "before": {
+    "email": "james.plake.jr@gmail.com",
+    "status": "SUSPENDED",
+    "login": "INVITE_PENDING",
+    "written_deals": 37,
+    "written_ap": 34558,
+    "active_policies": 37,
+    "active_ap": 34558,
+    "calls": 589,
+    "qualified_calls": 334,
+    "spend": 7913.93,
+    "aliases": [
+      "James Plake",
+      "Jimmy",
+      "Agent 2"
+    ],
+    "org": {
+      "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "membership_role": "ORG_AGENT",
+      "is_active": true,
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_name": "Meta Coast Direct"
+    }
+  },
+  "after": {
+    "email": "james.plake.jr@gmail.com",
+    "status": "SUSPENDED",
+    "login": "INVITE_PENDING",
+    "invited_at": "2026-05-26T15:40:42.088Z",
+    "written_deals": 37,
+    "written_ap": 34558,
+    "active_policies": 37,
+    "active_ap": 34558,
+    "calls": 589,
+    "qualified_calls": 334,
+    "spend": 7913.93,
+    "aliases": [
+      "James Plake",
+      "Jimmy",
+      "Agent 2"
+    ],
+    "org": {
+      "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "membership_role": "ORG_AGENT",
+      "is_active": true,
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_name": "Meta Coast Direct"
+    }
+  },
+  "smtp": {
+    "status": "SUCCEEDED",
+    "response": "250 Ok 0100019e64f2078b-0f579d76-dff9-4b10-aeaf-83b702e28de3-000000",
+    "accepted": [
+      "james.plake.jr@gmail.com"
+    ],
+    "rejected": []
+  },
+  "data_preserved": {
+    "deals": true,
+    "ap": true,
+    "policies": true,
+    "calls": true,
+    "qual": true,
+    "spend": true
+  }
+}

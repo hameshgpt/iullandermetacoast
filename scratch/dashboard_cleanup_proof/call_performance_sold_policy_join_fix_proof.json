@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-05-25T18:06:05.691Z",
+  "url": "/api/admin/call-performance?period=all&groupBy=agent",
+  "summary": {
+    "total_spend": 37399.05,
+    "total_calls": 2595,
+    "unique_callers": 2078,
+    "qualified_calls": 1331,
+    "answered_calls": 2131,
+    "missed_calls": 423,
+    "avg_duration": 676.4747591522158,
+    "total_sold_deals": 189,
+    "total_written_premium": 194727.22,
+    "blended_cpa": 197.87857142857143,
+    "close_rate": 0.14199849737039819,
+    "avg_ap": 1030.3027513227514
+  },
+  "has_sold_deals": true,
+  "has_written_premium": true,
+  "has_close_rate": true,
+  "status": "FIXED — agent_book CTE joins sold policies to call_facts"
+}

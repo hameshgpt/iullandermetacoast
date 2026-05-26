@@ -1,0 +1,4 @@
+{
+  "status": "BLOCKED",
+  "reason": "While phone-only candidate matching is possible to preview, full and confident call-to-sale matching relies on Carrier and Agent dimensions. Without approved Identity Mappings, the pipeline cannot resolve 'Jimmy' to the User ID or 'Transamerica' to the Carrier ID to perform multi-dimensional validation."
+}

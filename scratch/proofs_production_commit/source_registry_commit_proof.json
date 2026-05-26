@@ -1,0 +1,82 @@
+[
+  {
+    "did": "8006667980",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "Pacific Life"
+  },
+  {
+    "did": "8006834948",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "Transamerica"
+  },
+  {
+    "did": "8009390140",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "American Income Life"
+  },
+  {
+    "did": "8772335309",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "Lincoln Heritage"
+  },
+  {
+    "did": "8773161953",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "TruStage"
+  },
+  {
+    "did": "8885919416",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "Colonial Penn"
+  },
+  {
+    "did": "8885981369",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "Globe Life"
+  },
+  {
+    "did": "8886012356",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "Liberty Bankers"
+  },
+  {
+    "did": "8886091086",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "Bankers Life"
+  },
+  {
+    "did": "8886123090",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "Foresters"
+  },
+  {
+    "did": "8886123187",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "Primerica"
+  },
+  {
+    "did": "8886165761",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "American General / AIG"
+  },
+  {
+    "did": "8889847005",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "carrier": "American Amicable"
+  },
+  {
+    "did": "8009762425",
+    "source_type": "INTERNAL_MCF",
+    "carrier": "MCF Internal"
+  },
+  {
+    "did": "3059640080",
+    "source_type": "INTERNAL_MCF",
+    "carrier": "New Business"
+  },
+  {
+    "did": "UNKNOWN",
+    "source_type": "UNKNOWN_REVIEW",
+    "carrier": "Unknown"
+  }
+]

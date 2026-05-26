@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-05-25T15:03:19.126Z",
+  "agents": [
+    {
+      "agent_name": "James Plake",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "issued_deals": 37,
+      "active_ap": 34558,
+      "spend": 11034.31,
+      "qualified_calls": 334
+    },
+    {
+      "agent_name": "Nixon Pierre ",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "issued_deals": 20,
+      "active_ap": 19206,
+      "spend": 7541.86,
+      "qualified_calls": 204
+    },
+    {
+      "agent_name": "John Buckley",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "issued_deals": 10,
+      "active_ap": 8115.84,
+      "spend": 6259.38,
+      "qualified_calls": 166
+    },
+    {
+      "agent_name": "Danny Belly",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "issued_deals": 23,
+      "active_ap": 25393.44,
+      "spend": 4950.71,
+      "qualified_calls": 112
+    },
+    {
+      "agent_name": "Charleston Wade ",
+      "agent_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "issued_deals": 1,
+      "active_ap": 536.88,
+      "spend": 1652.68,
+      "qualified_calls": 36
+    },
+    {
+      "agent_name": "Unattributed",
+      "agent_id": null,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "spend": 819.37,
+      "qualified_calls": 0
+    },
+    {
+      "agent_name": "Alex Montague",
+      "agent_id": null,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "spend": 0,
+      "qualified_calls": 0
+    },
+    {
+      "agent_name": "Unmatched Agent",
+      "agent_id": null,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "spend": 0,
+      "qualified_calls": 0
+    },
+    {
+      "agent_name": "Vincent byron",
+      "agent_id": null,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "spend": 0,
+      "qualified_calls": 0
+    },
+    {
+      "agent_name": "Kaleb Ferguson",
+      "agent_id": null,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "spend": 0,
+      "qualified_calls": 0
+    },
+    {
+      "agent_name": "Wes St Fleur",
+      "agent_id": null,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "spend": 0,
+      "qualified_calls": 0
+    },
+    {
+      "agent_name": "Cliff Myrtil Myrtil",
+      "agent_id": null,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "spend": 0,
+      "qualified_calls": 0
+    }
+  ],
+  "totals": {
+    "total_issued_deals_in_dashboard": 91,
+    "total_active_ap_in_dashboard": 87810.16
+  }
+}

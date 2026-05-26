@@ -1,0 +1,120 @@
+{
+  "house_admin_user_id": "22222222-2222-2222-2222-222222222222",
+  "total_rows_assigned_to_house": 19,
+  "rows": [
+    {
+      "row_index": 35,
+      "client_name": "CYNTHIA  MITCHELL",
+      "agent_string_in_csv": "Kevin",
+      "ap_value": 360
+    },
+    {
+      "row_index": 41,
+      "client_name": "Marjarie   Skinner ",
+      "agent_string_in_csv": "KEVIN",
+      "ap_value": 359.52
+    },
+    {
+      "row_index": 42,
+      "client_name": "Robert Thomas",
+      "agent_string_in_csv": "House",
+      "ap_value": 1500
+    },
+    {
+      "row_index": 45,
+      "client_name": "Heath  Allen",
+      "agent_string_in_csv": "House",
+      "ap_value": 0
+    },
+    {
+      "row_index": 52,
+      "client_name": "NEVAEH  HENDERSON",
+      "agent_string_in_csv": "ALEX/KEV",
+      "ap_value": 0
+    },
+    {
+      "row_index": 60,
+      "client_name": "Debbie  White",
+      "agent_string_in_csv": "house",
+      "ap_value": 1200
+    },
+    {
+      "row_index": 61,
+      "client_name": "LARRY WHITE",
+      "agent_string_in_csv": "HOUSE",
+      "ap_value": 1766.88
+    },
+    {
+      "row_index": 62,
+      "client_name": "Starky Paulino",
+      "agent_string_in_csv": "house",
+      "ap_value": 1209.72
+    },
+    {
+      "row_index": 65,
+      "client_name": "Marco ",
+      "agent_string_in_csv": "HOUSE",
+      "ap_value": 3096.36
+    },
+    {
+      "row_index": 66,
+      "client_name": "ANDRE PORSCHE",
+      "agent_string_in_csv": "HOUSE",
+      "ap_value": 781.32
+    },
+    {
+      "row_index": 76,
+      "client_name": "LUCIANO Ruiz",
+      "agent_string_in_csv": "HOUSE",
+      "ap_value": 909
+    },
+    {
+      "row_index": 77,
+      "client_name": "Ronald Collins",
+      "agent_string_in_csv": "house",
+      "ap_value": 833.28
+    },
+    {
+      "row_index": 84,
+      "client_name": "LOIS LINDSTORM",
+      "agent_string_in_csv": "house",
+      "ap_value": 609.84
+    },
+    {
+      "row_index": 98,
+      "client_name": "Timothy Perkins",
+      "agent_string_in_csv": "HOUSE",
+      "ap_value": 908.48
+    },
+    {
+      "row_index": 104,
+      "client_name": "Jason Etokebe",
+      "agent_string_in_csv": "HOUSE",
+      "ap_value": 857.76
+    },
+    {
+      "row_index": 106,
+      "client_name": "Rhonda Higgns",
+      "agent_string_in_csv": "House",
+      "ap_value": 1289.88
+    },
+    {
+      "row_index": 108,
+      "client_name": "Maria Cortez",
+      "agent_string_in_csv": "HOUSE",
+      "ap_value": 1381.2
+    },
+    {
+      "row_index": 121,
+      "client_name": "Lillien Curtis",
+      "agent_string_in_csv": "House",
+      "ap_value": 619.68
+    },
+    {
+      "row_index": 126,
+      "client_name": "Annette Wesley",
+      "agent_string_in_csv": "House",
+      "ap_value": 1003.44
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Calls matching New Business flow default to UNKNOWN_REVIEW and are flagged for source queue review",
+  "matched_rows_count": 1,
+  "samples": [
+    {
+      "id": "4a169756-0740-4b61-bace-c4d3e80b4975",
+      "from_phone_normalized": "19547021162",
+      "to_did_normalized": "13059640080",
+      "call_flow_name": "Call flow New Bussiness 3min b",
+      "source_type": "UNKNOWN_REVIEW",
+      "needs_review": true,
+      "call_source_registry_id": null
+    }
+  ],
+  "assert_needs_review": true,
+  "assert_source_type": true
+}

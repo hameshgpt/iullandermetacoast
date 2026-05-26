@@ -1,0 +1,37 @@
+{
+  "audit_timestamp": "2026-05-25T15:11:00-07:00",
+  "files_audited": [
+    "app/(dashboard)/admin/marketing/call-performance/page.tsx",
+    "app/api/admin/call-performance/route.ts"
+  ],
+  "cpa_metric_analysis": {
+    "calculation": "spend / deals (total_spend / total_sold_deals for summary; row.spend / row.deals per-row)",
+    "api_route_location": "app/api/admin/call-performance/route.ts, line 61 (summary) and lines 90, 111, 135, 166 (per-row)",
+    "formula_verified": "blended_cpa = total_sold_deals > 0 ? total_spend / total_sold_deals : 0",
+    "this_is_paid_call_attribution": true,
+    "not_cost_per_qualified_call": true
+  },
+  "label_changes": [
+    {
+      "file": "app/(dashboard)/admin/marketing/call-performance/page.tsx",
+      "location": "summary stat card, line 119",
+      "before": "Blended CPA",
+      "after": "CPA (Paid-Call Attribution)",
+      "subtitle": "Spend / Attribution Deals (unchanged — already correct)"
+    },
+    {
+      "file": "app/(dashboard)/admin/marketing/call-performance/page.tsx",
+      "location": "table header column, line 163",
+      "before": "Blended CPA",
+      "after": "CPA (Paid-Call Attribution)"
+    }
+  ],
+  "cost_per_qualified_call_check": {
+    "exists_in_frontend": false,
+    "exists_in_api": false,
+    "note": "No 'cost_per_qualified_call' or 'Cost / Qualified Call' metric is currently displayed. The API computes ap_per_qualified_call (AP per qualified call) in the agent view but this is not labeled as CPA anywhere. No mislabeling found."
+  },
+  "api_route_labels": {
+    "note": "The API route (route.ts) returns raw numeric fields (blended_cpa, cpa) without string labels. All labeling is done in the frontend page.tsx. The API calculation logic (spend/deals) is correct and unchanged."
+  }
+}

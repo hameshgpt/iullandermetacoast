@@ -1,0 +1,205 @@
+{
+  "generated_at": "2026-05-25T13:28:39.470Z",
+  "existing_aliases": [
+    {
+      "name": "ALEX/KEV",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "active": true
+    },
+    {
+      "name": "Alex",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "active": true
+    },
+    {
+      "name": "Alex-Kev",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "active": true
+    },
+    {
+      "name": "AlexM",
+      "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "active": true
+    },
+    {
+      "name": "Belly",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "active": true
+    },
+    {
+      "name": "Buckley",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "active": true
+    },
+    {
+      "name": "Charleston Wade",
+      "user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "active": true
+    },
+    {
+      "name": "DJ Belly",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "active": true
+    },
+    {
+      "name": "Danny",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "active": true
+    },
+    {
+      "name": "HOUSE",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "active": true
+    },
+    {
+      "name": "House",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "active": true
+    },
+    {
+      "name": "James Plake",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "active": true
+    },
+    {
+      "name": "Jimmy",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "active": true
+    },
+    {
+      "name": "John Buckley",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "active": true
+    },
+    {
+      "name": "KEVIN",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "active": true
+    },
+    {
+      "name": "Kevin",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "active": true
+    },
+    {
+      "name": "Nixon Pierre",
+      "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "active": true
+    },
+    {
+      "name": "alex--",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "active": true
+    },
+    {
+      "name": "house",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "active": true
+    }
+  ],
+  "nextiva_agent_alias_coverage": [
+    {
+      "nextiva_name": "James Plake",
+      "has_alias": true,
+      "alias_user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "alias_is_active": true,
+      "needs_alias_creation": false
+    },
+    {
+      "nextiva_name": "Kaleb Ferguson",
+      "has_alias": false,
+      "alias_user_id": null,
+      "alias_is_active": false,
+      "needs_alias_creation": true
+    },
+    {
+      "nextiva_name": "Nixon Pierre",
+      "has_alias": true,
+      "alias_user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "alias_is_active": true,
+      "needs_alias_creation": false
+    },
+    {
+      "nextiva_name": "John Buckley",
+      "has_alias": true,
+      "alias_user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "alias_is_active": true,
+      "needs_alias_creation": false
+    },
+    {
+      "nextiva_name": "DJ Belly",
+      "has_alias": true,
+      "alias_user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "alias_is_active": true,
+      "needs_alias_creation": false
+    },
+    {
+      "nextiva_name": "Alex Montague",
+      "has_alias": false,
+      "alias_user_id": null,
+      "alias_is_active": false,
+      "needs_alias_creation": true
+    },
+    {
+      "nextiva_name": "Charleston Wade",
+      "has_alias": true,
+      "alias_user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "alias_is_active": true,
+      "needs_alias_creation": false
+    },
+    {
+      "nextiva_name": "Cliff Myrtil Myrtil",
+      "has_alias": false,
+      "alias_user_id": null,
+      "alias_is_active": false,
+      "needs_alias_creation": true
+    },
+    {
+      "nextiva_name": "Vincent byron",
+      "has_alias": false,
+      "alias_user_id": null,
+      "alias_is_active": false,
+      "needs_alias_creation": true
+    },
+    {
+      "nextiva_name": "Wes St Fleur",
+      "has_alias": false,
+      "alias_user_id": null,
+      "alias_is_active": false,
+      "needs_alias_creation": true
+    }
+  ],
+  "alias_creation_log": [
+    {
+      "alias_name": "Kaleb Ferguson",
+      "status": "NO_CRM_USER_FOUND",
+      "action_needed": "Create reporting identity user first, then create alias"
+    },
+    {
+      "alias_name": "Alex Montague",
+      "status": "NO_CRM_USER_FOUND",
+      "action_needed": "Create reporting identity user first, then create alias"
+    },
+    {
+      "alias_name": "Cliff Myrtil Myrtil",
+      "status": "NO_CRM_USER_FOUND",
+      "action_needed": "Create reporting identity user first, then create alias"
+    },
+    {
+      "alias_name": "Vincent byron",
+      "status": "NO_CRM_USER_FOUND",
+      "action_needed": "Create reporting identity user first, then create alias"
+    },
+    {
+      "alias_name": "Wes St Fleur",
+      "status": "NO_CRM_USER_FOUND",
+      "action_needed": "Create reporting identity user first, then create alias"
+    }
+  ],
+  "summary": {
+    "agents_with_alias": 5,
+    "agents_missing_alias": 5,
+    "aliases_created_this_run": 0,
+    "agents_needing_user_creation": 5
+  }
+}

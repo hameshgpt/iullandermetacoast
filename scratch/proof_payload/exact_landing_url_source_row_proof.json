@@ -1,0 +1,6 @@
+{
+  "source_rows_with_mypolicyhelpdesk_url": 0,
+  "bankers_life_natural_confidence": "MEDIUM",
+  "bankers_life_natural_reason": "Matched carrier alias slug: \"bankers life\"",
+  "validation": "SUCCESS: Raw imported Google Ads spend rows did not contain mypolicyhelpdesk landing URL. Bankers Life is naturally suggested as MEDIUM confidence alias slug match to Bankers Life Bankers Life alias."
+}

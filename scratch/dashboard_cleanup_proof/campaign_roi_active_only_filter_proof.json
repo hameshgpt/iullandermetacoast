@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-05-25T18:06:07.062Z",
+  "url": "/api/admin/reporting/carrier-flips?period=ALL_TIME",
+  "totals": {
+    "applications": 209,
+    "policies_placed": 209,
+    "placement_rate": 0,
+    "written_premium": 212790.3,
+    "placed_premium": 212790.3,
+    "median_premium": 823.92,
+    "avg_premium": 1018.1354066985646,
+    "est_agency_gross": 0,
+    "est_agent_commission": 0,
+    "est_net_margin": 0,
+    "paid_commission": 0,
+    "chargeback_count": 0
+  },
+  "expected_active_applications": 209,
+  "expected_active_ap": 212790.3,
+  "actual_applications": 209,
+  "actual_ap": 212790.3,
+  "matches_active_book": true,
+  "cancelled_excluded": true,
+  "fix": "Added a.status = 'ISSUED' filter to carrier-flips.repo.ts app_base CTE"
+}

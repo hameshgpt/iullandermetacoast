@@ -1,0 +1,8 @@
+{
+  "do_imported_rows_currently_include_did_number": false,
+  "do_imported_rows_currently_include_did_label": false,
+  "do_imported_rows_currently_include_landing_url": "Almost none (only 1 Bankers Life dummy row has 'https://example.com')",
+  "does_webhook_query_carrier_did_inventory_directly": false,
+  "does_webhook_only_use_paid_media_campaign_mappings": true,
+  "why_did_163_rows_remain_unallocated_after_import": "Because there were 0 active campaign mappings in the database when the spend rows were imported, and the imported webhook rows did not contain any valid did_number or landing_url fields to match carrier inventory automatically inside the webhook."
+}

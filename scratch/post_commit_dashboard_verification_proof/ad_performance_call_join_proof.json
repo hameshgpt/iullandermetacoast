@@ -1,0 +1,4 @@
+{
+  "agent_paid_media_facts_count": 0,
+  "note": "agent_paid_media_facts has 0 rows for calls because spend_allocations has no agent-level allocations for the imported batch yet."
+}

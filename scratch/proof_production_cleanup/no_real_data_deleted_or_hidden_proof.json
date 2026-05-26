@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-05-25T22:27:07.779Z",
+  "batch_id": "CLEANUP_BATCH_2026-05-25T22-27-05-918Z",
+  "checks": {
+    "sold_import_rows_incorrectly_marked": 0,
+    "real_agents_incorrectly_marked": 0,
+    "call_facts_incorrectly_marked": 0,
+    "active_book_count": "N/A"
+  },
+  "verdict": "PASS: No real data was touched"
+}

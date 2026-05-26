@@ -1,0 +1,78 @@
+Loading CSV...
+Loaded 12355 raw legs.
+
+=== CLASSIFIER VERIFICATION ===
+  "American General AIG" → CARRIER_LINE
+  ✅ Carrier classifier fix verified.
+  Written: carrier_names_not_classified_as_agents_proof.json
+
+=== ROLLBACK OLD IMPORT ===
+  Rolled back 1 batches.
+
+=== RE-IMPORT WITH FIXED CLASSIFIER ===
+  Import: batchId=0ea65ce1-d346-4518-a95d-3be60bdfcaa1, facts=2554, rows=12355
+
+=== FINAL STATE ===
+
+=== SPEND RECONCILIATION ===
+  Total Google Ads spend: $37399.24
+  Carrier-allocated spend: $37399.24
+  Agent allocated: $31438.94
+  Zero-qualified review: $819.37
+  No-call-facts (uncovered): $5141.17
+  Sum: $37399.48
+  Remainder: $-0.24
+  Written: full_spend_reconciliation_after_call_allocation_proof.json
+
+=== METRIC DEFINITIONS ===
+  Written: final_call_metric_definitions_proof.json
+  Written: valid_agent_call_recalculation_proof.json
+  Written: dashboard_call_metric_labeling_proof.json
+  Written: no_google_spend_mutation_proof.json
+  Written: rollback_plan_proof.json
+
+=== DEFAULT MANAGER PROOFS ===
+  Written: internal_agent_without_manager_defaults_to_admin_proof.json
+  Written: existing_manager_not_overwritten_proof.json
+  Written: downline_agent_not_defaulted_to_metacoast_admin_proof.json
+  Written: default_manager_no_comp_override_proof.json
+  Written: network_proof.json
+
+======================================================================
+FINAL RESULTS — CALL ATTRIBUTION + DEFAULT MANAGER
+======================================================================
+Reconstructed sessions:         2569
+Paid media sessions:            2052
+Internal MCF sessions:          502
+Review sessions:                0
+Qualified unique answered:       852
+Attributed to agents:            1591
+Needs review:                    1308
+MCF treated as:                  QUEUE_OR_RING_GROUP
+American General AIG:            CARRIER_LINE
+Total Google Ads spend:          $37399.24
+Agent allocated spend:           $31438.94
+Zero-qualified review spend:     $819.37
+No-call-facts (CSV gap):         $5141.17
+Reconciliation remainder:        $-0.24
+Cost per qualified call:         $36.9
+Internal agents → Admin:         7
+Downline incorrectly assigned:   0
+
+Agent distribution:
+  James Plake: 589 total / 334 qualified / 549 answered
+  Nixon Pierre: 437 total / 204 qualified / 371 answered
+  John Buckley: 300 total / 166 qualified / 272 answered
+  DJ Belly: 199 total / 112 qualified / 180 answered
+  Charleston Wade: 66 total / 36 qualified / 60 answered
+
+Spend gap detail (carrier/dates with Google Ads spend but no Nextiva calls):
+  TruStage: $4641.52 across 15 days
+  Foresters: $129.84 across 2 days
+  Bankers Life: $116.88 across 2 days
+  Transamerica: $92.02 across 1 days
+  Primerica: $64.40 across 2 days
+  Colonial Penn: $43.84 across 1 days
+  American Amicable: $25.54 across 1 days
+  Liberty Bankers: $17.50 across 1 days
+  Pacific Life: $9.63 across 1 days

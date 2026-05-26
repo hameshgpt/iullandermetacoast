@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-05-25T15:26:38.287Z",
+  "before": {
+    "matched_calls": 1591,
+    "unmatched_calls": 963,
+    "qualified_calls": 852,
+    "agent_spend": 31438.94,
+    "company_review": 819.37
+  },
+  "after": {
+    "matched_calls": 2172,
+    "unmatched_calls": 382,
+    "qualified_calls": 1274,
+    "agent_spend": 31807.59,
+    "company_review": 5591.47
+  },
+  "delta": {
+    "matched_gained": 581,
+    "unmatched_reduced": 581,
+    "qualified_gained": 422,
+    "agent_spend_gained": 368.65,
+    "review_change": 4772.1
+  }
+}

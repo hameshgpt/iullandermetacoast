@@ -1,0 +1,63 @@
+{
+  "total_imported_rows": 163,
+  "rows_with_did": 0,
+  "rows_with_landing_url": 2,
+  "rows_with_did_label": 0,
+  "sample_rows": [
+    {
+      "id": "1bd04072-9dfd-4bc1-bf71-1904dcb20730",
+      "campaign_name": "Bankers Life - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "metadata": {
+        "leads": 0,
+        "keyword_id": "UNSPECIFIED",
+        "sold_deals": 0,
+        "qualified_calls": 0
+      }
+    },
+    {
+      "id": "ab494e06-ad4a-42df-bb57-92720778b752",
+      "campaign_name": "Bankers Life - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "metadata": {
+        "leads": 0,
+        "keyword_id": "UNSPECIFIED",
+        "sold_deals": 0,
+        "qualified_calls": 0
+      }
+    },
+    {
+      "id": "b16f641b-331c-4d17-a0f0-79f3ae8149d0",
+      "campaign_name": "Bankers Life - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "metadata": {
+        "leads": 0,
+        "keyword_id": "UNSPECIFIED",
+        "sold_deals": 0,
+        "qualified_calls": 0
+      }
+    },
+    {
+      "id": "34202abb-db93-444d-86e0-da0dc4666052",
+      "campaign_name": "Bankers Life - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "metadata": {
+        "leads": 0,
+        "keyword_id": "UNSPECIFIED",
+        "sold_deals": 0,
+        "qualified_calls": 0
+      }
+    },
+    {
+      "id": "f0d022ef-eaec-4283-bdf5-7c2a61c0c3df",
+      "campaign_name": "Bankers Life - Search - Exact",
+      "ad_group_name": "Ad group 1",
+      "metadata": {
+        "leads": 0,
+        "keyword_id": "UNSPECIFIED",
+        "sold_deals": 0,
+        "qualified_calls": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "unmapped_agent_strings_found": [
+    "jimmy",
+    "alex--",
+    "alexm"
+  ],
+  "total_unmapped_rows": 16,
+  "action": "All unmapped rows are forced into REVIEW status. They will NOT be committed as ACTIVE policies and agent_id will remain null in staging.",
+  "rows": [
+    {
+      "row_index": 0,
+      "client_name": "Rhonda Tietge",
+      "agent_string_in_csv": "Jimmy",
+      "ap_value": 2409,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 1,
+      "client_name": "James Tietge",
+      "agent_string_in_csv": "Jimmy",
+      "ap_value": 3526.44,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 7,
+      "client_name": "Christina McPherson",
+      "agent_string_in_csv": "Jimmy",
+      "ap_value": 900,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 58,
+      "client_name": "Germyah Rodgers",
+      "agent_string_in_csv": "alex--",
+      "ap_value": 932.4,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 186,
+      "client_name": "Valaree Baxter",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 651.12,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 190,
+      "client_name": "DALE WHEELER",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 417,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 193,
+      "client_name": "YOLANDA WHEELER",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 1099.56,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 197,
+      "client_name": "LINDA DOUGHER",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 868.8,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 201,
+      "client_name": "WILLIAM PICARELLI",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 1442.88,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 211,
+      "client_name": "THEODIUS CLARK",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 1987.8,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 216,
+      "client_name": "FILIBERTO HERNANDEZ",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 1699.8,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 217,
+      "client_name": "SHELIA HERNANDEZ",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 614.52,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 225,
+      "client_name": "TERESA PACK",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 930.12,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 227,
+      "client_name": "ALEXANDER WALDRON",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 3636,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 236,
+      "client_name": "James Webbs",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 3353.64,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    },
+    {
+      "row_index": 238,
+      "client_name": "RAYMOND ROBINSON",
+      "agent_string_in_csv": "AlexM",
+      "ap_value": 1601.4,
+      "proposed_action": "Place in REVIEW queue until admin maps this agent string to a user identity."
+    }
+  ]
+}

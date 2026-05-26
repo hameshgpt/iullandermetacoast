@@ -1,0 +1,4 @@
+{
+  "rollback_strategy": "DELETE FROM policies WHERE created_at > [timestamp_of_commit]",
+  "transaction": "Run entire ingestion inside a BEGIN/COMMIT block."
+}

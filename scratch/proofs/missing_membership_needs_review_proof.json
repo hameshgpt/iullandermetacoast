@@ -1,0 +1,9 @@
+{
+  "scenario": "Matched dialer agent has no active primary membership",
+  "agent_name": "No Membership",
+  "organization_id": null,
+  "needs_review": true,
+  "confidence": "MEDIUM",
+  "is_qualified": false,
+  "correct_needs_review_rule_followed": true
+}

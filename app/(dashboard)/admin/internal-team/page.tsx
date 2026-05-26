@@ -392,6 +392,8 @@ export default function InternalTeamPage() {
                                 <th className="px-6 py-3.5 whitespace-nowrap">Internal Member</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Email</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Role</th>
+                                <th className="px-6 py-3.5 whitespace-nowrap">Login Status</th>
+                                <th className="px-6 py-3.5 whitespace-nowrap">Org</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Reports To</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap text-right">Actions</th>
                             </tr>
@@ -408,6 +410,16 @@ export default function InternalTeamPage() {
                                             {member.role === 'ADMIN' ? 'Master Admin' : member.membership_role === 'ORG_MANAGER' ? 'Internal Manager' : 'Internal Agent'}
                                         </span>
                                     </td>
+                                    <td className="px-6 py-4">
+                                        <span className={`inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset ${
+                                            member.login_status === 'ACTIVE' ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20' :
+                                            member.login_status === 'INVITE_PENDING' ? 'bg-amber-50 text-amber-700 ring-amber-600/20' :
+                                            'bg-slate-50 text-slate-500 ring-slate-500/10'
+                                        }`}>
+                                            {member.login_status || 'NO_LOGIN'}
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 text-slate-500 text-[13px]">{member.org_name || 'N/A'}</td>
                                     <td className="px-6 py-4 text-slate-500">
                                         {member.manager_first_name ? `${member.manager_first_name} ${member.manager_last_name}` : 'N/A'}
                                     </td>
@@ -440,7 +452,7 @@ export default function InternalTeamPage() {
                             ))}
                             {team.length === 0 && (
                                 <tr>
-                                    <td colSpan={5} className="px-6 py-8 text-center text-slate-400">No internal team members found.</td>
+                                    <td colSpan={7} className="px-6 py-8 text-center text-slate-400">No internal team members found.</td>
                                 </tr>
                             )}
                         </tbody>

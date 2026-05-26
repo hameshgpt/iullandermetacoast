@@ -1,0 +1,9 @@
+{
+  "warning": "CRITICAL: Annual Premium (AP) data is NOT present in production.",
+  "impacts": [
+    "Agent AP is 0",
+    "Close rates are 0%",
+    "True Agent CPA cannot be calculated",
+    "Carrier CPA from sold policies cannot be calculated"
+  ]
+}

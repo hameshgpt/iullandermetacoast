@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-05-25T15:26:38.409Z",
+  "agent": "Kaleb Ferguson",
+  "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+  "calls": {
+    "total": 581,
+    "paid": 451,
+    "qualified": 422,
+    "paid_qualified": 322
+  },
+  "spend": 8042.93,
+  "book": {
+    "deals": 87,
+    "ap": 92250.42
+  },
+  "cpa": 92.45,
+  "visible_in_paid_call_cpa": true
+}

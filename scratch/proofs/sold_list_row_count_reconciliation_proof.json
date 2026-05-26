@@ -1,0 +1,9 @@
+{
+  "total_csv_rows": 250,
+  "header_rows": 1,
+  "blank_rows_excluded": 0,
+  "invalid_rows_excluded": 1,
+  "valid_sold_rows": 248,
+  "final_preview_count": 248,
+  "reason": "Rows with no discernible phone/name or fully blank are excluded."
+}

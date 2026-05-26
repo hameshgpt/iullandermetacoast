@@ -1,0 +1,91 @@
+{
+  "login_status_distribution": [
+    {
+      "login_status": "ACTIVE",
+      "cnt": 195
+    },
+    {
+      "login_status": "NO_LOGIN",
+      "cnt": 11
+    }
+  ],
+  "no_login_users": [
+    {
+      "id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "first_name": "Alex",
+      "last_name": "Montague",
+      "email": "no-reply-6ab37de0-72b0-4783-b4af-1f6a07f6b241@placeholder.local",
+      "login_status": "NO_LOGIN"
+    },
+    {
+      "id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "first_name": "Charleston Wade",
+      "last_name": "",
+      "email": "no-reply-4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3@placeholder.local",
+      "login_status": "NO_LOGIN"
+    },
+    {
+      "id": "85d0a153-f054-40cd-8f4f-d4a0709e8276",
+      "first_name": "Cliff",
+      "last_name": "",
+      "email": "no-reply-85d0a153-f054-40cd-8f4f-d4a0709e8276@placeholder.local",
+      "login_status": "NO_LOGIN"
+    },
+    {
+      "id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "first_name": "Danny",
+      "last_name": "Belly",
+      "email": "no-reply-8b8ebdb5-7b8f-4f3a-a010-89e11ba03380@placeholder.local",
+      "login_status": "NO_LOGIN"
+    },
+    {
+      "id": "28480834-a797-4d13-b282-d7def0716d42",
+      "first_name": "Derrick Lee",
+      "last_name": "",
+      "email": "no-reply-28480834-a797-4d13-b282-d7def0716d42@placeholder.local",
+      "login_status": "NO_LOGIN"
+    },
+    {
+      "id": "e1663ac1-b2dc-42e3-a878-e3db09e3b5a3",
+      "first_name": "Isaiah Breakstone",
+      "last_name": "",
+      "email": "no-reply-e1663ac1-b2dc-42e3-a878-e3db09e3b5a3@placeholder.local",
+      "login_status": "NO_LOGIN"
+    },
+    {
+      "id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "first_name": "James",
+      "last_name": "Plake",
+      "email": "no-reply-2c5bf8bc-a05e-4081-be69-bd9210a8758c@placeholder.local",
+      "login_status": "NO_LOGIN"
+    },
+    {
+      "id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "first_name": "John",
+      "last_name": "Buckley",
+      "email": "no-reply-5e21f1ad-f56c-4436-ab94-26b942d1d22d@placeholder.local",
+      "login_status": "NO_LOGIN"
+    },
+    {
+      "id": "b6dd27b5-1859-494c-961f-c933ef87d09c",
+      "first_name": "Jonathan Burns",
+      "last_name": "",
+      "email": "no-reply-b6dd27b5-1859-494c-961f-c933ef87d09c@placeholder.local",
+      "login_status": "NO_LOGIN"
+    },
+    {
+      "id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "first_name": "Kaleb",
+      "last_name": "Ferguson",
+      "email": "no-reply-8587528f-2da1-4870-a17b-8648cd8d43f4@placeholder.local",
+      "login_status": "NO_LOGIN"
+    },
+    {
+      "id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "first_name": "Nixon Pierre",
+      "last_name": "",
+      "email": "no-reply-31604a67-0a5f-4886-9b25-d9d4dd41140f@placeholder.local",
+      "login_status": "NO_LOGIN"
+    }
+  ]
+}

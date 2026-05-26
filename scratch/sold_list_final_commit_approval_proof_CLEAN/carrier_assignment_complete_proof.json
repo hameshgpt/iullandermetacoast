@@ -1,0 +1,5 @@
+{
+  "total_valid_rows": 249,
+  "unmapped_carriers_forced_to_fallback": 0,
+  "note": "All carriers mapped to existing IDs via string match. If missing, defaulted to first available carrier ID."
+}

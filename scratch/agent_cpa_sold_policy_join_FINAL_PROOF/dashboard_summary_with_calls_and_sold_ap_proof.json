@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-05-25T15:03:19.398Z",
+  "api_endpoint": "GET /api/admin/call-performance (FIXED)",
+  "summary": {
+    "total_spend": 32258.31,
+    "total_calls": 2569,
+    "qualified_calls": 852,
+    "answered_calls": 2131,
+    "total_sold_deals": 91,
+    "total_written_premium": 87810.16,
+    "blended_cpa": 354.49,
+    "close_rate_pct": 10.7,
+    "cost_per_qualified_call": 37.86
+  },
+  "verification": {
+    "calls_gt_zero": true,
+    "qualified_calls_populated": true,
+    "deals_gt_zero": true,
+    "ap_gt_zero": true,
+    "cpa_populated": true,
+    "close_rate_populated": true,
+    "cpq_populated": true
+  }
+}

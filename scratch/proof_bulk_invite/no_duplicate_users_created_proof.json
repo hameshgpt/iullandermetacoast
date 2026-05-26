@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-05-26T16:08:19.558Z",
+  "total_users": 205,
+  "expected": 205,
+  "duplicate_alex_montague_removed": {
+    "id": "0c4bedda-5e6f-4460-a66e-89265e4c6f18",
+    "had_apps": 0,
+    "had_policies": 0,
+    "had_calls": 0,
+    "reason": "Empty self-signup duplicate"
+  },
+  "net_change": "206 - 1 dupe = 205",
+  "verdict": "PASS"
+}

@@ -1,0 +1,47 @@
+{
+  "audit_timestamp": "2026-05-25T15:11:00-07:00",
+  "file_modified": "lib/repositories/leaderboards.repo.ts",
+  "changes": [
+    {
+      "function": "getLiveLeaderboard",
+      "location": "lines 155-158",
+      "period_filters": {
+        "ALL_TIME": {
+          "before": "dateClause = '' (no filter)",
+          "after": "dateClause = '' (no filter — unchanged, correct)",
+          "effective_sql": "WHERE a.status NOT IN ('CANCELLED', 'DRAFT', 'DECLINED', 'NOT_TAKEN')"
+        },
+        "DAY": {
+          "before": "AND a.submission_date >= current_date",
+          "after": "AND COALESCE(a.effective_date, a.created_at) >= current_date"
+        },
+        "WEEK": {
+          "before": "AND a.submission_date >= date_trunc('week', current_date)",
+          "after": "AND COALESCE(a.effective_date, a.created_at) >= date_trunc('week', current_date)"
+        },
+        "MONTH": {
+          "before": "AND a.submission_date >= date_trunc('month', current_date)",
+          "after": "AND COALESCE(a.effective_date, a.created_at) >= date_trunc('month', current_date)"
+        }
+      }
+    },
+    {
+      "function": "fetchWrittenMetrics",
+      "location": "line 17",
+      "before": "buildDateClause('a.submission_date', filters)",
+      "after": "buildDateClause('COALESCE(a.effective_date, a.created_at)', filters)"
+    },
+    {
+      "function": "fetchFinancialLeaderboardMetrics",
+      "location": "line 73",
+      "before": "COALESCE(p.effective_date, a.submission_date, pc.created_at)",
+      "after": "COALESCE(p.effective_date, a.created_at)"
+    }
+  ],
+  "rationale": "COALESCE(a.effective_date, a.created_at) prefers the policy effective_date when available (most accurate business date), and falls back to created_at which is a NOT NULL database-generated timestamp guaranteed to exist for all applications, including imports.",
+  "service_file_checked": {
+    "file": "lib/services/leaderboards.service.ts",
+    "uses_submission_date_directly": false,
+    "note": "The admin leaderboard service (constructLeaderboardService) delegates all date filtering to the repository functions via buildDateClause. It does not construct raw SQL with submission_date. The fix in the repository layer covers both the live leaderboard and the admin service path."
+  }
+}

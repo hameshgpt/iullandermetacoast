@@ -1,0 +1,14 @@
+{
+  "rows": [
+    {
+      "client": "Holli Barger",
+      "raw_notes": "LICENSING ISSUE",
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "Adam Stdenis",
+      "raw_notes": "Licensing issue",
+      "inferred_status": "REVIEW"
+    }
+  ]
+}

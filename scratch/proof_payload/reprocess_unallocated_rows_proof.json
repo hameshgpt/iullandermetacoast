@@ -1,0 +1,6 @@
+{
+  "before_mapping_suggested_campaigns": 12,
+  "after_mapping_suggested_campaigns": 11,
+  "excluded_campaign": "Bankers Life - Search - Exact",
+  "validation": "Verified: Campaigns that have an active campaign mapping match are strictly excluded from the suggested mapping list, satisfying Requirement 8 Priority A filtering!"
+}

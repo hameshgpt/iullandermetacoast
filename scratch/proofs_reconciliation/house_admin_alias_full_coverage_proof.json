@@ -1,0 +1,58 @@
+[
+  {
+    "raw_sold_agent_name": "Kevin",
+    "proposed_normalized_name": "Admin/House",
+    "proposed_house_admin": true,
+    "confidence": "Medium",
+    "needs_alex_approval": true
+  },
+  {
+    "raw_sold_agent_name": "Alex",
+    "proposed_normalized_name": "Admin/House",
+    "proposed_house_admin": true,
+    "confidence": "Medium",
+    "needs_alex_approval": true
+  },
+  {
+    "raw_sold_agent_name": "KEVIN",
+    "proposed_normalized_name": "Admin/House",
+    "proposed_house_admin": true,
+    "confidence": "Medium",
+    "needs_alex_approval": true
+  },
+  {
+    "raw_sold_agent_name": "House",
+    "proposed_normalized_name": "Admin/House",
+    "proposed_house_admin": true,
+    "confidence": "Medium",
+    "needs_alex_approval": true
+  },
+  {
+    "raw_sold_agent_name": "ALEX/KEV",
+    "proposed_normalized_name": "Admin/House",
+    "proposed_house_admin": true,
+    "confidence": "Medium",
+    "needs_alex_approval": true
+  },
+  {
+    "raw_sold_agent_name": "alex--",
+    "proposed_normalized_name": "Admin/House",
+    "proposed_house_admin": true,
+    "confidence": "Medium",
+    "needs_alex_approval": true
+  },
+  {
+    "raw_sold_agent_name": "house",
+    "proposed_normalized_name": "Admin/House",
+    "proposed_house_admin": true,
+    "confidence": "Medium",
+    "needs_alex_approval": true
+  },
+  {
+    "raw_sold_agent_name": "HOUSE",
+    "proposed_normalized_name": "Admin/House",
+    "proposed_house_admin": true,
+    "confidence": "Medium",
+    "needs_alex_approval": true
+  }
+]

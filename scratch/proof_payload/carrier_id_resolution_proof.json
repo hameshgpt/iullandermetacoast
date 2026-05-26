@@ -1,0 +1,8 @@
+{
+  "campaign_name": "Bankers Life - Search - Exact",
+  "carrier": "Bankers Life",
+  "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+  "canonical_bankers_life_carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+  "is_carrier_id_populated": true,
+  "validation": "SUCCESS: carrier_id was resolved from the fallback carrier/alias tables and stamped successfully."
+}

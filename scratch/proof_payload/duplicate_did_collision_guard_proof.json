@@ -1,0 +1,13 @@
+{
+  "duplicate_active_did_collisions": 0,
+  "is_collision_free": true,
+  "american_amicable_status": [
+    {
+      "id": "f051d14a-46d0-451a-8baa-141d2e37c7d0",
+      "carrier_name": "American Amicable",
+      "did_number": "8889847005",
+      "is_active": true
+    }
+  ],
+  "validation": "SUCCESS: No active DID number matches multiple carriers. American Amicable remains single, active, and collision-free with DID 8889847005."
+}

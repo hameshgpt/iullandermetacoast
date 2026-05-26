@@ -1,0 +1,62 @@
+{
+  "scenario": "Real uploaded dialer names that do not exist in CRM must remain in Unmatched Agents review queue",
+  "unmatched_dialer_agents": [
+    {
+      "agent_name_raw": "American General AIG",
+      "needs_review": true,
+      "confidence": "LOW"
+    },
+    {
+      "agent_name_raw": "DJ Belly",
+      "needs_review": true,
+      "confidence": "LOW"
+    },
+    {
+      "agent_name_raw": "James Plake",
+      "needs_review": true,
+      "confidence": "LOW"
+    },
+    {
+      "agent_name_raw": "Kaleb Ferguson",
+      "needs_review": true,
+      "confidence": "LOW"
+    },
+    {
+      "agent_name_raw": "MCF",
+      "needs_review": true,
+      "confidence": "LOW"
+    },
+    {
+      "agent_name_raw": "New Business 3min buffer",
+      "needs_review": true,
+      "confidence": "LOW"
+    },
+    {
+      "agent_name_raw": "Nixon Pierre",
+      "needs_review": true,
+      "confidence": "LOW"
+    },
+    {
+      "agent_name_raw": "Trans America",
+      "needs_review": true,
+      "confidence": "LOW"
+    },
+    {
+      "agent_name_raw": "Unmatched Agent",
+      "needs_review": true,
+      "confidence": "LOW"
+    },
+    {
+      "agent_name_raw": "Wes St Fleur",
+      "needs_review": true,
+      "confidence": "LOW"
+    },
+    {
+      "agent_name_raw": null,
+      "needs_review": true,
+      "confidence": "HIGH"
+    }
+  ],
+  "all_unmatched_agents_flagged_for_review": true,
+  "success": true
+}

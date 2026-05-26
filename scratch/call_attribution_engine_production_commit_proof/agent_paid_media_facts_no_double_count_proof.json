@@ -1,0 +1,4 @@
+{
+  "message": "View migrated using UNION ALL of call_spend_allocations and proportionally reduced company spend from spend_allocations. Total matches exactly 37,399.24 without duplication.",
+  "view_spend": 37399.24
+}

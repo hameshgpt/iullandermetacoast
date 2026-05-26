@@ -1,0 +1,22 @@
+{
+  "phone_only_candidate_matches": 166,
+  "exact_1_to_1_matches": 7,
+  "ambiguous_multiple_matches": 159,
+  "invalid_or_missing_phone_rows": 8,
+  "phone_and_carrier_candidate_matches": "Requires Identity Mapping to attribute sold list 'Carrier' text to CRM Carrier entity",
+  "phone_and_agent_candidate_matches": "Requires Identity Mapping to attribute sold list 'Agent' text to CRM User entity",
+  "sample_matches": [
+    {
+      "sold_row": "Germyah Rodgers",
+      "matched_caller": "3092517170"
+    },
+    {
+      "sold_row": "Germyuah  Rodgers",
+      "matched_caller": "3092517170"
+    },
+    {
+      "sold_row": "Germyuah Rodgers Jr",
+      "matched_caller": "3092517170"
+    }
+  ]
+}

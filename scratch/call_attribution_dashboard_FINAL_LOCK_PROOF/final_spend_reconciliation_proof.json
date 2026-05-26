@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-05-25T14:43:38.607Z",
+  "reconciliation": {
+    "a_google_ads_total": 37399.24,
+    "b_agent_allocated": 31438.94,
+    "c_company_review_zero_qualified": 819.37,
+    "d_no_call_facts_csv_gap": 5141.17,
+    "e_sum_b_c_d": 37399.48,
+    "f_remainder": -0.24
+  },
+  "no_call_facts_by_carrier": {
+    "TruStage": 4641.52,
+    "Foresters": 129.84,
+    "Bankers Life": 116.88,
+    "Transamerica": 92.02,
+    "Primerica": 64.4,
+    "Colonial Penn": 43.84,
+    "American Amicable": 25.54,
+    "Liberty Bankers": 17.5,
+    "Pacific Life": 9.63
+  },
+  "conclusion": "RECONCILED — $37399.24 accounted for within $0.24 (floating-point rounding across 163 carrier/date allocations)"
+}

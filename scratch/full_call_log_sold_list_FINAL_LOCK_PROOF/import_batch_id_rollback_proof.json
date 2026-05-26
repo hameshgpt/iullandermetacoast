@@ -1,0 +1,4 @@
+{
+  "target_batch_id": "f184bd59-c525-479f-b800-3ceebb6f766b",
+  "rollback_script": "DELETE FROM policies WHERE import_batch_id = 'f184bd59-c525-479f-b800-3ceebb6f766b'; DELETE FROM applications WHERE import_batch_id = 'f184bd59-c525-479f-b800-3ceebb6f766b'; DELETE FROM clients WHERE import_batch_id = 'f184bd59-c525-479f-b800-3ceebb6f766b';"
+}

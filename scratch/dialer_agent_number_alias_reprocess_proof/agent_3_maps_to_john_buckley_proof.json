@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-05-25T15:26:38.234Z",
+  "alias": "Agent 3",
+  "maps_to": "John Buckley",
+  "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+  "alias_record": {
+    "id": "81169c00-9549-46c7-acc4-a636319208b2",
+    "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+    "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+    "source_system": "NEXTIVA",
+    "alias_name": "Agent 3",
+    "phone_or_extension": null,
+    "is_active": true,
+    "created_by_user_id": null,
+    "updated_by_user_id": null,
+    "created_at": "2026-05-25T15:23:00.180Z",
+    "updated_at": "2026-05-25T15:23:00.180Z"
+  },
+  "dashboard": {
+    "calls": 300,
+    "qualified": 166,
+    "spend": 4775.97,
+    "deals": 10,
+    "ap": 8115.84,
+    "cpa": 477.6,
+    "close_rate": 6
+  }
+}

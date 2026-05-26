@@ -1,0 +1,32 @@
+{
+  "design": "Create specialized staging tables strictly for the sold list.",
+  "table_sold_import_batches": {
+    "columns": [
+      "id",
+      "uploaded_by_id",
+      "filename",
+      "status (PENDING, MAPPED, CLEARED)",
+      "row_count",
+      "created_at"
+    ]
+  },
+  "table_sold_import_rows": {
+    "columns": [
+      "id",
+      "batch_id",
+      "source_row_number",
+      "raw_row_json",
+      "row_hash",
+      "validation_status",
+      "parsed_first_name",
+      "parsed_last_name",
+      "parsed_phone",
+      "parsed_ap",
+      "inferred_status",
+      "matched_agent_id",
+      "matched_carrier_id",
+      "target_policy_id"
+    ]
+  },
+  "workflow": "Rows stay in sold_import_rows until validation_status = 'CLEARED'. Then and only then are they propagated to clients/applications/policies."
+}

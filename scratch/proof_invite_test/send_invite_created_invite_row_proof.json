@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-05-26T02:10:55.148Z",
+  "test_email": "james.plake.jr@gmail.com",
+  "invites_found": 1,
+  "latest_invite": {
+    "id": "030625bf-e01f-4f79-85b2-5f079d947b6c",
+    "email": "james.plake.jr@gmail.com",
+    "first_name": "James",
+    "last_name": "Plake",
+    "status": "PENDING",
+    "invited_role": "ORG_AGENT",
+    "has_token": true,
+    "expires_at": "2026-06-02T02:10:54.598Z",
+    "created_at": "2026-05-26T02:10:54.598Z"
+  },
+  "has_token_hash": true
+}

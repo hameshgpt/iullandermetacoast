@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-05-25T14:26:42.944Z",
+  "batch_id": "0ea65ce1-d346-4518-a95d-3be60bdfcaa1",
+  "rollback_steps": [
+    "DELETE FROM call_spend_allocations WHERE call_fact_id IN (SELECT id FROM call_facts WHERE import_batch_id = '0ea65ce1-d346-4518-a95d-3be60bdfcaa1')",
+    "DELETE FROM call_facts WHERE import_batch_id = '0ea65ce1-d346-4518-a95d-3be60bdfcaa1'",
+    "DELETE FROM call_import_rows WHERE import_batch_id = '0ea65ce1-d346-4518-a95d-3be60bdfcaa1'",
+    "DELETE FROM call_import_batches WHERE id = '0ea65ce1-d346-4518-a95d-3be60bdfcaa1'"
+  ],
+  "safety": "All rollback operations are idempotent. Google Ads spend data is never touched."
+}

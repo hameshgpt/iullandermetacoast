@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-05-26T16:08:19.561Z",
+  "agents": [
+    {
+      "name": "James Plake",
+      "email": "james.plake.jr@gmail.com",
+      "action": "RESEND_INVITE",
+      "invite_id": "913239f5-988d-4a4c-adea-00beb97a542c",
+      "invite_has_token": true
+    },
+    {
+      "name": "Alex Montague",
+      "email": "alexmontague@icloud.com",
+      "action": "SEND_INVITE",
+      "invite_id": "2b75d4e9-d754-4c66-a860-9ac9c3c0f79d",
+      "invite_has_token": true
+    },
+    {
+      "name": "John Buckley",
+      "email": "jpbpbgfl@yahoo.com",
+      "action": "SEND_INVITE",
+      "invite_id": "c96ba8e5-172e-46d9-819b-61f74f53f66f",
+      "invite_has_token": true
+    },
+    {
+      "name": "Danny Belly",
+      "email": "weareomw@gmail.com",
+      "action": "SEND_INVITE",
+      "invite_id": "57961137-2df2-4d4d-9bf0-574f15bab87f",
+      "invite_has_token": true
+    }
+  ]
+}

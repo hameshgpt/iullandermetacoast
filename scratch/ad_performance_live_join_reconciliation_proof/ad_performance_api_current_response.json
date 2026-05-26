@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-05-25T16:09:57.668Z",
+  "route": "/api/admin/ad-performance?groupBy=agent",
+  "source": "FIXED — uses call_facts + agent_book CTE",
+  "summary": {
+    "total_spend": 37399.05,
+    "total_calls": 2595,
+    "total_qualified_calls": 1331,
+    "total_sold_deals": 189,
+    "total_written_premium": 194727.22,
+    "blended_cpa": 197.88
+  },
+  "rows": [
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "spend": 7913.93,
+      "calls": 589,
+      "qualified_calls": 334,
+      "deals": 37,
+      "ap": 34558,
+      "cpa": 213.89,
+      "close_rate": 11.1
+    },
+    {
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "agent_name": "Kaleb Ferguson",
+      "spend": 7525.17,
+      "calls": 581,
+      "qualified_calls": 422,
+      "deals": 87,
+      "ap": 92250.42,
+      "cpa": 86.5,
+      "close_rate": 20.6
+    },
+    {
+      "agent_id": null,
+      "agent_name": "Unattributed",
+      "spend": 5591.47,
+      "calls": 41,
+      "qualified_calls": 0,
+      "deals": 0,
+      "ap": 0,
+      "cpa": null,
+      "close_rate": null
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "spend": 5059.63,
+      "calls": 437,
+      "qualified_calls": 204,
+      "deals": 20,
+      "ap": 19206,
+      "cpa": 252.98,
+      "close_rate": 9.8
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "spend": 4520.48,
+      "calls": 300,
+      "qualified_calls": 166,
+      "deals": 10,
+      "ap": 8115.84,
+      "cpa": 452.05,
+      "close_rate": 6
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "spend": 3362.37,
+      "calls": 199,
+      "qualified_calls": 112,
+      "deals": 23,
+      "ap": 25393.44,
+      "cpa": 146.19,
+      "close_rate": 20.5
+    },
+    {
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "agent_name": "Alex Montague",
+      "spend": 2215.82,
+      "calls": 89,
+      "qualified_calls": 57,
+      "deals": 11,
+      "ap": 14666.64,
+      "cpa": 201.44,
+      "close_rate": 19.3
+    },
+    {
+      "agent_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "agent_name": "Charleston Wade ",
+      "spend": 1210.18,
+      "calls": 66,
+      "qualified_calls": 36,
+      "deals": 1,
+      "ap": 536.88,
+      "cpa": 1210.18,
+      "close_rate": 2.8
+    }
+  ]
+}

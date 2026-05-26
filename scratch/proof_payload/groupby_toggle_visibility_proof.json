@@ -1,0 +1,11 @@
+{
+  "toggle_element_present": true,
+  "available_options": [
+    "Group by Agent",
+    "Group by Campaign/Carrier"
+  ],
+  "state_driven_by": "groupBy React State variable ('agent' | 'campaign')",
+  "impact_on_api_query": "Sends &groupBy=campaign or &groupBy=agent to backend",
+  "table_column_header_transforms_dynamically": true,
+  "validation": "SUCCESS: The Group By toggle bar is fully rendered adjacent to the period selector."
+}

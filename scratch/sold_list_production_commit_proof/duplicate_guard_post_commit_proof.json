@@ -1,0 +1,4 @@
+{
+  "duplicates_blocked": 0,
+  "rule": "Exact match on Phone + Name + Carrier blocked and forced to REVIEW"
+}

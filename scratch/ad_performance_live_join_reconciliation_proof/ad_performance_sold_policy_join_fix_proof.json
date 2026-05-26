@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-05-25T16:09:57.671Z",
+  "root_cause": "The agent_paid_media_facts VIEW hardcoded sold_deals_attributed = 0 and never joined to applications. The ad-performance route Apps CTE joined via leads/policies, not agent_id, producing zero matches.",
+  "fix_applied": "Rewrote agent/company groupBy to use call_facts + agent_book CTE (JOIN applications ON agent_id). Same pattern proven in call-performance.",
+  "before": {
+    "total_sold_deals": 0,
+    "total_written_premium": 0
+  },
+  "after": {
+    "total_sold_deals": 189,
+    "total_written_premium": 194727.22
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "generated_at": "2026-05-25T14:43:31.629Z",
+  "description": "Agent-level paid media call facts with allocated spend per carrier/date",
+  "total_rows": 50,
+  "rows": [
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier_name": "Primerica",
+      "call_date": "2026-05-23",
+      "calls": 1,
+      "qualified": 0,
+      "spend_allocated": 0
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "Lincoln Heritage",
+      "call_date": "2026-05-23",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 0
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier_name": "American General / AIG",
+      "call_date": "2026-05-23",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 0
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "Primerica",
+      "call_date": "2026-05-23",
+      "calls": 1,
+      "qualified": 0,
+      "spend_allocated": 0
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "Primerica",
+      "call_date": "2026-05-23",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 0
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "TruStage",
+      "call_date": "2026-05-23",
+      "calls": 1,
+      "qualified": 0,
+      "spend_allocated": 0
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "Lincoln Heritage",
+      "call_date": "2026-05-22",
+      "calls": 5,
+      "qualified": 4,
+      "spend_allocated": 197.16
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "TruStage",
+      "call_date": "2026-05-22",
+      "calls": 3,
+      "qualified": 3,
+      "spend_allocated": 186.51
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "American General / AIG",
+      "call_date": "2026-05-22",
+      "calls": 5,
+      "qualified": 5,
+      "spend_allocated": 185.25
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "TruStage",
+      "call_date": "2026-05-22",
+      "calls": 2,
+      "qualified": 2,
+      "spend_allocated": 124.34
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier_name": "TruStage",
+      "call_date": "2026-05-22",
+      "calls": 3,
+      "qualified": 2,
+      "spend_allocated": 124.34
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "TruStage",
+      "call_date": "2026-05-22",
+      "calls": 4,
+      "qualified": 2,
+      "spend_allocated": 124.34
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier_name": "American General / AIG",
+      "call_date": "2026-05-22",
+      "calls": 3,
+      "qualified": 3,
+      "spend_allocated": 111.15
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier_name": "Colonial Penn",
+      "call_date": "2026-05-22",
+      "calls": 3,
+      "qualified": 2,
+      "spend_allocated": 99.12
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "Colonial Penn",
+      "call_date": "2026-05-22",
+      "calls": 4,
+      "qualified": 2,
+      "spend_allocated": 99.12
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier_name": "Foresters",
+      "call_date": "2026-05-22",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 95.67
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "American General / AIG",
+      "call_date": "2026-05-22",
+      "calls": 2,
+      "qualified": 2,
+      "spend_allocated": 74.1
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "Bankers Life",
+      "call_date": "2026-05-22",
+      "calls": 4,
+      "qualified": 1,
+      "spend_allocated": 72.25
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "Bankers Life",
+      "call_date": "2026-05-22",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 72.25
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier_name": "Bankers Life",
+      "call_date": "2026-05-22",
+      "calls": 2,
+      "qualified": 1,
+      "spend_allocated": 72.25
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "Colonial Penn",
+      "call_date": "2026-05-22",
+      "calls": 3,
+      "qualified": 1,
+      "spend_allocated": 49.56
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "Colonial Penn",
+      "call_date": "2026-05-22",
+      "calls": 2,
+      "qualified": 1,
+      "spend_allocated": 49.56
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "Lincoln Heritage",
+      "call_date": "2026-05-22",
+      "calls": 2,
+      "qualified": 1,
+      "spend_allocated": 49.29
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "Primerica",
+      "call_date": "2026-05-22",
+      "calls": 3,
+      "qualified": 2,
+      "spend_allocated": 37.08
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "Primerica",
+      "call_date": "2026-05-22",
+      "calls": 2,
+      "qualified": 2,
+      "spend_allocated": 37.08
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "American General / AIG",
+      "call_date": "2026-05-22",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 37.05
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier_name": "Primerica",
+      "call_date": "2026-05-22",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 18.54
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "Primerica",
+      "call_date": "2026-05-22",
+      "calls": 3,
+      "qualified": 1,
+      "spend_allocated": 18.54
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "Bankers Life",
+      "call_date": "2026-05-22",
+      "calls": 1,
+      "qualified": 0,
+      "spend_allocated": 0
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "Lincoln Heritage",
+      "call_date": "2026-05-22",
+      "calls": 1,
+      "qualified": 0,
+      "spend_allocated": 0
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "American General / AIG",
+      "call_date": "2026-05-21",
+      "calls": 6,
+      "qualified": 6,
+      "spend_allocated": 363.12
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier_name": "TruStage",
+      "call_date": "2026-05-21",
+      "calls": 8,
+      "qualified": 6,
+      "spend_allocated": 302.4
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "Bankers Life",
+      "call_date": "2026-05-21",
+      "calls": 3,
+      "qualified": 3,
+      "spend_allocated": 227.7
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "TruStage",
+      "call_date": "2026-05-21",
+      "calls": 4,
+      "qualified": 4,
+      "spend_allocated": 201.6
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "Lincoln Heritage",
+      "call_date": "2026-05-21",
+      "calls": 4,
+      "qualified": 3,
+      "spend_allocated": 193.44
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "Transamerica",
+      "call_date": "2026-05-21",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 153.9
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "TruStage",
+      "call_date": "2026-05-21",
+      "calls": 3,
+      "qualified": 3,
+      "spend_allocated": 151.2
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "Colonial Penn",
+      "call_date": "2026-05-21",
+      "calls": 2,
+      "qualified": 2,
+      "spend_allocated": 125.82
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "Colonial Penn",
+      "call_date": "2026-05-21",
+      "calls": 2,
+      "qualified": 2,
+      "spend_allocated": 125.82
+    },
+    {
+      "agent_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "agent_name": "Charleston Wade ",
+      "carrier_name": "TruStage",
+      "call_date": "2026-05-21",
+      "calls": 2,
+      "qualified": 2,
+      "spend_allocated": 100.8
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "Bankers Life",
+      "call_date": "2026-05-21",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 75.9
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "Lincoln Heritage",
+      "call_date": "2026-05-21",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 64.48
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier_name": "Lincoln Heritage",
+      "call_date": "2026-05-21",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 64.48
+    },
+    {
+      "agent_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "agent_name": "Charleston Wade ",
+      "carrier_name": "Colonial Penn",
+      "call_date": "2026-05-21",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 62.91
+    },
+    {
+      "agent_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "agent_name": "Charleston Wade ",
+      "carrier_name": "American General / AIG",
+      "call_date": "2026-05-21",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 60.52
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier_name": "American General / AIG",
+      "call_date": "2026-05-21",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 60.52
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "American General / AIG",
+      "call_date": "2026-05-21",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 60.52
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "carrier_name": "Foresters",
+      "call_date": "2026-05-21",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 59.81
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier_name": "Foresters",
+      "call_date": "2026-05-21",
+      "calls": 1,
+      "qualified": 1,
+      "spend_allocated": 59.81
+    },
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier_name": "TruStage",
+      "call_date": "2026-05-21",
+      "calls": 2,
+      "qualified": 1,
+      "spend_allocated": 50.4
+    }
+  ]
+}

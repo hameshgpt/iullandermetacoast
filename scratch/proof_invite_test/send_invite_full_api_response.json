@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-05-26T02:10:55.405Z",
+  "http_status": 200,
+  "response_body": {
+    "success": true,
+    "action": "SEND_INVITE",
+    "user": {
+      "id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "first_name": "James",
+      "last_name": "Plake",
+      "email": "james.plake.jr@gmail.com",
+      "role": "AGENT",
+      "status": "SUSPENDED",
+      "login_status": "INVITE_PENDING",
+      "invited_at": "2026-05-26T02:10:54.598Z",
+      "invited_by_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_membership_role": "ORG_AGENT",
+      "org_name": "Meta Coast Direct",
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222"
+    },
+    "invite_url": "https://www.metacoastfinancial.com/invites/accept?token=6ffe228477402b31474d056b92fc99afef167e444e5c04e3bf456e2061e18e59",
+    "invite_id": "030625bf-e01f-4f79-85b2-5f079d947b6c"
+  }
+}

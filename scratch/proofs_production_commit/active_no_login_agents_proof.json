@@ -1,0 +1,34 @@
+[
+  {
+    "id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+    "name": "Alex M",
+    "active": true,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  },
+  {
+    "id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+    "name": "James Plake",
+    "active": true,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  },
+  {
+    "id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+    "name": "John Buckley",
+    "active": true,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  },
+  {
+    "id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+    "name": "Danny Belly",
+    "active": true,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  }
+]

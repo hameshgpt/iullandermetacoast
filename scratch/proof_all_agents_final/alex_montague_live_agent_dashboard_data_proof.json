@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-05-26T13:26:43.880Z",
+  "name": "Alex Montague",
+  "found": true,
+  "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+  "email": "no-reply-6ab37de0-72b0-4783-b4af-1f6a07f6b241@placeholder.local",
+  "role": "AGENT",
+  "status": "SUSPENDED",
+  "login_status": "NO_LOGIN",
+  "membership_org": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "written": {
+    "deals": 11,
+    "ap": 14666.64
+  },
+  "placed": {
+    "deals": 11,
+    "ap": 14666.64
+  },
+  "calls": {
+    "total": 89,
+    "qualified": 57
+  },
+  "spend": 2215.82,
+  "cancelled_excluded": 1,
+  "has_data": true
+}

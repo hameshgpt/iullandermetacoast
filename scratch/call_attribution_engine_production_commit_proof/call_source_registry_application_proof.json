@@ -1,0 +1,12 @@
+{
+  "registry_match_breakdown": [
+    {
+      "has_registry": false,
+      "c": "137"
+    },
+    {
+      "has_registry": true,
+      "c": "2101"
+    }
+  ]
+}

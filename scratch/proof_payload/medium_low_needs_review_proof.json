@@ -1,0 +1,7 @@
+{
+  "campaign_name": "TruStage - Search - Exact",
+  "confidence": "MEDIUM",
+  "suggested_carrier_name": "TruStage",
+  "reason": "Matched carrier alias slug: \"trustage\"",
+  "unapplied_status": "Needs Review (Requires manual approval because confidence !== 'HIGH')"
+}

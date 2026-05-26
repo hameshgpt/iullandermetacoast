@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-05-26T13:26:44.137Z",
+  "admin_ops_users": [
+    {
+      "name": "Admin User",
+      "role": "ADMIN",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "apps": 17,
+      "policies": 17
+    }
+  ],
+  "null_agent_apps": 0,
+  "no_admin_apps_moved_to_agent_org": true,
+  "verdict": "PASS"
+}

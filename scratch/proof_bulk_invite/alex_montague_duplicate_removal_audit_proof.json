@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-05-26T16:22:04.764Z",
+  "removed_user": {
+    "id": "0c4bedda-5e6f-4460-a66e-89265e4c6f18",
+    "first_name": "Alex",
+    "last_name": "montague",
+    "email": "alexmontague@icloud.com",
+    "role": "AGENT",
+    "status": "ACTIVE",
+    "login_status": "ACTIVE",
+    "created_at": "2026-05-25T18:03:38.227Z",
+    "origin": "Self-signup (not imported, not invited by admin)"
+  },
+  "data_audit_before_removal": {
+    "applications": 0,
+    "policies": 0,
+    "call_facts": 0,
+    "agent_paid_media_facts": 0,
+    "agent_dialer_aliases": 0,
+    "organization_memberships": 1,
+    "annual_premium": 0,
+    "qualified_calls": 0,
+    "spend": 0
+  },
+  "org_membership_removed": {
+    "count": 1,
+    "note": "Single org membership with no associated data. Deleted before user row."
+  },
+  "reason": "Empty self-signup duplicate. The real reporting identity (6ab37de0) has 11 deals, ,666.64 AP, 89 calls, 57 qualified calls. This user had zero data across all tables.",
+  "real_identity_preserved": {
+    "id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+    "first_name": "Alex",
+    "last_name": "Montague",
+    "written_deals": 11,
+    "written_ap": 14666.64,
+    "active_policies": 11,
+    "calls": 89,
+    "qualified_calls": 57,
+    "spend": 2216,
+    "aliases_present": true,
+    "org_membership": "Meta Coast Direct / ORG_AGENT"
+  },
+  "no_data_lost": true,
+  "no_aliases_needed_from_dupe": true,
+  "verdict": "CLEAN REMOVAL — zero-data duplicate"
+}

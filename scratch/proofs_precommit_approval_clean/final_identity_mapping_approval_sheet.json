@@ -1,0 +1,86 @@
+{
+  "AlexM": {
+    "proposed_action": "Create active NO_LOGIN placeholder",
+    "create_new_active": true,
+    "create_historical": false,
+    "login_status": "NO_LOGIN",
+    "invite_sent": false,
+    "aliases": [
+      "AlexM"
+    ],
+    "needs_Alex_approval": true
+  },
+  "James Plake / Jimmy": {
+    "proposed_action": "Create active NO_LOGIN placeholder",
+    "create_new_active": true,
+    "create_historical": false,
+    "login_status": "NO_LOGIN",
+    "invite_sent": false,
+    "aliases": [
+      "James Plake",
+      "Jimmy"
+    ],
+    "needs_Alex_approval": true
+  },
+  "John Buckley / Buckley": {
+    "proposed_action": "Create active NO_LOGIN placeholder",
+    "create_new_active": true,
+    "create_historical": false,
+    "login_status": "NO_LOGIN",
+    "invite_sent": false,
+    "aliases": [
+      "John Buckley",
+      "Buckley"
+    ],
+    "needs_Alex_approval": true
+  },
+  "Belly / DJ Belly / Danny": {
+    "proposed_action": "Create active NO_LOGIN placeholder",
+    "create_new_active": true,
+    "create_historical": false,
+    "login_status": "NO_LOGIN",
+    "invite_sent": false,
+    "aliases": [
+      "Belly",
+      "DJ Belly",
+      "Danny"
+    ],
+    "needs_Alex_approval": true
+  },
+  "House / Alex / Alex-Kev / Kevin / KEVIN / ALEX/KEV / alex--": {
+    "proposed_action": "Map to existing Admin User (22222222-2222-2222-2222-222222222222)",
+    "create_new_active": false,
+    "create_historical": false,
+    "login_status": "ACTIVE",
+    "aliases": [
+      "HOUSE",
+      "House",
+      "house",
+      "Alex",
+      "Alex-Kev",
+      "ALEX/KEV",
+      "Kevin",
+      "KEVIN",
+      "alex--"
+    ],
+    "needs_Alex_approval": false
+  },
+  "Historical Inactive Agents": {
+    "proposed_action": "Create historical NO_LOGIN placeholder",
+    "create_new_active": false,
+    "create_historical": true,
+    "login_status": "NO_LOGIN",
+    "invite_sent": false,
+    "aliases": [
+      "Kaleb",
+      "Nixon Pierre",
+      "Jonathan Burns",
+      "Derrick Lee",
+      "Isaiah Breakstone",
+      "Cliff",
+      "Charleston Wade",
+      "Vinny/Kaleb"
+    ],
+    "needs_Alex_approval": true
+  }
+}

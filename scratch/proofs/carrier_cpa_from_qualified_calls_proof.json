@@ -1,0 +1,47 @@
+[
+  {
+    "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+    "spend": "1930.91",
+    "calls": "15"
+  },
+  {
+    "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f",
+    "spend": "129.71",
+    "calls": "1"
+  },
+  {
+    "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+    "spend": "3708.90",
+    "calls": "55"
+  },
+  {
+    "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+    "spend": "1003.21",
+    "calls": "10"
+  },
+  {
+    "carrier_id": "aaae78cb-afa1-4334-b140-2562f9d58790",
+    "spend": "182.36",
+    "calls": "5"
+  },
+  {
+    "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+    "spend": "1518.68",
+    "calls": "17"
+  },
+  {
+    "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+    "spend": "2344.34",
+    "calls": "27"
+  },
+  {
+    "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+    "spend": "413.46",
+    "calls": "5"
+  },
+  {
+    "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+    "spend": "566.78",
+    "calls": "5"
+  }
+]

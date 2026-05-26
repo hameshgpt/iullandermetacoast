@@ -1,0 +1,66 @@
+[
+  {
+    "id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+    "name": "Kaleb",
+    "active": false,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  },
+  {
+    "id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+    "name": "Nixon Pierre",
+    "active": false,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  },
+  {
+    "id": "b6dd27b5-1859-494c-961f-c933ef87d09c",
+    "name": "Jonathan Burns",
+    "active": false,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  },
+  {
+    "id": "28480834-a797-4d13-b282-d7def0716d42",
+    "name": "Derrick Lee",
+    "active": false,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  },
+  {
+    "id": "e1663ac1-b2dc-42e3-a878-e3db09e3b5a3",
+    "name": "Isaiah Breakstone",
+    "active": false,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  },
+  {
+    "id": "85d0a153-f054-40cd-8f4f-d4a0709e8276",
+    "name": "Cliff",
+    "active": false,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  },
+  {
+    "id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+    "name": "Charleston Wade",
+    "active": false,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  },
+  {
+    "id": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "name": "Vinny/Kaleb",
+    "active": false,
+    "login_status": "NO_LOGIN",
+    "email": null,
+    "portal_access": false
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "action": "DELETED_PRIOR_SAMPLE_DATA",
+  "batch_id": "4761bed5-0054-44f1-8013-8a94338596f0",
+  "call_facts_before": 496,
+  "call_facts_after": 0,
+  "status": "CLEAN_ENVIRONMENT_READY"
+}

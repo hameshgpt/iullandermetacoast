@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-05-25T15:51:58.882Z",
+  "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+  "in_dashboard": true,
+  "dashboard": {
+    "calls": 89,
+    "qualified": 57,
+    "spend": 2215.82,
+    "deals": 11,
+    "ap": 14666.64,
+    "cpa": 201.44,
+    "close_rate": 19.3
+  }
+}

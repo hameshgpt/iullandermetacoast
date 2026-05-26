@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-05-25T16:09:57.771Z",
+  "in_dashboard": true,
+  "data": {
+    "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+    "agent_name": "Alex Montague",
+    "spend": 2215.82,
+    "calls": 89,
+    "qualified_calls": 57,
+    "deals": 11,
+    "ap": 14666.64,
+    "cpa": 201.44,
+    "close_rate": 19.3
+  }
+}

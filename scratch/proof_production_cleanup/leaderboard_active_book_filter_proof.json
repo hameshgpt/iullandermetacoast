@@ -1,0 +1,35 @@
+{
+  "audit_timestamp": "2026-05-25T15:11:00-07:00",
+  "file_audited": "lib/repositories/leaderboards.repo.ts",
+  "function": "getLiveLeaderboard",
+  "status_filters": {
+    "applications_excluded": {
+      "statuses": ["CANCELLED", "DRAFT", "DECLINED", "NOT_TAKEN"],
+      "sql": "a.status NOT IN ('CANCELLED', 'DRAFT', 'DECLINED', 'NOT_TAKEN')",
+      "location": "line 197"
+    },
+    "policies_excluded": {
+      "statuses": ["CANCELLED", "LAPSED", "SURRENDERED", "DEATH_CLAIM"],
+      "sql": "p.status IS NULL OR p.status NOT IN ('CANCELLED', 'LAPSED', 'SURRENDERED', 'DEATH_CLAIM')",
+      "location": "line 198",
+      "note": "IS NULL check allows applications without a linked policy to still appear"
+    },
+    "commissions_excluded": {
+      "statuses": ["CHARGEBACK"],
+      "sql": "pc.commission_status IS NULL OR pc.commission_status != 'CHARGEBACK'",
+      "location": "line 199",
+      "note": "IS NULL check allows policies without commissions to still appear"
+    }
+  },
+  "eligibility_clause_in_other_functions": {
+    "fetchWrittenMetrics": "buildEligibleAgentClause('a') — requires is_eligible_for_ranking=true OR (post-dated approved AND scheduled_draft_date <= CURRENT_DATE) AND status != CANCELLED",
+    "fetchFinancialLeaderboardMetrics": "Same buildEligibleAgentClause + pc.comp_status = 'CALCULATED' AND pc.commission_status != 'CHARGEBACK'"
+  },
+  "join_integrity": {
+    "users": "JOIN users u ON u.id = a.agent_id — required, ensures valid agent",
+    "policies": "LEFT JOIN policies p ON p.application_id = a.id — optional, apps without policies still show",
+    "policy_commissions": "LEFT JOIN policy_commissions pc ON pc.policy_id = p.id — optional, policies without commissions still show",
+    "facts_cte": "LEFT JOIN Facts f ON f.agent_id = u.id — optional, agents without paid media data still show"
+  },
+  "verified_correct": true
+}

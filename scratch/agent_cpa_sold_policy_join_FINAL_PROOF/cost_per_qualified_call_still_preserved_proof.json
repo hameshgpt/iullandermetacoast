@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-05-25T15:03:19.210Z",
+  "total_spend": 32258.31,
+  "qualified_calls": 852,
+  "cost_per_qualified_call": 37.86,
+  "verification": {
+    "cpq_still_populated": true,
+    "cpq_unchanged_by_sold_join": true,
+    "explanation": "The sold policy join only adds deals/AP columns. It does not modify call_facts or call_spend_allocations, so CPQ remains unchanged."
+  }
+}

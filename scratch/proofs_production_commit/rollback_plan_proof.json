@@ -1,0 +1,4 @@
+{
+  "transaction_committed": true,
+  "rollback_available": "Use DELETE FROM users WHERE id IN (the array) ... cascading deletes will clear aliases and facts."
+}

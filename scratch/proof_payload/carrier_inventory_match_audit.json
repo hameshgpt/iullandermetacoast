@@ -1,0 +1,83 @@
+{
+  "active_carrier_inventory_count": 13,
+  "inventory": [
+    {
+      "id": "706c2c2f-b9cd-4541-af4a-bb17ce4cdfaf",
+      "carrier_name": "Pacific Life",
+      "did_number": "8006667980",
+      "landing_url": "https://www.mypolicyhelpdesk.com/pacific-life"
+    },
+    {
+      "id": "514b716d-0825-4358-b584-04e578f40209",
+      "carrier_name": "Transamerica",
+      "did_number": "8006834948",
+      "landing_url": "https://www.mypolicyhelpdesk.com/transamerica"
+    },
+    {
+      "id": "edf7e9e8-6dbc-40e4-9e10-fce12fd3f5c9",
+      "carrier_name": "American Income Life",
+      "did_number": "8009390140",
+      "landing_url": "https://www.mypolicyhelpdesk.com/american-income-life"
+    },
+    {
+      "id": "30bbd374-b0e6-43cd-be7f-48aab848f777",
+      "carrier_name": "Lincoln Heritage",
+      "did_number": "8772335309",
+      "landing_url": "https://www.mypolicyhelpdesk.com/lincoln-heritage"
+    },
+    {
+      "id": "b6679447-70a6-44f3-b795-8a2b9b64744c",
+      "carrier_name": "Colonial Penn",
+      "did_number": "8885919416",
+      "landing_url": "https://www.mypolicyhelpdesk.com/colonial-penn"
+    },
+    {
+      "id": "7202b16e-e514-4086-b20e-5838730bdf16",
+      "carrier_name": "Globe Life",
+      "did_number": "8885981369",
+      "landing_url": "https://www.mypolicyhelpdesk.com/globe-life"
+    },
+    {
+      "id": "347ef534-c942-4bb0-8659-ea4e232b9cc0",
+      "carrier_name": "Liberty Bankers",
+      "did_number": "8886012356",
+      "landing_url": "https://www.mypolicyhelpdesk.com/liberty-bankers"
+    },
+    {
+      "id": "e783aee3-c18b-432a-a778-493d6a5bcea9",
+      "carrier_name": "Bankers Life",
+      "did_number": "8886091086",
+      "landing_url": "https://www.mypolicyhelpdesk.com/bankers-life"
+    },
+    {
+      "id": "a69baaa2-43f6-4023-a775-7cc67a97afe9",
+      "carrier_name": "Foresters",
+      "did_number": "8886123090",
+      "landing_url": "https://www.mypolicyhelpdesk.com/foresters"
+    },
+    {
+      "id": "ad12bec1-82e6-465b-9dcb-8f27efef123d",
+      "carrier_name": "Primerica",
+      "did_number": "8886123187",
+      "landing_url": "https://www.mypolicyhelpdesk.com/primerica"
+    },
+    {
+      "id": "ff74819e-983b-4bf5-8453-49cb5d7de489",
+      "carrier_name": "American General / AIG",
+      "did_number": "8886165761",
+      "landing_url": "https://www.mypolicyhelpdesk.com/american-general"
+    },
+    {
+      "id": "7a1dc01e-2bd5-4b1f-8401-c409f4f90b57",
+      "carrier_name": "TruStage",
+      "did_number": "8773161953",
+      "landing_url": "https://www.mypolicyhelpdesk.com/trustage"
+    },
+    {
+      "id": "f051d14a-46d0-451a-8baa-141d2e37c7d0",
+      "carrier_name": "American Amicable",
+      "did_number": "8889847005",
+      "landing_url": "https://www.mypolicyhelpdesk.com/american-amicable"
+    }
+  ]
+}

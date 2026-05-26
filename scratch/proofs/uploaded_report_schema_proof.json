@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "Call Type",
+    "Name",
+    "Time",
+    "Duration",
+    "Direction",
+    "Answered",
+    "State",
+    "From",
+    "To",
+    "Internal",
+    "External"
+  ],
+  "rows_count": 1622
+}

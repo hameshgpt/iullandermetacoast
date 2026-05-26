@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-05-25T16:09:57.772Z",
+  "in_dashboard": true,
+  "data": {
+    "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+    "agent_name": "Kaleb Ferguson",
+    "spend": 7525.17,
+    "calls": 581,
+    "qualified_calls": 422,
+    "deals": 87,
+    "ap": 92250.42,
+    "cpa": 86.5,
+    "close_rate": 20.6
+  }
+}

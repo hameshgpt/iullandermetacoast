@@ -1,0 +1,13 @@
+{
+  "sold_import_batch_id": "f184bd59-c525-479f-b800-3ceebb6f766b",
+  "total_staged_rows": 249,
+  "active_rows": 209,
+  "cancel_chargeback_rows": 26,
+  "review_rows": 14,
+  "active_ap": 212790.3,
+  "cancel_chargeback_ap": 25592.28,
+  "review_ap": 19449.72,
+  "clients_created": 235,
+  "applications_created": 235,
+  "policies_created": 235
+}

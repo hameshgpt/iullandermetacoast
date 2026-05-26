@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-05-25T15:03:19.126Z",
+  "formula": "CPA = allocated_agent_spend / issued_deals",
+  "global": {
+    "total_spend_for_agents_with_deals": 31438.94,
+    "total_issued_deals": 91,
+    "blended_cpa": 345.48
+  },
+  "by_agent": [
+    {
+      "agent_name": "James Plake",
+      "spend": 11034.31,
+      "deals": 37,
+      "cpa": 298.22
+    },
+    {
+      "agent_name": "Nixon Pierre ",
+      "spend": 7541.86,
+      "deals": 20,
+      "cpa": 377.09
+    },
+    {
+      "agent_name": "John Buckley",
+      "spend": 6259.38,
+      "deals": 10,
+      "cpa": 625.94
+    },
+    {
+      "agent_name": "Danny Belly",
+      "spend": 4950.71,
+      "deals": 23,
+      "cpa": 215.25
+    },
+    {
+      "agent_name": "Charleston Wade ",
+      "spend": 1652.68,
+      "deals": 1,
+      "cpa": 1652.68
+    }
+  ],
+  "verification": {
+    "cpa_populated": true,
+    "all_agents_with_deals_have_cpa": true
+  }
+}

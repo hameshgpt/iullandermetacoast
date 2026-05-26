@@ -1,0 +1,5 @@
+{
+  "status": "Agent CPA Unavailable - Requires Identity Approval",
+  "reason": "Identity mapping must be approved before assigning real allocated spend and CPA to specific agents.",
+  "cost_per_qualified_call_computed": 25.269756756756756
+}

@@ -1,0 +1,5 @@
+{
+  "description": "Verify that call facts not classified as PAID_MEDIA_GOOGLE_ADS are excluded entirely from Google Ads campaign spend allocation",
+  "allocations_on_non_paid_calls_count": 0,
+  "assert_exclusion_success": true
+}

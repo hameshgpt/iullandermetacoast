@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-05-26T13:17:41.884Z",
+  "dashboard_data_sources": {
+    "kpi_summary": "fetchProductionMetrics → applications table (written), policies table (placed/PIF)",
+    "written_production": "applications.agent_id + organization_id + buildEligibleAgentClause",
+    "placed_production": "policies.status = IN_FORCE + agent_id + organization_id",
+    "commissions": "policy_commissions joined to policies/applications",
+    "queue_summary": "applications (post_dated) + policy_commissions (needs_review)",
+    "recent_apps": "applications table last 5",
+    "premium_by_carrier": "applications grouped by carrier_id",
+    "premium_by_agent": "applications grouped by agent_id (with eligibility clause)",
+    "leaderboard": "separate route /api/dashboards/leaderboard → leaderboards.repo.ts"
+  },
+  "leads_table_usage": "Only for leads_count KPI. Not used for deals/AP/policies.",
+  "not_leads_only": true
+}

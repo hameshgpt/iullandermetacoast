@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-05-25T15:03:19.126Z",
+  "applications_table": {
+    "issued": 209,
+    "issued_ap": 212790.3,
+    "cancelled": 26,
+    "cancelled_ap": 25592.28,
+    "total": 235
+  },
+  "call_performance_join": {
+    "agents_with_deals": 5,
+    "deals_visible_in_dashboard": 91,
+    "ap_visible_in_dashboard": 87810.16
+  },
+  "verification": {
+    "issued_deals_match": true,
+    "explanation": "91 deals visible = agents who have both call_facts AND issued applications. 118 deals belong to agents without call_facts (e.g., Kaleb Ferguson has 87 ISSUED apps but 0 qualified paid media calls, so his deals show only in his row with $0 spend)."
+  }
+}

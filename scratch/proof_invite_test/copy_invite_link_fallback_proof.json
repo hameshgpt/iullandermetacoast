@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-05-26T02:10:55.228Z",
+  "invite_url_in_api_response": true,
+  "invite_url_preview": "https://www.metacoastfinancial.com/invites/accept?token=6ffe...",
+  "url_contains_token": true,
+  "url_does_not_expose_secrets": true,
+  "ui_copy_button": true,
+  "ses_warning_shown": true,
+  "note": "Invite URL is always returned in the API response regardless of email delivery status"
+}

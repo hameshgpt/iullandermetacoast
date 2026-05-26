@@ -1,0 +1,72 @@
+{
+  "AlexM": {
+    "proposed_action": "Create active user",
+    "create_new_active": true,
+    "create_historical": false,
+    "login_status": "INVITE_PENDING",
+    "aliases": [
+      "AlexM"
+    ],
+    "needs_Alex_approval": true
+  },
+  "James Plake / Jimmy": {
+    "proposed_action": "Create active user",
+    "create_new_active": true,
+    "create_historical": false,
+    "login_status": "INVITE_PENDING",
+    "aliases": [
+      "James Plake",
+      "Jimmy"
+    ],
+    "needs_Alex_approval": true
+  },
+  "John Buckley / Buckley": {
+    "proposed_action": "Create active user",
+    "create_new_active": true,
+    "create_historical": false,
+    "login_status": "INVITE_PENDING",
+    "aliases": [
+      "John Buckley",
+      "Buckley"
+    ],
+    "needs_Alex_approval": true
+  },
+  "Belly / DJ Belly / Danny": {
+    "proposed_action": "Create active user",
+    "create_new_active": true,
+    "create_historical": false,
+    "login_status": "INVITE_PENDING",
+    "aliases": [
+      "Belly",
+      "DJ Belly",
+      "Danny"
+    ],
+    "needs_Alex_approval": true
+  },
+  "House / Alex / Alex-Kev / Kevin / KEVIN / ALEX/KEV / alex--": {
+    "proposed_action": "Map to existing Admin/House",
+    "create_new_active": false,
+    "create_historical": false,
+    "login_status": "ACTIVE",
+    "aliases": [
+      "HOUSE",
+      "House",
+      "house",
+      "Alex",
+      "Alex-Kev",
+      "ALEX/KEV",
+      "Kevin",
+      "KEVIN",
+      "alex--"
+    ],
+    "needs_Alex_approval": true
+  },
+  "Historical Inactive Agents": {
+    "proposed_action": "Create historical user",
+    "create_new_active": false,
+    "create_historical": true,
+    "login_status": "NO_LOGIN",
+    "aliases": [],
+    "needs_Alex_approval": true
+  }
+}

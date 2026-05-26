@@ -1,0 +1,39 @@
+{
+  "architecture": "Real Service Location (lib/services/paid-media-auto-resolver.service.ts)",
+  "matching_priority_list": {
+    "priority_A_existing_active_mapping_resolution": [
+      "1. exact ad_group_id",
+      "2. exact campaign_id",
+      "3. exact DID + effective date match",
+      "4. exact landing URL/path match (mapped through inventory to DID)",
+      "5. configured campaign name pattern match"
+    ],
+    "priority_B_suggested_mapping_generation": [
+      "1. exact final_url / landing_path match to carrier inventory",
+      "2. exact DID match to carrier inventory",
+      "3. exact campaign/ad group name match to configured active mappings",
+      "4. carrier name slug/alias match with multi-carrier conflict prevention",
+      "5. Needs Review fallback (LOW confidence)"
+    ]
+  },
+  "confidence_weights": {
+    "HIGH": "Exact DID, landing URL/path, or exact campaign pattern matches",
+    "MEDIUM": "Single unambiguous carrier alias slug found in campaign/ad group name",
+    "LOW": "Conflicts (multiple carrier aliases), fuzzy matches, or fallback Needs Review"
+  },
+  "default_allocation": {
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111 (Meta Coast HQ)",
+    "agent_id": null
+  },
+  "reversibility_audit": {
+    "mutated_source_rows": false,
+    "spend_allocations_audit_fields": [
+      "paid_media_campaign_mapping_id",
+      "previous_allocation_basis",
+      "allocated_by_user_id",
+      "allocated_at"
+    ],
+    "rollback_mechanism": "Reset spend_allocations back to UNALLOCATED where paid_media_campaign_mapping_id matches the deleted/ended mapping ID."
+  }
+}

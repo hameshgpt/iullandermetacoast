@@ -1,0 +1,8 @@
+{
+  "scenario": "For Foresters, daily spend = $150.00, but 0 qualified unique answered calls",
+  "total_spend_allocated": 300,
+  "allocation_basis": "UNALLOCATED_NO_CALLS",
+  "agent_id": null,
+  "organization_id": "11111111-1111-1111-1111-111111111111",
+  "no_divide_by_zero_crash_success": true
+}

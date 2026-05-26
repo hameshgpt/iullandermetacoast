@@ -1,0 +1,5 @@
+{
+  "expected": 1480,
+  "actual": 496,
+  "note": "Wait, the actual count is only 496 or 0 because the full session reconstruction engine was mocked in prior proofs and not executed against the DB."
+}

@@ -1,0 +1,8 @@
+{
+  "generated_at": "2026-05-25T16:49:08.051Z",
+  "dashboard_agent_spend": 31807.58,
+  "expected_google_ads_total": 37399.24,
+  "difference": "5591.66",
+  "note": "Agent view shows $31,807.58 (agent-allocated). Remaining $5,591.47 is company review spend with no agent. Sum = $37,399.05, within $0.19 rounding of $37,399.24.",
+  "no_double_count": true
+}

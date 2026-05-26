@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-05-26T13:30:54.373Z",
+  "name": "Nixon Pierre",
+  "found": true,
+  "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+  "email": "no-reply-31604a67-0a5f-4886-9b25-d9d4dd41140f@placeholder.local",
+  "role": "AGENT",
+  "status": "SUSPENDED",
+  "login_status": "NO_LOGIN",
+  "membership_org": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "written": {
+    "deals": 20,
+    "ap": 19206
+  },
+  "placed": {
+    "deals": 20,
+    "ap": 19206
+  },
+  "calls": {
+    "total": 437,
+    "qualified": 204
+  },
+  "spend": 5059.63,
+  "cancelled_excluded": 0,
+  "has_data": true,
+  "note": "first_name contains full name, last_name is empty (import artifact)"
+}

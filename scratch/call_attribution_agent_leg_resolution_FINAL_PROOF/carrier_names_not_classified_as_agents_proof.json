@@ -1,0 +1,156 @@
+{
+  "generated_at": "2026-05-25T14:26:07.160Z",
+  "test_case_american_general_aig": {
+    "input": "American General AIG",
+    "result": "CARRIER_LINE",
+    "expected": "CARRIER_LINE",
+    "pass": true
+  },
+  "all_carrier_classifications": [
+    {
+      "name": "TruStage",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 837,
+      "answered_row_count": 835
+    },
+    {
+      "name": "American General AIG",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 570,
+      "answered_row_count": 568
+    },
+    {
+      "name": "Lincoln Heritage",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 260,
+      "answered_row_count": 259
+    },
+    {
+      "name": "Colonial Penn",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 258,
+      "answered_row_count": 257
+    },
+    {
+      "name": "Foresters",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 178,
+      "answered_row_count": 177
+    },
+    {
+      "name": "Bankers Life",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 135,
+      "answered_row_count": 134
+    },
+    {
+      "name": "Primerica",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 107,
+      "answered_row_count": 106
+    },
+    {
+      "name": "American Income Life",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 42,
+      "answered_row_count": 28
+    },
+    {
+      "name": "Trans America",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 25,
+      "answered_row_count": 23
+    },
+    {
+      "name": "American Amicable",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 13,
+      "answered_row_count": 6
+    },
+    {
+      "name": "Liberty Bankers",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 10,
+      "answered_row_count": 9
+    },
+    {
+      "name": "Globe Life",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 4,
+      "answered_row_count": 3
+    }
+  ],
+  "misclassified_carrier_names_in_agent": [],
+  "all_agent_names": [
+    {
+      "name": "James Plake",
+      "classification": "AGENT",
+      "raw_row_count": 1029,
+      "answered_row_count": 736
+    },
+    {
+      "name": "Kaleb Ferguson",
+      "classification": "AGENT",
+      "raw_row_count": 945,
+      "answered_row_count": 661
+    },
+    {
+      "name": "Nixon Pierre",
+      "classification": "AGENT",
+      "raw_row_count": 873,
+      "answered_row_count": 495
+    },
+    {
+      "name": "John Buckley",
+      "classification": "AGENT",
+      "raw_row_count": 706,
+      "answered_row_count": 375
+    },
+    {
+      "name": "DJ Belly",
+      "classification": "AGENT",
+      "raw_row_count": 263,
+      "answered_row_count": 198
+    },
+    {
+      "name": "Alex Montague",
+      "classification": "AGENT",
+      "raw_row_count": 141,
+      "answered_row_count": 104
+    },
+    {
+      "name": "Charleston Wade",
+      "classification": "AGENT",
+      "raw_row_count": 88,
+      "answered_row_count": 62
+    },
+    {
+      "name": "Cliff Myrtil Myrtil",
+      "classification": "AGENT",
+      "raw_row_count": 47,
+      "answered_row_count": 40
+    },
+    {
+      "name": "Vincent byron",
+      "classification": "AGENT",
+      "raw_row_count": 25,
+      "answered_row_count": 20
+    },
+    {
+      "name": "Wes St Fleur",
+      "classification": "AGENT",
+      "raw_row_count": 12,
+      "answered_row_count": 11
+    }
+  ],
+  "summary": {
+    "total_unique_names": 47,
+    "classified_as_agent": 10,
+    "classified_as_carrier": 12,
+    "classified_as_call_flow": 15,
+    "classified_as_queue": 3,
+    "classified_as_system": 2,
+    "misclassified_carriers_as_agents": 0
+  },
+  "conclusion": "PASS — No carrier or queue names are classified as AGENT"
+}

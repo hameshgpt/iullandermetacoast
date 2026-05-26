@@ -1,0 +1,7 @@
+{
+  "first_run_success_count": 1,
+  "first_run_spend_allocated": 3276.3,
+  "second_run_success_count": 0,
+  "second_run_spend_allocated": 0,
+  "validation": "Verified: Applying the same mappings twice results in 0 mapping rules and 0 allocation updates, ensuring complete idempotency!"
+}

@@ -1,0 +1,4 @@
+{
+  "status": "Agent CPA Unavailable",
+  "reason": "Identity mapping must be approved to link the unique caller to the user who claimed the policy. Fake or simulated CPA data has been stripped."
+}

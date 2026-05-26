@@ -1,0 +1,17 @@
+{
+  "rule": "Carrier string matching NA, N/A, blank, or unknown -> NULL carrier -> REVIEW",
+  "rows": [
+    {
+      "client": "Devon Williams",
+      "carrier_string": "NA",
+      "assigned_carrier_name": "UNMAPPED",
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "Miguel GONZALEZ",
+      "carrier_string": "NA",
+      "assigned_carrier_name": "UNMAPPED",
+      "inferred_status": "REVIEW"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "rule": "Variants added: ins funds, insufficient funds, nsf, funds returned, funds were returned",
+  "rows": [
+    {
+      "client": "Annie Rice",
+      "raw_notes": "funds were returned",
+      "inferred_status": "CANCEL_CHARGEBACK"
+    },
+    {
+      "client": "Carole  Philoctete ",
+      "raw_notes": "Ins funds",
+      "inferred_status": "CANCEL_CHARGEBACK"
+    }
+  ]
+}

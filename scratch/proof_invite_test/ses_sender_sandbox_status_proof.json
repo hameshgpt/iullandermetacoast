@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-05-26T02:13:43.058Z",
+  "ses_domain": "metacoastfinancial.com",
+  "ses_region": "us-east-1",
+  "dkim_status": "CONFIRMED (user confirmed + email delivered successfully)",
+  "smtp_from": "no-reply@metacoastfinancial.com",
+  "smtp_from_allowed": "CONFIRMED (email accepted by SES with this sender)",
+  "sandbox_status": "PRODUCTION ACCESS",
+  "sandbox_evidence": "SES accepted email to unverified external address (james.plake.jr@gmail.com)",
+  "ses_response_code": "250 Ok",
+  "ses_message_id": "250 Ok 0100019e620e4c83-732043b2-b3ac-4aca-9c45-160dfe74c0ad-000000",
+  "individual_address_verification": "NOT NEEDED - domain DKIM is active",
+  "smtp_host": "email-smtp.us-east-1.amazonaws.com",
+  "smtp_port": 587,
+  "smtp_auth": "SES SMTP credentials (verified working)"
+}

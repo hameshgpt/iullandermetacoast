@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-05-26T02:03:34.739Z",
+  "source": "vercel.json (committed to repo)",
+  "crons": [
+    {
+      "path": "/api/retry-vanillasoft",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/snapshots",
+      "schedule": "30 8 * * *"
+    },
+    {
+      "path": "/api/admin/jobs/run-pending",
+      "schedule": "*/5 * * * *"
+    }
+  ],
+  "job_runner_cron": {
+    "path": "/api/admin/jobs/run-pending",
+    "schedule": "*/5 * * * *"
+  },
+  "job_runner_scheduled": true,
+  "schedule": "*/5 * * * *",
+  "expected_schedule": "*/5 * * * *",
+  "schedule_matches": true
+}

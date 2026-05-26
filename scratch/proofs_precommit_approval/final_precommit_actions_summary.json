@@ -1,0 +1,104 @@
+{
+  "users_to_create": [
+    {
+      "name": "AlexM",
+      "email": "alexm@mcf.local",
+      "active": true,
+      "login_status": "INVITE_PENDING",
+      "organization": "Metacoast",
+      "manager": "House",
+      "reason": "Approved active agent"
+    },
+    {
+      "name": "James Plake",
+      "email": "jplake@mcf.local",
+      "active": true,
+      "login_status": "INVITE_PENDING",
+      "organization": "Metacoast",
+      "manager": "House",
+      "reason": "Approved active agent"
+    },
+    {
+      "name": "John Buckley",
+      "email": "jbuckley@mcf.local",
+      "active": true,
+      "login_status": "INVITE_PENDING",
+      "organization": "Metacoast",
+      "manager": "House",
+      "reason": "Approved active agent"
+    },
+    {
+      "name": "Danny Belly",
+      "email": "dbelly@mcf.local",
+      "active": true,
+      "login_status": "INVITE_PENDING",
+      "organization": "Metacoast",
+      "manager": "House",
+      "reason": "Approved active agent"
+    }
+  ],
+  "users_to_match_to_existing": [
+    {
+      "raw_label": "HOUSE",
+      "existing_user_id": "user_house_admin_id",
+      "confidence": "HIGH"
+    },
+    {
+      "raw_label": "ALEX/KEV",
+      "existing_user_id": "user_house_admin_id",
+      "confidence": "HIGH"
+    }
+  ],
+  "aliases_to_create": [
+    {
+      "alias": "Jimmy",
+      "user_id": "user_james_plake_id",
+      "source_system": "SOLD_LIST",
+      "organization_id": "org_metacoast"
+    }
+  ],
+  "house_admin_mappings": [
+    {
+      "raw_label": "Alex-Kev",
+      "house_admin_user_id": "user_house_admin_id",
+      "confirm_user_exists": true
+    }
+  ],
+  "source_registry_records_to_create": [
+    {
+      "did": "8006667980",
+      "source_type": "PAID_MEDIA_GOOGLE_ADS",
+      "carrier": "Pacific Life",
+      "include_in_paid_media_cpa": true,
+      "include_in_agent_activity": true
+    },
+    {
+      "did": "8009762425",
+      "source_type": "INTERNAL_MCF",
+      "carrier": "MCF Internal",
+      "include_in_paid_media_cpa": false,
+      "include_in_agent_activity": false
+    }
+  ],
+  "sold_rows_that_will_be_imported": {
+    "count": 249,
+    "active_ap": 240697.98,
+    "cancel_chargeback_review_ap": 15742.32,
+    "invalid_phone_count": 8,
+    "unmatched_count": "TBD pending identity matching"
+  },
+  "call_rows_sessions_that_will_be_imported": {
+    "raw_legs": 12355,
+    "reconstructed_sessions": 2101,
+    "paid_media_sessions": 1733,
+    "internal_sessions": 4,
+    "review_sessions": 364,
+    "qualified_unique_answered_calls": 1480
+  },
+  "explicit_confirmation": {
+    "no_login_invites_sent": true,
+    "no_source_google_ads_spend_mutated": true,
+    "no_cpa_finalized_until_identity_and_sale_matching_are_committed": true,
+    "rollback_plan_exists": true
+  }
+}

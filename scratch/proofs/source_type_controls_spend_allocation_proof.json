@@ -1,0 +1,5 @@
+{
+  "description": "Confirms proportional campaign spend allocation joins and filters strictly on PAID_MEDIA_GOOGLE_ADS call facts",
+  "spend_allocation_query_filter": "AND cf.source_type = 'PAID_MEDIA_GOOGLE_ADS'",
+  "allocation_safety_verified": true
+}

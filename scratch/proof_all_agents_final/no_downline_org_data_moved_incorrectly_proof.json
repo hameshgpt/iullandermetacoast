@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-05-26T13:26:44.180Z",
+  "update_scope": "Only apps/policies with organization_id = Meta Coast Financial (11111111-...) were updated to Meta Coast Direct (8346c555-...)",
+  "apps_in_other_orgs": [],
+  "other_org_count": 0,
+  "only_mcf_to_mcd_moved": true,
+  "downline_orgs_untouched": true,
+  "verdict": "PASS"
+}

@@ -1,0 +1,689 @@
+{
+  "pools": [
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-11T07:00:00.000Z",
+      "total": "102.16"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-21T07:00:00.000Z",
+      "total": "544.65"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-13T07:00:00.000Z",
+      "total": "223.43"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-04-30T07:00:00.000Z",
+      "total": "127.38"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-04-25T07:00:00.000Z",
+      "total": "142.19"
+    },
+    {
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "spend_date": "2026-04-23T07:00:00.000Z",
+      "total": "78.75"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-06T07:00:00.000Z",
+      "total": "613.89"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-04T07:00:00.000Z",
+      "total": "124.69"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-04-30T07:00:00.000Z",
+      "total": "199.61"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-05-07T07:00:00.000Z",
+      "total": "143.91"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-02T07:00:00.000Z",
+      "total": "102.16"
+    },
+    {
+      "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f",
+      "spend_date": "2026-05-13T07:00:00.000Z",
+      "total": "260.90"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-08T07:00:00.000Z",
+      "total": "682.05"
+    },
+    {
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "spend_date": "2026-05-12T07:00:00.000Z",
+      "total": "1044.21"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-14T07:00:00.000Z",
+      "total": "237.25"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-05-14T07:00:00.000Z",
+      "total": "66.35"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-18T07:00:00.000Z",
+      "total": "514.80"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-19T07:00:00.000Z",
+      "total": "440.50"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-20T07:00:00.000Z",
+      "total": "419.68"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-08T07:00:00.000Z",
+      "total": "177.41"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-04-27T07:00:00.000Z",
+      "total": "328.26"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-04T07:00:00.000Z",
+      "total": "502.77"
+    },
+    {
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "spend_date": "2026-05-15T07:00:00.000Z",
+      "total": "630.65"
+    },
+    {
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "spend_date": "2026-05-18T07:00:00.000Z",
+      "total": "1054.88"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-04-30T07:00:00.000Z",
+      "total": "204.90"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-05-11T07:00:00.000Z",
+      "total": "67.28"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-04-25T07:00:00.000Z",
+      "total": "13.82"
+    },
+    {
+      "carrier_id": "8530b4a7-7612-4e69-a91c-d6b98aafbaab",
+      "spend_date": "2026-04-28T07:00:00.000Z",
+      "total": "16.11"
+    },
+    {
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "spend_date": "2026-04-27T07:00:00.000Z",
+      "total": "42.72"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-11T07:00:00.000Z",
+      "total": "85.71"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-22T07:00:00.000Z",
+      "total": "216.76"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-04-24T07:00:00.000Z",
+      "total": "75.28"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-13T07:00:00.000Z",
+      "total": "160.28"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-05T07:00:00.000Z",
+      "total": "453.67"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-18T07:00:00.000Z",
+      "total": "469.44"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-04-23T07:00:00.000Z",
+      "total": "56.96"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-05-20T07:00:00.000Z",
+      "total": "18.57"
+    },
+    {
+      "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f",
+      "spend_date": "2026-05-12T07:00:00.000Z",
+      "total": "295.23"
+    },
+    {
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "spend_date": "2026-05-21T07:00:00.000Z",
+      "total": "806.35"
+    },
+    {
+      "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f",
+      "spend_date": "2026-04-28T07:00:00.000Z",
+      "total": "26.82"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-05-08T07:00:00.000Z",
+      "total": "103.75"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-02T07:00:00.000Z",
+      "total": "62.44"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-04-30T07:00:00.000Z",
+      "total": "99.99"
+    },
+    {
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "spend_date": "2026-05-07T07:00:00.000Z",
+      "total": "82.77"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-06T07:00:00.000Z",
+      "total": "107.07"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-05-13T07:00:00.000Z",
+      "total": "111.15"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-04-28T07:00:00.000Z",
+      "total": "103.68"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-04-23T07:00:00.000Z",
+      "total": "208.31"
+    },
+    {
+      "carrier_id": "8530b4a7-7612-4e69-a91c-d6b98aafbaab",
+      "spend_date": "2026-04-24T07:00:00.000Z",
+      "total": "54.10"
+    },
+    {
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "spend_date": "2026-05-06T07:00:00.000Z",
+      "total": "98.47"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-19T07:00:00.000Z",
+      "total": "457.62"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-12T07:00:00.000Z",
+      "total": "448.14"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-04-29T07:00:00.000Z",
+      "total": "167.10"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-21T07:00:00.000Z",
+      "total": "322.42"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-12T07:00:00.000Z",
+      "total": "158.62"
+    },
+    {
+      "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f",
+      "spend_date": "2026-04-27T07:00:00.000Z",
+      "total": "153.99"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-04T07:00:00.000Z",
+      "total": "200.86"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-11T07:00:00.000Z",
+      "total": "602.87"
+    },
+    {
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "spend_date": "2026-05-08T07:00:00.000Z",
+      "total": "55.75"
+    },
+    {
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "spend_date": "2026-05-11T07:00:00.000Z",
+      "total": "859.03"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-21T07:00:00.000Z",
+      "total": "303.61"
+    },
+    {
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "spend_date": "2026-04-24T07:00:00.000Z",
+      "total": "101.04"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-04-29T07:00:00.000Z",
+      "total": "10.82"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-01T07:00:00.000Z",
+      "total": "276.58"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-05T07:00:00.000Z",
+      "total": "276.80"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-06T07:00:00.000Z",
+      "total": "136.46"
+    },
+    {
+      "carrier_id": "aaae78cb-afa1-4334-b140-2562f9d58790",
+      "spend_date": "2026-05-13T07:00:00.000Z",
+      "total": "93.76"
+    },
+    {
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "spend_date": "2026-05-20T07:00:00.000Z",
+      "total": "650.70"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-15T07:00:00.000Z",
+      "total": "228.94"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-04-27T07:00:00.000Z",
+      "total": "499.46"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-04-23T07:00:00.000Z",
+      "total": "190.20"
+    },
+    {
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "spend_date": "2026-05-19T07:00:00.000Z",
+      "total": "99.04"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-21T07:00:00.000Z",
+      "total": "314.56"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-20T07:00:00.000Z",
+      "total": "209.68"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-12T07:00:00.000Z",
+      "total": "106.59"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-22T07:00:00.000Z",
+      "total": "246.43"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-19T07:00:00.000Z",
+      "total": "253.62"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-15T07:00:00.000Z",
+      "total": "605.45"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-13T07:00:00.000Z",
+      "total": "191.59"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-05-21T07:00:00.000Z",
+      "total": "119.62"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-04-29T07:00:00.000Z",
+      "total": "163.10"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-05T07:00:00.000Z",
+      "total": "129.14"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-13T07:00:00.000Z",
+      "total": "294.72"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-07T07:00:00.000Z",
+      "total": "477.68"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-19T07:00:00.000Z",
+      "total": "227.63"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-05-19T07:00:00.000Z",
+      "total": "198.15"
+    },
+    {
+      "carrier_id": "aaae78cb-afa1-4334-b140-2562f9d58790",
+      "spend_date": "2026-04-24T07:00:00.000Z",
+      "total": "59.91"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-08T07:00:00.000Z",
+      "total": "45.99"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-14T07:00:00.000Z",
+      "total": "615.54"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-09T07:00:00.000Z",
+      "total": "42.66"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-04-28T07:00:00.000Z",
+      "total": "140.06"
+    },
+    {
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "spend_date": "2026-04-30T07:00:00.000Z",
+      "total": "67.48"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-05T07:00:00.000Z",
+      "total": "51.19"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-04-24T07:00:00.000Z",
+      "total": "48.32"
+    },
+    {
+      "carrier_id": "8530b4a7-7612-4e69-a91c-d6b98aafbaab",
+      "spend_date": "2026-04-23T07:00:00.000Z",
+      "total": "19.99"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-01T07:00:00.000Z",
+      "total": "242.01"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-07T07:00:00.000Z",
+      "total": "151.89"
+    },
+    {
+      "carrier_id": "aaae78cb-afa1-4334-b140-2562f9d58790",
+      "spend_date": "2026-05-21T07:00:00.000Z",
+      "total": "26.09"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-12T07:00:00.000Z",
+      "total": "26.18"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-07T07:00:00.000Z",
+      "total": "109.87"
+    },
+    {
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "spend_date": "2026-05-13T07:00:00.000Z",
+      "total": "618.59"
+    },
+    {
+      "carrier_id": "aaae78cb-afa1-4334-b140-2562f9d58790",
+      "spend_date": "2026-04-28T07:00:00.000Z",
+      "total": "23.88"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-05-12T07:00:00.000Z",
+      "total": "29.60"
+    },
+    {
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "spend_date": "2026-05-19T07:00:00.000Z",
+      "total": "637.53"
+    },
+    {
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "spend_date": "2026-04-28T07:00:00.000Z",
+      "total": "9.52"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-14T07:00:00.000Z",
+      "total": "214.06"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-15T07:00:00.000Z",
+      "total": "213.13"
+    },
+    {
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "spend_date": "2026-04-29T07:00:00.000Z",
+      "total": "2.35"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-22T07:00:00.000Z",
+      "total": "297.37"
+    },
+    {
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "spend_date": "2026-05-18T07:00:00.000Z",
+      "total": "221.82"
+    },
+    {
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "spend_date": "2026-05-05T07:00:00.000Z",
+      "total": "102.35"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-20T07:00:00.000Z",
+      "total": "180.71"
+    },
+    {
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "spend_date": "2026-05-22T07:00:00.000Z",
+      "total": "95.67"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-04-25T07:00:00.000Z",
+      "total": "87.20"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-09T07:00:00.000Z",
+      "total": "53.74"
+    },
+    {
+      "carrier_id": "aaae78cb-afa1-4334-b140-2562f9d58790",
+      "spend_date": "2026-05-22T07:00:00.000Z",
+      "total": "111.23"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-20T07:00:00.000Z",
+      "total": "362.63"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-08T07:00:00.000Z",
+      "total": "89.79"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-18T07:00:00.000Z",
+      "total": "607.39"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-05-22T07:00:00.000Z",
+      "total": "407.57"
+    },
+    {
+      "carrier_id": "aaae78cb-afa1-4334-b140-2562f9d58790",
+      "spend_date": "2026-05-08T07:00:00.000Z",
+      "total": "43.74"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-11T07:00:00.000Z",
+      "total": "108.23"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-04-27T07:00:00.000Z",
+      "total": "166.38"
+    },
+    {
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "spend_date": "2026-05-14T07:00:00.000Z",
+      "total": "956.59"
+    },
+    {
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "spend_date": "2026-05-11T07:00:00.000Z",
+      "total": "100.31"
+    },
+    {
+      "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f",
+      "spend_date": "2026-05-01T07:00:00.000Z",
+      "total": "106.65"
+    },
+    {
+      "carrier_id": "aaae78cb-afa1-4334-b140-2562f9d58790",
+      "spend_date": "2026-05-14T07:00:00.000Z",
+      "total": "45.95"
+    },
+    {
+      "carrier_id": "50f903b8-96ae-47a5-be58-01a34b1e4393",
+      "spend_date": "2026-04-28T07:00:00.000Z",
+      "total": "46.17"
+    },
+    {
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "spend_date": "2026-05-22T07:00:00.000Z",
+      "total": "559.57"
+    },
+    {
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "spend_date": "2026-04-28T07:00:00.000Z",
+      "total": "159.81"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-04-24T07:00:00.000Z",
+      "total": "364.86"
+    },
+    {
+      "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f",
+      "spend_date": "2026-05-21T07:00:00.000Z",
+      "total": "129.71"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-04-29T07:00:00.000Z",
+      "total": "26.13"
+    },
+    {
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "spend_date": "2026-05-01T07:00:00.000Z",
+      "total": "283.01"
+    },
+    {
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "spend_date": "2026-05-21T07:00:00.000Z",
+      "total": "153.90"
+    },
+    {
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "spend_date": "2026-05-14T07:00:00.000Z",
+      "total": "318.83"
+    },
+    {
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "spend_date": "2026-05-07T07:00:00.000Z",
+      "total": "38.99"
+    }
+  ]
+}

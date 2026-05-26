@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-05-26T15:40:45.316Z",
+  "name": "John Buckley",
+  "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+  "email_attached": "jpbpbgfl@yahoo.com",
+  "action": "SEND_INVITE",
+  "invite_url": "https://www.metacoastfinancial.com/invites/accept?token=e587be2c...[MASKED]",
+  "before": {
+    "email": "no-reply-5e21f1ad-f56c-4436-ab94-26b942d1d22d@placeholder.local",
+    "status": "SUSPENDED",
+    "login": "NO_LOGIN",
+    "written_deals": 10,
+    "written_ap": 8115.84,
+    "active_policies": 10,
+    "active_ap": 8115.84,
+    "calls": 300,
+    "qualified_calls": 166,
+    "spend": 4520.48,
+    "aliases": [
+      "John Buckley",
+      "Buckley",
+      "Agent 3"
+    ],
+    "org": {
+      "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "membership_role": "ORG_AGENT",
+      "is_active": true,
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_name": "Meta Coast Direct"
+    }
+  },
+  "after": {
+    "email": "jpbpbgfl@yahoo.com",
+    "status": "SUSPENDED",
+    "login": "INVITE_PENDING",
+    "invited_at": "2026-05-26T15:40:42.695Z",
+    "written_deals": 10,
+    "written_ap": 8115.84,
+    "active_policies": 10,
+    "active_ap": 8115.84,
+    "calls": 300,
+    "qualified_calls": 166,
+    "spend": 4520.48,
+    "aliases": [
+      "John Buckley",
+      "Buckley",
+      "Agent 3"
+    ],
+    "org": {
+      "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "membership_role": "ORG_AGENT",
+      "is_active": true,
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_name": "Meta Coast Direct"
+    }
+  },
+  "smtp": {
+    "status": "SUCCEEDED",
+    "response": "250 Ok 0100019e64f20868-7eff1efc-4bac-4081-861e-e448d1e9711a-000000",
+    "accepted": [
+      "jpbpbgfl@yahoo.com"
+    ],
+    "rejected": []
+  },
+  "data_preserved": {
+    "deals": true,
+    "ap": true,
+    "policies": true,
+    "calls": true,
+    "qual": true,
+    "spend": true
+  }
+}

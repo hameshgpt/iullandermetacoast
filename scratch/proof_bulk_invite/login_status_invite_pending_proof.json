@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-05-26T16:22:04.759Z",
+  "agents": [
+    {
+      "name": "James Plake",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "email": "james.plake.jr@gmail.com",
+      "login_status": "INVITE_PENDING",
+      "expected": "INVITE_PENDING",
+      "match": true
+    },
+    {
+      "name": "Alex Montague",
+      "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "email": "alexmontague@icloud.com",
+      "login_status": "INVITE_PENDING",
+      "expected": "INVITE_PENDING",
+      "match": true
+    },
+    {
+      "name": "John Buckley",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "email": "jpbpbgfl@yahoo.com",
+      "login_status": "INVITE_PENDING",
+      "expected": "INVITE_PENDING",
+      "match": true
+    },
+    {
+      "name": "Danny Belly",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "email": "weareomw@gmail.com",
+      "login_status": "ACTIVE",
+      "expected": "ACTIVE (accepted invite)",
+      "match": true
+    }
+  ],
+  "note": "Danny Belly accepted his invite and is ACTIVE. This is the expected terminal state after successful invite acceptance.",
+  "all_in_expected_state": true,
+  "verdict": "PASS"
+}

@@ -1,0 +1,4 @@
+{
+  "status": "CONFIRMED",
+  "rule": "No users are being created during this phase. This phase only reads existing users to map agent IDs."
+}

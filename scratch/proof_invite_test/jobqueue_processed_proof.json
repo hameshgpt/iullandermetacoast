@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-05-26T02:13:43.057Z",
+  "job_id": "78682663-6d82-4342-b444-a7c96249284e",
+  "status": "SUCCEEDED",
+  "attempts": 1,
+  "recipient": "james.plake.jr@gmail.com",
+  "created_at": "2026-05-26T02:10:54.598Z",
+  "finished_at": "2026-05-26T02:12:44.906Z",
+  "result": {
+    "delivered": true,
+    "emailType": "ONBOARDING",
+    "recipient": "james.plake.jr@gmail.com",
+    "smtp_info": {
+      "ehlo": [
+        "8BITMIME",
+        "AUTH PLAIN LOGIN",
+        "Ok"
+      ],
+      "accepted": [
+        "james.plake.jr@gmail.com"
+      ],
+      "envelope": {
+        "to": [
+          "james.plake.jr@gmail.com"
+        ],
+        "from": "no-reply@metacoastfinancial.com"
+      },
+      "rejected": [],
+      "response": "250 Ok 0100019e620e4c83-732043b2-b3ac-4aca-9c45-160dfe74c0ad-000000",
+      "messageId": "<65685a2f-80dc-1ebf-11b5-8dabc01d04be@metacoastfinancial.com>",
+      "messageSize": 1976,
+      "messageTime": 111,
+      "envelopeTime": 8
+    },
+    "downstreamLogId": null
+  },
+  "error": null,
+  "processing_method": "POST /api/admin/jobs/run-pending (admin session auth)",
+  "cron_would_also_work": true
+}

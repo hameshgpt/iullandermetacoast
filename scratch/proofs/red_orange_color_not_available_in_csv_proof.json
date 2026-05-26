@@ -1,0 +1,46 @@
+{
+  "limitation_accepted": true,
+  "status_inference_rule": "red/orange color was not imported. Status is inferred from text only in Notes / PAID TODAY. Rows with uncertain status go to review.",
+  "sample_inferred_statuses": [
+    {
+      "raw_notes": "",
+      "inferred_status": "ACTIVE"
+    },
+    {
+      "raw_notes": "",
+      "inferred_status": "ACTIVE"
+    },
+    {
+      "raw_notes": "funds were returned",
+      "inferred_status": "CANCEL_CHARGEBACK"
+    },
+    {
+      "raw_notes": "",
+      "inferred_status": "ACTIVE"
+    },
+    {
+      "raw_notes": "",
+      "inferred_status": "ACTIVE"
+    },
+    {
+      "raw_notes": "Cancelled because shes scared",
+      "inferred_status": "CANCEL_CHARGEBACK"
+    },
+    {
+      "raw_notes": "Reinstated previous policy",
+      "inferred_status": "ACTIVE"
+    },
+    {
+      "raw_notes": "",
+      "inferred_status": "ACTIVE"
+    },
+    {
+      "raw_notes": "",
+      "inferred_status": "ACTIVE"
+    },
+    {
+      "raw_notes": "",
+      "inferred_status": "ACTIVE"
+    }
+  ]
+}

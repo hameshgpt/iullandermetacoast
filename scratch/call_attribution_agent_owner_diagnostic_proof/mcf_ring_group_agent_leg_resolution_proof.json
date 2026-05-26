@@ -1,0 +1,405 @@
+{
+  "generated_at": "2026-05-25T13:28:37.482Z",
+  "total_mcf_sessions": 2508,
+  "mcf_resolved_to_answered_agent": 1746,
+  "mcf_agent_rang_but_not_answered": 372,
+  "mcf_no_agent_at_all": 390,
+  "resolution_logic": [
+    "1. Anchor session from Call Flow / DID",
+    "2. Search all related rows in session for agent legs (classification = AGENT or PROBABLE_AGENT)",
+    "3. Filter to legs where Answered starts with \"Yes\" AND Duration > 0",
+    "4. If exactly 1: select that agent",
+    "5. If multiple: select longest duration answered agent",
+    "6. If tied duration: prefer Internal=Yes",
+    "7. If still ambiguous: Needs Review"
+  ],
+  "examples": [
+    {
+      "caller": "+17152673101",
+      "time": "04/13/26 02:47:42 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 446
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 446
+        }
+      ],
+      "resolved_owner": null,
+      "resolution_reason": "Agent rang inside MCF session but did not answer"
+    },
+    {
+      "caller": "+14148580375",
+      "time": "04/13/26 03:09:12 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 183
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 183
+        }
+      ],
+      "resolved_owner": null,
+      "resolution_reason": "Agent rang inside MCF session but did not answer"
+    },
+    {
+      "caller": "+13024650578",
+      "time": "04/13/26 03:17:06 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 178
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 178
+        }
+      ],
+      "resolved_owner": null,
+      "resolution_reason": "Agent rang inside MCF session but did not answer"
+    },
+    {
+      "caller": "+18173237520",
+      "time": "04/13/26 03:19:19 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 739
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 739
+        }
+      ],
+      "resolved_owner": null,
+      "resolution_reason": "Agent rang inside MCF session but did not answer"
+    },
+    {
+      "caller": "+18173237520",
+      "time": "04/13/26 03:32:48 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 1190
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 1190
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "Yes",
+          "duration": 1183
+        }
+      ],
+      "resolved_owner": "James Plake",
+      "resolution_reason": "Single answered agent inside MCF session"
+    },
+    {
+      "caller": "+12055841155",
+      "time": "04/13/26 03:43:19 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 460
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 460
+        }
+      ],
+      "resolved_owner": null,
+      "resolution_reason": "Agent rang inside MCF session but did not answer"
+    },
+    {
+      "caller": "+18184210306",
+      "time": "04/13/26 03:47:56 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 179
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 179
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "Yes",
+          "duration": 171
+        }
+      ],
+      "resolved_owner": "John Buckley",
+      "resolution_reason": "Single answered agent inside MCF session"
+    },
+    {
+      "caller": "+16185218294",
+      "time": "04/13/26 04:05:29 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 38
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 38
+        },
+        {
+          "name": "Kaleb Ferguson",
+          "classification": "AGENT",
+          "answered": "Yes",
+          "duration": 33
+        }
+      ],
+      "resolved_owner": "Kaleb Ferguson",
+      "resolution_reason": "Single answered agent inside MCF session"
+    },
+    {
+      "caller": "+13525756518",
+      "time": "04/13/26 04:11:46 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 281
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 281
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "Yes",
+          "duration": 271
+        }
+      ],
+      "resolved_owner": "James Plake",
+      "resolution_reason": "Single answered agent inside MCF session"
+    },
+    {
+      "caller": "+13136516034",
+      "time": "04/13/26 04:22:51 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 6
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 6
+        }
+      ],
+      "resolved_owner": null,
+      "resolution_reason": "Agent rang inside MCF session but did not answer"
+    },
+    {
+      "caller": "+16308990257",
+      "time": "04/13/26 04:23:19 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 301
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 301
+        }
+      ],
+      "resolved_owner": null,
+      "resolution_reason": "Agent rang inside MCF session but did not answer"
+    },
+    {
+      "caller": "+12108270631",
+      "time": "04/13/26 04:24:21 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 397
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 397
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "Yes",
+          "duration": 389
+        }
+      ],
+      "resolved_owner": "John Buckley",
+      "resolution_reason": "Single answered agent inside MCF session"
+    },
+    {
+      "caller": "+12298911936",
+      "time": "04/13/26 04:26:30 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 4
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 4
+        }
+      ],
+      "resolved_owner": null,
+      "resolution_reason": "No agent leg found inside MCF session"
+    },
+    {
+      "caller": "+12298911936",
+      "time": "04/13/26 04:27:10 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 2
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 2
+        }
+      ],
+      "resolved_owner": null,
+      "resolution_reason": "No agent leg found inside MCF session"
+    },
+    {
+      "caller": "+19132933322",
+      "time": "04/13/26 04:27:39 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 672
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 672
+        }
+      ],
+      "resolved_owner": null,
+      "resolution_reason": "No agent leg found inside MCF session"
+    }
+  ]
+}

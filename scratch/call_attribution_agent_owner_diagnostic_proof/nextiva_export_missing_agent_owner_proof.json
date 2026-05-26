@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-05-25T13:28:39.472Z",
+  "conclusion": "AGENT DATA IS PRESENT — Attribution is possible from this export using intra-session leg inspection.",
+  "evidence": {
+    "total_session_groups": 4188,
+    "sessions_with_answered_agent": 2686,
+    "sessions_with_any_agent_leg": 3712,
+    "sessions_without_agent": 476,
+    "unique_agent_names_found": 10,
+    "agent_names": [
+      "James Plake",
+      "Kaleb Ferguson",
+      "Nixon Pierre",
+      "John Buckley",
+      "DJ Belly",
+      "Alex Montague",
+      "Charleston Wade",
+      "Cliff Myrtil Myrtil",
+      "Vincent byron",
+      "Wes St Fleur"
+    ]
+  },
+  "current_export_columns": [
+    "Call Type",
+    "Name",
+    "Time",
+    "Duration",
+    "Direction",
+    "Answered",
+    "State",
+    "From",
+    "To",
+    "Internal",
+    "External"
+  ],
+  "missing_required_columns": [],
+  "assessment": {
+    "status": "EXPORT_SUFFICIENT_FOR_ATTRIBUTION",
+    "explanation": "The Name field contains agent names as separate leg rows within the same session. By grouping legs by (from_phone, time) and applying the agent selection algorithm, we can resolve the answering agent for the majority of sessions.",
+    "blocking_issue": "The current reconstruction service only anchors on \"Call flow\" legs, missing MCF queue sessions where agents answer. The logic must be updated to anchor on ALL inbound sessions and search intra-session legs for agent ownership.",
+    "recommended_fix": "Update DialerCallSessionReconstructionService.reconstructSessions() to also anchor on MCF/queue legs when no Call Flow anchor exists, then apply the standard agent leg selection algorithm."
+  }
+}

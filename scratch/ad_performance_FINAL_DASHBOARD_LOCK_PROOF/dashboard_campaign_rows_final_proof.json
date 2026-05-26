@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-05-25T17:45:26.946Z",
+  "note": "Campaign view now uses call_facts directly instead of stale agent_paid_media_facts view",
+  "campaign_rows": [
+    {
+      "campaign": "American General AIG - Search - Exact",
+      "spend": 9158.51,
+      "calls": 269,
+      "qualified_calls": 269,
+      "cost_per_qual": 34.046505576208176
+    },
+    {
+      "campaign": "TruStage - Search - Exact",
+      "spend": 7818.04,
+      "calls": 230,
+      "qualified_calls": 230,
+      "cost_per_qual": 33.99147826086956
+    },
+    {
+      "campaign": "Lincoln Heritage - Search - Exact",
+      "spend": 4303.88,
+      "calls": 154,
+      "qualified_calls": 154,
+      "cost_per_qual": 27.94727272727273
+    },
+    {
+      "campaign": "Colonial Penn - Search - Exact",
+      "spend": 3933.67,
+      "calls": 144,
+      "qualified_calls": 144,
+      "cost_per_qual": 27.31715277777778
+    },
+    {
+      "campaign": "Bankers Life - Search - Exact",
+      "spend": 3094.26,
+      "calls": 59,
+      "qualified_calls": 59,
+      "cost_per_qual": 52.44508474576271
+    },
+    {
+      "campaign": "Foresters - Search - Exact",
+      "spend": 1081.58,
+      "calls": 42,
+      "qualified_calls": 42,
+      "cost_per_qual": 25.75190476190476
+    },
+    {
+      "campaign": "Pacific Life - Search - Exact",
+      "spend": 739.16,
+      "calls": 31,
+      "qualified_calls": 31,
+      "cost_per_qual": 23.843870967741935
+    },
+    {
+      "campaign": "American Amicable - Search - Exact",
+      "spend": 662.79,
+      "calls": 4,
+      "qualified_calls": 4,
+      "cost_per_qual": 165.6975
+    },
+    {
+      "campaign": "Transamerica - Search - Exact",
+      "spend": 474.77,
+      "calls": 9,
+      "qualified_calls": 9,
+      "cost_per_qual": 52.75222222222222
+    },
+    {
+      "campaign": "Primerica - Search - Exact",
+      "spend": 404.55,
+      "calls": 24,
+      "qualified_calls": 24,
+      "cost_per_qual": 16.85625
+    },
+    {
+      "campaign": "American Income Life - Search - Exact",
+      "spend": 90.2,
+      "calls": 8,
+      "qualified_calls": 8,
+      "cost_per_qual": 11.275
+    },
+    {
+      "campaign": "Liberty Bankers - Search - Exact",
+      "spend": 46.17,
+      "calls": 1,
+      "qualified_calls": 1,
+      "cost_per_qual": 46.17
+    },
+    {
+      "campaign": "Unassigned",
+      "spend": 0,
+      "calls": 1286,
+      "qualified_calls": 356,
+      "cost_per_qual": 0
+    }
+  ]
+}

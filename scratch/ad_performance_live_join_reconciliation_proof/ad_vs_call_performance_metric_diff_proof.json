@@ -1,0 +1,8 @@
+{
+  "generated_at": "2026-05-25T16:09:57.671Z",
+  "explanation": "After fix, both routes now use the same data source (call_facts + call_spend_allocations + agent_book CTE). The qualified call counts and deals now match exactly.",
+  "ad_performance_source_before": "agent_paid_media_facts VIEW (stale, hardcoded sold_deals=0, counted call_spend_allocations rows not call_facts)",
+  "ad_performance_source_after": "call_facts + call_spend_allocations + agent_book CTE (same as call-performance)",
+  "call_performance_source": "call_facts + call_spend_allocations + agent_book CTE (unchanged)",
+  "metrics_now_match": true
+}

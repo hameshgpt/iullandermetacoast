@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-05-26T13:17:41.313Z",
+  "root_causes": [
+    {
+      "cause": "is_eligible_for_ranking = false on ALL imported applications",
+      "affected": "ALL 235 applications globally (not just Kaleb)",
+      "filter_location": "lib/repositories/common.sql.ts → buildEligibleAgentClause()",
+      "used_by": [
+        "fetchProductionMetrics (dashboard KPIs)",
+        "fetchPremiumByAgent",
+        "fetchTopProfitDrivers",
+        "commission calculations"
+      ],
+      "explanation": "is_eligible_for_ranking is set to true only when payment_timing=PAID_TODAY during manual app creation. Historical import did not set this flag.",
+      "fix": "UPDATE applications SET is_eligible_for_ranking = true WHERE payment_timing = 'PAID_TODAY' AND is_eligible_for_ranking = false"
+    },
+    {
+      "cause": "organization_id mismatch between applications and agent memberships",
+      "affected": "ALL 235 applications have org 11111111-... (Meta Coast Financial), but agents are members of 8346c555-... (Meta Coast Direct)",
+      "filter_location": "lib/services/dashboards.service.ts line 22-23: scopedOrganizationId = user.organization_id",
+      "explanation": "Dashboard scopes by agent organization_id. Since app org != agent membership org, the AND organization_id filter returns 0.",
+      "fix": "UPDATE applications/policies SET organization_id to match Meta Coast Direct (8346c555-...)"
+    }
+  ],
+  "dashboard_query_with_both_filters": {
+    "apps": 0,
+    "ap": 0
+  },
+  "dashboard_query_without_filters": {
+    "apps": 87,
+    "ap": 92250.42
+  },
+  "expected_after_fix": {
+    "apps": 87,
+    "ap": 92250.42
+  }
+}

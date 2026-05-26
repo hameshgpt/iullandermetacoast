@@ -1,0 +1,16 @@
+{
+  "cron_secret_required": true,
+  "get_handler_added": true,
+  "post_handler_preserved": true,
+  "auth_method": "Bearer CRON_SECRET",
+  "file": "app/api/admin/jobs/run-pending/route.ts",
+  "details": {
+    "env_var": "CRON_SECRET",
+    "auth_header_check": "authorization === Bearer ${CRON_SECRET}",
+    "missing_secret_returns": 500,
+    "invalid_secret_returns": 401,
+    "job_limit_per_cron_tick": 10,
+    "attempt_id_forwarded": true
+  },
+  "timestamp": "2026-05-25T15:10:23-07:00"
+}

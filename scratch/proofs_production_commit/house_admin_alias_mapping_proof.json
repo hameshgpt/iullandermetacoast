@@ -1,0 +1,47 @@
+[
+  {
+    "alias": "HOUSE",
+    "user_id": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST"
+  },
+  {
+    "alias": "House",
+    "user_id": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST"
+  },
+  {
+    "alias": "house",
+    "user_id": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST"
+  },
+  {
+    "alias": "Alex",
+    "user_id": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST"
+  },
+  {
+    "alias": "Alex-Kev",
+    "user_id": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST"
+  },
+  {
+    "alias": "ALEX/KEV",
+    "user_id": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST"
+  },
+  {
+    "alias": "Kevin",
+    "user_id": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST"
+  },
+  {
+    "alias": "KEVIN",
+    "user_id": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST"
+  },
+  {
+    "alias": "alex--",
+    "user_id": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST"
+  }
+]

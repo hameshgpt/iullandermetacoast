@@ -1,0 +1,6 @@
+{
+  "first_run_success_count": 12,
+  "second_run_success_count": 0,
+  "prevented_duplicates": true,
+  "validation": "SUCCESS: Idempotent duplicate check successfully blocked redundant active mapping inserts."
+}

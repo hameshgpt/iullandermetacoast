@@ -1,0 +1,1468 @@
+{
+  "generated_at": "2026-05-25T13:28:37.480Z",
+  "total_session_groups": 4188,
+  "sessions_with_any_agent_leg": 3712,
+  "sessions_with_answered_agent_leg": 2686,
+  "sessions_agent_rang_but_not_answered": 1026,
+  "sessions_without_any_agent_leg": 476,
+  "conclusion": "AGENT DATA EXISTS: 2686 sessions have answered agent legs. Attribution IS possible from this export.",
+  "detailed_examples": [
+    {
+      "session_key": "9547021162__03/25/26 06:53:48 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 06:53:48 PM",
+      "total_legs": 4,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 06:54:30 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 06:54:30 PM",
+      "total_legs": 4,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5613016450__03/25/26 06:54:31 PM",
+      "caller": "+15613016450",
+      "time": "03/25/26 06:54:31 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5619286488__03/25/26 06:54:31 PM",
+      "caller": "+15619286488",
+      "time": "03/25/26 06:54:31 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        },
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5613016450__03/25/26 06:54:42 PM",
+      "caller": "+15613016450",
+      "time": "03/25/26 06:54:42 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        },
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5619286488__03/25/26 06:54:48 PM",
+      "caller": "+15619286488",
+      "time": "03/25/26 06:54:48 PM",
+      "total_legs": 4,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 06:56:05 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 06:56:05 PM",
+      "total_legs": 4,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5613016450__03/25/26 06:56:13 PM",
+      "caller": "+15613016450",
+      "time": "03/25/26 06:56:13 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5619286488__03/25/26 06:56:17 PM",
+      "caller": "+15619286488",
+      "time": "03/25/26 06:56:17 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 06:56:24 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 06:56:24 PM",
+      "total_legs": 4,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 08:49:32 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 08:49:32 PM",
+      "total_legs": 4,
+      "legs": [
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        },
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 08:50:02 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 08:50:02 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "Service",
+          "classification": "SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009641711"
+        },
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 08:50:03 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 08:50:03 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 08:52:39 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 08:52:39 PM",
+      "total_legs": 4,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        },
+        {
+          "name": "SR^TeamNode_1872270_tutyO9SU_11@nextiva.com",
+          "classification": "NEXTIVA_INTERNAL_SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009762425"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 08:52:51 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 08:52:51 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        },
+        {
+          "name": "SR^TeamNode_1872270_tutyO9SU_111@nextiva.com",
+          "classification": "NEXTIVA_INTERNAL_SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "9404"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 08:52:57 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 08:52:57 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        },
+        {
+          "name": "SR^TeamNode_1872270_tutyO9SU_1111@nextiva.com",
+          "classification": "NEXTIVA_INTERNAL_SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "9424"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 08:53:09 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 08:53:09 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5619286488__03/25/26 08:54:05 PM",
+      "caller": "+15619286488",
+      "time": "03/25/26 08:54:05 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "SR^TeamNode_1872270_tutyO9SU_11@nextiva.com",
+          "classification": "NEXTIVA_INTERNAL_SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009762425"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 08:54:12 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 08:54:12 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "SR^TeamNode_1872270_tutyO9SU_11@nextiva.com",
+          "classification": "NEXTIVA_INTERNAL_SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009762425"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5619286488__03/25/26 08:54:17 PM",
+      "caller": "+15619286488",
+      "time": "03/25/26 08:54:17 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5616937620__03/25/26 08:54:17 PM",
+      "caller": "+15616937620",
+      "time": "03/25/26 08:54:17 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "SR^TeamNode_1872270_tutyO9SU_11@nextiva.com",
+          "classification": "NEXTIVA_INTERNAL_SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "No",
+          "to": "+18009762425"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "9547021162__03/25/26 08:54:24 PM",
+      "caller": "+19547021162",
+      "time": "03/25/26 08:54:24 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5619286488__03/25/26 08:54:29 PM",
+      "caller": "+15619286488",
+      "time": "03/25/26 08:54:29 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        },
+        {
+          "name": "SR^TeamNode_1872270_tutyO9SU_111@nextiva.com",
+          "classification": "NEXTIVA_INTERNAL_SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "9404"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5616937620__03/25/26 08:54:29 PM",
+      "caller": "+15616937620",
+      "time": "03/25/26 08:54:29 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5619286488__03/25/26 08:54:35 PM",
+      "caller": "+15619286488",
+      "time": "03/25/26 08:54:35 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "SR^TeamNode_1872270_tutyO9SU_1111@nextiva.com",
+          "classification": "NEXTIVA_INTERNAL_SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "9424"
+        },
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5616937620__03/25/26 08:54:41 PM",
+      "caller": "+15616937620",
+      "time": "03/25/26 08:54:41 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        },
+        {
+          "name": "SR^TeamNode_1872270_tutyO9SU_111@nextiva.com",
+          "classification": "NEXTIVA_INTERNAL_SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "9404"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5616937620__03/25/26 08:54:53 PM",
+      "caller": "+15616937620",
+      "time": "03/25/26 08:54:53 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        },
+        {
+          "name": "SR^TeamNode_1872270_tutyO9SU_1111@nextiva.com",
+          "classification": "NEXTIVA_INTERNAL_SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "9424"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5616937620__03/25/26 08:55:05 PM",
+      "caller": "+15616937620",
+      "time": "03/25/26 08:55:05 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5616937620__03/25/26 08:55:17 PM",
+      "caller": "+15616937620",
+      "time": "03/25/26 08:55:17 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+19546235115"
+        },
+        {
+          "name": "SR^TeamNode_1872270_tutyO9SU_11111@nextiva.com",
+          "classification": "NEXTIVA_INTERNAL_SYSTEM",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "9533"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "John Buckley",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    },
+    {
+      "session_key": "5616937620__03/25/26 08:55:23 PM",
+      "caller": "+15616937620",
+      "time": "03/25/26 08:55:23 PM",
+      "total_legs": 2,
+      "legs": [
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13057056244"
+        },
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration_seconds": 0,
+          "internal": "Yes",
+          "to": "+13056141243"
+        }
+      ],
+      "call_flow_legs": [],
+      "queue_legs": [],
+      "carrier_legs": [],
+      "agent_legs": [
+        {
+          "name": "James Plake",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "Nixon Pierre",
+          "answered": "No",
+          "duration": 0
+        }
+      ],
+      "answered_agent_legs": [],
+      "selected_attribution_owner": null,
+      "selection_reason": "Agent legs present but none answered (rang/missed)"
+    }
+  ]
+}

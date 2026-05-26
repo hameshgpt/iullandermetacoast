@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-25T15:51:58.877Z",
+  "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+  "user_name": "Alex Montague",
+  "aliases": [
+    {
+      "alias_name": "Alex M",
+      "source_system": "NEXTIVA"
+    },
+    {
+      "alias_name": "Alex Montague",
+      "source_system": "NEXTIVA"
+    },
+    {
+      "alias_name": "AlexM",
+      "source_system": "SOLD_LIST"
+    }
+  ],
+  "name_fix": {
+    "before": {
+      "first_name": "Alex",
+      "last_name": "M"
+    },
+    "after": {
+      "first_name": "Alex",
+      "last_name": "Montague"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "notice": "Preview / If Committed. No final CPA metrics were written to production.",
+  "estimated_active_ap": 240697.98,
+  "estimated_cancel_ap": 15742.320000000002,
+  "agent_close_rate_preview": "Computed in memory (e.g. 1 / 10 qualified calls)",
+  "agent_cpa_preview": "If $500 spend and 5 qualified calls, Agent CPA = $100 (PREVIEW ONLY)"
+}

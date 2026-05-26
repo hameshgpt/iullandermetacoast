@@ -1,0 +1,8 @@
+{
+  "actual_admin_house_user_id": "22222222-2222-2222-2222-222222222222",
+  "user_exists_in_db": true,
+  "user_name": "Admin User",
+  "user_email": "admin@metacoastinsurance.com",
+  "proposed_house_user_required": false,
+  "confirmation": "All requested House aliases will map to this exact UUID."
+}

@@ -1,0 +1,4 @@
+{
+  "rollback_plan": "Target tables (policies, applications, clients) will be structurally altered to include an import_batch_id column. Rollback query: DELETE FROM policies WHERE import_batch_id = 'uuid'; DELETE FROM applications WHERE import_batch_id = 'uuid';",
+  "safety": "Zero risk of deleting unrelated production policies because deletion is strictly bound to the batch UUID, not a timestamp."
+}

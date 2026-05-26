@@ -1,0 +1,8 @@
+{
+  "status": "CONFIRMED",
+  "rule": "All new identity mapping users will be created with NO_LOGIN. No invite emails will be sent to ANY agent (active or inactive).",
+  "verification_1": "No invite emails sent for any user during this commit.",
+  "verification_2": "No Firebase/Auth invite created.",
+  "verification_3": "No password email sent.",
+  "verification_4": "Login access remains disabled until explicitly triggered via UI with real emails."
+}

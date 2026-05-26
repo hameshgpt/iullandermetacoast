@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-05-26T13:17:41.883Z",
+  "scoping_mechanism": "dashboards.service.ts line 13-14: if user.role === AGENT, boundedAgentId = user.id",
+  "agent_filter": "All queries use AND agent_id = $boundedAgentId",
+  "org_filter": "All queries use AND organization_id = $user.organization_id",
+  "kaleb_sees_only_own": true,
+  "cross_agent_blocked": true,
+  "manager_promotion_path": "If role=MANAGER, agent filter is removed; manager sees downline via org scope",
+  "require_user_check": "lib/auth/require-user.ts checks user.status === ACTIVE and session_version parity"
+}

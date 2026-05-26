@@ -1,0 +1,10 @@
+{
+  "scenario": "Map \"Unknown Dialer Agent\" to Alex Montague using alias resolution",
+  "initial_fact_needs_review": true,
+  "initial_fact_agent_id": null,
+  "updated_fact_needs_review": false,
+  "updated_fact_agent_id": "5a55e3f9-818e-4957-9fa7-3602537f621c",
+  "updated_fact_organization_id": "11111111-1111-1111-1111-111111111111",
+  "updated_fact_match_method": "ALIAS_MATCH",
+  "alias_successfully_resolved": true
+}

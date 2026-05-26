@@ -1,0 +1,4 @@
+{
+  "formula": "carrier/day mapped Google Ads spend ÷ qualified unique answered paid-media calls for that same carrier/day",
+  "note": "Calculated in dialer service, inserted to call_spend_allocations per fact."
+}

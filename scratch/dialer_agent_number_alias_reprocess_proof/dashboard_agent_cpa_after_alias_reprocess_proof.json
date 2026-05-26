@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-05-25T15:26:38.903Z",
+  "agents": [
+    {
+      "name": "James Plake",
+      "id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "calls": 589,
+      "qualified": 334,
+      "spend": 8522.68,
+      "deals": 37,
+      "ap": 34558,
+      "cpa": 230.34,
+      "close_rate": 11.1
+    },
+    {
+      "name": "Kaleb Ferguson",
+      "id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "calls": 581,
+      "qualified": 422,
+      "spend": 8042.93,
+      "deals": 87,
+      "ap": 92250.42,
+      "cpa": 92.45,
+      "close_rate": 20.6
+    },
+    {
+      "name": "Nixon Pierre ",
+      "id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "calls": 437,
+      "qualified": 204,
+      "spend": 5426.78,
+      "deals": 20,
+      "ap": 19206,
+      "cpa": 271.34,
+      "close_rate": 9.8
+    },
+    {
+      "name": "John Buckley",
+      "id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "calls": 300,
+      "qualified": 166,
+      "spend": 4775.97,
+      "deals": 10,
+      "ap": 8115.84,
+      "cpa": 477.6,
+      "close_rate": 6
+    },
+    {
+      "name": "Danny Belly",
+      "id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "calls": 199,
+      "qualified": 112,
+      "spend": 3704.43,
+      "deals": 23,
+      "ap": 25393.44,
+      "cpa": 161.06,
+      "close_rate": 20.5
+    },
+    {
+      "name": "Charleston Wade ",
+      "id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "calls": 66,
+      "qualified": 36,
+      "spend": 1334.8,
+      "deals": 1,
+      "ap": 536.88,
+      "cpa": 1334.8,
+      "close_rate": 2.8
+    },
+    {
+      "name": "Alex Montague",
+      "id": null,
+      "calls": 89,
+      "qualified": 0,
+      "spend": 0,
+      "deals": 0,
+      "ap": 0,
+      "cpa": null,
+      "close_rate": null
+    },
+    {
+      "name": "Cliff Myrtil Myrtil",
+      "id": null,
+      "calls": 43,
+      "qualified": 0,
+      "spend": 0,
+      "deals": 0,
+      "ap": 0,
+      "cpa": null,
+      "close_rate": null
+    },
+    {
+      "name": "Unmatched Agent",
+      "id": null,
+      "calls": 221,
+      "qualified": 0,
+      "spend": 0,
+      "deals": 0,
+      "ap": 0,
+      "cpa": null,
+      "close_rate": null
+    },
+    {
+      "name": "Vincent byron",
+      "id": null,
+      "calls": 19,
+      "qualified": 0,
+      "spend": 0,
+      "deals": 0,
+      "ap": 0,
+      "cpa": null,
+      "close_rate": null
+    },
+    {
+      "name": "Wes St Fleur",
+      "id": null,
+      "calls": 10,
+      "qualified": 0,
+      "spend": 0,
+      "deals": 0,
+      "ap": 0,
+      "cpa": null,
+      "close_rate": null
+    }
+  ],
+  "totals": {
+    "agent_spend": 31807.59,
+    "review": 5591.47,
+    "total": 37399.06
+  }
+}

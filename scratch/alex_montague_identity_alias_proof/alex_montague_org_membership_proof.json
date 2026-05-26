@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-05-25T15:51:58.881Z",
+  "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+  "memberships": [
+    {
+      "org": "Meta Coast Direct",
+      "org_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "role": "ORG_AGENT",
+      "active": true,
+      "primary": true,
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager": "Admin User"
+    }
+  ],
+  "default_manager_applied": true
+}

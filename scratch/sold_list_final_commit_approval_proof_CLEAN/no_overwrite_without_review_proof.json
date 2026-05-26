@@ -1,0 +1,4 @@
+{
+  "status": "CONFIRMED",
+  "rule": "Existing client/policy records matching duplicate_guard_strict_proof will force the new row into REVIEW status. No destructive UPSERTs will occur without human intervention."
+}

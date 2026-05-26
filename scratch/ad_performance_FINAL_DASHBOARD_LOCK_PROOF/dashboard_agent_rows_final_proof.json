@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-05-25T17:45:26.946Z",
+  "agent_rows": [
+    {
+      "name": "James Plake",
+      "spend": 7913.93,
+      "qualified_calls": 334,
+      "deals": 37,
+      "ap": 34558,
+      "cpa": 213.89000000000001,
+      "close_rate": 11.1
+    },
+    {
+      "name": "Kaleb Ferguson",
+      "spend": 7525.17,
+      "qualified_calls": 422,
+      "deals": 87,
+      "ap": 92250.42,
+      "cpa": 86.49620689655173,
+      "close_rate": 20.6
+    },
+    {
+      "name": "Nixon Pierre",
+      "spend": 5059.63,
+      "qualified_calls": 204,
+      "deals": 20,
+      "ap": 19206,
+      "cpa": 252.9815,
+      "close_rate": 9.8
+    },
+    {
+      "name": "John Buckley",
+      "spend": 4520.48,
+      "qualified_calls": 166,
+      "deals": 10,
+      "ap": 8115.84,
+      "cpa": 452.04799999999994,
+      "close_rate": 6
+    },
+    {
+      "name": "Danny Belly",
+      "spend": 3362.37,
+      "qualified_calls": 112,
+      "deals": 23,
+      "ap": 25393.44,
+      "cpa": 146.19,
+      "close_rate": 20.5
+    },
+    {
+      "name": "Alex Montague",
+      "spend": 2215.82,
+      "qualified_calls": 57,
+      "deals": 11,
+      "ap": 14666.64,
+      "cpa": 201.43818181818185,
+      "close_rate": 19.3
+    },
+    {
+      "name": "Charleston Wade",
+      "spend": 1210.18,
+      "qualified_calls": 36,
+      "deals": 1,
+      "ap": 536.88,
+      "cpa": 1210.18,
+      "close_rate": 2.8
+    }
+  ],
+  "kaleb_visible": true,
+  "alex_montague_visible": true,
+  "james_visible": true,
+  "nixon_visible": true,
+  "danny_visible": true,
+  "john_visible": true,
+  "charleston_visible": true
+}

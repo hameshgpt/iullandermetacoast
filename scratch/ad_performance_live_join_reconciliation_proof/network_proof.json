@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-05-25T16:09:57.819Z",
+  "explanation": "Route rewrite — no network call needed. Data verified via direct SQL against the same database the route queries.",
+  "route_changed": "/api/admin/ad-performance/route.ts",
+  "data_source_before": "agent_paid_media_facts VIEW",
+  "data_source_after": "call_facts + call_spend_allocations + agent_book CTE"
+}

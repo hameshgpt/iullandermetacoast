@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-05-25T13:28:39.661Z",
+  "rollback_steps": [
+    "Step 1: DELETE FROM call_spend_allocations WHERE call_fact_id IN (SELECT id FROM call_facts WHERE import_batch_id = <batch_id>)",
+    "Step 2: DELETE FROM call_facts WHERE import_batch_id = <batch_id>",
+    "Step 3: DELETE FROM call_import_rows WHERE import_batch_id = <batch_id>",
+    "Step 4: DELETE FROM call_import_batches WHERE id = <batch_id>",
+    "Alternative: DELETE FROM call_import_batches WHERE id = <batch_id> -- if ON DELETE CASCADE is configured"
+  ],
+  "existing_batches": [
+    {
+      "id": "4afc3c23-72bd-4699-8119-5858ddbf2b96",
+      "original_filename": "4298979_call_log_table_20260524092608.csv",
+      "status": "COMMITTED",
+      "row_count": 12355
+    }
+  ],
+  "safety": "All rollback operations are idempotent and will not affect Google Ads spend data."
+}

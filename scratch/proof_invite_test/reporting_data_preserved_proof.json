@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-05-26T02:10:55.388Z",
+  "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+  "policies": {
+    "before": 47,
+    "after": 47,
+    "preserved": true
+  },
+  "annual_premium": {
+    "before": 42627.16,
+    "after": 42627.16,
+    "preserved": true
+  },
+  "calls": {
+    "before": 589,
+    "after": 589,
+    "preserved": true
+  },
+  "applications": {
+    "before": 47,
+    "after": 47,
+    "preserved": true
+  },
+  "org_membership": {
+    "preserved": true,
+    "org_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+    "role": "ORG_AGENT"
+  }
+}

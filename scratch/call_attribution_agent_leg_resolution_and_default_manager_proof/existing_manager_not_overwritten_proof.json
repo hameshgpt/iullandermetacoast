@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-05-25T14:04:36.571Z",
+  "memberships_with_existing_manager": 2,
+  "results": [
+    {
+      "user": "Charleston Wade ",
+      "user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "existing_manager": "22222222-2222-2222-2222-222222222222",
+      "action": "ALREADY_ASSIGNED"
+    },
+    {
+      "user": "Phase Agent",
+      "user_id": "210a0665-c14f-4f7e-a6ac-d616f62f7516",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "existing_manager": "7320f89a-6540-4e1b-8452-587ca8968798",
+      "action": "ALREADY_ASSIGNED"
+    }
+  ],
+  "rule": "Never overwrite existing reports_to_user_id values",
+  "verification": "UPDATE WHERE clause includes AND reports_to_user_id IS NULL"
+}

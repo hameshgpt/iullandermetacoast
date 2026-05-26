@@ -1,0 +1,9 @@
+{
+  "scenario": "Ingest leg with unmatched agent name \"Unknown Dialer Agent\"",
+  "needs_review": true,
+  "agent_name": "Unknown Dialer Agent",
+  "confidence": "LOW",
+  "users_count_before_preview": "199",
+  "users_count_after_preview": "199",
+  "auto_creation_prevented": true
+}

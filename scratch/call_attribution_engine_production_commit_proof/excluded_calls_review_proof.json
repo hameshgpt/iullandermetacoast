@@ -1,0 +1,8 @@
+{
+  "excluded_from_allocation": [
+    {
+      "source_type": "INTERNAL_MCF",
+      "c": "49"
+    }
+  ]
+}

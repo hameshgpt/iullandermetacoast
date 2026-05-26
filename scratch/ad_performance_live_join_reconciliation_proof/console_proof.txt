@@ -1,0 +1,26 @@
+=== AD PERFORMANCE LIVE BROWSER VERIFICATION ===
+Generated: 2026-05-25T16:49:08.051Z
+Method: Puppeteer headless + JWT cookie
+Page URL: http://localhost:3000/admin/marketing/ad-performance
+
+AGENT API (authenticated):
+  Total Spend: $31807.58
+  Qualified Calls: 1331
+  Sold Deals: 189
+  Written Premium: $194727.22
+  Blended CPA: $168.29
+
+AGENT ROWS:
+  James Plake: $7913.93 | 334 qual | 37 deals | $34558.00 AP | CPA: $213.89
+  Kaleb Ferguson: $7525.17 | 422 qual | 87 deals | $92250.42 AP | CPA: $86.50
+  Nixon Pierre : $5059.63 | 204 qual | 20 deals | $19206.00 AP | CPA: $252.98
+  John Buckley: $4520.48 | 166 qual | 10 deals | $8115.84 AP | CPA: $452.05
+  Danny Belly: $3362.37 | 112 qual | 23 deals | $25393.44 AP | CPA: $146.19
+  Alex Montague: $2215.82 | 57 qual | 11 deals | $14666.64 AP | CPA: $201.44
+  Charleston Wade : $1210.18 | 36 qual | 1 deals | $536.88 AP | CPA: $1210.18
+
+CAMPAIGN API:
+  Rows: 12
+  Spend: $31807.58
+
+SCREENSHOT: ad_performance_all_time_agent_rows_with_deals_ap_cpa.png

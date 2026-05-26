@@ -1,0 +1,82 @@
+=== CANONICAL CALL FACT COUNT ===
+  Real Nextiva sessions:         2554
+  Spend review placeholders:     15
+  Total call_fact rows:           2569
+  Canonical session count:        2554 (excludes 15 SYSTEM placeholders)
+  Written: canonical_call_fact_count_proof.json
+
+=== DASHBOARD SUMMARY (API mirror) ===
+  Total spend (allocated):        $32258.31
+  Total calls:                     2569
+  Qualified calls:                 852
+  Answered calls:                  2131
+  Cost per qualified call:         $37.86
+  Written: dashboard_summary_after_call_allocation_proof.json
+
+=== AGENT ROWS (API mirror) ===
+  James Plake: $11034.31 spend | 589 calls | 334 qualified | $33.04/qual
+  Nixon Pierre : $7541.86 spend | 437 calls | 204 qualified | $36.97/qual
+  John Buckley: $6259.38 spend | 300 calls | 166 qualified | $37.71/qual
+  Danny Belly: $4950.71 spend | 199 calls | 112 qualified | $44.2/qual
+  Charleston Wade : $1652.68 spend | 66 calls | 36 qualified | $45.91/qual
+  Unattributed: $819.37 spend | 15 calls | 0 qualified | N/A/qual
+  Cliff Myrtil Myrtil: $0.00 spend | 43 calls | 0 qualified | N/A/qual
+  Kaleb Ferguson: $0.00 spend | 581 calls | 0 qualified | N/A/qual
+  Unmatched Agent: $0.00 spend | 221 calls | 0 qualified | N/A/qual
+  Vincent byron: $0.00 spend | 19 calls | 0 qualified | N/A/qual
+  Wes St Fleur: $0.00 spend | 10 calls | 0 qualified | N/A/qual
+  Alex Montague: $0.00 spend | 89 calls | 0 qualified | N/A/qual
+  Written: dashboard_agent_rows_after_call_allocation_proof.json
+
+=== CARRIER ROWS (API mirror) ===
+  American General / AIG: $9159.03 | 570 calls | 256 qual | $35.78/qual
+  TruStage: $7817.97 | 390 calls | 168 qual | $46.54/qual
+  Lincoln Heritage: $4190.87 | 260 calls | 113 qual | $37.09/qual
+  Colonial Penn: $3933.67 | 258 calls | 102 qual | $38.57/qual
+  Bankers Life: $3048.31 | 135 calls | 47 qual | $64.86/qual
+  Foresters: $1051.94 | 178 calls | 77 qual | $13.66/qual
+  Unmatched: $819.37 | 15 calls | 0 qual | N/A/qual
+  American Amicable: $662.78 | 13 calls | 3 qual | $220.93/qual
+  Pacific Life: $638.86 | 60 calls | 23 qual | $27.78/qual
+  Transamerica: $474.76 | 25 calls | 13 qual | $36.52/qual
+  Primerica: $378.49 | 107 calls | 39 qual | $9.7/qual
+  Liberty Bankers: $46.17 | 10 calls | 4 qual | $11.54/qual
+  American Income Life: $36.09 | 42 calls | 7 qual | $5.16/qual
+  Unmatched Carrier: $0.00 | 502 calls | 0 qual | N/A/qual
+  Globe Life: $0.00 | 4 calls | 0 qual | N/A/qual
+  Written: dashboard_carrier_rows_after_call_allocation_proof.json
+
+=== AD PERFORMANCE API (spend-side) ===
+  Written: ad_performance_api_after_call_allocation_proof.json (30 rows)
+
+=== AGENT PAID MEDIA FACTS ===
+  Written: agent_paid_media_facts_after_view_update_proof.json (50 rows)
+
+=== COST PER QUALIFIED CALL ===
+  Global CPQ: $37.86
+  Written: cost_per_qualified_call_dashboard_proof.json
+
+=== AGENT ALLOCATED SPEND ===
+  Agent: $31438.94 | Review: $819.37
+  Written: agent_allocated_spend_dashboard_proof.json
+
+=== AGENT CPA ===
+  Written: agent_cpa_dashboard_proof.json
+  Written: no_google_spend_mutation_proof.json
+
+=== FINAL SPEND RECONCILIATION ===
+  Recon sum: $37399.48 | Remainder: $-0.24
+  Written: final_spend_reconciliation_proof.json
+  Written: network_proof.json
+
+======================================================================
+DASHBOARD FINAL LOCK VERIFICATION
+======================================================================
+✅ Calls > 0:                      2569
+✅ Qualified Calls:                 852
+✅ Cost Per Qualified Call:          $37.86
+✅ Agent Allocated Spend:            $31438.94
+✅ Company Review Spend:             $819.37
+✅ No Double-Count ($37,399.24):     PASS
+✅ Spend Reconciliation:             $-0.24 remainder
+✅ Canonical Session Count:           2554 real + 15 placeholders

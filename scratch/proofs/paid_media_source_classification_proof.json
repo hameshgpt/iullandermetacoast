@@ -1,0 +1,242 @@
+[
+  {
+    "id": "8a1d9ce8-7bcc-412d-9188-7d0a5b534474",
+    "from_phone_normalized": "13462666727",
+    "to_did_normalized": "18886165761",
+    "carrier_name": "American General / AIG",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "fe06d0dd-08e5-4143-b632-51314c5f502b",
+    "from_phone_normalized": "13479906620",
+    "to_did_normalized": "18886091086",
+    "carrier_name": "Bankers Life",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "c73a0442-0e79-4151-8e59-94bcd78299da",
+    "from_phone_normalized": "18508308673",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "6c3401f6-4030-44e8-8c92-61d7f2a23425",
+    "from_phone_normalized": "18508308673",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "3c6311af-9627-42ca-942d-0c2b48319186",
+    "from_phone_normalized": "17328064090",
+    "to_did_normalized": "18006834948",
+    "carrier_name": "Transamerica",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "9379ba7e-5e67-4d85-b9d5-50d64b9e54c0",
+    "from_phone_normalized": "13016510923",
+    "to_did_normalized": "18006834948",
+    "carrier_name": "Transamerica",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "57b68711-9a77-4dea-b0c5-743be139d232",
+    "from_phone_normalized": "17273660565",
+    "to_did_normalized": "18885919416",
+    "carrier_name": "Colonial Penn",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "bfe24a85-68b5-4c45-baf5-4b9adb74ffc0",
+    "from_phone_normalized": "17792792699",
+    "to_did_normalized": "18886091086",
+    "carrier_name": "Bankers Life",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "acb16160-61d9-42eb-a914-7f4e81ebdfbb",
+    "from_phone_normalized": "19032753577",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "dda5d589-16bb-49e1-9c64-c6d1c68aa038",
+    "from_phone_normalized": "12293222589",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "dff6d1c7-d759-4b89-ad3a-916e3e54b5a3",
+    "from_phone_normalized": "13217952318",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "cf67e232-9078-4c30-8a13-37fdbf92c58e",
+    "from_phone_normalized": "18178745914",
+    "to_did_normalized": "18886165761",
+    "carrier_name": "American General / AIG",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "787762d9-6b74-4f72-98c1-7555c032dea7",
+    "from_phone_normalized": "17132132997",
+    "to_did_normalized": "18886165761",
+    "carrier_name": "American General / AIG",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "15c5d81f-0c1b-418a-a6ae-3a3094f8c493",
+    "from_phone_normalized": "13256469424",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "dd6eb1b3-84f9-4a7d-bbf7-72d45de0e450",
+    "from_phone_normalized": "17792792699",
+    "to_did_normalized": "18886091086",
+    "carrier_name": "Bankers Life",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "e093f9c5-eaca-4ac9-a72a-eefcc5665ca8",
+    "from_phone_normalized": "18178997225",
+    "to_did_normalized": "18885919416",
+    "carrier_name": "Colonial Penn",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "0b35ea20-46c0-4467-b769-31c2147e6cf6",
+    "from_phone_normalized": "17602145628",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "fbadfda4-1f79-4101-9d8f-bbbf9399d3fe",
+    "from_phone_normalized": "15402048097",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "37be599b-6c6e-497c-8012-03225ff3a23a",
+    "from_phone_normalized": "18178745914",
+    "to_did_normalized": "18886165761",
+    "carrier_name": "American General / AIG",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "8a55ad28-4873-4d30-8211-4a4db4fb9724",
+    "from_phone_normalized": "17029132771",
+    "to_did_normalized": "18886091086",
+    "carrier_name": "Bankers Life",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "c51fff37-6c76-4347-97a1-0019df600aa3",
+    "from_phone_normalized": "17069636938",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "3b54bf28-5981-47d0-a366-2b7c0bc2b0c4",
+    "from_phone_normalized": "18038004332",
+    "to_did_normalized": "18885919416",
+    "carrier_name": "Colonial Penn",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "c3b93dc8-56c8-4aec-ab1d-eaf12945b9db",
+    "from_phone_normalized": "13232431422",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "6ce2ace3-91d3-404a-af3b-47f214eb729a",
+    "from_phone_normalized": "18033832867",
+    "to_did_normalized": "18886091086",
+    "carrier_name": "Bankers Life",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "466a1a4b-7b25-40c3-9afc-bc020138e2f0",
+    "from_phone_normalized": "17069391530",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "c3856552-d4b5-4986-8418-b0f776b92365",
+    "from_phone_normalized": "14135209051",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "1c542646-51d0-4d80-94d0-57c3b03e3bd5",
+    "from_phone_normalized": "17082096833",
+    "to_did_normalized": "18886091086",
+    "carrier_name": "Bankers Life",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "d3648b2a-0972-415f-93ff-8def0f5074f1",
+    "from_phone_normalized": "14135209051",
+    "to_did_normalized": "18773161953",
+    "carrier_name": "TruStage",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": false
+  },
+  {
+    "id": "e6c05134-0049-49ac-bd3d-b869697fe4be",
+    "from_phone_normalized": "15704928585",
+    "to_did_normalized": "18886091086",
+    "carrier_name": "Bankers Life",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  },
+  {
+    "id": "9a554d27-4e5e-4ead-9b89-baca3fd6b630",
+    "from_phone_normalized": "15704928585",
+    "to_did_normalized": "18886091086",
+    "carrier_name": "Bankers Life",
+    "source_type": "PAID_MEDIA_GOOGLE_ADS",
+    "needs_review": true
+  }
+]

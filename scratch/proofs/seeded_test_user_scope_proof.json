@@ -1,0 +1,37 @@
+{
+  "scenario": "Controlled test user scope and labeling",
+  "seeded_test_users": [
+    {
+      "first_name": "Alex",
+      "last_name": "Montague",
+      "email": "alex_montague_test@metacoast.com",
+      "is_test_labeled": true
+    },
+    {
+      "first_name": "Charleston",
+      "last_name": "Wade",
+      "email": "charleston_wade_test@metacoast.com",
+      "is_test_labeled": true
+    },
+    {
+      "first_name": "Vincent",
+      "last_name": "Byron",
+      "email": "vincent_byron_test@metacoast.com",
+      "is_test_labeled": true
+    },
+    {
+      "first_name": "John",
+      "last_name": "Buckley",
+      "email": "john_buckley_test@metacoast.com",
+      "is_test_labeled": true
+    },
+    {
+      "first_name": "Cliff",
+      "last_name": "Myrtil",
+      "email": "cliff_myrtil_test@metacoast.com",
+      "is_test_labeled": true
+    }
+  ],
+  "test_user_scope_assert": true,
+  "organization_id": "11111111-1111-1111-1111-111111111111"
+}

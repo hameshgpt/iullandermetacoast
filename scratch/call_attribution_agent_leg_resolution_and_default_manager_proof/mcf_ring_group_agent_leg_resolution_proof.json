@@ -1,0 +1,276 @@
+{
+  "generated_at": "2026-05-25T14:01:38.147Z",
+  "total_mcf_sessions": 2508,
+  "mcf_resolved_to_agent": 1909,
+  "mcf_unresolved": 599,
+  "mcf_classification": "QUEUE_OR_RING_GROUP — MCF is treated as a ring group/queue, NOT an agent",
+  "resolution_logic": [
+    "1. Find agent legs inside session",
+    "2. Filter Answered=Yes AND Duration>0",
+    "3. Select longest duration",
+    "4. If tied, latest leg",
+    "5. If still ambiguous, Needs Review"
+  ],
+  "examples": [
+    {
+      "session_key": "17152673101__04/13/26 02:47:42 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 446
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 446
+        }
+      ],
+      "resolved_owner": null,
+      "mcf_treated_as": "QUEUE_OR_RING_GROUP"
+    },
+    {
+      "session_key": "14148580375__04/13/26 03:09:12 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 183
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 183
+        }
+      ],
+      "resolved_owner": null,
+      "mcf_treated_as": "QUEUE_OR_RING_GROUP"
+    },
+    {
+      "session_key": "13024650578__04/13/26 03:17:06 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "Nixon Pierre",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 178
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 178
+        }
+      ],
+      "resolved_owner": null,
+      "mcf_treated_as": "QUEUE_OR_RING_GROUP"
+    },
+    {
+      "session_key": "18173237520__04/13/26 03:19:19 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 739
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 739
+        }
+      ],
+      "resolved_owner": null,
+      "mcf_treated_as": "QUEUE_OR_RING_GROUP"
+    },
+    {
+      "session_key": "18173237520__04/13/26 03:32:48 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 1190
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 1190
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "Yes",
+          "duration": 1183
+        }
+      ],
+      "resolved_owner": "James Plake",
+      "mcf_treated_as": "QUEUE_OR_RING_GROUP"
+    },
+    {
+      "session_key": "12055841155__04/13/26 03:43:19 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 460
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 460
+        }
+      ],
+      "resolved_owner": null,
+      "mcf_treated_as": "QUEUE_OR_RING_GROUP"
+    },
+    {
+      "session_key": "18184210306__04/13/26 03:47:56 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 179
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 179
+        },
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "Yes",
+          "duration": 171
+        }
+      ],
+      "resolved_owner": "John Buckley",
+      "mcf_treated_as": "QUEUE_OR_RING_GROUP"
+    },
+    {
+      "session_key": "16185218294__04/13/26 04:05:29 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 38
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 38
+        },
+        {
+          "name": "Kaleb Ferguson",
+          "classification": "AGENT",
+          "answered": "Yes",
+          "duration": 33
+        }
+      ],
+      "resolved_owner": "Kaleb Ferguson",
+      "mcf_treated_as": "QUEUE_OR_RING_GROUP"
+    },
+    {
+      "session_key": "13525756518__04/13/26 04:11:46 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 281
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 281
+        },
+        {
+          "name": "James Plake",
+          "classification": "AGENT",
+          "answered": "Yes",
+          "duration": 271
+        }
+      ],
+      "resolved_owner": "James Plake",
+      "mcf_treated_as": "QUEUE_OR_RING_GROUP"
+    },
+    {
+      "session_key": "13136516034__04/13/26 04:22:51 PM",
+      "total_legs": 3,
+      "legs": [
+        {
+          "name": "John Buckley",
+          "classification": "AGENT",
+          "answered": "No",
+          "duration": 0
+        },
+        {
+          "name": "MCF",
+          "classification": "QUEUE_OR_RING_GROUP",
+          "answered": "Yes",
+          "duration": 6
+        },
+        {
+          "name": "Call flow MCF",
+          "classification": "CALL_FLOW",
+          "answered": "Yes - Forwarded",
+          "duration": 6
+        }
+      ],
+      "resolved_owner": null,
+      "mcf_treated_as": "QUEUE_OR_RING_GROUP"
+    }
+  ]
+}

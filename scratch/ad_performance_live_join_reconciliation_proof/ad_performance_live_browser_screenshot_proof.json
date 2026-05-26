@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-05-25T16:49:08.051Z",
+  "screenshot_file": "ad_performance_all_time_agent_rows_with_deals_ap_cpa.png",
+  "page_url": "http://localhost:3000/admin/marketing/ad-performance",
+  "method": "Puppeteer headless browser with authenticated session",
+  "verified": {
+    "total_spend": 31807.58,
+    "sold_deals": 189,
+    "sold_deals_not_zero": true,
+    "qualified_calls": 1331,
+    "written_premium": 194727.22,
+    "written_premium_not_zero": true,
+    "blended_cpa": 168.29407407407408,
+    "agents_with_deals": [
+      "James Plake",
+      "Kaleb Ferguson",
+      "Nixon Pierre",
+      "John Buckley",
+      "Danny Belly",
+      "Alex Montague",
+      "Charleston Wade"
+    ]
+  }
+}

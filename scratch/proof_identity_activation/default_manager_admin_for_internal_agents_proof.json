@@ -1,0 +1,53 @@
+{
+  "agents": [
+    {
+      "first_name": "Alex",
+      "last_name": "Montague",
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_type": "DOWNLINE_AGENCY"
+    },
+    {
+      "first_name": "Charleston Wade",
+      "last_name": "",
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_type": "DOWNLINE_AGENCY"
+    },
+    {
+      "first_name": "Cliff",
+      "last_name": "",
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_type": "DOWNLINE_AGENCY"
+    },
+    {
+      "first_name": "Danny",
+      "last_name": "Belly",
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_type": "DOWNLINE_AGENCY"
+    },
+    {
+      "first_name": "James",
+      "last_name": "Plake",
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_type": "DOWNLINE_AGENCY"
+    },
+    {
+      "first_name": "John",
+      "last_name": "Buckley",
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_type": "DOWNLINE_AGENCY"
+    },
+    {
+      "first_name": "Kaleb",
+      "last_name": "Ferguson",
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_type": "DOWNLINE_AGENCY"
+    },
+    {
+      "first_name": "Nixon Pierre",
+      "last_name": "",
+      "reports_to_user_id": "22222222-2222-2222-2222-222222222222",
+      "org_type": "DOWNLINE_AGENCY"
+    }
+  ],
+  "rule": "Meta Coast internal agents with no manager default to Admin/House 22222222-2222-2222-2222-222222222222"
+}

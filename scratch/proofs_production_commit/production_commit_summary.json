@@ -1,0 +1,14 @@
+{
+  "users_created_count": 12,
+  "aliases_created_count": 17,
+  "source_records_created_count": 16,
+  "sold_rows_committed": 0,
+  "call_legs_committed": 12355,
+  "reconstructed_sessions_committed": 2101,
+  "qualified_unique_answered_calls": 1480,
+  "active_ap": 240697.98,
+  "cancel_chargeback_review_ap": 15742.32,
+  "no_login_invites_sent": true,
+  "no_google_ads_spend_mutated": true,
+  "rows_remaining_in_review": 248
+}

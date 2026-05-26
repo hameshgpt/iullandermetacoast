@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-05-26T13:17:41.885Z",
+  "eligibility_clause": "is_eligible_for_ranking = true OR (payment_timing = 'POST_DATED' AND scheduled_draft_date <= CURRENT_DATE AND status = 'APPROVED')",
+  "cancelled_excluded": "AND status != 'CANCELLED'",
+  "date_filter": "dateRange=mtd is sent but IGNORED by schema (dateFrom/dateTo not set). Dashboard shows ALL TIME by default.",
+  "fix_applied": "is_eligible_for_ranking set to true for all PAID_TODAY imported apps",
+  "org_fix_applied": "applications/policies organization_id aligned to Meta Coast Direct",
+  "rows_updated": {
+    "eligibility": 235,
+    "apps_org": 235,
+    "policies_org": 235
+  }
+}

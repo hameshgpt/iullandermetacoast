@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-05-26T13:30:54.656Z",
+  "name": "Charleston Wade",
+  "found": true,
+  "user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+  "email": "no-reply-4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3@placeholder.local",
+  "role": "AGENT",
+  "status": "SUSPENDED",
+  "login_status": "NO_LOGIN",
+  "membership_org": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "written": {
+    "deals": 1,
+    "ap": 536.88
+  },
+  "placed": {
+    "deals": 1,
+    "ap": 536.88
+  },
+  "calls": {
+    "total": 66,
+    "qualified": 36
+  },
+  "spend": 1210.18,
+  "cancelled_excluded": 0,
+  "has_data": true,
+  "note": "first_name contains full name, last_name is empty (import artifact)"
+}

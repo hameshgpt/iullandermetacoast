@@ -1,0 +1,6 @@
+{
+  "strategy": "Option C modified",
+  "description": "Create NO_LOGIN placeholders. Active agents are marked active=true for reporting purposes but receive no login portal access. Historical agents are marked active=false.",
+  "fake_emails_used": false,
+  "invite_sent": false
+}

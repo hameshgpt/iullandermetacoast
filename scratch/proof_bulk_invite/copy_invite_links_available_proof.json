@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-05-26T16:08:19.562Z",
+  "links": [
+    {
+      "name": "James Plake",
+      "email": "james.plake.jr@gmail.com",
+      "invite_url": "https://www.metacoastfinancial.com/invites/accept?token=2f5e...",
+      "has_link": true
+    },
+    {
+      "name": "Alex Montague",
+      "email": "alexmontague@icloud.com",
+      "invite_url": "https://www.metacoastfinancial.com/invites/accept?token=c0f3...",
+      "has_link": true
+    },
+    {
+      "name": "John Buckley",
+      "email": "jpbpbgfl@yahoo.com",
+      "invite_url": "https://www.metacoastfinancial.com/invites/accept?token=e587...",
+      "has_link": true
+    },
+    {
+      "name": "Danny Belly",
+      "email": "weareomw@gmail.com",
+      "invite_url": "https://www.metacoastfinancial.com/invites/accept?token=7d08...",
+      "has_link": true
+    }
+  ],
+  "note": "Full tokens available in individual proof files. Copy-link fallback works for all agents."
+}

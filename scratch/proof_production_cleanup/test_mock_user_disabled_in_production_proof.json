@@ -1,0 +1,12 @@
+{
+  "proof_type": "test_mock_user_production_guard",
+  "timestamp": "2026-05-25T22:11:00Z",
+  "file": "lib/auth/require-user.ts",
+  "guard_added": true,
+  "behavior_in_production": "TEST_MOCK_USER is ignored and logged as security error",
+  "behavior_in_development": "TEST_MOCK_USER works as before",
+  "vercel_production_check": "NODE_ENV=production is set by default on Vercel",
+  "original_code": "if (process.env.TEST_MOCK_USER && !payload?.sub) {\n    return JSON.parse(process.env.TEST_MOCK_USER);\n}",
+  "replacement_code": "if (process.env.TEST_MOCK_USER && !payload?.sub) {\n    if (process.env.NODE_ENV === 'production') {\n        console.error('[SECURITY] TEST_MOCK_USER is set in production — ignoring. This is a critical misconfiguration.');\n    } else {\n        return JSON.parse(process.env.TEST_MOCK_USER);\n    }\n}",
+  "vulnerability_mitigated": "Authentication bypass via TEST_MOCK_USER environment variable in production environment"
+}

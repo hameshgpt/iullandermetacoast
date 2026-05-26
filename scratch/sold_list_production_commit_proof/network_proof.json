@@ -1,0 +1,4 @@
+{
+  "environment": "production",
+  "db_commit": true
+}

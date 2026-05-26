@@ -1,0 +1,3 @@
+{
+  "rollback_command": "DELETE FROM call_import_batches WHERE id = '4afc3c23-72bd-4699-8119-5858ddbf2b96'; -- Cascades automatically"
+}

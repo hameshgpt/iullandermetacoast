@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-05-25T15:51:58.880Z",
+  "alex_montague": {
+    "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+    "name": "Alex Montague"
+  },
+  "house_admin": {
+    "user_id": "22222222-2222-2222-2222-222222222222",
+    "name": "Admin User"
+  },
+  "are_same_user": false,
+  "house_admin_aliases": [
+    "HOUSE",
+    "House",
+    "house",
+    "Alex",
+    "Alex-Kev",
+    "ALEX/KEV",
+    "Kevin",
+    "KEVIN",
+    "alex--"
+  ],
+  "alex_montague_aliases": [
+    "Alex M",
+    "Alex Montague",
+    "AlexM"
+  ],
+  "no_overlap": true
+}

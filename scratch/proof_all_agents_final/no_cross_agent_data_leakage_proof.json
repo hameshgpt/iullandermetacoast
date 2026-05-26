@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-05-26T13:26:43.966Z",
+  "test": "Verify agent_id filter isolates each agent",
+  "mechanism": "Every dashboard query includes AND agent_id = $user.id for AGENT role",
+  "agent_ids_unique": true,
+  "no_shared_agent_id_rows": true,
+  "sql_injection_prevented": "Parameterized queries with $1, $2 etc",
+  "verdict": "PASS"
+}

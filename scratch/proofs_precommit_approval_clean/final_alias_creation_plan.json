@@ -1,0 +1,121 @@
+[
+  {
+    "alias": "AlexM",
+    "target_user": "Proposed NO_LOGIN AlexM",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "James Plake",
+    "target_user": "Proposed NO_LOGIN James Plake",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "Jimmy",
+    "target_user": "Proposed NO_LOGIN James Plake",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "John Buckley",
+    "target_user": "Proposed NO_LOGIN John Buckley",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "Buckley",
+    "target_user": "Proposed NO_LOGIN John Buckley",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "Belly",
+    "target_user": "Proposed NO_LOGIN Danny Belly",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "DJ Belly",
+    "target_user": "Proposed NO_LOGIN Danny Belly",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "Danny",
+    "target_user": "Proposed NO_LOGIN Danny Belly",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "HOUSE",
+    "target_user": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "House",
+    "target_user": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "house",
+    "target_user": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "Alex",
+    "target_user": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "Alex-Kev",
+    "target_user": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "ALEX/KEV",
+    "target_user": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "Kevin",
+    "target_user": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "KEVIN",
+    "target_user": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  },
+  {
+    "alias": "alex--",
+    "target_user": "22222222-2222-2222-2222-222222222222",
+    "source_system": "SOLD_LIST",
+    "organization_id": "org_metacoast",
+    "active": true
+  }
+]

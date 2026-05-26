@@ -1,0 +1,12 @@
+{
+  "scenario": "Verify no production call facts remain assigned to deleted test users",
+  "deleted_test_user_ids": [
+    "5a55e3f9-818e-4957-9fa7-3602537f621c",
+    "a0f44701-cc18-4f5e-97a8-36fe6852cd4d",
+    "24f6f19a-fed5-4497-a1f1-c6148120ecbb",
+    "74e02dd5-702d-4f5f-9344-62330664154b",
+    "c540bfa3-2cbc-4f52-a293-19a5a1ede9b7"
+  ],
+  "remaining_call_facts_assigned_to_deleted_users_count": 0,
+  "no_production_footprint_assert": true
+}

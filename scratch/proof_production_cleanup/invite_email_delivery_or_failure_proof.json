@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-05-26T00:25:11.912Z",
+  "pipeline_code_verified": true,
+  "pipeline_steps": {
+    "step_1": "Admin POST /api/admin/users/[id]/activate with action=SEND_INVITE",
+    "step_2": "agency_invites row created with token_hash, expires 7 days",
+    "step_3": "users.login_status updated to INVITE_PENDING",
+    "step_4": "SEND_EMAIL job enqueued via JobQueueService.enqueueUniqueJob",
+    "step_5": "Vercel cron */5 hits GET /api/admin/jobs/run-pending with Bearer CRON_SECRET",
+    "step_6": "processJob calls sendOnboardingEmail -> nodemailer -> SES SMTP",
+    "step_7": "Job marked SUCCEEDED with smtp_info or FAILED with error",
+    "step_8": "invite_url returned in response for copy-link fallback"
+  },
+  "current_db_state": {
+    "agency_invites": 0,
+    "email_jobs_total": 0,
+    "pending_jobs": 0,
+    "historical_results": []
+  },
+  "local_test_limitation": "SMTP_PASS not set locally - DEV_BYPASS active. Real email test requires production.",
+  "copy_link_fallback": {
+    "available": true,
+    "prominent_button": true,
+    "ses_warning_banner": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "description": "Audits unclassified sources queue data structure returned by dry-run preview",
+  "unclassified_sources_count": 2,
+  "unclassified_sources": [
+    {
+      "did": "18009762425",
+      "call_flow_name": "Call flow MCF",
+      "queue_name": "Call flow MCF",
+      "raw_call_count": 4,
+      "unique_caller_count": 3,
+      "qualified_call_count": 0,
+      "sample_callers": [
+        "1727***4541",
+        "1615***8784",
+        "1985***7516"
+      ],
+      "recommended_source_type": "INTERNAL_MCF"
+    },
+    {
+      "did": "13059640080",
+      "call_flow_name": "Call flow New Bussiness 3min b",
+      "queue_name": "Call flow New Bussiness 3min b",
+      "raw_call_count": 1,
+      "unique_caller_count": 1,
+      "qualified_call_count": 0,
+      "sample_callers": [
+        "1954***1162"
+      ],
+      "recommended_source_type": "UNKNOWN_REVIEW"
+    }
+  ]
+}

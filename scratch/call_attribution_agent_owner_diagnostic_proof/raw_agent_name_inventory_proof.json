@@ -1,0 +1,255 @@
+{
+  "generated_at": "2026-05-25T13:28:37.671Z",
+  "total_agent_names_found": 10,
+  "attribution_ready_count": 5,
+  "not_ready_count": 5,
+  "blockers": [
+    {
+      "name": "Kaleb Ferguson",
+      "missing_alias": true,
+      "missing_crm_user": true,
+      "missing_org_membership": true
+    },
+    {
+      "name": "Alex Montague",
+      "missing_alias": true,
+      "missing_crm_user": true,
+      "missing_org_membership": true
+    },
+    {
+      "name": "Cliff Myrtil Myrtil",
+      "missing_alias": true,
+      "missing_crm_user": true,
+      "missing_org_membership": true
+    },
+    {
+      "name": "Vincent byron",
+      "missing_alias": true,
+      "missing_crm_user": true,
+      "missing_org_membership": true
+    },
+    {
+      "name": "Wes St Fleur",
+      "missing_alias": true,
+      "missing_crm_user": true,
+      "missing_org_membership": true
+    }
+  ],
+  "inventory": [
+    {
+      "nextiva_name": "James Plake",
+      "raw_row_count": 1029,
+      "answered_row_count": 736,
+      "total_duration_seconds": 505944,
+      "total_duration_hours": 140.5,
+      "alias_exists": true,
+      "alias_name": "James Plake",
+      "crm_user_exists": true,
+      "crm_user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "crm_user_name": "James Plake",
+      "has_active_org_membership": true,
+      "has_active_primary_org_membership": true,
+      "membership_details": {
+        "total_memberships": 1,
+        "active_memberships": 1,
+        "active_primary_memberships": 1,
+        "roles": [
+          {
+            "role": "ORG_AGENT",
+            "active": true,
+            "primary": true
+          }
+        ]
+      },
+      "attribution_ready": true
+    },
+    {
+      "nextiva_name": "Kaleb Ferguson",
+      "raw_row_count": 945,
+      "answered_row_count": 661,
+      "total_duration_seconds": 558976,
+      "total_duration_hours": 155.3,
+      "alias_exists": false,
+      "alias_name": null,
+      "crm_user_exists": false,
+      "crm_user_id": null,
+      "crm_user_name": null,
+      "has_active_org_membership": false,
+      "has_active_primary_org_membership": false,
+      "membership_details": null,
+      "attribution_ready": false
+    },
+    {
+      "nextiva_name": "Nixon Pierre",
+      "raw_row_count": 873,
+      "answered_row_count": 495,
+      "total_duration_seconds": 347303,
+      "total_duration_hours": 96.5,
+      "alias_exists": true,
+      "alias_name": "Nixon Pierre",
+      "crm_user_exists": true,
+      "crm_user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "crm_user_name": "Nixon Pierre ",
+      "has_active_org_membership": true,
+      "has_active_primary_org_membership": true,
+      "membership_details": {
+        "total_memberships": 1,
+        "active_memberships": 1,
+        "active_primary_memberships": 1,
+        "roles": [
+          {
+            "role": "ORG_AGENT",
+            "active": true,
+            "primary": true
+          }
+        ]
+      },
+      "attribution_ready": true
+    },
+    {
+      "nextiva_name": "John Buckley",
+      "raw_row_count": 706,
+      "answered_row_count": 375,
+      "total_duration_seconds": 286734,
+      "total_duration_hours": 79.6,
+      "alias_exists": true,
+      "alias_name": "John Buckley",
+      "crm_user_exists": true,
+      "crm_user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "crm_user_name": "John Buckley",
+      "has_active_org_membership": true,
+      "has_active_primary_org_membership": true,
+      "membership_details": {
+        "total_memberships": 1,
+        "active_memberships": 1,
+        "active_primary_memberships": 1,
+        "roles": [
+          {
+            "role": "ORG_AGENT",
+            "active": true,
+            "primary": true
+          }
+        ]
+      },
+      "attribution_ready": true
+    },
+    {
+      "nextiva_name": "DJ Belly",
+      "raw_row_count": 263,
+      "answered_row_count": 198,
+      "total_duration_seconds": 150321,
+      "total_duration_hours": 41.8,
+      "alias_exists": true,
+      "alias_name": "DJ Belly",
+      "crm_user_exists": true,
+      "crm_user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "crm_user_name": null,
+      "has_active_org_membership": true,
+      "has_active_primary_org_membership": true,
+      "membership_details": {
+        "total_memberships": 1,
+        "active_memberships": 1,
+        "active_primary_memberships": 1,
+        "roles": [
+          {
+            "role": "ORG_AGENT",
+            "active": true,
+            "primary": true
+          }
+        ]
+      },
+      "attribution_ready": true
+    },
+    {
+      "nextiva_name": "Alex Montague",
+      "raw_row_count": 141,
+      "answered_row_count": 104,
+      "total_duration_seconds": 80699,
+      "total_duration_hours": 22.4,
+      "alias_exists": false,
+      "alias_name": null,
+      "crm_user_exists": false,
+      "crm_user_id": null,
+      "crm_user_name": null,
+      "has_active_org_membership": false,
+      "has_active_primary_org_membership": false,
+      "membership_details": null,
+      "attribution_ready": false
+    },
+    {
+      "nextiva_name": "Charleston Wade",
+      "raw_row_count": 88,
+      "answered_row_count": 62,
+      "total_duration_seconds": 39684,
+      "total_duration_hours": 11,
+      "alias_exists": true,
+      "alias_name": "Charleston Wade",
+      "crm_user_exists": true,
+      "crm_user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "crm_user_name": "Charleston Wade ",
+      "has_active_org_membership": true,
+      "has_active_primary_org_membership": true,
+      "membership_details": {
+        "total_memberships": 1,
+        "active_memberships": 1,
+        "active_primary_memberships": 1,
+        "roles": [
+          {
+            "role": "ORG_AGENT",
+            "active": true,
+            "primary": true
+          }
+        ]
+      },
+      "attribution_ready": true
+    },
+    {
+      "nextiva_name": "Cliff Myrtil Myrtil",
+      "raw_row_count": 47,
+      "answered_row_count": 40,
+      "total_duration_seconds": 29526,
+      "total_duration_hours": 8.2,
+      "alias_exists": false,
+      "alias_name": null,
+      "crm_user_exists": false,
+      "crm_user_id": null,
+      "crm_user_name": null,
+      "has_active_org_membership": false,
+      "has_active_primary_org_membership": false,
+      "membership_details": null,
+      "attribution_ready": false
+    },
+    {
+      "nextiva_name": "Vincent byron",
+      "raw_row_count": 25,
+      "answered_row_count": 20,
+      "total_duration_seconds": 19487,
+      "total_duration_hours": 5.4,
+      "alias_exists": false,
+      "alias_name": null,
+      "crm_user_exists": false,
+      "crm_user_id": null,
+      "crm_user_name": null,
+      "has_active_org_membership": false,
+      "has_active_primary_org_membership": false,
+      "membership_details": null,
+      "attribution_ready": false
+    },
+    {
+      "nextiva_name": "Wes St Fleur",
+      "raw_row_count": 12,
+      "answered_row_count": 11,
+      "total_duration_seconds": 9064,
+      "total_duration_hours": 2.5,
+      "alias_exists": false,
+      "alias_name": null,
+      "crm_user_exists": false,
+      "crm_user_id": null,
+      "crm_user_name": null,
+      "has_active_org_membership": false,
+      "has_active_primary_org_membership": false,
+      "membership_details": null,
+      "attribution_ready": false
+    }
+  ]
+}

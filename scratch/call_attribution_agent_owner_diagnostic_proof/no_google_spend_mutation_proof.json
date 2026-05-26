@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-05-25T13:28:39.612Z",
+  "status": "VERIFIED_NO_MUTATION",
+  "paid_media_spend_rows_count": 163,
+  "paid_media_spend_total": 37399.24,
+  "explanation": "Google Ads spend tables (paid_media_spend_rows) were not modified. Only derived call_spend_allocations and call_facts were created/updated."
+}

@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-05-26T02:13:43.058Z",
+  "provider": "AWS SES (email-smtp.us-east-1.amazonaws.com:587)",
+  "delivery_status": "ACCEPTED",
+  "ses_response": "250 Ok 0100019e620e4c83-732043b2-b3ac-4aca-9c45-160dfe74c0ad-000000",
+  "ses_message_id": "<65685a2f-80dc-1ebf-11b5-8dabc01d04be@metacoastfinancial.com>",
+  "from_address": "no-reply@metacoastfinancial.com",
+  "to_address": [
+    "james.plake.jr@gmail.com"
+  ],
+  "accepted": [
+    "james.plake.jr@gmail.com"
+  ],
+  "rejected": [],
+  "message_size_bytes": 1976,
+  "delivery_time_ms": 111,
+  "ses_sandbox_status": "PRODUCTION ACCESS (proven: email accepted to unverified Gmail address)",
+  "error": null
+}

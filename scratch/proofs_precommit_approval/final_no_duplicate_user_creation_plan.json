@@ -1,0 +1,5 @@
+{
+  "status": "CONFIRMED",
+  "rule": "Users are uniquely identified by normalized name and/or email. Existing users will not be duplicated.",
+  "verification": "The upsert logic utilizes the exact approved aliases to match existing IDs before insertion."
+}

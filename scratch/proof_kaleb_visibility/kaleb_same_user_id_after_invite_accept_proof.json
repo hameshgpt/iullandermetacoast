@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-05-26T13:17:40.867Z",
+  "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+  "email": "kalebferguson02@gmail.com",
+  "status": "ACTIVE",
+  "login_status": "ACTIVE",
+  "has_password": true,
+  "session_version": 2,
+  "role": "AGENT",
+  "identity_preserved": true,
+  "same_user_id_as_reporting_identity": true
+}

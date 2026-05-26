@@ -1,0 +1,14 @@
+{
+  "copy_link_button": true,
+  "invite_url_displayed": true,
+  "file": "users/page.tsx",
+  "enhancements": {
+    "ses_sandbox_warning": "Amber banner warning that email may not deliver to unverified recipients",
+    "invite_url_field": "Visible code block with select-all, inside a highlighted navy-tinted container",
+    "copy_button": "Full-width prominent 'Copy Invite Link' button with brand-navy styling",
+    "copied_feedback": "Button turns emerald green with 'Link Copied to Clipboard' confirmation",
+    "queue_message": "Invite link generated. Email queued for delivery.",
+    "sandbox_message": "Email may not deliver to unverified recipients while SES is in sandbox mode. Use the copy link below to share the invite directly."
+  },
+  "timestamp": "2026-05-25T15:10:23-07:00"
+}

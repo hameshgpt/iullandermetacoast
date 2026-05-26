@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-05-26T16:08:19.562Z",
+  "results": [
+    {
+      "name": "James Plake",
+      "email": "james.plake.jr@gmail.com",
+      "ses_accepted": [
+        "james.plake.jr@gmail.com"
+      ],
+      "ses_response": "250 Ok 0100019e64f2078b-0f579d76-dff9-4b10-aeaf-83b702e28de3-000000",
+      "status": "SUCCEEDED",
+      "verdict": "DELIVERED_TO_SES"
+    },
+    {
+      "name": "Alex Montague",
+      "email": "alexmontague@icloud.com",
+      "ses_accepted": [
+        "alexmontague@icloud.com"
+      ],
+      "ses_response": "250 Ok 0100019e64f49848-1556d831-50fd-44df-a5fe-6f6daae85a6a-000000",
+      "status": "SUCCEEDED",
+      "verdict": "DELIVERED_TO_SES"
+    },
+    {
+      "name": "John Buckley",
+      "email": "jpbpbgfl@yahoo.com",
+      "ses_accepted": [
+        "jpbpbgfl@yahoo.com"
+      ],
+      "ses_response": "250 Ok 0100019e64f20868-7eff1efc-4bac-4081-861e-e448d1e9711a-000000",
+      "status": "SUCCEEDED",
+      "verdict": "DELIVERED_TO_SES"
+    },
+    {
+      "name": "Danny Belly",
+      "email": "weareomw@gmail.com",
+      "ses_accepted": [
+        "weareomw@gmail.com"
+      ],
+      "ses_response": "250 Ok 0100019e64f2068c-89d5853a-de7f-48aa-9011-cdb57b79e8a1-000000",
+      "status": "SUCCEEDED",
+      "verdict": "DELIVERED_TO_SES"
+    }
+  ]
+}

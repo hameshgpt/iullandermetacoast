@@ -1,0 +1,23 @@
+{
+  "agent_id": null,
+  "allocation_agent_ids": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "validation": "Verified: agent_id is completely NULL for all applied mappings and allocations, preventing false agent assignment."
+}

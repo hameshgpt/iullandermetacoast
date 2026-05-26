@@ -1,0 +1,87 @@
+{
+  "timestamp": "2026-05-25T22:27:07.778Z",
+  "batch_id": "CLEANUP_BATCH_2026-05-25T22-27-05-918Z",
+  "action": "SOFT_ARCHIVE_TEST_DATA",
+  "method": "is_test_data=true, test_archived_at=now(), test_cleanup_batch_id set",
+  "hard_deleted": false,
+  "status_values_mutated": false,
+  "results": {
+    "commissions_marked": 22,
+    "policies_marked": 22,
+    "clients_marked": 4,
+    "users_marked": 97,
+    "total_rows_archived": 145
+  },
+  "archived_policy_numbers": [
+    "TEST-1779021165420-505",
+    "TEST-1779021165546-756",
+    "TEST-1779021203245-685",
+    "TEST-1779021203376-560",
+    "TEST-1779021242264-434",
+    "TEST-1779021242395-968",
+    "TEST-1779021264345-557",
+    "TEST-1779021264473-543",
+    "TEST-1779021333778-447",
+    "TEST-1779021333899-739",
+    "TEST-1779021479925-865",
+    "TEST-1779021480046-279",
+    "TEST-1779022704267-42",
+    "TEST-1779022704395-276",
+    "TEST-1779022721806-638",
+    "TEST-1779022721942-556",
+    "TEST-1779025132995-147",
+    "TEST-1779025133121-986",
+    "TEST-1779025222277-175",
+    "TEST-1779025222408-747",
+    "TEST-1779025290076-129",
+    "TEST-1779025290205-589"
+  ],
+  "archived_client_emails": [
+    "client@test-comp-engine.com",
+    "client@test-comp-engine.com",
+    "client@test-comp-engine.com",
+    "test_client_1779020998227@metacoast.com"
+  ],
+  "archived_user_sample": [
+    {
+      "name": "Internal ManagerTest",
+      "email": "deleted_dccd0839-c00b-4b3c-877b-843cb2254959@test.com"
+    },
+    {
+      "name": "Internal AgentTest",
+      "email": "deleted_88d0126d-5609-4d48-b0c7-0c87105ac183@test.com"
+    },
+    {
+      "name": "Internal AgentTest",
+      "email": "deleted_ab336afb-78db-4c2c-b125-8fd4e46dc3cf@test.com"
+    },
+    {
+      "name": "Agent A",
+      "email": "deleted_2394450f-e873-4d0c-baac-15e9c96f149f@test.com"
+    },
+    {
+      "name": "Owner A",
+      "email": "deleted_2c7d9d61-f9a1-423c-b1d4-12df02afbd56@test.com"
+    },
+    {
+      "name": "Mgr A",
+      "email": "deleted_3a536f4c-2100-4edf-ad7a-59f0e953b4fa@test.com"
+    },
+    {
+      "name": "Agent A",
+      "email": "deleted_faa94f99-ce42-48df-8e22-4b6597e56824@test.com"
+    },
+    {
+      "name": "Agent B",
+      "email": "deleted_d0c64ebd-9719-45e9-a479-76fcf95dae22@test.com"
+    },
+    {
+      "name": "Owner A",
+      "email": "deleted_36c4f25d-bda3-481c-a022-c3883a632ecd@test.com"
+    },
+    {
+      "name": "Mgr A",
+      "email": "deleted_15166411-d399-4b28-9882-2edffbd1e356@test.com"
+    }
+  ]
+}

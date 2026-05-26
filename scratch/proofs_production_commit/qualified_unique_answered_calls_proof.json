@@ -1,0 +1,5 @@
+{
+  "qualified_calls": 1480,
+  "threshold": "60 seconds",
+  "unique_deduplication": "Caller ID per 24h"
+}

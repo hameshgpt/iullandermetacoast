@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-05-25T13:28:39.565Z",
+  "current_db_state": {
+    "total_call_facts": 2238,
+    "qualified_calls": 0,
+    "calls_attributed_to_agent": 34,
+    "calls_needs_review": 2238,
+    "unattributed_clean": 0,
+    "company_review_pool": 2204
+  },
+  "current_spend_state": {
+    "total_allocated_spend": 32258.07,
+    "agent_allocated_spend": 0,
+    "company_review_spend": 32258.07
+  },
+  "required_labeling": {
+    "reconstructed_call_sessions": {
+      "label": "Reconstructed Sessions",
+      "description": "Total call sessions reconstructed from raw Nextiva legs",
+      "value": 2238
+    },
+    "qualified_calls": {
+      "label": "Qualified Calls",
+      "description": "Answered + Unique + Duration >= 60s + Not Review",
+      "value": 0
+    },
+    "attributed_agent_calls": {
+      "label": "Agent-Attributed Calls",
+      "description": "Calls matched to a specific CRM agent identity",
+      "value": 34
+    },
+    "company_review_pool": {
+      "label": "Company Review Pool",
+      "description": "Calls not attributable to an agent — spend remains at company level",
+      "value": 2204,
+      "warning": "Do NOT label these as normal \"Calls\" on the dashboard"
+    }
+  },
+  "status": "Dashboard UI must distinguish these four categories. Review pools must not be counted as agent calls."
+}

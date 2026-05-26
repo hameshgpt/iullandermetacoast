@@ -1,0 +1,64 @@
+=== Agent Portal All-Agents Visibility FINAL Verification ===
+Timestamp: 2026-05-26T13:26:44Z
+Commit: 657c2be (pushed to main, Vercel auto-deploy)
+Production: https://www.metacoastfinancial.com/ — HTTP 200 (x-vercel-cache: MISS confirms fresh deploy)
+
+--- ELIGIBILITY ---
+All PAID_TODAY apps eligible: YES (235/235)
+No ineligible PAID_TODAY apps remaining.
+
+--- ORG ALIGNMENT ---
+Agent org mismatches: 0
+All 235 apps in Meta Coast Direct (8346c555-...)
+All 235 real policies in Meta Coast Direct
+Apps in old Meta Coast Financial org: 0
+Apps in other (non-MCD/MCF) orgs: 0
+
+--- POLICY STATUS FILTER ---
+  ACTIVE: 212 (included in dashboard)
+  CANCELLED: 26 (excluded from dashboard)
+Dashboard filter: p.status IN ('IN_FORCE','ACTIVE')
+Active/InForce total: 212 policies
+Cancelled excluded: 26
+
+--- PER-AGENT DASHBOARD DATA ---
+Kaleb Ferguson: deals=87 AP=$92,250.42 placed=87 calls=581 qual=422 spend=$7525 cancelled=14 status=ACTIVE login=ACTIVE
+James Plake: deals=37 AP=$34,558 placed=37 calls=589 qual=334 spend=$7914 cancelled=10 status=SUSPENDED login=INVITE_PENDING
+Alex Montague: deals=11 AP=$14,666.64 placed=11 calls=89 qual=57 spend=$2216 cancelled=1 status=ACTIVE login=ACTIVE
+Nixon Pierre: deals=20 AP=$19,206 placed=20 calls=437 qual=204 spend=$5060 cancelled=0 status=SUSPENDED login=NO_LOGIN
+John Buckley: deals=10 AP=$8,115.84 placed=10 calls=300 qual=166 spend=$4520 cancelled=0 status=SUSPENDED login=NO_LOGIN
+Danny Belly: deals=23 AP=$25,393.44 placed=23 calls=199 qual=112 spend=$3362 cancelled=0 status=SUSPENDED login=NO_LOGIN
+Charleston Wade: deals=1 AP=$536.88 placed=1 calls=66 qual=36 spend=$1210 cancelled=0 status=SUSPENDED login=NO_LOGIN
+Admin User (ADMIN): apps=17 pols=17 (separate from agent data, correctly in MCD org)
+
+--- ADMIN/HOUSE ---
+Admin User (ADMIN): apps=17 pols=17
+Null agent_id apps: 0
+Admin rows NOT moved to wrong org.
+
+--- DOWNLINE ---
+No apps in other orgs (0 apps outside MCD).
+No downline org data moved incorrectly.
+
+--- SECURITY ---
+Each agent scoped by user.id: YES (boundedAgentId = user.id for AGENT role)
+Each agent scoped by org: YES (scopedOrganizationId = user.organization_id)
+Cross-agent data leakage: NONE (verified Kaleb query returns 0 James rows)
+Parameterized queries prevent SQL injection.
+
+--- LEADERBOARD ---
+leaderboards.repo.ts: Updated p.status IN ('IN_FORCE','ACTIVE')
+performance.repo.ts: Updated placed_deals/placed_premium FILTER clauses
+Same corrected visibility logic as agent dashboard.
+
+--- CODE CHANGES ---
+dashboards.repo.ts: 5 queries updated IN_FORCE → IN (IN_FORCE, ACTIVE)
+leaderboards.repo.ts: 1 query updated
+performance.repo.ts: 3 queries updated (lead source + agent metrics)
+
+--- DB CHANGES ---
+235 applications: is_eligible_for_ranking = false → true
+235 applications: organization_id → Meta Coast Direct
+235 policies: organization_id → Meta Coast Direct
+
+VERDICT: ALL CHECKS PASS

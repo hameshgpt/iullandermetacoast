@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-05-25T15:03:19.309Z",
+  "batches": [
+    {
+      "batch_id": "f184bd59-c525-479f-b800-3ceebb6f766b",
+      "status": "PROCESSED",
+      "row_count": 249,
+      "filename": "cs (Responses) - Form Responses 1 (3).csv",
+      "issued_from_batch": 209,
+      "issued_ap_from_batch": 212790.3,
+      "cancelled_from_batch": 26,
+      "cancelled_ap_from_batch": 25592.28
+    }
+  ],
+  "current_applications": {
+    "issued": 209,
+    "issued_ap": 212790.3,
+    "cancelled": 26,
+    "cancelled_ap": 25592.28
+  },
+  "match": true
+}

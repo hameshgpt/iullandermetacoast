@@ -1,0 +1,86 @@
+[
+  {
+    "campaign_name": "TruStage - Search - Exact",
+    "matched_carrier": "TruStage",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8773161953"
+  },
+  {
+    "campaign_name": "Colonial Penn - Search - Exact",
+    "matched_carrier": "Colonial Penn",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8885919416"
+  },
+  {
+    "campaign_name": "American General AIG - Search - Exact",
+    "matched_carrier": "American General / AIG",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8886165761"
+  },
+  {
+    "campaign_name": "Bankers Life - Search - Exact",
+    "matched_carrier": "Bankers Life",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8886091086"
+  },
+  {
+    "campaign_name": "Lincoln Heritage - Search - Exact",
+    "matched_carrier": "Lincoln Heritage",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8772335309"
+  },
+  {
+    "campaign_name": "Primerica - Search - Exact",
+    "matched_carrier": "Primerica",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8886123187"
+  },
+  {
+    "campaign_name": "Transamerica - Search - Exact",
+    "matched_carrier": "Transamerica",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8006834948"
+  },
+  {
+    "campaign_name": "Foresters - Search - Exact",
+    "matched_carrier": "Foresters",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8886123090"
+  },
+  {
+    "campaign_name": "Pacific Life - Search - Exact",
+    "matched_carrier": "Pacific Life",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8006667980"
+  },
+  {
+    "campaign_name": "Liberty Bankers - Search - Exact",
+    "matched_carrier": "Liberty Bankers",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8886012356"
+  },
+  {
+    "campaign_name": "Globe Life - Search - Exact",
+    "matched_carrier": "Globe Life",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8885981369"
+  },
+  {
+    "campaign_name": "American Amicable - Search - Exact",
+    "matched_carrier": "American Amicable",
+    "match_type": "EXACT_DID_CALL_ASSET",
+    "mapping_confidence": "HIGH",
+    "reason": "Exact Call Asset DID number match: 8889847005"
+  }
+]

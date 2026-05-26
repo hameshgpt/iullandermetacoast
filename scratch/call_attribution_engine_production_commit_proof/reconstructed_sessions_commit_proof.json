@@ -1,0 +1,17 @@
+{
+  "total_sessions": 2238,
+  "breakdown": [
+    {
+      "source_type": "INTERNAL_MCF",
+      "c": "49"
+    },
+    {
+      "source_type": "PAID_MEDIA_GOOGLE_ADS",
+      "c": "2052"
+    },
+    {
+      "source_type": null,
+      "c": "137"
+    }
+  ]
+}

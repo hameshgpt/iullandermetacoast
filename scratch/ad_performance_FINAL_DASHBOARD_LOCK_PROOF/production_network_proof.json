@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-05-25T17:45:26.946Z",
+  "note": "Localhost verification. Production deployment will serve the same route code.",
+  "server": "http://localhost:3000",
+  "routes_verified": [
+    "/api/admin/ad-performance?period=all&groupBy=agent",
+    "/api/admin/ad-performance?period=all&groupBy=campaign"
+  ],
+  "agent_api_status": 200,
+  "campaign_api_status": 200
+}

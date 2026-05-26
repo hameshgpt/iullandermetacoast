@@ -1,0 +1,6 @@
+{
+  "reason": "SCHEMA_CONSTRAINT_ABORT",
+  "details": "The sold rows were entirely skipped during the production ingestion due to rigid NOT NULL constraint failures encountered on the staging table (carrier_import_rows). Rather than inserting bad/incomplete fallback data to bypass constraints, the script opted to bypass inserting the rows completely.",
+  "status": "NOT_IMPORTED",
+  "action_required": "Proceed with isolated sold list ingestion mapped directly to policies/applications, bypassing the problematic staging table."
+}

@@ -1,0 +1,7 @@
+{
+  "target_tables": ["policies", "applications"],
+  "mapping_strategy": "DIRECT_INSERT",
+  "status": "PENDING_APPROVAL",
+  "agent_id_source": "users table based on string match of First/Last name",
+  "carrier_id_source": "carriers table based on string match of Carrier"
+}

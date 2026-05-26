@@ -1,0 +1,8 @@
+{
+  "explanation": "PapaParse 'skipEmptyLines' vs manual split('\\n') filtering caused the 248 vs 249 discrepancy. The raw file has blank lines at the end.",
+  "total_csv_data_rows": 249,
+  "blank_rows_excluded": 0,
+  "invalid_rows_excluded": 0,
+  "valid_sold_rows": 249,
+  "final_preview_rows": 249
+}

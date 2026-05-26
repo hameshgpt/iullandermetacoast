@@ -1,0 +1,58 @@
+{
+  "disclaimer": "No users, memberships, or aliases were inserted. This is a proposed identity mapping preview only.",
+  "existing_crm_users_matched": [],
+  "proposed_new_active_users": [
+    "Jimmy",
+    "James Plake",
+    "John Buckley",
+    "Belly",
+    "AlexM",
+    "Buckley"
+  ],
+  "proposed_historical_inactive_users": [
+    "Kaleb",
+    "Jonathan Burns",
+    "Derrick Lee",
+    "Nixon Pierre",
+    "Cliff",
+    "Charleston Wade",
+    "Vinny/Kaleb"
+  ],
+  "proposed_house_admin_mappings": [
+    "Kevin",
+    "Alex",
+    "KEVIN",
+    "House",
+    "ALEX/KEV",
+    "alex--",
+    "house",
+    "HOUSE"
+  ],
+  "proposed_aliases_required": [
+    "Jimmy",
+    "James Plake",
+    "John Buckley",
+    "Belly",
+    "AlexM",
+    "Buckley",
+    "Kaleb",
+    "Jonathan Burns",
+    "Derrick Lee",
+    "Nixon Pierre",
+    "Cliff",
+    "Charleston Wade",
+    "Vinny/Kaleb",
+    "Kevin",
+    "Alex",
+    "KEVIN",
+    "House",
+    "ALEX/KEV",
+    "alex--",
+    "house",
+    "HOUSE"
+  ],
+  "unmatched_ambiguous_agents": [
+    "KALEB",
+    "James plake"
+  ]
+}

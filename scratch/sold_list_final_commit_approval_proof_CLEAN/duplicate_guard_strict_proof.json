@@ -1,0 +1,5 @@
+{
+  "primary_guard": "Normalized Phone + Client First Name + Client Last Name + Carrier ID + AP Value within 30 days.",
+  "fallback_guard": "If policy_number is available (not guaranteed), exact match on policy_number.",
+  "action_on_conflict": "Place in REVIEW queue. Do NOT overwrite existing policies automatically."
+}

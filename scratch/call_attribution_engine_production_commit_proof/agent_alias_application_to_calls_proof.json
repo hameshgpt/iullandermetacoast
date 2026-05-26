@@ -1,0 +1,16 @@
+{
+  "agent_match_breakdown": [
+    {
+      "agent_match_method": "DIRECT_NAME",
+      "c": "34"
+    },
+    {
+      "agent_match_method": "UNMATCHED",
+      "c": "2067"
+    },
+    {
+      "agent_match_method": null,
+      "c": "137"
+    }
+  ]
+}

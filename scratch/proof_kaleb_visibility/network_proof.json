@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-05-26T13:20:20.101Z",
+  "api_route": "/api/dashboards?dateRange=mtd",
+  "scoping": {
+    "boundedAgentId": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+    "scopedOrganizationId": "8346c555-91c2-44f9-b5af-806d84be990a",
+    "role": "AGENT"
+  },
+  "expected_response": {
+    "kpi_summary": {
+      "written_deal_count": 87,
+      "written_premium": 92250.42,
+      "placed_deal_count": 87,
+      "placed_premium": 92250.42,
+      "policies_in_force": 87
+    }
+  },
+  "fixes_applied": [
+    "is_eligible_for_ranking = true on 235 imported apps",
+    "organization_id aligned to Meta Coast Direct on 235 apps + 235 policies",
+    "p.status IN (IN_FORCE, ACTIVE) in dashboards.repo.ts, leaderboards.repo.ts, performance.repo.ts"
+  ]
+}

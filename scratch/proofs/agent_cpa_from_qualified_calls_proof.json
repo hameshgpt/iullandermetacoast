@@ -1,0 +1,27 @@
+[
+  {
+    "agent_id": "24f6f19a-fed5-4497-a1f1-c6148120ecbb",
+    "spend": "1140.06",
+    "calls": "15"
+  },
+  {
+    "agent_id": "5a55e3f9-818e-4957-9fa7-3602537f621c",
+    "spend": "4289.37",
+    "calls": "47"
+  },
+  {
+    "agent_id": "74e02dd5-702d-4f5f-9344-62330664154b",
+    "spend": "2969.25",
+    "calls": "38"
+  },
+  {
+    "agent_id": "a0f44701-cc18-4f5e-97a8-36fe6852cd4d",
+    "spend": "1471.62",
+    "calls": "18"
+  },
+  {
+    "agent_id": "c540bfa3-2cbc-4f52-a293-19a5a1ede9b7",
+    "spend": "1284.51",
+    "calls": "18"
+  }
+]

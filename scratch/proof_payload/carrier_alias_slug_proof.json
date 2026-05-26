@@ -1,0 +1,266 @@
+{
+  "total_carrier_aliases": 29,
+  "aliases": [
+    {
+      "id": "d8aaf40b-c565-40cc-89c7-a6d6e6516cc3",
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "carrier_name": "Pacific Life",
+      "slug": "pacific-life",
+      "alias": "pacific life",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "c4c9dd34-4774-405a-809d-3a19f82efc41",
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301",
+      "carrier_name": "Pacific Life",
+      "slug": "pacific-life",
+      "alias": "pacific-life",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "9f9fce22-a1f9-4772-92dc-622fa0577e37",
+      "carrier_id": "8530b4a7-7612-4e69-a91c-d6b98aafbaab",
+      "carrier_name": "American Income Life",
+      "slug": "american-income-life",
+      "alias": "american income",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "75304cb5-0b03-4dad-8383-a4c6993224bc",
+      "carrier_id": "8530b4a7-7612-4e69-a91c-d6b98aafbaab",
+      "carrier_name": "American Income Life",
+      "slug": "american-income-life",
+      "alias": "ail",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "3a9883e1-7c0d-4bab-9316-958919ae994e",
+      "carrier_id": "8530b4a7-7612-4e69-a91c-d6b98aafbaab",
+      "carrier_name": "American Income Life",
+      "slug": "american-income-life",
+      "alias": "american-income-life",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "992adc43-f9ef-44be-80fa-5d719e5d7272",
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "carrier_name": "Lincoln Heritage",
+      "slug": "lincoln-heritage",
+      "alias": "lincoln heritage",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "db24b9fc-8af2-4ad1-9d9f-472a5e41b0c1",
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6",
+      "carrier_name": "Lincoln Heritage",
+      "slug": "lincoln-heritage",
+      "alias": "lincoln-heritage",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "ae6a2b6f-d737-42c1-8e7a-a922d63a542b",
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "carrier_name": "Colonial Penn",
+      "slug": "colonial-penn",
+      "alias": "colonial penn",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "2ef9829e-ecc4-43da-a613-c3c339517faa",
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92",
+      "carrier_name": "Colonial Penn",
+      "slug": "colonial-penn",
+      "alias": "colonial-penn",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "8be94e47-c3cb-4741-b3d0-5a4b54b2fec3",
+      "carrier_id": "34b678fb-70c5-4417-bb99-332e010f4b4b",
+      "carrier_name": "Globe Life",
+      "slug": "globe-life",
+      "alias": "globe life",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "6bec1053-3bae-45dd-bab4-cbb04e93774c",
+      "carrier_id": "34b678fb-70c5-4417-bb99-332e010f4b4b",
+      "carrier_name": "Globe Life",
+      "slug": "globe-life",
+      "alias": "globe-life",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "d233e7d6-a856-4249-9a6b-d2d97f7478d7",
+      "carrier_id": "50f903b8-96ae-47a5-be58-01a34b1e4393",
+      "carrier_name": "Liberty Bankers",
+      "slug": "liberty-bankers",
+      "alias": "liberty bankers",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "b451fc47-5fed-4e69-9489-8301012dbafb",
+      "carrier_id": "50f903b8-96ae-47a5-be58-01a34b1e4393",
+      "carrier_name": "Liberty Bankers",
+      "slug": "liberty-bankers",
+      "alias": "liberty-bankers",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "3b1b6c21-4f65-486f-86d4-55cd396d628e",
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "carrier_name": "Bankers Life",
+      "slug": "bankers-life",
+      "alias": "bankers life",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "449043b1-195a-4668-b477-63226cb76ff6",
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+      "carrier_name": "Bankers Life",
+      "slug": "bankers-life",
+      "alias": "bankers-life",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "162f8b89-36f2-48c7-8811-26604f05f691",
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "carrier_name": "Foresters",
+      "slug": "foresters",
+      "alias": "forester",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "841d9468-21de-4776-b9fb-58b1e602323b",
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+      "carrier_name": "Foresters",
+      "slug": "foresters",
+      "alias": "foresters",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "8d6f3ccc-7cea-45db-81d7-090aba952154",
+      "carrier_id": "aaae78cb-afa1-4334-b140-2562f9d58790",
+      "carrier_name": "Primerica",
+      "slug": "primerica",
+      "alias": "primerica",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "f1f1dbb3-915f-409b-8e6b-8e7e9a2890f8",
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "carrier_name": "American General / AIG",
+      "slug": "american-general",
+      "alias": "american general",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "36003468-d3e3-4717-a737-b0ad05029302",
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "carrier_name": "American General / AIG",
+      "slug": "american-general",
+      "alias": "aig",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "39e5cb93-6267-4cf6-a3f3-66e6a41cefd8",
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+      "carrier_name": "American General / AIG",
+      "slug": "american-general",
+      "alias": "american-general",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "f828fd5a-c4b2-4e3c-aafb-0bf0118f4241",
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "carrier_name": "TruStage",
+      "slug": "trustage",
+      "alias": "cuna mutual",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "4c891c55-7430-4988-93ec-98b63748b0ae",
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "carrier_name": "TruStage",
+      "slug": "trustage",
+      "alias": "cmfg",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "91fc51d8-955a-4b10-924c-ac0c769133b9",
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "carrier_name": "TruStage",
+      "slug": "trustage",
+      "alias": "tru stage",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "8238f1f3-31e2-4ee1-84c2-5bc70ffb06fe",
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "carrier_name": "TruStage",
+      "slug": "trustage",
+      "alias": "trustage",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "ebc924ac-ef31-448b-bfed-08c5847d4b0f",
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "carrier_name": "Transamerica",
+      "slug": "transamerica",
+      "alias": "trans america",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "64a5d5a0-fb1f-4001-816d-8dc7ff990b9a",
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "carrier_name": "Transamerica",
+      "slug": "transamerica",
+      "alias": "transamerica",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "b6e95582-70f6-42d9-942f-fd677ce88530",
+      "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f",
+      "carrier_name": "American Amicable",
+      "slug": "american-amicable",
+      "alias": "american amicable",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    },
+    {
+      "id": "639ff61b-291a-45a3-8346-fff568940d3b",
+      "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f",
+      "carrier_name": "American Amicable",
+      "slug": "american-amicable",
+      "alias": "american-amicable",
+      "is_active": true,
+      "confidence_weight": "1.0"
+    }
+  ]
+}

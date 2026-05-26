@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-05-26T13:26:42.139Z",
+  "application_orgs": [
+    {
+      "org": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "count": 235
+    }
+  ],
+  "policy_orgs": [
+    {
+      "org": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "count": 235
+    },
+    {
+      "org": "c8d0aca4-7519-4fc0-9706-0358b71bd2ce",
+      "count": 1
+    },
+    {
+      "org": "d08b90c3-845b-40d2-90c7-0bf7bd1b03a0",
+      "count": 1
+    },
+    {
+      "org": "5e58b1a9-4454-4131-8e03-6e492b8f0ef7",
+      "count": 1
+    }
+  ],
+  "apps_in_old_meta_coast_financial": 0,
+  "pols_in_old_meta_coast_financial": 0,
+  "agent_org_mismatches": [],
+  "all_aligned": true,
+  "verdict": "PASS"
+}

@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-05-25T13:28:39.422Z",
+  "default_organization": {
+    "id": "8346c555-91c2-44f9-b5af-806d84be990a",
+    "name": "Meta Coast Direct"
+  },
+  "repair_log": [
+    {
+      "agent": "Alex Montague",
+      "agent_type": "active",
+      "status": "VALID",
+      "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "user_name": "Alexander Siegel",
+      "organization_id": "11111111-1111-1111-1111-111111111111",
+      "membership_role": "ORG_MANAGER",
+      "is_active": true,
+      "is_primary": true,
+      "action_taken": "None — already valid"
+    },
+    {
+      "agent": "James Plake",
+      "agent_type": "active",
+      "status": "VALID",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "user_name": "James Plake",
+      "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "membership_role": "ORG_AGENT",
+      "is_active": true,
+      "is_primary": true,
+      "action_taken": "None — already valid"
+    },
+    {
+      "agent": "John Buckley",
+      "agent_type": "active",
+      "status": "VALID",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "user_name": "John Buckley",
+      "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "membership_role": "ORG_AGENT",
+      "is_active": true,
+      "is_primary": true,
+      "action_taken": "None — already valid"
+    },
+    {
+      "agent": "DJ Belly",
+      "agent_type": "active",
+      "status": "VALID",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "user_name": "Danny Belly",
+      "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "membership_role": "ORG_AGENT",
+      "is_active": true,
+      "is_primary": true,
+      "action_taken": "None — already valid"
+    },
+    {
+      "agent": "Kaleb Ferguson",
+      "agent_type": "historical",
+      "status": "VALID",
+      "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "user_name": "Kaleb ",
+      "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "membership_role": "ORG_AGENT",
+      "is_active": true,
+      "is_primary": true,
+      "action_taken": "None — already valid"
+    },
+    {
+      "agent": "Nixon Pierre",
+      "agent_type": "active",
+      "status": "VALID",
+      "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "user_name": "Nixon Pierre ",
+      "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "membership_role": "ORG_AGENT",
+      "is_active": true,
+      "is_primary": true,
+      "action_taken": "None — already valid"
+    },
+    {
+      "agent": "Charleston Wade",
+      "agent_type": "active",
+      "status": "VALID",
+      "user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "user_name": "Charleston Wade ",
+      "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "membership_role": "ORG_AGENT",
+      "is_active": true,
+      "is_primary": true,
+      "action_taken": "None — already valid"
+    },
+    {
+      "agent": "Cliff Myrtil Myrtil",
+      "agent_type": "active",
+      "status": "VALID",
+      "user_id": "85d0a153-f054-40cd-8f4f-d4a0709e8276",
+      "user_name": "Cliff ",
+      "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+      "membership_role": "ORG_AGENT",
+      "is_active": true,
+      "is_primary": true,
+      "action_taken": "None — already valid"
+    },
+    {
+      "agent": "Vincent byron",
+      "search_term": "Vincent byron",
+      "agent_type": "active",
+      "status": "USER_NOT_FOUND",
+      "action_needed": "Create reporting identity or alias for this Nextiva name",
+      "user_id": null
+    },
+    {
+      "agent": "Wes St Fleur",
+      "search_term": "Wes St Fleur",
+      "agent_type": "active",
+      "status": "USER_NOT_FOUND",
+      "action_needed": "Create reporting identity or alias for this Nextiva name",
+      "user_id": null
+    }
+  ],
+  "summary": {
+    "total_agents_checked": 10,
+    "already_valid": 8,
+    "repaired": 0,
+    "created": 0,
+    "user_not_found": 2,
+    "cannot_repair": 0
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-05-25T14:04:36.614Z",
+  "compensation_engine_references_reports_to": false,
+  "compensation_engine_references_manager_id": false,
+  "conclusion": "PASS — Compensation engine does NOT use reports_to_user_id or manager_id. Default manager assignment is reporting hierarchy only.",
+  "rule": "Default reporting manager does NOT create automatic comp override"
+}

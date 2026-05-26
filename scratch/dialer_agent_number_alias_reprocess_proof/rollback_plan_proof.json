@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-05-25T15:26:38.903Z",
+  "steps": [
+    "DELETE FROM agent_dialer_aliases WHERE source_system = 'NEXTIVA' AND alias_name IN ('Agent 1','Agent 2','Agent 3','Agent 4','Kaleb Ferguson')",
+    "UPDATE users SET last_name = '' WHERE id = '8587528f-2da1-4870-a17b-8648cd8d43f4'",
+    "Re-run full import from CSV to restore original call_facts + allocations"
+  ],
+  "safe": true
+}

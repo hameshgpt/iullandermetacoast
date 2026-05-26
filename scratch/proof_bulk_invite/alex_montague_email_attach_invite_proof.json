@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-05-26T15:43:32.260Z",
+  "name": "Alex Montague",
+  "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+  "email_attached": "alexmontague@icloud.com",
+  "action": "SEND_INVITE",
+  "duplicate_removed": {
+    "id": "0c4bedda-5e6f-4460-a66e-89265e4c6f18",
+    "reason": "Empty duplicate with email, 0 apps/policies/calls"
+  },
+  "invite_url": "https://www.metacoastfinancial.com/invites/accept?token=c0f3f912...[MASKED]",
+  "before": {
+    "email": "placeholder",
+    "status": "SUSPENDED",
+    "login": "NO_LOGIN",
+    "deals": 11,
+    "ap": 14666.64
+  },
+  "after": {
+    "email": "alexmontague@icloud.com",
+    "status": "SUSPENDED",
+    "login": "INVITE_PENDING",
+    "deals": 11,
+    "ap": 14666.64
+  },
+  "smtp": {
+    "status": "SUCCEEDED",
+    "response": "250 Ok 0100019e64f49848-1556d831-50fd-44df-a5fe-6f6daae85a6a-000000"
+  },
+  "data_preserved": true
+}

@@ -1,0 +1,17 @@
+{
+  "agent_ids": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "validation": "SUCCESS: agent_id is completely NULL for all auto-created campaign mappings, avoiding false agent attributions."
+}

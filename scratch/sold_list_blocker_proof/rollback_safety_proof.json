@@ -1,0 +1,4 @@
+{
+  "rollback_status": "SAFE",
+  "reason": "Since 0 rows were inserted into carrier_import_rows, policies, or applications, there is no mutated data to roll back for the sold list. The database remains in its pre-commit state for sold policies."
+}

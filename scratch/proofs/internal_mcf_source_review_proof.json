@@ -1,0 +1,44 @@
+{
+  "description": "Calls matching MCF flow are classified as INTERNAL_MCF and flagged for review until explicitly mapped",
+  "matched_rows_count": 4,
+  "samples": [
+    {
+      "id": "5ec52772-d178-42ff-8d49-662154da73c2",
+      "from_phone_normalized": "17279224541",
+      "to_did_normalized": "18009762425",
+      "call_flow_name": "Call flow MCF",
+      "source_type": "INTERNAL_MCF",
+      "needs_review": true,
+      "call_source_registry_id": null
+    },
+    {
+      "id": "5aba866a-c8ce-476d-b0a5-0e6038057ef2",
+      "from_phone_normalized": "16155528784",
+      "to_did_normalized": "18009762425",
+      "call_flow_name": "Call flow MCF",
+      "source_type": "INTERNAL_MCF",
+      "needs_review": true,
+      "call_source_registry_id": null
+    },
+    {
+      "id": "344e4895-a795-4e05-9080-9ace7192791f",
+      "from_phone_normalized": "16155528784",
+      "to_did_normalized": "18009762425",
+      "call_flow_name": "Call flow MCF",
+      "source_type": "INTERNAL_MCF",
+      "needs_review": true,
+      "call_source_registry_id": null
+    },
+    {
+      "id": "7172aede-6490-4bd1-b726-00a153707c91",
+      "from_phone_normalized": "19853607516",
+      "to_did_normalized": "18009762425",
+      "call_flow_name": "Call flow MCF",
+      "source_type": "INTERNAL_MCF",
+      "needs_review": true,
+      "call_source_registry_id": null
+    }
+  ],
+  "assert_needs_review": true,
+  "assert_source_type": true
+}

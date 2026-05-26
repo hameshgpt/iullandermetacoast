@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-05-25T22:27:07.823Z",
+  "query": "SELECT from policy_commissions WHERE is_test_data != true",
+  "total_visible_commissions": 3,
+  "test_policy_commissions_visible": 0,
+  "test_client_commissions_visible": 3,
+  "verdict": "PASS: No TEST- commissions visible"
+}

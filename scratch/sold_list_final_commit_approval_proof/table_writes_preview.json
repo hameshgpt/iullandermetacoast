@@ -1,0 +1,502 @@
+[
+  {
+    "client_name": "Rhonda Tietge",
+    "target_table": "policies",
+    "agent_id_assignment": null,
+    "agent_name": "UNMAPPED",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 2409
+  },
+  {
+    "client_name": "James Tietge",
+    "target_table": "policies",
+    "agent_id_assignment": null,
+    "agent_name": "UNMAPPED",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 3526.44
+  },
+  {
+    "client_name": "Annie Rice",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+    "carrier_name": "Corebridge",
+    "status": "ACTIVE",
+    "ap_value": 1040.04
+  },
+  {
+    "client_name": "Barbara Evans",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 1161.24
+  },
+  {
+    "client_name": "Latika Harris",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 553.8
+  },
+  {
+    "client_name": "Marites Jones",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 3870
+  },
+  {
+    "client_name": "Curt Wilson",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 3180
+  },
+  {
+    "client_name": "Christina McPherson",
+    "target_table": "policies",
+    "agent_id_assignment": null,
+    "agent_name": "UNMAPPED",
+    "carrier_id_assignment": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+    "carrier_name": "Ethos",
+    "status": "ACTIVE",
+    "ap_value": 900
+  },
+  {
+    "client_name": "Connie Osmic",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 1751.76
+  },
+  {
+    "client_name": "Paula McQuan",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 764.4
+  },
+  {
+    "client_name": "Alyssa Nickerson",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 246
+  },
+  {
+    "client_name": "Kingston Nickerson",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 118.44
+  },
+  {
+    "client_name": "Lorenzo Garza",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 1249.2
+  },
+  {
+    "client_name": "Darsheena Harper",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 672.84
+  },
+  {
+    "client_name": "Joseph Thomas",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 734.76
+  },
+  {
+    "client_name": "Ronald Lee",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 279.12
+  },
+  {
+    "client_name": "Carla Brennon",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+    "carrier_name": "Corebridge",
+    "status": "ACTIVE",
+    "ap_value": 866.64
+  },
+  {
+    "client_name": "Anthony Johnson",
+    "target_table": "policies",
+    "agent_id_assignment": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+    "agent_name": "James Plake",
+    "carrier_id_assignment": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+    "carrier_name": "Corebridge",
+    "status": "ACTIVE",
+    "ap_value": 1235.16
+  },
+  {
+    "client_name": "Freddie Jones",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 2400.06
+  },
+  {
+    "client_name": "Rose Montes",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 1800
+  },
+  {
+    "client_name": "Rickey Shifflett",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 734.04
+  },
+  {
+    "client_name": "Serena Norton",
+    "target_table": "policies",
+    "agent_id_assignment": "b6dd27b5-1859-494c-961f-c933ef87d09c",
+    "agent_name": "Jonathan Burns ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 815.76
+  },
+  {
+    "client_name": "Lynix Harris Elliot",
+    "target_table": "policies",
+    "agent_id_assignment": "b6dd27b5-1859-494c-961f-c933ef87d09c",
+    "agent_name": "Jonathan Burns ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 228.72
+  },
+  {
+    "client_name": "Rosemarie Escarcega",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 1153.44
+  },
+  {
+    "client_name": "Caren Stein",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 414.12
+  },
+  {
+    "client_name": "Diana Galvan",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 458.76
+  },
+  {
+    "client_name": "Daisy Bajaras-Cruz",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 432
+  },
+  {
+    "client_name": "Susan Gibson",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 135
+  },
+  {
+    "client_name": "Timothy Nicklin",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 300
+  },
+  {
+    "client_name": "Holli Barger",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 906.72
+  },
+  {
+    "client_name": "Devonne Karls",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 551.4
+  },
+  {
+    "client_name": "Teodora Fernandez",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 353.88
+  },
+  {
+    "client_name": "Brenda  Collins",
+    "target_table": "policies",
+    "agent_id_assignment": "28480834-a797-4d13-b282-d7def0716d42",
+    "agent_name": "Derrick Lee ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 1085.76
+  },
+  {
+    "client_name": "Chanell Durrant",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 600
+  },
+  {
+    "client_name": "Dawn West",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+    "carrier_name": "Corebridge",
+    "status": "ACTIVE",
+    "ap_value": 898.92
+  },
+  {
+    "client_name": "CYNTHIA  MITCHELL",
+    "target_table": "policies",
+    "agent_id_assignment": null,
+    "agent_name": "UNMAPPED",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 360
+  },
+  {
+    "client_name": "John   Campoli",
+    "target_table": "policies",
+    "agent_id_assignment": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+    "agent_name": "Alexander Siegel",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 1164
+  },
+  {
+    "client_name": "Jo  McClendon ",
+    "target_table": "policies",
+    "agent_id_assignment": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+    "agent_name": "Alexander Siegel",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 1460.4
+  },
+  {
+    "client_name": "Carole  Philoctete ",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 935.76
+  },
+  {
+    "client_name": "Donna Gardner",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 1200
+  },
+  {
+    "client_name": "Jeffrey Ratliff ",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 3092.64
+  },
+  {
+    "client_name": "Marjarie   Skinner ",
+    "target_table": "policies",
+    "agent_id_assignment": null,
+    "agent_name": "UNMAPPED",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 359.52
+  },
+  {
+    "client_name": "Robert Thomas",
+    "target_table": "policies",
+    "agent_id_assignment": null,
+    "agent_name": "UNMAPPED",
+    "carrier_id_assignment": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+    "carrier_name": "Corebridge",
+    "status": "ACTIVE",
+    "ap_value": 1500
+  },
+  {
+    "client_name": "Angela   Janovich",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 935.04
+  },
+  {
+    "client_name": "John Sesay",
+    "target_table": "policies",
+    "agent_id_assignment": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+    "agent_name": "Alexander Siegel",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 756
+  },
+  {
+    "client_name": "Heath  Allen",
+    "target_table": "policies",
+    "agent_id_assignment": null,
+    "agent_name": "UNMAPPED",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 0
+  },
+  {
+    "client_name": "Ellen Maisano",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 888
+  },
+  {
+    "client_name": "Raymond    Harleman",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 0
+  },
+  {
+    "client_name": "Devon Williams",
+    "target_table": "policies",
+    "agent_id_assignment": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+    "agent_name": "Alexander Siegel",
+    "carrier_id_assignment": "e33d4ea9-cb95-4633-85ee-6d2bb8d58e79",
+    "carrier_name": "Aetna",
+    "status": "ACTIVE",
+    "ap_value": 0
+  },
+  {
+    "client_name": "Adam Stdenis",
+    "target_table": "policies",
+    "agent_id_assignment": "7013b05c-5594-42fa-b5e3-05b29dd1601d",
+    "agent_name": "Vinny/Kaleb ",
+    "carrier_id_assignment": "31308d14-2220-4482-805c-7a8c1075152a",
+    "carrier_name": "Americo",
+    "status": "ACTIVE",
+    "ap_value": 1800
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-05-26T02:03:34.739Z",
+  "route": "/api/admin/jobs/run-pending",
+  "get_handler_exists": true,
+  "post_handler_exists": true,
+  "cron_secret_auth": true,
+  "bearer_auth": true,
+  "unauthorized_response": true,
+  "admin_auth_on_post": true,
+  "jobs_processed_per_tick": 10
+}

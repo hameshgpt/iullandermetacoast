@@ -1,0 +1,7 @@
+{
+  "scenario": "Ingest overlapping call flows from the same caller within time window",
+  "estimated_sessions": 2,
+  "needs_review_all_sessions": true,
+  "confidence_all_sessions": true,
+  "correct_ambiguity_safeguard": true
+}

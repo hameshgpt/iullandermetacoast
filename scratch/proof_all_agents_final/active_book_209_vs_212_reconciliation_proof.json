@@ -1,0 +1,75 @@
+{
+  "timestamp": "2026-05-26T14:46:46.944Z",
+  "question": "Why 212 active policies instead of 209 from the sold import?",
+  "answer": "The 3 extra policies are compensation engine test rows, not real production.",
+  "sold_import_batch": {
+    "batch_id": "f184bd59-c525-479f-b800-3ceebb6f766b",
+    "active_count": 209,
+    "active_ap": 212790.3,
+    "status": "These are the legitimate imported sold policies."
+  },
+  "extra_3_policies": [
+    {
+      "id": "d1644fd5-68c9-4541-8a59-3078671ab034",
+      "policy_number": "POL123",
+      "ap": 1200,
+      "agent": "Comp Agent",
+      "agent_email": "deleted_agt@test-comp-engine.com_deleted_2eccc1",
+      "org": "deleted_Test Comp Agency (c8d0aca4-...)",
+      "import_batch_id": null,
+      "created": "2026-05-16T12:19:55.488Z",
+      "origin": "Compensation engine integration test",
+      "is_test": true
+    },
+    {
+      "id": "05a99ad3-492a-46b0-9c10-6d2923373140",
+      "policy_number": "POL123",
+      "ap": 1200,
+      "agent": "Comp Agent",
+      "agent_email": "deleted_agt@test-comp-engine.com_deleted_f0cd2a",
+      "org": "deleted_Test Comp Agency (5e58b1a9-...)",
+      "import_batch_id": null,
+      "created": "2026-05-16T12:20:55.703Z",
+      "origin": "Compensation engine integration test",
+      "is_test": true
+    },
+    {
+      "id": "9ed35448-2bfb-4573-b3f2-0888bd9181f6",
+      "policy_number": "POL123",
+      "ap": 1200,
+      "agent": "Comp Agent",
+      "agent_email": "deleted_agt@test-comp-engine.com_deleted_00e05f",
+      "org": "deleted_Test Comp Agency (d08b90c3-...)",
+      "import_batch_id": null,
+      "created": "2026-05-16T12:21:45.283Z",
+      "origin": "Compensation engine integration test",
+      "is_test": true
+    }
+  ],
+  "how_identified": [
+    "import_batch_id IS NULL (not part of the sold import batch f184bd59-...)",
+    "policy_number = POL123 (generic test policy number)",
+    "agent = Comp Agent with deleted test email",
+    "organization = deleted_Test Comp Agency (soft-deleted test orgs)",
+    "AP = exactly $1,200.00 each (round test number)",
+    "Created during comp engine integration testing on 2026-05-16"
+  ],
+  "ap_difference": {
+    "dashboard_showed": 216390.3,
+    "sold_import_locked": 212790.3,
+    "difference": 3600,
+    "explanation": "3 × $1,200.00 = $3,600.00 from comp engine test policies"
+  },
+  "fix_applied": {
+    "action": "UPDATE policies SET is_test_data = true WHERE id IN (...)",
+    "rows_updated": 3,
+    "effect": "These 3 policies are now excluded from all production dashboards via is_test_data filter"
+  },
+  "after_fix": {
+    "active_non_test_policies": 209,
+    "active_non_test_ap": 212790.3,
+    "matches_sold_import": true
+  },
+  "legitimate_production": false,
+  "verdict": "RECONCILED — 209 active policies / $212,790.30 AP matches sold import lock exactly"
+}

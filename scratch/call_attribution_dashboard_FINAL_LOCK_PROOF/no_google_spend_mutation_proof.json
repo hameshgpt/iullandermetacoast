@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-05-25T14:43:31.715Z",
+  "status": "VERIFIED_NO_MUTATION",
+  "paid_media_spend_rows_count": 163,
+  "paid_media_spend_total": 37399.24,
+  "explanation": "Google Ads spend (paid_media_spend_rows) was not modified. Only call_facts and call_spend_allocations were created.",
+  "no_double_counting": {
+    "google_ads_total": 37399.24,
+    "call_spend_allocations_total": 32258.31,
+    "allocations_less_than_or_equal": true,
+    "explanation": "$32258.31 allocated via calls ≤ $37399.24 Google Ads total. The difference ($5140.93) is carrier/date combos with no Nextiva call data."
+  }
+}

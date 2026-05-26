@@ -1,0 +1,73 @@
+{
+  "high_confidence_patterns": [
+    {
+      "pattern": "TEST-%",
+      "scope": "policy_number",
+      "reason": "Only created by test scripts, never by real imports"
+    },
+    {
+      "pattern": "@mcf.local",
+      "scope": "email",
+      "reason": "Dev seed email domain"
+    },
+    {
+      "pattern": "@metacoast.local",
+      "scope": "email",
+      "reason": "Local test email domain"
+    },
+    {
+      "pattern": "@test.com",
+      "scope": "email",
+      "reason": "Generic test email domain"
+    },
+    {
+      "pattern": "first_name=Test",
+      "scope": "first_name",
+      "reason": "Test stub name"
+    },
+    {
+      "pattern": "ZZ_V1%",
+      "scope": "first_name",
+      "reason": "V1 production verification prefix"
+    },
+    {
+      "pattern": "Lead0%",
+      "scope": "first_name",
+      "reason": "Presentation seed client names"
+    },
+    {
+      "pattern": "Valid/Invalid",
+      "scope": "first_name",
+      "reason": "live_api_test.js test names"
+    },
+    {
+      "pattern": "alex.sterling@/morgan.chase@/jordan.belfort@",
+      "scope": "email",
+      "reason": "Fake presentation agents"
+    },
+    {
+      "pattern": "lifecycle_%",
+      "scope": "first_name",
+      "reason": "User lifecycle test prefix"
+    }
+  ],
+  "review_required_patterns": [
+    {
+      "pattern": "POL-%",
+      "scope": "policy_number",
+      "reason": "Could be test or legacy. Only classified as HIGH if also linked to test client/agent"
+    }
+  ],
+  "safe_patterns_not_test": [
+    {
+      "pattern": "no-reply-%@placeholder.local",
+      "scope": "email",
+      "reason": "Reporting identity placeholders - NOT test data"
+    },
+    {
+      "pattern": "Sold list import rows",
+      "scope": "applications/policies",
+      "reason": "Real historical data from import batch"
+    }
+  ]
+}

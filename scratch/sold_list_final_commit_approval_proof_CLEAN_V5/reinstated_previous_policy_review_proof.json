@@ -1,0 +1,10 @@
+{
+  "rule": "Notes with 'reinstated previous policy' -> REVIEW",
+  "rows": [
+    {
+      "client": "Curt Wilson",
+      "raw_notes": "Reinstated previous policy",
+      "inferred_status": "REVIEW"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+--- PERSISTENT SEED AUDIT LOG ---
+Action: INGEST_GOOGLE_ADS_CALL_ASSET_REPORT
+Status: Persistence committed in Neon database.
+Campaign Mapping Rules Created: 12 rules (HIGH confidence, match type EXACT_DID_CALL_ASSET)
+Mapped Spend Rows: 160 rows ($37,309.04) resolved to Meta Coast HQ
+Unallocated Spend Rows (AIL Inactive): 3 rows ($90.20) preserved for review
+Current Database Unallocated Spend: $90.20 (3 rows)
+Validation Conclusion: Ingestion successfully solved the active campaigns mapping gap, bridging Campaign -> DID -> Carrier. Active campaigns are successfully mapped and allocated. Inactive American Income Life campaign spend rows remain unallocated for review, as expected.

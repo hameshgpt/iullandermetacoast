@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-05-26T13:26:43.880Z",
+  "name": "John Buckley",
+  "found": true,
+  "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+  "email": "no-reply-5e21f1ad-f56c-4436-ab94-26b942d1d22d@placeholder.local",
+  "role": "AGENT",
+  "status": "SUSPENDED",
+  "login_status": "NO_LOGIN",
+  "membership_org": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "written": {
+    "deals": 10,
+    "ap": 8115.84
+  },
+  "placed": {
+    "deals": 10,
+    "ap": 8115.84
+  },
+  "calls": {
+    "total": 300,
+    "qualified": 166
+  },
+  "spend": 4520.48,
+  "cancelled_excluded": 0,
+  "has_data": true
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "agent_id": "23752207091",
+    "first_name": "TruStage - Search - Exact",
+    "last_name": "",
+    "spend_attributed": 12459.62,
+    "calls_attributed": 0,
+    "qualified_calls_attributed": 0,
+    "sold_deals_attributed": 0
+  },
+  {
+    "agent_id": "23746780470",
+    "first_name": "American General AIG - Search - Exact",
+    "last_name": "",
+    "spend_attributed": 9158.84,
+    "calls_attributed": 0,
+    "qualified_calls_attributed": 0,
+    "sold_deals_attributed": 0
+  },
+  {
+    "agent_id": "23746746852",
+    "first_name": "Lincoln Heritage - Search - Exact",
+    "last_name": "",
+    "spend_attributed": 4303.77,
+    "calls_attributed": 0,
+    "qualified_calls_attributed": 0,
+    "sold_deals_attributed": 0
+  },
+  {
+    "agent_id": "23746813659",
+    "first_name": "Colonial Penn - Search - Exact",
+    "last_name": "",
+    "spend_attributed": 4031.17,
+    "calls_attributed": 0,
+    "qualified_calls_attributed": 0,
+    "sold_deals_attributed": 0
+  },
+  {
+    "agent_id": "23746853886",
+    "first_name": "Bankers Life - Search - Exact",
+    "last_name": "",
+    "spend_attributed": 3276.3,
+    "calls_attributed": 0,
+    "qualified_calls_attributed": 0,
+    "sold_deals_attributed": 0
+  },
+  {
+    "agent_id": "23752007702",
+    "first_name": "Foresters - Search - Exact",
+    "last_name": "",
+    "spend_attributed": 1229.95,
+    "calls_attributed": 0,
+    "qualified_calls_attributed": 0,
+    "sold_deals_attributed": 0
+  },
+  {
+    "agent_id": "23799711292",
+    "first_name": "American Amicable - Search - Exact",
+    "last_name": "",
+    "spend_attributed": 998.84,
+    "calls_attributed": 0,
+    "qualified_calls_attributed": 0,
+    "sold_deals_attributed": 0
+  },
+  {
+    "agent_id": "23746914384",
+    "first_name": "Pacific Life - Search - Exact",
+    "last_name": "",
+    "spend_attributed": 751.14,
+    "calls_attributed": 0,
+    "qualified_calls_attributed": 0,
+    "sold_deals_attributed": 0
+  },
+  {
+    "agent_id": "23851361928",
+    "first_name": "Transamerica - Search - Exact",
+    "last_name": "",
+    "spend_attributed": 566.78,
+    "calls_attributed": 0,
+    "qualified_calls_attributed": 0,
+    "sold_deals_attributed": 0
+  },
+  {
+    "agent_id": "23752038365",
+    "first_name": "Primerica - Search - Exact",
+    "last_name": "",
+    "spend_attributed": 468.96,
+    "calls_attributed": 0,
+    "qualified_calls_attributed": 0,
+    "sold_deals_attributed": 0
+  },
+  {
+    "agent_id": "23752185722",
+    "first_name": "Liberty Bankers - Search - Exact",
+    "last_name": "",
+    "spend_attributed": 63.67,
+    "calls_attributed": 0,
+    "qualified_calls_attributed": 0,
+    "sold_deals_attributed": 0
+  }
+]

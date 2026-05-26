@@ -1,0 +1,10 @@
+{
+  "is_browser_caching_possible": true,
+  "is_vercel_edge_caching_possible": true,
+  "recommended_user_steps_for_alex": [
+    "1. Hard Refresh: Cmd + Shift + R on macOS Chrome/Safari, or Ctrl + Shift + R / Ctrl + F5 on Windows Chrome.",
+    "2. Incognito window: Open a clean incognito window to bypass any browser cache completely.",
+    "3. Clear Site Data: Open Chrome DevTools (F12) -> Application Tab -> Storage -> Click 'Clear site data', then reload.",
+    "4. Redirection validation: Ensure no cached service worker is intercepting route: /admin/marketing/ad-performance?period=all"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "universal_filename": "4298979_call_log_table_20260522165830.csv",
+  "raw_call_legs": 1622,
+  "estimated_sessions": 492,
+  "google_ads_sessions": 487,
+  "internal_non_paid_sessions": 4,
+  "unclassified_review_sessions": 1,
+  "excluded_from_google_cpa": 5,
+  "eligible_for_agent_cpa": 137,
+  "unclassified_sources": [
+    {
+      "did": "18009762425",
+      "call_flow_name": "Call flow MCF",
+      "queue_name": "Call flow MCF",
+      "raw_call_count": 4,
+      "unique_caller_count": 3,
+      "qualified_call_count": 0,
+      "sample_callers": [
+        "1727***4541",
+        "1615***8784",
+        "1985***7516"
+      ],
+      "recommended_source_type": "INTERNAL_MCF"
+    },
+    {
+      "did": "13059640080",
+      "call_flow_name": "Call flow New Bussiness 3min b",
+      "queue_name": "Call flow New Bussiness 3min b",
+      "raw_call_count": 1,
+      "unique_caller_count": 1,
+      "qualified_call_count": 0,
+      "sample_callers": [
+        "1954***1162"
+      ],
+      "recommended_source_type": "UNKNOWN_REVIEW"
+    }
+  ]
+}

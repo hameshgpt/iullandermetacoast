@@ -31,7 +31,7 @@ const tableWrapperClass = "bg-transparent rounded-2xl border border-slate-200 bo
 
 export function AgentPerformanceTable({ compact = false }: { compact?: boolean } = {}) {
     const { data: user } = useUser();
-    const [period, setPeriod] = React.useState('WEEK');
+    const [period, setPeriod] = React.useState('ALL_TIME');
     const [data, setData] = React.useState<{ rankings: LeaderboardRanking[], currentUserContext: LeaderboardContext | null } | null>(null);
     const [prevRanks, setPrevRanks] = React.useState<Record<string, number>>({});
     const [rankDiffs, setRankDiffs] = React.useState<Record<string, number | 'NEW'>>({});
@@ -190,8 +190,12 @@ export function AgentPerformanceTable({ compact = false }: { compact?: boolean }
             ) : rankings.length === 0 ? (
                 <div className="py-12 px-6 flex flex-col items-center justify-center text-center">
                      <TrendingUp className="w-8 h-8 opacity-10 mb-3" />
-                     <p className="text-[14px] font-medium text-slate-600">Waiting for performance data</p>
-                     <p className="text-[13px] text-slate-400 max-w-sm mt-1 mb-0">Ranking updates will appear here as production is recorded.</p>
+                     <p className="text-[14px] font-medium text-slate-600">
+                         {period === 'ALL_TIME' ? 'Waiting for performance data' : `No production recorded for this ${period === 'DAY' ? 'day' : period === 'WEEK' ? 'week' : 'month'}.`}
+                     </p>
+                     <p className="text-[13px] text-slate-400 max-w-sm mt-1 mb-0">
+                         {period === 'ALL_TIME' ? 'Ranking updates will appear here as production is recorded.' : 'Try switching to All Time or Monthly for full production rankings.'}
+                     </p>
                 </div>
             ) : (
                 <div className="overflow-x-auto">

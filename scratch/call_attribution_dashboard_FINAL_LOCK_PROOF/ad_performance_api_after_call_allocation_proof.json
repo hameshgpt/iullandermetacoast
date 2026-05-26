@@ -1,0 +1,306 @@
+{
+  "generated_at": "2026-05-25T14:43:31.543Z",
+  "description": "Top 30 carrier/date entries showing Google Ads spend linked to call facts and allocations",
+  "rows": [
+    {
+      "carrier_name": "TruStage",
+      "spend_date": "2026-05-22",
+      "google_ads_spend": 559.57,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 25,
+      "qualified_calls_count": 9,
+      "allocated_to_calls": 559.53
+    },
+    {
+      "carrier_name": "American General / AIG",
+      "spend_date": "2026-05-22",
+      "google_ads_spend": 407.57,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 19,
+      "qualified_calls_count": 11,
+      "allocated_to_calls": 407.55
+    },
+    {
+      "carrier_name": "Colonial Penn",
+      "spend_date": "2026-05-22",
+      "google_ads_spend": 297.37,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 20,
+      "qualified_calls_count": 6,
+      "allocated_to_calls": 297.36
+    },
+    {
+      "carrier_name": "Lincoln Heritage",
+      "spend_date": "2026-05-22",
+      "google_ads_spend": 246.43,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 18,
+      "qualified_calls_count": 5,
+      "allocated_to_calls": 246.45
+    },
+    {
+      "carrier_name": "Bankers Life",
+      "spend_date": "2026-05-22",
+      "google_ads_spend": 216.76,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 13,
+      "qualified_calls_count": 3,
+      "allocated_to_calls": 216.75
+    },
+    {
+      "carrier_name": "Primerica",
+      "spend_date": "2026-05-22",
+      "google_ads_spend": 111.23,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 14,
+      "qualified_calls_count": 6,
+      "allocated_to_calls": 111.24
+    },
+    {
+      "carrier_name": "Foresters",
+      "spend_date": "2026-05-22",
+      "google_ads_spend": 95.67,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 5,
+      "qualified_calls_count": 1,
+      "allocated_to_calls": 95.67
+    },
+    {
+      "carrier_name": "TruStage",
+      "spend_date": "2026-05-21",
+      "google_ads_spend": 806.35,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 30,
+      "qualified_calls_count": 16,
+      "allocated_to_calls": 806.4
+    },
+    {
+      "carrier_name": "American General / AIG",
+      "spend_date": "2026-05-21",
+      "google_ads_spend": 544.65,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 15,
+      "qualified_calls_count": 9,
+      "allocated_to_calls": 544.68
+    },
+    {
+      "carrier_name": "Lincoln Heritage",
+      "spend_date": "2026-05-21",
+      "google_ads_spend": 322.42,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 14,
+      "qualified_calls_count": 5,
+      "allocated_to_calls": 322.4
+    },
+    {
+      "carrier_name": "Colonial Penn",
+      "spend_date": "2026-05-21",
+      "google_ads_spend": 314.56,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 12,
+      "qualified_calls_count": 5,
+      "allocated_to_calls": 314.55
+    },
+    {
+      "carrier_name": "Bankers Life",
+      "spend_date": "2026-05-21",
+      "google_ads_spend": 303.61,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 8,
+      "qualified_calls_count": 4,
+      "allocated_to_calls": 303.6
+    },
+    {
+      "carrier_name": "Transamerica",
+      "spend_date": "2026-05-21",
+      "google_ads_spend": 153.9,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 4,
+      "qualified_calls_count": 1,
+      "allocated_to_calls": 153.9
+    },
+    {
+      "carrier_name": "American Amicable",
+      "spend_date": "2026-05-21",
+      "google_ads_spend": 129.71,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 1,
+      "qualified_calls_count": 0,
+      "allocated_to_calls": 0
+    },
+    {
+      "carrier_name": "Foresters",
+      "spend_date": "2026-05-21",
+      "google_ads_spend": 119.62,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 3,
+      "qualified_calls_count": 2,
+      "allocated_to_calls": 119.62
+    },
+    {
+      "carrier_name": "Primerica",
+      "spend_date": "2026-05-21",
+      "google_ads_spend": 26.09,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 4,
+      "qualified_calls_count": 0,
+      "allocated_to_calls": 0
+    },
+    {
+      "carrier_name": "TruStage",
+      "spend_date": "2026-05-20",
+      "google_ads_spend": 650.7,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 32,
+      "qualified_calls_count": 16,
+      "allocated_to_calls": 650.72
+    },
+    {
+      "carrier_name": "American General / AIG",
+      "spend_date": "2026-05-20",
+      "google_ads_spend": 419.68,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 14,
+      "qualified_calls_count": 5,
+      "allocated_to_calls": 419.7
+    },
+    {
+      "carrier_name": "Bankers Life",
+      "spend_date": "2026-05-20",
+      "google_ads_spend": 362.63,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 9,
+      "qualified_calls_count": 4,
+      "allocated_to_calls": 362.64
+    },
+    {
+      "carrier_name": "Colonial Penn",
+      "spend_date": "2026-05-20",
+      "google_ads_spend": 209.68,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 14,
+      "qualified_calls_count": 2,
+      "allocated_to_calls": 209.68
+    },
+    {
+      "carrier_name": "Lincoln Heritage",
+      "spend_date": "2026-05-20",
+      "google_ads_spend": 180.71,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 8,
+      "qualified_calls_count": 5,
+      "allocated_to_calls": 180.7
+    },
+    {
+      "carrier_name": "Transamerica",
+      "spend_date": "2026-05-20",
+      "google_ads_spend": 92.02,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 0,
+      "qualified_calls_count": 0,
+      "allocated_to_calls": 0
+    },
+    {
+      "carrier_name": "Primerica",
+      "spend_date": "2026-05-20",
+      "google_ads_spend": 45.03,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 0,
+      "qualified_calls_count": 0,
+      "allocated_to_calls": 0
+    },
+    {
+      "carrier_name": "Foresters",
+      "spend_date": "2026-05-20",
+      "google_ads_spend": 18.57,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 1,
+      "qualified_calls_count": 0,
+      "allocated_to_calls": 0
+    },
+    {
+      "carrier_name": "Liberty Bankers",
+      "spend_date": "2026-05-20",
+      "google_ads_spend": 17.5,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 0,
+      "qualified_calls_count": 0,
+      "allocated_to_calls": 0
+    },
+    {
+      "carrier_name": "TruStage",
+      "spend_date": "2026-05-19",
+      "google_ads_spend": 637.53,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 32,
+      "qualified_calls_count": 8,
+      "allocated_to_calls": 637.52
+    },
+    {
+      "carrier_name": "American General / AIG",
+      "spend_date": "2026-05-19",
+      "google_ads_spend": 457.62,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 22,
+      "qualified_calls_count": 6,
+      "allocated_to_calls": 457.62
+    },
+    {
+      "carrier_name": "Bankers Life",
+      "spend_date": "2026-05-19",
+      "google_ads_spend": 440.5,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 14,
+      "qualified_calls_count": 4,
+      "allocated_to_calls": 440.52
+    },
+    {
+      "carrier_name": "Lincoln Heritage",
+      "spend_date": "2026-05-19",
+      "google_ads_spend": 253.62,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 9,
+      "qualified_calls_count": 3,
+      "allocated_to_calls": 253.62
+    },
+    {
+      "carrier_name": "Colonial Penn",
+      "spend_date": "2026-05-19",
+      "google_ads_spend": 227.63,
+      "impressions": null,
+      "clicks": null,
+      "call_facts_count": 17,
+      "qualified_calls_count": 6,
+      "allocated_to_calls": 227.64
+    }
+  ]
+}

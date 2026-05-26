@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-05-26T13:17:41.885Z",
+  "date_filter_behavior": "Frontend sends dateRange=mtd but schema only accepts dateFrom/dateTo. The mtd param is silently dropped, so dashboard actually shows ALL TIME.",
+  "kaleb_all_time": {
+    "written_deals": 87,
+    "written_premium": 92250.42,
+    "policies_in_force": 0
+  },
+  "period_selector": "Not currently exposed in agent dashboard UI. Dashboard always shows all time data.",
+  "no_data_for_this_week": "Historical imports have older dates, but since date filter is not applied, this is not the cause of zero results."
+}

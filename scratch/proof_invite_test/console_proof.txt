@@ -1,0 +1,57 @@
+=== Controlled Invite Test - James Plake ===
+Timestamp: 2026-05-26T02:13:43.058Z
+
+--- BEFORE ---
+User ID: 2c5bf8bc-a05e-4081-be69-bd9210a8758c
+Email: no-reply-...@placeholder.local
+Login status: NO_LOGIN
+Status: SUSPENDED
+Policies: 47, AP: $42,627.16, Calls: 589, Apps: 47
+Org: Meta Coast Direct (ORG_AGENT), Manager: Admin User
+Total users: 206
+
+--- INVITE SENT ---
+API: POST /api/admin/users/2c5bf8bc-a05e-4081-be69-bd9210a8758c/activate
+Action: SEND_INVITE, Email: james.plake.jr@gmail.com
+HTTP 200, success: true
+agency_invites row created: 030625bf-e01f-4f79-85b2-5f079d947b6c
+invite_token_hash: present
+login_status: INVITE_PENDING
+invited_at: 2026-05-26T02:10:54.598Z
+invited_by: 22222222-2222-2222-2222-222222222222
+invite_url: https://www.metacoastfinancial.com/invites/accept?token=6ffe...
+
+--- JOB PROCESSED ---
+Job ID: 78682663-6d82-4342-b444-a7c96249284e
+Status: SUCCEEDED
+Attempts: 1
+SES accepted: james.plake.jr@gmail.com
+SES rejected: []
+SES response: 250 Ok 0100019e620e4c83-732043b2-b3ac-4aca-9c45-160dfe74c0ad-000000
+SES message_id: <65685a2f-80dc-1ebf-11b5-8dabc01d04be@metacoastfinancial.com>
+From: no-reply@metacoastfinancial.com
+Message size: 1976 bytes
+Delivery time: 111ms
+
+--- AFTER ---
+Same user_id: YES
+Total users after: 206 (no duplicate)
+Policies preserved: 47
+AP preserved: $42,627.16
+Calls preserved: 589
+Apps preserved: 47
+Org preserved: Meta Coast Direct (ORG_AGENT)
+
+--- VERDICTS ---
+Vercel env vars: ALL PRESENT
+Vercel cron: DEPLOYED (*/5 * * * *)
+SES DKIM: CONFIRMED
+SES sandbox: PRODUCTION ACCESS
+SES accepted email: YES
+Copy-link fallback: AVAILABLE
+Same user_id preserved: YES
+Duplicate user created: NO
+Reporting data preserved: YES
+Email delivery: ACCEPTED BY SES
+
+VERDICT: INVITE SYSTEM OPERATIONAL

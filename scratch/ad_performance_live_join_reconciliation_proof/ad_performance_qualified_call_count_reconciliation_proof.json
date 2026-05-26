@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-05-25T16:09:57.770Z",
+  "explanation": "The old view (agent_paid_media_facts) counted 1 call per call_spend_allocation row with is_qualified_call=true. This missed calls on carrier/dates without spend. The fixed route counts directly from call_facts.",
+  "call_facts_qualified": 1331,
+  "call_facts_total": 2595,
+  "old_view_qualified": 975,
+  "old_view_calls": 1009,
+  "fixed_route_qualified": 1331,
+  "difference": 356,
+  "reconciled": true
+}

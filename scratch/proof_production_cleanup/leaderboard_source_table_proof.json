@@ -1,0 +1,51 @@
+{
+  "audit_timestamp": "2026-05-25T15:11:00-07:00",
+  "file_audited": "lib/repositories/leaderboards.repo.ts",
+  "description": "Tables read by leaderboard repository functions",
+  "functions_and_tables": {
+    "fetchWrittenMetrics": {
+      "primary_table": "applications (alias: a)",
+      "joins": [],
+      "date_column_used": "COALESCE(a.effective_date, a.created_at)",
+      "filters": "buildEligibleAgentClause (is_eligible_for_ranking=true OR post-dated approved), status != CANCELLED"
+    },
+    "fetchPlacedMetrics": {
+      "primary_table": "policies (alias: p)",
+      "joins": ["applications a ON p.application_id = a.id"],
+      "date_column_used": "effective_date",
+      "filters": "p.status = 'IN_FORCE'"
+    },
+    "fetchPaidMetrics": {
+      "primary_table": "policy_commissions (alias: c)",
+      "joins": ["policies p ON c.policy_id = p.id"],
+      "date_column_used": "c.carrier_statement_date",
+      "filters": "c.commission_status = 'PAID'"
+    },
+    "fetchFinancialLeaderboardMetrics": {
+      "primary_table": "policy_commissions (alias: pc)",
+      "joins": [
+        "policies p ON pc.policy_id = p.id",
+        "applications a ON p.application_id = a.id",
+        "users u ON a.agent_id = u.id"
+      ],
+      "date_column_used": "COALESCE(p.effective_date, a.created_at)",
+      "filters": "pc.comp_status = 'CALCULATED', pc.commission_status != 'CHARGEBACK', buildEligibleAgentClause"
+    },
+    "fetchAgentEfficiencyFacts": {
+      "primary_table": "agent_paid_media_facts",
+      "joins": [],
+      "date_column_used": "attribution_date"
+    },
+    "getLiveLeaderboard": {
+      "primary_table": "applications (alias: a)",
+      "joins": [
+        "users u ON u.id = a.agent_id",
+        "policies p ON p.application_id = a.id (LEFT JOIN)",
+        "policy_commissions pc ON pc.policy_id = p.id (LEFT JOIN)",
+        "CTE: agent_paid_media_facts (alias: Facts) via f ON f.agent_id = u.id (LEFT JOIN)"
+      ],
+      "date_column_used": "COALESCE(a.effective_date, a.created_at)",
+      "filters": "application status NOT IN (CANCELLED, DRAFT, DECLINED, NOT_TAKEN), policy status NOT IN (CANCELLED, LAPSED, SURRENDERED, DEATH_CLAIM), commission_status != CHARGEBACK"
+    }
+  }
+}

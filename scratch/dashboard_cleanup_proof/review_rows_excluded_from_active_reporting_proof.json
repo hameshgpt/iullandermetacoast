@@ -1,0 +1,6 @@
+{
+  "generated_at": "2026-05-25T18:06:07.065Z",
+  "note": "Review rows (14 rows, $19,449.72 AP) exist in the sold-list import but are assigned status based on their data quality. Only ISSUED applications with at least one policy appear in the active reports.",
+  "filter_applied": "a.status = 'ISSUED' AND EXISTS (SELECT 1 FROM policies WHERE application_id = a.id)",
+  "review_rows_inflating_active": false
+}

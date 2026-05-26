@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-05-25T15:51:58.881Z",
+  "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+  "before": {
+    "total_calls": 89,
+    "matched": 0,
+    "qualified": 0
+  },
+  "after": {
+    "total_calls": 89,
+    "paid_media": 89,
+    "qualified": 57,
+    "paid_qualified": 57
+  },
+  "resolved": 89,
+  "newly_qualified": 57,
+  "spend": 2215.82
+}

@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-05-25T14:01:38.147Z",
+  "existing_aliases": [
+    {
+      "name": "AlexM",
+      "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241"
+    },
+    {
+      "name": "James Plake",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c"
+    },
+    {
+      "name": "Jimmy",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c"
+    },
+    {
+      "name": "John Buckley",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d"
+    },
+    {
+      "name": "Buckley",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d"
+    },
+    {
+      "name": "Belly",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380"
+    },
+    {
+      "name": "DJ Belly",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380"
+    },
+    {
+      "name": "Danny",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380"
+    },
+    {
+      "name": "HOUSE",
+      "user_id": "22222222-2222-2222-2222-222222222222"
+    },
+    {
+      "name": "House",
+      "user_id": "22222222-2222-2222-2222-222222222222"
+    },
+    {
+      "name": "house",
+      "user_id": "22222222-2222-2222-2222-222222222222"
+    },
+    {
+      "name": "Alex",
+      "user_id": "22222222-2222-2222-2222-222222222222"
+    },
+    {
+      "name": "Alex-Kev",
+      "user_id": "22222222-2222-2222-2222-222222222222"
+    },
+    {
+      "name": "ALEX/KEV",
+      "user_id": "22222222-2222-2222-2222-222222222222"
+    },
+    {
+      "name": "Kevin",
+      "user_id": "22222222-2222-2222-2222-222222222222"
+    },
+    {
+      "name": "KEVIN",
+      "user_id": "22222222-2222-2222-2222-222222222222"
+    },
+    {
+      "name": "alex--",
+      "user_id": "22222222-2222-2222-2222-222222222222"
+    },
+    {
+      "name": "Nixon Pierre",
+      "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f"
+    },
+    {
+      "name": "Charleston Wade",
+      "user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3"
+    }
+  ],
+  "nextiva_agent_coverage": [
+    {
+      "name": "James Plake",
+      "has_alias": true,
+      "has_user": true
+    },
+    {
+      "name": "Kaleb Ferguson",
+      "has_alias": false,
+      "has_user": false
+    },
+    {
+      "name": "Nixon Pierre",
+      "has_alias": true,
+      "has_user": true
+    },
+    {
+      "name": "John Buckley",
+      "has_alias": true,
+      "has_user": true
+    },
+    {
+      "name": "American General AIG",
+      "has_alias": false,
+      "has_user": false
+    },
+    {
+      "name": "DJ Belly",
+      "has_alias": true,
+      "has_user": true
+    },
+    {
+      "name": "Alex Montague",
+      "has_alias": false,
+      "has_user": false
+    },
+    {
+      "name": "Charleston Wade",
+      "has_alias": true,
+      "has_user": true
+    },
+    {
+      "name": "Cliff Myrtil Myrtil",
+      "has_alias": false,
+      "has_user": false
+    },
+    {
+      "name": "Vincent byron",
+      "has_alias": false,
+      "has_user": false
+    },
+    {
+      "name": "Wes St Fleur",
+      "has_alias": false,
+      "has_user": false
+    }
+  ],
+  "summary": {
+    "with_alias": 5,
+    "missing_alias": 6
+  }
+}

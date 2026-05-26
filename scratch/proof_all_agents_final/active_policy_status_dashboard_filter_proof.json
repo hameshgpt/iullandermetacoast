@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-05-26T13:26:42.279Z",
+  "policy_status_breakdown": [
+    {
+      "status": "ACTIVE",
+      "count": 212
+    },
+    {
+      "status": "CANCELLED",
+      "count": 26
+    }
+  ],
+  "dashboard_filter": "p.status IN ('IN_FORCE','ACTIVE')",
+  "active_in_force_count": 212,
+  "active_in_force_ap": 216390.3,
+  "cancelled_excluded": 26,
+  "filter_correct": true,
+  "verdict": "PASS"
+}

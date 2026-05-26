@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-05-25T15:03:19.354Z",
+  "total_issued_rows": 209,
+  "distinct_ids": 209,
+  "duplicates": 0,
+  "agent_book_uses_count": true,
+  "verification": {
+    "no_duplicates": true,
+    "join_is_pre_aggregated": true,
+    "explanation": "The agent_book CTE aggregates COUNT(*) and SUM(annual_premium) by agent_id before joining to call_facts. This prevents row inflation that would occur with a direct 1:N join. Each application row is counted exactly once."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "allocation_mode": "DIRECT_ORG",
+  "organization_id": "11111111-1111-1111-1111-111111111111",
+  "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+  "notes": "Resolved via bulk auto-resolver mapping rule ID: 3a4f01e1-be74-408d-8c69-6164177b43a8",
+  "validation": "Verified: Default allocation is DIRECT_ORG to Meta Coast HQ."
+}

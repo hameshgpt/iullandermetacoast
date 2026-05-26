@@ -1,0 +1,31 @@
+{
+  "success_count": 1,
+  "spend_allocated": 3276.3,
+  "created_mapping": {
+    "id": "3a4f01e1-be74-408d-8c69-6164177b43a8",
+    "google_customer_id": "1208693739",
+    "campaign_id": "23746853886",
+    "campaign_name": "Bankers Life - Search - Exact",
+    "ad_group_id": "190606771890",
+    "ad_group_name": "Ad group 1",
+    "did_number": "8886091086",
+    "did_label": "DID - Bankers Life - 8886091086",
+    "carrier": "Bankers Life",
+    "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8",
+    "source": "AUTO_RESOLVER",
+    "agent_id": null,
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "allocation_mode": "DIRECT_ORG",
+    "status": "ACTIVE",
+    "mapping_match_type": "EXACT_LANDING_URL",
+    "mapping_confidence": "HIGH",
+    "mapping_notes": "Exact Landing URL match: https://www.mypolicyhelpdesk.com/bankers-life",
+    "effective_start_date": "2026-05-24T07:00:00.000Z",
+    "effective_end_date": null,
+    "created_by_user_id": "4f22763b-b04c-4ba1-ab54-026166cab0d4",
+    "updated_by_user_id": "4f22763b-b04c-4ba1-ab54-026166cab0d4",
+    "created_at": "2026-05-24T00:24:17.923Z",
+    "updated_at": "2026-05-24T00:24:17.923Z"
+  },
+  "resolved_allocations_count": 17
+}

@@ -1,0 +1,6 @@
+{
+  "generated_at": "2026-05-25T14:01:38.240Z",
+  "batch_id": "fd13596d-ada7-46be-be74-7ed6bd1d07bd",
+  "rollback_command": "DELETE FROM call_import_batches WHERE id = 'fd13596d-ada7-46be-be74-7ed6bd1d07bd' -- ON DELETE CASCADE handles child rows",
+  "safety": "All rollback operations are idempotent and will not affect Google Ads spend data."
+}

@@ -1,0 +1,45 @@
+{
+  "rule": "Phones mapping to 'UNKNOWN' or having length < 10 digits force status into REVIEW.",
+  "rows": [
+    {
+      "client": "James Tietge",
+      "phone_normalized": "+29387",
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "Teodora Fernandez",
+      "phone_normalized": "+774367699",
+      "inferred_status": "CANCEL_CHARGEBACK"
+    },
+    {
+      "client": "NEVAEH  HENDERSON",
+      "phone_normalized": "UNKNOWN",
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "Debbie  White",
+      "phone_normalized": "UNKNOWN",
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "LARRY WHITE",
+      "phone_normalized": "UNKNOWN",
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "Marco ",
+      "phone_normalized": "UNKNOWN",
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "ANDRE PORSCHE",
+      "phone_normalized": "UNKNOWN",
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "Karen Grantham ",
+      "phone_normalized": "UNKNOWN",
+      "inferred_status": "REVIEW"
+    }
+  ]
+}

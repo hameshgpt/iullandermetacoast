@@ -1,0 +1,29 @@
+{
+  "valid_agents_found": [
+    "Jimmy",
+    "Kaleb",
+    "James Plake",
+    "Jonathan Burns",
+    "Derrick Lee",
+    "Kevin",
+    "Alex",
+    "KEVIN",
+    "House",
+    "ALEX/KEV",
+    "alex--",
+    "house",
+    "HOUSE",
+    "KALEB",
+    "James plake",
+    "Isaiah Breakstone",
+    "Nixon Pierre",
+    "John Buckley",
+    "Belly",
+    "AlexM",
+    "Cliff",
+    "Charleston Wade",
+    "Vinny/Kaleb",
+    "Buckley"
+  ],
+  "message": "Parsed agent column using proper CSV parser"
+}

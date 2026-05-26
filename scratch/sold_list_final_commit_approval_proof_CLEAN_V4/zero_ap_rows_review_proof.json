@@ -1,0 +1,30 @@
+{
+  "rule": "AP value of 0 forces status into REVIEW.",
+  "rows": [
+    {
+      "client": "Heath  Allen",
+      "ap_value": 0,
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "Raymond    Harleman",
+      "ap_value": 0,
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "Devon Williams",
+      "ap_value": 0,
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "NEVAEH  HENDERSON",
+      "ap_value": 0,
+      "inferred_status": "REVIEW"
+    },
+    {
+      "client": "Ada Fogal",
+      "ap_value": 0,
+      "inferred_status": "REVIEW"
+    }
+  ]
+}

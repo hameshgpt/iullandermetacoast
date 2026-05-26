@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-05-25T14:26:42.900Z",
+  "google_ads_total_spend": 37399.24,
+  "carrier_allocated_via_direct_match": 37399.24,
+  "step1_difference": 0,
+  "call_spend_allocations": {
+    "total": 32258.31,
+    "agent_allocated_via_call_share": 31438.94,
+    "company_review_via_unallocated_no_calls": 819.37,
+    "agent_spend": 31438.94,
+    "company_spend": 819.37
+  },
+  "carrier_date_coverage": {
+    "carrier_date_combos_total": 163,
+    "covered_by_call_facts": 32258.069999999996,
+    "not_covered_no_call_facts": 5141.17
+  },
+  "no_call_facts_spend_detail": [
+    {
+      "carrier": "TruStage",
+      "dates": [
+        "2026-04-23",
+        "2026-04-24",
+        "2026-04-25",
+        "2026-04-27",
+        "2026-04-28",
+        "2026-04-29",
+        "2026-04-30",
+        "2026-05-01",
+        "2026-05-02",
+        "2026-05-04",
+        "2026-05-05",
+        "2026-05-06",
+        "2026-05-07",
+        "2026-05-08",
+        "2026-05-09"
+      ],
+      "total": 4641.52
+    },
+    {
+      "carrier": "Foresters",
+      "dates": [
+        "2026-04-27",
+        "2026-05-05"
+      ],
+      "total": 129.84
+    },
+    {
+      "carrier": "Bankers Life",
+      "dates": [
+        "2026-04-27",
+        "2026-05-04"
+      ],
+      "total": 116.88
+    },
+    {
+      "carrier": "Transamerica",
+      "dates": [
+        "2026-05-20"
+      ],
+      "total": 92.02
+    },
+    {
+      "carrier": "Primerica",
+      "dates": [
+        "2026-04-25",
+        "2026-05-20"
+      ],
+      "total": 64.4
+    },
+    {
+      "carrier": "Colonial Penn",
+      "dates": [
+        "2026-04-24"
+      ],
+      "total": 43.84
+    },
+    {
+      "carrier": "American Amicable",
+      "dates": [
+        "2026-04-30"
+      ],
+      "total": 25.54
+    },
+    {
+      "carrier": "Liberty Bankers",
+      "dates": [
+        "2026-05-20"
+      ],
+      "total": 17.5
+    },
+    {
+      "carrier": "Pacific Life",
+      "dates": [
+        "2026-04-25"
+      ],
+      "total": 9.63
+    }
+  ],
+  "reconciliation": {
+    "a_google_ads_total": 37399.24,
+    "b_agent_allocated_spend": 31438.94,
+    "c_zero_qualified_day_review_spend": 819.37,
+    "d_no_call_facts_for_carrier_date": 5141.17,
+    "e_sum_b_c_d": 37399.48,
+    "f_remainder": -0.24,
+    "explanation": {
+      "agent_allocated": "Spend proportionally split across qualified calls and attributed to agents.",
+      "zero_qualified_day_review": "Carrier/date combos with call facts but zero qualified calls — spend placed into company review (divide-by-zero safety).",
+      "no_call_facts": "Google Ads spend on carrier/date combos where NO calls exist in the Nextiva export for that carrier on that date. The CSV does not cover these periods.",
+      "remainder": "Floating-point rounding across 163 carrier/date allocations."
+    }
+  },
+  "conclusion": "RECONCILED — Total $37399.24 accounted for within $0.24 (floating-point rounding)"
+}

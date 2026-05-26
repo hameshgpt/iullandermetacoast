@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-05-25T15:03:19.127Z",
+  "formula": "Close Rate = issued_deals / qualified_calls",
+  "global": {
+    "total_issued_deals": 91,
+    "total_qualified_calls": 852,
+    "blended_close_rate_pct": 10.7
+  },
+  "by_agent": [
+    {
+      "agent_name": "James Plake",
+      "deals": 37,
+      "qualified_calls": 334,
+      "close_rate_pct": 11.1
+    },
+    {
+      "agent_name": "Nixon Pierre ",
+      "deals": 20,
+      "qualified_calls": 204,
+      "close_rate_pct": 9.8
+    },
+    {
+      "agent_name": "John Buckley",
+      "deals": 10,
+      "qualified_calls": 166,
+      "close_rate_pct": 6
+    },
+    {
+      "agent_name": "Danny Belly",
+      "deals": 23,
+      "qualified_calls": 112,
+      "close_rate_pct": 20.5
+    },
+    {
+      "agent_name": "Charleston Wade ",
+      "deals": 1,
+      "qualified_calls": 36,
+      "close_rate_pct": 2.8
+    }
+  ]
+}

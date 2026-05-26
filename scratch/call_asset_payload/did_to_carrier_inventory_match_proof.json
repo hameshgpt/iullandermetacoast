@@ -1,0 +1,86 @@
+[
+  {
+    "campaign_name": "TruStage - Search - Exact",
+    "did_number_normalized": "8773161953",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "TruStage",
+    "did_label": "DID - TruStage - 8773161953"
+  },
+  {
+    "campaign_name": "Colonial Penn - Search - Exact",
+    "did_number_normalized": "8885919416",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "Colonial Penn",
+    "did_label": "DID - Colonial Penn - 8885919416"
+  },
+  {
+    "campaign_name": "American General AIG - Search - Exact",
+    "did_number_normalized": "8886165761",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "American General / AIG",
+    "did_label": "DID - American General AIG - 8886165761"
+  },
+  {
+    "campaign_name": "Bankers Life - Search - Exact",
+    "did_number_normalized": "8886091086",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "Bankers Life",
+    "did_label": "DID - Bankers Life - 8886091086"
+  },
+  {
+    "campaign_name": "Lincoln Heritage - Search - Exact",
+    "did_number_normalized": "8772335309",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "Lincoln Heritage",
+    "did_label": "DID - Lincoln Heritage - 8772335309"
+  },
+  {
+    "campaign_name": "Primerica - Search - Exact",
+    "did_number_normalized": "8886123187",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "Primerica",
+    "did_label": "DID - Primerica - 8886123187"
+  },
+  {
+    "campaign_name": "Transamerica - Search - Exact",
+    "did_number_normalized": "8006834948",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "Transamerica",
+    "did_label": "DID - Transamerica - 8006834948"
+  },
+  {
+    "campaign_name": "Foresters - Search - Exact",
+    "did_number_normalized": "8886123090",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "Foresters",
+    "did_label": "DID - Foresters - 8886123090"
+  },
+  {
+    "campaign_name": "Pacific Life - Search - Exact",
+    "did_number_normalized": "8006667980",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "Pacific Life",
+    "did_label": "DID - Pacific Life - 8006667980"
+  },
+  {
+    "campaign_name": "Liberty Bankers - Search - Exact",
+    "did_number_normalized": "8886012356",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "Liberty Bankers",
+    "did_label": "DID - Liberty Bankers - 8886012356"
+  },
+  {
+    "campaign_name": "Globe Life - Search - Exact",
+    "did_number_normalized": "8885981369",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "Globe Life",
+    "did_label": "DID - Globe Life - 8885981369"
+  },
+  {
+    "campaign_name": "American Amicable - Search - Exact",
+    "did_number_normalized": "8889847005",
+    "matched_in_crm_inventory": true,
+    "carrier_name": "American Amicable",
+    "did_label": "DID - American Amicable - 8889847005"
+  }
+]

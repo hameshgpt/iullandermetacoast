@@ -1,0 +1,25 @@
+{
+  "rule": "Variants added: chargback, chargedback, chargeback, charged back, charback, chargebk, cb (exact word matching for cb)",
+  "rows": [
+    {
+      "client": "Darsheena Harper",
+      "raw_notes": "CHARGBACK",
+      "inferred_status": "CANCEL_CHARGEBACK"
+    },
+    {
+      "client": "Dawn West",
+      "raw_notes": "chargedback 5/1",
+      "inferred_status": "CANCEL_CHARGEBACK"
+    },
+    {
+      "client": "Raymond    Harleman",
+      "raw_notes": "chargedback ",
+      "inferred_status": "CANCEL_CHARGEBACK"
+    },
+    {
+      "client": "Mary Ann Collier",
+      "raw_notes": "CHARGEDBACK 5/7",
+      "inferred_status": "CANCEL_CHARGEBACK"
+    }
+  ]
+}

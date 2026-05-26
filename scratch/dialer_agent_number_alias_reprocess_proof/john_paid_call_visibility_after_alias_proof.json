@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-05-25T15:26:38.777Z",
+  "agent": "John Buckley",
+  "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+  "calls": {
+    "total": 300,
+    "paid": 239,
+    "qualified": 166,
+    "paid_qualified": 166
+  },
+  "spend": 4775.97,
+  "book": {
+    "deals": 10,
+    "ap": 8115.84
+  },
+  "cpa": 477.6,
+  "visible_in_paid_call_cpa": true
+}

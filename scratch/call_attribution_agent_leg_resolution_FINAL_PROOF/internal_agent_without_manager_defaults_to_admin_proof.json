@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-05-25T14:26:42.989Z",
+  "admin_house_user_id": "22222222-2222-2222-2222-222222222222",
+  "internal_org_ids": [
+    "11111111-1111-1111-1111-111111111111",
+    "8346c555-91c2-44f9-b5af-806d84be990a"
+  ],
+  "total_internal_memberships": 12,
+  "agents_reporting_to_admin": 7,
+  "agents_with_no_manager": 0,
+  "memberships": [
+    {
+      "user": "Alexander Siegel",
+      "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "org": "Meta Coast Financial",
+      "role": "ORG_MANAGER",
+      "reports_to": null,
+      "manager_name": null
+    },
+    {
+      "user": "Charleston Wade ",
+      "user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager_name": "Admin User"
+    },
+    {
+      "user": "Cliff ",
+      "user_id": "85d0a153-f054-40cd-8f4f-d4a0709e8276",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager_name": "Admin User"
+    },
+    {
+      "user": "Admin User",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "org": "Meta Coast Direct",
+      "role": "ORG_OWNER",
+      "reports_to": null,
+      "manager_name": null
+    },
+    {
+      "user": "Phase Owner",
+      "user_id": "9278938c-a10c-4a6b-b760-cf43268a35a0",
+      "org": "Meta Coast Direct",
+      "role": "ORG_OWNER",
+      "reports_to": null,
+      "manager_name": null
+    },
+    {
+      "user": "James Plake",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager_name": "Admin User"
+    },
+    {
+      "user": "Phase Manager",
+      "user_id": "7320f89a-6540-4e1b-8452-587ca8968798",
+      "org": "Meta Coast Direct",
+      "role": "ORG_MANAGER",
+      "reports_to": null,
+      "manager_name": null
+    },
+    {
+      "user": "Phase Agent",
+      "user_id": "210a0665-c14f-4f7e-a6ac-d616f62f7516",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "7320f89a-6540-4e1b-8452-587ca8968798",
+      "manager_name": "Phase Manager"
+    },
+    {
+      "user": "John Buckley",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager_name": "Admin User"
+    },
+    {
+      "user": "Danny Belly",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager_name": "Admin User"
+    },
+    {
+      "user": "Kaleb ",
+      "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager_name": "Admin User"
+    },
+    {
+      "user": "Nixon Pierre ",
+      "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager_name": "Admin User"
+    }
+  ],
+  "rule": "Meta Coast internal ORG_AGENT with no manager → Admin/House",
+  "status": "LOCKED"
+}

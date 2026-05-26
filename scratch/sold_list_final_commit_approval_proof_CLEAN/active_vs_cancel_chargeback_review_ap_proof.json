@@ -1,0 +1,9 @@
+{
+  "total_valid_rows": 249,
+  "active_rows": 236,
+  "cancel_chargeback_rows": 13,
+  "review_rows": 0,
+  "active_ap_total": 243586.14000000007,
+  "cancel_chargeback_review_ap_total": 14246.16,
+  "inference_rules": "Inferred CANCEL/CHARGEBACK if raw text contained: cancel, chargeback, nsf, decline, lapsed, not taken, withdrawn. Inferred REVIEW if text contained: review, pending, escalate. All other rows default to ACTIVE."
+}

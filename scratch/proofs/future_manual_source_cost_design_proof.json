@@ -1,0 +1,49 @@
+{
+  "table_name": "source_cost_imports",
+  "columns": [
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "column_name": "source_id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "organization_id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "uploaded_by_user_id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "import_batch_id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "cost_date",
+      "data_type": "date"
+    },
+    {
+      "column_name": "cost_amount",
+      "data_type": "numeric"
+    },
+    {
+      "column_name": "vendor_name",
+      "data_type": "character varying"
+    },
+    {
+      "column_name": "cost_type",
+      "data_type": "character varying"
+    },
+    {
+      "column_name": "notes",
+      "data_type": "text"
+    }
+  ]
+}

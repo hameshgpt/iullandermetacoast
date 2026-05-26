@@ -1,0 +1,8 @@
+{
+  "campaign_name": "Bankers Life - Search - Exact",
+  "mapping_match_type": "EXACT_LANDING_URL",
+  "created_by_user_id": "4f22763b-b04c-4ba1-ab54-026166cab0d4",
+  "updated_by_user_id": "4f22763b-b04c-4ba1-ab54-026166cab0d4",
+  "expected_match_type": "EXACT_LANDING_URL",
+  "validation": "SUCCESS: All audit fields are populated with valid EXACT_LANDING_URL matching rules and non-null actor user IDs."
+}

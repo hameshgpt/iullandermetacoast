@@ -1,0 +1,18 @@
+{
+  "rows": [],
+  "summary": {
+    "total_spend": 0,
+    "total_calls": 0,
+    "total_qualified_calls": 0,
+    "total_sold_deals": 0,
+    "blended_cpa": 0,
+    "blended_cost_per_qualified_call": 0,
+    "total_written_premium": 0,
+    "total_paid_commission": 0,
+    "total_net_margin": 0,
+    "blended_margin_per_dollar_spent": 0,
+    "unallocated_spend_count": 3,
+    "unallocated_spend_total": 90.2,
+    "has_unmapped_spend": true
+  }
+}

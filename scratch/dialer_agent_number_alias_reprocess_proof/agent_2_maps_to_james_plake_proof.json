@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-05-25T15:26:38.193Z",
+  "alias": "Agent 2",
+  "maps_to": "James Plake",
+  "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+  "alias_record": {
+    "id": "65474fcc-a54e-4d40-acda-7392898e0455",
+    "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+    "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+    "source_system": "NEXTIVA",
+    "alias_name": "Agent 2",
+    "phone_or_extension": null,
+    "is_active": true,
+    "created_by_user_id": null,
+    "updated_by_user_id": null,
+    "created_at": "2026-05-25T15:23:00.053Z",
+    "updated_at": "2026-05-25T15:23:00.053Z"
+  },
+  "dashboard": {
+    "calls": 589,
+    "qualified": 334,
+    "spend": 8522.68,
+    "deals": 37,
+    "ap": 34558,
+    "cpa": 230.34,
+    "close_rate": 11.1
+  }
+}

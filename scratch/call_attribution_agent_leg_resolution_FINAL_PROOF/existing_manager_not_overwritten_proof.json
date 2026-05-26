@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-05-25T14:26:42.989Z",
+  "memberships_with_non_admin_manager": 1,
+  "results": [
+    {
+      "user": "Phase Agent",
+      "user_id": "210a0665-c14f-4f7e-a6ac-d616f62f7516",
+      "manager": "Phase Manager",
+      "reports_to": "7320f89a-6540-4e1b-8452-587ca8968798"
+    }
+  ],
+  "rule": "Never overwrite existing reports_to_user_id values",
+  "status": "LOCKED"
+}

@@ -1,0 +1,4 @@
+{
+  "mutated": false,
+  "reason": "Source spend rows are strictly read-only for CPA formulas."
+}

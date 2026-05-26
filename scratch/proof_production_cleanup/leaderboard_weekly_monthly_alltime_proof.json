@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-05-25T22:49:52.224Z",
+  "all_time": {
+    "agent_count": 10,
+    "top_agents": [
+      {
+        "first_name": "Kaleb",
+        "last_name": "Ferguson",
+        "deals": "87",
+        "ap": "92250.42"
+      },
+      {
+        "first_name": "James",
+        "last_name": "Plake",
+        "deals": "37",
+        "ap": "34558.00"
+      },
+      {
+        "first_name": "Danny",
+        "last_name": "Belly",
+        "deals": "23",
+        "ap": "25393.44"
+      },
+      {
+        "first_name": "Nixon Pierre",
+        "last_name": "",
+        "deals": "20",
+        "ap": "19206.00"
+      },
+      {
+        "first_name": "Admin",
+        "last_name": "User",
+        "deals": "17",
+        "ap": "16154.60"
+      }
+    ]
+  },
+  "monthly": {
+    "agent_count": 10,
+    "agents": [
+      {
+        "first_name": "Kaleb",
+        "last_name": "Ferguson",
+        "deals": "87",
+        "ap": "92250.42"
+      },
+      {
+        "first_name": "James",
+        "last_name": "Plake",
+        "deals": "37",
+        "ap": "34558.00"
+      },
+      {
+        "first_name": "Danny",
+        "last_name": "Belly",
+        "deals": "23",
+        "ap": "25393.44"
+      },
+      {
+        "first_name": "Nixon Pierre",
+        "last_name": "",
+        "deals": "20",
+        "ap": "19206.00"
+      },
+      {
+        "first_name": "Admin",
+        "last_name": "User",
+        "deals": "17",
+        "ap": "16154.60"
+      }
+    ]
+  },
+  "weekly": {
+    "agent_count": 0,
+    "agents": []
+  },
+  "date_filter": "COALESCE(p.effective_date, a.created_at)",
+  "status_exclusions": {
+    "applications": [
+      "CANCELLED",
+      "DRAFT",
+      "DECLINED",
+      "NOT_TAKEN"
+    ],
+    "policies": [
+      "CANCELLED",
+      "LAPSED",
+      "SURRENDERED",
+      "DEATH_CLAIM"
+    ]
+  },
+  "test_data_excluded": true,
+  "verdict": "PASS: Leaderboard now populated"
+}

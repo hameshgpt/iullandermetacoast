@@ -1,0 +1,42 @@
+=== REBUILDING SPEND ALLOCATIONS ===
+  Found 163 carrier/date groups to allocate
+  Agent-allocated: $31807.77 across 920 rows
+  Company review:  $5591.47 across 34 rows
+  Total:           $37399.24
+
+=== VERIFICATION ===
+  Matched: 2172 | Unmatched: 382 | Qualified: 1274
+  Agent spend: $31807.59 | Review: $5591.47 | Total: $37399.06
+
+  James Plake: 589 calls | 334 qual | $8522.68 spend | 37 deals | $34558.00 AP | CPA: $230.34 | CR: 11.1%
+  Kaleb Ferguson: 581 calls | 422 qual | $8042.93 spend | 87 deals | $92250.42 AP | CPA: $92.45 | CR: 20.6%
+  Nixon Pierre : 437 calls | 204 qual | $5426.78 spend | 20 deals | $19206.00 AP | CPA: $271.34 | CR: 9.8%
+  John Buckley: 300 calls | 166 qual | $4775.97 spend | 10 deals | $8115.84 AP | CPA: $477.60 | CR: 6.0%
+  Danny Belly: 199 calls | 112 qual | $3704.43 spend | 23 deals | $25393.44 AP | CPA: $161.06 | CR: 20.5%
+  Charleston Wade : 66 calls | 36 qual | $1334.80 spend | 1 deals | $536.88 AP | CPA: $1334.80 | CR: 2.8%
+  Alex Montague: 89 calls | 0 qual | $0.00 spend | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+  Cliff Myrtil Myrtil: 43 calls | 0 qual | $0.00 spend | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+  Unmatched Agent: 221 calls | 0 qual | $0.00 spend | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+  Vincent byron: 19 calls | 0 qual | $0.00 spend | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+  Wes St Fleur: 10 calls | 0 qual | $0.00 spend | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+
+=== GENERATING PROOF FILES ===
+
+======================================================================
+DIALER AGENT ALIAS REPROCESS — FINAL VERIFICATION
+======================================================================
+✅ Matched calls:    1591 → 2172 (+581)
+✅ Unmatched calls:  963 → 382 (-581)
+✅ Qualified calls:  852 → 1274 (+422)
+✅ Agent spend:      $31438.94 → $31807.59
+✅ Review spend:     $819.37 → $5591.47
+✅ Total spend:      $37399.06
+✅ Sold list AP:     $212790.3 (unchanged, match: true)
+✅ Google Ads:       $37399.24 (unchanged)
+
+  James Plake: $8522.68 | 334 qual | 37 deals | CPA: $230.34 | CR: 11.1%
+  Kaleb Ferguson: $8042.93 | 422 qual | 87 deals | CPA: $92.45 | CR: 20.6%
+  Nixon Pierre : $5426.78 | 204 qual | 20 deals | CPA: $271.34 | CR: 9.8%
+  John Buckley: $4775.97 | 166 qual | 10 deals | CPA: $477.60 | CR: 6.0%
+  Danny Belly: $3704.43 | 112 qual | 23 deals | CPA: $161.06 | CR: 20.5%
+  Charleston Wade : $1334.80 | 36 qual | 1 deals | CPA: $1334.80 | CR: 2.8%

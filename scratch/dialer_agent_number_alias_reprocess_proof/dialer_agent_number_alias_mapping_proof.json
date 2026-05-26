@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-05-25T15:26:38.109Z",
+  "aliases": [
+    {
+      "alias": "Agent 1",
+      "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "org_id": "8346c555-91c2-44f9-b5af-806d84be990a"
+    },
+    {
+      "alias": "Agent 2",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "org_id": "8346c555-91c2-44f9-b5af-806d84be990a"
+    },
+    {
+      "alias": "Agent 3",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "org_id": "8346c555-91c2-44f9-b5af-806d84be990a"
+    },
+    {
+      "alias": "Agent 4",
+      "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "org_id": "8346c555-91c2-44f9-b5af-806d84be990a"
+    },
+    {
+      "alias": "Charleston Wade",
+      "user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "org_id": "8346c555-91c2-44f9-b5af-806d84be990a"
+    },
+    {
+      "alias": "Kaleb Ferguson",
+      "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "org_id": "8346c555-91c2-44f9-b5af-806d84be990a"
+    },
+    {
+      "alias": "Nixon Pierre",
+      "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "org_id": "8346c555-91c2-44f9-b5af-806d84be990a"
+    }
+  ],
+  "kaleb_user_fix": {
+    "first_name": "Kaleb",
+    "last_name_before": "",
+    "last_name_after": "Ferguson"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "columns_checked": [
+    {
+      "table_name": "applications",
+      "column_name": "status",
+      "data_type": "USER-DEFINED",
+      "udt_name": "application_status"
+    },
+    {
+      "table_name": "clients",
+      "column_name": "status",
+      "data_type": "character varying",
+      "udt_name": "varchar"
+    },
+    {
+      "table_name": "policies",
+      "column_name": "status",
+      "data_type": "USER-DEFINED",
+      "udt_name": "policy_status"
+    },
+    {
+      "table_name": "policy_commissions",
+      "column_name": "commission_status",
+      "data_type": "USER-DEFINED",
+      "udt_name": "commission_status"
+    },
+    {
+      "table_name": "users",
+      "column_name": "login_status",
+      "data_type": "text",
+      "udt_name": "text"
+    },
+    {
+      "table_name": "users",
+      "column_name": "status",
+      "data_type": "USER-DEFINED",
+      "udt_name": "user_status"
+    }
+  ],
+  "analysis": [
+    {
+      "table": "applications",
+      "column": "status",
+      "type": "USER-DEFINED",
+      "udt": "application_status",
+      "supports_test_archived": false,
+      "recommendation": "ENUM - cannot use TEST_ARCHIVED, need is_test_data boolean"
+    },
+    {
+      "table": "clients",
+      "column": "status",
+      "type": "character varying",
+      "udt": "varchar",
+      "supports_test_archived": false,
+      "recommendation": "TEXT - could use TEST_ARCHIVED but is_test_data boolean preferred"
+    },
+    {
+      "table": "policies",
+      "column": "status",
+      "type": "USER-DEFINED",
+      "udt": "policy_status",
+      "supports_test_archived": false,
+      "recommendation": "ENUM - cannot use TEST_ARCHIVED, need is_test_data boolean"
+    },
+    {
+      "table": "policy_commissions",
+      "column": "commission_status",
+      "type": "USER-DEFINED",
+      "udt": "commission_status",
+      "supports_test_archived": false,
+      "recommendation": "ENUM - cannot use TEST_ARCHIVED, need is_test_data boolean"
+    },
+    {
+      "table": "users",
+      "column": "login_status",
+      "type": "text",
+      "udt": "text",
+      "supports_test_archived": true,
+      "recommendation": "TEXT - could use TEST_ARCHIVED but is_test_data boolean preferred"
+    },
+    {
+      "table": "users",
+      "column": "status",
+      "type": "USER-DEFINED",
+      "udt": "user_status",
+      "supports_test_archived": false,
+      "recommendation": "ENUM - cannot use TEST_ARCHIVED, need is_test_data boolean"
+    }
+  ],
+  "recommendation": "Use is_test_data boolean column + test_cleanup_batch_id instead of TEST_ARCHIVED status"
+}

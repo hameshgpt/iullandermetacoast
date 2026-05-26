@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-05-25T14:26:42.901Z",
+  "metric_definitions": {
+    "raw_call_legs": {
+      "value": 12355,
+      "definition": "Total rows in the Nextiva CSV export. Each row = one call leg (anchor, queue, agent, etc.)."
+    },
+    "session_groups": {
+      "value": 2569,
+      "definition": "Reconstructed call sessions (unique anchor legs grouped with their child legs). One session = one logical inbound call."
+    },
+    "reconstructed_call_facts": {
+      "value": 2569,
+      "definition": "Same as session_groups. Each session becomes one row in call_facts."
+    },
+    "paid_media_sessions": {
+      "value": 2052,
+      "definition": "Sessions matched to a PAID_MEDIA_GOOGLE_ADS source via call_source_registry DID mapping. These are calls from paid Google Ads campaigns."
+    },
+    "internal_sessions": {
+      "value": 502,
+      "definition": "Sessions classified as INTERNAL_MCF — internal company calls or MCF main line calls not from paid media."
+    },
+    "review_sessions": {
+      "value": 0,
+      "definition": "Sessions with source_type UNKNOWN_REVIEW — DID not found in call_source_registry and not matching internal MCF patterns."
+    },
+    "existing_client_sessions": {
+      "value": 0,
+      "definition": "Sessions classified as EXISTING_CLIENT_SERVICE — calls from existing clients, not new leads."
+    },
+    "answered_calls": {
+      "value": 2131,
+      "definition": "Sessions where the selected agent leg has Answered=Yes AND Duration>0."
+    },
+    "unique_callers": {
+      "value": 2067,
+      "definition": "Calls from distinct (caller_phone, carrier) pairs. First call from a phone/carrier combo = unique."
+    },
+    "qualified_unique_answered_calls": {
+      "value": 852,
+      "definition": "Calls that are: answered + unique caller + duration >= 60 seconds + not needs_review. These are the billable/attributable calls."
+    },
+    "calls_attributed_to_agents": {
+      "value": 1591,
+      "definition": "Sessions where the agent resolver found a matching CRM user for the agent leg name."
+    },
+    "calls_needs_review": {
+      "value": 1308,
+      "definition": "Sessions flagged for manual review (no carrier match, ambiguous anchor, unresolved agent, etc.)."
+    },
+    "company_review_pool": {
+      "value": 978,
+      "definition": "Unmatched sessions (no agent_id AND needs_review). These belong to the company, not attributed to any individual agent."
+    }
+  },
+  "session_count_history": {
+    "run_1": {
+      "count": 2101,
+      "note": "Initial import before agent attribution fix"
+    },
+    "run_2": {
+      "count": 2238,
+      "note": "After first ingestion rewrite"
+    },
+    "run_3": {
+      "count": 2569,
+      "note": "After MCF queue anchor broadening — MCF sessions now reconstructed"
+    },
+    "run_4_final": {
+      "count": 2569,
+      "note": "After classifier fix (American General AIG). This is the canonical count."
+    },
+    "explanation": "Session count increased because the anchor logic was broadened to accept MCF queue legs as valid session entry points. Previously only \"Call flow X\" legs were accepted as anchors."
+  }
+}

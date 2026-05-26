@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-05-25T22:27:07.779Z",
+  "batch_id": "CLEANUP_BATCH_2026-05-25T22-27-05-918Z",
+  "rollback_sql": [
+    "UPDATE policy_commissions SET is_test_data = false, test_archived_at = NULL, test_cleanup_batch_id = NULL WHERE test_cleanup_batch_id = 'CLEANUP_BATCH_2026-05-25T22-27-05-918Z';",
+    "UPDATE policies SET is_test_data = false, test_archived_at = NULL, test_cleanup_batch_id = NULL WHERE test_cleanup_batch_id = 'CLEANUP_BATCH_2026-05-25T22-27-05-918Z';",
+    "UPDATE clients SET is_test_data = false, test_archived_at = NULL, test_cleanup_batch_id = NULL WHERE test_cleanup_batch_id = 'CLEANUP_BATCH_2026-05-25T22-27-05-918Z';",
+    "UPDATE users SET is_test_data = false, test_archived_at = NULL, test_cleanup_batch_id = NULL WHERE test_cleanup_batch_id = 'CLEANUP_BATCH_2026-05-25T22-27-05-918Z';"
+  ],
+  "rows_per_table": {
+    "policy_commissions": 22,
+    "policies": 22,
+    "clients": 4,
+    "users": 97
+  }
+}

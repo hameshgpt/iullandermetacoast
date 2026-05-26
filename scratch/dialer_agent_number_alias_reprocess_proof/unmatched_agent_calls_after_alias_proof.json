@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-05-25T15:26:38.820Z",
+  "before_unmatched": 963,
+  "after_unmatched": 382,
+  "resolved": 581,
+  "remaining": [
+    {
+      "agent_name_raw": "Unmatched Agent",
+      "cnt": 221
+    },
+    {
+      "agent_name_raw": "Alex Montague",
+      "cnt": 89
+    },
+    {
+      "agent_name_raw": "Cliff Myrtil Myrtil",
+      "cnt": 43
+    },
+    {
+      "agent_name_raw": "Vincent byron",
+      "cnt": 19
+    },
+    {
+      "agent_name_raw": "Wes St Fleur",
+      "cnt": 10
+    }
+  ]
+}

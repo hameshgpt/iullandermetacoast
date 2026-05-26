@@ -1,0 +1,393 @@
+{
+  "generated_at": "2026-05-25T13:28:37.466Z",
+  "total_unique_names": 47,
+  "total_raw_legs": 12355,
+  "top_50_by_row_count": [
+    {
+      "name": "MCF",
+      "classification": "QUEUE_OR_RING_GROUP",
+      "raw_row_count": 2508,
+      "answered_row_count": 2505,
+      "total_duration_seconds": 1749687,
+      "total_duration_hours": 486
+    },
+    {
+      "name": "James Plake",
+      "classification": "AGENT",
+      "raw_row_count": 1029,
+      "answered_row_count": 736,
+      "total_duration_seconds": 505944,
+      "total_duration_hours": 140.5
+    },
+    {
+      "name": "Kaleb Ferguson",
+      "classification": "AGENT",
+      "raw_row_count": 945,
+      "answered_row_count": 661,
+      "total_duration_seconds": 558976,
+      "total_duration_hours": 155.3
+    },
+    {
+      "name": "Nixon Pierre",
+      "classification": "AGENT",
+      "raw_row_count": 873,
+      "answered_row_count": 495,
+      "total_duration_seconds": 347303,
+      "total_duration_hours": 96.5
+    },
+    {
+      "name": "TruStage",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 837,
+      "answered_row_count": 835,
+      "total_duration_seconds": 598515,
+      "total_duration_hours": 166.3
+    },
+    {
+      "name": "John Buckley",
+      "classification": "AGENT",
+      "raw_row_count": 706,
+      "answered_row_count": 375,
+      "total_duration_seconds": 286734,
+      "total_duration_hours": 79.6
+    },
+    {
+      "name": "American General AIG",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 570,
+      "answered_row_count": 568,
+      "total_duration_seconds": 448028,
+      "total_duration_hours": 124.5
+    },
+    {
+      "name": "Call flow American General / A",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 570,
+      "answered_row_count": 568,
+      "total_duration_seconds": 448028,
+      "total_duration_hours": 124.5
+    },
+    {
+      "name": "SR^TeamNode_1872270_tutyO9SU_11@nextiva.com",
+      "classification": "NEXTIVA_INTERNAL_SYSTEM",
+      "raw_row_count": 524,
+      "answered_row_count": 399,
+      "total_duration_seconds": 366911,
+      "total_duration_hours": 101.9
+    },
+    {
+      "name": "SR^TeamNode_1885569_qwp5sedw_11@nextiva.com",
+      "classification": "NEXTIVA_INTERNAL_SYSTEM",
+      "raw_row_count": 447,
+      "answered_row_count": 446,
+      "total_duration_seconds": 298997,
+      "total_duration_hours": 83.1
+    },
+    {
+      "name": "Call flow TruStage",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 390,
+      "answered_row_count": 389,
+      "total_duration_seconds": 299518,
+      "total_duration_hours": 83.2
+    },
+    {
+      "name": "DJ Belly",
+      "classification": "AGENT",
+      "raw_row_count": 263,
+      "answered_row_count": 198,
+      "total_duration_seconds": 150321,
+      "total_duration_hours": 41.8
+    },
+    {
+      "name": "Lincoln Heritage",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 260,
+      "answered_row_count": 259,
+      "total_duration_seconds": 199941,
+      "total_duration_hours": 55.5
+    },
+    {
+      "name": "Call flow Lincoln Heritage",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 260,
+      "answered_row_count": 259,
+      "total_duration_seconds": 199941,
+      "total_duration_hours": 55.5
+    },
+    {
+      "name": "Colonial Penn",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 258,
+      "answered_row_count": 257,
+      "total_duration_seconds": 177687,
+      "total_duration_hours": 49.4
+    },
+    {
+      "name": "Call flow Colonial Penn",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 258,
+      "answered_row_count": 257,
+      "total_duration_seconds": 177687,
+      "total_duration_hours": 49.4
+    },
+    {
+      "name": "Foresters",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 178,
+      "answered_row_count": 177,
+      "total_duration_seconds": 116441,
+      "total_duration_hours": 32.3
+    },
+    {
+      "name": "Call flow Foresters",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 178,
+      "answered_row_count": 177,
+      "total_duration_seconds": 116441,
+      "total_duration_hours": 32.3
+    },
+    {
+      "name": "Alex Montague",
+      "classification": "AGENT",
+      "raw_row_count": 141,
+      "answered_row_count": 104,
+      "total_duration_seconds": 80699,
+      "total_duration_hours": 22.4
+    },
+    {
+      "name": "Bankers Life",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 135,
+      "answered_row_count": 134,
+      "total_duration_seconds": 70004,
+      "total_duration_hours": 19.4
+    },
+    {
+      "name": "Call flow Bankers Life",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 135,
+      "answered_row_count": 134,
+      "total_duration_seconds": 70004,
+      "total_duration_hours": 19.4
+    },
+    {
+      "name": "Primerica",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 107,
+      "answered_row_count": 106,
+      "total_duration_seconds": 47923,
+      "total_duration_hours": 13.3
+    },
+    {
+      "name": "Call flow Primerica",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 107,
+      "answered_row_count": 106,
+      "total_duration_seconds": 47923,
+      "total_duration_hours": 13.3
+    },
+    {
+      "name": "Charleston Wade",
+      "classification": "AGENT",
+      "raw_row_count": 88,
+      "answered_row_count": 62,
+      "total_duration_seconds": 39684,
+      "total_duration_hours": 11
+    },
+    {
+      "name": "Voice Portal",
+      "classification": "SYSTEM",
+      "raw_row_count": 61,
+      "answered_row_count": 61,
+      "total_duration_seconds": 1833,
+      "total_duration_hours": 0.5
+    },
+    {
+      "name": "Q Pacific Life",
+      "classification": "QUEUE_OR_RING_GROUP",
+      "raw_row_count": 60,
+      "answered_row_count": 59,
+      "total_duration_seconds": 32874,
+      "total_duration_hours": 9.1
+    },
+    {
+      "name": "Call flow CF - Pacific Life",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 60,
+      "answered_row_count": 59,
+      "total_duration_seconds": 32874,
+      "total_duration_hours": 9.1
+    },
+    {
+      "name": "Service",
+      "classification": "SYSTEM",
+      "raw_row_count": 50,
+      "answered_row_count": 7,
+      "total_duration_seconds": 5400,
+      "total_duration_hours": 1.5
+    },
+    {
+      "name": "Call flow MCF",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 48,
+      "answered_row_count": 48,
+      "total_duration_seconds": 22314,
+      "total_duration_hours": 6.2
+    },
+    {
+      "name": "Cliff Myrtil Myrtil",
+      "classification": "AGENT",
+      "raw_row_count": 47,
+      "answered_row_count": 40,
+      "total_duration_seconds": 29526,
+      "total_duration_hours": 8.2
+    },
+    {
+      "name": "American Income Life",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 42,
+      "answered_row_count": 28,
+      "total_duration_seconds": 15771,
+      "total_duration_hours": 4.4
+    },
+    {
+      "name": "Call flow American Income Life",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 42,
+      "answered_row_count": 28,
+      "total_duration_seconds": 15771,
+      "total_duration_hours": 4.4
+    },
+    {
+      "name": "Trans America",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 25,
+      "answered_row_count": 23,
+      "total_duration_seconds": 13065,
+      "total_duration_hours": 3.6
+    },
+    {
+      "name": "Call flow CF - Trans America",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 25,
+      "answered_row_count": 23,
+      "total_duration_seconds": 13065,
+      "total_duration_hours": 3.6
+    },
+    {
+      "name": "Vincent byron",
+      "classification": "AGENT",
+      "raw_row_count": 25,
+      "answered_row_count": 20,
+      "total_duration_seconds": 19487,
+      "total_duration_hours": 5.4
+    },
+    {
+      "name": "SR^TeamNode_1872270_tutyO9SU_111@nextiva.com",
+      "classification": "NEXTIVA_INTERNAL_SYSTEM",
+      "raw_row_count": 15,
+      "answered_row_count": 5,
+      "total_duration_seconds": 6438,
+      "total_duration_hours": 1.8
+    },
+    {
+      "name": "American Amicable",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 13,
+      "answered_row_count": 6,
+      "total_duration_seconds": 2039,
+      "total_duration_hours": 0.6
+    },
+    {
+      "name": "Call flow American Amicable",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 13,
+      "answered_row_count": 6,
+      "total_duration_seconds": 2039,
+      "total_duration_hours": 0.6
+    },
+    {
+      "name": "SR^TeamNode_1872270_tutyO9SU_1111@nextiva.com",
+      "classification": "NEXTIVA_INTERNAL_SYSTEM",
+      "raw_row_count": 12,
+      "answered_row_count": 4,
+      "total_duration_seconds": 6418,
+      "total_duration_hours": 1.8
+    },
+    {
+      "name": "Wes St Fleur",
+      "classification": "AGENT",
+      "raw_row_count": 12,
+      "answered_row_count": 11,
+      "total_duration_seconds": 9064,
+      "total_duration_hours": 2.5
+    },
+    {
+      "name": "Liberty Bankers",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 10,
+      "answered_row_count": 9,
+      "total_duration_seconds": 5839,
+      "total_duration_hours": 1.6
+    },
+    {
+      "name": "Call flow Liberty Bankers",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 10,
+      "answered_row_count": 9,
+      "total_duration_seconds": 5839,
+      "total_duration_hours": 1.6
+    },
+    {
+      "name": "SR^TeamNode_1872270_tutyO9SU_11111@nextiva.com",
+      "classification": "NEXTIVA_INTERNAL_SYSTEM",
+      "raw_row_count": 8,
+      "answered_row_count": 3,
+      "total_duration_seconds": 4579,
+      "total_duration_hours": 1.3
+    },
+    {
+      "name": "Globe Life",
+      "classification": "CARRIER_LINE",
+      "raw_row_count": 4,
+      "answered_row_count": 3,
+      "total_duration_seconds": 1302,
+      "total_duration_hours": 0.4
+    },
+    {
+      "name": "Call flow Globe Life",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 4,
+      "answered_row_count": 3,
+      "total_duration_seconds": 1302,
+      "total_duration_hours": 0.4
+    },
+    {
+      "name": "New Business 3min buffer",
+      "classification": "QUEUE_OR_RING_GROUP",
+      "raw_row_count": 1,
+      "answered_row_count": 1,
+      "total_duration_seconds": 12,
+      "total_duration_hours": 0
+    },
+    {
+      "name": "Call flow New Bussiness 3min b",
+      "classification": "CALL_FLOW",
+      "raw_row_count": 1,
+      "answered_row_count": 1,
+      "total_duration_seconds": 12,
+      "total_duration_hours": 0
+    }
+  ],
+  "classification_summary": {
+    "AGENT": 10,
+    "CALL_FLOW": 15,
+    "QUEUE_OR_RING_GROUP": 3,
+    "CARRIER_LINE": 12,
+    "SYSTEM": 2,
+    "NEXTIVA_INTERNAL_SYSTEM": 5,
+    "PROBABLE_AGENT": 0,
+    "UNKNOWN": 0
+  }
+}

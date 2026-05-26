@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-05-25T15:26:38.655Z",
+  "agent": "James Plake",
+  "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+  "calls": {
+    "total": 589,
+    "paid": 469,
+    "qualified": 334,
+    "paid_qualified": 334
+  },
+  "spend": 8522.68,
+  "book": {
+    "deals": 37,
+    "ap": 34558
+  },
+  "cpa": 230.34,
+  "visible_in_paid_call_cpa": true
+}

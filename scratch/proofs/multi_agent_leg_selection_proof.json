@@ -1,0 +1,7 @@
+{
+  "scenario": "Multi-agent leg contains both attempt (Alex Montague 0s) and answered (John Buckley 180s)",
+  "matched_agent_name": "John Buckley",
+  "answered_status": "Answered",
+  "is_qualified": true,
+  "correct_agent_selected": true
+}

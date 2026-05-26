@@ -1,0 +1,9 @@
+{
+  "failed_table": "carrier_import_rows",
+  "constraints_encountered": [
+    "row_hash NOT NULL",
+    "import_id FKEY to carrier_imports NOT PRESENT (fixed)",
+    "Subsequent mapping constraints not fully resolved"
+  ],
+  "decision": "Abort insertion to preserve data integrity rather than force-committing incomplete or corrupted data."
+}

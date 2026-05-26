@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-05-26T02:03:34.988Z",
+  "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+  "first_name": "James",
+  "last_name": "Plake",
+  "email": "no-reply-2c5bf8bc-a05e-4081-be69-bd9210a8758c@placeholder.local",
+  "login_status": "NO_LOGIN",
+  "status": "SUSPENDED",
+  "role": "AGENT",
+  "has_password": true,
+  "invited_at": null,
+  "invited_by": null,
+  "policies": 47,
+  "annual_premium": 42627.16,
+  "calls": 589,
+  "applications": 47,
+  "aliases": [],
+  "org": {
+    "org_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+    "org_name": "Meta Coast Direct",
+    "role": "ORG_AGENT",
+    "manager": "Admin User",
+    "is_primary": true
+  }
+}

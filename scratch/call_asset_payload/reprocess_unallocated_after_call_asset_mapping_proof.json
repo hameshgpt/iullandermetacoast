@@ -1,0 +1,8 @@
+{
+  "remaining_unallocated_rows_count": 3,
+  "remaining_unallocated_spend_dollars": 90.2,
+  "auto_allocated_rows_count": 160,
+  "auto_allocated_spend_dollars": 37309.04,
+  "is_inbox_zero": false,
+  "validation": "SUCCESS: 160 active spend rows ($37,309.04) have been retroactively allocated to DIRECT_ORG Meta Coast HQ via call asset matching bridge rules. 3 spend rows ($90.20) for the inactive American Income Life campaign remain unallocated for review."
+}

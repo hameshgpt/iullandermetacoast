@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-05-25T15:03:19.168Z",
+  "total_call_spend_allocated": 32258.31,
+  "total_issued_deals_all": 209,
+  "total_issued_deals_with_calls": 91,
+  "spend_per_deal_all": 154.35,
+  "spend_per_deal_with_calls": 345.48,
+  "by_agent": [
+    {
+      "agent_name": "James Plake",
+      "spend": 11034.31,
+      "deals": 37,
+      "spend_per_deal": 298.22
+    },
+    {
+      "agent_name": "Nixon Pierre ",
+      "spend": 7541.86,
+      "deals": 20,
+      "spend_per_deal": 377.09
+    },
+    {
+      "agent_name": "John Buckley",
+      "spend": 6259.38,
+      "deals": 10,
+      "spend_per_deal": 625.94
+    },
+    {
+      "agent_name": "Danny Belly",
+      "spend": 4950.71,
+      "deals": 23,
+      "spend_per_deal": 215.25
+    },
+    {
+      "agent_name": "Charleston Wade ",
+      "spend": 1652.68,
+      "deals": 1,
+      "spend_per_deal": 1652.68
+    }
+  ]
+}

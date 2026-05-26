@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-05-25T17:45:26.945Z",
+  "url": "/api/admin/ad-performance?period=all&groupBy=agent",
+  "ok": true,
+  "summary": {
+    "total_spend": 37399.24,
+    "total_google_ads_spend": 37399.24,
+    "agent_allocated_spend": 31807.579999999998,
+    "company_review_spend": 5591.66,
+    "total_calls": 2261,
+    "total_qualified_calls": 1331,
+    "total_sold_deals": 189,
+    "blended_cpa": 168.29407407407408,
+    "blended_cost_per_qualified_call": 23.897505634861005,
+    "total_written_premium": 194727.21999999997,
+    "total_paid_commission": 0,
+    "total_net_margin": 0,
+    "blended_margin_per_dollar_spent": 0,
+    "last_sync_time": "2026-05-25T15:51:58.492Z",
+    "unallocated_spend_count": 0,
+    "unallocated_spend_total": 0,
+    "has_unmapped_spend": false
+  },
+  "rows": [
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "name": "James Plake",
+      "spend": 7913.93,
+      "qualified_calls": 334,
+      "sold_deals": 37,
+      "written_premium": 34558,
+      "cpa": 213.89000000000001
+    },
+    {
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "name": "Kaleb Ferguson",
+      "spend": 7525.17,
+      "qualified_calls": 422,
+      "sold_deals": 87,
+      "written_premium": 92250.42,
+      "cpa": 86.49620689655173
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "name": "Nixon Pierre",
+      "spend": 5059.63,
+      "qualified_calls": 204,
+      "sold_deals": 20,
+      "written_premium": 19206,
+      "cpa": 252.9815
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "name": "John Buckley",
+      "spend": 4520.48,
+      "qualified_calls": 166,
+      "sold_deals": 10,
+      "written_premium": 8115.84,
+      "cpa": 452.04799999999994
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "name": "Danny Belly",
+      "spend": 3362.37,
+      "qualified_calls": 112,
+      "sold_deals": 23,
+      "written_premium": 25393.44,
+      "cpa": 146.19
+    },
+    {
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "name": "Alex Montague",
+      "spend": 2215.82,
+      "qualified_calls": 57,
+      "sold_deals": 11,
+      "written_premium": 14666.64,
+      "cpa": 201.43818181818185
+    },
+    {
+      "agent_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "name": "Charleston Wade",
+      "spend": 1210.18,
+      "qualified_calls": 36,
+      "sold_deals": 1,
+      "written_premium": 536.88,
+      "cpa": 1210.18
+    }
+  ]
+}

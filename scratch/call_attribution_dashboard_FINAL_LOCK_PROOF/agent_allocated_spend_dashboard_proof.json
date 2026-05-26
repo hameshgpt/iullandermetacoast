@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-05-25T14:43:31.673Z",
+  "spend_breakdown": {
+    "total_in_call_spend_allocations": 32258.31,
+    "agent_allocated": 31438.94,
+    "company_review_unallocated": 819.37,
+    "other_unallocated": 0
+  },
+  "agent_detail": [
+    {
+      "agent_name": "James Plake",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "allocated_spend": 11034.31,
+      "qualified_calls": 334,
+      "cost_per_qualified_call": 33.04
+    },
+    {
+      "agent_name": "Nixon Pierre ",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "allocated_spend": 7541.86,
+      "qualified_calls": 204,
+      "cost_per_qualified_call": 36.97
+    },
+    {
+      "agent_name": "John Buckley",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "allocated_spend": 6259.38,
+      "qualified_calls": 166,
+      "cost_per_qualified_call": 37.71
+    },
+    {
+      "agent_name": "Danny Belly",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "allocated_spend": 4950.71,
+      "qualified_calls": 112,
+      "cost_per_qualified_call": 44.2
+    },
+    {
+      "agent_name": "Charleston Wade ",
+      "agent_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "allocated_spend": 1652.68,
+      "qualified_calls": 36,
+      "cost_per_qualified_call": 45.91
+    }
+  ],
+  "verification": {
+    "agent_spend_populated": true,
+    "company_review_visible_separately": true
+  }
+}

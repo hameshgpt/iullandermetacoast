@@ -1,0 +1,5 @@
+{
+  "root_cause": "The call_facts and spend_allocations were never inserted into the database. In the prior 'call report ingestion and agent cpa' step, the script run_production_import.ts only output JSON proofs (e.g. 'reconstructed_sessions_committed: 2101') and exited without executing INSERTs due to missing dialer session engine implementation.",
+  "solution_plan": "A full Dialer Call Session Reconstruction Engine and Call-Based Spend Allocation Engine must be implemented in the codebase to parse the CSV, reconstruct sessions, insert into call_facts, and generate spend_allocations proportionally. Until then, the dashboard correctly reflects 0 attributed calls.",
+  "accepted_status": "Proven zero root cause."
+}

@@ -12,23 +12,26 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ ok: false, error: { message: 'Forbidden' } }, { status: 403 });
         }
 
+        // Include both Meta Coast Financial (MASTER_AGENCY) and Meta Coast Direct (internal team)
+        const META_COAST_DIRECT_ID = '8346c555-91c2-44f9-b5af-806d84be990a';
         const { rows: masterOrg } = await pool.query(`SELECT id FROM organizations WHERE org_type = 'MASTER_AGENCY' LIMIT 1`);
-        if (!masterOrg[0]) throw new Error("Master Agency not found");
-
-        const masterId = masterOrg[0].id;
+        const orgIds = Array.from(new Set([...(masterOrg[0] ? [masterOrg[0].id] : []), META_COAST_DIRECT_ID]));
 
         const dataQuery = `
-            SELECT u.id, u.first_name, u.last_name, u.email, u.status, u.role, 
+            SELECT u.id, u.first_name, u.last_name, u.email, u.status, u.role, u.login_status,
                    om.membership_role, om.created_at as joined_at,
-                   m.first_name as manager_first_name, m.last_name as manager_last_name
+                   m.first_name as manager_first_name, m.last_name as manager_last_name,
+                   o.name as org_name
             FROM users u
             JOIN organization_memberships om ON u.id = om.user_id AND om.is_primary = true
             LEFT JOIN users m ON om.reports_to_user_id = m.id
-            WHERE om.organization_id = $1 AND om.is_active = true
-            ORDER BY u.last_name ASC
+            LEFT JOIN organizations o ON o.id = om.organization_id
+            WHERE om.organization_id = ANY($1::uuid[]) AND om.is_active = true
+            AND (u.is_test_data IS NULL OR u.is_test_data = false)
+            ORDER BY u.last_name ASC, u.first_name ASC
         `;
 
-        const { rows } = await pool.query(dataQuery, [masterId]);
+        const { rows } = await pool.query(dataQuery, [orgIds]);
         return NextResponse.json({ ok: true, data: { team: rows } });
     } catch (e: any) {
         return NextResponse.json({ ok: false, error: { message: e.message } }, { status: 500 });

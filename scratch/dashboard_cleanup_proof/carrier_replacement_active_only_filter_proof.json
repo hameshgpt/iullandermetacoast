@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-05-25T18:06:06.461Z",
+  "url": "/api/admin/reporting/intercept?period=ALL_TIME",
+  "totals": {
+    "applications": 209,
+    "policies_placed": 209,
+    "placement_rate": 0,
+    "annual_premium": 212790.3,
+    "placed_premium": 212790.3,
+    "est_agency_gross": 0,
+    "est_agent_commission": 0,
+    "est_net_margin": 0,
+    "paid_commission": 0,
+    "chargeback_count": 0
+  },
+  "expected_active_applications": 209,
+  "expected_active_ap": 212790.3,
+  "actual_applications": 209,
+  "actual_ap": 212790.3,
+  "matches_active_book": true,
+  "cancelled_excluded": true,
+  "fix": "Added a.status = 'ISSUED' filter to intercept.repo.ts app_base CTE"
+}

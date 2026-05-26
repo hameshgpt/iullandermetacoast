@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-05-25T14:43:38.655Z",
+  "description": "Organization membership hierarchy — reporting lines for all active primary memberships",
+  "memberships": [
+    {
+      "user": "Phase Manager",
+      "user_id": "37c86252-6c19-4c29-a248-7ca4c6e96527",
+      "org": "DELETED_0a467b0f-234f-4a94-b851-ae3bc969accd",
+      "role": "ORG_MANAGER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Agent",
+      "user_id": "c3856603-ccbb-45a9-8427-c67040f0c647",
+      "org": "DELETED_0a467b0f-234f-4a94-b851-ae3bc969accd",
+      "role": "ORG_AGENT",
+      "reports_to": "37c86252-6c19-4c29-a248-7ca4c6e96527",
+      "manager": "Phase Manager",
+      "is_internal": false
+    },
+    {
+      "user": "Phase Owner",
+      "user_id": "b16a3bde-56a9-4f94-92ad-2f5e9517a8bf",
+      "org": "DELETED_0a467b0f-234f-4a94-b851-ae3bc969accd",
+      "role": "ORG_OWNER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Owner",
+      "user_id": "a93a745a-6020-46a3-bb68-fbc842658a7c",
+      "org": "DELETED_4cf078d6-5e06-4036-a44a-f65fd3358721",
+      "role": "ORG_OWNER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Manager",
+      "user_id": "d2419187-46b8-41c8-ae05-efd0f6d569ce",
+      "org": "DELETED_4cf078d6-5e06-4036-a44a-f65fd3358721",
+      "role": "ORG_MANAGER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Agent",
+      "user_id": "e480ede2-0aeb-4f35-980b-54d96c6634e7",
+      "org": "DELETED_4cf078d6-5e06-4036-a44a-f65fd3358721",
+      "role": "ORG_AGENT",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Manager",
+      "user_id": "96e16e41-497e-425d-a975-9c0e890bf0c5",
+      "org": "DELETED_5d6c5651-84c8-4453-afb3-8cede5d1e636",
+      "role": "ORG_MANAGER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Owner",
+      "user_id": "8f261c43-7fb2-472d-81d5-dc30272a49de",
+      "org": "DELETED_5d6c5651-84c8-4453-afb3-8cede5d1e636",
+      "role": "ORG_OWNER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Agent",
+      "user_id": "9c8135e3-8bc4-483c-a83b-9d3c2faad20c",
+      "org": "DELETED_5d6c5651-84c8-4453-afb3-8cede5d1e636",
+      "role": "ORG_AGENT",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Manager",
+      "user_id": "69f835ef-c37f-4333-a980-3b85662fdbce",
+      "org": "DELETED_dadef591-9ef4-40b1-97ef-7f80092ced8f",
+      "role": "ORG_MANAGER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Owner",
+      "user_id": "ab6f1cd6-acfe-48a9-af1c-491003c0112d",
+      "org": "DELETED_dadef591-9ef4-40b1-97ef-7f80092ced8f",
+      "role": "ORG_OWNER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Agent",
+      "user_id": "60fa060e-ea52-4684-9a90-3abf9a8d25ef",
+      "org": "DELETED_dadef591-9ef4-40b1-97ef-7f80092ced8f",
+      "role": "ORG_AGENT",
+      "reports_to": "69f835ef-c37f-4333-a980-3b85662fdbce",
+      "manager": "Phase Manager",
+      "is_internal": false
+    },
+    {
+      "user": "Phase Manager",
+      "user_id": "203b3657-b2b1-42b8-a3c4-e096bc8d4125",
+      "org": "DELETED_e507f5a9-6696-4117-a198-052a55d19f5b",
+      "role": "ORG_MANAGER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Owner",
+      "user_id": "9326c6fc-9b28-4f21-a910-bb5f27044b70",
+      "org": "DELETED_e507f5a9-6696-4117-a198-052a55d19f5b",
+      "role": "ORG_OWNER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Agent",
+      "user_id": "59ce593f-4e1e-41ed-9374-fbb59c6a697f",
+      "org": "DELETED_e507f5a9-6696-4117-a198-052a55d19f5b",
+      "role": "ORG_AGENT",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Owner",
+      "user_id": "ba8c4e12-72c3-4577-a358-2a60ed0fa9cb",
+      "org": "DELETED_e5268505-3870-4052-9f15-374c54345021",
+      "role": "ORG_OWNER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Phase Manager",
+      "user_id": "21f4ff8d-e577-46e6-acf6-710d4a297384",
+      "org": "DELETED_e5268505-3870-4052-9f15-374c54345021",
+      "role": "ORG_MANAGER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": false
+    },
+    {
+      "user": "Admin User",
+      "user_id": "22222222-2222-2222-2222-222222222222",
+      "org": "Meta Coast Direct",
+      "role": "ORG_OWNER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": true
+    },
+    {
+      "user": "Charleston Wade ",
+      "user_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager": "Admin User",
+      "is_internal": true
+    },
+    {
+      "user": "Cliff ",
+      "user_id": "85d0a153-f054-40cd-8f4f-d4a0709e8276",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager": "Admin User",
+      "is_internal": true
+    },
+    {
+      "user": "Danny Belly",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager": "Admin User",
+      "is_internal": true
+    },
+    {
+      "user": "James Plake",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager": "Admin User",
+      "is_internal": true
+    },
+    {
+      "user": "John Buckley",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager": "Admin User",
+      "is_internal": true
+    },
+    {
+      "user": "Kaleb ",
+      "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager": "Admin User",
+      "is_internal": true
+    },
+    {
+      "user": "Nixon Pierre ",
+      "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "22222222-2222-2222-2222-222222222222",
+      "manager": "Admin User",
+      "is_internal": true
+    },
+    {
+      "user": "Phase Agent",
+      "user_id": "210a0665-c14f-4f7e-a6ac-d616f62f7516",
+      "org": "Meta Coast Direct",
+      "role": "ORG_AGENT",
+      "reports_to": "7320f89a-6540-4e1b-8452-587ca8968798",
+      "manager": "Phase Manager",
+      "is_internal": true
+    },
+    {
+      "user": "Phase Manager",
+      "user_id": "7320f89a-6540-4e1b-8452-587ca8968798",
+      "org": "Meta Coast Direct",
+      "role": "ORG_MANAGER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": true
+    },
+    {
+      "user": "Phase Owner",
+      "user_id": "9278938c-a10c-4a6b-b760-cf43268a35a0",
+      "org": "Meta Coast Direct",
+      "role": "ORG_OWNER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": true
+    },
+    {
+      "user": "Alexander Siegel",
+      "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+      "org": "Meta Coast Financial",
+      "role": "ORG_MANAGER",
+      "reports_to": null,
+      "manager": null,
+      "is_internal": true
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "mappings": [
+    {
+      "raw_sold_agent_name": "Jimmy",
+      "proposed_normalized_name": "James Plake",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Kaleb",
+      "proposed_normalized_name": "Kaleb",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "James Plake",
+      "proposed_normalized_name": "James Plake",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Jonathan Burns",
+      "proposed_normalized_name": "Jonathan Burns",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Derrick Lee",
+      "proposed_normalized_name": "Derrick Lee",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Kevin",
+      "proposed_normalized_name": "Admin/House",
+      "proposed_house_admin": true,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Alex",
+      "proposed_normalized_name": "Admin/House",
+      "proposed_house_admin": true,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "KEVIN",
+      "proposed_normalized_name": "Admin/House",
+      "proposed_house_admin": true,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "House",
+      "proposed_normalized_name": "Admin/House",
+      "proposed_house_admin": true,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "ALEX/KEV",
+      "proposed_normalized_name": "Admin/House",
+      "proposed_house_admin": true,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "alex--",
+      "proposed_normalized_name": "Admin/House",
+      "proposed_house_admin": true,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "house",
+      "proposed_normalized_name": "Admin/House",
+      "proposed_house_admin": true,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "HOUSE",
+      "proposed_normalized_name": "Admin/House",
+      "proposed_house_admin": true,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "KALEB",
+      "proposed_normalized_name": "KALEB",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "James plake",
+      "proposed_normalized_name": "James Plake",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Isaiah Breakstone",
+      "proposed_normalized_name": "Isaiah Breakstone",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Nixon Pierre",
+      "proposed_normalized_name": "Nixon Pierre",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "John Buckley",
+      "proposed_normalized_name": "John Buckley",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Belly",
+      "proposed_normalized_name": "Belly/Danny",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "AlexM",
+      "proposed_normalized_name": "AlexM",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Cliff",
+      "proposed_normalized_name": "Cliff",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Charleston Wade",
+      "proposed_normalized_name": "Charleston Wade",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Vinny/Kaleb",
+      "proposed_normalized_name": "Vinny/Kaleb",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    },
+    {
+      "raw_sold_agent_name": "Buckley",
+      "proposed_normalized_name": "John Buckley",
+      "proposed_house_admin": false,
+      "confidence": "Medium",
+      "needs_alex_approval": true
+    }
+  ]
+}

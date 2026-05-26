@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-05-26T02:10:55.108Z",
+  "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+  "login_status_before": "NO_LOGIN",
+  "login_status_after": "INVITE_PENDING",
+  "expected": "INVITE_PENDING",
+  "matches": true,
+  "invited_at": "2026-05-26T02:10:54.598Z",
+  "invited_by": "22222222-2222-2222-2222-222222222222"
+}

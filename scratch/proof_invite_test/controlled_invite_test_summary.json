@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-05-26T02:13:43.058Z",
+  "test_user": {
+    "id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+    "name": "James Plake",
+    "email": "james.plake.jr@gmail.com"
+  },
+  "verdicts": {
+    "vercel_env_vars": "ALL 7 REQUIRED PRESENT",
+    "vercel_cron": "DEPLOYED AND AUTHORIZED (*/5 * * * *)",
+    "ses_dkim": "CONFIRMED",
+    "ses_sandbox": "PRODUCTION ACCESS (email accepted to unverified Gmail)",
+    "ses_accepted": true,
+    "ses_message_id": "<65685a2f-80dc-1ebf-11b5-8dabc01d04be@metacoastfinancial.com>",
+    "ses_response": "250 Ok 0100019e620e4c83-732043b2-b3ac-4aca-9c45-160dfe74c0ad-000000",
+    "email_actually_delivered": "ACCEPTED BY PROVIDER (delivery to inbox depends on recipient mail server / spam filter)",
+    "copy_link_fallback": "AVAILABLE AND WORKING",
+    "same_user_id_preserved": true,
+    "duplicate_user_created": false,
+    "reporting_data_preserved": true,
+    "policies_preserved": "47/47",
+    "ap_preserved": "$42,627.16/$42,627.16",
+    "calls_preserved": "589/589",
+    "applications_preserved": "47/47",
+    "org_membership_preserved": true
+  },
+  "clear_to_onboard": true,
+  "next_step": "Ask James Plake to check Gmail for invite email or use copy-link to accept"
+}

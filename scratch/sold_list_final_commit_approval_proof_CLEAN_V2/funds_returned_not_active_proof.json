@@ -1,0 +1,9 @@
+{
+  "rows_affected": [
+    {
+      "client": "Annie Rice",
+      "raw_notes": "funds were returned",
+      "inferred_status": "CANCEL_CHARGEBACK"
+    }
+  ]
+}

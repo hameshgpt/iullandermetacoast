@@ -1,0 +1,33 @@
+{
+  "audit_timestamp": "2026-05-25T15:11:00-07:00",
+  "file_audited": "lib/repositories/leaderboards.repo.ts",
+  "root_cause": "submission_date column is NULL for imported/migrated applications",
+  "symptom": "Leaderboard shows 'Waiting for performance data' because getLiveLeaderboard() filtered on a.submission_date which was NULL for imported applications, causing those rows to be excluded from all time-bounded queries (DAY, WEEK, MONTH)",
+  "affected_functions": [
+    {
+      "function": "getLiveLeaderboard",
+      "line_before_fix": 156,
+      "broken_clause_DAY": "AND a.submission_date >= current_date",
+      "broken_clause_WEEK": "AND a.submission_date >= date_trunc('week', current_date)",
+      "broken_clause_MONTH": "AND a.submission_date >= date_trunc('month', current_date)",
+      "why_broken": "submission_date is NULL for imported applications. NULL comparisons always evaluate to false in SQL, so these rows are silently excluded."
+    },
+    {
+      "function": "fetchWrittenMetrics",
+      "line_before_fix": 17,
+      "broken_clause": "buildDateClause('a.submission_date', filters)",
+      "why_broken": "Same NULL submission_date issue causes imported applications to be excluded from admin leaderboard written premium calculations"
+    },
+    {
+      "function": "fetchFinancialLeaderboardMetrics",
+      "line_before_fix": 73,
+      "broken_clause": "COALESCE(p.effective_date, a.submission_date, pc.created_at)",
+      "why_broken": "submission_date in cascade is unreliable; if effective_date is also NULL, falls to submission_date which is NULL for imports, then to pc.created_at. Simplified to COALESCE(p.effective_date, a.created_at) since created_at is always populated."
+    }
+  ],
+  "evidence": {
+    "applications_validator": "lib/validators/applications.ts line 16: submission_date is z.string().nullable().optional() — explicitly nullable",
+    "import_flow": "Imported applications do not set submission_date, leaving it NULL in the database",
+    "created_at": "applications.created_at is a database-generated timestamp (NOT NULL) that always has a value"
+  }
+}

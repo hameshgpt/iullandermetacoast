@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-05-25T15:26:38.286Z",
+  "alias": "Agent 4",
+  "maps_to": "Kaleb Ferguson",
+  "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+  "alias_record": {
+    "id": "c96bf200-fd7b-4dfc-83ac-ba35aa7866ae",
+    "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+    "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+    "source_system": "NEXTIVA",
+    "alias_name": "Agent 4",
+    "phone_or_extension": null,
+    "is_active": true,
+    "created_by_user_id": null,
+    "updated_by_user_id": null,
+    "created_at": "2026-05-25T15:23:00.304Z",
+    "updated_at": "2026-05-25T15:23:00.304Z"
+  },
+  "dashboard": {
+    "calls": 581,
+    "qualified": 422,
+    "spend": 8042.93,
+    "deals": 87,
+    "ap": 92250.42,
+    "cpa": 92.45,
+    "close_rate": 20.6
+  }
+}

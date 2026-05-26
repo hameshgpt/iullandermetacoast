@@ -1,0 +1,74 @@
+{
+  "scenario": "Remove/deactivate stale Phase 49 Pilot Carrier records and cleanup",
+  "stale_carriers_deleted_count": 161,
+  "active_test_carriers_remaining": 0,
+  "did_inventory_mappings_updated_count": 13,
+  "did_mappings_sample": [
+    {
+      "did": "8006667980",
+      "carrier_name": "Pacific Life",
+      "carrier_id": "31cdd68c-489b-4756-b517-9c2a7b238301"
+    },
+    {
+      "did": "8006834948",
+      "carrier_name": "Transamerica",
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431"
+    },
+    {
+      "did": "8009390140",
+      "carrier_name": "American Income Life",
+      "carrier_id": "8530b4a7-7612-4e69-a91c-d6b98aafbaab"
+    },
+    {
+      "did": "8772335309",
+      "carrier_name": "Lincoln Heritage",
+      "carrier_id": "88d50f72-eea3-47b4-87f0-d6411818d3f6"
+    },
+    {
+      "did": "8885919416",
+      "carrier_name": "Colonial Penn",
+      "carrier_id": "b34f8472-b23c-46e8-8fac-d661f19d1b92"
+    },
+    {
+      "did": "8885981369",
+      "carrier_name": "Globe Life",
+      "carrier_id": "34b678fb-70c5-4417-bb99-332e010f4b4b"
+    },
+    {
+      "did": "8886012356",
+      "carrier_name": "Liberty Bankers",
+      "carrier_id": "50f903b8-96ae-47a5-be58-01a34b1e4393"
+    },
+    {
+      "did": "8886091086",
+      "carrier_name": "Bankers Life",
+      "carrier_id": "400102cf-13fd-46e6-b309-d239e3d6c3b8"
+    },
+    {
+      "did": "8886123090",
+      "carrier_name": "Foresters",
+      "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507"
+    },
+    {
+      "did": "8886123187",
+      "carrier_name": "Primerica",
+      "carrier_id": "aaae78cb-afa1-4334-b140-2562f9d58790"
+    },
+    {
+      "did": "8886165761",
+      "carrier_name": "American General / AIG",
+      "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f"
+    },
+    {
+      "did": "8773161953",
+      "carrier_name": "TruStage",
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c"
+    },
+    {
+      "did": "8889847005",
+      "carrier_name": "American Amicable",
+      "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f"
+    }
+  ],
+  "success": true
+}

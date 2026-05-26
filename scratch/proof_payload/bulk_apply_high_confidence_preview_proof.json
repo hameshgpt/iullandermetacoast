@@ -1,0 +1,84 @@
+{
+  "bulk_apply_action": "BULK_APPLY_HIGH_CONFIDENCE_PREVIEW",
+  "campaigns_to_be_mapped": 0,
+  "rows_to_be_mapped": 0,
+  "spend_to_be_allocated": 0,
+  "details_of_high_confidence_mappings": [],
+  "campaigns_remaining_unallocated": 12,
+  "rows_remaining_unallocated": 163,
+  "spend_remaining_unallocated": 37399.23999999999,
+  "details_of_remaining_unallocated": [
+    {
+      "campaign_name": "TruStage - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 12459.62,
+      "reason": "Matched carrier alias slug: \"trustage\""
+    },
+    {
+      "campaign_name": "American General AIG - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 9158.84,
+      "reason": "Matched carrier alias slug: \"aig\""
+    },
+    {
+      "campaign_name": "Lincoln Heritage - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 4303.77,
+      "reason": "Matched carrier alias slug: \"lincoln heritage\""
+    },
+    {
+      "campaign_name": "Colonial Penn - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 4031.17,
+      "reason": "Matched carrier alias slug: \"colonial penn\""
+    },
+    {
+      "campaign_name": "Bankers Life - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 3276.3,
+      "reason": "Matched carrier alias slug: \"bankers life\""
+    },
+    {
+      "campaign_name": "Foresters - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 1229.95,
+      "reason": "Matched carrier alias slug: \"foresters\""
+    },
+    {
+      "campaign_name": "American Amicable - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 998.84,
+      "reason": "Matched carrier alias slug: \"american amicable\""
+    },
+    {
+      "campaign_name": "Pacific Life - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 751.14,
+      "reason": "Matched carrier alias slug: \"pacific life\""
+    },
+    {
+      "campaign_name": "Transamerica - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 566.78,
+      "reason": "Matched carrier alias slug: \"transamerica\""
+    },
+    {
+      "campaign_name": "Primerica - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 468.96,
+      "reason": "Matched carrier alias slug: \"primerica\""
+    },
+    {
+      "campaign_name": "American Income Life - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 90.2,
+      "reason": "Matched carrier alias slug: \"american income\""
+    },
+    {
+      "campaign_name": "Liberty Bankers - Search - Exact",
+      "confidence": "MEDIUM",
+      "spend": 63.67,
+      "reason": "Matched carrier alias slug: \"liberty bankers\""
+    }
+  ]
+}

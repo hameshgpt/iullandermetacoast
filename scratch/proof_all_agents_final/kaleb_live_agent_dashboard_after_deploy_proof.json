@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-05-26T13:35:17.375Z",
+  "source": "PRODUCTION API",
+  "url": "https://www.metacoastfinancial.com/api/dashboards?dateRange=mtd",
+  "authenticated_as": {
+    "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+    "role": "AGENT"
+  },
+  "http_status": 200,
+  "kpi_summary": {
+    "leads_count": 0,
+    "written_deal_count": 87,
+    "written_premium": 92250.42,
+    "placed_deal_count": 87,
+    "placed_premium": 92250.42,
+    "paid_commission": 0,
+    "chargeback_count": 0,
+    "post_dated_premium": 0,
+    "total_agent_commission": 0,
+    "needs_review_commissions": 0,
+    "policies_in_force": 87,
+    "largest_single_premium": 4041.84,
+    "best_day_premium": 105051.78,
+    "best_week_premium": 105051.78,
+    "best_month_premium": 105051.78,
+    "most_deals_day": 101,
+    "most_deals_week": 101,
+    "most_deals_month": 101
+  },
+  "premium_by_carrier": {
+    "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44": 2062.8,
+    "85d69273-631c-4d15-a401-aa8487d5895c": 2333.76,
+    "31308d14-2220-4482-805c-7a8c1075152a": 36339.96,
+    "54e6b741-a91d-4f0f-9860-39516d729c2d": 4858.8,
+    "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431": 4517.76,
+    "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae": 48399.18,
+    "b3fc927c-2562-4b83-925f-62af28700b7f": 6539.52
+  },
+  "recent_applications_count": 5,
+  "cache_header": "MISS",
+  "verdict": "PASS",
+  "expected": {
+    "deals": 87,
+    "ap": 92250.42
+  },
+  "actual": {
+    "deals": 87,
+    "ap": 92250.42
+  }
+}

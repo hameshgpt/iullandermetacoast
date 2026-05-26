@@ -1,0 +1,4 @@
+{
+  "rule": "If carrier cannot be confidently matched against the DB, matched_carrier_id = NULL, status = REVIEW.",
+  "unmapped_carriers": 5
+}

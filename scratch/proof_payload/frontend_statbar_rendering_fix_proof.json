@@ -1,0 +1,8 @@
+{
+  "statbar_uses_summary_block": true,
+  "code_reference_component": "StatBar({ summary })",
+  "code_reference_page": "<StatBar summary={res?.data?.summary} />",
+  "independent_of_rows_reduce": true,
+  "rolls_up_nullable_spend_correctly": true,
+  "validation": "SUCCESS: StatBar displays total mapped spend $37,309.04 directly from API summary, even when agent rows attribute $0 due to pending call attributions."
+}

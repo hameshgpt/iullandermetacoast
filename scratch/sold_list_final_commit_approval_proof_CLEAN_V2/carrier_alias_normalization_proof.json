@@ -1,0 +1,4 @@
+{
+  "rule": "MOO / Moo / moo / Mutual of Omaha / Mutual Of Omaha -> Mutual of Omaha",
+  "action": "Explicitly intercepted the string and routed to Mutual of Omaha instead of Americo."
+}

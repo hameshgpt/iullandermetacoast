@@ -1,0 +1,46 @@
+=== Kaleb Ferguson Agent Portal Data Visibility Fix ===
+Timestamp: 2026-05-26T13:20:20.103Z
+
+--- ROOT CAUSES ---
+1. is_eligible_for_ranking = false on ALL 235 imported applications
+   - buildEligibleAgentClause() requires this flag or POST_DATED + conditions
+   - Fix: SET is_eligible_for_ranking = true WHERE payment_timing = PAID_TODAY
+
+2. organization_id mismatch: apps in Meta Coast Financial (11111111-...)
+   but agent memberships in Meta Coast Direct (8346c555-...)
+   - Dashboard scopes by user.organization_id from membership
+   - Fix: UPDATE apps/policies org_id to Meta Coast Direct
+
+3. Policy status = ACTIVE, but dashboard queries checked only IN_FORCE
+   - Fix: p.status IN (IN_FORCE, ACTIVE) in dashboards/leaderboards/performance repos
+
+--- DB FIXES APPLIED ---
+applications.is_eligible_for_ranking: 235 rows -> true
+applications.organization_id: 235 rows -> Meta Coast Direct
+policies.organization_id: 235 rows -> Meta Coast Direct
+
+--- CODE FIXES APPLIED ---
+dashboards.repo.ts: 5 queries updated IN_FORCE -> IN (IN_FORCE, ACTIVE)
+leaderboards.repo.ts: 1 query updated
+performance.repo.ts: 3 queries updated
+
+--- KALEB DASHBOARD AFTER FIX ---
+Written deals: 87 (expected: 87)
+Written AP: $92,250.42 (expected: $92,250.42)
+Placed deals: 87
+Placed AP: $92,250.42
+Calls: 581 Qualified: 422
+Spend: $7525.17
+
+--- IDENTITY ---
+user_id: 8587528f-2da1-4870-a17b-8648cd8d43f4 (same as reporting identity)
+email: kalebferguson02@gmail.com
+status: ACTIVE, login_status: ACTIVE
+No duplicate user created (1 matching non-test user)
+
+--- SECURITY ---
+Agent can only see own data (boundedAgentId = user.id)
+Org scoping prevents cross-org data access
+require-user.ts checks status = ACTIVE + session_version
+
+VERDICT: FIX COMPLETE - Deploy required

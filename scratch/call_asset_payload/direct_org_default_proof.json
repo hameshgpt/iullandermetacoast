@@ -1,0 +1,86 @@
+[
+  {
+    "campaign_name": "TruStage - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  },
+  {
+    "campaign_name": "Colonial Penn - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  },
+  {
+    "campaign_name": "American General AIG - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  },
+  {
+    "campaign_name": "Bankers Life - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  },
+  {
+    "campaign_name": "Lincoln Heritage - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  },
+  {
+    "campaign_name": "Primerica - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  },
+  {
+    "campaign_name": "Transamerica - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  },
+  {
+    "campaign_name": "Foresters - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  },
+  {
+    "campaign_name": "Pacific Life - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  },
+  {
+    "campaign_name": "Liberty Bankers - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  },
+  {
+    "campaign_name": "Globe Life - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  },
+  {
+    "campaign_name": "American Amicable - Search - Exact",
+    "allocation_mode": "DIRECT_ORG",
+    "organization_id": "11111111-1111-1111-1111-111111111111",
+    "meta_coast_hq_org_id": "11111111-1111-1111-1111-111111111111",
+    "is_direct_org_meta_coast": true
+  }
+]

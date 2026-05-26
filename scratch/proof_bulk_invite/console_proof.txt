@@ -1,0 +1,71 @@
+=== Bulk Invite — 4 Agents — Existing Identity Email Attach ===
+Timestamp: 2026-05-26T16:08:19.563Z
+Total users: 205 (206 - 1 empty dupe removed = 205)
+
+--- James Plake ---
+  user_id: 2c5bf8bc-a05e-4081-be69-bd9210a8758c
+  email: james.plake.jr@gmail.com (attached: true)
+  action: RESEND_INVITE
+  login_status: INVITE_PENDING
+  SES accepted: ["james.plake.jr@gmail.com"]
+  SES response: 250 Ok 0100019e64f2078b-0f579d76-dff9-4b10-aeaf-83b702e28de3-000000
+  invite link: YES
+  written deals: 37 AP: $34,558
+  active policies: 37 AP: $34,558
+  calls: 589 qualified: 334
+  spend: $7913.93
+  aliases: James Plake, Jimmy, Agent 2
+  org: Meta Coast Direct (ORG_AGENT)
+
+--- Alex Montague ---
+  user_id: 6ab37de0-72b0-4783-b4af-1f6a07f6b241
+  email: alexmontague@icloud.com (attached: true)
+  action: SEND_INVITE
+  login_status: INVITE_PENDING
+  SES accepted: ["alexmontague@icloud.com"]
+  SES response: 250 Ok 0100019e64f49848-1556d831-50fd-44df-a5fe-6f6daae85a6a-000000
+  invite link: YES
+  written deals: 11 AP: $14,666.64
+  active policies: 11 AP: $14,666.64
+  calls: 89 qualified: 57
+  spend: $2215.82
+  aliases: AlexM, Alex Montague, Alex M
+  org: Meta Coast Direct (ORG_AGENT)
+
+--- John Buckley ---
+  user_id: 5e21f1ad-f56c-4436-ab94-26b942d1d22d
+  email: jpbpbgfl@yahoo.com (attached: true)
+  action: SEND_INVITE
+  login_status: INVITE_PENDING
+  SES accepted: ["jpbpbgfl@yahoo.com"]
+  SES response: 250 Ok 0100019e64f20868-7eff1efc-4bac-4081-861e-e448d1e9711a-000000
+  invite link: YES
+  written deals: 10 AP: $8,115.84
+  active policies: 10 AP: $8,115.84
+  calls: 300 qualified: 166
+  spend: $4520.48
+  aliases: John Buckley, Buckley, Agent 3
+  org: Meta Coast Direct (ORG_AGENT)
+
+--- Danny Belly ---
+  user_id: 8b8ebdb5-7b8f-4f3a-a010-89e11ba03380
+  email: weareomw@gmail.com (attached: true)
+  action: SEND_INVITE
+  login_status: ACTIVE
+  SES accepted: ["weareomw@gmail.com"]
+  SES response: 250 Ok 0100019e64f2068c-89d5853a-de7f-48aa-9011-cdb57b79e8a1-000000
+  invite link: YES
+  written deals: 23 AP: $25,393.44
+  active policies: 23 AP: $25,393.44
+  calls: 199 qualified: 112
+  spend: $3362.37
+  aliases: Belly, DJ Belly, Danny
+  org: Meta Coast Direct (ORG_AGENT)
+
+--- SUMMARY ---
+Duplicate users created: 0 (1 empty dupe removed)
+All emails attached: true
+All INVITE_PENDING: false
+All SES accepted: true
+All data preserved: YES
+All invite links available: YES

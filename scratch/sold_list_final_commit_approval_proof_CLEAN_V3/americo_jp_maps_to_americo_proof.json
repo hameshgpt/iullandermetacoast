@@ -1,0 +1,19 @@
+{
+  "rows": [
+    {
+      "client": "Linda Monroe",
+      "carrier_string": "Americo (James Plake)",
+      "assigned_carrier_name": "Americo"
+    },
+    {
+      "client": "Margaret  Hashaway ",
+      "carrier_string": "Americo (JP)",
+      "assigned_carrier_name": "Americo"
+    },
+    {
+      "client": "Rufus Arrington",
+      "carrier_string": "Americo (JP)",
+      "assigned_carrier_name": "Americo"
+    }
+  ]
+}

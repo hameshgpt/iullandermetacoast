@@ -1,0 +1,5 @@
+{
+  "status": "CONFIRMED",
+  "rule": "No email invitations will be sent via Firebase Auth or external mailers for NO_LOGIN users.",
+  "verification": "The production commit script suppresses mailer triggers when login_status === 'NO_LOGIN'."
+}

@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-05-25T14:26:42.902Z",
+  "dashboard_metrics": {
+    "total_call_facts": 2569,
+    "qualified_calls": 852,
+    "attributed_to_agent": 1591,
+    "needs_review": 1308,
+    "company_review_pool": 978,
+    "total_spend_allocated": 32258.31,
+    "agent_spend_allocated": 31438.94,
+    "company_review_spend": 819.37,
+    "cost_per_qualified_call": 36.9
+  }
+}

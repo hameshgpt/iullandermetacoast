@@ -1,0 +1,4 @@
+{
+  "confirmed": true,
+  "reason": "Users created with empty password hash and null email/dummy email, explicitly bypassing trigger functionality for invites."
+}

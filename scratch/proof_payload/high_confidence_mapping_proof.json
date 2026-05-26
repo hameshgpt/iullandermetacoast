@@ -1,0 +1,9 @@
+{
+  "campaign_name": "Bankers Life - Search - Exact",
+  "confidence": "HIGH",
+  "suggested_carrier_name": "Bankers Life",
+  "suggested_did_number": "8886091086",
+  "suggested_landing_url": "https://www.mypolicyhelpdesk.com/bankers-life",
+  "reason": "Exact Landing URL match: https://www.mypolicyhelpdesk.com/bankers-life",
+  "suggested_match_type": "EXACT_LANDING_URL"
+}

@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-05-26T13:26:43.879Z",
+  "name": "Kaleb Ferguson",
+  "found": true,
+  "user_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+  "email": "kalebferguson02@gmail.com",
+  "role": "AGENT",
+  "status": "ACTIVE",
+  "login_status": "ACTIVE",
+  "membership_org": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "written": {
+    "deals": 87,
+    "ap": 92250.42
+  },
+  "placed": {
+    "deals": 87,
+    "ap": 92250.42
+  },
+  "calls": {
+    "total": 581,
+    "qualified": 422
+  },
+  "spend": 7525.17,
+  "cancelled_excluded": 14,
+  "has_data": true
+}

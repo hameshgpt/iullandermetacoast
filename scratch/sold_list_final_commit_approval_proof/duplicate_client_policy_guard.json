@@ -1,0 +1,4 @@
+{
+  "guard_strategy": "UPSERT ON CONFLICT (policy_number) DO UPDATE OR check by first_name + last_name + carrier_id within 30 days.",
+  "status": "ENABLED"
+}

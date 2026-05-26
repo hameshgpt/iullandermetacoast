@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-05-26T00:25:11.912Z",
+  "job_queue_columns": [
+    "id",
+    "organization_id",
+    "job_type",
+    "priority",
+    "status",
+    "payload",
+    "idempotency_key",
+    "attempts",
+    "max_attempts",
+    "next_attempt_at",
+    "locked_at",
+    "locked_by",
+    "last_error",
+    "result_payload",
+    "created_by_user_id",
+    "created_at",
+    "updated_at",
+    "finished_at"
+  ],
+  "email_job_type": "SEND_EMAIL",
+  "processing": "claimJobs -> processJob -> markJobSucceeded/markJobFailed",
+  "historical_email_jobs": [],
+  "pending_count": 0
+}

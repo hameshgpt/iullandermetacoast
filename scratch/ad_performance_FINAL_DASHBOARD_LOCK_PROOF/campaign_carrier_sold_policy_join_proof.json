@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-05-25T17:45:26.946Z",
+  "status": "Campaign view is spend/call-only by design",
+  "reason": "Sold policies are attributed by agent_id, not campaign_id. There is no direct campaign→sold_deal join path. Campaign view correctly shows spend, calls, qualified calls, and cost/qual call.",
+  "campaign_qualified_calls_source": "call_facts (not stale view)",
+  "campaign_rows": 13,
+  "campaign_total_qualified_calls": 1331,
+  "sold_deals_shown": false,
+  "sold_deals_correctly_excluded": true
+}

@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-05-26T16:08:19.563Z",
+  "agents": [
+    {
+      "name": "James Plake",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "email": "james.plake.jr@gmail.com",
+      "email_attached_to_existing_identity": true,
+      "action": "RESEND_INVITE",
+      "login_status": "INVITE_PENDING",
+      "written_deals": 37,
+      "written_ap": 34558,
+      "active_policies": 37,
+      "calls": 589
+    },
+    {
+      "name": "Alex Montague",
+      "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "email": "alexmontague@icloud.com",
+      "email_attached_to_existing_identity": true,
+      "action": "SEND_INVITE",
+      "login_status": "INVITE_PENDING",
+      "written_deals": 11,
+      "written_ap": 14666.64,
+      "active_policies": 11,
+      "calls": 89
+    },
+    {
+      "name": "John Buckley",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "email": "jpbpbgfl@yahoo.com",
+      "email_attached_to_existing_identity": true,
+      "action": "SEND_INVITE",
+      "login_status": "INVITE_PENDING",
+      "written_deals": 10,
+      "written_ap": 8115.84,
+      "active_policies": 10,
+      "calls": 300
+    },
+    {
+      "name": "Danny Belly",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "email": "weareomw@gmail.com",
+      "email_attached_to_existing_identity": true,
+      "action": "SEND_INVITE",
+      "login_status": "ACTIVE",
+      "written_deals": 23,
+      "written_ap": 25393.44,
+      "active_policies": 23,
+      "calls": 199
+    }
+  ],
+  "no_new_users_created": true,
+  "duplicate_removed": "0c4bedda (empty Alex montague self-signup)"
+}

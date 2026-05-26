@@ -1,0 +1,20 @@
+{
+  "cancel_keywords_applied": [
+    "funds were returned",
+    "returned",
+    "cancel",
+    "cancelled",
+    "chargeback",
+    "charged back",
+    "declined",
+    "nsf",
+    "lapsed",
+    "not taken",
+    "withdrawn"
+  ],
+  "review_keywords_applied": [
+    "review",
+    "pending",
+    "escalate"
+  ]
+}

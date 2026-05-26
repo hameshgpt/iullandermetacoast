@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-05-25T15:03:19.084Z",
+  "description": "Agent rows with ISSUED applications joined directly by agent_id (replaces broken leads→applications join)",
+  "fix_applied": "Replaced LEFT JOIN leads + LEFT JOIN applications (leads table has 0 rows) with pre-aggregated agent_book CTE joining applications directly by agent_id",
+  "agent_rows": [
+    {
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "spend": 11034.31,
+      "raw_calls": 589,
+      "qualified_calls": 334,
+      "issued_deals": 37,
+      "active_ap": 34558,
+      "cpa": 298.22,
+      "close_rate": 11.1,
+      "cost_per_qualified_call": 33.04
+    },
+    {
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre ",
+      "spend": 7541.86,
+      "raw_calls": 437,
+      "qualified_calls": 204,
+      "issued_deals": 20,
+      "active_ap": 19206,
+      "cpa": 377.09,
+      "close_rate": 9.8,
+      "cost_per_qualified_call": 36.97
+    },
+    {
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "spend": 6259.38,
+      "raw_calls": 300,
+      "qualified_calls": 166,
+      "issued_deals": 10,
+      "active_ap": 8115.84,
+      "cpa": 625.94,
+      "close_rate": 6,
+      "cost_per_qualified_call": 37.71
+    },
+    {
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "spend": 4950.71,
+      "raw_calls": 199,
+      "qualified_calls": 112,
+      "issued_deals": 23,
+      "active_ap": 25393.44,
+      "cpa": 215.25,
+      "close_rate": 20.5,
+      "cost_per_qualified_call": 44.2
+    },
+    {
+      "agent_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "agent_name": "Charleston Wade ",
+      "spend": 1652.68,
+      "raw_calls": 66,
+      "qualified_calls": 36,
+      "issued_deals": 1,
+      "active_ap": 536.88,
+      "cpa": 1652.68,
+      "close_rate": 2.8,
+      "cost_per_qualified_call": 45.91
+    },
+    {
+      "agent_id": null,
+      "agent_name": "Unattributed",
+      "spend": 819.37,
+      "raw_calls": 15,
+      "qualified_calls": 0,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "cpa": null,
+      "close_rate": null,
+      "cost_per_qualified_call": null
+    },
+    {
+      "agent_id": null,
+      "agent_name": "Alex Montague",
+      "spend": 0,
+      "raw_calls": 89,
+      "qualified_calls": 0,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "cpa": null,
+      "close_rate": null,
+      "cost_per_qualified_call": null
+    },
+    {
+      "agent_id": null,
+      "agent_name": "Unmatched Agent",
+      "spend": 0,
+      "raw_calls": 221,
+      "qualified_calls": 0,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "cpa": null,
+      "close_rate": null,
+      "cost_per_qualified_call": null
+    },
+    {
+      "agent_id": null,
+      "agent_name": "Vincent byron",
+      "spend": 0,
+      "raw_calls": 19,
+      "qualified_calls": 0,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "cpa": null,
+      "close_rate": null,
+      "cost_per_qualified_call": null
+    },
+    {
+      "agent_id": null,
+      "agent_name": "Kaleb Ferguson",
+      "spend": 0,
+      "raw_calls": 581,
+      "qualified_calls": 0,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "cpa": null,
+      "close_rate": null,
+      "cost_per_qualified_call": null
+    },
+    {
+      "agent_id": null,
+      "agent_name": "Wes St Fleur",
+      "spend": 0,
+      "raw_calls": 10,
+      "qualified_calls": 0,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "cpa": null,
+      "close_rate": null,
+      "cost_per_qualified_call": null
+    },
+    {
+      "agent_id": null,
+      "agent_name": "Cliff Myrtil Myrtil",
+      "spend": 0,
+      "raw_calls": 43,
+      "qualified_calls": 0,
+      "issued_deals": 0,
+      "active_ap": 0,
+      "cpa": null,
+      "close_rate": null,
+      "cost_per_qualified_call": null
+    }
+  ]
+}

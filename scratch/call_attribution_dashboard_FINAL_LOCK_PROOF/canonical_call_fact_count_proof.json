@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-05-25T14:43:31.342Z",
+  "batch_id": "0ea65ce1-d346-4518-a95d-3be60bdfcaa1",
+  "explanation": {
+    "import_returned_facts": 2554,
+    "total_call_fact_rows_in_db": 2569,
+    "mismatch_explanation": "The import service returned 2554 (real Nextiva sessions). The DB contains 2569 rows because 15 SYSTEM placeholder facts were inserted by the spend allocation engine for carrier/date combos that had Google Ads spend but zero qualified calls (divide-by-zero safety). These placeholders hold unallocated spend."
+  },
+  "canonical_counts": {
+    "real_call_sessions": 2554,
+    "spend_review_placeholders": 15,
+    "total_fact_rows": 2569,
+    "qualified_unique_answered_calls": 852,
+    "calls_attributed_to_agent": 1591,
+    "answered_calls": 2131,
+    "unique_callers": 2067,
+    "needs_review": 1308,
+    "paid_media_sessions": 2052,
+    "internal_mcf_sessions": 502
+  },
+  "canonical_definition": "The canonical session count is 2554 real Nextiva sessions. The 15 SYSTEM placeholder rows exist solely to anchor unallocated spend and are excluded from all call metrics (Calls, Qualified Calls, Answered, etc.)."
+}

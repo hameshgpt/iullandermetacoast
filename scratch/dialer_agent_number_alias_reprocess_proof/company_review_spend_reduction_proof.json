@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-05-25T15:26:38.778Z",
+  "before": {
+    "agent_spend": 31438.94,
+    "company_review": 819.37
+  },
+  "after": {
+    "agent_spend": 31807.59,
+    "company_review": 5591.47
+  },
+  "change": 4772.1
+}

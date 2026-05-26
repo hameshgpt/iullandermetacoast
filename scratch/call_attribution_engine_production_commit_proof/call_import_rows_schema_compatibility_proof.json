@@ -1,0 +1,4 @@
+{
+  "message": "Table altered to drop NOT NULL constraints on nullable fields, allowing all 12,355 rows to insert without dummy values.",
+  "total_raw_legs_ready": 12355
+}

@@ -1,0 +1,8 @@
+{
+  "step_1": "INSERT into sold_import_batches",
+  "step_2": "INSERT into sold_import_rows (Raw data preserved, row_hash included)",
+  "step_3": "For CLEARED rows: INSERT into clients (phone, first_name, last_name)",
+  "step_4": "For CLEARED rows: INSERT into applications (client_id, agent_id, carrier_id, ap, status)",
+  "step_5": "For CLEARED rows: INSERT into policies (application_id, agent_id, carrier_id, status, import_batch_id) WITH foreign key to sold_import_batches for safe rollback.",
+  "step_6": "For CLEARED rows: UPDATE sold_import_rows SET target_policy_id = newly_created_policy_id"
+}

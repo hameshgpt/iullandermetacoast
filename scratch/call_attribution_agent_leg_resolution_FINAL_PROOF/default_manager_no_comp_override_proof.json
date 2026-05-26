@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-05-25T14:26:43.033Z",
+  "comp_engine_uses_reports_to": false,
+  "comp_engine_uses_manager_id": false,
+  "conclusion": "PASS — Compensation engine does not reference manager hierarchy",
+  "status": "LOCKED"
+}

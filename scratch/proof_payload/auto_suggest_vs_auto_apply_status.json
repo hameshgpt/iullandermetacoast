@@ -1,0 +1,5 @@
+{
+  "current_system_status": "Auto-suggest resolver ready",
+  "explanation": "The Google Ads ingestion webhook (/api/webhooks/google-ads/stable) strictly resolves active mapping campaign rules (Priority A). It does not automatically run suggestions in the background during webhook calls. Instead, unallocated spend is put into the Paid Media Mapping Inbox, where the resolver automatically generates high-fidelity suggestions (Priority B). High-confidence suggestions are then bulk-applied securely with one click via admin dashboard preview, ensuring total operational safety.",
+  "future_auto_apply_recommendation": "To make it fully automatic, the resolve suggestions API can be scheduled via a cron job, or the resolver can be imported directly into the ingestion webhook to auto-resolve HIGH confidence mappings at ingestion time."
+}

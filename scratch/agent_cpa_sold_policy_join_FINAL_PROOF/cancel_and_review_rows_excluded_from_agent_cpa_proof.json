@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-05-25T15:03:19.310Z",
+  "filter_clause": "WHERE status = 'ISSUED'",
+  "excluded_statuses": [
+    "CANCELLED"
+  ],
+  "excluded_rows": {
+    "cancelled_count": 26,
+    "cancelled_ap": 25592.28
+  },
+  "included_rows": {
+    "issued_count": 209,
+    "issued_ap": 212790.3
+  },
+  "verification": {
+    "only_issued_in_agent_book": true,
+    "cancelled_not_in_dashboard_ap": true,
+    "explanation": "The agent_book CTE filters WHERE status = 'ISSUED'. CANCELLED applications ($25592.28 across 26 rows) are excluded from deals, AP, CPA, and close rate."
+  }
+}

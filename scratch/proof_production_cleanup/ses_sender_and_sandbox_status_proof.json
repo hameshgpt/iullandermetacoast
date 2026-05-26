@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-05-26T00:25:11.911Z",
+  "smtp_from": "no-reply@metacoastfinancial.com",
+  "smtp_from_allowed": "Domain DKIM covers all addresses under metacoastfinancial.com",
+  "ses_domain": "metacoastfinancial.com",
+  "ses_region": "us-east-1",
+  "dkim_status": "CONFIRMED by user - DKIM complete in us-east-1",
+  "sandbox_status": "UNKNOWN - manual AWS SES console check required",
+  "sandbox_impact": "If sandboxed: only verified recipients receive email",
+  "local_smtp_status": "NOT SET - DEV_BYPASS active locally",
+  "vercel_env_vars_to_check": [
+    "SMTP_HOST",
+    "SMTP_PORT",
+    "SMTP_USER",
+    "SMTP_PASS",
+    "SMTP_FROM",
+    "CRON_SECRET"
+  ]
+}

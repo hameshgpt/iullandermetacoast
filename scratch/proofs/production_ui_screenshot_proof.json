@@ -1,0 +1,15 @@
+{
+  "type": "Local UI Screenshot Proof",
+  "description": "The screenshots provided in this package are captured in a simulated local Next.js development environment using headless Playwright browser automation.",
+  "environment": "Local Next.js Dev Server (port 3000)",
+  "port": 3000,
+  "screenshots_captured": [
+    "call_report_drag_drop_upload.png",
+    "call_report_upload_preview.png",
+    "reconstructed_calls_preview.png",
+    "call_import_history.png",
+    "unmatched_calls_review.png",
+    "agent_call_performance_dashboard.png",
+    "carrier_call_performance_dashboard.png"
+  ]
+}

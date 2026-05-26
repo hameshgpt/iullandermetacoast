@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-05-26T13:26:44.181Z",
+  "api_route": "GET /api/dashboards?dateRange=mtd",
+  "scoping": {
+    "agent_role": "boundedAgentId = user.id, scopedOrganizationId = user.organization_id",
+    "manager_role": "boundedAgentId = undefined (sees all in org)",
+    "admin_role": "boundedAgentId = undefined, scopedOrganizationId = filters.organizationId or all"
+  },
+  "production_queries_fixed": [
+    "dashboards.repo.ts: fetchProductionMetrics — eligibility clause + IN_FORCE/ACTIVE",
+    "dashboards.repo.ts: fetchPremiumByAgent — eligibility clause",
+    "dashboards.repo.ts: fetchCompactAttributionSummary — IN_FORCE/ACTIVE",
+    "leaderboards.repo.ts: placed production — IN_FORCE/ACTIVE",
+    "performance.repo.ts: lead source + agent metrics — IN_FORCE/ACTIVE"
+  ],
+  "db_fixes_applied": [
+    "235 applications: is_eligible_for_ranking = true",
+    "235 applications: organization_id → Meta Coast Direct",
+    "235 policies: organization_id → Meta Coast Direct"
+  ],
+  "commit": "657c2be",
+  "deployed_to": "Vercel production (auto-deploy from main)"
+}

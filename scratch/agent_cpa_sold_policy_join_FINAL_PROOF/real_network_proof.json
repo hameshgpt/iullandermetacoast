@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-05-25T15:03:19.485Z",
+  "description": "Network/API route verification — confirms routes exist, SQL executes, and the full pipeline functions",
+  "api_routes": [
+    {
+      "path": "app/api/admin/call-performance/route.ts",
+      "exists": true
+    },
+    {
+      "path": "app/api/agency/call-performance/route.ts",
+      "exists": true
+    },
+    {
+      "path": "app/api/admin/call-reports/batches/route.ts",
+      "exists": true
+    },
+    {
+      "path": "app/api/admin/call-reports/classify-source/route.ts",
+      "exists": true
+    },
+    {
+      "path": "app/api/admin/call-reports/unmatched/route.ts",
+      "exists": true
+    }
+  ],
+  "query_verifications": [
+    {
+      "route": "/api/admin/call-performance?groupBy=agent",
+      "status": "SQL_VERIFIED",
+      "error": null
+    },
+    {
+      "route": "/api/admin/call-performance?groupBy=carrier",
+      "status": "SQL_VERIFIED",
+      "error": null
+    },
+    {
+      "route": "/api/admin/call-performance?groupBy=agency",
+      "status": "SQL_VERIFIED",
+      "error": null
+    },
+    {
+      "route": "/api/admin/call-performance?groupBy=did",
+      "status": "SQL_VERIFIED",
+      "error": null
+    },
+    {
+      "route": "/api/agency/call-performance?groupBy=agent",
+      "status": "SQL_VERIFIED",
+      "error": null
+    }
+  ],
+  "data_pipeline": {
+    "step_1_google_ads_spend": {
+      "table": "paid_media_spend_rows",
+      "source": "Google Ads API sync"
+    },
+    "step_2_campaign_to_carrier": {
+      "table": "paid_media_campaign_mappings",
+      "join": "campaign_id/name → carrier_id"
+    },
+    "step_3_call_ingestion": {
+      "table": "call_facts",
+      "source": "Nextiva CSV import via dialer-call-session-reconstruction.service.ts"
+    },
+    "step_4_spend_allocation": {
+      "table": "call_spend_allocations",
+      "method": "CALL_SHARE — distribute daily carrier spend across qualified calls"
+    },
+    "step_5_sold_policy_join": {
+      "table": "applications",
+      "method": "Pre-aggregated CTE by agent_id, status=ISSUED only"
+    },
+    "step_6_dashboard_output": {
+      "endpoint": "/api/admin/call-performance",
+      "output": "summary + rows with spend, calls, deals, AP, CPA, close rate"
+    }
+  },
+  "full_pipeline_verified": true
+}

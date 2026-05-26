@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-05-25T14:04:36.741Z",
+  "status": "RECALCULATION COMPLETE — Service fixed, re-imported, default managers applied",
+  "total_reconstructed_sessions": 2569,
+  "qualified_unique_answered_calls": 852,
+  "calls_attributed_to_agent": 1572,
+  "qualified_and_attributed": 852,
+  "calls_needs_review": 1327,
+  "company_review_pool": 997,
+  "answered_calls": 2131,
+  "spend": {
+    "total_allocated": 32258.31,
+    "agent_allocated": 31438.94,
+    "company_review": 819.37,
+    "cost_per_qualified_call": 36.9
+  },
+  "agent_call_distribution": [
+    {
+      "agent_name": "James Plake",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "total_calls": 584,
+      "qualified": 334,
+      "answered": 549
+    },
+    {
+      "agent_name": "Nixon Pierre",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "total_calls": 429,
+      "qualified": 204,
+      "answered": 371
+    },
+    {
+      "agent_name": "John Buckley",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "total_calls": 294,
+      "qualified": 166,
+      "answered": 272
+    },
+    {
+      "agent_name": "DJ Belly",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "total_calls": 199,
+      "qualified": 112,
+      "answered": 180
+    },
+    {
+      "agent_name": "Charleston Wade",
+      "agent_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "total_calls": 66,
+      "qualified": 36,
+      "answered": 60
+    }
+  ],
+  "comparison_to_previous": {
+    "previous_qualified": 0,
+    "previous_attributed": 34,
+    "new_qualified": 852,
+    "new_attributed": 1572,
+    "improvement": "1538 additional calls attributed"
+  }
+}

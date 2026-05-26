@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-05-25T17:45:26.945Z",
+  "url": "/api/admin/ad-performance?period=all&groupBy=campaign",
+  "ok": true,
+  "note": "Campaign view is spend/call metrics. Sold deals cannot be attributed at campaign level because the sold-policy join is by agent_id.",
+  "summary": {
+    "total_spend": 37399.24,
+    "total_google_ads_spend": 37399.24,
+    "agent_allocated_spend": 31807.58,
+    "company_review_spend": 5591.659999999996,
+    "total_calls": 2261,
+    "total_qualified_calls": 1331,
+    "total_sold_deals": 0,
+    "blended_cpa": 0,
+    "blended_cost_per_qualified_call": 23.89750563486101,
+    "total_written_premium": 0,
+    "total_paid_commission": 0,
+    "total_net_margin": 0,
+    "blended_margin_per_dollar_spent": 0,
+    "last_sync_time": "2026-05-25T15:51:58.492Z",
+    "unallocated_spend_count": 0,
+    "unallocated_spend_total": 0,
+    "has_unmapped_spend": false
+  },
+  "rows": [
+    {
+      "campaign_id": "23746780470",
+      "campaign_name": "American General AIG - Search - Exact",
+      "spend": 9158.51,
+      "calls": 269,
+      "qualified_calls": 269,
+      "cost_per_qual": 34.046505576208176
+    },
+    {
+      "campaign_id": "23752207091",
+      "campaign_name": "TruStage - Search - Exact",
+      "spend": 7818.04,
+      "calls": 230,
+      "qualified_calls": 230,
+      "cost_per_qual": 33.99147826086956
+    },
+    {
+      "campaign_id": "23746746852",
+      "campaign_name": "Lincoln Heritage - Search - Exact",
+      "spend": 4303.88,
+      "calls": 154,
+      "qualified_calls": 154,
+      "cost_per_qual": 27.94727272727273
+    },
+    {
+      "campaign_id": "23746813659",
+      "campaign_name": "Colonial Penn - Search - Exact",
+      "spend": 3933.67,
+      "calls": 144,
+      "qualified_calls": 144,
+      "cost_per_qual": 27.31715277777778
+    },
+    {
+      "campaign_id": "23746853886",
+      "campaign_name": "Bankers Life - Search - Exact",
+      "spend": 3094.26,
+      "calls": 59,
+      "qualified_calls": 59,
+      "cost_per_qual": 52.44508474576271
+    },
+    {
+      "campaign_id": "23752007702",
+      "campaign_name": "Foresters - Search - Exact",
+      "spend": 1081.58,
+      "calls": 42,
+      "qualified_calls": 42,
+      "cost_per_qual": 25.75190476190476
+    },
+    {
+      "campaign_id": "23746914384",
+      "campaign_name": "Pacific Life - Search - Exact",
+      "spend": 739.16,
+      "calls": 31,
+      "qualified_calls": 31,
+      "cost_per_qual": 23.843870967741935
+    },
+    {
+      "campaign_id": "23799711292",
+      "campaign_name": "American Amicable - Search - Exact",
+      "spend": 662.79,
+      "calls": 4,
+      "qualified_calls": 4,
+      "cost_per_qual": 165.6975
+    },
+    {
+      "campaign_id": "23851361928",
+      "campaign_name": "Transamerica - Search - Exact",
+      "spend": 474.77,
+      "calls": 9,
+      "qualified_calls": 9,
+      "cost_per_qual": 52.75222222222222
+    },
+    {
+      "campaign_id": "23752038365",
+      "campaign_name": "Primerica - Search - Exact",
+      "spend": 404.55,
+      "calls": 24,
+      "qualified_calls": 24,
+      "cost_per_qual": 16.85625
+    },
+    {
+      "campaign_id": "23751965444",
+      "campaign_name": "American Income Life - Search - Exact",
+      "spend": 90.2,
+      "calls": 8,
+      "qualified_calls": 8,
+      "cost_per_qual": 11.275
+    },
+    {
+      "campaign_id": "23752185722",
+      "campaign_name": "Liberty Bankers - Search - Exact",
+      "spend": 46.17,
+      "calls": 1,
+      "qualified_calls": 1,
+      "cost_per_qual": 46.17
+    },
+    {
+      "campaign_id": "UNSPECIFIED",
+      "campaign_name": "Unassigned",
+      "spend": 0,
+      "calls": 1286,
+      "qualified_calls": 356,
+      "cost_per_qual": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "priority_1_exact_matches": 0,
+  "priority_2_matches": 6,
+  "priority_3_matches": 0,
+  "ambiguous_matches": 1,
+  "unmatched_sold_rows": 234,
+  "sold_rows_with_no_or_invalid_phone": 7,
+  "safeguard": "Do not force-match if multiple calls qualify."
+}

@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-05-25T13:28:39.780Z",
+  "status": "RECALCULATION_ESTIMATE",
+  "explanation": "Estimated counts if reconstruction service is updated to use intra-session agent leg search with repaired aliases and memberships.",
+  "total_session_groups": 4188,
+  "sessions_with_answered_agent": 2686,
+  "potential_qualified_attributed_calls": 1540,
+  "potential_review_calls": 1146,
+  "agent_call_distribution": {
+    "James Plake": 609,
+    "Nixon Pierre": 409,
+    "John Buckley": 317,
+    "DJ Belly": 160,
+    "Charleston Wade": 45
+  },
+  "comparison_to_current": {
+    "current_qualified": 0,
+    "current_attributed": 34,
+    "estimated_qualified_after_fix": 1540,
+    "estimated_attributed_after_fix": 1540,
+    "improvement": "1506 additional calls could be attributed"
+  }
+}

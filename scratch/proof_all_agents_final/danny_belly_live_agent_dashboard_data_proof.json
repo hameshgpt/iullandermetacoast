@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-05-26T13:26:43.881Z",
+  "name": "Danny Belly",
+  "found": true,
+  "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+  "email": "no-reply-8b8ebdb5-7b8f-4f3a-a010-89e11ba03380@placeholder.local",
+  "role": "AGENT",
+  "status": "SUSPENDED",
+  "login_status": "NO_LOGIN",
+  "membership_org": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "written": {
+    "deals": 23,
+    "ap": 25393.44
+  },
+  "placed": {
+    "deals": 23,
+    "ap": 25393.44
+  },
+  "calls": {
+    "total": 199,
+    "qualified": 112
+  },
+  "spend": 3362.37,
+  "cancelled_excluded": 0,
+  "has_data": true
+}

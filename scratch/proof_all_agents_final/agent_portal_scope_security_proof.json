@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-05-26T13:26:43.965Z",
+  "scoping_mechanism": {
+    "service": "dashboards.service.ts",
+    "rule": "if user.role === AGENT || user.membership_role === ORG_AGENT: boundedAgentId = user.id",
+    "filter": "AND agent_id = $boundedAgentId AND organization_id = $scopedOrganizationId",
+    "auth": "require-user.ts: status=ACTIVE + session_version"
+  },
+  "each_agent_sees_only_own_data": true,
+  "bounded_by_user_id": true,
+  "bounded_by_org_id": true,
+  "verdict": "PASS"
+}

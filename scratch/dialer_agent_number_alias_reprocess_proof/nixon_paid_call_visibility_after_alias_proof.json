@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-05-25T15:26:38.532Z",
+  "agent": "Nixon Pierre",
+  "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+  "calls": {
+    "total": 437,
+    "paid": 344,
+    "qualified": 204,
+    "paid_qualified": 204
+  },
+  "spend": 5426.78,
+  "book": {
+    "deals": 20,
+    "ap": 19206
+  },
+  "cpa": 271.34,
+  "visible_in_paid_call_cpa": true
+}

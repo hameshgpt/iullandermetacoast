@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-05-26T13:26:43.880Z",
+  "name": "James Plake",
+  "found": true,
+  "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+  "email": "james.plake.jr@gmail.com",
+  "role": "AGENT",
+  "status": "SUSPENDED",
+  "login_status": "INVITE_PENDING",
+  "membership_org": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "written": {
+    "deals": 37,
+    "ap": 34558
+  },
+  "placed": {
+    "deals": 37,
+    "ap": 34558
+  },
+  "calls": {
+    "total": 589,
+    "qualified": 334
+  },
+  "spend": 7913.93,
+  "cancelled_excluded": 10,
+  "has_data": true
+}

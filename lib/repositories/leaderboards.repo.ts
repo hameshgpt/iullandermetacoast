@@ -198,6 +198,8 @@ export async function getLiveLeaderboard(client: PoolClient, period: LivePeriod,
             AND (p.status IS NULL OR p.status NOT IN ('CANCELLED', 'LAPSED', 'SURRENDERED', 'DEATH_CLAIM'))
             AND (pc.commission_status IS NULL OR pc.commission_status != 'CHARGEBACK')
         )
+        AND (u.is_test_data IS NULL OR u.is_test_data = false)
+        AND (a.is_test_data IS NULL OR a.is_test_data = false)
         ${dateClause}
         ${orgFilter}
         GROUP BY u.id, u.first_name, u.last_name, f.spend, f.deals

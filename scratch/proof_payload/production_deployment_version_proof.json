@@ -1,0 +1,9 @@
+{
+  "vercel_production_domain": "https://www.metacoastfinancial.com",
+  "vercel_deployment_url": "https://mcfcompanysite-aobmz72gf-meta-coasts-projects.vercel.app",
+  "commit_hash": "5ca670dc6ed801d9713dbc6504197b22f300148a",
+  "commit_subject": "feat(ad-performance): deploy company spend rollup and campaign groupBy toggle",
+  "build_status": "READY / ACTIVE",
+  "build_passed": true,
+  "timestamp": "2026-05-24T03:39:35.689Z"
+}

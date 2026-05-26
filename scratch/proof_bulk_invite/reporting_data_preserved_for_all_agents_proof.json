@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-05-26T16:08:19.560Z",
+  "agents": [
+    {
+      "name": "James Plake",
+      "user_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "written_deals": 37,
+      "written_ap": 34558,
+      "active_policies": 37,
+      "active_ap": 34558,
+      "calls": 589,
+      "qualified_calls": 334,
+      "spend": 7913.93,
+      "aliases": [
+        "James Plake",
+        "Jimmy",
+        "Agent 2"
+      ],
+      "org": {
+        "name": "Meta Coast Direct",
+        "role": "ORG_AGENT",
+        "reports_to": "22222222-2222-2222-2222-222222222222"
+      },
+      "all_preserved": true
+    },
+    {
+      "name": "Alex Montague",
+      "user_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "written_deals": 11,
+      "written_ap": 14666.64,
+      "active_policies": 11,
+      "active_ap": 14666.64,
+      "calls": 89,
+      "qualified_calls": 57,
+      "spend": 2215.82,
+      "aliases": [
+        "AlexM",
+        "Alex Montague",
+        "Alex M"
+      ],
+      "org": {
+        "name": "Meta Coast Direct",
+        "role": "ORG_AGENT",
+        "reports_to": "22222222-2222-2222-2222-222222222222"
+      },
+      "all_preserved": true
+    },
+    {
+      "name": "John Buckley",
+      "user_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "written_deals": 10,
+      "written_ap": 8115.84,
+      "active_policies": 10,
+      "active_ap": 8115.84,
+      "calls": 300,
+      "qualified_calls": 166,
+      "spend": 4520.48,
+      "aliases": [
+        "John Buckley",
+        "Buckley",
+        "Agent 3"
+      ],
+      "org": {
+        "name": "Meta Coast Direct",
+        "role": "ORG_AGENT",
+        "reports_to": "22222222-2222-2222-2222-222222222222"
+      },
+      "all_preserved": true
+    },
+    {
+      "name": "Danny Belly",
+      "user_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "written_deals": 23,
+      "written_ap": 25393.44,
+      "active_policies": 23,
+      "active_ap": 25393.44,
+      "calls": 199,
+      "qualified_calls": 112,
+      "spend": 3362.37,
+      "aliases": [
+        "Belly",
+        "DJ Belly",
+        "Danny"
+      ],
+      "org": {
+        "name": "Meta Coast Direct",
+        "role": "ORG_AGENT",
+        "reports_to": "22222222-2222-2222-2222-222222222222"
+      },
+      "all_preserved": true
+    }
+  ],
+  "verdict": "PASS"
+}

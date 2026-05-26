@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-05-26T13:26:42.009Z",
+  "breakdown": [
+    {
+      "eligible": true,
+      "timing": "PAID_TODAY",
+      "count": 235
+    }
+  ],
+  "paid_today_ineligible_count": 0,
+  "all_paid_today_eligible": true,
+  "verdict": "PASS"
+}

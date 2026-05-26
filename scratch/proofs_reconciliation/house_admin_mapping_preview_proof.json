@@ -1,0 +1,35 @@
+[
+  {
+    "raw_name": "Kevin",
+    "normalized_name": "Admin/House",
+    "matched_existing_crm_user_id": null,
+    "proposed_new_active_user": false,
+    "proposed_historical_inactive": false,
+    "proposed_house_admin": true,
+    "aliases_needed": true,
+    "confidence": "High",
+    "needs_alex_approval": true
+  },
+  {
+    "raw_name": "Alex",
+    "normalized_name": "Admin/House",
+    "matched_existing_crm_user_id": null,
+    "proposed_new_active_user": false,
+    "proposed_historical_inactive": false,
+    "proposed_house_admin": true,
+    "aliases_needed": true,
+    "confidence": "High",
+    "needs_alex_approval": true
+  },
+  {
+    "raw_name": "House",
+    "normalized_name": "Admin/House",
+    "matched_existing_crm_user_id": null,
+    "proposed_new_active_user": false,
+    "proposed_historical_inactive": false,
+    "proposed_house_admin": true,
+    "aliases_needed": true,
+    "confidence": "High",
+    "needs_alex_approval": true
+  }
+]

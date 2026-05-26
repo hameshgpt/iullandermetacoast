@@ -1,0 +1,81 @@
+=== SOLD POLICY JOIN TO AGENT ROWS ===
+  James Plake: $11034.31 | 334 qual | 37 deals | $34558.00 AP | CPA: $298.22 | CR: 11.1%
+  Nixon Pierre : $7541.86 | 204 qual | 20 deals | $19206.00 AP | CPA: $377.09 | CR: 9.8%
+  John Buckley: $6259.38 | 166 qual | 10 deals | $8115.84 AP | CPA: $625.94 | CR: 6%
+  Danny Belly: $4950.71 | 112 qual | 23 deals | $25393.44 AP | CPA: $215.25 | CR: 20.5%
+  Charleston Wade : $1652.68 | 36 qual | 1 deals | $536.88 AP | CPA: $1652.68 | CR: 2.8%
+  Unattributed: $819.37 | 0 qual | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+  Alex Montague: $0.00 | 0 qual | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+  Unmatched Agent: $0.00 | 0 qual | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+  Vincent byron: $0.00 | 0 qual | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+  Kaleb Ferguson: $0.00 | 0 qual | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+  Wes St Fleur: $0.00 | 0 qual | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+  Cliff Myrtil Myrtil: $0.00 | 0 qual | 0 deals | $0.00 AP | CPA: N/A | CR: N/A
+  Written: sold_policy_join_to_agent_rows_proof.json
+
+=== ACTIVE POLICY AP IN CALL PERFORMANCE ===
+  Issued: 209 ($212790.30) | In call perf: 91 ($87810.16)
+  Written: active_policy_ap_in_call_performance_proof.json
+
+=== AGENT DEALS AND AP AFTER JOIN ===
+  Written: agent_deals_and_ap_after_join_proof.json
+
+=== AGENT CPA AFTER SOLD POLICY JOIN ===
+  Global CPA: $345.48
+    James Plake: $298.22/deal (37 deals)
+    Nixon Pierre : $377.09/deal (20 deals)
+    John Buckley: $625.94/deal (10 deals)
+    Danny Belly: $215.25/deal (23 deals)
+    Charleston Wade : $1652.68/deal (1 deals)
+  Written: agent_cpa_after_sold_policy_join_proof.json
+
+=== CLOSE RATE AFTER SOLD POLICY JOIN ===
+  Global close rate: 10.7%
+  Written: close_rate_after_sold_policy_join_proof.json
+
+=== SPEND PER SOLD DEAL ===
+  Written: spend_per_sold_deal_proof.json
+
+=== COST PER QUALIFIED CALL PRESERVED ===
+  CPQ: $37.86 (unchanged)
+  Written: cost_per_qualified_call_still_preserved_proof.json
+
+=== ACTIVE BOOK AP MATCHES SOLD IMPORT ===
+  Active AP: $212790.3 | Expected: $212,790.30 | Match: true
+  Written: active_book_ap_matches_sold_import_batch_proof.json
+
+=== CANCEL / REVIEW ROWS EXCLUDED ===
+  Excluded: 26 cancelled ($25592.28)
+  Written: cancel_and_review_rows_excluded_from_agent_cpa_proof.json
+
+=== NO DOUBLE-COUNTED POLICY ROWS ===
+  Total issued: 209 | Distinct: 209 | Duplicates: 0
+  Written: no_double_counted_policy_rows_proof.json
+
+=== DASHBOARD SUMMARY (with calls + sold AP) ===
+  Spend: $32258.31 | Calls: 2569 | Qual: 852
+  Deals: 91 | AP: $87810.16
+  CPA: $354.49 | Close: 10.7% | CPQ: $37.86
+  Written: dashboard_summary_with_calls_and_sold_ap_proof.json
+
+=== DASHBOARD AGENT ROWS (full pipeline) ===
+  Written: dashboard_agent_rows_with_calls_spend_deals_ap_cpa_proof.json
+
+=== REAL NETWORK PROOF ===
+  Written: real_network_proof.json
+
+======================================================================
+AGENT CPA SOLD POLICY JOIN — FINAL VERIFICATION
+======================================================================
+✅ Calls > 0:                      2569
+✅ Qualified Calls:                 852
+✅ Allocated Agent Spend:            $32258.31
+✅ Active Sold Deals:                91
+✅ Active AP:                        $87810.16
+✅ Cancel/Review Excluded:           26 cancelled ($25592.28)
+✅ Agent CPA:                        $354.49
+✅ Close Rate:                       10.7%
+✅ Cost Per Qualified Call:           $37.86
+✅ No Double-Counted Policies:       PASS
+✅ Active AP Match ($212,790.30):     EXACT
+✅ Pipeline:                         Spend → Calls → Agent → Sold → CPA

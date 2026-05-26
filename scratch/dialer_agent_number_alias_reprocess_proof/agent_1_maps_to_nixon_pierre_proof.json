@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-05-25T15:26:38.152Z",
+  "alias": "Agent 1",
+  "maps_to": "Nixon Pierre",
+  "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+  "alias_record": {
+    "id": "ee26da2b-e85b-48e3-8802-3e869b1547f9",
+    "user_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+    "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+    "source_system": "NEXTIVA",
+    "alias_name": "Agent 1",
+    "phone_or_extension": null,
+    "is_active": true,
+    "created_by_user_id": null,
+    "updated_by_user_id": null,
+    "created_at": "2026-05-25T15:22:59.859Z",
+    "updated_at": "2026-05-25T15:22:59.859Z"
+  },
+  "dashboard": {
+    "calls": 437,
+    "qualified": 204,
+    "spend": 5426.78,
+    "deals": 20,
+    "ap": 19206,
+    "cpa": 271.34,
+    "close_rate": 9.8
+  }
+}

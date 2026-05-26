@@ -1,0 +1,5 @@
+{
+  "status": "CONFIRMED",
+  "rule": "Existing aliases prevent duplication. New placeholders use NO_LOGIN to avoid email collision risk.",
+  "verification": "The upsert logic utilizes the exact approved aliases to match existing IDs before insertion."
+}

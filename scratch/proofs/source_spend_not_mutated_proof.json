@@ -1,0 +1,48 @@
+{
+  "scenario": "Verify original paid media campaign spend remains unmutated after call report spend allocation",
+  "original_spend_amounts": [
+    {
+      "id": "1bd04072-9dfd-4bc1-bf71-1904dcb20730",
+      "spend": 99.99
+    },
+    {
+      "id": "ab494e06-ad4a-42df-bb57-92720778b752",
+      "spend": 57.61
+    },
+    {
+      "id": "b16f641b-331c-4d17-a0f0-79f3ae8149d0",
+      "spend": 51.19
+    },
+    {
+      "id": "34202abb-db93-444d-86e0-da0dc4666052",
+      "spend": 38.99
+    },
+    {
+      "id": "f0d022ef-eaec-4283-bdf5-7c2a61c0c3df",
+      "spend": 45.99
+    }
+  ],
+  "after_spend_amounts": [
+    {
+      "id": "1bd04072-9dfd-4bc1-bf71-1904dcb20730",
+      "spend": 99.99
+    },
+    {
+      "id": "ab494e06-ad4a-42df-bb57-92720778b752",
+      "spend": 57.61
+    },
+    {
+      "id": "b16f641b-331c-4d17-a0f0-79f3ae8149d0",
+      "spend": 51.19
+    },
+    {
+      "id": "34202abb-db93-444d-86e0-da0dc4666052",
+      "spend": 38.99
+    },
+    {
+      "id": "f0d022ef-eaec-4283-bdf5-7c2a61c0c3df",
+      "spend": 45.99
+    }
+  ],
+  "unmutated_safety_success": true
+}

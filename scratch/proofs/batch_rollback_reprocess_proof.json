@@ -1,0 +1,9 @@
+{
+  "scenario": "Commit Nextiva batch, verify db row counts, then rollback batch",
+  "batch_id": "e7f7af30-2efe-4482-a097-6c25ab4e6abe",
+  "legs_inserted_on_commit": 50,
+  "facts_inserted_on_commit": 17,
+  "legs_remaining_after_rollback": 0,
+  "facts_remaining_after_rollback": 0,
+  "rollback_cascade_success": true
+}
