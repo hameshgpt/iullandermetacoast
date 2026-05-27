@@ -117,6 +117,16 @@ export default function AdminCompReviewPage() {
     const [commissionAmountInput, setCommissionAmountInput] = useState('');
     const [activeAction, setActiveAction] = useState<string | null>(null);
 
+    // Bulk confirmation modal
+    const [bulkModal, setBulkModal] = useState<{
+        action: string;
+        label: string;
+        description: string;
+        statusChange: string;
+        payableChange: boolean;
+    } | null>(null);
+    const [bulkNote, setBulkNote] = useState('');
+
     // Legacy modal state for compatibility
     const [selectedItem, setSelectedItem] = useState<any | null>(null);
     const [note, setNote] = useState('');
@@ -235,9 +245,8 @@ export default function AdminCompReviewPage() {
         finally { setActionLoading(false); }
     }
 
-    async function handleBulkAction(action: 'RECALCULATE' | 'DISMISS') {
-        const bulkNote = prompt(`Enter resolution note for bulk ${action.toLowerCase()}:`);
-        if (!bulkNote) return;
+    async function handleBulkAction(action: string) {
+        if (!bulkNote.trim()) return;
         setActionLoading(true);
         try {
             const res = await fetch(`/api/admin/comp-review/bulk`, {
@@ -248,9 +257,44 @@ export default function AdminCompReviewPage() {
             const data = await res.json();
             if (!res.ok) throw new Error(data.error?.message || 'Bulk action failed');
             alert(`Success: ${data.data.successCount}, Failed: ${data.data.failCount}`);
+            setBulkModal(null);
+            setBulkNote('');
             fetchQueue();
         } catch (err: any) { alert(err.message); }
         finally { setActionLoading(false); }
+    }
+
+    function openBulkConfirmation(action: string) {
+        const BULK_ACTIONS: Record<string, { label: string; description: string; statusChange: string; payableChange: boolean }> = {
+            'MARK_CHARGEBACK': {
+                label: 'Mark Chargeback / Non-Payable',
+                description: 'Sets commission_status to CHARGEBACK, comp_status to CALCULATED, and clears review_reason. These rows will be removed from the review queue and excluded from payable totals.',
+                statusChange: 'commission_status → CHARGEBACK, comp_status → CALCULATED, review_reason → cleared',
+                payableChange: true,
+            },
+            'RESOLVE_REVIEW': {
+                label: 'Resolve Review',
+                description: 'Sets comp_status to CALCULATED and clears review_reason. Removes rows from the review queue but does NOT change commission_status or payment state.',
+                statusChange: 'comp_status → CALCULATED, review_reason → cleared',
+                payableChange: false,
+            },
+            'MARK_PENDING': {
+                label: 'Mark Pending',
+                description: 'Sets commission_status to PENDING. Rows remain in the review queue if they have other review reasons.',
+                statusChange: 'commission_status → PENDING',
+                payableChange: false,
+            },
+            'RECALCULATE': {
+                label: 'Recalculate',
+                description: 'Re-runs the compensation engine for each selected row. Requires active comp rules to produce results.',
+                statusChange: 'comp_status → recalculated (depends on comp engine result)',
+                payableChange: false,
+            },
+        };
+        const config = BULK_ACTIONS[action];
+        if (!config) return;
+        setBulkModal({ action, ...config });
+        setBulkNote('');
     }
 
     const toggleSelect = (id: string) => {
@@ -356,15 +400,24 @@ export default function AdminCompReviewPage() {
                         </select>
 
                         {selectedIds.size > 0 && (
-                            <div className="flex items-center space-x-2 ml-auto">
+                            <div className="flex items-center gap-2 ml-auto flex-wrap">
                                 <span className="text-sm font-medium text-slate-600">{selectedIds.size} selected</span>
-                                <button onClick={() => handleBulkAction('RECALCULATE')} disabled={actionLoading}
+                                <div className="h-4 w-px bg-slate-200" />
+                                <button onClick={() => openBulkConfirmation('RECALCULATE')} disabled={actionLoading}
                                     className="px-3 py-1.5 text-sm bg-brand-navy text-white rounded-md hover:bg-brand-navy/90 disabled:opacity-50">
-                                    Bulk Recalculate
+                                    🔄 Bulk Recalculate
                                 </button>
-                                <button onClick={() => handleBulkAction('DISMISS')} disabled={actionLoading}
+                                <button onClick={() => openBulkConfirmation('MARK_CHARGEBACK')} disabled={actionLoading}
+                                    className="px-3 py-1.5 text-sm bg-red-600 text-white rounded-md hover:bg-red-700 disabled:opacity-50">
+                                    🚫 Mark Chargeback / Non-Payable
+                                </button>
+                                <button onClick={() => openBulkConfirmation('RESOLVE_REVIEW')} disabled={actionLoading}
+                                    className="px-3 py-1.5 text-sm border border-emerald-200 bg-emerald-50 text-emerald-700 rounded-md hover:bg-emerald-100 disabled:opacity-50">
+                                    ✓ Resolve Review
+                                </button>
+                                <button onClick={() => openBulkConfirmation('MARK_PENDING')} disabled={actionLoading}
                                     className="px-3 py-1.5 text-sm border border-slate-200 bg-white text-slate-700 rounded-md hover:bg-slate-50 disabled:opacity-50">
-                                    Bulk Dismiss
+                                    Mark Pending
                                 </button>
                             </div>
                         )}
@@ -727,6 +780,135 @@ export default function AdminCompReviewPage() {
                     </div>
                 </div>
             )}
+            {/* ─── BULK CONFIRMATION MODAL ─── */}
+            {bulkModal && (() => {
+                const affected = filteredItems.filter(i => selectedIds.has(i.id));
+                const totalAP = affected.reduce((s, i) => s + parseFloat(i.annual_premium || '0'), 0);
+                const totalComm = affected.reduce((s, i) => s + parseFloat(i.agent_commission_amount || '0'), 0);
+                const statusCounts: Record<string, number> = {};
+                affected.forEach(i => {
+                    const cs = i.commission_status || 'UNKNOWN';
+                    statusCounts[cs] = (statusCounts[cs] || 0) + 1;
+                });
+                const reasonCounts: Record<string, number> = {};
+                affected.forEach(i => {
+                    const { badges } = formatReviewReason(i.review_reason);
+                    badges.forEach(b => { reasonCounts[b.label] = (reasonCounts[b.label] || 0) + 1; });
+                });
+
+                return (
+                    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm" onClick={e => { if (e.target === e.currentTarget) { setBulkModal(null); setBulkNote(''); } }}>
+                        <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 overflow-hidden">
+                            {/* Header */}
+                            <div className={`px-6 py-4 border-b ${
+                                bulkModal.action === 'MARK_CHARGEBACK' ? 'bg-red-50 border-red-100' :
+                                bulkModal.action === 'RESOLVE_REVIEW' ? 'bg-emerald-50 border-emerald-100' :
+                                'bg-slate-50 border-slate-200'
+                            }`}>
+                                <h3 className="text-lg font-semibold text-slate-800">Confirm Bulk Action</h3>
+                                <p className={`text-sm mt-0.5 ${
+                                    bulkModal.action === 'MARK_CHARGEBACK' ? 'text-red-700' :
+                                    bulkModal.action === 'RESOLVE_REVIEW' ? 'text-emerald-700' :
+                                    'text-slate-500'
+                                }`}>{bulkModal.label}</p>
+                            </div>
+
+                            <div className="px-6 py-5 space-y-4">
+                                {/* Impact Summary */}
+                                <div className="bg-slate-50 rounded-lg border border-slate-200 divide-y divide-slate-200">
+                                    <div className="grid grid-cols-2 gap-x-6 gap-y-3 px-4 py-3">
+                                        <div>
+                                            <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Rows Affected</p>
+                                            <p className="text-lg font-bold text-slate-800">{affected.length}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Total AP Affected</p>
+                                            <p className="text-lg font-bold text-slate-800">{fmt(totalAP)}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Commission Amount</p>
+                                            <p className="text-lg font-bold text-slate-800">{totalComm > 0 ? fmt(totalComm) : '$0.00 (none set)'}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Audit Events</p>
+                                            <p className="text-lg font-bold text-emerald-600">✓ Written per row</p>
+                                        </div>
+                                    </div>
+
+                                    {/* Current statuses */}
+                                    <div className="px-4 py-3">
+                                        <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-1.5">Current Commission Statuses</p>
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {Object.entries(statusCounts).map(([st, cnt]) => (
+                                                <span key={st} className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium ring-1 ring-inset ${statusBadge(st)}`}>
+                                                    {st} <span className="text-[10px] opacity-70">×{cnt}</span>
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* Review reasons */}
+                                    <div className="px-4 py-3">
+                                        <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-1.5">Review Reasons</p>
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {Object.entries(reasonCounts).sort((a,b) => b[1]-a[1]).slice(0,8).map(([reason, cnt]) => (
+                                                <span key={reason} className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-600">
+                                                    {reason} <span className="text-[10px] opacity-70">×{cnt}</span>
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Status change */}
+                                <div className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
+                                    <p className="text-xs font-semibold text-amber-800 mb-1">Status Change</p>
+                                    <p className="text-sm text-amber-700 font-mono">{bulkModal.statusChange}</p>
+                                    {bulkModal.payableChange && (
+                                        <p className="text-xs text-red-700 font-semibold mt-1">⚠ Payable totals WILL change — these rows will be excluded from commission payouts.</p>
+                                    )}
+                                    {!bulkModal.payableChange && (
+                                        <p className="text-xs text-emerald-700 mt-1">✓ Payable totals will NOT change.</p>
+                                    )}
+                                </div>
+
+                                {/* Description */}
+                                <p className="text-sm text-slate-600">{bulkModal.description}</p>
+
+                                {/* Note input */}
+                                <div>
+                                    <label className="block text-xs font-semibold text-slate-600 mb-1">Finance Note (required)</label>
+                                    <textarea
+                                        value={bulkNote}
+                                        onChange={e => setBulkNote(e.target.value)}
+                                        rows={2}
+                                        placeholder="Reason for this bulk action..."
+                                        className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-brand-navy/30 focus:border-brand-navy"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Footer */}
+                            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                                <button onClick={() => { setBulkModal(null); setBulkNote(''); }} className="px-4 py-2 text-sm text-slate-500 hover:text-slate-700">
+                                    Cancel
+                                </button>
+                                <button
+                                    onClick={() => handleBulkAction(bulkModal.action)}
+                                    disabled={!bulkNote.trim() || actionLoading}
+                                    className={`px-5 py-2 text-sm font-medium rounded-md disabled:opacity-50 ${
+                                        bulkModal.action === 'MARK_CHARGEBACK'
+                                            ? 'bg-red-600 text-white hover:bg-red-700'
+                                            : 'bg-brand-navy text-white hover:bg-brand-navy/90'
+                                    }`}
+                                >
+                                    {actionLoading ? 'Processing...' : `Confirm: ${bulkModal.label} (${affected.length} rows)`}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            })()}
         </div>
     );
 }
