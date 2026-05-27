@@ -1,0 +1,10 @@
+{
+  "description": "Agent assignment backfill results",
+  "timestamp": "2026-05-27T15:00:40.202Z",
+  "agents_before": 0,
+  "agents_after": 235,
+  "linked": 235,
+  "unlinked": 4,
+  "unlinked_note": "Non-imported clients (created directly, no sold_import_rows link)",
+  "overwritten": 0
+}

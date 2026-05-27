@@ -1,0 +1,7 @@
+{
+  "description": "Rollback plan for client profile backfill",
+  "timestamp": "2026-05-27T15:00:40.539Z",
+  "rollback_phone": "UPDATE clients SET phone = NULL WHERE import_batch_id IS NOT NULL;",
+  "rollback_agent": "UPDATE clients SET assigned_agent_id = NULL WHERE import_batch_id IS NOT NULL;",
+  "note": "Both rollback statements are safe and idempotent. They only affect imported clients."
+}

@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-05-27T14:57:55.360Z",
+  "missing_phone": {
+    "count": 0,
+    "rows": []
+  },
+  "invalid_phone": {
+    "count": 0,
+    "rows": []
+  },
+  "missing_email": {
+    "count": 235
+  },
+  "missing_state": {
+    "count": 239
+  },
+  "duplicate_phone": {
+    "groups": 7,
+    "rows": [
+      {
+        "phone_normalized": "+13304161541",
+        "cnt": "2"
+      },
+      {
+        "phone_normalized": "+12763404214",
+        "cnt": "2"
+      },
+      {
+        "phone_normalized": "+18055757058",
+        "cnt": "2"
+      },
+      {
+        "phone_normalized": "+14098882288",
+        "cnt": "2"
+      },
+      {
+        "phone_normalized": "+18434890305",
+        "cnt": "2"
+      },
+      {
+        "phone_normalized": "+13092517170",
+        "cnt": "5"
+      },
+      {
+        "phone_normalized": "+18042033796",
+        "cnt": "2"
+      }
+    ]
+  },
+  "ambiguous_agent_link": {
+    "count": 0,
+    "rows": []
+  },
+  "sold_rows_not_linked": {
+    "count": 14,
+    "rows": [
+      {
+        "id": "58f50ba9-6a01-4069-99de-f5e8fef98cbc",
+        "parsed_first_name": "James",
+        "parsed_last_name": "Tietge"
+      },
+      {
+        "id": "96dc5b33-1397-4dd8-a146-024ddd48efb5",
+        "parsed_first_name": "Curt",
+        "parsed_last_name": "Wilson"
+      },
+      {
+        "id": "dfc40592-322a-40ef-9c45-a4145ab94450",
+        "parsed_first_name": "Holli",
+        "parsed_last_name": "Barger"
+      },
+      {
+        "id": "bdeed493-3e38-4caa-a4d1-8d82d2164061",
+        "parsed_first_name": "Heath ",
+        "parsed_last_name": "Allen"
+      },
+      {
+        "id": "9ebb68e9-4729-4041-9863-3f24404684d5",
+        "parsed_first_name": "Devon",
+        "parsed_last_name": "Williams"
+      },
+      {
+        "id": "b8410664-c8c6-4255-bd70-e8f478d036f1",
+        "parsed_first_name": "Miguel",
+        "parsed_last_name": "GONZALEZ"
+      },
+      {
+        "id": "2b80e3fa-7fae-4a64-b43f-fa6ac09b3894",
+        "parsed_first_name": "NEVAEH",
+        "parsed_last_name": " HENDERSON"
+      },
+      {
+        "id": "4a82cc47-4d04-4551-8be2-67877a801dd8",
+        "parsed_first_name": "Adam",
+        "parsed_last_name": "Stdenis"
+      },
+      {
+        "id": "8bcbe069-9b8f-46de-a705-04359058f52c",
+        "parsed_first_name": "Ada",
+        "parsed_last_name": "Fogal"
+      },
+      {
+        "id": "f659de96-b936-46c0-925f-90f7c4a0f6a9",
+        "parsed_first_name": "Debbie ",
+        "parsed_last_name": "White"
+      },
+      {
+        "id": "66dbc55a-18a2-4005-82b6-31d2f5b87ee0",
+        "parsed_first_name": "LARRY",
+        "parsed_last_name": "WHITE"
+      },
+      {
+        "id": "6b68962b-5aed-4612-b305-4c19bfb72aac",
+        "parsed_first_name": "Marco",
+        "parsed_last_name": ""
+      },
+      {
+        "id": "c7ef6b2f-d11c-4500-9949-63bf73a4d25e",
+        "parsed_first_name": "ANDRE",
+        "parsed_last_name": "PORSCHE"
+      },
+      {
+        "id": "f8668bf3-8f51-42df-99bf-9a15b9662551",
+        "parsed_first_name": "Karen",
+        "parsed_last_name": "Grantham "
+      }
+    ]
+  },
+  "commission_status_distribution": {
+    "rows": [
+      {
+        "commission_status": "PENDING",
+        "cnt": "83"
+      },
+      {
+        "commission_status": "PAID",
+        "cnt": "81"
+      },
+      {
+        "commission_status": "POST_DATED",
+        "cnt": "45"
+      },
+      {
+        "commission_status": "CHARGEBACK",
+        "cnt": "26"
+      }
+    ]
+  }
+}

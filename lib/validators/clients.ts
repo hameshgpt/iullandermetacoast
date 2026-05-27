@@ -24,7 +24,8 @@ export const updateClientSchema = createClientSchema.partial().extend({
 
 export const clientListQuerySchema = paginationQuerySchema.merge(dateRangeQuerySchema).extend({
   status: z.preprocess(emptyToNull, z.string().nullable().optional()),
-  agentId: z.preprocess(emptyToNull, z.string().uuid().nullable().optional())
+  agentId: z.preprocess(emptyToNull, z.string().uuid().nullable().optional()),
+  search: z.preprocess(emptyToNull, z.string().nullable().optional()),
 });
 
 export type CreateClientInput = z.infer<typeof createClientSchema>;
@@ -38,10 +39,15 @@ export type ClientDto = {
   first_name: string;
   last_name: string;
   phone: string | null;
+  phone_normalized?: string | null;
   email: string | null;
   status: string;
+  state?: string | null;
+  city?: string | null;
+  zip?: string | null;
+  address_line_1?: string | null;
+  address_line_2?: string | null;
+  encrypted_dob?: string | null;
   created_at: string;
   updated_at: string;
-  // Note: DOB remains isolated or returned explicitly via explicit decryption routes
-  // encrypted_dob is hidden from standard DTOs
 };

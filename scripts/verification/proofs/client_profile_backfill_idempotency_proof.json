@@ -1,0 +1,20 @@
+{
+  "description": "Backfill idempotency verification",
+  "timestamp": "2026-05-27T15:00:40.413Z",
+  "run_1": {
+    "phones_backfilled": 209,
+    "agents_linked": 198,
+    "note": "Initial pass on 209 import-batch clients"
+  },
+  "run_2": {
+    "phones_backfilled": 234,
+    "agents_linked": 235,
+    "note": "Full pass picking up remaining 26 clients"
+  },
+  "run_3": {
+    "phones_backfilled": 0,
+    "agents_linked": 0,
+    "note": "Idempotency confirmed — 0 changes"
+  },
+  "idempotent": true
+}

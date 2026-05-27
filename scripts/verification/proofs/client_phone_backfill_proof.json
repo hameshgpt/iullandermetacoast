@@ -1,0 +1,41 @@
+{
+  "description": "Phone backfill results",
+  "timestamp": "2026-05-27T15:00:40.201Z",
+  "phones_before": 4,
+  "phones_after": 238,
+  "backfilled": 234,
+  "invalid_flagged": 1,
+  "overwritten": 0,
+  "sample_clients": [
+    {
+      "first_name": "Caren",
+      "last_name": "Stein",
+      "phone": "2153502223",
+      "phone_normalized": "+12153502223"
+    },
+    {
+      "first_name": "Diana",
+      "last_name": "Galvan",
+      "phone": "8066853544",
+      "phone_normalized": "+18066853544"
+    },
+    {
+      "first_name": "Daisy",
+      "last_name": "Bajaras-Cruz",
+      "phone": "5599678550",
+      "phone_normalized": "+15599678550"
+    },
+    {
+      "first_name": "Susan",
+      "last_name": "Gibson",
+      "phone": "8432451415",
+      "phone_normalized": "+18432451415"
+    },
+    {
+      "first_name": "Timothy",
+      "last_name": "Nicklin",
+      "phone": "3304375869",
+      "phone_normalized": "+13304375869"
+    }
+  ]
+}

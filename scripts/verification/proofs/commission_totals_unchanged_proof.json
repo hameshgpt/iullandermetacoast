@@ -1,0 +1,15 @@
+{
+  "description": "Commission totals unchanged after client profile backfill",
+  "timestamp": "2026-05-27T15:00:40.539Z",
+  "locked_totals": {
+    "rows": 235,
+    "ap": "$238,382.58",
+    "paid": "$21,071.43"
+  },
+  "current_totals": {
+    "rows": 235,
+    "ap": "$238382.58",
+    "paid": "$21071.43"
+  },
+  "match": true
+}

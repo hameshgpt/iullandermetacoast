@@ -1,0 +1,15 @@
+{
+  "description": "No duplicate applications or policies created during backfill",
+  "timestamp": "2026-05-27T15:00:40.455Z",
+  "applications": {
+    "before": 235,
+    "after": 235,
+    "delta": 0
+  },
+  "policies": {
+    "before": 260,
+    "after": 260,
+    "delta": 0
+  },
+  "duplicates_created": false
+}

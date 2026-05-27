@@ -1,0 +1,50 @@
+{
+  "description": "ClientDto fields returned by /api/clients and /api/clients/[id]",
+  "timestamp": "2026-05-27T15:00:40.202Z",
+  "list_endpoint_fields": [
+    "id",
+    "source_lead_id",
+    "assigned_agent_id",
+    "first_name",
+    "last_name",
+    "phone",
+    "phone_normalized",
+    "email",
+    "status",
+    "city",
+    "state",
+    "zip",
+    "created_at",
+    "updated_at",
+    "agent_name",
+    "policy_count",
+    "active_ap"
+  ],
+  "detail_endpoint_fields": [
+    "id",
+    "source_lead_id",
+    "assigned_agent_id",
+    "first_name",
+    "last_name",
+    "phone",
+    "phone_normalized",
+    "email",
+    "status",
+    "state",
+    "city",
+    "zip",
+    "address_line_1",
+    "address_line_2",
+    "encrypted_dob",
+    "created_at",
+    "updated_at",
+    "agent_name"
+  ],
+  "new_features": [
+    "status filter",
+    "search filter (name, phone, email)",
+    "agent_name JOIN",
+    "policy_count aggregate",
+    "active_ap aggregate"
+  ]
+}

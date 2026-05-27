@@ -1,0 +1,40 @@
+{
+  "description": "Non-imported clients retain original values — backfill only touches import_batch_id clients",
+  "timestamp": "2026-05-27T15:00:40.498Z",
+  "non_imported_clients": [
+    {
+      "id": "850bd659-b078-4916-ba31-61f216fdb7b4",
+      "first_name": "Test",
+      "last_name": "Client",
+      "phone": "555-555-5555",
+      "email": "client@test-comp-engine.com",
+      "assigned_agent_id": null
+    },
+    {
+      "id": "21a5f10f-1a6f-4052-b7e1-289b212653f5",
+      "first_name": "Test",
+      "last_name": "Client",
+      "phone": "555-555-5555",
+      "email": "client@test-comp-engine.com",
+      "assigned_agent_id": null
+    },
+    {
+      "id": "c37986a9-856e-410e-bb35-8d7413e860df",
+      "first_name": "Test",
+      "last_name": "Client",
+      "phone": "555-555-5555",
+      "email": "client@test-comp-engine.com",
+      "assigned_agent_id": null
+    },
+    {
+      "id": "08a1a835-3e4c-4050-a69f-1586fd72ec7e",
+      "first_name": "Test",
+      "last_name": "Client",
+      "phone": "555-555-5555",
+      "email": "test_client_1779020998227@metacoast.com",
+      "assigned_agent_id": null
+    }
+  ],
+  "note": "These 4 clients were created directly (not from sold import) and were not modified by the backfill script",
+  "overwritten": false
+}

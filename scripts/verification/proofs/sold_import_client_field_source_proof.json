@@ -1,0 +1,32 @@
+{
+  "description": "CSV columns available in sold_import_rows.raw_row_json",
+  "timestamp": "2026-05-27T15:00:40.160Z",
+  "csv_columns_present": [
+    "Agency Pay Date",
+    "Agent",
+    "Annual Premium",
+    "Carrier",
+    "Column 1",
+    "Column 1_1",
+    "Commission",
+    "Face Amount",
+    "First Name",
+    "Last Name",
+    "Lead Source",
+    "Notes",
+    "PAID TODAY",
+    "Phone Number",
+    "Post Date",
+    "Previous carrier "
+  ],
+  "columns_NOT_present": [
+    "Email",
+    "State",
+    "City",
+    "ZIP",
+    "DOB",
+    "Date of Birth",
+    "Address"
+  ],
+  "note": "Email, State, City, ZIP, DOB, and Address are NOT in the uploaded sold sheet CSV"
+}

@@ -1,0 +1,49 @@
+{
+  "description": "Client profile field population after backfill",
+  "timestamp": "2026-05-27T15:00:40.115Z",
+  "total_clients": 239,
+  "fields": {
+    "phone": {
+      "populated": 238,
+      "missing": 1
+    },
+    "phone_normalized": {
+      "populated": 235,
+      "missing": 4
+    },
+    "email": {
+      "populated": 4,
+      "missing": 235,
+      "note": "Not in sold sheet CSV"
+    },
+    "state": {
+      "populated": 0,
+      "missing": 239,
+      "note": "Not in sold sheet CSV"
+    },
+    "city": {
+      "populated": 0,
+      "missing": 239,
+      "note": "Not in sold sheet CSV"
+    },
+    "zip": {
+      "populated": 0,
+      "missing": 239,
+      "note": "Not in sold sheet CSV"
+    },
+    "address": {
+      "populated": 0,
+      "missing": 239,
+      "note": "Not in sold sheet CSV"
+    },
+    "dob": {
+      "populated": 0,
+      "missing": 239,
+      "note": "Not in sold sheet CSV"
+    },
+    "assigned_agent_id": {
+      "populated": 235,
+      "missing": 4
+    }
+  }
+}

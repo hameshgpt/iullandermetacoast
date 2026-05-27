@@ -1,0 +1,8 @@
+{
+  "description": "No duplicate clients created during backfill",
+  "timestamp": "2026-05-27T15:00:40.454Z",
+  "before": 239,
+  "after": 239,
+  "delta": 0,
+  "duplicates_created": false
+}

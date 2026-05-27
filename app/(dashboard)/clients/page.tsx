@@ -21,9 +21,14 @@ interface ClientRow {
     last_name: string;
     email: string | null;
     phone: string | null;
+    phone_normalized: string | null;
     status: string;
     state: string | null;
     source_lead_id: string | null;
+    assigned_agent_id: string | null;
+    agent_name: string | null;
+    policy_count: number | null;
+    active_ap: number | null;
 }
 
 const formatPhone = (phone?: string | null) => {
@@ -33,6 +38,11 @@ const formatPhone = (phone?: string | null) => {
     const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
     if (match) return `(${match[1]}) ${match[2]}-${match[3]}`;
     return phone;
+};
+
+const fmtCurrency = (v: number | null) => {
+    if (v === null || v === undefined) return '-';
+    return `$${Math.round(v).toLocaleString()}`;
 };
 
 export default function ClientsListPage() {
@@ -70,8 +80,11 @@ export default function ClientsListPage() {
             </Badge>
         )},
         { header: 'Email', cell: (r) => <span className="text-[13px] font-normal text-slate-500">{r.email || '-'}</span> },
-        { header: 'Phone', cell: (r) => <span className="tracking-tight text-[13px] font-medium text-slate-500">{formatPhone(r.phone)}</span> },
+        { header: 'Phone', cell: (r) => <span className="tracking-tight text-[13px] font-medium text-slate-500">{formatPhone(r.phone ?? r.phone_normalized)}</span> },
         { header: 'State', cell: (r) => <span className="text-[12px] font-medium text-slate-500 tracking-wide">{r.state || '-'}</span> },
+        { header: 'Agent', cell: (r) => <span className="text-[13px] font-medium text-slate-600 max-w-[120px] truncate">{r.agent_name || '-'}</span> },
+        { header: 'Policies', cell: (r) => <span className="text-[13px] font-medium text-slate-500 text-right">{r.policy_count ?? '-'}</span> },
+        { header: 'Active AP', cell: (r) => <span className="text-[13px] font-medium tracking-tight text-emerald-700">{fmtCurrency(r.active_ap)}</span> },
         { header: 'Source', cell: (r) => r.source_lead_id ? <span className="text-[11px] font-medium bg-slate-50 text-slate-600 px-2.5 py-1 rounded-md border border-slate-200 flex items-center w-max gap-1">Converted</span> : <span className="text-[11px] font-medium text-slate-500 px-2.5 py-1 flex items-center w-max gap-1">Direct</span> }
     ];
 
