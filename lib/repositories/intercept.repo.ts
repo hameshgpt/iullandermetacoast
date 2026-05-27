@@ -142,7 +142,7 @@ export async function fetchInterceptReport(
         ? (() => { values.push(`%${filters.campaign}%`); return `AND COALESCE(l_direct.raw_source_data->>'utm_campaign', l_indirect.raw_source_data->>'utm_campaign', 'Organic') ILIKE $${idx++}`; })()
         : '';
     const carrierClause = filters.previousCarrier
-        ? (() => { values.push(`%${filters.previousCarrier}%`); return `AND COALESCE(pc.name, 'Unknown') ILIKE $${idx++}`; })()
+        ? (() => { values.push(`%${filters.previousCarrier}%`); return `AND pcn.prev_carrier_resolved ILIKE $${idx++}`; })()
         : '';
     const agentClause = filters.agentId
         ? (() => { values.push(filters.agentId); return `AND c.assigned_agent_id = $${idx++}`; })()
@@ -153,6 +153,86 @@ export async function fetchInterceptReport(
 
     const sql = `
         WITH
+        -- ⓪ Normalize previous carrier names from sold sheet raw data
+        --    Priority: 1) carriers table via previous_carrier_id, 2) sold_import_rows raw JSON, 3) Unknown
+        --    Case-insensitive normalization collapses aliases (tru stage / TruStage / TRUSTAGE → TruStage)
+        prev_carrier_norm AS (
+            SELECT
+                a.id AS application_id,
+                CASE
+                    WHEN pc.name IS NOT NULL AND pc.name != 'Unknown' THEN pc.name
+                    ELSE (
+                        SELECT CASE LOWER(TRIM(COALESCE(sir_inner.raw_row_json::jsonb->>'Previous carrier ', '')))
+                            WHEN '' THEN NULL
+                            WHEN 'n/a' THEN NULL
+                            WHEN 'na' THEN NULL
+                            WHEN 'none' THEN NULL
+                            WHEN 'nonr' THEN NULL
+                            WHEN '-' THEN NULL
+                            -- TruStage aliases
+                            WHEN 'trustage' THEN 'TruStage'
+                            WHEN 'tru stage' THEN 'TruStage'
+                            WHEN 'truestage' THEN 'TruStage'
+                            WHEN 'tru' THEN 'TruStage'
+                            -- AIG / American General aliases
+                            WHEN 'aig' THEN 'American General / AIG'
+                            WHEN 'american general' THEN 'American General / AIG'
+                            WHEN 'agi' THEN 'American General / AIG'
+                            WHEN 'aig/ref' THEN 'American General / AIG'
+                            -- Lincoln Heritage aliases
+                            WHEN 'lincoln heritage' THEN 'Lincoln Heritage'
+                            WHEN 'lincolin heritage' THEN 'Lincoln Heritage'
+                            WHEN 'lincoln herritage' THEN 'Lincoln Heritage'
+                            WHEN 'lincoln' THEN 'Lincoln Heritage'
+                            -- Colonial Penn aliases
+                            WHEN 'colonial penn' THEN 'Colonial Penn'
+                            -- Bankers Life aliases
+                            WHEN 'bankers life' THEN 'Bankers Life'
+                            -- Primerica
+                            WHEN 'primerica' THEN 'Primerica'
+                            -- Globe Life
+                            WHEN 'globe' THEN 'Globe Life'
+                            -- Foresters
+                            WHEN 'foresters' THEN 'Foresters'
+                            -- Mutual of Omaha
+                            WHEN 'mutual of omaha' THEN 'Mutual of Omaha'
+                            WHEN 'moo' THEN 'Mutual of Omaha'
+                            -- American Income Life
+                            WHEN 'american income' THEN 'American Income Life'
+                            WHEN 'american income life' THEN 'American Income Life'
+                            -- Pacific Life
+                            WHEN 'pacific life' THEN 'Pacific Life'
+                            -- New York Life
+                            WHEN 'new york life' THEN 'New York Life'
+                            -- Referral (keep as-is, not a carrier)
+                            WHEN 'referral' THEN 'Referral'
+                            WHEN 'refferal' THEN 'Referral'
+                            -- Americo (previous carrier, not current)
+                            WHEN 'americo' THEN 'Americo'
+                            -- Humana
+                            WHEN 'humana' THEN 'Humana'
+                            ELSE
+                                -- Secondary: prefix/pattern matching for compound names
+                                CASE
+                                    WHEN LOWER(TRIM(COALESCE(sir_inner.raw_row_json::jsonb->>'Previous carrier ', ''))) LIKE 'trustage%' THEN 'TruStage'
+                                    WHEN LOWER(TRIM(COALESCE(sir_inner.raw_row_json::jsonb->>'Previous carrier ', ''))) LIKE 'tru stage%' THEN 'TruStage'
+                                    WHEN LOWER(TRIM(COALESCE(sir_inner.raw_row_json::jsonb->>'Previous carrier ', ''))) LIKE 'referal%' THEN 'Referral'
+                                    WHEN LOWER(TRIM(COALESCE(sir_inner.raw_row_json::jsonb->>'Previous carrier ', ''))) LIKE 'refferal%' THEN 'Referral'
+                                    WHEN LOWER(TRIM(COALESCE(sir_inner.raw_row_json::jsonb->>'Previous carrier ', ''))) LIKE 'aig%' THEN 'American General / AIG'
+                                    ELSE INITCAP(TRIM(sir_inner.raw_row_json::jsonb->>'Previous carrier '))
+                                END
+                        END
+                        FROM policies p_sir
+                        JOIN sold_import_rows sir_inner ON sir_inner.target_policy_id = p_sir.id
+                        WHERE p_sir.application_id = a.id
+                        LIMIT 1
+                    )
+                END AS prev_carrier_resolved
+            FROM applications a
+            LEFT JOIN carriers pc ON a.previous_carrier_id = pc.id
+            WHERE a.status = 'ISSUED'
+        ),
+
         -- ① Base application grain.
         --    Joins lead via applications.lead_source_id (direct FK) first,
         --    falls back via clients.source_lead_id for legacy records.
@@ -167,7 +247,7 @@ export async function fetchInterceptReport(
                 a.term_years,
                 a.product_variant,
                 COALESCE(a.annual_premium, 0)                                   AS annual_premium,
-                COALESCE(pc.name, 'Unknown')                                    AS previous_carrier_name,
+                COALESCE(pcn.prev_carrier_resolved, 'Unknown')                  AS previous_carrier_name,
                 c.assigned_agent_id,
                 a.client_id,
 
@@ -207,7 +287,7 @@ export async function fetchInterceptReport(
 
             FROM applications a
             JOIN clients c ON a.client_id = c.id
-            LEFT JOIN carriers pc ON a.previous_carrier_id = pc.id
+            JOIN prev_carrier_norm pcn ON pcn.application_id = a.id
             -- Direct lead FK on application (preferred path)
             LEFT JOIN leads l_direct ON l_direct.id = a.lead_source_id
             -- Indirect lead via client.source_lead_id (fallback for older records)
@@ -323,7 +403,7 @@ export async function fetchInterceptReport(
                 -- True policy total
                 SUM(policy_count)                                                AS policies_placed,
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status::text = 'IN_FORCE')::numeric
+                    COUNT(*) FILTER (WHERE policy_status::text IN ('IN_FORCE', 'ACTIVE'))::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
@@ -346,7 +426,7 @@ export async function fetchInterceptReport(
                 SUM(policy_count)                                                AS policy_count,
                 -- Placement rate: % of sold applications that yield an IN_FORCE policy
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status::text = 'IN_FORCE')::numeric
+                    COUNT(*) FILTER (WHERE policy_status::text IN ('IN_FORCE', 'ACTIVE'))::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
@@ -369,7 +449,7 @@ export async function fetchInterceptReport(
                 -- True policy total
                 SUM(policy_count)                                                AS policy_count,
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status::text = 'IN_FORCE')::numeric
+                    COUNT(*) FILTER (WHERE policy_status::text IN ('IN_FORCE', 'ACTIVE'))::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,
@@ -392,7 +472,7 @@ export async function fetchInterceptReport(
                 -- True policy total
                 SUM(policy_count)                                                AS policy_count,
                 ROUND(
-                    COUNT(*) FILTER (WHERE policy_status::text = 'IN_FORCE')::numeric
+                    COUNT(*) FILTER (WHERE policy_status::text IN ('IN_FORCE', 'ACTIVE'))::numeric
                     / NULLIF(COUNT(*)::numeric, 0) * 100
                 )::int                                                           AS placement_rate,
                 SUM(annual_premium)                                              AS annual_premium,

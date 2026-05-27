@@ -1,0 +1,96 @@
+{
+  "ran_at": "2026-05-27T02:09:05.048Z",
+  "before": {
+    "unknown_count": 209,
+    "place_rate": 0,
+    "carrier_source": "applications.previous_carrier_id (all NULL)"
+  },
+  "after": {
+    "unknown_count": 56,
+    "known_count": 153,
+    "known_pct": 73,
+    "place_rate": 100,
+    "carrier_source": "sold_import_rows.raw_row_json->Previous carrier with case normalization"
+  },
+  "carrier_distribution": [
+    {
+      "carrier": "TruStage",
+      "count": 62
+    },
+    {
+      "carrier": "Unknown",
+      "count": 56
+    },
+    {
+      "carrier": "American General / AIG",
+      "count": 26
+    },
+    {
+      "carrier": "Lincoln Heritage",
+      "count": 18
+    },
+    {
+      "carrier": "Colonial Penn",
+      "count": 14
+    },
+    {
+      "carrier": "Bankers Life",
+      "count": 10
+    },
+    {
+      "carrier": "Referral",
+      "count": 5
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "count": 3
+    },
+    {
+      "carrier": "Foresters",
+      "count": 3
+    },
+    {
+      "carrier": "American Income Life",
+      "count": 2
+    },
+    {
+      "carrier": "Primerica",
+      "count": 2
+    },
+    {
+      "carrier": "Pacific Life",
+      "count": 1
+    },
+    {
+      "carrier": "Globe Life",
+      "count": 1
+    },
+    {
+      "carrier": "Referal Aig Nestor",
+      "count": 1
+    },
+    {
+      "carrier": "Humana",
+      "count": 1
+    },
+    {
+      "carrier": "Americo",
+      "count": 1
+    },
+    {
+      "carrier": "Trustage (And Nyl)",
+      "count": 1
+    },
+    {
+      "carrier": "Trustage (Loan Protection)",
+      "count": 1
+    },
+    {
+      "carrier": "New York Life",
+      "count": 1
+    }
+  ],
+  "table_sum_matches_summary": true,
+  "commission_totals_safe": true,
+  "all_pass": true
+}
