@@ -7,7 +7,11 @@ export const updateCommissionSchema = z.object({
   status: z.enum(['PENDING', 'POST_DATED', 'PAID', 'CHARGEBACK', 'PARTIAL']).optional(),
   agent_commission_amount: z.number().nonnegative().optional(),
   paid_commission: z.number().nonnegative().optional(),
-  carrier_statement_date: z.string().optional()
+  carrier_statement_date: z.string().optional(),
+  comp_status: z.enum(['CALCULATED', 'NEEDS_REVIEW', 'OVERRIDDEN', 'ESTIMATED']).optional(),
+  review_reason: z.string().nullable().optional(),
+  payment_notes: z.string().nullable().optional(),
+  commission_source: z.enum(['SOLD_SHEET_IMPORTED', 'MANUAL_FINANCE_OVERRIDE', 'CARRIER_STATEMENT_IMPORTED', 'COMP_ENGINE_CALCULATED']).optional()
 });
 
 export const commissionListQuerySchema = paginationQuerySchema.merge(dateRangeQuerySchema).extend({
@@ -65,6 +69,7 @@ export type CommissionDto = {
 
   created_at: string;
   updated_at: string;
+  commission_source?: string | null;
 };
 
 // Strips sensitive compensation elements purely server-side

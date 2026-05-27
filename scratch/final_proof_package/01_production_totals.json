@@ -1,0 +1,71 @@
+{
+  "section": "1. LOCKED PRODUCTION TOTALS",
+  "before_values_locked_at_backfill_approval": {
+    "total_commission_rows": "235",
+    "submitted_premium": "$238,382.58",
+    "total_paid": "$21,071.43",
+    "post_dated": "$731.70",
+    "chargebacks": "$1,719.13",
+    "needs_review": "153"
+  },
+  "after_values_current": {
+    "total_commission_rows": "235",
+    "submitted_premium": "$238,382.58",
+    "total_agency_gross": "$0.00",
+    "total_agent_commission": "$23,522.26",
+    "total_paid": "$21,071.43",
+    "total_post_dated": "$731.70",
+    "total_chargebacks": "$1,719.13",
+    "total_pending_commission": "$0.00",
+    "needs_review_count": "153",
+    "missing_amount_count": "146",
+    "total_net_margin": "$0.00"
+  },
+  "match_verification": {
+    "total_rows_match": true,
+    "ap_match": true,
+    "paid_match": true,
+    "post_dated_match": true,
+    "chargebacks_match": true,
+    "needs_review_match": true,
+    "ALL_MATCH": true
+  },
+  "source_breakdown": [
+    {
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "cnt": "260",
+      "ap": "260382.58",
+      "agent_comm": "23522.26"
+    }
+  ],
+  "status_breakdown": [
+    {
+      "commission_status": "PENDING",
+      "cnt": "83",
+      "ap": "78578.68",
+      "agent_comm": "0",
+      "paid": "0.00"
+    },
+    {
+      "commission_status": "PAID",
+      "cnt": "81",
+      "ap": "89526.78",
+      "agent_comm": "21071.43",
+      "paid": "21071.43"
+    },
+    {
+      "commission_status": "CHARGEBACK",
+      "cnt": "26",
+      "ap": "25592.28",
+      "agent_comm": "1719.13",
+      "paid": "0.00"
+    },
+    {
+      "commission_status": "POST_DATED",
+      "cnt": "45",
+      "ap": "44684.84",
+      "agent_comm": "731.70",
+      "paid": "0.00"
+    }
+  ]
+}

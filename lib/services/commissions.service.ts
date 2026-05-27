@@ -8,15 +8,22 @@ import { decryptString } from '../security/crypto';
 
 export async function updateCommissionService(user: AppUser, id: string, payload: UpdateCommissionInput): Promise<CommissionDto> {
     return await withDbSessionContext(user, async (client) => {
-        // Enforce RBAC natively defensively ensuring Admin isolation globally despite valid API scopes
-        if (!['ADMIN'].includes(user.role)) {
+        // Enforce RBAC: ADMIN and OPS can mutate commission rows
+        if (!['ADMIN', 'OPS'].includes(user.role)) {
             throw new ApiErrorResponse('Only operational staff can manipulate financial commission limits natively.', AppErrorCodes.FORBIDDEN, 403);
         }
 
         const existingCommission = await getCommissionById(client, id);
         if (!existingCommission) throw new ApiErrorResponse('Commission bound not found.', AppErrorCodes.NOT_FOUND, 404);
 
-        const updatedCommission = await updateCommission(client, id, payload);
+        // Default commission_source to MANUAL_FINANCE_OVERRIDE for manual UI changes
+        // unless the caller explicitly provides a source (e.g., CARRIER_STATEMENT_IMPORTED from statement apply)
+        const effectivePayload = {
+            ...payload,
+            commission_source: payload.commission_source || 'MANUAL_FINANCE_OVERRIDE' as const
+        };
+
+        const updatedCommission = await updateCommission(client, id, effectivePayload);
 
         await writeAuditLog(client, user.id, 'COMMISSION_UPDATED', 'COMMISSION', id, existingCommission, updatedCommission, 'UI_ADMIN');
         

@@ -1,0 +1,58 @@
+{
+  "phase": "Phase 5: UX Improvements + CSV Export",
+  "files_created": [
+    "app/api/commissions/export/route.ts"
+  ],
+  "files_modified": [
+    "app/(dashboard)/commissions/page.tsx",
+    "lib/repositories/commissions.repo.ts"
+  ],
+  "features": {
+    "csv_export": {
+      "endpoint": "/api/commissions/export",
+      "filters": [
+        "status",
+        "compStatus",
+        "source"
+      ],
+      "org_scoped": true,
+      "roles": [
+        "ADMIN",
+        "OPS"
+      ]
+    },
+    "review_queue_link": {
+      "target": "/admin/comp-review",
+      "badge_count_from": "summary.needs_review_count",
+      "visible_for": [
+        "ADMIN",
+        "OPS"
+      ]
+    },
+    "needs_review_filter": {
+      "added_to_status_dropdown": true,
+      "value": "NEEDS_REVIEW"
+    },
+    "source_column": {
+      "visible_for": [
+        "ADMIN",
+        "OPS"
+      ],
+      "color_coded": {
+        "SOLD_SHEET_IMPORTED": "blue (Import)",
+        "COMP_ENGINE_CALCULATED": "green (Engine)",
+        "MANUAL_FINANCE_OVERRIDE": "gray (Manual)",
+        "CARRIER_STATEMENT_IMPORTED": "purple (Statement)"
+      }
+    },
+    "missing_amount_card": {
+      "count": 146,
+      "shown_in": "Needs Review KPI card",
+      "condition": "comp_status=NEEDS_REVIEW AND (agent_commission_amount IS NULL OR =0)"
+    }
+  },
+  "production_build": "PASS",
+  "typecheck": "PASS",
+  "production_totals_unchanged": true,
+  "all_phases_complete": true
+}

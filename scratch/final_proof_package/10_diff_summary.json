@@ -1,0 +1,140 @@
+{
+  "section": "10. FINAL DIFF SUMMARY",
+  "migrations": [
+    {
+      "file": "migrations/061_commission_source.sql",
+      "action": "NEW",
+      "desc": "commission_source column + CHECK + indexes"
+    },
+    {
+      "file": "migrations/062_commission_statement_staging.sql",
+      "action": "NEW",
+      "desc": "commission_statement_batches + commission_statement_rows tables"
+    }
+  ],
+  "services_repos": [
+    {
+      "file": "lib/services/compensation.engine.ts",
+      "action": "MODIFIED",
+      "desc": "Tagged engine output with COMP_ENGINE_CALCULATED"
+    },
+    {
+      "file": "lib/services/commissions.service.ts",
+      "action": "MODIFIED",
+      "desc": "Extended RBAC for OPS, manual source defaults"
+    },
+    {
+      "file": "lib/services/statement-import.service.ts",
+      "action": "NEW",
+      "desc": "Statement upload/list service with RBAC + audit"
+    },
+    {
+      "file": "lib/services/statement-matching.service.ts",
+      "action": "NEW",
+      "desc": "Conservative matching engine + apply logic"
+    },
+    {
+      "file": "lib/repositories/commissions.repo.ts",
+      "action": "MODIFIED",
+      "desc": "Added source column, missing_amount_count"
+    },
+    {
+      "file": "lib/repositories/statement-import.repo.ts",
+      "action": "NEW",
+      "desc": "Statement batch/row CRUD + rollups"
+    }
+  ],
+  "api_routes": [
+    {
+      "file": "app/api/commissions/statements/route.ts",
+      "action": "NEW",
+      "desc": "POST upload + GET list"
+    },
+    {
+      "file": "app/api/commissions/statements/[id]/route.ts",
+      "action": "NEW",
+      "desc": "GET batch detail + rows"
+    },
+    {
+      "file": "app/api/commissions/statements/[id]/match/route.ts",
+      "action": "NEW",
+      "desc": "POST run matching"
+    },
+    {
+      "file": "app/api/commissions/statements/[id]/apply/route.ts",
+      "action": "NEW",
+      "desc": "POST apply selected rows (ADMIN only)"
+    },
+    {
+      "file": "app/api/commissions/export/route.ts",
+      "action": "NEW",
+      "desc": "GET CSV export"
+    },
+    {
+      "file": "app/api/commissions/[id]/route.ts",
+      "action": "MODIFIED",
+      "desc": "Extended RBAC for OPS"
+    }
+  ],
+  "ui_pages_components": [
+    {
+      "file": "app/(dashboard)/admin/finance/statements/carriers/page.tsx",
+      "action": "NEW",
+      "desc": "Carrier statement import page"
+    },
+    {
+      "file": "app/(dashboard)/admin/finance/reconciliation/page.tsx",
+      "action": "MODIFIED",
+      "desc": "Added statement import link"
+    },
+    {
+      "file": "app/(dashboard)/commissions/page.tsx",
+      "action": "MODIFIED",
+      "desc": "Review queue, export, source column, missing amount card"
+    }
+  ],
+  "validators_types": [
+    {
+      "file": "lib/validators/commissions.ts",
+      "action": "MODIFIED",
+      "desc": "Added commission_source to schema/DTO"
+    }
+  ],
+  "tests_proofs": [
+    {
+      "file": "scratch/final_proof_package/run_test_cycle.ts",
+      "action": "NEW",
+      "desc": "Full end-to-end test script"
+    },
+    {
+      "file": "scratch/proof_phase1_commission_source/",
+      "action": "NEW",
+      "desc": "Phase 1 proof"
+    },
+    {
+      "file": "scratch/proof_phase2_statement_staging/",
+      "action": "NEW",
+      "desc": "Phase 2 proof"
+    },
+    {
+      "file": "scratch/proof_phase3_matching/",
+      "action": "NEW",
+      "desc": "Phase 3 proof"
+    },
+    {
+      "file": "scratch/proof_phase4_wiring/",
+      "action": "NEW",
+      "desc": "Phase 4 proof"
+    },
+    {
+      "file": "scratch/proof_phase5_ux/",
+      "action": "NEW",
+      "desc": "Phase 5 proof"
+    },
+    {
+      "file": "scratch/final_proof_package/",
+      "action": "NEW",
+      "desc": "Final comprehensive proof package"
+    }
+  ]
+}

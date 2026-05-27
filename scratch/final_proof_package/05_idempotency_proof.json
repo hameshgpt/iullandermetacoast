@@ -1,0 +1,16 @@
+{
+  "section": "5. IDEMPOTENCY PROOF",
+  "duplicate_upload_blocked": true,
+  "duplicate_upload_mechanism": "UNIQUE(organization_id, file_content_hash)",
+  "duplicate_apply": {
+    "reapply_result": {
+      "applied": 0,
+      "skipped": 1,
+      "errors": [
+        "Row c1d8cbb9-62b5-4c44-9abc-a1d0e1d5d05a has status APPLIED — cannot apply"
+      ]
+    },
+    "was_skipped": true
+  },
+  "duplicate_apply_mechanism": "applied_at check — already-applied rows skipped, no double-pay"
+}

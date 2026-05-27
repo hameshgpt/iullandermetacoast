@@ -51,6 +51,7 @@ export type CompensationResult = {
   snapshot_payout_role?: string | null;
   snapshot_organization_id?: string | null;
   calc_version?: string;
+  commission_source?: 'COMP_ENGINE_CALCULATED' | 'SOLD_SHEET_IMPORTED' | 'MANUAL_FINANCE_OVERRIDE' | 'CARRIER_STATEMENT_IMPORTED';
 };
 
 // ═══════════════════════════════════════════════════════
@@ -313,6 +314,7 @@ async function calculateLegacyCompensation(
     agent_commission_amount: agentCommissionAmount,
     agency_net_override_spread: agencyNetOverrideSpread,
     review_reason: null,
+    commission_source: 'COMP_ENGINE_CALCULATED',
   };
 }
 
@@ -466,6 +468,7 @@ async function calculateOrgCompensation(
     agent_commission_amount: agentCommissionAmount,
     agency_net_override_spread: agencyNetOverrideSpread,
     review_reason: null,
+    commission_source: 'COMP_ENGINE_CALCULATED',
 
     organization_contract_id: contract.id,
     organization_user_comp_rule_id: rule.id,

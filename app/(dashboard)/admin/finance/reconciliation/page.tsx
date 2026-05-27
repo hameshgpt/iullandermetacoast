@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ReconciliationTable } from '@/components/finance/ReconciliationTable';
 
 export default function ReconciliationPage() {
@@ -10,6 +11,12 @@ export default function ReconciliationPage() {
                         Resolve variances, short pays, and unmatched disbursements.
                     </p>
                 </div>
+                <Link
+                    href="/admin/finance/statements/carriers"
+                    className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md bg-brand-navy text-white hover:bg-brand-navy/90 transition-colors"
+                >
+                    Import Carrier Statement
+                </Link>
             </div>
             
             <ReconciliationTable />

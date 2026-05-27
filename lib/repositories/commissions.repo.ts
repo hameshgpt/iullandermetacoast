@@ -10,14 +10,15 @@ export const COMMISSION_INTERNAL_PROJECTION = `
     agency_net_override_spread, calculated_at, calculation_version, comp_status,
     organization_contract_id, organization_user_comp_rule_id, snapshot_top_contract_percent,
     snapshot_allowed_agency_retention_percent, snapshot_payout_percent, snapshot_contract_assignment_type,
-    snapshot_payout_role, snapshot_organization_id, calc_version, review_reason
+    snapshot_payout_role, snapshot_organization_id, calc_version, review_reason,
+    commission_source
 `;
 
 export const COMMISSION_PUBLIC_PROJECTION = `
     id, policy_id, agent_id, estimated_annual_premium, estimated_commission,
     paid_commission, commission_status, carrier_statement_date, created_at,
     updated_at, comp_status, agent_payout_class, agent_commission_amount, agent_commission_percent,
-    agent_advance_months, review_reason
+    agent_advance_months, review_reason, commission_source
 `;
 
 // ═══════════════════════════════════════════════════════
@@ -58,9 +59,9 @@ export async function insertHydratedCommission(
           agency_net_override_spread, calculated_at, calculation_version,
           organization_contract_id, organization_user_comp_rule_id, snapshot_top_contract_percent,
           snapshot_allowed_agency_retention_percent, snapshot_payout_percent, snapshot_contract_assignment_type,
-          snapshot_payout_role, snapshot_organization_id, calc_version, review_reason)
+          snapshot_payout_role, snapshot_organization_id, calc_version, review_reason, commission_source)
          VALUES ($1, $2, $3, 'PENDING', $4, $5, $6, $7, $8, COALESCE($9, 'UNKNOWN'), $10, $11, $12, $13, NOW(), 1,
-                 $14, $15, $16, $17, $18, $19, $20, $21, COALESCE($22, 'v2_org'), $23)
+                 $14, $15, $16, $17, $18, $19, $20, $21, COALESCE($22, 'v2_org'), $23, COALESCE($24, 'COMP_ENGINE_CALCULATED'))
          RETURNING ${COMMISSION_INTERNAL_PROJECTION};`,
         [
             data.policy_id,
@@ -85,7 +86,8 @@ export async function insertHydratedCommission(
             data.snapshot_payout_role || null,
             data.snapshot_organization_id || null,
             data.calc_version || 'v2_org',
-            data.review_reason || null
+            data.review_reason || null,
+            data.commission_source || 'COMP_ENGINE_CALCULATED'
         ]
     );
     const inserted = rows[0] as CommissionDto;
@@ -218,6 +220,10 @@ export async function updateCommission(client: PoolClient, id: string, data: Upd
     if (data.agent_commission_amount !== undefined) { updates.push(`agent_commission_amount = $${idx++}`); values.push(data.agent_commission_amount); }
     if (data.paid_commission !== undefined) { updates.push(`paid_commission = $${idx++}`); values.push(data.paid_commission); }
     if (data.carrier_statement_date !== undefined) { updates.push(`carrier_statement_date = $${idx++}`); values.push(data.carrier_statement_date); }
+    if (data.comp_status) { updates.push(`comp_status = $${idx++}`); values.push(data.comp_status); }
+    if (data.review_reason !== undefined) { updates.push(`review_reason = $${idx++}`); values.push(data.review_reason); }
+    if (data.payment_notes !== undefined) { updates.push(`payment_notes = $${idx++}`); values.push(data.payment_notes); }
+    if (data.commission_source) { updates.push(`commission_source = $${idx++}`); values.push(data.commission_source); }
     
     updates.push(`updated_at = NOW()`);
     
@@ -269,7 +275,8 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
             COALESCE(SUM(CASE WHEN pc.commission_status = 'POST_DATED' THEN COALESCE(NULLIF(pc.paid_commission, 0), pc.agent_commission_amount) ELSE 0 END), 0) as total_post_dated,
             COALESCE(SUM(CASE WHEN pc.commission_status = 'CHARGEBACK' THEN COALESCE(NULLIF(pc.paid_commission, 0), pc.agent_commission_amount) ELSE 0 END), 0) as total_chargebacks,
             COUNT(CASE WHEN p.status = 'PENDING_OPS_VERIFICATION' THEN 1 END) as pending_ops_count,
-            COUNT(CASE WHEN pc.comp_status = 'NEEDS_REVIEW' THEN 1 END) as needs_review_count
+            COUNT(CASE WHEN pc.comp_status = 'NEEDS_REVIEW' THEN 1 END) as needs_review_count,
+            COUNT(CASE WHEN pc.comp_status = 'NEEDS_REVIEW' AND (pc.agent_commission_amount IS NULL OR pc.agent_commission_amount = 0) THEN 1 END) as missing_amount_count
         FROM policy_commissions pc
         LEFT JOIN policies p ON pc.policy_id = p.id
         LEFT JOIN applications a ON p.application_id = a.id

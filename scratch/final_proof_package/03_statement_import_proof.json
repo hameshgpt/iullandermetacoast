@@ -1,0 +1,59 @@
+{
+  "section": "3. STATEMENT IMPORT PROOF",
+  "batch": {
+    "id": "32769748-d0f5-43c9-a09c-211ed9ff19f7",
+    "status": "UPLOADED",
+    "total_rows": 5,
+    "carrier": "Mixed Carriers"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "carrier": "Americo",
+      "policy": "4305B9D1",
+      "client": "Santanna McCluster",
+      "commission": "754.67",
+      "chargeback": null,
+      "status": "PENDING"
+    },
+    {
+      "row": 2,
+      "carrier": "Mutual of Omaha",
+      "policy": "7211200B",
+      "client": "Cedric Long",
+      "commission": "140.87",
+      "chargeback": null,
+      "status": "PENDING"
+    },
+    {
+      "row": 3,
+      "carrier": "Nonexistent Carrier XYZ",
+      "policy": "FAKE-999-NOTREAL",
+      "client": "Fictional Person",
+      "commission": "125.00",
+      "chargeback": null,
+      "status": "PENDING"
+    },
+    {
+      "row": 4,
+      "carrier": "Corebridge",
+      "policy": "61FEFA25",
+      "client": "Mary Moseley",
+      "commission": "0.00",
+      "chargeback": "191.45",
+      "status": "PENDING"
+    },
+    {
+      "row": 5,
+      "carrier": null,
+      "policy": null,
+      "client": " ",
+      "commission": "15.00",
+      "chargeback": null,
+      "status": "PENDING"
+    }
+  ],
+  "upload_mutated_commissions": false,
+  "before_upload_total": "235",
+  "before_upload_ap": "238382.58"
+}

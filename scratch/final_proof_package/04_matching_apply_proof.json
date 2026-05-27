@@ -1,0 +1,111 @@
+{
+  "section": "4. MATCHING/APPLY PROOF",
+  "match_result": {
+    "totalProcessed": 5,
+    "matched": 1,
+    "unmatched": 2,
+    "variance": 1,
+    "chargebacks": 1,
+    "needsReview": 0
+  },
+  "rows_after_match": [
+    {
+      "row": 1,
+      "status": "MATCHED",
+      "confidence": "EXACT",
+      "method": "EXACT_CARRIER_POLICY",
+      "matched": "0f7e8c1c",
+      "variance": null,
+      "variance_reason": null
+    },
+    {
+      "row": 2,
+      "status": "AMOUNT_VARIANCE",
+      "confidence": "EXACT",
+      "method": "EXACT_CARRIER_POLICY",
+      "matched": "ffb091a6",
+      "variance": "50.00",
+      "variance_reason": "Statement: $140.87 vs System: $90.87"
+    },
+    {
+      "row": 3,
+      "status": "UNMATCHED",
+      "confidence": null,
+      "method": "NO_MATCH_FOUND",
+      "matched": null,
+      "variance": null,
+      "variance_reason": null
+    },
+    {
+      "row": 4,
+      "status": "CHARGEBACK",
+      "confidence": "EXACT",
+      "method": "EXACT_CARRIER_POLICY",
+      "matched": "cbf33578",
+      "variance": "191.45",
+      "variance_reason": "CHARGEBACK_TRANSACTION"
+    },
+    {
+      "row": 5,
+      "status": "UNMATCHED",
+      "confidence": null,
+      "method": "NO_IDENTIFIERS",
+      "matched": null,
+      "variance": null,
+      "variance_reason": null
+    }
+  ],
+  "preview_safety": {
+    "before": {
+      "t": "235",
+      "ap": "238382.58",
+      "paid": "21071.43"
+    },
+    "after": {
+      "t": "235",
+      "ap": "238382.58",
+      "paid": "21071.43"
+    },
+    "mutated": false
+  },
+  "apply": {
+    "applied_row": 1,
+    "result": {
+      "applied": 1,
+      "skipped": 0,
+      "errors": []
+    },
+    "before": {
+      "commission_status": "PAID",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "confirmed_commission_amount": null,
+      "reconciliation_status": "PENDING",
+      "carrier_statement_date": "2001-04-09T07:00:00.000Z",
+      "agent_commission_amount": "754.67",
+      "paid_commission": "754.67"
+    },
+    "after": {
+      "commission_status": "PAID",
+      "commission_source": "CARRIER_STATEMENT_IMPORTED",
+      "confirmed_commission_amount": "754.67",
+      "reconciliation_status": "COMMISSION_CONFIRMED",
+      "carrier_statement_date": "2001-04-09T07:00:00.000Z",
+      "agent_commission_amount": "754.67",
+      "paid_commission": "754.67"
+    },
+    "agent_commission_overwritten": false
+  },
+  "fields_updated_on_apply": [
+    "commission_source -> CARRIER_STATEMENT_IMPORTED",
+    "reconciliation_status -> COMMISSION_CONFIRMED",
+    "confirmed_commission_amount -> statement value",
+    "carrier_statement_date -> statement date",
+    "payment_confirmed_at -> NOW()",
+    "payment_confirmed_by -> actor user ID"
+  ],
+  "fields_NOT_updated": [
+    "agent_commission_amount (NOT overwritten)",
+    "estimated_annual_premium (NOT changed)",
+    "paid_commission (only changed for CHARGEBACK or PAID with payment date)"
+  ]
+}

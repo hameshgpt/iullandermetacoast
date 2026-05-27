@@ -13,7 +13,7 @@ import { PaginationFooter } from '@/components/ui/pagination-footer';
 import { SidePanel } from '@/components/ui/side-panel';
 import { CommissionForm } from '@/components/commissions/commission-form';
 import { AdminPayoutStatusControl } from '@/components/commissions/admin-payout-status-control';
-import { Plus, Trophy, DollarSign, Activity, Clock } from 'lucide-react';
+import { Plus, Trophy, DollarSign, Activity, Clock, Download, ArrowUpRight, AlertTriangle } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
 import { hasCapability, useUser } from '@/hooks/use-user';
 import { Badge } from '@/components/ui/badge';
@@ -95,6 +95,12 @@ export default function CommissionsListPage() {
         { header: 'Notes', cell: (r) => r.review_reason ? <span className="text-amber-700 text-xs font-medium max-w-[160px] truncate block" title={r.review_reason}>{r.review_reason}</span> : <span className="text-slate-300">—</span> },
         ...(isOps ? [{ header: 'Prior Carrier', cell: (r: any) => <span className="text-slate-600 text-xs font-semibold whitespace-nowrap">{r.previous_carrier || '—'}</span> }] : []),
         ...(isOps ? [{ header: 'Campaign', cell: (r: any) => <span className="text-brand-navy text-xs font-mono bg-brand-slate/10 px-2 py-0.5 rounded max-w-[150px] truncate block">{r.utm_campaign || '—'}</span> }] : []),
+        ...(isOps ? [{ header: 'Source', cell: (r: any) => {
+            const src = r.commission_source || 'UNKNOWN';
+            const label = src === 'SOLD_SHEET_IMPORTED' ? 'Import' : src === 'COMP_ENGINE_CALCULATED' ? 'Engine' : src === 'MANUAL_FINANCE_OVERRIDE' ? 'Manual' : src === 'CARRIER_STATEMENT_IMPORTED' ? 'Statement' : src;
+            const color = src === 'COMP_ENGINE_CALCULATED' ? 'bg-emerald-50 text-emerald-600' : src === 'SOLD_SHEET_IMPORTED' ? 'bg-blue-50 text-blue-600' : src === 'CARRIER_STATEMENT_IMPORTED' ? 'bg-purple-50 text-purple-600' : 'bg-slate-50 text-slate-600';
+            return <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${color}`}>{label}</span>;
+        }}] : []),
         { header: 'Statement', cell: (r) => <span className="text-slate-500 text-xs font-mono whitespace-nowrap">{r.carrier_statement_date ? new Date(r.carrier_statement_date).toLocaleDateString() : '—'}</span> },
         { header: 'Logged', cell: (r) => <span className="text-slate-400 text-xs font-mono whitespace-nowrap">{new Date(r.created_at).toLocaleDateString()}</span> }
     ];
@@ -135,13 +141,35 @@ export default function CommissionsListPage() {
                 subtitle={user?.role === 'AGENT' ? 'Track your estimated and paid performance.' : 'Organization commission tracking.'}
                 actions={
                     isOps && (
-                        <button 
-                            onClick={() => setIsCreateOpen(true)}
-                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate transform duration-200 hover:shadow-md active:scale-[0.98]"
-                        >
-                            <Plus className="mr-1.5 h-4 w-4" />
-                            Log Manual Statement
-                        </button>
+                        <div className="flex items-center gap-2">
+                            <Link
+                                href="/admin/comp-review"
+                                className="inline-flex items-center justify-center rounded-md bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-700 border border-amber-200 hover:bg-amber-100 transition-colors"
+                            >
+                                <AlertTriangle className="mr-1.5 h-4 w-4" />
+                                Review Queue
+                                {summary.needs_review_count > 0 && (
+                                    <span className="ml-1.5 inline-flex items-center justify-center h-5 min-w-[20px] rounded-full bg-amber-200 text-[11px] font-bold text-amber-800 px-1">
+                                        {summary.needs_review_count}
+                                    </span>
+                                )}
+                            </Link>
+                            <a
+                                href={`/api/commissions/export?status=${statusFilter || ''}&compStatus=`}
+                                className="inline-flex items-center justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50 transition-colors"
+                                download
+                            >
+                                <Download className="mr-1.5 h-4 w-4" />
+                                Export CSV
+                            </a>
+                            <button 
+                                onClick={() => setIsCreateOpen(true)}
+                                className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-slate transition-colors border border-brand-slate transform duration-200 hover:shadow-md active:scale-[0.98]"
+                            >
+                                <Plus className="mr-1.5 h-4 w-4" />
+                                Log Manual Statement
+                            </button>
+                        </div>
                     )
                 }
             />
@@ -171,6 +199,12 @@ export default function CommissionsListPage() {
                     <div className="bg-amber-50/50 rounded flex flex-col justify-center px-5 py-6 border border-amber-100 shadow-sm relative overflow-hidden group">
                         <p className="text-[13px] font-medium text-amber-700 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Needs Review</p>
                         <p className="text-3xl font-extrabold tracking-tighter text-amber-700 z-10">{summary.needs_review_count || 0}</p>
+                        {summary.missing_amount_count > 0 && (
+                            <div className="mt-2 text-xs text-amber-600/80 font-semibold flex items-center gap-1 border-t border-amber-100 pt-2">
+                                <AlertTriangle className="w-3 h-3" />
+                                {summary.missing_amount_count} missing commission amount
+                            </div>
+                        )}
                     </div>
                 </div>
             ) : (
@@ -216,7 +250,8 @@ export default function CommissionsListPage() {
                             { label: 'Paid', value: 'PAID' },
                             { label: 'Post-Dated', value: 'POST_DATED' },
                             { label: 'Chargeback', value: 'CHARGEBACK' },
-                            { label: 'Partial', value: 'PARTIAL' }
+                            { label: 'Partial', value: 'PARTIAL' },
+                            { label: 'Needs Review', value: 'NEEDS_REVIEW' }
                         ]
                     }
                 ]}

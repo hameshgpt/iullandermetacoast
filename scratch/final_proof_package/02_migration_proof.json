@@ -1,0 +1,52 @@
+{
+  "section": "2. MIGRATION PROOF",
+  "idempotency": {
+    "migration_061": "IDEMPOTENT (re-run safe)",
+    "migration_062": "IDEMPOTENT (re-run safe)"
+  },
+  "existing_finance_tables_intact": {
+    "policy_commissions": "EXISTS_INTACT",
+    "commission_ledger_entries": "EXISTS_INTACT",
+    "payout_batches": "EXISTS_INTACT",
+    "payout_batch_items": "EXISTS_INTACT",
+    "pay_periods": "EXISTS_INTACT",
+    "disbursements": "EXISTS_INTACT",
+    "producer_statements": "EXISTS_INTACT",
+    "producer_statement_lines": "EXISTS_INTACT",
+    "agency_statements": "EXISTS_INTACT",
+    "agency_statement_lines": "EXISTS_INTACT",
+    "comp_review_history": "NOT_FOUND",
+    "commission_status_history": "EXISTS_INTACT",
+    "organization_contracts": "EXISTS_INTACT",
+    "organization_user_comp_rules": "EXISTS_INTACT",
+    "comp_schedules": "NOT_FOUND",
+    "comp_payout_templates": "EXISTS_INTACT"
+  },
+  "column_added_to_policy_commissions": {
+    "column_name": "commission_source",
+    "data_type": "text",
+    "column_default": "'COMP_ENGINE_CALCULATED'::text",
+    "is_nullable": "NO"
+  },
+  "check_constraint": {
+    "conname": "chk_commission_source",
+    "contype": "c"
+  },
+  "destructive_changes_to_existing_tables": "NONE",
+  "new_tables_only": [
+    "commission_statement_batches",
+    "commission_statement_rows"
+  ],
+  "rollback_impact": {
+    "migration_061": {
+      "rollback_sql": "ALTER TABLE policy_commissions DROP CONSTRAINT IF EXISTS chk_commission_source; DROP INDEX IF EXISTS idx_policy_commissions_source; DROP INDEX IF EXISTS idx_policy_commissions_review_source; ALTER TABLE policy_commissions DROP COLUMN IF EXISTS commission_source;",
+      "impact": "Column removal only. No data loss to other columns. Commission math and totals unaffected.",
+      "dependencies": "Code references to commission_source would need to be reverted."
+    },
+    "migration_062": {
+      "rollback_sql": "DROP TABLE IF EXISTS commission_statement_rows CASCADE; DROP TABLE IF EXISTS commission_statement_batches CASCADE;",
+      "impact": "Staging tables removed. No impact on policy_commissions, payout_batches, ledger, or any existing finance table.",
+      "dependencies": "Statement import API routes would error until code is reverted."
+    }
+  }
+}

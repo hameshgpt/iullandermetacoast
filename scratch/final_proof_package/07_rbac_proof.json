@@ -1,0 +1,43 @@
+{
+  "section": "7. RBAC PROOF",
+  "route_checks": {
+    "POST /api/commissions/statements": [
+      "requireUser()",
+      "requireCapability(['ADMIN', 'OPS'])"
+    ],
+    "GET /api/commissions/statements": [
+      "requireUser()",
+      "requireCapability(['ADMIN', 'OPS'])"
+    ],
+    "GET /api/commissions/statements/[id]": [
+      "requireUser()",
+      "requireCapability(['ADMIN', 'OPS'])"
+    ],
+    "POST /api/commissions/statements/[id]/match": [
+      "requireUser()",
+      "requireCapability(['ADMIN', 'OPS'])",
+      "org_scoped"
+    ],
+    "POST /api/commissions/statements/[id]/apply": [
+      "requireUser()",
+      "requireCapability(['ADMIN'])",
+      "org_scoped"
+    ],
+    "GET /api/commissions/export": [
+      "requireUser()",
+      "requireCapability(['ADMIN', 'OPS'])",
+      "org_scoped"
+    ]
+  },
+  "service_layer_checks": {
+    "uploadStatementService": "'ADMIN', 'OPS'",
+    "listStatementBatchesService": "'ADMIN', 'OPS'"
+  },
+  "apply_route_rbac": "'ADMIN'",
+  "analysis": {
+    "AGENT blocked from mutation": "YES — all routes require OPS or ADMIN. AGENT role not in any allowlist.",
+    "OPS allowed for upload/list/match": "YES — requireCapability([ADMIN, OPS])",
+    "ADMIN only for apply": "YES — apply route: requireCapability([ADMIN])",
+    "Org boundaries enforced": "YES — service layer checks batch.organization_id !== user.organization_id"
+  }
+}

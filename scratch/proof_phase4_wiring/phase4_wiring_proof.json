@@ -1,0 +1,32 @@
+{
+  "phase": "Phase 4: Wiring to Existing Systems",
+  "carrier_statements_page": "/admin/finance/statements/carriers",
+  "reconciliation_link_added": true,
+  "wiring": {
+    "statements_page_uses_existing_api_pattern": true,
+    "matching_uses_writeAuditLog": true,
+    "apply_uses_writeAuditLog": true,
+    "apply_sets_commission_source_CARRIER_STATEMENT_IMPORTED": true,
+    "apply_sets_reconciliation_status_COMMISSION_CONFIRMED": true,
+    "apply_updates_confirmed_commission_amount": true,
+    "apply_updates_payment_confirmed_at_by": true,
+    "apply_ADMIN_only": true,
+    "no_duplicate_audit_system": true,
+    "no_duplicate_payout_system": true,
+    "no_duplicate_ledger_system": true,
+    "no_duplicate_review_system": true
+  },
+  "locked_production_totals": {
+    "total_rows": 235,
+    "total_ap": "238382.58",
+    "total_paid": "21071.43",
+    "unchanged": true
+  },
+  "typecheck_pass": true,
+  "files_created": [
+    "app/(dashboard)/admin/finance/statements/carriers/page.tsx"
+  ],
+  "files_modified": [
+    "app/(dashboard)/admin/finance/reconciliation/page.tsx"
+  ]
+}

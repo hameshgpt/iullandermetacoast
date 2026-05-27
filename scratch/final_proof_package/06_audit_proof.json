@@ -1,0 +1,38 @@
+{
+  "section": "6. AUDIT PROOF",
+  "batch_audit_events": [
+    {
+      "action": "STATEMENT_MATCHES_APPLIED",
+      "entity": "COMMISSION",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T00:47:36.156Z"
+    },
+    {
+      "action": "STATEMENT_MATCHES_APPLIED",
+      "entity": "COMMISSION",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T00:47:35.577Z"
+    },
+    {
+      "action": "STATEMENT_MATCHED",
+      "entity": "COMMISSION",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T00:47:34.586Z"
+    }
+  ],
+  "commission_audit_events": [
+    {
+      "action": "STATEMENT_APPLIED",
+      "entity": "COMMISSION",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T00:47:35.577Z"
+    }
+  ],
+  "expected_events_found": {
+    "STATEMENT_UPLOADED": false,
+    "STATEMENT_MATCHED": true,
+    "STATEMENT_MATCHES_APPLIED": true,
+    "STATEMENT_APPLIED": true
+  },
+  "note": "Manual match, discrepancy, and ignored row events are UI-triggered, not tested in this automated script."
+}

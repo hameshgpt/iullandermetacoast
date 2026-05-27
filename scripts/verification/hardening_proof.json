@@ -1,0 +1,121 @@
+{
+  "test_ran_at": "2026-05-27T01:05:42.772Z",
+  "batch_id": "fd53e4c6-b37f-4b7c-8b16-d824b9566339",
+  "environment": "Dev production database (Neon)",
+  "item_2_clarification": {
+    "database_touched": "Real dev production data on Neon",
+    "commission_row_modified": "ffb091a6-b2e8-4c37-bf11-4c2140836cfc",
+    "was_restored": true,
+    "restoration_method": "Explicit UPDATE reverting commission_source, reconciliation_status, confirmed_commission_amount, carrier_statement_date back to original values",
+    "note": "The test applied then immediately reverted. No permanent change to production data."
+  },
+  "audit_events_found": {
+    "STATEMENT_UPLOADED": true,
+    "STATEMENT_MATCHED": true,
+    "STATEMENT_MANUAL_MATCH": true,
+    "STATEMENT_ROW_IGNORED": true,
+    "STATEMENT_DISCREPANCY": true,
+    "STATEMENT_APPLIED": true,
+    "STATEMENT_MATCHES_APPLIED": true,
+    "COMMISSION_RECONCILIATION_UPDATE": true
+  },
+  "audit_rows": [
+    {
+      "action": "STATEMENT_UPLOADED",
+      "entity": "COMMISSION",
+      "entity_id": "fd53e4c6-b37...",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T01:05:43.076Z"
+    },
+    {
+      "action": "STATEMENT_MATCHED",
+      "entity": "COMMISSION",
+      "entity_id": "fd53e4c6-b37...",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T01:05:43.612Z"
+    },
+    {
+      "action": "STATEMENT_MANUAL_MATCH",
+      "entity": "COMMISSION",
+      "entity_id": "bb9c6444-413...",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T01:05:44.745Z"
+    },
+    {
+      "action": "STATEMENT_ROW_IGNORED",
+      "entity": "COMMISSION",
+      "entity_id": "bb9c6444-413...",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T01:05:45.013Z"
+    },
+    {
+      "action": "STATEMENT_DISCREPANCY",
+      "entity": "COMMISSION",
+      "entity_id": "5631604f-ba8...",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T01:05:45.279Z"
+    },
+    {
+      "action": "STATEMENT_MATCHES_APPLIED",
+      "entity": "COMMISSION",
+      "entity_id": "fd53e4c6-b37...",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T01:05:45.585Z"
+    },
+    {
+      "action": "STATEMENT_MATCHES_APPLIED",
+      "entity": "COMMISSION",
+      "entity_id": "fd53e4c6-b37...",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T01:05:45.991Z"
+    },
+    {
+      "action": "STATEMENT_MATCHES_APPLIED",
+      "entity": "COMMISSION",
+      "entity_id": "fd53e4c6-b37...",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T01:05:46.661Z"
+    },
+    {
+      "action": "STATEMENT_APPLIED",
+      "entity": "COMMISSION",
+      "entity_id": "ffb091a6-b2e...",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T01:05:45.991Z"
+    },
+    {
+      "action": "COMMISSION_RECONCILIATION_UPDATE",
+      "entity": "COMMISSION",
+      "entity_id": "68c911b2-b29...",
+      "source": "UI_ADMIN",
+      "at": "2026-05-27T01:05:45.279Z"
+    }
+  ],
+  "safety_guards_tested": {
+    "batch_org_check": "GUARD 1 in applySelectedMatches",
+    "row_batch_check": "GUARD 2 in applySelectedMatches",
+    "already_applied_check": "GUARD 3 — idempotent (reapply skipped)",
+    "match_status_check": "GUARD 4 — only MATCHED/AMOUNT_VARIANCE/CHARGEBACK",
+    "variance_force_approve": "GUARD 5 — variance row blocked without force_approve_variance",
+    "target_comm_org_check": "GUARD 6 — target commission org verified"
+  },
+  "variance_blocked": true,
+  "duplicate_upload_blocked": true,
+  "production_totals_match": true,
+  "before": {
+    "t": "235",
+    "ap": "238382.58",
+    "paid": "21071.43",
+    "post_dated": "731.70",
+    "chargebacks": "1719.13",
+    "needs_review": "153"
+  },
+  "after": {
+    "t": "235",
+    "ap": "238382.58",
+    "paid": "21071.43",
+    "post_dated": "731.70",
+    "chargebacks": "1719.13",
+    "needs_review": "153"
+  }
+}

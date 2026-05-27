@@ -44,7 +44,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
     try {
         const user = await requireUser();
-        requireCapability(user, ['ADMIN']);
+        requireCapability(user, ['ADMIN', 'OPS']);
 
         const idParse = uuidParamSchema.safeParse(params);
         if (!idParse.success) { return NextResponse.json<ApiError>({ ok: false, error: { code: AppErrorCodes.VALIDATION_ERROR, message: 'Invalid ID' } }, { status: 400 }); }

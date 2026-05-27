@@ -1,0 +1,62 @@
+{
+  "phase": "Phase 2: Statement Staging Tables",
+  "migration": "062_commission_statement_staging.sql",
+  "tables_created": [
+    "commission_statement_batches",
+    "commission_statement_rows"
+  ],
+  "batch_columns": 20,
+  "row_columns": 31,
+  "batch_statuses": [
+    "UPLOADED",
+    "MATCHING",
+    "PREVIEW_READY",
+    "PARTIALLY_APPLIED",
+    "FULLY_APPLIED",
+    "CANCELLED"
+  ],
+  "row_statuses": [
+    "PENDING",
+    "MATCHED",
+    "UNMATCHED",
+    "AMOUNT_VARIANCE",
+    "DUPLICATE",
+    "CHARGEBACK",
+    "NEEDS_REVIEW",
+    "APPLIED",
+    "SKIPPED"
+  ],
+  "idempotency": {
+    "file_content_hash_unique_per_org": true,
+    "row_hash_unique_per_batch": true,
+    "dedupe_key_on_application": true
+  },
+  "raw_row_json_preserved": true,
+  "source_row_number_preserved": true,
+  "preview_first_design": true,
+  "no_commission_mutations_on_upload": true,
+  "api_routes_created": [
+    "app/api/commissions/statements/route.ts",
+    "app/api/commissions/statements/[id]/route.ts"
+  ],
+  "service_created": "lib/services/statement-import.service.ts",
+  "repo_created": "lib/repositories/statement-import.repo.ts",
+  "rbac": {
+    "allowed_roles": [
+      "ADMIN",
+      "OPS"
+    ],
+    "agent_blocked": true
+  },
+  "locked_production_totals": {
+    "total_rows": 235,
+    "total_ap": "238382.58",
+    "total_paid": "21071.43",
+    "totals_unchanged": true
+  },
+  "staging_empty": {
+    "batches": 0,
+    "rows": 0
+  },
+  "typecheck_pass": true
+}

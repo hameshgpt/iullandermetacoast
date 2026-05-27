@@ -1,0 +1,58 @@
+{
+  "phase": "Phase 1: Commission Source Column",
+  "migration": "061_commission_source.sql",
+  "column_added": true,
+  "check_constraint": "chk_commission_source",
+  "allowed_values": [
+    "SOLD_SHEET_IMPORTED",
+    "MANUAL_FINANCE_OVERRIDE",
+    "CARRIER_STATEMENT_IMPORTED",
+    "COMP_ENGINE_CALCULATED"
+  ],
+  "backfill": {
+    "production_rows_tagged_SOLD_SHEET_IMPORTED": 235,
+    "test_rows_tagged_SOLD_SHEET_IMPORTED": 25,
+    "total_tagged": 260
+  },
+  "engine_updated": {
+    "legacy_engine_returns_COMP_ENGINE_CALCULATED": true,
+    "org_engine_returns_COMP_ENGINE_CALCULATED": true,
+    "CompensationResult_type_has_commission_source": true
+  },
+  "repo_updated": {
+    "insertHydratedCommission_persists_source": true,
+    "updateCommission_accepts_source": true,
+    "updateCommissionCompensation_does_NOT_overwrite_source": true,
+    "COMMISSION_INTERNAL_PROJECTION_includes_source": true,
+    "COMMISSION_PUBLIC_PROJECTION_includes_source": true
+  },
+  "service_updated": {
+    "manual_updates_default_to_MANUAL_FINANCE_OVERRIDE": true,
+    "OPS_role_can_now_mutate_commissions": true
+  },
+  "validator_updated": {
+    "updateCommissionSchema_accepts_commission_source": true,
+    "updateCommissionSchema_accepts_comp_status": true,
+    "updateCommissionSchema_accepts_review_reason": true,
+    "updateCommissionSchema_accepts_payment_notes": true,
+    "CommissionDto_has_commission_source": true
+  },
+  "locked_production_totals": {
+    "total_rows": 235,
+    "submitted_premium": ",382.58",
+    "total_paid": ",071.43",
+    "post_dated": ".70",
+    "chargebacks": ",719.13",
+    "needs_review": 153,
+    "totals_unchanged": true
+  },
+  "typecheck_pass": true,
+  "files_changed": [
+    "migrations/061_commission_source.sql",
+    "lib/services/compensation.engine.ts",
+    "lib/repositories/commissions.repo.ts",
+    "lib/services/commissions.service.ts",
+    "lib/validators/commissions.ts",
+    "app/api/commissions/[id]/route.ts"
+  ]
+}

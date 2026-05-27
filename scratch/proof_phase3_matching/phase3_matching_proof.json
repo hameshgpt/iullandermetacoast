@@ -1,0 +1,67 @@
+{
+  "phase": "Phase 3: Conservative Matching Engine",
+  "files_created": [
+    "lib/services/statement-matching.service.ts",
+    "app/api/commissions/statements/[id]/match/route.ts",
+    "app/api/commissions/statements/[id]/apply/route.ts"
+  ],
+  "matching": {
+    "auto_match_strategies": [
+      {
+        "priority": 1,
+        "method": "EXACT_CARRIER_POLICY",
+        "confidence": "EXACT",
+        "description": "Exact carrier name + exact policy number"
+      },
+      {
+        "priority": 2,
+        "method": "EXACT_POLICY_ONLY",
+        "confidence": "HIGH",
+        "description": "Exact policy number (unique match only)"
+      },
+      {
+        "priority": 3,
+        "method": "CLIENT_CARRIER_DATE",
+        "confidence": "MEDIUM",
+        "description": "Client last name + carrier + effective date (unique match only)"
+      }
+    ],
+    "always_review": [
+      "AMOUNT_VARIANCE: commission amounts differ by >zsh.01",
+      "CHARGEBACK: transaction type matches chargeback/reversal pattern",
+      "DUPLICATE: multiple policy matches found",
+      "UNMATCHED: no match found in system",
+      "NEEDS_REVIEW: lower-confidence matches not auto-resolved"
+    ]
+  },
+  "apply": {
+    "admin_only": true,
+    "preview_first": true,
+    "per_row_explicit": true,
+    "idempotent": true,
+    "audit_logged": true,
+    "updates_applied": [
+      "carrier_statement_date from statement",
+      "commission_status set to PAID/CHARGEBACK as appropriate",
+      "confirmed_commission_amount from statement",
+      "payment_confirmed_at/by set",
+      "commission_source set to CARRIER_STATEMENT_IMPORTED",
+      "reconciliation_status set to COMMISSION_CONFIRMED"
+    ],
+    "safety": [
+      "Only MATCHED, AMOUNT_VARIANCE, or CHARGEBACK rows can be applied",
+      "Already-applied rows are skipped (idempotency via applied_at check)",
+      "dedupe_key prevents double application"
+    ]
+  },
+  "batch_lifecycle": [
+    "UPLOADED",
+    "MATCHING",
+    "PREVIEW_READY",
+    "PARTIALLY_APPLIED",
+    "FULLY_APPLIED",
+    "CANCELLED"
+  ],
+  "typecheck_pass": true,
+  "production_totals_unchanged": true
+}
