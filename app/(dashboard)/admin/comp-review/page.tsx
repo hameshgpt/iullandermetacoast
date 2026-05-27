@@ -77,6 +77,11 @@ function statusBadge(status: string) {
 }
 
 const fmt = (v: any) => v != null ? `$${parseFloat(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '—';
+const parseArrayField = (v: any): string => {
+    if (Array.isArray(v)) return v.filter(Boolean).join(', ');
+    if (typeof v === 'string') return v.replace(/^\{|\}$/g, '').split(',').filter(Boolean).join(', ');
+    return '';
+};
 const fmtPhone = (phone: string | null, normalized: string | null) => {
     const raw = phone || normalized?.replace('+1', '') || null;
     if (!raw) return '—';
@@ -513,11 +518,11 @@ export default function AdminCompReviewPage() {
                                             <td className="px-6 py-4 text-right">
                                                 <span className={parseInt(row.active_rules) > 0 ? 'text-emerald-600 font-medium' : 'text-red-600 font-bold'}>{row.active_rules}</span>
                                             </td>
-                                            <td className="px-6 py-4 text-xs text-slate-600 max-w-[200px] truncate" title={row.missing_carriers?.join(', ')}>
-                                                {row.missing_carriers?.filter((c: string) => c).join(', ') || '—'}
+                                            <td className="px-6 py-4 text-xs text-slate-600 max-w-[200px] truncate" title={parseArrayField(row.missing_carriers)}>
+                                                {parseArrayField(row.missing_carriers) || '—'}
                                             </td>
-                                            <td className="px-6 py-4 text-xs text-slate-600 max-w-[200px] truncate" title={row.missing_products?.join(', ')}>
-                                                {row.missing_products?.filter((p: string) => p).join(', ') || '—'}
+                                            <td className="px-6 py-4 text-xs text-slate-600 max-w-[200px] truncate" title={parseArrayField(row.missing_products)}>
+                                                {parseArrayField(row.missing_products) || '—'}
                                             </td>
                                         </tr>
                                     ))}
