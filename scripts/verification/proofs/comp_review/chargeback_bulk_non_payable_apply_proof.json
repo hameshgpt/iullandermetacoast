@@ -1,0 +1,20 @@
+{
+  "description": "Bulk chargeback resolution requires admin confirmation and cannot auto-apply. Each bulk action writes audit events.",
+  "timestamp": "2026-05-27T17:49:19.387Z",
+  "source_files": [
+    "app/(dashboard)/admin/comp-review/page.tsx (handleBulkAction)",
+    "app/api/admin/comp-review/bulk/route.ts"
+  ],
+  "bulk_action_flow": [
+    "1. Admin selects chargeback rows via checkboxes in queue table",
+    "2. Clicks \"Bulk Dismiss\" or \"Bulk Recalculate\" button",
+    "3. Browser prompt() requires admin to enter a resolution note — cancelling aborts",
+    "4. POST /api/admin/comp-review/bulk with { commissionIds, action, note }",
+    "5. Each commission is processed individually inside the bulk handler",
+    "6. Each action writes an audit event to compensation_review_actions",
+    "7. Results returned: { successCount, failCount }"
+  ],
+  "cannot_auto_apply": true,
+  "requires_admin_confirmation": true,
+  "audit_per_item": true
+}

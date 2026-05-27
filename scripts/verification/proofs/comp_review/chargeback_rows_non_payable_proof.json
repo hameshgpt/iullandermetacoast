@@ -1,0 +1,24 @@
+{
+  "description": "Chargeback rows are shown as \"Chargeback / non-payable\" in the UI. MARK_CHARGEBACK action sets commission_status=CHARGEBACK, comp_status=CALCULATED, review_reason=NULL.",
+  "timestamp": "2026-05-27T17:49:19.387Z",
+  "source_files": [
+    "app/(dashboard)/admin/comp-review/page.tsx (REASON_LABELS, MARK_CHARGEBACK button)",
+    "lib/services/comp-review.service.ts (resolveCompReviewAction MARK_CHARGEBACK case)"
+  ],
+  "ui_display": {
+    "badge_label": "Chargeback / non-payable",
+    "badge_color": "bg-red-50 text-red-700 ring-red-600/20",
+    "raw_code": "CHARGEBACK"
+  },
+  "mark_chargeback_action": {
+    "sets": {
+      "commission_status": "CHARGEBACK",
+      "comp_status": "CALCULATED",
+      "review_reason": "NULL (cleared)",
+      "commission_status_updated_at": "NOW()",
+      "commission_status_updated_by": "actorId"
+    },
+    "effect": "Row is removed from NEEDS_REVIEW queue. Commission is NOT payable."
+  },
+  "total_chargeback_rows_in_system": 25
+}

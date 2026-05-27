@@ -1,0 +1,41 @@
+{
+  "description": "All comp review API routes require ADMIN or OPS role. AGENT role is blocked.",
+  "timestamp": "2026-05-27T17:49:19.432Z",
+  "auth_function": "requireUser() from @/lib/auth/require-user",
+  "routes": {
+    "GET /api/admin/comp-review": {
+      "file": "app/api/admin/comp-review/route.ts",
+      "auth": "requireUser() + role check: user.role !== 'ADMIN' && user.role !== 'OPS' → 403"
+    },
+    "GET /api/admin/comp-review/[id]/detail": {
+      "file": "app/api/admin/comp-review/[id]/detail/route.ts",
+      "auth": "requireUser() + role check: user.role !== 'ADMIN' && user.role !== 'OPS' → 403"
+    },
+    "POST /api/admin/comp-review/[id]/resolve": {
+      "file": "app/api/admin/comp-review/[id]/resolve/route.ts",
+      "auth": "requireUser() + role check: user.role !== 'ADMIN' && user.role !== 'OPS' → 403"
+    },
+    "POST /api/admin/comp-review/[id]/recalculate": {
+      "file": "app/api/admin/comp-review/[id]/recalculate/route.ts",
+      "auth": "requireUser() + role check → 403 for non-admin/ops"
+    },
+    "POST /api/admin/comp-review/[id]/dismiss": {
+      "file": "app/api/admin/comp-review/[id]/dismiss/route.ts",
+      "auth": "requireUser() + role check → 403 for non-admin/ops"
+    },
+    "POST /api/admin/comp-review/bulk": {
+      "file": "app/api/admin/comp-review/bulk/route.ts",
+      "auth": "requireUser() + role check → 403 for non-admin/ops"
+    },
+    "GET /api/admin/comp-review/gap-report": {
+      "file": "app/api/admin/comp-review/gap-report/route.ts",
+      "auth": "requireUser() + role check → 403 for non-admin/ops"
+    },
+    "GET /api/admin/comp-review/history": {
+      "file": "app/api/admin/comp-review/history/route.ts",
+      "auth": "requireUser() + role check: user.role !== 'ADMIN' && user.role !== 'OPS' → 403"
+    }
+  },
+  "agent_blocked": true,
+  "note": "All routes are under /api/admin/ path prefix. requireUser() validates the session token. Role check returns 403 FORBIDDEN for any non-ADMIN/OPS user including AGENT role."
+}

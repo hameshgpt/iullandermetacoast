@@ -1,0 +1,52 @@
+{
+  "description": "Document 7 resolve actions available in the comp review drawer",
+  "timestamp": "2026-05-27T17:49:19.082Z",
+  "source_file": "lib/services/comp-review.service.ts (resolveCompReviewAction)",
+  "actions": {
+    "SET_COMMISSION": {
+      "label": "Enter Commission",
+      "icon": "💰",
+      "behavior": "Sets agent_commission_amount to provided value, sets commission_source=MANUAL_FINANCE_OVERRIDE. If only blocker was MISSING_COMMISSION_AMOUNT, resolves review (comp_status=CALCULATED, review_reason=NULL). For compound reasons, removes MISSING_COMMISSION_AMOUNT segment.",
+      "requires_note": true,
+      "requires_amount": true
+    },
+    "MARK_PAID": {
+      "label": "Mark Paid",
+      "icon": "✅",
+      "behavior": "Sets commission_status=PAID, commission_status_updated_at=NOW(), commission_status_updated_by=actorId",
+      "requires_note": true
+    },
+    "MARK_PENDING": {
+      "label": "Mark Pending",
+      "icon": "⏳",
+      "behavior": "Sets commission_status=PENDING, commission_status_updated_at=NOW(), commission_status_updated_by=actorId",
+      "requires_note": true
+    },
+    "MARK_POST_DATED": {
+      "label": "Mark Post-Dated",
+      "icon": "📅",
+      "behavior": "Sets commission_status=POST_DATED, commission_status_updated_at=NOW(), commission_status_updated_by=actorId",
+      "requires_note": true
+    },
+    "MARK_CHARGEBACK": {
+      "label": "Mark Chargeback",
+      "icon": "🚫",
+      "behavior": "Sets commission_status=CHARGEBACK, commission_status_updated_at=NOW(), commission_status_updated_by=actorId. Also resolves from review: comp_status=CALCULATED, review_reason=NULL",
+      "requires_note": true
+    },
+    "ADD_NOTE": {
+      "label": "Add Note",
+      "icon": "📝",
+      "behavior": "Appends timestamped note to payment_notes field. Does not change status.",
+      "requires_note": true
+    },
+    "RESOLVE_REVIEW": {
+      "label": "Resolve Review",
+      "icon": "✓",
+      "behavior": "Sets comp_status=CALCULATED, review_reason=NULL. Removes from review queue without changing commission values.",
+      "requires_note": true
+    }
+  },
+  "audit_trail": "Every action calls logCompReviewAction() which INSERTs into compensation_review_actions table with: policy_commission_id, policy_id, organization_id, action_type, resolution_status, actor_user_id, note, review_reason",
+  "transaction_safety": "All actions run inside BEGIN/COMMIT with ROLLBACK on error. SET LOCAL mcf.admin_bypass = true for protected fields."
+}

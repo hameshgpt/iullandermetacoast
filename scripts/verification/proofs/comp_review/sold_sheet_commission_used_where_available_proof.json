@@ -1,0 +1,50 @@
+{
+  "description": "Review rows where agent_commission_amount IS NOT NULL and > 0 — sold sheet commission was used where available",
+  "timestamp": "2026-05-27T17:49:19.298Z",
+  "query": "SELECT pc.id, c.first_name, c.last_name, pc.agent_commission_amount, pc.estimated_annual_premium, pc.review_reason FROM policy_commissions pc ... WHERE comp_status=NEEDS_REVIEW AND agent_commission_amount IS NOT NULL AND agent_commission_amount > 0",
+  "rows_with_commission": 6,
+  "rows": [
+    {
+      "id": "35ddc0d3-74af-43b5-871d-8f4c66c1ac2d",
+      "client": "Harper Stiles",
+      "agent_commission_amount": 68.13,
+      "estimated_annual_premium": 259.56,
+      "review_reason": "CHARGEBACK: stated they were cancelling"
+    },
+    {
+      "id": "0fbd75d6-3253-463e-8e91-cb7bb7a7fe2d",
+      "client": "Kathy Barber ",
+      "agent_commission_amount": 215.27,
+      "estimated_annual_premium": 820.08,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    },
+    {
+      "id": "6207acc7-7599-42a0-83fe-eb06c5ea57fe",
+      "client": "Dawn West",
+      "agent_commission_amount": 235.96,
+      "estimated_annual_premium": 898.92,
+      "review_reason": "CHARGEBACK: chargedback 5/1"
+    },
+    {
+      "id": "0c937be7-6193-4fc4-83cf-2253ae3f9e3e",
+      "client": "Raymond    Harleman",
+      "agent_commission_amount": 646.32,
+      "estimated_annual_premium": 0,
+      "review_reason": "CHARGEBACK: chargedback "
+    },
+    {
+      "id": "3425e4c5-3cb0-489a-b0f3-f1f6ea583a79",
+      "client": "Veda Joseph",
+      "agent_commission_amount": 327.75,
+      "estimated_annual_premium": 1248.6,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    },
+    {
+      "id": "df052fb5-2bfa-4d27-8f46-1f8e162a604b",
+      "client": "Michelle Boyd",
+      "agent_commission_amount": 134.83,
+      "estimated_annual_premium": 898.92,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    }
+  ]
+}

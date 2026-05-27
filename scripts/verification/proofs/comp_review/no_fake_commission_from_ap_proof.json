@@ -1,0 +1,25 @@
+{
+  "description": "agent_commission_amount is never computed from estimated_annual_premium directly. It comes from one of three verified sources.",
+  "timestamp": "2026-05-27T17:49:19.431Z",
+  "source_files": [
+    "lib/services/compensation.engine.ts (calculateCompensation)",
+    "lib/services/comp-review.service.ts (SET_COMMISSION action)",
+    "scripts/import/ (sold sheet import pipeline)"
+  ],
+  "commission_sources": {
+    "SOLD_IMPORT": {
+      "description": "Commission field from the sold sheet CSV, mapped via sold_import_rows.raw_row_json[\"Commission\"]",
+      "sets_commission_source": "SOLD_IMPORT or null (legacy)"
+    },
+    "COMP_ENGINE": {
+      "description": "Calculated by compensation.engine.ts using organization_user_comp_rules (payout class, percent, advance months)",
+      "sets_commission_source": "COMP_ENGINE",
+      "requires": "Active organization_user_comp_rule matching agent + carrier + product"
+    },
+    "MANUAL_FINANCE_OVERRIDE": {
+      "description": "Manually entered by admin via SET_COMMISSION resolve action in comp review queue",
+      "sets_commission_source": "MANUAL_FINANCE_OVERRIDE"
+    }
+  },
+  "never_computed_from": "estimated_annual_premium is NEVER used directly to compute agent_commission_amount. The AP is only used as an input to the comp engine formula (AP × rate%), not copied as commission."
+}

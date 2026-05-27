@@ -1,0 +1,132 @@
+{
+  "description": "Agents with 0 active comp rules who have review rows in NEEDS_REVIEW status",
+  "timestamp": "2026-05-27T17:49:19.209Z",
+  "query": "SELECT u.first_name, u.last_name, COUNT(pc.id), SUM(pc.estimated_annual_premium), active_rules subquery FROM policy_commissions pc JOIN users u ... WHERE comp_status=NEEDS_REVIEW GROUP BY u.id",
+  "total_agents_in_review": 11,
+  "agents_with_zero_active_rules": 11,
+  "all_agents_in_review": [
+    {
+      "agent": "Kaleb Ferguson",
+      "review_rows": 50,
+      "total_ap": "48162.48",
+      "active_rules": 0
+    },
+    {
+      "agent": "James Plake",
+      "review_rows": 27,
+      "total_ap": "20794.92",
+      "active_rules": 0
+    },
+    {
+      "agent": "Admin User",
+      "review_rows": 17,
+      "total_ap": "16154.60",
+      "active_rules": 0
+    },
+    {
+      "agent": "Danny Belly",
+      "review_rows": 17,
+      "total_ap": "19237.12",
+      "active_rules": 0
+    },
+    {
+      "agent": "Nixon Pierre",
+      "review_rows": 16,
+      "total_ap": "13758.84",
+      "active_rules": 0
+    },
+    {
+      "agent": "Alex Montague",
+      "review_rows": 12,
+      "total_ap": "18302.64",
+      "active_rules": 0
+    },
+    {
+      "agent": "John Buckley",
+      "review_rows": 9,
+      "total_ap": "7308.48",
+      "active_rules": 0
+    },
+    {
+      "agent": "Jonathan Burns",
+      "review_rows": 2,
+      "total_ap": "1044.48",
+      "active_rules": 0
+    },
+    {
+      "agent": "Derrick Lee ",
+      "review_rows": 1,
+      "total_ap": "1085.76",
+      "active_rules": 0
+    },
+    {
+      "agent": "Cliff Myrtil",
+      "review_rows": 1,
+      "total_ap": "864.00",
+      "active_rules": 0
+    },
+    {
+      "agent": "Charleston Wade",
+      "review_rows": 1,
+      "total_ap": "536.88",
+      "active_rules": 0
+    }
+  ],
+  "agents_missing_rules": [
+    {
+      "agent": "Kaleb Ferguson",
+      "review_rows": 50,
+      "total_ap": "48162.48"
+    },
+    {
+      "agent": "James Plake",
+      "review_rows": 27,
+      "total_ap": "20794.92"
+    },
+    {
+      "agent": "Admin User",
+      "review_rows": 17,
+      "total_ap": "16154.60"
+    },
+    {
+      "agent": "Danny Belly",
+      "review_rows": 17,
+      "total_ap": "19237.12"
+    },
+    {
+      "agent": "Nixon Pierre",
+      "review_rows": 16,
+      "total_ap": "13758.84"
+    },
+    {
+      "agent": "Alex Montague",
+      "review_rows": 12,
+      "total_ap": "18302.64"
+    },
+    {
+      "agent": "John Buckley",
+      "review_rows": 9,
+      "total_ap": "7308.48"
+    },
+    {
+      "agent": "Jonathan Burns",
+      "review_rows": 2,
+      "total_ap": "1044.48"
+    },
+    {
+      "agent": "Derrick Lee ",
+      "review_rows": 1,
+      "total_ap": "1085.76"
+    },
+    {
+      "agent": "Cliff Myrtil",
+      "review_rows": 1,
+      "total_ap": "864.00"
+    },
+    {
+      "agent": "Charleston Wade",
+      "review_rows": 1,
+      "total_ap": "536.88"
+    }
+  ]
+}

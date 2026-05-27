@@ -1,0 +1,54 @@
+{
+  "description": "API endpoints serving the comp review feature",
+  "timestamp": "2026-05-27T17:49:19.432Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/admin/comp-review",
+      "description": "Fetch the active review queue. Supports filters: organizationId, reviewReason, carrierId, agentId",
+      "response": "{ ok: true, items: CompReviewItem[] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/comp-review/[id]/detail",
+      "description": "Fetch full detail for a single review item including sold sheet context and comp rule status",
+      "response": "{ ok: true, detail: CompReviewDetail }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/comp-review/[id]/resolve",
+      "description": "Execute a resolve action (SET_COMMISSION, MARK_PAID, MARK_PENDING, MARK_POST_DATED, MARK_CHARGEBACK, ADD_NOTE, RESOLVE_REVIEW)",
+      "request_body": "{ action: string, note: string, commission_amount?: number }",
+      "response": "{ ok: true, result: { success, action, previousStatus, previousCompStatus } }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/comp-review/gap-report",
+      "description": "Fetch comp rule gap report showing agents with missing comp rules",
+      "response": "{ ok: true, report: CompRuleGapReportRow[] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/comp-review/history",
+      "description": "Fetch audit log of all comp review actions taken",
+      "response": "{ ok: true, data: { history: CompReviewAction[] } }"
+    }
+  ],
+  "additional_endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/admin/comp-review/[id]/recalculate",
+      "description": "Force recalculate compensation for a single item"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/comp-review/[id]/dismiss",
+      "description": "Dismiss a review item (sets comp_status=CALCULATED, clears review_reason)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/comp-review/bulk",
+      "description": "Bulk recalculate or dismiss multiple review items"
+    }
+  ]
+}

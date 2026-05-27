@@ -1,5 +1,5 @@
 import { pool } from '@/lib/db/pool';
-import { fetchCompReviewQueue, logCompReviewAction, dismissReviewItem, CompReviewFilters } from '../repositories/comp-review.repo';
+import { fetchCompReviewQueue, logCompReviewAction, dismissReviewItem, fetchCompReviewDetail, fetchCompRuleGapReport, CompReviewFilters } from '../repositories/comp-review.repo';
 import { calculateCompensation, CompensationInput } from './compensation.engine';
 import { calculateAgeFromDob } from './compensation.engine';
 
@@ -168,6 +168,136 @@ export async function dismissReviewItemService(
     } catch (e) {
         await client.query('ROLLBACK');
         throw e;
+    } finally {
+        client.release();
+    }
+}
+
+export async function resolveCompReviewAction(
+    commissionId: string,
+    actorId: string,
+    action: 'SET_COMMISSION' | 'MARK_PAID' | 'MARK_PENDING' | 'MARK_POST_DATED' | 'MARK_CHARGEBACK' | 'ADD_NOTE' | 'RESOLVE_REVIEW',
+    note: string,
+    commissionAmount?: number
+) {
+    const client = await pool.connect();
+    try {
+        await client.query('BEGIN');
+        await client.query("SET LOCAL mcf.admin_bypass = 'true'");
+
+        // Fetch current state
+        const { rows } = await client.query(
+            `SELECT pc.id, pc.policy_id, pc.organization_id, pc.review_reason, pc.commission_status, pc.comp_status, pc.agent_commission_amount
+             FROM policy_commissions pc WHERE pc.id = $1`, [commissionId]
+        );
+        if (!rows.length) throw new Error('Commission record not found');
+        const current = rows[0];
+
+        let updateFields: string[] = ['updated_at = NOW()'];
+        let updateValues: any[] = [commissionId];
+        let idx = 2;
+        const auditAction = action;
+
+        switch (action) {
+            case 'SET_COMMISSION': {
+                if (commissionAmount == null || commissionAmount < 0) throw new Error('Valid commission amount required');
+                updateFields.push(`agent_commission_amount = $${idx++}`);
+                updateValues.push(commissionAmount);
+                updateFields.push(`commission_source = $${idx++}`);
+                updateValues.push('MANUAL_FINANCE_OVERRIDE');
+                // If only blocker was MISSING_COMMISSION_AMOUNT, resolve it
+                const reason = current.review_reason || '';
+                if (reason === 'MISSING_COMMISSION_AMOUNT' || reason.trim() === '') {
+                    updateFields.push(`comp_status = 'CALCULATED'`);
+                    updateFields.push(`review_reason = NULL`);
+                } else if (reason.includes('MISSING_COMMISSION_AMOUNT')) {
+                    // Remove MISSING_COMMISSION_AMOUNT from compound reason
+                    const cleaned = reason.split('; ').filter((r: string) => !r.includes('MISSING_COMMISSION_AMOUNT')).join('; ');
+                    updateFields.push(`review_reason = $${idx++}`);
+                    updateValues.push(cleaned || null);
+                    if (!cleaned) {
+                        updateFields.push(`comp_status = 'CALCULATED'`);
+                    }
+                }
+                break;
+            }
+
+            case 'MARK_PAID':
+                updateFields.push(`commission_status = 'PAID'`);
+                updateFields.push(`commission_status_updated_at = NOW()`);
+                updateFields.push(`commission_status_updated_by = $${idx++}`);
+                updateValues.push(actorId);
+                break;
+
+            case 'MARK_PENDING':
+                updateFields.push(`commission_status = 'PENDING'`);
+                updateFields.push(`commission_status_updated_at = NOW()`);
+                updateFields.push(`commission_status_updated_by = $${idx++}`);
+                updateValues.push(actorId);
+                break;
+
+            case 'MARK_POST_DATED':
+                updateFields.push(`commission_status = 'POST_DATED'`);
+                updateFields.push(`commission_status_updated_at = NOW()`);
+                updateFields.push(`commission_status_updated_by = $${idx++}`);
+                updateValues.push(actorId);
+                break;
+
+            case 'MARK_CHARGEBACK':
+                updateFields.push(`commission_status = 'CHARGEBACK'`);
+                updateFields.push(`commission_status_updated_at = NOW()`);
+                updateFields.push(`commission_status_updated_by = $${idx++}`);
+                updateValues.push(actorId);
+                // Also resolve from review queue
+                updateFields.push(`comp_status = 'CALCULATED'`);
+                updateFields.push(`review_reason = NULL`);
+                break;
+
+            case 'ADD_NOTE':
+                updateFields.push(`payment_notes = COALESCE(payment_notes, '') || E'\n' || $${idx++}`);
+                updateValues.push(`[${new Date().toISOString()}] ${note}`);
+                break;
+
+            case 'RESOLVE_REVIEW':
+                updateFields.push(`comp_status = 'CALCULATED'`);
+                updateFields.push(`review_reason = NULL`);
+                break;
+        }
+
+        await client.query(
+            `UPDATE policy_commissions SET ${updateFields.join(', ')} WHERE id = $1`,
+            updateValues
+        );
+
+        // Log audit event
+        await logCompReviewAction(
+            client, commissionId, current.policy_id, current.organization_id,
+            auditAction, current.comp_status, actorId, note, current.review_reason
+        );
+
+        await client.query('COMMIT');
+        return { success: true, action, previousStatus: current.commission_status, previousCompStatus: current.comp_status };
+    } catch (e) {
+        await client.query('ROLLBACK');
+        throw e;
+    } finally {
+        client.release();
+    }
+}
+
+export async function getCompReviewDetailService(commissionId: string) {
+    const client = await pool.connect();
+    try {
+        return await fetchCompReviewDetail(client, commissionId);
+    } finally {
+        client.release();
+    }
+}
+
+export async function getCompRuleGapReportService() {
+    const client = await pool.connect();
+    try {
+        return await fetchCompRuleGapReport(client);
     } finally {
         client.release();
     }

@@ -1,0 +1,7 @@
+{
+  "description": "Count of rows with missing commission that remain in NEEDS_REVIEW status — they are NOT auto-resolved",
+  "timestamp": "2026-05-27T17:49:19.342Z",
+  "query": "SELECT COUNT(*) FROM policy_commissions WHERE comp_status='NEEDS_REVIEW' AND (agent_commission_amount IS NULL OR agent_commission_amount = 0)",
+  "rows_with_missing_commission_in_review": 147,
+  "behavior": "Rows with missing commission are kept in NEEDS_REVIEW and require manual resolution (SET_COMMISSION or RESOLVE_REVIEW action)"
+}

@@ -1,0 +1,26 @@
+{
+  "description": "Audit events are written for all comp review actions into compensation_review_actions table",
+  "timestamp": "2026-05-27T17:49:19.165Z",
+  "query": "SELECT action_type, COUNT(*) FROM compensation_review_actions GROUP BY 1 ORDER BY 2 DESC",
+  "total_audit_events": 1,
+  "action_type_breakdown": [
+    {
+      "action_type": "RECALCULATED",
+      "count": 1
+    }
+  ],
+  "audit_table": "compensation_review_actions",
+  "audit_columns": [
+    "id",
+    "policy_commission_id",
+    "policy_id",
+    "organization_id",
+    "action_type",
+    "resolution_status",
+    "actor_user_id",
+    "note",
+    "review_reason",
+    "created_at"
+  ],
+  "write_function": "logCompReviewAction() in lib/repositories/comp-review.repo.ts"
+}

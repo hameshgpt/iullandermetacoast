@@ -1,0 +1,41 @@
+{
+  "description": "All fields shown in the comp review detail drawer when a row is expanded",
+  "timestamp": "2026-05-27T17:49:19.082Z",
+  "source_files": [
+    "app/(dashboard)/admin/comp-review/page.tsx (drawer UI)",
+    "lib/repositories/comp-review.repo.ts (fetchCompReviewDetail query)",
+    "app/api/admin/comp-review/[id]/detail/route.ts (API endpoint)"
+  ],
+  "drawer_sections": {
+    "Client & Policy": [
+      "client_name",
+      "client_phone (formatted)",
+      "agent_name",
+      "organization_name",
+      "carrier_name",
+      "product_type",
+      "annual_premium (AP)"
+    ],
+    "Commission Detail": [
+      "commission_status (badge)",
+      "comp_status (badge)",
+      "review_reason (human-readable badges + raw code)",
+      "agent_commission_amount",
+      "paid_commission",
+      "estimated_commission",
+      "commission_source"
+    ],
+    "Sold Sheet Context": [
+      "PAID TODAY (from raw_row_json)",
+      "Post Date (from raw_row_json)",
+      "Agency Pay Date (from raw_row_json)",
+      "Sold Sheet Commission (from raw_row_json)",
+      "Notes (from raw_row_json)"
+    ],
+    "Comp Rule Status": [
+      "has_active_comp_rule (boolean, green/red indicator)",
+      "Missing carrier/product message when no rule"
+    ]
+  },
+  "data_source": "fetchCompReviewDetail() in comp-review.repo.ts joins policy_commissions → policies → applications → clients → users → organizations → carriers → sold_import_rows"
+}

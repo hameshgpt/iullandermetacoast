@@ -1,0 +1,50 @@
+{
+  "description": "Distinct carrier/product combinations currently in NEEDS_REVIEW status",
+  "timestamp": "2026-05-27T17:49:19.254Z",
+  "query": "SELECT cr.name, a.product_type, COUNT(*), SUM(ap) FROM policy_commissions JOIN policies JOIN applications JOIN carriers WHERE comp_status=NEEDS_REVIEW GROUP BY cr.name, a.product_type",
+  "total_distinct_combinations": 7,
+  "carrier_product_gaps": [
+    {
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "review_rows": 61,
+      "ap": "49242.60"
+    },
+    {
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "review_rows": 57,
+      "ap": "60973.04"
+    },
+    {
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "review_rows": 11,
+      "ap": "14359.36"
+    },
+    {
+      "carrier": "American General / AIG",
+      "product_type": "FINAL_EXPENSE",
+      "review_rows": 8,
+      "ap": "8112.48"
+    },
+    {
+      "carrier": "TruStage",
+      "product_type": "FINAL_EXPENSE",
+      "review_rows": 8,
+      "ap": "7863.24"
+    },
+    {
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "review_rows": 6,
+      "ap": "4955.28"
+    },
+    {
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "review_rows": 2,
+      "ap": "1744.20"
+    }
+  ]
+}

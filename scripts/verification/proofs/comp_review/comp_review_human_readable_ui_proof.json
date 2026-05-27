@@ -1,0 +1,29 @@
+{
+  "description": "UI now shows badges with human-readable labels, with raw code on hover via title attribute",
+  "timestamp": "2026-05-27T17:49:19.081Z",
+  "source_file": "app/(dashboard)/admin/comp-review/page.tsx",
+  "badge_rendering": {
+    "component": "<span> badges with ring-1 ring-inset styling",
+    "human_readable_label": "Badge inner text shows REASON_LABELS[code] mapping",
+    "raw_code_on_hover": "title={item.review_reason} on each badge shows full raw reason on hover",
+    "color_coding": {
+      "CHARGEBACK": "bg-red-50 text-red-700",
+      "POST_DATED": "bg-blue-50 text-blue-700",
+      "NOTES_REVIEW": "bg-purple-50 text-purple-700",
+      "MISSING": "bg-amber-50 text-amber-700",
+      "NO_ACTIVE": "bg-orange-50 text-orange-700",
+      "default": "bg-slate-50 text-slate-700"
+    }
+  },
+  "formatReviewReason_function": {
+    "location": "page.tsx lines 21-55",
+    "input": "raw review_reason string (possibly compound)",
+    "output": "{ label: string, badges: { code, label, detail? }[] }",
+    "steps": [
+      "1. Split raw string on \"; \" delimiter",
+      "2. For each part, check for \": \" colon-detail pattern",
+      "3. Map code to REASON_LABELS[code] or use raw code as fallback",
+      "4. Return array of badge objects with code, label, and optional detail"
+    ]
+  }
+}

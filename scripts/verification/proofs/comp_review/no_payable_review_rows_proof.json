@@ -1,0 +1,8 @@
+{
+  "description": "Review rows are not counted as payable. Shows that NEEDS_REVIEW rows do not contribute to paid commission totals.",
+  "timestamp": "2026-05-27T17:49:19.430Z",
+  "query": "SELECT COUNT(*), SUM(CASE WHEN commission_status='PAID' THEN paid_commission ELSE 0 END) FROM policy_commissions WHERE comp_status='NEEDS_REVIEW'",
+  "review_rows_count": 178,
+  "paid_from_review_rows": "0.00",
+  "note": "Review rows remain in NEEDS_REVIEW status and are excluded from payout calculations until resolved. Any row with comp_status=NEEDS_REVIEW is not included in commission payout runs."
+}
