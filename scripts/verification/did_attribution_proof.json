@@ -1,0 +1,27 @@
+{
+  "ran_at": "2026-05-27T01:51:30.420Z",
+  "summary": {
+    "total_spend": 37399.05,
+    "qualified_calls": 1331,
+    "total_sold_deals": 189,
+    "total_written_premium": 194727.22,
+    "cpa": 197.87857142857143,
+    "close_rate": 0.14199849737039819
+  },
+  "did_sums": {
+    "deals": 188.9,
+    "ap": 194727.22999999998,
+    "spend": 37399.05,
+    "qualified_calls": 1331
+  },
+  "checks": {
+    "deals_match": true,
+    "ap_match": true,
+    "spend_match": true,
+    "close_rate_match": true,
+    "all_nonzero_have_ap": true
+  },
+  "nonzero_dids": 16,
+  "zero_dids": 5,
+  "all_pass": true
+}

@@ -90,7 +90,38 @@ export async function GET(request: NextRequest) {
                 cpa: r.deals > 0 ? r.spend / r.deals : 0
             }));
         } else if (groupBy === 'did') {
+            // Weighted attribution: each DID gets a proportional share of each agent's deals
+            // based on what fraction of the agent's qualified calls came through that DID.
+            // This ensures DID-level deals/AP sum exactly to the global summary totals.
             const res = await pool.query(`
+                WITH agent_book AS (
+                    SELECT agent_id,
+                           COUNT(*)::int as deals,
+                           COALESCE(SUM(annual_premium), 0)::float as ap
+                    FROM applications
+                    WHERE status = 'ISSUED'
+                    GROUP BY agent_id
+                ),
+                agent_did_qualified AS (
+                    SELECT agent_id, to_did_normalized,
+                           COUNT(*) FILTER (WHERE is_qualified_call = true) as did_qualified,
+                           SUM(COUNT(*) FILTER (WHERE is_qualified_call = true)) OVER (PARTITION BY agent_id) as agent_total_qualified
+                    FROM call_facts
+                    WHERE agent_id IS NOT NULL AND to_did_normalized IS NOT NULL
+                    GROUP BY agent_id, to_did_normalized
+                ),
+                did_weighted_deals AS (
+                    SELECT adq.to_did_normalized,
+                           SUM(CASE WHEN adq.agent_total_qualified > 0
+                               THEN ab.deals::float * adq.did_qualified::float / adq.agent_total_qualified::float
+                               ELSE 0 END) as weighted_deals,
+                           SUM(CASE WHEN adq.agent_total_qualified > 0
+                               THEN ab.ap * adq.did_qualified::float / adq.agent_total_qualified::float
+                               ELSE 0 END) as weighted_ap
+                    FROM agent_did_qualified adq
+                    JOIN agent_book ab ON ab.agent_id = adq.agent_id
+                    GROUP BY adq.to_did_normalized
+                )
                 SELECT 
                     cf.to_did_normalized as group_name,
                     cf.carrier_name,
@@ -98,16 +129,19 @@ export async function GET(request: NextRequest) {
                     COALESCE(SUM(csa.allocated_spend), 0)::float as spend,
                     COUNT(cf.id)::int as raw_calls,
                     COUNT(cf.id) FILTER (WHERE cf.is_qualified_call = true)::int as qualified_calls,
-                    0::int as deals,
-                    0::float as ap
+                    COALESCE(dwd.weighted_deals, 0)::float as deals,
+                    COALESCE(dwd.weighted_ap, 0)::float as ap
                 FROM call_facts cf
                 LEFT JOIN call_spend_allocations csa ON csa.call_fact_id = cf.id
+                LEFT JOIN did_weighted_deals dwd ON dwd.to_did_normalized = cf.to_did_normalized
                 WHERE 1=1 ${dateClause}
-                GROUP BY cf.to_did_normalized, cf.carrier_name, cf.did_label
+                GROUP BY cf.to_did_normalized, cf.carrier_name, cf.did_label, dwd.weighted_deals, dwd.weighted_ap
                 ORDER BY spend DESC
             `);
             rows = res.rows.map(r => ({
                 ...r,
+                deals: Math.round(parseFloat(r.deals) * 10) / 10,  // Round to 1 decimal for weighted display
+                ap: Math.round(parseFloat(r.ap) * 100) / 100,
                 cpa: r.deals > 0 ? r.spend / r.deals : 0,
                 close_rate: r.qualified_calls > 0 ? r.deals / r.qualified_calls : 0
             }));
