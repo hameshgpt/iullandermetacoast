@@ -1,0 +1,62 @@
+{
+  "diagnostic_type": "agency_gross_formula_validation",
+  "query_time": "2026-05-28T03:00:41.292Z",
+  "mutation_performed": false,
+  "formula": "agency_gross = AP × top_contract_percent (from FFL grid level 145)",
+  "top_contract_percent_source": "FFL comp grid at highest/upline level (145 where available)",
+  "per_carrier": [
+    {
+      "carrier": "Mutual of Omaha",
+      "top_pct": 130,
+      "source": "FFL grid: Mutual of Omaha / Final Expense / FINAL_EXPENSE @ level 145",
+      "example": {
+        "ap": 1000,
+        "gross": 1300
+      }
+    },
+    {
+      "carrier": "Americo",
+      "top_pct": 140,
+      "source": "FFL grid: Americo / Eagle Premier / FINAL_EXPENSE @ level 145",
+      "example": {
+        "ap": 1000,
+        "gross": 1400
+      }
+    },
+    {
+      "carrier": "Corebridge",
+      "top_pct": null,
+      "source": "No FINAL_EXPENSE entry in FFL comp grid for Corebridge.",
+      "example": null
+    },
+    {
+      "carrier": "American General / AIG",
+      "top_pct": null,
+      "source": "AIG → Corebridge alias. Corebridge also lacks FE in FFL grid.",
+      "example": null
+    },
+    {
+      "carrier": "Transamerica",
+      "top_pct": null,
+      "source": "No FINAL_EXPENSE entry in FFL comp grid for Transamerica.",
+      "example": null
+    },
+    {
+      "carrier": "TruStage",
+      "top_pct": null,
+      "source": "No FINAL_EXPENSE entry in FFL comp grid for TruStage.",
+      "example": null
+    },
+    {
+      "carrier": "Ethos",
+      "top_pct": null,
+      "source": "No FINAL_EXPENSE entry in FFL comp grid for Ethos.",
+      "example": null
+    }
+  ],
+  "not_used": [
+    "AP as agency gross",
+    "agent 35% as agency top contract",
+    "lower contract levels unless flagged"
+  ]
+}

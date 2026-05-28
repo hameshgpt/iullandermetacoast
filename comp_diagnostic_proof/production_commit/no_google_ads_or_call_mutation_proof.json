@@ -1,0 +1,15 @@
+{
+  "diagnostic_type": "no_google_ads_or_call_mutation",
+  "activation_time": "2026-05-28T16:03:34.983Z",
+  "tables_not_touched": [
+    "google_ads_campaigns",
+    "google_ads_ad_groups",
+    "google_ads_keywords",
+    "google_ads_daily_metrics",
+    "call_sessions",
+    "call_tracking_numbers",
+    "call_campaign_attributions",
+    "nextiva_raw_calls"
+  ],
+  "statement": "ZERO mutations to Google Ads or call attribution tables. Only policy_commissions, organization_contracts, and organization_user_comp_rules were modified."
+}

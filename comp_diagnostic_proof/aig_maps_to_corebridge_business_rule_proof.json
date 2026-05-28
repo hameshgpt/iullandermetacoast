@@ -1,0 +1,19 @@
+{
+  "diagnostic_type": "aig_maps_to_corebridge_business_rule",
+  "query_time": "2026-05-28T02:31:33.366Z",
+  "mutation_performed": false,
+  "canonical": "Corebridge",
+  "aliases": [
+    "American General / AIG",
+    "American General",
+    "AIG",
+    "American General Life",
+    "Corebridge / AIG"
+  ],
+  "aig_carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+  "corebridge_carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+  "aig_review_rows": 8,
+  "aig_resolved": 7,
+  "raw_labels_preserved": true,
+  "duplicate_carrier_created": false
+}

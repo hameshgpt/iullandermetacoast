@@ -1,0 +1,16 @@
+{
+  "diagnostic_type": "ethos_trustage_dedup_after_commit",
+  "activation_time": "2026-05-28T16:03:34.983Z",
+  "ethos_fe_contracts_active": 1,
+  "expected_max": 1,
+  "no_duplicate": true,
+  "contracts": [
+    {
+      "id": "37e40d03-9d2a-4366-ae3a-0d1157d4ae08",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "carrier_product_name": "Final Expense",
+      "top_pct": 120
+    }
+  ]
+}

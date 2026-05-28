@@ -1,0 +1,22 @@
+{
+  "diagnostic_type": "mcd_review_rows_recalculation_result",
+  "activation_time": "2026-05-28T16:03:34.983Z",
+  "batch_id": "v6_final_activation_1779984214666",
+  "total_mcd_rows_recalculated": 153,
+  "resolved": 86,
+  "post_dated": 42,
+  "chargebacks": 25,
+  "blocked": 0,
+  "expected": {
+    "resolved": 86,
+    "post_dated": 42,
+    "chargebacks": 25,
+    "blocked": 0
+  },
+  "match": {
+    "resolved": true,
+    "post_dated": true,
+    "chargebacks": true,
+    "blocked": true
+  }
+}

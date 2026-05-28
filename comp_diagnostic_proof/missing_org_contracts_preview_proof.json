@@ -1,0 +1,29 @@
+{
+  "diagnostic_type": "missing_org_contracts_preview",
+  "query_time": "2026-05-28T01:50:04.515Z",
+  "mutation_performed": false,
+  "results": {
+    "missing_carriers_count": 2,
+    "previews": [
+      {
+        "carrier_name": "American General / AIG",
+        "has_mcd_contract": false,
+        "mcf_master_contract": null,
+        "ffl_grid_rows": [],
+        "recommended_action": "Create from FFL grid data (0 matching rows found)",
+        "preview_top_contract_percent": null,
+        "preview_retention_percent": null
+      },
+      {
+        "carrier_name": "Ethos",
+        "has_mcd_contract": false,
+        "mcf_master_contract": null,
+        "ffl_grid_rows": [],
+        "recommended_action": "Create from FFL grid data (0 matching rows found)",
+        "preview_top_contract_percent": null,
+        "preview_retention_percent": null
+      }
+    ],
+    "note": "These contracts would need to be created before agent rules can be applied for these carriers. Values shown are from MCF master contracts or FFL grid - not invented."
+  }
+}

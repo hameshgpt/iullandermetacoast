@@ -1,0 +1,53 @@
+{
+  "diagnostic_type": "sourced_contract_values_preview",
+  "query_time": "2026-05-28T02:09:27.195Z",
+  "mutation_performed": false,
+  "contracts": [
+    {
+      "carrier_name": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": 132,
+      "source": "Legacy compensation_schedules / SIWL @ level 140",
+      "is_provisional": true,
+      "note": "SIWL mapped as WL, used as FE proxy"
+    },
+    {
+      "carrier_name": "American General / AIG",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": 132,
+      "source": "Maps to Corebridge per approved business rule",
+      "is_provisional": false,
+      "note": "AIG = Corebridge"
+    },
+    {
+      "carrier_name": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": 140,
+      "source": "Legacy compensation_schedules / FE @ level 145 + seed_ffl_comp.js",
+      "is_provisional": false,
+      "note": "Exact FINAL_EXPENSE match"
+    },
+    {
+      "carrier_name": "TruStage",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": 115,
+      "source": "MCD existing TERM contract at level 120",
+      "is_provisional": true,
+      "note": "No FE-specific data; using TERM rate"
+    },
+    {
+      "carrier_name": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": 120,
+      "source": "seed_ffl_comp.js / LGA Prime @ level 145",
+      "is_provisional": true,
+      "note": "No FE-specific product; using LGA Prime rate"
+    }
+  ],
+  "summary": {
+    "total_carriers": 5,
+    "exact_match": 2,
+    "provisional": 3,
+    "truly_missing": 0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "diagnostic_type": "guaranteed_issue_mapping",
+  "query_time": "2026-05-28T02:51:14.843Z",
+  "mutation_performed": false,
+  "in_enum": true,
+  "in_org_contracts": [],
+  "determination": "GUARANTEED_ISSUE exists as a product_type enum value"
+}

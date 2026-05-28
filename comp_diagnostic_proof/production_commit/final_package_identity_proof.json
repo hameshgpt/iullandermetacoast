@@ -1,0 +1,26 @@
+{
+  "diagnostic_type": "final_package_identity",
+  "activation_time": "2026-05-28T16:03:34.983Z",
+  "batch_id": "v6_final_activation_1779984214666",
+  "source_package": "comp_rule_activation_v6_FINAL_PRECOMMIT_PROOF.zip",
+  "source_of_truth": "2025_Comp_Guide_v5.pdf (revised 10/30/2025)",
+  "admin_user_id": "22222222-2222-2222-2222-222222222222",
+  "mcd_organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "mcf_organization_id": "11111111-1111-1111-1111-111111111111",
+  "approved_actions": {
+    "org_contracts": "4 CREATE + 2 UPDATE",
+    "agent_rules": "29 CREATE across 11 agents",
+    "mcf_archive": "22 test rows",
+    "deleted_org_archive": "3 rows",
+    "recalculation": "All MCD NEEDS_REVIEW rows"
+  },
+  "hard_rules": [
+    "Do not overwrite sold-sheet commission values",
+    "Do not count chargebacks as payable",
+    "Do not mutate Google Ads spend",
+    "Do not mutate call attribution",
+    "Do not change agent ownership",
+    "No hard deletes",
+    "Keep rollback available"
+  ]
+}

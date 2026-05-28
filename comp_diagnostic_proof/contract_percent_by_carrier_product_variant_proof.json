@@ -1,0 +1,158 @@
+{
+  "diagnostic_type": "contract_percent_by_carrier_product_variant",
+  "query_time": "2026-05-28T03:08:25.313Z",
+  "mutation_performed": false,
+  "per_carrier": {
+    "Mutual of Omaha": {
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "ffl_fe_products": [
+        {
+          "product": "Final Expense",
+          "family": "FINAL_EXPENSE",
+          "level_145": 130,
+          "highest_level": 145,
+          "highest_payout": 130,
+          "total_levels": 17,
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        }
+      ],
+      "has_fe_in_grid": true,
+      "level_145_values": {
+        "Final Expense": 130
+      },
+      "recommended_top_percent": 130,
+      "source": "FFL grid: Mutual of Omaha / \"Final Expense\" / FINAL_EXPENSE @ L145 = 130%",
+      "is_exact": true,
+      "is_blocked": false,
+      "needs_alex_input": false,
+      "notes": [
+        "Exact L145 value from FFL grid."
+      ]
+    },
+    "Americo": {
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "ffl_fe_products": [
+        {
+          "product": "Eagle Premier",
+          "family": "FINAL_EXPENSE",
+          "level_145": 140,
+          "highest_level": 145,
+          "highest_payout": 140,
+          "total_levels": 17,
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        }
+      ],
+      "has_fe_in_grid": true,
+      "level_145_values": {
+        "Eagle Premier": 140
+      },
+      "recommended_top_percent": 140,
+      "source": "FFL grid: Americo / \"Eagle Premier\" / FINAL_EXPENSE @ L145 = 140%",
+      "is_exact": true,
+      "is_blocked": false,
+      "needs_alex_input": false,
+      "notes": [
+        "Exact L145 value from FFL grid."
+      ]
+    },
+    "Corebridge": {
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "ffl_fe_products": [],
+      "has_fe_in_grid": false,
+      "level_145_values": {},
+      "recommended_top_percent": null,
+      "source": null,
+      "is_exact": false,
+      "is_blocked": true,
+      "needs_alex_input": true,
+      "notes": [
+        "NO FINAL_EXPENSE entries in FFL grid for Corebridge.",
+        "Grid has: TERM/\"Term\" L145=145%",
+        "DO NOT use TERM/IUL/WL values as FE unless Alex confirms carrier pays same rate."
+      ]
+    },
+    "American General / AIG": {
+      "carrier": "American General / AIG",
+      "product_type": "FINAL_EXPENSE",
+      "ffl_fe_products": [],
+      "has_fe_in_grid": false,
+      "level_145_values": {},
+      "recommended_top_percent": null,
+      "source": null,
+      "is_exact": false,
+      "is_blocked": true,
+      "needs_alex_input": true,
+      "notes": [
+        "NO FINAL_EXPENSE entries in FFL grid for American General / AIG.",
+        "American General / AIG has ZERO entries in FFL comp grid.",
+        "Alex must provide FE contract rate or upload carrier to FFL grid.",
+        "AIG → Corebridge alias. Corebridge status: BLOCKED"
+      ]
+    },
+    "Transamerica": {
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "ffl_fe_products": [],
+      "has_fe_in_grid": false,
+      "level_145_values": {},
+      "recommended_top_percent": null,
+      "source": null,
+      "is_exact": false,
+      "is_blocked": true,
+      "needs_alex_input": true,
+      "notes": [
+        "NO FINAL_EXPENSE entries in FFL grid for Transamerica.",
+        "Grid has: TERM/\"Trendsetter\" L145=145%",
+        "DO NOT use TERM/IUL/WL values as FE unless Alex confirms carrier pays same rate."
+      ]
+    },
+    "TruStage": {
+      "carrier": "TruStage",
+      "product_type": "FINAL_EXPENSE",
+      "ffl_fe_products": [],
+      "has_fe_in_grid": false,
+      "level_145_values": {},
+      "recommended_top_percent": null,
+      "source": null,
+      "is_exact": false,
+      "is_blocked": true,
+      "needs_alex_input": true,
+      "notes": [
+        "NO FINAL_EXPENSE entries in FFL grid for TruStage.",
+        "Grid has: TERM/\"Term\" L145=140%",
+        "DO NOT use TERM/IUL/WL values as FE unless Alex confirms carrier pays same rate."
+      ]
+    },
+    "Ethos": {
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "ffl_fe_products": [],
+      "has_fe_in_grid": false,
+      "level_145_values": {},
+      "recommended_top_percent": null,
+      "source": null,
+      "is_exact": false,
+      "is_blocked": true,
+      "needs_alex_input": true,
+      "notes": [
+        "NO FINAL_EXPENSE entries in FFL grid for Ethos.",
+        "Ethos has ZERO entries in FFL comp grid.",
+        "Alex must provide FE contract rate or upload carrier to FFL grid."
+      ]
+    }
+  },
+  "confirmed_carriers": [
+    "Mutual of Omaha",
+    "Americo"
+  ],
+  "blocked_carriers": [
+    "Corebridge",
+    "American General / AIG",
+    "Transamerica",
+    "TruStage",
+    "Ethos"
+  ]
+}

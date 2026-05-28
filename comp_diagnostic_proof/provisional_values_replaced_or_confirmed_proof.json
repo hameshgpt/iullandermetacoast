@@ -1,0 +1,77 @@
+{
+  "diagnostic_type": "provisional_values_replaced_or_confirmed",
+  "query_time": "2026-05-28T03:00:41.293Z",
+  "mutation_performed": false,
+  "changes": [
+    {
+      "carrier": "Mutual of Omaha",
+      "old_value": 105,
+      "old_source": "existing MCD contract",
+      "new_value": 130,
+      "new_source": "FFL grid: Mutual of Omaha / Final Expense / FINAL_EXPENSE @ level 145",
+      "changed": true,
+      "is_exact": true,
+      "needs_approval": false
+    },
+    {
+      "carrier": "Americo",
+      "old_value": 115,
+      "old_source": "existing MCD contract",
+      "new_value": 140,
+      "new_source": "FFL grid: Americo / Eagle Premier / FINAL_EXPENSE @ level 145",
+      "changed": true,
+      "is_exact": true,
+      "needs_approval": false
+    },
+    {
+      "carrier": "Corebridge",
+      "old_value": 132,
+      "old_source": "was from SIWL schedule — WRONG family",
+      "new_value": null,
+      "new_source": "No FINAL_EXPENSE entry in FFL comp grid for Corebridge.",
+      "changed": true,
+      "is_exact": false,
+      "needs_approval": true
+    },
+    {
+      "carrier": "American General / AIG",
+      "old_value": 132,
+      "old_source": "mapped to Corebridge",
+      "new_value": null,
+      "new_source": "AIG → Corebridge alias. Corebridge also lacks FE in FFL grid.",
+      "changed": true,
+      "is_exact": false,
+      "needs_approval": true
+    },
+    {
+      "carrier": "Transamerica",
+      "old_value": 140,
+      "old_source": "was from FE schedule + seed",
+      "new_value": null,
+      "new_source": "No FINAL_EXPENSE entry in FFL comp grid for Transamerica.",
+      "changed": true,
+      "is_exact": false,
+      "needs_approval": true
+    },
+    {
+      "carrier": "TruStage",
+      "old_value": 115,
+      "old_source": "was from TERM contract — WRONG product",
+      "new_value": null,
+      "new_source": "No FINAL_EXPENSE entry in FFL comp grid for TruStage.",
+      "changed": true,
+      "is_exact": false,
+      "needs_approval": true
+    },
+    {
+      "carrier": "Ethos",
+      "old_value": 120,
+      "old_source": "was from seed LGA Prime — WRONG mapping",
+      "new_value": null,
+      "new_source": "No FINAL_EXPENSE entry in FFL comp grid for Ethos.",
+      "changed": true,
+      "is_exact": false,
+      "needs_approval": true
+    }
+  ]
+}

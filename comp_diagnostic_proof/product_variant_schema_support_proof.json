@@ -1,0 +1,158 @@
+{
+  "diagnostic_type": "product_variant_schema_support",
+  "query_time": "2026-05-28T03:08:24.985Z",
+  "mutation_performed": false,
+  "enums": {
+    "product_type": [
+      "IUL",
+      "TERM",
+      "FINAL_EXPENSE",
+      "ANNUITY",
+      "WHOLE_LIFE",
+      "GUARANTEED_ISSUE"
+    ],
+    "product_variant_enum": [
+      "STANDARD",
+      "GRADED",
+      "GUARANTEED_ISSUE"
+    ]
+  },
+  "columns_by_table": {
+    "organization_contracts": [
+      {
+        "column_name": "product_type",
+        "data_type": "text",
+        "udt_name": "text"
+      },
+      {
+        "column_name": "carrier_product_name",
+        "data_type": "character varying",
+        "udt_name": "varchar"
+      }
+    ],
+    "organization_user_comp_rules": [
+      {
+        "column_name": "product_type",
+        "data_type": "text",
+        "udt_name": "text"
+      },
+      {
+        "column_name": "carrier_product_name",
+        "data_type": "character varying",
+        "udt_name": "varchar"
+      }
+    ],
+    "ffl_comp_grid": [
+      {
+        "column_name": "carrier_product_name",
+        "data_type": "character varying",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "coverage_family",
+        "data_type": "character varying",
+        "udt_name": "varchar"
+      }
+    ],
+    "compensation_schedules": [
+      {
+        "column_name": "carrier_product_mapping_id",
+        "data_type": "uuid",
+        "udt_name": "uuid"
+      },
+      {
+        "column_name": "product_variant",
+        "data_type": "USER-DEFINED",
+        "udt_name": "product_variant_enum"
+      }
+    ],
+    "carrier_product_mappings": [
+      {
+        "column_name": "crm_product_type",
+        "data_type": "character varying",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "schedule_product_name",
+        "data_type": "character varying",
+        "udt_name": "varchar"
+      }
+    ],
+    "applications": [
+      {
+        "column_name": "product_type",
+        "data_type": "USER-DEFINED",
+        "udt_name": "product_type"
+      },
+      {
+        "column_name": "referred_to_underwriting",
+        "data_type": "boolean",
+        "udt_name": "bool"
+      },
+      {
+        "column_name": "referred_to_underwriting_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz"
+      },
+      {
+        "column_name": "product_variant",
+        "data_type": "USER-DEFINED",
+        "udt_name": "product_variant_enum"
+      }
+    ],
+    "policies": [
+      {
+        "column_name": "issued_product_variant",
+        "data_type": "character varying",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "carrier_product_name",
+        "data_type": "character varying",
+        "udt_name": "varchar"
+      }
+    ],
+    "policy_commissions": [
+      {
+        "column_name": "carrier_product_name",
+        "data_type": "character varying",
+        "udt_name": "varchar"
+      }
+    ]
+  },
+  "variant_support_summary": {
+    "organization_contracts": {
+      "has_product_variant_column": false,
+      "has_carrier_product_name": true,
+      "variant_mechanism": "carrier_product_name serves as product variant differentiator"
+    },
+    "organization_user_comp_rules": {
+      "has_product_variant_column": false,
+      "note": "Comp rules match on product_type only, not product variant. carrier_product_name in org_contracts handles differentiation at the contract level."
+    },
+    "ffl_comp_grid": {
+      "has_carrier_product_name": true,
+      "has_coverage_family": true,
+      "note": "Grid uses carrier_product_name as the variant differentiator within coverage_family"
+    },
+    "applications": {
+      "has_product_variant": true,
+      "enum_values": [
+        "STANDARD",
+        "GRADED",
+        "GUARANTEED_ISSUE"
+      ],
+      "current_usage": "ALL NULL (0 of 235 applications have product_variant set)"
+    },
+    "policies": {
+      "has_issued_product_variant": true
+    }
+  },
+  "conclusion": {
+    "contracts_support_variant": true,
+    "rules_support_variant": false,
+    "variant_mechanism": "carrier_product_name in organization_contracts differentiates products within a product_type. Comp rules match at the product_type level only.",
+    "schema_extension_needed": false,
+    "note": "The existing carrier_product_name column in org_contracts already serves as the variant/subtype differentiator. Different carrier products (e.g., Eagle Premier, SIMPL, PlanRight) get separate org_contract rows with their own top_contract_percent. No new columns needed."
+  }
+}

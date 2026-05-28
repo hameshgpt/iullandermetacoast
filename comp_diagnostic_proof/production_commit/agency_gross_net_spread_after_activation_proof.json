@@ -1,0 +1,50 @@
+{
+  "diagnostic_type": "agency_gross_net_spread_after_activation",
+  "by_carrier": [
+    {
+      "carrier": "Americo",
+      "rows": 31,
+      "total_ap": 37099.32,
+      "total_gross": 50084.07,
+      "total_agent": 9738.58,
+      "total_spread": 40345.49
+    },
+    {
+      "carrier": "Corebridge",
+      "rows": 8,
+      "total_ap": 7500.16,
+      "total_gross": 9900.21,
+      "total_agent": 1968.79,
+      "total_spread": 7931.42
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "rows": 36,
+      "total_ap": 26493.96,
+      "total_gross": 33117.45,
+      "total_agent": 6954.67,
+      "total_spread": 26162.78
+    },
+    {
+      "carrier": "Transamerica",
+      "rows": 3,
+      "total_ap": 2160.36,
+      "total_gross": 3024.5,
+      "total_agent": 567.09,
+      "total_spread": 2457.41
+    },
+    {
+      "carrier": "Ethos",
+      "rows": 8,
+      "total_ap": 7226.28,
+      "total_gross": 8671.54,
+      "total_agent": 1896.89,
+      "total_spread": 6774.65
+    }
+  ],
+  "totals": {
+    "total_agent": 21126.02,
+    "total_gross": 104797.77,
+    "total_spread": 83671.75
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "diagnostic_type": "no_duplicate_rules_after_commit",
+  "duplicates_found": 0,
+  "statement": "ZERO duplicate active rules.",
+  "duplicates": []
+}

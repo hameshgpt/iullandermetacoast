@@ -1,0 +1,10 @@
+{
+  "diagnostic_type": "active_agent_rules_count",
+  "query_time": "2026-05-28T01:12:17.030Z",
+  "mutation_performed": false,
+  "results": {
+    "total_agent_rules": 224,
+    "active_agent_rules": 22,
+    "expired_agent_rules": 202
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "diagnostic_type": "no_overlapping_rules_preview",
+  "query_time": "2026-05-28T02:31:33.133Z",
+  "mutation_performed": false,
+  "overlaps_found": 0,
+  "overlaps": [],
+  "safe": true,
+  "note": "No date-range overlaps between proposed and existing rules."
+}

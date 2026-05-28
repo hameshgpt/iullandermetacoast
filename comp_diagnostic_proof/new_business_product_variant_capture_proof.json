@@ -1,0 +1,58 @@
+{
+  "diagnostic_type": "new_business_product_variant_capture",
+  "query_time": "2026-05-28T03:08:25.491Z",
+  "mutation_performed": false,
+  "current_schema": {
+    "product_type": {
+      "table": "applications",
+      "column": "product_type",
+      "type": "product_type enum",
+      "required": true,
+      "values": [
+        "IUL",
+        "TERM",
+        "FINAL_EXPENSE",
+        "ANNUITY",
+        "WHOLE_LIFE",
+        "GUARANTEED_ISSUE"
+      ]
+    },
+    "product_variant": {
+      "table": "applications",
+      "column": "product_variant",
+      "type": "product_variant_enum",
+      "required": false,
+      "values": [
+        "STANDARD",
+        "GRADED",
+        "GUARANTEED_ISSUE"
+      ],
+      "current_usage": "ALL NULL"
+    },
+    "carrier_product_name": {
+      "table": "policies",
+      "column": "carrier_product_name",
+      "type": "varchar",
+      "note": "Carrier-specific product name"
+    },
+    "issued_product_variant": {
+      "table": "policies",
+      "column": "issued_product_variant",
+      "type": "varchar",
+      "note": "Free-text issued variant"
+    }
+  },
+  "recommendation": {
+    "new_business_form_fields": [
+      "carrier (required)",
+      "product_type: FINAL_EXPENSE | TERM | IUL | WHOLE_LIFE | ANNUITY | GUARANTEED_ISSUE (required)",
+      "product_variant: STANDARD | GRADED | GUARANTEED_ISSUE (optional — populate when subtype affects rate)",
+      "carrier_product_name: carrier-specific product from dropdown (drives contract matching)",
+      "face_amount (required)",
+      "annual_premium (required)",
+      "agent (required)"
+    ],
+    "variant_drives_contract": "carrier_product_name in org_contracts differentiates rates. Form should allow selecting the specific carrier product.",
+    "schema_extension_needed": false
+  }
+}

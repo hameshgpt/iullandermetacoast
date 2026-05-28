@@ -1,0 +1,125 @@
+{
+  "diagnostic_type": "cap_validation_preview",
+  "query_time": "2026-05-28T01:50:07.369Z",
+  "mutation_performed": false,
+  "results": {
+    "total_combos_checked": 34,
+    "combos_with_contracts": 16,
+    "all_caps_pass": true,
+    "cap_violations": [],
+    "passed_caps": [
+      {
+        "carrier": "Mutual of Omaha",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 105,
+        "proposed_payout": 35,
+        "remaining_spread": 70
+      },
+      {
+        "carrier": "Americo",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 115,
+        "proposed_payout": 35,
+        "remaining_spread": 80
+      },
+      {
+        "carrier": "Americo",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 115,
+        "proposed_payout": 35,
+        "remaining_spread": 80
+      },
+      {
+        "carrier": "Mutual of Omaha",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 105,
+        "proposed_payout": 35,
+        "remaining_spread": 70
+      },
+      {
+        "carrier": "Mutual of Omaha",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 105,
+        "proposed_payout": 35,
+        "remaining_spread": 70
+      },
+      {
+        "carrier": "Americo",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 115,
+        "proposed_payout": 35,
+        "remaining_spread": 80
+      },
+      {
+        "carrier": "Mutual of Omaha",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 105,
+        "proposed_payout": 35,
+        "remaining_spread": 70
+      },
+      {
+        "carrier": "Americo",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 115,
+        "proposed_payout": 35,
+        "remaining_spread": 80
+      },
+      {
+        "carrier": "Mutual of Omaha",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 105,
+        "proposed_payout": 35,
+        "remaining_spread": 70
+      },
+      {
+        "carrier": "Mutual of Omaha",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 105,
+        "proposed_payout": 35,
+        "remaining_spread": 70
+      },
+      {
+        "carrier": "Americo",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 115,
+        "proposed_payout": 35,
+        "remaining_spread": 80
+      },
+      {
+        "carrier": "Mutual of Omaha",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 105,
+        "proposed_payout": 35,
+        "remaining_spread": 70
+      },
+      {
+        "carrier": "Americo",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 115,
+        "proposed_payout": 35,
+        "remaining_spread": 80
+      },
+      {
+        "carrier": "Mutual of Omaha",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 105,
+        "proposed_payout": 35,
+        "remaining_spread": 70
+      },
+      {
+        "carrier": "Americo",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 115,
+        "proposed_payout": 35,
+        "remaining_spread": 80
+      },
+      {
+        "carrier": "Mutual of Omaha",
+        "product": "FINAL_EXPENSE",
+        "effective_cap": 105,
+        "proposed_payout": 35,
+        "remaining_spread": 70
+      }
+    ]
+  }
+}

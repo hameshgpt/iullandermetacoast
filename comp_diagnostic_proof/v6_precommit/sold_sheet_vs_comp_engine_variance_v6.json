@@ -1,0 +1,19 @@
+{
+  "diagnostic_type": "sold_sheet_vs_comp_engine_variance_v6",
+  "query_time": "2026-05-28T03:42:41.322Z",
+  "mutation_performed": false,
+  "config": {
+    "payout_percent": 35,
+    "advance_factor": 0.75
+  },
+  "summary": {
+    "rows_with_sold_sheet_commission": 0,
+    "rows_without": 128,
+    "exact_matches": 0,
+    "engine_higher": 0,
+    "engine_lower": 0,
+    "total_positive_variance": 0,
+    "total_negative_variance": 0
+  },
+  "details": []
+}

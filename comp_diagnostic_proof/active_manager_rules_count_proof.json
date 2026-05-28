@@ -1,0 +1,16 @@
+{
+  "diagnostic_type": "active_manager_rules_count",
+  "query_time": "2026-05-28T01:12:17.030Z",
+  "mutation_performed": false,
+  "results": {
+    "total_manager_rules": 452,
+    "active_manager_rules": 24,
+    "total_manager_override_rules": 46,
+    "active_manager_override_rules": 1,
+    "all_payout_roles_found": [
+      "AGENT",
+      "MANAGER",
+      "MANAGER_OVERRIDE"
+    ]
+  }
+}

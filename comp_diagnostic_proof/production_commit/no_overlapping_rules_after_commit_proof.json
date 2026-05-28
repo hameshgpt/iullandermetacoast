@@ -1,0 +1,6 @@
+{
+  "diagnostic_type": "no_overlapping_rules_after_commit",
+  "overlaps_found": 0,
+  "statement": "ZERO overlapping active rules.",
+  "overlaps": []
+}

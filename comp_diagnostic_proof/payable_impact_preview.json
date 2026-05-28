@@ -1,0 +1,15 @@
+{
+  "diagnostic_type": "payable_impact_v5",
+  "query_time": "2026-05-28T02:31:33.366Z",
+  "mutation_performed": false,
+  "payable_rows": 97,
+  "payable_commission": 24013.52,
+  "payable_gross": 106058.08,
+  "payable_spread": 82044.6,
+  "non_payable": {
+    "chargebacks": 25,
+    "test_agent": 11,
+    "post_dated": 42,
+    "blocked": 3
+  }
+}

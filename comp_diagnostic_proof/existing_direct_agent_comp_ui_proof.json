@@ -1,0 +1,49 @@
+{
+  "diagnostic_type": "existing_direct_agent_comp_ui",
+  "query_time": "2026-05-28T01:50:04.247Z",
+  "mutation_performed": false,
+  "ui_page": {
+    "path": "/admin/internal-team/comp",
+    "file": "app/(dashboard)/admin/internal-team/comp/page.tsx",
+    "lines": 508,
+    "features": [
+      "Bulk Apply Template Across All Products",
+      "Manual Product Exception mode",
+      "Preview Rules before commit",
+      "Current Payouts table",
+      "Agent vs Manager role auto-detection",
+      "Source column (Template vs Manual Exception)"
+    ],
+    "query_params": "userId=[target_user_id]",
+    "api_calls": [
+      "GET /api/admin/internal-team/comp?userId={userId}",
+      "GET /api/admin/comp-templates?scope=META_COAST_INTERNAL",
+      "POST /api/admin/agencies/{orgId}/users/{userId}/comp (mode=preview)",
+      "POST /api/admin/agencies/{orgId}/users/{userId}/comp (mode=commit)"
+    ]
+  },
+  "api_route": {
+    "path": "/api/admin/agencies/[id]/users/[userId]/comp",
+    "file": "app/api/admin/agencies/[id]/users/[userId]/comp/route.ts",
+    "lines": 381,
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "preview_mode": {
+      "supported": true,
+      "body_field": "mode",
+      "value": "preview",
+      "behavior": "Runs full cap validation + expansion but returns projected_rules without INSERT"
+    },
+    "features": [
+      "Template-based expansion across all org contracts",
+      "Manual single-product exception",
+      "Cap enforcement (agent + manager_override <= effective_cap)",
+      "Manager authority cap (manager cannot exceed own cap)",
+      "Overlap detection (expires old rules before inserting new)",
+      "Audit logging on commit"
+    ]
+  },
+  "statement": "Existing UI and API were reused. No new comp system was built."
+}

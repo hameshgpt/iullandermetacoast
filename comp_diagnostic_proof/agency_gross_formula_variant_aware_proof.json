@@ -1,0 +1,65 @@
+{
+  "diagnostic_type": "agency_gross_formula_variant_aware",
+  "query_time": "2026-05-28T03:08:25.491Z",
+  "mutation_performed": false,
+  "formula": "agency_gross = AP × top_contract_percent",
+  "top_contract_percent_source": "FFL comp grid at L145 for exact carrier + FINAL_EXPENSE family",
+  "not_used": [
+    "TERM rates for FE",
+    "SIWL rates for FE",
+    "agent 35% as top contract",
+    "AP as gross",
+    "lower contract levels when L145 exists"
+  ],
+  "per_carrier": [
+    {
+      "carrier": "Mutual of Omaha",
+      "top": 130,
+      "source": "FFL grid: Mutual of Omaha / \"Final Expense\" / FINAL_EXPENSE @ L145 = 130%",
+      "exact": true,
+      "blocked": false
+    },
+    {
+      "carrier": "Americo",
+      "top": 140,
+      "source": "FFL grid: Americo / \"Eagle Premier\" / FINAL_EXPENSE @ L145 = 140%",
+      "exact": true,
+      "blocked": false
+    },
+    {
+      "carrier": "Corebridge",
+      "top": null,
+      "source": null,
+      "exact": false,
+      "blocked": true
+    },
+    {
+      "carrier": "American General / AIG",
+      "top": null,
+      "source": null,
+      "exact": false,
+      "blocked": true
+    },
+    {
+      "carrier": "Transamerica",
+      "top": null,
+      "source": null,
+      "exact": false,
+      "blocked": true
+    },
+    {
+      "carrier": "TruStage",
+      "top": null,
+      "source": null,
+      "exact": false,
+      "blocked": true
+    },
+    {
+      "carrier": "Ethos",
+      "top": null,
+      "source": null,
+      "exact": false,
+      "blocked": true
+    }
+  ]
+}

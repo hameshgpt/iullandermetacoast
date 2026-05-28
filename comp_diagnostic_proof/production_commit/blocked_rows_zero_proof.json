@@ -1,0 +1,7 @@
+{
+  "diagnostic_type": "blocked_rows_zero",
+  "total": 0,
+  "expected": 0,
+  "match": true,
+  "rows": []
+}

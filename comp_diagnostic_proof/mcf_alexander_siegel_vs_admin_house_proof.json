@@ -1,0 +1,228 @@
+{
+  "diagnostic_type": "mcf_alexander_siegel_vs_admin_house",
+  "query_time": "2026-05-28T02:31:33.267Z",
+  "mutation_performed": false,
+  "alex_user": {
+    "user_id": "e64ded28-5b58-47b2-b004-b98c0a8d8a9c",
+    "first_name": "Alexander",
+    "last_name": "Siegel",
+    "email": "a.siegel.ads@gmail.com",
+    "role": "MANAGER"
+  },
+  "total_rows": 11,
+  "likely_test": 0,
+  "likely_real": 11,
+  "determination": "REQUIRES_ALEX_CONFIRMATION — Cannot determine from data alone whether these are production rows or admin/test rows.",
+  "recommendation": "Ask Alex whether these 11 rows under \"Alexander Siegel\" on MCF are real production policies or admin/scaffold data.",
+  "rows": [
+    {
+      "commission_id": "04315fb7-67e1-4e32-a210-91e8dd64bcfd",
+      "policy_id": "aaa5673f-97ca-4002-a5da-62ee8aeb59ca",
+      "app_id": null,
+      "client_id": null,
+      "client_name": "MISSING",
+      "client_phone": "MISSING",
+      "client_email": "MISSING",
+      "policy_number": "TEST-1779025133121-986",
+      "carrier": "Mutual of Omaha",
+      "carrier_product_name": "Final Expense",
+      "ap": 1000,
+      "policy_effective_date": "2026-01-02T08:00:00.000Z",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "test_indicators": {
+        "client_name_is_test": false
+      },
+      "likely_test": false
+    },
+    {
+      "commission_id": "2f83eacc-9454-43d2-a642-9ab131c58ffd",
+      "policy_id": "04c0601b-29af-460c-8764-ae783dfd3308",
+      "app_id": null,
+      "client_id": null,
+      "client_name": "MISSING",
+      "client_phone": "MISSING",
+      "client_email": "MISSING",
+      "policy_number": "TEST-1779021480046-279",
+      "carrier": "Mutual of Omaha",
+      "carrier_product_name": "Final Expense",
+      "ap": 1000,
+      "policy_effective_date": "2026-01-02T08:00:00.000Z",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "test_indicators": {
+        "client_name_is_test": false
+      },
+      "likely_test": false
+    },
+    {
+      "commission_id": "39fda035-eb7e-4657-b023-ee0d5de77fa2",
+      "policy_id": "ecd2e482-a0d6-4eb8-b63d-adc606e8d47a",
+      "app_id": null,
+      "client_id": null,
+      "client_name": "MISSING",
+      "client_phone": "MISSING",
+      "client_email": "MISSING",
+      "policy_number": "TEST-1779021242395-968",
+      "carrier": "Mutual of Omaha",
+      "carrier_product_name": "Final Expense",
+      "ap": 1000,
+      "policy_effective_date": "2024-01-01T08:00:00.000Z",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "test_indicators": {
+        "client_name_is_test": false
+      },
+      "likely_test": false
+    },
+    {
+      "commission_id": "93ca1e40-eb07-4858-a779-5d798e24f8d0",
+      "policy_id": "36c36c76-7b77-4b6a-909d-2dbd462dbd5f",
+      "app_id": null,
+      "client_id": null,
+      "client_name": "MISSING",
+      "client_phone": "MISSING",
+      "client_email": "MISSING",
+      "policy_number": "TEST-1779025290205-589",
+      "carrier": "Mutual of Omaha",
+      "carrier_product_name": "Final Expense",
+      "ap": 1000,
+      "policy_effective_date": "2026-01-02T08:00:00.000Z",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "test_indicators": {
+        "client_name_is_test": false
+      },
+      "likely_test": false
+    },
+    {
+      "commission_id": "a282a22b-ec23-40b5-80b4-4d6defb081c2",
+      "policy_id": "9ec3c3d8-99b2-467f-904f-2e7e444a9805",
+      "app_id": null,
+      "client_id": null,
+      "client_name": "MISSING",
+      "client_phone": "MISSING",
+      "client_email": "MISSING",
+      "policy_number": "TEST-1779021264473-543",
+      "carrier": "Mutual of Omaha",
+      "carrier_product_name": "Final Expense",
+      "ap": 1000,
+      "policy_effective_date": "2026-01-01T08:00:00.000Z",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "test_indicators": {
+        "client_name_is_test": false
+      },
+      "likely_test": false
+    },
+    {
+      "commission_id": "ac4cbf4e-ff51-4275-8931-2049cc93d8b2",
+      "policy_id": "451f97d6-0e9a-4164-a27a-304941f01ea5",
+      "app_id": null,
+      "client_id": null,
+      "client_name": "MISSING",
+      "client_phone": "MISSING",
+      "client_email": "MISSING",
+      "policy_number": "TEST-1779025222408-747",
+      "carrier": "Mutual of Omaha",
+      "carrier_product_name": "Final Expense",
+      "ap": 1000,
+      "policy_effective_date": "2026-01-02T08:00:00.000Z",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "test_indicators": {
+        "client_name_is_test": false
+      },
+      "likely_test": false
+    },
+    {
+      "commission_id": "beafa42d-2945-4194-977d-e4aa4c9dc087",
+      "policy_id": "64ae6fc0-996a-4ea4-abb5-60b86cef376c",
+      "app_id": null,
+      "client_id": null,
+      "client_name": "MISSING",
+      "client_phone": "MISSING",
+      "client_email": "MISSING",
+      "policy_number": "TEST-1779022721942-556",
+      "carrier": "Mutual of Omaha",
+      "carrier_product_name": "Final Expense",
+      "ap": 1000,
+      "policy_effective_date": "2026-01-02T08:00:00.000Z",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "test_indicators": {
+        "client_name_is_test": false
+      },
+      "likely_test": false
+    },
+    {
+      "commission_id": "c9832f4f-c8ff-4262-8e98-538c25342e93",
+      "policy_id": "812f613e-a5de-4c81-96a1-b4fb7e78d922",
+      "app_id": null,
+      "client_id": null,
+      "client_name": "MISSING",
+      "client_phone": "MISSING",
+      "client_email": "MISSING",
+      "policy_number": "TEST-1779022704395-276",
+      "carrier": "Mutual of Omaha",
+      "carrier_product_name": "Final Expense",
+      "ap": 1000,
+      "policy_effective_date": "2026-01-02T08:00:00.000Z",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "test_indicators": {
+        "client_name_is_test": false
+      },
+      "likely_test": false
+    },
+    {
+      "commission_id": "d35ba8eb-b3f1-4b1f-a986-8437a7057b85",
+      "policy_id": "0b20d5e0-1361-4f76-9da9-eb70263feb4b",
+      "app_id": null,
+      "client_id": null,
+      "client_name": "MISSING",
+      "client_phone": "MISSING",
+      "client_email": "MISSING",
+      "policy_number": "TEST-1779021203376-560",
+      "carrier": "Mutual of Omaha",
+      "carrier_product_name": "Final Expense",
+      "ap": 1000,
+      "policy_effective_date": "2024-01-01T08:00:00.000Z",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "test_indicators": {
+        "client_name_is_test": false
+      },
+      "likely_test": false
+    },
+    {
+      "commission_id": "db322407-87fd-48fb-811e-d4e71c101159",
+      "policy_id": "93443a49-16ac-4fd5-896e-42f99b5b7a2e",
+      "app_id": null,
+      "client_id": null,
+      "client_name": "MISSING",
+      "client_phone": "MISSING",
+      "client_email": "MISSING",
+      "policy_number": "TEST-1779021333899-739",
+      "carrier": "Mutual of Omaha",
+      "carrier_product_name": "Final Expense",
+      "ap": 1000,
+      "policy_effective_date": "2026-01-02T08:00:00.000Z",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "test_indicators": {
+        "client_name_is_test": false
+      },
+      "likely_test": false
+    },
+    {
+      "commission_id": "db35484c-0f0f-4f74-8b9d-4fcb06fad75d",
+      "policy_id": "8be88411-3301-4550-8385-8ba5a26d2d84",
+      "app_id": null,
+      "client_id": null,
+      "client_name": "MISSING",
+      "client_phone": "MISSING",
+      "client_email": "MISSING",
+      "policy_number": "TEST-1779021165546-756",
+      "carrier": "Mutual of Omaha",
+      "carrier_product_name": "Final Expense",
+      "ap": 1000,
+      "policy_effective_date": "2024-01-01T08:00:00.000Z",
+      "commission_source": "SOLD_SHEET_IMPORTED",
+      "test_indicators": {
+        "client_name_is_test": false
+      },
+      "likely_test": false
+    }
+  ]
+}

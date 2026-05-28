@@ -1,0 +1,10 @@
+{
+  "diagnostic_type": "comp_engine_product_subtype_match",
+  "query_time": "2026-05-28T02:51:14.845Z",
+  "mutation_performed": false,
+  "rule_subtype_columns": [],
+  "contract_subtype_columns": [],
+  "engine_matches_on_subtype": false,
+  "carrier_product_name_in_contracts": true,
+  "conclusion": "Comp engine does NOT match on product_subtype. It matches on product_type + carrier_product_name. If GI/graded/modified affect commission rates, carrier_product_name is the current mechanism for differentiation."
+}

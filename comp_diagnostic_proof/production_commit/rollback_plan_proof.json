@@ -1,0 +1,196 @@
+{
+  "diagnostic_type": "rollback_plan",
+  "activation_time": "2026-05-28T16:03:34.983Z",
+  "batch_id": "v6_final_activation_1779984214666",
+  "pre_state": {
+    "mcd_active_contracts": 25,
+    "mcd_active_rules": 74,
+    "total_needs_review": 178
+  },
+  "rollback_steps": [
+    "DELETE FROM organization_user_comp_rules WHERE id IN (list of newly created rule IDs)",
+    "UPDATE organization_contracts SET top_contract_percent = old_value WHERE id IN (updated contract IDs)",
+    "DELETE FROM organization_contracts WHERE id IN (newly created contract IDs)",
+    "UPDATE policy_commissions SET is_test_data = false WHERE test_cleanup_batch_id = batch_id",
+    "Trigger bulk recalculation on affected commission IDs"
+  ],
+  "pre_state_contracts": [
+    {
+      "id": "6ca11f8b-a015-43fe-b321-2e12e4bf07a2",
+      "carrier": "Aetna",
+      "product_type": "WHOLE_LIFE",
+      "carrier_product_name": "Whole Life",
+      "top_pct": 110
+    },
+    {
+      "id": "15d2735a-6c2a-40c1-bde8-473f2185d13e",
+      "carrier": "Aflac",
+      "product_type": "FINAL_EXPENSE",
+      "carrier_product_name": "Final EX",
+      "top_pct": 115
+    },
+    {
+      "id": "fbb5063c-d9af-4c1f-91e3-c46158870194",
+      "carrier": "American Amicable",
+      "product_type": "TERM",
+      "carrier_product_name": "Term Made Simple",
+      "top_pct": 120
+    },
+    {
+      "id": "527359d2-e1ca-41ee-81b0-7c1a94baa516",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "carrier_product_name": "Eagle Premier",
+      "top_pct": 135
+    },
+    {
+      "id": "55649a3d-6f25-49a4-847d-179597154574",
+      "carrier": "Americo",
+      "product_type": "TERM",
+      "carrier_product_name": "HMS 125",
+      "top_pct": 120
+    },
+    {
+      "id": "2a678a31-04c1-4e17-9c28-908504642f00",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "carrier_product_name": "SIWL",
+      "top_pct": 132
+    },
+    {
+      "id": "bf088601-d8f9-463c-a995-e5218549276a",
+      "carrier": "Corebridge",
+      "product_type": "TERM",
+      "carrier_product_name": "Term",
+      "top_pct": 120
+    },
+    {
+      "id": "37e40d03-9d2a-4366-ae3a-0d1157d4ae08",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "carrier_product_name": "Final Expense",
+      "top_pct": 120
+    },
+    {
+      "id": "236e0a71-2ad8-4991-9afe-e55ae22d3521",
+      "carrier": "Foresters",
+      "product_type": "FINAL_EXPENSE",
+      "carrier_product_name": "PlanRight",
+      "top_pct": 110
+    },
+    {
+      "id": "0f2b3184-faa1-41f3-ab3f-2e50b14d0833",
+      "carrier": "InstaBrain",
+      "product_type": "TERM",
+      "carrier_product_name": "Term",
+      "top_pct": 120
+    },
+    {
+      "id": "84a35e1f-594b-427a-b397-168199843fda",
+      "carrier": "Ladder Life",
+      "product_type": "TERM",
+      "carrier_product_name": "Term",
+      "top_pct": 120
+    },
+    {
+      "id": "a99e713e-ef15-464d-b9e1-1982d050f438",
+      "carrier": "Liberty Bankers",
+      "product_type": "FINAL_EXPENSE",
+      "carrier_product_name": "SIMPL",
+      "top_pct": 115
+    },
+    {
+      "id": "4302898f-4f21-4d80-9e57-8c52cd4ef8d7",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "carrier_product_name": "Final Expense",
+      "top_pct": 125
+    },
+    {
+      "id": "3db4fd6d-e37a-45d1-9ec6-fe503b846558",
+      "carrier": "Mutual of Omaha",
+      "product_type": "IUL",
+      "carrier_product_name": "IULE",
+      "top_pct": 110
+    },
+    {
+      "id": "21080bb8-4d8e-45cc-9beb-72d0774538b2",
+      "carrier": "Mutual of Omaha",
+      "product_type": "IUL",
+      "carrier_product_name": "IUL",
+      "top_pct": 105
+    },
+    {
+      "id": "1a3afce1-0521-4700-b8c0-45b1a785cb2d",
+      "carrier": "Mutual of Omaha",
+      "product_type": "TERM",
+      "carrier_product_name": "Accidental Death",
+      "top_pct": 110
+    },
+    {
+      "id": "c1ab508f-a435-4f3b-8fbe-445392e7aea0",
+      "carrier": "Mutual of Omaha",
+      "product_type": "TERM",
+      "carrier_product_name": "Term Life Answers",
+      "top_pct": 90
+    },
+    {
+      "id": "29d1c841-711b-4bf7-934f-cd5fc9ca10fe",
+      "carrier": "Mutual of Omaha",
+      "product_type": "TERM",
+      "carrier_product_name": "Term Life Express",
+      "top_pct": 120
+    },
+    {
+      "id": "52634480-5b8e-4b31-8ed9-061d08aefbcc",
+      "carrier": "Mutual of Omaha",
+      "product_type": "WHOLE_LIFE",
+      "carrier_product_name": "Children’s Whole Life",
+      "top_pct": 90
+    },
+    {
+      "id": "c704c2aa-af22-4804-8025-c39bd4079782",
+      "carrier": "NLG",
+      "product_type": "IUL",
+      "carrier_product_name": "FlexLife",
+      "top_pct": 110
+    },
+    {
+      "id": "8caa0957-0644-44dc-b513-9bedf7dc5227",
+      "carrier": "Royal Neighbors",
+      "product_type": "FINAL_EXPENSE",
+      "carrier_product_name": "Final Expense",
+      "top_pct": 115
+    },
+    {
+      "id": "688c17ab-f5b6-4a6f-8940-2ff593c3c5c5",
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "carrier_product_name": "Final Expense",
+      "top_pct": 140
+    },
+    {
+      "id": "96712123-1a3a-48af-bc4f-9d62d43d43d1",
+      "carrier": "Transamerica",
+      "product_type": "TERM",
+      "carrier_product_name": "Trendsetter",
+      "top_pct": 120
+    },
+    {
+      "id": "5653e65a-b663-4437-8879-68d75bbf74fc",
+      "carrier": "TruStage",
+      "product_type": "TERM",
+      "carrier_product_name": "Term",
+      "top_pct": 115
+    },
+    {
+      "id": "3b206d79-0fbf-4ad7-884f-e672e8b49963",
+      "carrier": "United Home Life",
+      "product_type": "TERM",
+      "carrier_product_name": "Express Issue",
+      "top_pct": 115
+    }
+  ],
+  "pre_state_rules_count": 74,
+  "rollback_available": true
+}

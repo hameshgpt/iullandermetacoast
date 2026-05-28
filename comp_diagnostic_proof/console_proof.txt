@@ -1,0 +1,129 @@
+[2026-05-28T03:08:24.529Z] === PRODUCT VARIANT MAPPING AUDIT ===
+[2026-05-28T03:08:24.529Z] Started: 2026-05-28T03:08:24.528Z
+[2026-05-28T03:08:24.529Z] Mode: READ-ONLY — zero mutations
+[2026-05-28T03:08:24.529Z] 
+[2026-05-28T03:08:24.529Z] --- 1. Product Variant Schema Support ---
+[2026-05-28T03:08:24.575Z]   organization_contracts:
+[2026-05-28T03:08:24.575Z]     product_type: text (text)
+[2026-05-28T03:08:24.575Z]     carrier_product_name: character varying (varchar)
+[2026-05-28T03:08:24.619Z]   organization_user_comp_rules:
+[2026-05-28T03:08:24.619Z]     product_type: text (text)
+[2026-05-28T03:08:24.619Z]     carrier_product_name: character varying (varchar)
+[2026-05-28T03:08:24.666Z]   ffl_comp_grid:
+[2026-05-28T03:08:24.666Z]     carrier_product_name: character varying (varchar)
+[2026-05-28T03:08:24.666Z]     coverage_family: character varying (varchar)
+[2026-05-28T03:08:24.711Z]   compensation_schedules:
+[2026-05-28T03:08:24.711Z]     carrier_product_mapping_id: uuid (uuid)
+[2026-05-28T03:08:24.711Z]     product_variant: USER-DEFINED (product_variant_enum)
+[2026-05-28T03:08:24.756Z]   carrier_product_mappings:
+[2026-05-28T03:08:24.756Z]     crm_product_type: character varying (varchar)
+[2026-05-28T03:08:24.756Z]     schedule_product_name: character varying (varchar)
+[2026-05-28T03:08:24.804Z]   applications:
+[2026-05-28T03:08:24.804Z]     product_type: USER-DEFINED (product_type)
+[2026-05-28T03:08:24.804Z]     referred_to_underwriting: boolean (bool)
+[2026-05-28T03:08:24.804Z]     referred_to_underwriting_at: timestamp with time zone (timestamptz)
+[2026-05-28T03:08:24.804Z]     product_variant: USER-DEFINED (product_variant_enum)
+[2026-05-28T03:08:24.853Z]   policies:
+[2026-05-28T03:08:24.853Z]     issued_product_variant: character varying (varchar)
+[2026-05-28T03:08:24.853Z]     carrier_product_name: character varying (varchar)
+[2026-05-28T03:08:24.897Z]   policy_commissions:
+[2026-05-28T03:08:24.897Z]     carrier_product_name: character varying (varchar)
+[2026-05-28T03:08:24.985Z] 
+[2026-05-28T03:08:24.985Z]   product_type enum: IUL, TERM, FINAL_EXPENSE, ANNUITY, WHOLE_LIFE, GUARANTEED_ISSUE
+[2026-05-28T03:08:24.985Z]   product_variant_enum: STANDARD, GRADED, GUARANTEED_ISSUE
+[2026-05-28T03:08:24.985Z] 
+[2026-05-28T03:08:24.985Z]   Variant support summary:
+[2026-05-28T03:08:24.985Z]     organization_contracts: variant column = NO | carrier_product_name = YES
+[2026-05-28T03:08:24.985Z]     organization_user_comp_rules: variant column = NO
+[2026-05-28T03:08:24.985Z]     ffl_comp_grid: carrier_product_name = YES
+[2026-05-28T03:08:24.985Z]     applications: product_variant = YES (product_variant_enum)
+[2026-05-28T03:08:24.985Z]     policies: issued_product_variant = YES
+[2026-05-28T03:08:24.985Z] 
+[2026-05-28T03:08:24.986Z] --- 2. FFL Grid Product Variant Inventory ---
+[2026-05-28T03:08:25.126Z]   FFL Grid entries for backlog carriers:
+[2026-05-28T03:08:25.127Z]   Mutual of Omaha:
+[2026-05-28T03:08:25.127Z]     FINAL_EXPENSE / "Final Expense": L145=130%, levels=17
+[2026-05-28T03:08:25.127Z]     IUL / "IUL": L145=130%, levels=17
+[2026-05-28T03:08:25.127Z]     IUL / "IULE": L145=135%, levels=17
+[2026-05-28T03:08:25.127Z]     TERM / "Accidental Death": L145=135%, levels=17
+[2026-05-28T03:08:25.127Z]     TERM / "Term Life Answers": L145=115%, levels=17
+[2026-05-28T03:08:25.127Z]     TERM / "Term Life Express": L145=145%, levels=17
+[2026-05-28T03:08:25.127Z]     WHOLE_LIFE / "Children’s Whole Life": L145=115%, levels=17
+[2026-05-28T03:08:25.127Z]   Americo:
+[2026-05-28T03:08:25.127Z]     FINAL_EXPENSE / "Eagle Premier": L145=140%, levels=17
+[2026-05-28T03:08:25.127Z]     TERM / "HMS 125": L145=145%, levels=17
+[2026-05-28T03:08:25.127Z]   Corebridge:
+[2026-05-28T03:08:25.127Z]     TERM / "Term": L145=145%, levels=17
+[2026-05-28T03:08:25.127Z]   American General / AIG: NOT IN FFL GRID
+[2026-05-28T03:08:25.127Z]   Transamerica:
+[2026-05-28T03:08:25.127Z]     TERM / "Trendsetter": L145=145%, levels=17
+[2026-05-28T03:08:25.127Z]   TruStage:
+[2026-05-28T03:08:25.127Z]     TERM / "Term": L145=140%, levels=17
+[2026-05-28T03:08:25.127Z]   Ethos: NOT IN FFL GRID
+[2026-05-28T03:08:25.127Z] 
+[2026-05-28T03:08:25.127Z]   Searching legacy compensation_schedules for FE product variants...
+[2026-05-28T03:08:25.170Z]     compensation_schedules columns: id, carrier_product_mapping_id, contract_level, min_age, max_age, term_years, product_variant, agency_comp_percent, advance_months, created_at, updated_at, effective_start_date, effective_end_date
+[2026-05-28T03:08:25.217Z]     Sample keys: id, carrier_product_mapping_id, contract_level, min_age, max_age, term_years, product_variant, agency_comp_percent, advance_months, created_at, updated_at, effective_start_date, effective_end_date
+[2026-05-28T03:08:25.217Z] 
+[2026-05-28T03:08:25.218Z] --- 3. Backlog Rows Product Variant Classification ---
+[2026-05-28T03:08:25.308Z]   Total backlog rows: 178
+[2026-05-28T03:08:25.309Z]   Classification results:
+[2026-05-28T03:08:25.309Z]     FINAL_EXPENSE_VARIANT_UNKNOWN: 153 rows [LOW] — carriers: American General / AIG, Americo, Corebridge, Ethos, Mutual of Omaha, Transamerica, TruStage
+[2026-05-28T03:08:25.309Z]     FINAL_EXPENSE_STANDARD: 22 rows [MEDIUM] — carriers: Mutual of Omaha
+[2026-05-28T03:08:25.309Z]     TEST_DATA: 3 rows [HIGH] — carriers: Test Comp Carrier
+[2026-05-28T03:08:25.309Z] 
+[2026-05-28T03:08:25.309Z]   FE Standard (confident): 22
+[2026-05-28T03:08:25.309Z]   FE Variant Unknown: 153
+[2026-05-28T03:08:25.309Z]   Unknown product type: 153
+[2026-05-28T03:08:25.309Z] 
+[2026-05-28T03:08:25.309Z]   FE Variant Unknown detail:
+[2026-05-28T03:08:25.309Z]     American General / AIG: 8 rows — cpn=[NULL] ipv=[NULL]
+[2026-05-28T03:08:25.309Z]     Americo: 57 rows — cpn=[NULL] ipv=[NULL]
+[2026-05-28T03:08:25.309Z]     Corebridge: 11 rows — cpn=[NULL] ipv=[NULL]
+[2026-05-28T03:08:25.309Z]     Ethos: 2 rows — cpn=[NULL] ipv=[NULL]
+[2026-05-28T03:08:25.309Z]     Mutual of Omaha: 61 rows — cpn=[NULL] ipv=[NULL]
+[2026-05-28T03:08:25.309Z]     Transamerica: 6 rows — cpn=[NULL] ipv=[NULL]
+[2026-05-28T03:08:25.309Z]     TruStage: 8 rows — cpn=[NULL] ipv=[NULL]
+[2026-05-28T03:08:25.309Z] 
+[2026-05-28T03:08:25.312Z] --- 4. Contract Percent by Carrier/Product/Variant ---
+[2026-05-28T03:08:25.312Z]   Mutual of Omaha / FE: top=130% [✅ EXACT]
+[2026-05-28T03:08:25.312Z]     Exact L145 value from FFL grid.
+[2026-05-28T03:08:25.312Z]   Americo / FE: top=140% [✅ EXACT]
+[2026-05-28T03:08:25.312Z]     Exact L145 value from FFL grid.
+[2026-05-28T03:08:25.312Z]   Corebridge / FE: top=MISSING% [❌ BLOCKED]
+[2026-05-28T03:08:25.312Z]     NO FINAL_EXPENSE entries in FFL grid for Corebridge.
+[2026-05-28T03:08:25.312Z]     Grid has: TERM/"Term" L145=145%
+[2026-05-28T03:08:25.312Z]     DO NOT use TERM/IUL/WL values as FE unless Alex confirms carrier pays same rate.
+[2026-05-28T03:08:25.312Z]   American General / AIG / FE: top=MISSING% [❌ BLOCKED]
+[2026-05-28T03:08:25.312Z]     NO FINAL_EXPENSE entries in FFL grid for American General / AIG.
+[2026-05-28T03:08:25.312Z]     American General / AIG has ZERO entries in FFL comp grid.
+[2026-05-28T03:08:25.312Z]     Alex must provide FE contract rate or upload carrier to FFL grid.
+[2026-05-28T03:08:25.312Z]     AIG → Corebridge alias. Corebridge status: BLOCKED
+[2026-05-28T03:08:25.312Z]   Transamerica / FE: top=MISSING% [❌ BLOCKED]
+[2026-05-28T03:08:25.312Z]     NO FINAL_EXPENSE entries in FFL grid for Transamerica.
+[2026-05-28T03:08:25.312Z]     Grid has: TERM/"Trendsetter" L145=145%
+[2026-05-28T03:08:25.312Z]     DO NOT use TERM/IUL/WL values as FE unless Alex confirms carrier pays same rate.
+[2026-05-28T03:08:25.312Z]   TruStage / FE: top=MISSING% [❌ BLOCKED]
+[2026-05-28T03:08:25.312Z]     NO FINAL_EXPENSE entries in FFL grid for TruStage.
+[2026-05-28T03:08:25.312Z]     Grid has: TERM/"Term" L145=140%
+[2026-05-28T03:08:25.312Z]     DO NOT use TERM/IUL/WL values as FE unless Alex confirms carrier pays same rate.
+[2026-05-28T03:08:25.312Z]   Ethos / FE: top=MISSING% [❌ BLOCKED]
+[2026-05-28T03:08:25.312Z]     NO FINAL_EXPENSE entries in FFL grid for Ethos.
+[2026-05-28T03:08:25.312Z]     Ethos has ZERO entries in FFL comp grid.
+[2026-05-28T03:08:25.312Z]     Alex must provide FE contract rate or upload carrier to FFL grid.
+[2026-05-28T03:08:25.312Z] 
+[2026-05-28T03:08:25.314Z] --- 5. Recalculated Variant-Aware Preview ---
+[2026-05-28T03:08:25.489Z]   MCD Production (variant-aware corrected):
+[2026-05-28T03:08:25.489Z]     Total: 153, Resolve: 67, PD: 31, CB: 25, Blocked: 30
+[2026-05-28T03:08:25.489Z]     Agent: $27593.30, Gross: $124710.87, Spread: $100596.97
+[2026-05-28T03:08:25.489Z] 
+[2026-05-28T03:08:25.489Z]   By carrier:
+[2026-05-28T03:08:25.489Z]     Corebridge (via AIG) (BLOCKED%): 8rows, res=0, PD=0, CB=1, blk=7 | gross=$0.00, agent=$2129.53, spread=$0.00
+[2026-05-28T03:08:25.489Z]     Americo (140%): 57rows, res=31, PD=19, CB=7, blk=0 | gross=$85362.26, agent=$16005.42, spread=$69356.83
+[2026-05-28T03:08:25.489Z]     Corebridge (BLOCKED%): 11rows, res=0, PD=0, CB=4, blk=7 | gross=$0.00, agent=$3769.33, spread=$0.00
+[2026-05-28T03:08:25.489Z]     Ethos (BLOCKED%): 2rows, res=0, PD=0, CB=0, blk=2 | gross=$0.00, agent=$457.85, spread=$0.00
+[2026-05-28T03:08:25.489Z]     Mutual of Omaha (130%): 61rows, res=36, PD=12, CB=13, blk=0 | gross=$64015.38, agent=$12926.18, spread=$51089.20
+[2026-05-28T03:08:25.489Z]     Transamerica (BLOCKED%): 6rows, res=0, PD=0, CB=0, blk=6 | gross=$0.00, agent=$1300.76, spread=$0.00
+[2026-05-28T03:08:25.489Z]     TruStage (BLOCKED%): 8rows, res=0, PD=0, CB=0, blk=8 | gross=$0.00, agent=$2064.10, spread=$0.00
+[2026-05-28T03:08:25.489Z] 
+[2026-05-28T03:08:25.492Z] === VARIANT AUDIT COMPLETE ===

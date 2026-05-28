@@ -1,0 +1,50 @@
+{
+  "diagnostic_type": "ethos_lga_prime_tawl_rate",
+  "query_time": "2026-05-28T03:42:41.087Z",
+  "mutation_performed": false,
+  "source": "2025_Comp_Guide_v5.pdf",
+  "ethos_products": {
+    "lga_prime": {
+      "product": "LGA Prime",
+      "l145": 120,
+      "fe_family": true,
+      "used_for": "Ethos standard FE backlog rows"
+    },
+    "trustage_tawl": {
+      "product": "TruStage TAWL",
+      "l145": 120,
+      "fe_family": true,
+      "used_for": "TruStage-labeled backlog rows"
+    },
+    "trustage_sitl": {
+      "product": "TruStage SITL",
+      "l145": 120,
+      "fe_family": false,
+      "product_type": "TERM"
+    },
+    "trustage_gawl": {
+      "product": "TruStage GAWL",
+      "l145": 30,
+      "fe_family": true,
+      "product_variant": "GUARANTEED_ISSUE"
+    },
+    "ameritas_iul": {
+      "product": "Ameritas IUL",
+      "l145": 125,
+      "fe_family": false,
+      "product_type": "IUL"
+    },
+    "ameritas_si_term": {
+      "product": "Ameritas SI Term",
+      "l145": 120,
+      "fe_family": false,
+      "product_type": "TERM"
+    },
+    "jh_rop": {
+      "product": "JH ROP",
+      "l145": 145,
+      "fe_family": false,
+      "product_type": "TERM"
+    }
+  }
+}

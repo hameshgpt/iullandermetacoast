@@ -1,0 +1,10 @@
+{
+  "diagnostic_type": "no_final_expense_default_abuse",
+  "query_time": "2026-05-28T02:51:14.845Z",
+  "mutation_performed": false,
+  "total_backlog": 178,
+  "rows_with_explicit_fe": 175,
+  "rows_without_explicit_fe": 3,
+  "rows_forced_to_fe": 0,
+  "statement": "ZERO rows were force-defaulted to FINAL_EXPENSE. Only rows where product data explicitly says Final Expense are classified as such."
+}

@@ -1,0 +1,123 @@
+{
+  "diagnostic_type": "agency_gross_net_spread_corrected",
+  "query_time": "2026-05-28T03:00:41.293Z",
+  "mutation_performed": false,
+  "formula": {
+    "agent": "AP × 35% × 9/12",
+    "gross": "AP × top_contract_percent (FFL 145)",
+    "spread": "gross - agent"
+  },
+  "by_carrier": [
+    {
+      "carrier": "Corebridge (via AIG)",
+      "raw_carrier": "American General / AIG",
+      "product": "FINAL_EXPENSE",
+      "top_pct": null,
+      "rows": 8,
+      "ap": 8112.48,
+      "gross": 0,
+      "agent": 2129.53,
+      "spread": 0,
+      "resolve": 0,
+      "pd": 0,
+      "cb": 1,
+      "blocked": 7
+    },
+    {
+      "carrier": "Americo",
+      "raw_carrier": "Americo",
+      "product": "FINAL_EXPENSE",
+      "top_pct": 140,
+      "rows": 57,
+      "ap": 60973.04,
+      "gross": 85362.26,
+      "agent": 16005.42,
+      "spread": 69356.83,
+      "resolve": 31,
+      "pd": 19,
+      "cb": 7,
+      "blocked": 0
+    },
+    {
+      "carrier": "Corebridge",
+      "raw_carrier": "Corebridge",
+      "product": "FINAL_EXPENSE",
+      "top_pct": null,
+      "rows": 11,
+      "ap": 14359.36,
+      "gross": 0,
+      "agent": 3769.33,
+      "spread": 0,
+      "resolve": 0,
+      "pd": 0,
+      "cb": 4,
+      "blocked": 7
+    },
+    {
+      "carrier": "Ethos",
+      "raw_carrier": "Ethos",
+      "product": "FINAL_EXPENSE",
+      "top_pct": null,
+      "rows": 2,
+      "ap": 1744.2,
+      "gross": 0,
+      "agent": 457.85,
+      "spread": 0,
+      "resolve": 0,
+      "pd": 0,
+      "cb": 0,
+      "blocked": 2
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "raw_carrier": "Mutual of Omaha",
+      "product": "FINAL_EXPENSE",
+      "top_pct": 130,
+      "rows": 61,
+      "ap": 49242.6,
+      "gross": 64015.38,
+      "agent": 12926.18,
+      "spread": 51089.2,
+      "resolve": 36,
+      "pd": 12,
+      "cb": 13,
+      "blocked": 0
+    },
+    {
+      "carrier": "Transamerica",
+      "raw_carrier": "Transamerica",
+      "product": "FINAL_EXPENSE",
+      "top_pct": null,
+      "rows": 6,
+      "ap": 4955.28,
+      "gross": 0,
+      "agent": 1300.76,
+      "spread": 0,
+      "resolve": 0,
+      "pd": 0,
+      "cb": 0,
+      "blocked": 6
+    },
+    {
+      "carrier": "TruStage",
+      "raw_carrier": "TruStage",
+      "product": "FINAL_EXPENSE",
+      "top_pct": null,
+      "rows": 8,
+      "ap": 7863.24,
+      "gross": 0,
+      "agent": 2064.1,
+      "spread": 0,
+      "resolve": 0,
+      "pd": 0,
+      "cb": 0,
+      "blocked": 8
+    }
+  ],
+  "totals": {
+    "ap": 147250.2,
+    "gross": 124710.87,
+    "agent": 27593.3,
+    "spread": 100596.97
+  }
+}

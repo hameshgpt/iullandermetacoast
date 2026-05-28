@@ -1,0 +1,14 @@
+{
+  "diagnostic_type": "payable_impact_variant_aware",
+  "query_time": "2026-05-28T03:08:25.490Z",
+  "mutation_performed": false,
+  "payable": 67,
+  "payable_agent": 27593.3,
+  "payable_gross": 124710.87,
+  "payable_spread": 100596.97,
+  "non_payable": {
+    "cb": 25,
+    "blocked": 30,
+    "pd": 31
+  }
+}

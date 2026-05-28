@@ -1,0 +1,39 @@
+{
+  "diagnostic_type": "deleted_org_test_rows_archive_preview",
+  "query_time": "2026-05-28T03:42:41.320Z",
+  "mutation_performed": false,
+  "total_deleted_org_review_rows": 3,
+  "orgs": [
+    "deleted_Test Comp Agency_deleted_9b1154_del_d888b9_del_b4c766_del_a0bb01_del_997a45_del_9a4987_del_43009b_del_87e3f7_del_a692a6_del_c20f45_del_957e54_del_2b60cf_del_eaad65_del_246964_del_e03083_del_14e9bd_del_68cbeb",
+    "deleted_Test Comp Agency_deleted_b1d34c_deleted_f37d21_deleted_51efd2_del_385bae_del_48e94e_del_0f5efb_del_5c9fec_del_17bea5_del_3e5fb9_del_59c922_del_8c7dbd_del_f201cc_del_d5a4c0_del_ca4130_del_097ddf_del_368337_del_d2b572_del_c44c85_del_581faa",
+    "deleted_Test Comp Agency_deleted_cd5444_deleted_ab0b8b_deleted_9fc5a8_deleted_f36aad_deleted_bef9a3_del_84e31a_del_12a177_del_a2dcab_del_05d02c_del_7d5ab2_del_933318_del_bea80f_del_e9dfaa_del_c0784a_del_1e32db_del_bf03d5_del_94299b_del_613280_del_467b8a_del_7edc86_del_247748"
+  ],
+  "action": "ARCHIVE_AS_TEST",
+  "rows": [
+    {
+      "commission_id": "00434e5f-0886-4de3-9aee-da388236189d",
+      "agent": "Comp Agent",
+      "organization": "deleted_Test Comp Agency_deleted_9b1154_del_d888b9_del_b4c766_del_a0bb01_del_997a45_del_9a4987_del_43009b_del_87e3f7_del_a692a6_del_c20f45_del_957e54_del_2b60cf_del_eaad65_del_246964_del_e03083_del_14e9bd_del_68cbeb",
+      "carrier": "Test Comp Carrier",
+      "annual_premium": 0,
+      "review_reason": null
+    },
+    {
+      "commission_id": "f8eed06e-6217-4e8a-b3c1-a768bb47748b",
+      "agent": "Comp Agent",
+      "organization": "deleted_Test Comp Agency_deleted_b1d34c_deleted_f37d21_deleted_51efd2_del_385bae_del_48e94e_del_0f5efb_del_5c9fec_del_17bea5_del_3e5fb9_del_59c922_del_8c7dbd_del_f201cc_del_d5a4c0_del_ca4130_del_097ddf_del_368337_del_d2b572_del_c44c85_del_581faa",
+      "carrier": "Test Comp Carrier",
+      "annual_premium": 0,
+      "review_reason": null
+    },
+    {
+      "commission_id": "7faec06d-1cc3-4dde-a868-a265c998f942",
+      "agent": "Comp Agent",
+      "organization": "deleted_Test Comp Agency_deleted_cd5444_deleted_ab0b8b_deleted_9fc5a8_deleted_f36aad_deleted_bef9a3_del_84e31a_del_12a177_del_a2dcab_del_05d02c_del_7d5ab2_del_933318_del_bea80f_del_e9dfaa_del_c0784a_del_1e32db_del_bf03d5_del_94299b_del_613280_del_467b8a_del_7edc86_del_247748",
+      "carrier": "Test Comp Carrier",
+      "annual_premium": 0,
+      "review_reason": null
+    }
+  ],
+  "statement": "3 rows from deleted organizations found in NEEDS_REVIEW. These should be archived."
+}

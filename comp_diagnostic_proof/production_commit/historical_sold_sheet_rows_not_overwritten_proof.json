@@ -1,0 +1,6 @@
+{
+  "diagnostic_type": "historical_sold_sheet_rows_not_overwritten",
+  "total_rows": 153,
+  "sold_sheet_values_overwritten": 0,
+  "statement": "ZERO sold sheet values overwritten. estimated_commission column untouched."
+}

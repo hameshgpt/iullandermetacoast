@@ -1,0 +1,10 @@
+{
+  "diagnostic_type": "gi_false_positive_fixed_after_commit",
+  "activation_time": "2026-05-28T16:03:34.983Z",
+  "gi_rows_classified": 0,
+  "expected": 0,
+  "match": true,
+  "detection_method": "Word-boundary regex (\\bGI\\b)",
+  "false_positive_fix": "\"original\" no longer matches \\bGI\\b",
+  "gi_rows": []
+}

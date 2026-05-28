@@ -1,0 +1,49 @@
+{
+  "diagnostic_type": "mcd_org_contracts_created_or_updated",
+  "activation_time": "2026-05-28T16:03:34.983Z",
+  "batch_id": "v6_final_activation_1779984214666",
+  "mutation_performed": true,
+  "organization": "Meta Coast Direct",
+  "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "total_actions": 5,
+  "created": 0,
+  "updated": 0,
+  "kept": 5,
+  "results": [
+    {
+      "carrier": "Mutual of Omaha",
+      "action": "KEEP_EXISTING",
+      "contract_id": "4302898f-4f21-4d80-9e57-8c52cd4ef8d7",
+      "old_pct": 125,
+      "new_pct": 125
+    },
+    {
+      "carrier": "Americo",
+      "action": "KEEP_EXISTING",
+      "contract_id": "527359d2-e1ca-41ee-81b0-7c1a94baa516",
+      "old_pct": 135,
+      "new_pct": 135
+    },
+    {
+      "carrier": "Transamerica",
+      "action": "KEEP_EXISTING",
+      "contract_id": "688c17ab-f5b6-4a6f-8940-2ff593c3c5c5",
+      "old_pct": 140,
+      "new_pct": 140
+    },
+    {
+      "carrier": "Corebridge",
+      "action": "KEEP_EXISTING",
+      "contract_id": "2a678a31-04c1-4e17-9c28-908504642f00",
+      "old_pct": 132,
+      "new_pct": 132
+    },
+    {
+      "carrier": "Ethos",
+      "action": "KEEP_EXISTING",
+      "contract_id": "37e40d03-9d2a-4366-ae3a-0d1157d4ae08",
+      "old_pct": 120,
+      "new_pct": 120
+    }
+  ]
+}

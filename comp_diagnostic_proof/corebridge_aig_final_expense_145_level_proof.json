@@ -1,0 +1,150 @@
+{
+  "diagnostic_type": "Corebridge_fe_145_level",
+  "query_time": "2026-05-28T03:00:41.291Z",
+  "mutation_performed": false,
+  "carrier": "Corebridge",
+  "product_type": "FINAL_EXPENSE",
+  "top_contract_percent": null,
+  "source": "No FINAL_EXPENSE entry in FFL comp grid for Corebridge.",
+  "is_exact": false,
+  "is_provisional": false,
+  "needs_approval": true,
+  "blocked": true,
+  "ffl_grid_fe_entries": [],
+  "ffl_grid_all_entries": [
+    {
+      "level": "65",
+      "payout": 65,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "70",
+      "payout": 70,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "75",
+      "payout": 75,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "80",
+      "payout": 80,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "85",
+      "payout": 85,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "90",
+      "payout": 90,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "95",
+      "payout": 95,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "100",
+      "payout": 100,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "105",
+      "payout": 105,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "110",
+      "payout": 110,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "115",
+      "payout": 115,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "120",
+      "payout": 120,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "125",
+      "payout": 125,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "130",
+      "payout": 130,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "135",
+      "payout": 135,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "140",
+      "payout": 140,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "145",
+      "payout": 145,
+      "product": "Term",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    }
+  ],
+  "notes": [
+    "NO FINAL_EXPENSE entries in FFL grid for Corebridge.",
+    "Available families: TERM"
+  ],
+  "aig_alias": {
+    "carrier": "American General / AIG",
+    "maps_to": "Corebridge",
+    "top_contract_percent": null,
+    "source": "AIG → Corebridge alias. Corebridge also lacks FE in FFL grid.",
+    "notes": [
+      "American General / AIG has ZERO entries in FFL comp grid.",
+      "AIG maps to Corebridge. Corebridge also has NO FINAL_EXPENSE in FFL grid.",
+      "Corebridge grid entries: TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term"
+    ]
+  }
+}

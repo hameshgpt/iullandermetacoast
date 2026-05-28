@@ -1,0 +1,14 @@
+{
+  "diagnostic_type": "agent_formula",
+  "query_time": "2026-05-28T03:08:25.491Z",
+  "mutation_performed": false,
+  "formula": "AP × payout_percent × advance_factor",
+  "payout": 35,
+  "advance_months": 9,
+  "advance_factor": 0.75,
+  "example": {
+    "ap": 1000,
+    "calc": "1000 × 0.35 × 0.75 = 262.50",
+    "result": 262.5
+  }
+}

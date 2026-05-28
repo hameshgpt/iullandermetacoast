@@ -1,0 +1,21 @@
+{
+  "diagnostic_type": "transamerica_fe_rate",
+  "query_time": "2026-05-28T03:42:41.087Z",
+  "mutation_performed": false,
+  "source": "2025_Comp_Guide_v5.pdf",
+  "carrier": "Transamerica",
+  "products": {
+    "fe": {
+      "product": "FE",
+      "l145": 140,
+      "fe_family": true
+    },
+    "ul": {
+      "product": "UL",
+      "l145": 120,
+      "fe_family": false
+    }
+  },
+  "top_contract_percent": 140,
+  "level_source": "L145"
+}

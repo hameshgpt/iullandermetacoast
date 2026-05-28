@@ -1,0 +1,12 @@
+{
+  "diagnostic_type": "no_database_mutation",
+  "started_at": "2026-05-28T03:42:40.955Z",
+  "completed_at": "2026-05-28T03:42:41.323Z",
+  "mutation_performed": false,
+  "queries_executed": "SELECT only",
+  "tables_modified": [],
+  "rows_inserted": 0,
+  "rows_updated": 0,
+  "rows_deleted": 0,
+  "statement": "ZERO INSERT, UPDATE, DELETE, or DDL statements executed. ALL calculations are in-memory only. This is a READ-ONLY preview."
+}

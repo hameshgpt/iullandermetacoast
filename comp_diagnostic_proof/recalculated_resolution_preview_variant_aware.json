@@ -1,0 +1,129 @@
+{
+  "diagnostic_type": "recalculated_resolution_variant_aware",
+  "query_time": "2026-05-28T03:08:25.489Z",
+  "mutation_performed": false,
+  "mcd_production": {
+    "total": 153,
+    "resolve": 67,
+    "pd": 31,
+    "cb": 25,
+    "blocked": 30
+  },
+  "by_carrier": [
+    {
+      "carrier": "Corebridge (via AIG)",
+      "raw": "American General / AIG",
+      "top": null,
+      "rows": 8,
+      "ap": 8112.48,
+      "gross": 0,
+      "agent": 2129.53,
+      "spread": 0,
+      "res": 0,
+      "pd": 0,
+      "cb": 1,
+      "blk": 7
+    },
+    {
+      "carrier": "Americo",
+      "raw": "Americo",
+      "top": 140,
+      "rows": 57,
+      "ap": 60973.04,
+      "gross": 85362.26,
+      "agent": 16005.42,
+      "spread": 69356.83,
+      "res": 31,
+      "pd": 19,
+      "cb": 7,
+      "blk": 0
+    },
+    {
+      "carrier": "Corebridge",
+      "raw": "Corebridge",
+      "top": null,
+      "rows": 11,
+      "ap": 14359.36,
+      "gross": 0,
+      "agent": 3769.33,
+      "spread": 0,
+      "res": 0,
+      "pd": 0,
+      "cb": 4,
+      "blk": 7
+    },
+    {
+      "carrier": "Ethos",
+      "raw": "Ethos",
+      "top": null,
+      "rows": 2,
+      "ap": 1744.2,
+      "gross": 0,
+      "agent": 457.85,
+      "spread": 0,
+      "res": 0,
+      "pd": 0,
+      "cb": 0,
+      "blk": 2
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "raw": "Mutual of Omaha",
+      "top": 130,
+      "rows": 61,
+      "ap": 49242.6,
+      "gross": 64015.38,
+      "agent": 12926.18,
+      "spread": 51089.2,
+      "res": 36,
+      "pd": 12,
+      "cb": 13,
+      "blk": 0
+    },
+    {
+      "carrier": "Transamerica",
+      "raw": "Transamerica",
+      "top": null,
+      "rows": 6,
+      "ap": 4955.28,
+      "gross": 0,
+      "agent": 1300.76,
+      "spread": 0,
+      "res": 0,
+      "pd": 0,
+      "cb": 0,
+      "blk": 6
+    },
+    {
+      "carrier": "TruStage",
+      "raw": "TruStage",
+      "top": null,
+      "rows": 8,
+      "ap": 7863.24,
+      "gross": 0,
+      "agent": 2064.1,
+      "spread": 0,
+      "res": 0,
+      "pd": 0,
+      "cb": 0,
+      "blk": 8
+    }
+  ],
+  "confirmed_contracts": [
+    {
+      "carrier": "Mutual of Omaha",
+      "top": 130
+    },
+    {
+      "carrier": "Americo",
+      "top": 140
+    }
+  ],
+  "blocked_contracts": [
+    "Corebridge",
+    "American General / AIG",
+    "Transamerica",
+    "TruStage",
+    "Ethos"
+  ]
+}

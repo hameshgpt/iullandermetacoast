@@ -1,0 +1,243 @@
+{
+  "diagnostic_type": "no_overlapping_rules_preview",
+  "query_time": "2026-05-28T13:58:24.281Z",
+  "mutation_performed": false,
+  "total_checks": 29,
+  "overlaps_found": 0,
+  "all_safe": true,
+  "note": "The comp API auto-expires overlapping rules before insert. No date-range overlap after activation.",
+  "checks": [
+    {
+      "agent": "Derrick Lee ",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Danny Belly",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Danny Belly",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "John Buckley",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "John Buckley",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "John Buckley",
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "John Buckley",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Jonathan Burns",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Kaleb Ferguson",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Kaleb Ferguson",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Kaleb Ferguson",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Kaleb Ferguson",
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Alex Montague",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Alex Montague",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Alex Montague",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Cliff Myrtil",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Nixon Pierre",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Nixon Pierre",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Nixon Pierre",
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Nixon Pierre",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "James Plake",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "James Plake",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "James Plake",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "James Plake",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Admin User",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Admin User",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Admin User",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    },
+    {
+      "agent": "Charleston Wade",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "existing_rule": null,
+      "would_overlap": false,
+      "resolution": "No overlap — clean insert."
+    }
+  ]
+}

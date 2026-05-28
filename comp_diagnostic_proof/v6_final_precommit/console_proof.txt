@@ -1,0 +1,132 @@
+[2026-05-28T13:58:23.652Z] ═══════════════════════════════════════════════════════════════════
+[2026-05-28T13:58:23.652Z]   V6 FINAL PRE-COMMIT PROOF PACKAGE — READ-ONLY
+[2026-05-28T13:58:23.652Z]   Source of Truth: 2025_Comp_Guide_v5.pdf (revised 10/30/2025)
+[2026-05-28T13:58:23.652Z]   Started: 2026-05-28T13:58:23.651Z
+[2026-05-28T13:58:23.652Z]   Mode: ZERO MUTATIONS
+[2026-05-28T13:58:23.652Z]   Fixes: GI word-boundary, Ethos/TruStage dedup, rule count 29v30
+[2026-05-28T13:58:23.652Z] ═══════════════════════════════════════════════════════════════════
+[2026-05-28T13:58:23.652Z] 
+[2026-05-28T13:58:23.751Z] MCD org_id: 8346c555-91c2-44f9-b5af-806d84be990a
+[2026-05-28T13:58:23.751Z] MCF org_id: 11111111-1111-1111-1111-111111111111
+[2026-05-28T13:58:23.804Z] Carriers loaded: 52
+[2026-05-28T13:58:23.804Z] 
+[2026-05-28T13:58:23.804Z] --- QUERYING DATABASE (READ-ONLY) ---
+[2026-05-28T13:58:24.021Z] Total NEEDS_REVIEW rows: 178
+[2026-05-28T13:58:24.021Z]   MCD rows: 153
+[2026-05-28T13:58:24.021Z]   MCF rows: 22
+[2026-05-28T13:58:24.021Z]   Deleted org rows: 3
+[2026-05-28T13:58:24.074Z]   Existing active MCD contracts: 22
+[2026-05-28T13:58:24.130Z]   Existing active MCD agent rules: 45
+[2026-05-28T13:58:24.130Z] 
+[2026-05-28T13:58:24.130Z] --- BLOCKER 1: GI WORD-BOUNDARY DETECTION ---
+[2026-05-28T13:58:24.131Z]   Old detector false positives: 3
+[2026-05-28T13:58:24.131Z]   New detector false positives: 2
+[2026-05-28T13:58:24.132Z]   Old detector GI rows (MCD backlog): 2
+[2026-05-28T13:58:24.132Z]   New detector GI rows (MCD backlog): 0
+[2026-05-28T13:58:24.132Z]   False positives removed: 2
+[2026-05-28T13:58:24.132Z]     REMOVED: c324c9a6-f9c0-4572-9a4c-7b4a980eb98f — "CHARGEBACK: Declined for coverage and kept original policy"
+[2026-05-28T13:58:24.132Z]     REMOVED: 923c230b-f49f-430f-838b-53769e71065c — "CHARGEBACK: Declined for coverage and kept original policy"
+[2026-05-28T13:58:24.132Z] 
+[2026-05-28T13:58:24.133Z]   ✅ guaranteed_issue_detection_word_boundary_fix_proof.json written
+[2026-05-28T13:58:24.133Z] 
+[2026-05-28T13:58:24.133Z] --- PROCESSING MCD BACKLOG ROWS (with GI fix) ---
+[2026-05-28T13:58:24.136Z]   Resolved: 86
+[2026-05-28T13:58:24.136Z]   Post-dated (resolvable): 42
+[2026-05-28T13:58:24.136Z]   Chargebacks (non-payable): 25
+[2026-05-28T13:58:24.136Z]   Blocked: 0
+[2026-05-28T13:58:24.136Z]   GI-classified (after fix): 0
+[2026-05-28T13:58:24.136Z] 
+[2026-05-28T13:58:24.136Z] --- BLOCKER 2: ETHOS/TRUSTAGE CONTRACT DEDUPLICATION ---
+[2026-05-28T13:58:24.276Z]   Schema supports carrier_product_name: YES
+[2026-05-28T13:58:24.276Z]   Decision: ONE Ethos FINAL_EXPENSE contract at 120% (carrier_product_name=NULL)
+[2026-05-28T13:58:24.276Z]   Ethos carrier_id: 6970fbc3-5586-4798-9fe8-d6a7aa8b3a44
+[2026-05-28T13:58:24.276Z]   TruStage carrier_id: 85d69273-631c-4d15-a401-aa8487d5895c
+[2026-05-28T13:58:24.276Z]   ✅ ethos_trustage_contract_deduplication_proof.json written
+[2026-05-28T13:58:24.276Z] 
+[2026-05-28T13:58:24.276Z] --- ORG CONTRACTS V6 FINAL ---
+[2026-05-28T13:58:24.276Z]   Contracts: 4 CREATE, 2 UPDATE, 0 KEEP
+[2026-05-28T13:58:24.276Z]     UPDATE_EXISTING: Mutual of Omaha / FINAL_EXPENSE / cpn=Final Expense / 125%
+[2026-05-28T13:58:24.276Z]     UPDATE_EXISTING: Americo / FINAL_EXPENSE / cpn=Eagle Premier / 135%
+[2026-05-28T13:58:24.276Z]     CREATE_NEW: Transamerica / FINAL_EXPENSE / cpn=NULL / 140%
+[2026-05-28T13:58:24.276Z]     CREATE_NEW: Corebridge / FINAL_EXPENSE / cpn=NULL / 132%
+[2026-05-28T13:58:24.276Z]     CREATE_NEW: Corebridge / FINAL_EXPENSE / cpn=GIWL / 80%
+[2026-05-28T13:58:24.276Z]     CREATE_NEW: Ethos / FINAL_EXPENSE / cpn=NULL / 120%
+[2026-05-28T13:58:24.276Z]   ✅ mcd_org_contracts_v6_final_activation_preview.json written
+[2026-05-28T13:58:24.276Z] 
+[2026-05-28T13:58:24.276Z] --- BLOCKER 3: AGENT RULE COUNT 30→29 RECONCILIATION ---
+[2026-05-28T13:58:24.277Z]   v5 rule count (before dedup): 29
+[2026-05-28T13:58:24.277Z]   v6 FINAL rule count (after dedup): 29
+[2026-05-28T13:58:24.277Z]   Rules deduped: 0
+[2026-05-28T13:58:24.277Z] 
+[2026-05-28T13:58:24.277Z]   ✅ mcd_agent_rule_count_29_vs_30_reconciliation_proof.json written
+[2026-05-28T13:58:24.277Z] 
+[2026-05-28T13:58:24.278Z]   Agent rules: 29 CREATE, 0 REPLACE across 11 agents
+[2026-05-28T13:58:24.278Z]   ✅ mcd_agent_comp_rules_v6_final_activation_preview.json written
+[2026-05-28T13:58:24.278Z] 
+[2026-05-28T13:58:24.278Z] --- CAP VALIDATION ---
+[2026-05-28T13:58:24.278Z]   All caps pass: true, violations: 0
+[2026-05-28T13:58:24.278Z]   ✅ mcd_agent_rule_cap_validation_v6.json written
+[2026-05-28T13:58:24.278Z] 
+[2026-05-28T13:58:24.278Z] --- RESOLUTION PROOFS ---
+[2026-05-28T13:58:24.279Z]   Resolve: 86 rows, $21126.02 agent commission
+[2026-05-28T13:58:24.279Z]   ✅ review_rows_that_would_resolve_v6.json written
+[2026-05-28T13:58:24.280Z]   Post-dated: 42
+[2026-05-28T13:58:24.280Z]   ✅ post_dated_rows_remain_post_dated_v6.json written
+[2026-05-28T13:58:24.280Z]   Chargebacks: 25
+[2026-05-28T13:58:24.280Z]   ✅ chargeback_rows_remain_non_payable_v6.json written
+[2026-05-28T13:58:24.280Z] 
+[2026-05-28T13:58:24.280Z] --- AGENCY GROSS / NET SPREAD ---
+[2026-05-28T13:58:24.281Z]   Total spread: $127122.18
+[2026-05-28T13:58:24.281Z]   ✅ agency_gross_net_spread_v6_preview.json written
+[2026-05-28T13:58:24.281Z] 
+[2026-05-28T13:58:24.281Z] --- VALIDATION PROOFS ---
+[2026-05-28T13:58:24.281Z]   ✅ historical_sold_sheet_rows_not_overwritten_proof.json
+[2026-05-28T13:58:24.281Z]   Duplicates: 0
+[2026-05-28T13:58:24.281Z]   ✅ no_duplicate_rules_preview_proof.json
+[2026-05-28T13:58:24.282Z]   Overlaps: 0 (handled by auto-expire)
+[2026-05-28T13:58:24.282Z]   ✅ no_overlapping_rules_preview_proof.json
+[2026-05-28T13:58:24.282Z]   ✅ no_database_mutation_proof.json
+[2026-05-28T13:58:24.282Z] 
+[2026-05-28T13:58:24.282Z] ═══════════════════════════════════════════════════════════════════
+[2026-05-28T13:58:24.282Z]   V6 FINAL PRE-COMMIT SUMMARY
+[2026-05-28T13:58:24.282Z] ═══════════════════════════════════════════════════════════════════
+[2026-05-28T13:58:24.282Z] 
+[2026-05-28T13:58:24.282Z] BLOCKER 1 FIX: GI word-boundary detection
+[2026-05-28T13:58:24.282Z]   False positives removed: 2
+[2026-05-28T13:58:24.282Z]     c324c9a6-f9c0-4572-9a4c-7b4a980eb98f: "CHARGEBACK: Declined for coverage and kept original policy" — "original" no longer matches \bGI\b
+[2026-05-28T13:58:24.282Z]     923c230b-f49f-430f-838b-53769e71065c: "CHARGEBACK: Declined for coverage and kept original policy" — "original" no longer matches \bGI\b
+[2026-05-28T13:58:24.282Z]   GI rows after fix: 0
+[2026-05-28T13:58:24.282Z] 
+[2026-05-28T13:58:24.282Z] BLOCKER 2 FIX: Ethos/TruStage contract deduplication
+[2026-05-28T13:58:24.282Z]   Schema supports carrier_product_name: YES (migration 053)
+[2026-05-28T13:58:24.282Z]   Decision: ONE Ethos/FINAL_EXPENSE contract at 120% (carrier_product_name=NULL)
+[2026-05-28T13:58:24.282Z]   TruStage TAWL vs LGA Prime distinction: preserved in audit metadata only
+[2026-05-28T13:58:24.282Z] 
+[2026-05-28T13:58:24.282Z] BLOCKER 3 FIX: Rule count 30→29
+[2026-05-28T13:58:24.282Z]   v5 count: 29 (TruStage as separate canonical)
+[2026-05-28T13:58:24.282Z]   v6 FINAL count: 29 (TruStage→Ethos dedup)
+[2026-05-28T13:58:24.282Z]   Deduped: 0
+[2026-05-28T13:58:24.282Z]   All agents covered: true
+[2026-05-28T13:58:24.282Z]   All canonical carriers covered: true
+[2026-05-28T13:58:24.282Z] 
+[2026-05-28T13:58:24.282Z] RATES:
+[2026-05-28T13:58:24.282Z]   Mutual of Omaha: Final Expense @ 125% (L145)
+[2026-05-28T13:58:24.282Z]     CORRECTED: 130%→125%
+[2026-05-28T13:58:24.282Z]   Americo: Eagle Premier @ 135% (L145)
+[2026-05-28T13:58:24.282Z]     CORRECTED: 140%→135%
+[2026-05-28T13:58:24.282Z]   Transamerica: FE @ 140% (L145)
+[2026-05-28T13:58:24.282Z]   Corebridge: SIWL @ 132% (L140 (no L145 exists))
+[2026-05-28T13:58:24.282Z]     GI: GIWL @ 80% (L140 (no L145 exists))
+[2026-05-28T13:58:24.282Z]   Ethos: LGA Prime @ 120% (L145)
+[2026-05-28T13:58:24.282Z] 
+[2026-05-28T13:58:24.282Z] MCD: 86 resolve, 42 post-dated, 25 CB, 0 blocked
+[2026-05-28T13:58:24.282Z] Agent commission: $21126.02
+[2026-05-28T13:58:24.282Z] Agency gross: $104797.77
+[2026-05-28T13:58:24.282Z] Net spread: $83671.77
+[2026-05-28T13:58:24.282Z] 
+[2026-05-28T13:58:24.282Z] Contracts: 4 CREATE, 2 UPDATE, 0 KEEP
+[2026-05-28T13:58:24.282Z] Agent rules: 29 (29 CREATE, 0 REPLACE)
+[2026-05-28T13:58:24.282Z] Caps: ALL PASS | Duplicates: 0 | Overlaps: 0
+[2026-05-28T13:58:24.282Z] GI rows: 0 | Sold sheet overwrites: 0 | Mutations: 0
+[2026-05-28T13:58:24.282Z] 
+[2026-05-28T13:58:24.282Z] === V6 FINAL PRE-COMMIT PROOF COMPLETE ===

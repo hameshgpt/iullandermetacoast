@@ -1,0 +1,32 @@
+{
+  "diagnostic_type": "ambiguous_product_type_review",
+  "query_time": "2026-05-28T02:51:14.844Z",
+  "mutation_performed": false,
+  "ambiguous_rows": [
+    {
+      "org": "deleted_Test Comp Agency_deleted_9b1154_del_d888b9_del_b4c766_del_a0bb01_del_997a45_del_9a4987_del_43009b_del_87e3f7_del_a692a6_del_c20f45_del_957e54_del_2b60cf_del_eaad65_del_246964_del_e03083_del_14e9bd_del_68cbeb",
+      "carrier": "Test Comp Carrier",
+      "app_product_type": null,
+      "carrier_product_name": "Test Product X",
+      "issued_product_variant": "FINAL_EXPENSE",
+      "rows": "1"
+    },
+    {
+      "org": "deleted_Test Comp Agency_deleted_b1d34c_deleted_f37d21_deleted_51efd2_del_385bae_del_48e94e_del_0f5efb_del_5c9fec_del_17bea5_del_3e5fb9_del_59c922_del_8c7dbd_del_f201cc_del_d5a4c0_del_ca4130_del_097ddf_del_368337_del_d2b572_del_c44c85_del_581faa",
+      "carrier": "Test Comp Carrier",
+      "app_product_type": null,
+      "carrier_product_name": "Test Product X",
+      "issued_product_variant": "FINAL_EXPENSE",
+      "rows": "1"
+    },
+    {
+      "org": "deleted_Test Comp Agency_deleted_cd5444_deleted_ab0b8b_deleted_9fc5a8_deleted_f36aad_deleted_bef9a3_del_84e31a_del_12a177_del_a2dcab_del_05d02c_del_7d5ab2_del_933318_del_bea80f_del_e9dfaa_del_c0784a_del_1e32db_del_bf03d5_del_94299b_del_613280_del_467b8a_del_7edc86_del_247748",
+      "carrier": "Test Comp Carrier",
+      "app_product_type": null,
+      "carrier_product_name": "Test Product X",
+      "issued_product_variant": "FINAL_EXPENSE",
+      "rows": "1"
+    }
+  ],
+  "recommendation": "Rows without explicit Final Expense mapping should remain in review until product type is confirmed."
+}

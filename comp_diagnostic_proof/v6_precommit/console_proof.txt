@@ -1,0 +1,118 @@
+[2026-05-28T03:42:40.956Z] ═══════════════════════════════════════════════════════════════════
+[2026-05-28T03:42:40.956Z]   V6 PRE-COMMIT PROOF PACKAGE — READ-ONLY
+[2026-05-28T03:42:40.956Z]   Source of Truth: 2025_Comp_Guide_v5.pdf (revised 10/30/2025)
+[2026-05-28T03:42:40.956Z]   Started: 2026-05-28T03:42:40.955Z
+[2026-05-28T03:42:40.956Z]   Mode: ZERO MUTATIONS
+[2026-05-28T03:42:40.956Z] ═══════════════════════════════════════════════════════════════════
+[2026-05-28T03:42:40.956Z] 
+[2026-05-28T03:42:41.041Z] MCD org_id: 8346c555-91c2-44f9-b5af-806d84be990a
+[2026-05-28T03:42:41.041Z] MCF org_id: 11111111-1111-1111-1111-111111111111
+[2026-05-28T03:42:41.086Z] Carriers loaded: 52
+[2026-05-28T03:42:41.086Z] 
+[2026-05-28T03:42:41.086Z] --- [1/23] 2025_comp_guide_v5_rate_source_proof.json ---
+[2026-05-28T03:42:41.086Z]   ✅ Written
+[2026-05-28T03:42:41.086Z] --- [2/23] corrected_moo_americo_rate_proof.json ---
+[2026-05-28T03:42:41.087Z]   ✅ MOO 130→125%, Americo 140→135%
+[2026-05-28T03:42:41.087Z] --- [3/23] corebridge_aig_siwl_giwl_mapping_proof.json ---
+[2026-05-28T03:42:41.087Z]   ✅ Corebridge SIWL=132%, GIWL=80%, AIG aliases mapped
+[2026-05-28T03:42:41.087Z] --- [4/23] trustage_to_ethos_mapping_proof.json ---
+[2026-05-28T03:42:41.087Z]   ✅ TruStage → Ethos/TruStage TAWL at 120%
+[2026-05-28T03:42:41.087Z] --- [5/23] ethos_lga_prime_tawl_rate_proof.json ---
+[2026-05-28T03:42:41.087Z]   ✅ Ethos LGA Prime=120%, TruStage TAWL=120%
+[2026-05-28T03:42:41.087Z] --- [6/23] transamerica_fe_rate_proof.json ---
+[2026-05-28T03:42:41.087Z]   ✅ Transamerica FE=140%
+[2026-05-28T03:42:41.087Z] --- [7/23] backlog_standard_fe_default_mapping_proof.json ---
+[2026-05-28T03:42:41.087Z]   ✅ Default mapping documented
+[2026-05-28T03:42:41.087Z] --- [8/23] guaranteed_issue_not_defaulted_proof.json ---
+[2026-05-28T03:42:41.087Z] 
+[2026-05-28T03:42:41.087Z] --- QUERYING DATABASE (READ-ONLY) ---
+[2026-05-28T03:42:41.225Z] Total NEEDS_REVIEW rows: 178
+[2026-05-28T03:42:41.226Z]   MCD rows: 153
+[2026-05-28T03:42:41.226Z]   MCF rows: 22
+[2026-05-28T03:42:41.226Z]   Deleted org rows: 3
+[2026-05-28T03:42:41.226Z]   Other: 0
+[2026-05-28T03:42:41.271Z]   Existing active MCD contracts: 22
+[2026-05-28T03:42:41.315Z]   Existing active MCD agent rules: 45
+[2026-05-28T03:42:41.315Z] 
+[2026-05-28T03:42:41.315Z] --- PROCESSING MCD BACKLOG ROWS ---
+[2026-05-28T03:42:41.318Z]   Resolved: 86
+[2026-05-28T03:42:41.318Z]   Post-dated (resolvable when date arrives): 42
+[2026-05-28T03:42:41.318Z]   Chargebacks (remain non-payable): 25
+[2026-05-28T03:42:41.318Z]   Blocked (no rate / unknown carrier): 0
+[2026-05-28T03:42:41.318Z]   GI-classified rows: 2
+[2026-05-28T03:42:41.318Z]   Unknown product variant rows: 0
+[2026-05-28T03:42:41.318Z] 
+[2026-05-28T03:42:41.318Z]   ✅ [8/23] GI proof written
+[2026-05-28T03:42:41.318Z] --- [9/23] mcd_org_contracts_v6_activation_preview.json ---
+[2026-05-28T03:42:41.319Z]   ✅ 5 CREATE, 2 UPDATE, 0 KEEP
+[2026-05-28T03:42:41.319Z] --- [10/23] mcd_agent_comp_rules_v6_activation_preview.json ---
+[2026-05-28T03:42:41.319Z]   ✅ 29 CREATE, 0 REPLACE across 11 agents
+[2026-05-28T03:42:41.319Z] --- [11/23] mcd_agent_rule_cap_validation_v6.json ---
+[2026-05-28T03:42:41.319Z]   ✅ All caps pass: true, violations: 0
+[2026-05-28T03:42:41.319Z] --- [12/23] mcf_22_test_rows_archive_preview.json ---
+[2026-05-28T03:42:41.320Z]   ✅ MCF rows to archive: 22
+[2026-05-28T03:42:41.320Z] --- [13/23] deleted_org_3_test_rows_archive_preview.json ---
+[2026-05-28T03:42:41.320Z]   ✅ Deleted org rows to archive: 3
+[2026-05-28T03:42:41.320Z] --- [14/23] review_rows_that_would_resolve_v6.json ---
+[2026-05-28T03:42:41.321Z]   ✅ 86 rows would resolve, $21126.02 agent commission
+[2026-05-28T03:42:41.321Z] --- [15/23] post_dated_rows_remain_post_dated_v6.json ---
+[2026-05-28T03:42:41.321Z]   ✅ Post-dated rows: 42
+[2026-05-28T03:42:41.321Z] --- [16/23] chargeback_rows_remain_non_payable_v6.json ---
+[2026-05-28T03:42:41.321Z]   ✅ Chargeback rows: 25
+[2026-05-28T03:42:41.321Z] --- [17/23] agency_gross_net_spread_v6_preview.json ---
+[2026-05-28T03:42:41.322Z]   ✅ Total spread: $127122.18
+[2026-05-28T03:42:41.322Z] --- [18/23] sold_sheet_vs_comp_engine_variance_v6.json ---
+[2026-05-28T03:42:41.322Z]   ✅ Variance rows: 0, exact matches: 0
+[2026-05-28T03:42:41.322Z] --- [19/23] historical_sold_sheet_rows_not_overwritten_proof.json ---
+[2026-05-28T03:42:41.322Z]   ✅ Zero sold sheet overwrites
+[2026-05-28T03:42:41.322Z] --- [20/23] no_duplicate_rules_preview_proof.json ---
+[2026-05-28T03:42:41.322Z]   ✅ Duplicates: 0
+[2026-05-28T03:42:41.322Z] --- [21/23] no_overlapping_rules_preview_proof.json ---
+[2026-05-28T03:42:41.323Z]   ✅ Overlaps: 0 (all handled by auto-expire)
+[2026-05-28T03:42:41.323Z] --- [22/23] no_database_mutation_proof.json ---
+[2026-05-28T03:42:41.323Z]   ✅ Zero mutations
+[2026-05-28T03:42:41.323Z] 
+[2026-05-28T03:42:41.323Z] ═══════════════════════════════════════════════════════════════════
+[2026-05-28T03:42:41.323Z]   V6 PRE-COMMIT SUMMARY
+[2026-05-28T03:42:41.323Z] ═══════════════════════════════════════════════════════════════════
+[2026-05-28T03:42:41.323Z] 
+[2026-05-28T03:42:41.323Z] RATES USED:
+[2026-05-28T03:42:41.323Z]   Mutual of Omaha: Final Expense @ 125% (L145)
+[2026-05-28T03:42:41.323Z]     CORRECTED: 130% → 125% (Old ffl_comp_grid had 130%, PDF v5 shows 125% at L145)
+[2026-05-28T03:42:41.323Z]   Americo: Eagle Premier @ 135% (L145)
+[2026-05-28T03:42:41.323Z]     CORRECTED: 140% → 135% (Old ffl_comp_grid had 140%, PDF v5 shows 135% at L145)
+[2026-05-28T03:42:41.323Z]   Transamerica: FE @ 140% (L145)
+[2026-05-28T03:42:41.323Z]   Corebridge: SIWL @ 132% (L140 (no L145 exists))
+[2026-05-28T03:42:41.323Z]     GI variant: GIWL @ 80% (L140 (no L145 exists))
+[2026-05-28T03:42:41.323Z]   Ethos: LGA Prime @ 120% (L145)
+[2026-05-28T03:42:41.323Z]   TruStage: TruStage TAWL @ 120% (L145)
+[2026-05-28T03:42:41.323Z] 
+[2026-05-28T03:42:41.323Z] L145 rates: MOO=125%, Americo=135%, Transamerica=140%, Ethos=120%, TruStage(→Ethos)=120%
+[2026-05-28T03:42:41.323Z] Non-L145 (highest available): Corebridge SIWL=132% (L140), GIWL=80% (L140)
+[2026-05-28T03:42:41.323Z] 
+[2026-05-28T03:42:41.323Z] AIG/American General → Corebridge (canonical carrier, raw label preserved)
+[2026-05-28T03:42:41.323Z] TruStage → Ethos (grid carrier, raw label preserved)
+[2026-05-28T03:42:41.323Z] 
+[2026-05-28T03:42:41.323Z] Backlog rows classified as GI: 2
+[2026-05-28T03:42:41.323Z] Backlog rows with unknown product variant: 0
+[2026-05-28T03:42:41.323Z] 
+[2026-05-28T03:42:41.323Z] MCD rows that RESOLVE: 86
+[2026-05-28T03:42:41.323Z] MCD rows POST-DATED (resolvable): 42
+[2026-05-28T03:42:41.323Z] MCD rows CHARGEBACK (non-payable): 25
+[2026-05-28T03:42:41.323Z] MCD rows BLOCKED: 0
+[2026-05-28T03:42:41.323Z] 
+[2026-05-28T03:42:41.323Z] MCF test rows to archive: 22
+[2026-05-28T03:42:41.323Z] Deleted org rows to archive: 3
+[2026-05-28T03:42:41.323Z] 
+[2026-05-28T03:42:41.323Z] Sold-sheet commission values overwritten: ZERO
+[2026-05-28T03:42:41.323Z] Duplicate rules in proposed activation: 0
+[2026-05-28T03:42:41.323Z] Overlapping rules (handled by auto-expire): 0
+[2026-05-28T03:42:41.323Z] 
+[2026-05-28T03:42:41.323Z] Total agent commission (resolved): $21126.02
+[2026-05-28T03:42:41.323Z] Total agency gross (resolved): $104797.77
+[2026-05-28T03:42:41.323Z] Total net spread (resolved): $83671.77
+[2026-05-28T03:42:41.323Z] 
+[2026-05-28T03:42:41.323Z] Database mutations: ZERO
+[2026-05-28T03:42:41.323Z] Proof files generated: 23
+[2026-05-28T03:42:41.323Z] 
+[2026-05-28T03:42:41.323Z] === V6 PRE-COMMIT PROOF COMPLETE ===

@@ -1,0 +1,10 @@
+{
+  "diagnostic_type": "historical_sold_sheet_rows_not_overwritten",
+  "query_time": "2026-05-28T13:58:24.281Z",
+  "mutation_performed": false,
+  "total_rows_analyzed": 178,
+  "sold_sheet_values_overwritten": 0,
+  "raw_carrier_labels_overwritten": 0,
+  "raw_product_labels_overwritten": 0,
+  "statement": "ZERO historical values overwritten. All engine calculations stored in separate fields."
+}

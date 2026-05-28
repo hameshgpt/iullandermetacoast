@@ -1,0 +1,35 @@
+{
+  "diagnostic_type": "trustage_to_ethos_mapping",
+  "query_time": "2026-05-28T03:42:41.087Z",
+  "mutation_performed": false,
+  "source": "2025_Comp_Guide_v5.pdf",
+  "mapping": {
+    "raw_carrier": "TruStage",
+    "grid_carrier": "Ethos",
+    "grid_product": "TruStage TAWL",
+    "reason": "TruStage is NOT a separate carrier in the FFL Comp Guide. TruStage products appear under Ethos.",
+    "top_contract_percent": 120,
+    "level_source": "L145",
+    "raw_carrier_preserved": true,
+    "duplicate_carrier_created": false
+  },
+  "all_trustage_products_in_grid": [
+    {
+      "product": "TruStage TAWL",
+      "l145": 120,
+      "fe_family": true
+    },
+    {
+      "product": "TruStage SITL",
+      "l145": 120,
+      "fe_family": false,
+      "note": "SI Term Life"
+    },
+    {
+      "product": "TruStage GAWL",
+      "l145": 30,
+      "fe_family": true,
+      "note": "Guaranteed Acceptance WL — GI variant"
+    }
+  ]
+}

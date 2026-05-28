@@ -1,0 +1,274 @@
+{
+  "diagnostic_type": "mcd_agent_rule_count_29_vs_30_reconciliation",
+  "query_time": "2026-05-28T13:58:24.277Z",
+  "mutation_performed": false,
+  "v5_draft_count": 29,
+  "v6_final_count": 29,
+  "difference": 0,
+  "explanation": "v5 counted 29 rules because TruStage was treated as a separate canonical carrier. v6 FINAL correctly maps TruStage→Ethos (same carrier_id), so one agent with both Ethos and TruStage rows only needs ONE Ethos/FINAL_EXPENSE rule.",
+  "dedup_events": [],
+  "agents_with_both_ethos_and_trustage": [
+    {
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "agent_name": "Kaleb Ferguson",
+      "raw_carriers": [
+        "American General / AIG",
+        "Americo",
+        "Corebridge",
+        "Ethos",
+        "Mutual of Omaha",
+        "Transamerica",
+        "TruStage"
+      ],
+      "canonical_carriers": [
+        "Corebridge",
+        "Americo",
+        "Ethos",
+        "Mutual of Omaha",
+        "Transamerica"
+      ],
+      "note": "Both Ethos and TruStage rows → ONE Ethos/FINAL_EXPENSE rule"
+    }
+  ],
+  "no_rule_dropped": true,
+  "verification": {
+    "all_agents_covered": true,
+    "agents_in_backlog": 11,
+    "agents_with_rules": 11,
+    "all_canonical_carriers_covered": true
+  },
+  "final_rule_list": [
+    {
+      "agent_name": "Derrick Lee ",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Danny Belly",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Danny Belly",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "John Buckley",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "John Buckley",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "John Buckley",
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "John Buckley",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Jonathan Burns",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Kaleb Ferguson",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Kaleb Ferguson",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Kaleb Ferguson",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Kaleb Ferguson",
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Alex Montague",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Alex Montague",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Alex Montague",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Cliff Myrtil",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Nixon Pierre",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Nixon Pierre",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Nixon Pierre",
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Nixon Pierre",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "James Plake",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "James Plake",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "James Plake",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "James Plake",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Admin User",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Admin User",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Admin User",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    },
+    {
+      "agent_name": "Charleston Wade",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "CREATE_NEW"
+    }
+  ]
+}

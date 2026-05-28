@@ -1,0 +1,195 @@
+{
+  "diagnostic_type": "carrier_id_mapping_match",
+  "query_time": "2026-05-28T01:12:17.526Z",
+  "mutation_performed": false,
+  "results": {
+    "review_rows_carriers": [
+      {
+        "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+        "carrier_name": "Mutual of Omaha",
+        "review_rows": "83"
+      },
+      {
+        "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+        "carrier_name": "Americo",
+        "review_rows": "57"
+      },
+      {
+        "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+        "carrier_name": "Corebridge",
+        "review_rows": "11"
+      },
+      {
+        "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+        "carrier_name": "TruStage",
+        "review_rows": "8"
+      },
+      {
+        "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+        "carrier_name": "American General / AIG",
+        "review_rows": "8"
+      },
+      {
+        "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+        "carrier_name": "Transamerica",
+        "review_rows": "6"
+      },
+      {
+        "carrier_id": "aa3b7638-894a-4e89-b84c-3d5ea7d334e5",
+        "carrier_name": "Test Comp Carrier",
+        "review_rows": "3"
+      },
+      {
+        "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+        "carrier_name": "Ethos",
+        "review_rows": "2"
+      }
+    ],
+    "active_contracts_carriers": [
+      {
+        "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+        "carrier_name": "Mutual of Omaha",
+        "contracts": "44"
+      },
+      {
+        "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+        "carrier_name": "Americo",
+        "contracts": "12"
+      },
+      {
+        "carrier_id": "21407aa7-44dd-4178-a869-46b54b9be8bb",
+        "carrier_name": "Royal Neighbors",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "50f903b8-96ae-47a5-be58-01a34b1e4393",
+        "carrier_name": "Liberty Bankers",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+        "carrier_name": "Corebridge",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "56ab37a5-b4a3-4e5e-be3d-43ea0b64b49d",
+        "carrier_name": "United Home Life",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "586a412b-974d-4daa-a4d7-28b1ea4c2142",
+        "carrier_name": "Aflac",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f",
+        "carrier_name": "American Amicable",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "7df1dfac-09c4-4a9a-9a6e-bee982ba9247",
+        "carrier_name": "InstaBrain",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "84d51a98-9bfb-47dd-8b07-59b84c1e7a01",
+        "carrier_name": "Ladder Life",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+        "carrier_name": "TruStage",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+        "carrier_name": "Foresters",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "c69fc54e-1336-47ef-910c-463676b967fc",
+        "carrier_name": "NLG",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+        "carrier_name": "Transamerica",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "e33d4ea9-cb95-4633-85ee-6d2bb8d58e79",
+        "carrier_name": "Aetna",
+        "contracts": "6"
+      }
+    ],
+    "carriers_in_review_not_in_contracts": [
+      {
+        "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+        "carrier_name": "American General / AIG",
+        "review_rows": "8"
+      },
+      {
+        "carrier_id": "aa3b7638-894a-4e89-b84c-3d5ea7d334e5",
+        "carrier_name": "Test Comp Carrier",
+        "review_rows": "3"
+      },
+      {
+        "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+        "carrier_name": "Ethos",
+        "review_rows": "2"
+      }
+    ],
+    "carriers_in_contracts_not_in_review": [
+      {
+        "carrier_id": "21407aa7-44dd-4178-a869-46b54b9be8bb",
+        "carrier_name": "Royal Neighbors",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "50f903b8-96ae-47a5-be58-01a34b1e4393",
+        "carrier_name": "Liberty Bankers",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "56ab37a5-b4a3-4e5e-be3d-43ea0b64b49d",
+        "carrier_name": "United Home Life",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "586a412b-974d-4daa-a4d7-28b1ea4c2142",
+        "carrier_name": "Aflac",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "6587d6f0-e09a-49ac-a6f8-ccc2ba79291f",
+        "carrier_name": "American Amicable",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "7df1dfac-09c4-4a9a-9a6e-bee982ba9247",
+        "carrier_name": "InstaBrain",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "84d51a98-9bfb-47dd-8b07-59b84c1e7a01",
+        "carrier_name": "Ladder Life",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "b5901fa2-3411-43fa-8586-4fff78cd5507",
+        "carrier_name": "Foresters",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "c69fc54e-1336-47ef-910c-463676b967fc",
+        "carrier_name": "NLG",
+        "contracts": "6"
+      },
+      {
+        "carrier_id": "e33d4ea9-cb95-4633-85ee-6d2bb8d58e79",
+        "carrier_name": "Aetna",
+        "contracts": "6"
+      }
+    ]
+  }
+}

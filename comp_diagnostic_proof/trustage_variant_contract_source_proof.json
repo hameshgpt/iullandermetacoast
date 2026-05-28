@@ -1,0 +1,21 @@
+{
+  "diagnostic_type": "trustage_variant_contract",
+  "query_time": "2026-05-28T03:08:25.313Z",
+  "mutation_performed": false,
+  "carrier": "TruStage",
+  "product_type": "FINAL_EXPENSE",
+  "ffl_fe_products": [],
+  "has_fe_in_grid": false,
+  "level_145_values": {},
+  "recommended_top_percent": null,
+  "source": null,
+  "is_exact": false,
+  "is_blocked": true,
+  "needs_alex_input": true,
+  "notes": [
+    "NO FINAL_EXPENSE entries in FFL grid for TruStage.",
+    "Grid has: TERM/\"Term\" L145=140%",
+    "DO NOT use TERM/IUL/WL values as FE unless Alex confirms carrier pays same rate."
+  ],
+  "status": "BLOCKED — no FE in FFL grid"
+}

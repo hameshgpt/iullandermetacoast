@@ -1,0 +1,16 @@
+{
+  "diagnostic_type": "deleted_org_rows_archived",
+  "activation_time": "2026-05-28T16:03:34.983Z",
+  "batch_id": "v6_final_activation_1779984214666",
+  "mutation_performed": true,
+  "expected": 3,
+  "actual": 3,
+  "match": true,
+  "method": "SET is_test_data=true, test_archived_at=NOW()",
+  "hard_delete": false,
+  "commission_ids": [
+    "7faec06d-1cc3-4dde-a868-a265c998f942",
+    "f8eed06e-6217-4e8a-b3c1-a768bb47748b",
+    "00434e5f-0886-4de3-9aee-da388236189d"
+  ]
+}

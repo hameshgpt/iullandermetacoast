@@ -1,0 +1,185 @@
+{
+  "diagnostic_type": "mcd_agent_rule_count_29_after_commit",
+  "activation_time": "2026-05-28T16:03:34.983Z",
+  "expected_count": 29,
+  "actual_count": 29,
+  "match": true,
+  "agents_with_rules": 11,
+  "dedup_note": "TruStage→Ethos canonical mapping produces 1 Ethos rule per agent, not 2.",
+  "rule_list": [
+    {
+      "agent": "Derrick Lee ",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Danny Belly",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Danny Belly",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "John Buckley",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "John Buckley",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "John Buckley",
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "John Buckley",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Jonathan Burns",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Kaleb Ferguson",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Kaleb Ferguson",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Kaleb Ferguson",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Kaleb Ferguson",
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Alex Montague",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Alex Montague",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Alex Montague",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Cliff Myrtil",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Nixon Pierre",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Nixon Pierre",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Nixon Pierre",
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Nixon Pierre",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "James Plake",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "James Plake",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "James Plake",
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "James Plake",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Admin User",
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Admin User",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Admin User",
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    },
+    {
+      "agent": "Charleston Wade",
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "payout": 35
+    }
+  ]
+}

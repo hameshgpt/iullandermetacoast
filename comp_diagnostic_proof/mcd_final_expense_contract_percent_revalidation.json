@@ -1,0 +1,779 @@
+{
+  "diagnostic_type": "mcd_fe_contract_revalidation",
+  "query_time": "2026-05-28T03:00:41.291Z",
+  "mutation_performed": false,
+  "existing_contracts": [
+    {
+      "carrier": "Aflac",
+      "product_type": "FINAL_EXPENSE",
+      "current_contract_percent": 115,
+      "ffl_grid_145_value": 140,
+      "matches_grid": false,
+      "ffl_contract_level": "120",
+      "note": "Contract (115%) does NOT match FFL grid 145 (140%)"
+    },
+    {
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "current_contract_percent": 115,
+      "ffl_grid_145_value": 140,
+      "matches_grid": false,
+      "ffl_contract_level": "120",
+      "note": "Contract (115%) does NOT match FFL grid 145 (140%)"
+    },
+    {
+      "carrier": "Foresters",
+      "product_type": "FINAL_EXPENSE",
+      "current_contract_percent": 110,
+      "ffl_grid_145_value": 135,
+      "matches_grid": false,
+      "ffl_contract_level": "120",
+      "note": "Contract (110%) does NOT match FFL grid 145 (135%)"
+    },
+    {
+      "carrier": "Liberty Bankers",
+      "product_type": "FINAL_EXPENSE",
+      "current_contract_percent": 115,
+      "ffl_grid_145_value": 140,
+      "matches_grid": false,
+      "ffl_contract_level": "120",
+      "note": "Contract (115%) does NOT match FFL grid 145 (140%)"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "current_contract_percent": 105,
+      "ffl_grid_145_value": 130,
+      "matches_grid": false,
+      "ffl_contract_level": "120",
+      "note": "Contract (105%) does NOT match FFL grid 145 (130%)"
+    },
+    {
+      "carrier": "Royal Neighbors",
+      "product_type": "FINAL_EXPENSE",
+      "current_contract_percent": 115,
+      "ffl_grid_145_value": 140,
+      "matches_grid": false,
+      "ffl_contract_level": "120",
+      "note": "Contract (115%) does NOT match FFL grid 145 (140%)"
+    }
+  ],
+  "corrected_contracts": {
+    "Mutual of Omaha": {
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": 130,
+      "source": "FFL grid: Mutual of Omaha / Final Expense / FINAL_EXPENSE @ level 145",
+      "is_exact": true,
+      "is_provisional": false,
+      "needs_approval": false,
+      "blocked_no_grid_value": false,
+      "ffl_grid_fe_entries": [
+        {
+          "level": "65",
+          "payout": 50,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "70",
+          "payout": 55,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "75",
+          "payout": 60,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "80",
+          "payout": 65,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "85",
+          "payout": 70,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "90",
+          "payout": 75,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "95",
+          "payout": 80,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "100",
+          "payout": 85,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "105",
+          "payout": 90,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "110",
+          "payout": 95,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "115",
+          "payout": 100,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "120",
+          "payout": 105,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "125",
+          "payout": 110,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "130",
+          "payout": 115,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "135",
+          "payout": 120,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "140",
+          "payout": 125,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "145",
+          "payout": 130,
+          "product": "Final Expense",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        }
+      ],
+      "ffl_grid_all_entries": [],
+      "notes": [
+        "Level 145 found in FFL grid for FINAL_EXPENSE."
+      ]
+    },
+    "Americo": {
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": 140,
+      "source": "FFL grid: Americo / Eagle Premier / FINAL_EXPENSE @ level 145",
+      "is_exact": true,
+      "is_provisional": false,
+      "needs_approval": false,
+      "blocked_no_grid_value": false,
+      "ffl_grid_fe_entries": [
+        {
+          "level": "65",
+          "payout": 60,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "70",
+          "payout": 65,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "75",
+          "payout": 70,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "80",
+          "payout": 75,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "85",
+          "payout": 80,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "90",
+          "payout": 85,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "95",
+          "payout": 90,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "100",
+          "payout": 95,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "105",
+          "payout": 100,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "110",
+          "payout": 105,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "115",
+          "payout": 110,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "120",
+          "payout": 115,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "125",
+          "payout": 120,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "130",
+          "payout": 125,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "135",
+          "payout": 130,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "140",
+          "payout": 135,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        },
+        {
+          "level": "145",
+          "payout": 140,
+          "product": "Eagle Premier",
+          "source": "FFL Comp Guide Revised 10/30/2025",
+          "active": true
+        }
+      ],
+      "ffl_grid_all_entries": [],
+      "notes": [
+        "Level 145 found in FFL grid for FINAL_EXPENSE."
+      ]
+    },
+    "Corebridge": {
+      "carrier": "Corebridge",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": null,
+      "source": "No FINAL_EXPENSE entry in FFL comp grid for Corebridge.",
+      "is_exact": false,
+      "is_provisional": false,
+      "needs_approval": true,
+      "blocked_no_grid_value": true,
+      "ffl_grid_fe_entries": [],
+      "ffl_grid_all_entries": [
+        {
+          "level": "65",
+          "payout": 65,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "70",
+          "payout": 70,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "75",
+          "payout": 75,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "80",
+          "payout": 80,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "85",
+          "payout": 85,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "90",
+          "payout": 90,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "95",
+          "payout": 95,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "100",
+          "payout": 100,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "105",
+          "payout": 105,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "110",
+          "payout": 110,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "115",
+          "payout": 115,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "120",
+          "payout": 120,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "125",
+          "payout": 125,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "130",
+          "payout": 130,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "135",
+          "payout": 135,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "140",
+          "payout": 140,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "145",
+          "payout": 145,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        }
+      ],
+      "notes": [
+        "NO FINAL_EXPENSE entries in FFL grid for Corebridge.",
+        "Available families: TERM"
+      ]
+    },
+    "American General / AIG": {
+      "carrier": "American General / AIG",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": null,
+      "source": "AIG → Corebridge alias. Corebridge also lacks FE in FFL grid.",
+      "is_exact": false,
+      "is_provisional": false,
+      "needs_approval": true,
+      "blocked_no_grid_value": true,
+      "ffl_grid_fe_entries": [],
+      "ffl_grid_all_entries": [],
+      "notes": [
+        "American General / AIG has ZERO entries in FFL comp grid.",
+        "AIG maps to Corebridge. Corebridge also has NO FINAL_EXPENSE in FFL grid.",
+        "Corebridge grid entries: TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term, TERM/Term"
+      ]
+    },
+    "Transamerica": {
+      "carrier": "Transamerica",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": null,
+      "source": "No FINAL_EXPENSE entry in FFL comp grid for Transamerica.",
+      "is_exact": false,
+      "is_provisional": false,
+      "needs_approval": true,
+      "blocked_no_grid_value": true,
+      "ffl_grid_fe_entries": [],
+      "ffl_grid_all_entries": [
+        {
+          "level": "65",
+          "payout": 65,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "70",
+          "payout": 70,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "75",
+          "payout": 75,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "80",
+          "payout": 80,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "85",
+          "payout": 85,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "90",
+          "payout": 90,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "95",
+          "payout": 95,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "100",
+          "payout": 100,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "105",
+          "payout": 105,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "110",
+          "payout": 110,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "115",
+          "payout": 115,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "120",
+          "payout": 120,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "125",
+          "payout": 125,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "130",
+          "payout": 130,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "135",
+          "payout": 135,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "140",
+          "payout": 140,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "145",
+          "payout": 145,
+          "product": "Trendsetter",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        }
+      ],
+      "notes": [
+        "NO FINAL_EXPENSE entries in FFL grid for Transamerica.",
+        "Available families: TERM"
+      ]
+    },
+    "TruStage": {
+      "carrier": "TruStage",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": null,
+      "source": "No FINAL_EXPENSE entry in FFL comp grid for TruStage.",
+      "is_exact": false,
+      "is_provisional": false,
+      "needs_approval": true,
+      "blocked_no_grid_value": true,
+      "ffl_grid_fe_entries": [],
+      "ffl_grid_all_entries": [
+        {
+          "level": "65",
+          "payout": 60,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "70",
+          "payout": 65,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "75",
+          "payout": 70,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "80",
+          "payout": 75,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "85",
+          "payout": 80,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "90",
+          "payout": 85,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "95",
+          "payout": 90,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "100",
+          "payout": 95,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "105",
+          "payout": 100,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "110",
+          "payout": 105,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "115",
+          "payout": 110,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "120",
+          "payout": 115,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "125",
+          "payout": 120,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "130",
+          "payout": 125,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "135",
+          "payout": 130,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "140",
+          "payout": 135,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        },
+        {
+          "level": "145",
+          "payout": 140,
+          "product": "Term",
+          "family": "TERM",
+          "source": "FFL Comp Guide Revised 10/30/2025"
+        }
+      ],
+      "notes": [
+        "NO FINAL_EXPENSE entries in FFL grid for TruStage.",
+        "Available families: TERM"
+      ]
+    },
+    "Ethos": {
+      "carrier": "Ethos",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": null,
+      "source": "No FINAL_EXPENSE entry in FFL comp grid for Ethos.",
+      "is_exact": false,
+      "is_provisional": false,
+      "needs_approval": true,
+      "blocked_no_grid_value": true,
+      "ffl_grid_fe_entries": [],
+      "ffl_grid_all_entries": [],
+      "notes": [
+        "Ethos has ZERO entries in FFL comp grid."
+      ]
+    }
+  },
+  "formula": {
+    "agent_payout": 35,
+    "advance_months": 9,
+    "agent_formula": "AP × 35% × 9/12",
+    "agency_gross_formula": "AP × top_contract_percent"
+  }
+}

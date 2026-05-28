@@ -1,0 +1,238 @@
+{
+  "diagnostic_type": "review_rows_org_scope",
+  "query_time": "2026-05-28T01:12:17.163Z",
+  "mutation_performed": false,
+  "results": {
+    "total_review_rows": 178,
+    "by_organization": [
+      {
+        "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+        "org_name": "Meta Coast Direct",
+        "org_type": "DOWNLINE_AGENCY",
+        "review_rows": "153",
+        "total_ap": "147250.20",
+        "missing_commission": "127",
+        "chargebacks": "25",
+        "post_dated": "42",
+        "no_comp_rule": "1",
+        "no_org_contract": "0",
+        "null_reason": "0",
+        "unique_agents": "11"
+      },
+      {
+        "organization_id": "11111111-1111-1111-1111-111111111111",
+        "org_name": "Meta Coast Financial",
+        "org_type": "MASTER_AGENCY",
+        "review_rows": "22",
+        "total_ap": "22000.00",
+        "missing_commission": "0",
+        "chargebacks": "0",
+        "post_dated": "0",
+        "no_comp_rule": "0",
+        "no_org_contract": "0",
+        "null_reason": "22",
+        "unique_agents": "2"
+      },
+      {
+        "organization_id": "5e58b1a9-4454-4131-8e03-6e492b8f0ef7",
+        "org_name": "deleted_Test Comp Agency_deleted_b1d34c_deleted_f37d21_deleted_51efd2_del_385bae_del_48e94e_del_0f5efb_del_5c9fec_del_17bea5_del_3e5fb9_del_59c922_del_8c7dbd_del_f201cc_del_d5a4c0_del_ca4130_del_097ddf_del_368337_del_d2b572_del_c44c85_del_581faa",
+        "org_type": "DOWNLINE_AGENCY",
+        "review_rows": "1",
+        "total_ap": null,
+        "missing_commission": "0",
+        "chargebacks": "0",
+        "post_dated": "0",
+        "no_comp_rule": "0",
+        "no_org_contract": "0",
+        "null_reason": "1",
+        "unique_agents": "1"
+      },
+      {
+        "organization_id": "c8d0aca4-7519-4fc0-9706-0358b71bd2ce",
+        "org_name": "deleted_Test Comp Agency_deleted_cd5444_deleted_ab0b8b_deleted_9fc5a8_deleted_f36aad_deleted_bef9a3_del_84e31a_del_12a177_del_a2dcab_del_05d02c_del_7d5ab2_del_933318_del_bea80f_del_e9dfaa_del_c0784a_del_1e32db_del_bf03d5_del_94299b_del_613280_del_467b8a_del_7edc86_del_247748",
+        "org_type": "DOWNLINE_AGENCY",
+        "review_rows": "1",
+        "total_ap": null,
+        "missing_commission": "0",
+        "chargebacks": "0",
+        "post_dated": "0",
+        "no_comp_rule": "0",
+        "no_org_contract": "0",
+        "null_reason": "1",
+        "unique_agents": "1"
+      },
+      {
+        "organization_id": "d08b90c3-845b-40d2-90c7-0bf7bd1b03a0",
+        "org_name": "deleted_Test Comp Agency_deleted_9b1154_del_d888b9_del_b4c766_del_a0bb01_del_997a45_del_9a4987_del_43009b_del_87e3f7_del_a692a6_del_c20f45_del_957e54_del_2b60cf_del_eaad65_del_246964_del_e03083_del_14e9bd_del_68cbeb",
+        "org_type": "DOWNLINE_AGENCY",
+        "review_rows": "1",
+        "total_ap": null,
+        "missing_commission": "0",
+        "chargebacks": "0",
+        "post_dated": "0",
+        "no_comp_rule": "0",
+        "no_org_contract": "0",
+        "null_reason": "1",
+        "unique_agents": "1"
+      }
+    ],
+    "review_reason_breakdown": [
+      {
+        "review_reason": "MISSING_COMMISSION_AMOUNT",
+        "cnt": "82"
+      },
+      {
+        "review_reason": null,
+        "cnt": "25"
+      },
+      {
+        "review_reason": "CHARGEBACK: inferred from sold sheet status",
+        "cnt": "10"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 5/28/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "5"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 6/3/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "5"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 6/1/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "5"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 6/4/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "4"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 5/22/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "3"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 5/25/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "2"
+      },
+      {
+        "review_reason": "CHARGEBACK: stated they were cancelling",
+        "cnt": "2"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 6/10/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "2"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 5/15/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "2"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 5/31/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "2"
+      },
+      {
+        "review_reason": "CHARGEBACK: Declined for coverage and kept original policy",
+        "cnt": "2"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 4/8/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "2"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 5/14/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "2"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 5/26/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "NOTES_REVIEW: Rewrite; MISSING_COMMISSION_AMOUNT",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "CHARGEBACK: Ins funds",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 5/3/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "CHARGEBACK: Cancelled because hes scared",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 5/6/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "CHARGEBACK: funds were returned",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "NO_ACTIVE_ORG_USER_COMP_RULE",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "CHARGEBACK: chargedback ",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 4/20/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "CHARGEBACK: charged back 5/12 insufficent funds",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 6/6/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 6/5/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "CHARGEBACK: Cancelled because shes scared",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "CHARGEBACK: chargedback 5/1",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "NOTES_REVIEW: Outstanding requirements; MISSING_COMMISSION_AMOUNT",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "NOTES_REVIEW: outstanding req; MISSING_COMMISSION_AMOUNT",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "CHARGEBACK: Charged back",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "CHARGEBACK: CHARGEDBACK 5/7",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 2/19/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "CHARGEBACK: chargeback 5/8",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "POST_DATED: draft date 5/2/2026; MISSING_COMMISSION_AMOUNT",
+        "cnt": "1"
+      },
+      {
+        "review_reason": "CHARGEBACK: CHARGBACK",
+        "cnt": "1"
+      }
+    ]
+  }
+}

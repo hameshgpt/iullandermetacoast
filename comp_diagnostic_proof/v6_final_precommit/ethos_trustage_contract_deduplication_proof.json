@@ -1,0 +1,51 @@
+{
+  "diagnostic_type": "ethos_trustage_contract_deduplication",
+  "query_time": "2026-05-28T13:58:24.275Z",
+  "mutation_performed": false,
+  "question": "Does organization_contracts support carrier_product_name distinction, or would two Ethos FINAL_EXPENSE contracts overlap?",
+  "answer": "YES — migration 053 added carrier_product_name to organization_contracts AND updated the overlap trigger to include it in the uniqueness check.",
+  "schema_evidence": {
+    "carrier_product_name_column": {
+      "column_name": "carrier_product_name",
+      "data_type": "character varying",
+      "is_nullable": "YES"
+    },
+    "overlap_trigger_includes_carrier_product_name": true,
+    "overlap_trigger_logic": "AND (carrier_product_name = NEW.carrier_product_name OR (carrier_product_name IS NULL AND NEW.carrier_product_name IS NULL))",
+    "migration_source": "migrations/053_ffl_comp_grid.sql"
+  },
+  "decision": {
+    "approach": "CREATE ONE Ethos FINAL_EXPENSE contract at 120% with carrier_product_name=NULL",
+    "reason": [
+      "Both Ethos/LGA Prime (120%) and Ethos/TruStage TAWL (120%) are the same rate.",
+      "A single contract with carrier_product_name=NULL acts as a catch-all for any Ethos FE product.",
+      "The cap validation trigger (validate_comp_rules_strict) uses: carrier_product_name = NEW.carrier_product_name OR NEW.carrier_product_name IS NULL",
+      "Agent rules with carrier_product_name=NULL will match any Ethos FE contract.",
+      "This avoids creating two functionally identical contracts."
+    ],
+    "audit_metadata_preserved": {
+      "raw_carrier_label": "Preserved on policy_commissions — \"TruStage\" vs \"Ethos\" raw label untouched.",
+      "grid_product_distinction": "LGA Prime vs TruStage TAWL recorded in proof files for audit.",
+      "carrier_id_mapping": "TruStage rows map to Ethos carrier_id (6970fbc3-5586-4798-9fe8-d6a7aa8b3a44) for comp matching."
+    },
+    "contracts_NOT_created": [
+      {
+        "carrier": "Ethos",
+        "carrier_product_name": "TruStage TAWL",
+        "reason": "Would duplicate the 120% rate. Single NULL contract covers both."
+      }
+    ]
+  },
+  "existing_ethos_trustage_contracts": [
+    {
+      "id": "5653e65a-b663-4437-8879-68d75bbf74fc",
+      "carrier": "TruStage",
+      "product_type": "TERM",
+      "carrier_product_name": "Term",
+      "top_pct": "115.0000"
+    }
+  ],
+  "trustage_carrier_exists_separately": true,
+  "trustage_carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+  "ethos_carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44"
+}

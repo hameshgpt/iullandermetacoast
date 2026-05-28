@@ -1,0 +1,29 @@
+{
+  "diagnostic_type": "corrected_moo_americo_rates",
+  "query_time": "2026-05-28T03:42:41.086Z",
+  "mutation_performed": false,
+  "source": "2025_Comp_Guide_v5.pdf",
+  "corrections": [
+    {
+      "carrier": "Mutual of Omaha",
+      "product": "Final Expense",
+      "old_value": 130,
+      "old_source": "ffl_comp_grid database (stale)",
+      "new_value": 125,
+      "new_source": "2025_Comp_Guide_v5.pdf L145",
+      "delta": -5,
+      "impact": "Existing org contracts were OVERPAYING by 5%"
+    },
+    {
+      "carrier": "Americo",
+      "product": "Eagle Premier",
+      "old_value": 140,
+      "old_source": "ffl_comp_grid database (stale)",
+      "new_value": 135,
+      "new_source": "2025_Comp_Guide_v5.pdf L145",
+      "delta": -5,
+      "impact": "Existing org contracts were OVERPAYING by 5%"
+    }
+  ],
+  "statement": "The old CRM ffl_comp_grid / old contract values MUST NOT be trusted where they conflict with the new PDF."
+}

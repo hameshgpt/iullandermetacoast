@@ -1,0 +1,27 @@
+{
+  "diagnostic_type": "backlog_standard_fe_default_mapping",
+  "query_time": "2026-05-28T03:42:41.087Z",
+  "mutation_performed": false,
+  "rule": "If backlog row says Final Expense without GI/graded/modified indicator → map to standard FE product for that carrier.",
+  "defaults": {
+    "Mutual of Omaha": "Final Expense (125%)",
+    "Americo": "Eagle Premier (135%)",
+    "Transamerica": "FE (140%)",
+    "Corebridge": "SIWL (132%)",
+    "Ethos": "LGA Prime (120%)",
+    "TruStage": "Ethos / TruStage TAWL (120%)"
+  },
+  "gi_override_triggers": [
+    "GI",
+    "Guaranteed Issue",
+    "GAWL",
+    "GIWL",
+    "Graded",
+    "Modified",
+    "Guaranteed Acceptance"
+  ],
+  "gi_override_carriers": {
+    "Corebridge": "GIWL (80%)"
+  },
+  "go_forward_rule": "New business form must capture product type and product variant/subtype so future deals do not rely on default assumptions."
+}

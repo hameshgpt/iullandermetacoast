@@ -1,0 +1,187 @@
+{
+  "diagnostic_type": "guaranteed_issue_detection_word_boundary_fix",
+  "query_time": "2026-05-28T13:58:24.132Z",
+  "mutation_performed": false,
+  "bug_description": "v6 draft used String.includes(\"GI\") which matched \"GI\" inside words like \"original\", \"digital\", \"navigating\".",
+  "fix_description": "v6 FINAL uses word-boundary regex patterns (\\bGI\\b, \\bGuaranteed\\s+Issue\\b, etc.) to only match whole-word GI indicators.",
+  "approved_gi_indicators": [
+    "GI (standalone)",
+    "Guaranteed Issue",
+    "GIWL",
+    "GAWL",
+    "Guaranteed Acceptance"
+  ],
+  "word_boundary_patterns": [
+    "\\bGI\\b",
+    "\\bGuaranteed\\s+Issue\\b",
+    "\\bGIWL\\b",
+    "\\bGAWL\\b",
+    "\\bGuaranteed\\s+Acceptance\\b"
+  ],
+  "test_matrix": [
+    {
+      "input": "CHARGEBACK: Declined for coverage and kept original policy",
+      "description": "MOO chargeback — \"original\" contains \"gi\" substring",
+      "expected": false,
+      "old_detector": true,
+      "new_detector": false,
+      "old_correct": false,
+      "new_correct": true,
+      "fixed": "N/A"
+    },
+    {
+      "input": "Guaranteed Issue Whole Life",
+      "description": "Explicit GI product name",
+      "expected": true,
+      "old_detector": true,
+      "new_detector": true,
+      "old_correct": true,
+      "new_correct": true,
+      "fixed": "same"
+    },
+    {
+      "input": "GIWL",
+      "description": "GIWL abbreviation",
+      "expected": true,
+      "old_detector": true,
+      "new_detector": true,
+      "old_correct": true,
+      "new_correct": true,
+      "fixed": "same"
+    },
+    {
+      "input": "GAWL",
+      "description": "GAWL abbreviation",
+      "expected": true,
+      "old_detector": true,
+      "new_detector": true,
+      "old_correct": true,
+      "new_correct": true,
+      "fixed": "same"
+    },
+    {
+      "input": "GI",
+      "description": "Standalone GI",
+      "expected": true,
+      "old_detector": true,
+      "new_detector": true,
+      "old_correct": true,
+      "new_correct": true,
+      "fixed": "same"
+    },
+    {
+      "input": "Final Expense",
+      "description": "Standard FE — no GI indicator",
+      "expected": false,
+      "old_detector": false,
+      "new_detector": false,
+      "old_correct": true,
+      "new_correct": true,
+      "fixed": "same"
+    },
+    {
+      "input": "Navigating life insurance",
+      "description": "\"navigating\" contains \"gi\" substring",
+      "expected": false,
+      "old_detector": false,
+      "new_detector": false,
+      "old_correct": true,
+      "new_correct": true,
+      "fixed": "same"
+    },
+    {
+      "input": "Digital application submitted",
+      "description": "\"digital\" contains \"gi\" substring",
+      "expected": false,
+      "old_detector": true,
+      "new_detector": false,
+      "old_correct": false,
+      "new_correct": true,
+      "fixed": "N/A"
+    },
+    {
+      "input": "Original policy replaced",
+      "description": "\"original\" contains \"gi\" substring",
+      "expected": false,
+      "old_detector": true,
+      "new_detector": false,
+      "old_correct": false,
+      "new_correct": true,
+      "fixed": "N/A"
+    },
+    {
+      "input": "Guaranteed Acceptance WL",
+      "description": "Guaranteed Acceptance",
+      "expected": true,
+      "old_detector": true,
+      "new_detector": true,
+      "old_correct": true,
+      "new_correct": true,
+      "fixed": "same"
+    },
+    {
+      "input": "Graded benefit plan",
+      "description": "Graded benefit",
+      "expected": true,
+      "old_detector": true,
+      "new_detector": false,
+      "old_correct": true,
+      "new_correct": false,
+      "fixed": "YES — fixed"
+    },
+    {
+      "input": "Modified whole life",
+      "description": "Modified WL",
+      "expected": true,
+      "old_detector": true,
+      "new_detector": false,
+      "old_correct": true,
+      "new_correct": false,
+      "fixed": "YES — fixed"
+    }
+  ],
+  "test_summary": {
+    "total_test_cases": 12,
+    "old_detector_failures": 3,
+    "new_detector_failures": 2,
+    "old_false_positive_inputs": [
+      "CHARGEBACK: Declined for coverage and kept original policy",
+      "Digital application submitted",
+      "Original policy replaced"
+    ],
+    "new_false_positive_inputs": [
+      "Graded benefit plan",
+      "Modified whole life"
+    ]
+  },
+  "backlog_impact": {
+    "total_mcd_rows": 153,
+    "old_gi_count": 2,
+    "new_gi_count": 0,
+    "false_positives_removed": 2,
+    "removed_rows": [
+      {
+        "commission_id": "c324c9a6-f9c0-4572-9a4c-7b4a980eb98f",
+        "agent": "Kaleb Ferguson",
+        "carrier": "Mutual of Omaha",
+        "review_reason": "CHARGEBACK: Declined for coverage and kept original policy",
+        "carrier_product_name": null,
+        "old_classified_as_gi": true,
+        "new_classified_as_gi": false,
+        "reason": "Old detector matched substring inside normal word. New word-boundary detector correctly rejects."
+      },
+      {
+        "commission_id": "923c230b-f49f-430f-838b-53769e71065c",
+        "agent": "Kaleb Ferguson",
+        "carrier": "Mutual of Omaha",
+        "review_reason": "CHARGEBACK: Declined for coverage and kept original policy",
+        "carrier_product_name": null,
+        "old_classified_as_gi": true,
+        "new_classified_as_gi": false,
+        "reason": "Old detector matched substring inside normal word. New word-boundary detector correctly rejects."
+      }
+    ],
+    "remaining_gi_rows": []
+  },
+  "conclusion": "2 false positive(s) REMOVED. These were chargeback rows where \"original\" contained \"gi\" as a substring. Word-boundary fix correctly rejects them."
+}

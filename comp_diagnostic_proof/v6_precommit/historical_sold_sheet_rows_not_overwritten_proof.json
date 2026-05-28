@@ -1,0 +1,12 @@
+{
+  "diagnostic_type": "historical_sold_sheet_rows_not_overwritten",
+  "query_time": "2026-05-28T03:42:41.322Z",
+  "mutation_performed": false,
+  "total_rows_analyzed": 178,
+  "total_sold_sheet_values_present": 0,
+  "sold_sheet_values_overwritten": 0,
+  "raw_carrier_labels_overwritten": 0,
+  "raw_product_labels_overwritten": 0,
+  "raw_import_json_modified": 0,
+  "statement": "ZERO historical sold-sheet commission values, raw carrier labels, raw product labels, or raw import JSON data were overwritten. All engine calculations are stored in separate fields (agent_commission_amount, agency_gross_commission, agency_net_override_spread). The estimated_commission (sold sheet) field is NEVER modified by the comp engine."
+}

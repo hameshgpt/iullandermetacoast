@@ -1,0 +1,38 @@
+{
+  "diagnostic_type": "corebridge_aig_siwl_giwl_mapping",
+  "query_time": "2026-05-28T03:42:41.087Z",
+  "mutation_performed": false,
+  "source": "2025_Comp_Guide_v5.pdf",
+  "carrier_alias_mapping": {
+    "canonical_carrier": "Corebridge",
+    "aliases": [
+      "American General / AIG",
+      "American General",
+      "AIG",
+      "American General Life",
+      "Corebridge / AIG"
+    ],
+    "reason": "Corebridge bought/absorbed AIG life business. All AIG/American General aliases map to Corebridge carrier_id for comp matching.",
+    "raw_carrier_preserved": true,
+    "duplicate_carrier_created": false
+  },
+  "products": {
+    "standard": {
+      "product": "SIWL",
+      "full_name": "Simplified Issue Whole Life",
+      "fe_family": true,
+      "top_contract_percent": 132,
+      "level_source": "L140",
+      "reason_not_l145": "Corebridge has no L145 level in FFL grid. L140 is highest available."
+    },
+    "guaranteed_issue": {
+      "product": "GIWL",
+      "full_name": "Guaranteed Issue Whole Life",
+      "fe_family": true,
+      "top_contract_percent": 80,
+      "level_source": "L140",
+      "reason_not_l145": "Same — no L145 level."
+    }
+  },
+  "default_rule": "If backlog row says Final Expense without GI/graded/modified indicator → map to SIWL (132%). Only map to GIWL (80%) if row explicitly says GI/Guaranteed Issue/GAWL/GIWL/Graded/Modified/Guaranteed Acceptance."
+}

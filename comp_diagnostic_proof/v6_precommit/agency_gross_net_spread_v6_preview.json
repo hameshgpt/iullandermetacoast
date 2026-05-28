@@ -1,0 +1,84 @@
+{
+  "diagnostic_type": "agency_gross_net_spread_v6_preview",
+  "query_time": "2026-05-28T03:42:41.321Z",
+  "mutation_performed": false,
+  "formula": {
+    "agency_gross": "AP × top_contract_percent (from 2025 Comp Guide v5)",
+    "agent_commission": "AP × 35% × 0.75",
+    "net_spread": "agency_gross - agent_commission"
+  },
+  "by_carrier": [
+    {
+      "carrier": "Americo",
+      "grid_product": "Eagle Premier",
+      "top_pct": 135,
+      "level_source": "L145",
+      "rows": 50,
+      "total_ap": 52896.44,
+      "total_gross": 71410.18,
+      "total_agent": 13885.32,
+      "total_spread": 57524.89
+    },
+    {
+      "carrier": "Corebridge",
+      "grid_product": "SIWL",
+      "top_pct": 132,
+      "level_source": "L140 (no L145 exists)",
+      "rows": 14,
+      "total_ap": 15578.92,
+      "total_gross": 20564.17,
+      "total_agent": 4089.45,
+      "total_spread": 16474.72
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "grid_product": "Final Expense",
+      "top_pct": 125,
+      "level_source": "L145",
+      "rows": 48,
+      "total_ap": 38966.04,
+      "total_gross": 48707.55,
+      "total_agent": 10228.58,
+      "total_spread": 38478.96
+    },
+    {
+      "carrier": "Transamerica",
+      "grid_product": "FE",
+      "top_pct": 140,
+      "level_source": "L145",
+      "rows": 6,
+      "total_ap": 4955.28,
+      "total_gross": 6937.39,
+      "total_agent": 1300.75,
+      "total_spread": 5636.62
+    },
+    {
+      "carrier": "TruStage",
+      "grid_product": "TruStage TAWL",
+      "top_pct": 120,
+      "level_source": "L145",
+      "rows": 8,
+      "total_ap": 7863.24,
+      "total_gross": 9435.89,
+      "total_agent": 2064.09,
+      "total_spread": 7371.8
+    },
+    {
+      "carrier": "Ethos",
+      "grid_product": "LGA Prime",
+      "top_pct": 120,
+      "level_source": "L145",
+      "rows": 2,
+      "total_ap": 1744.2,
+      "total_gross": 2093.04,
+      "total_agent": 457.86,
+      "total_spread": 1635.19
+    }
+  ],
+  "totals": {
+    "total_ap": 122004.12,
+    "total_agency_gross": 159148.22,
+    "total_agent_commission": 32026.05,
+    "total_net_spread": 127122.18
+  }
+}

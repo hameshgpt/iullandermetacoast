@@ -1,0 +1,9 @@
+{
+  "diagnostic_type": "historical_rows_not_mutated",
+  "query_time": "2026-05-28T01:50:07.986Z",
+  "mutation_performed": false,
+  "statement": "ZERO sold-sheet commission values were overwritten. ZERO historical policy_commissions rows were modified. All calculations in this preview were performed in-memory only.",
+  "rows_read": 175,
+  "rows_modified": 0,
+  "tables_modified": []
+}

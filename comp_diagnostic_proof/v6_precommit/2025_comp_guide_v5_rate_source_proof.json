@@ -1,0 +1,81 @@
+{
+  "diagnostic_type": "2025_comp_guide_v5_rate_source",
+  "query_time": "2026-05-28T03:42:41.086Z",
+  "mutation_performed": false,
+  "source_document": "2025_Comp_Guide_v5.pdf",
+  "revised_date": "10/30/2025",
+  "copyright": "2025 Family First Life",
+  "disclaimer": "COMMISSIONS MAY DIFFER BY TERM, AGE AND GRADED",
+  "digitized_file": "comp_diagnostic_proof/ffl_comp_guide_v5_digitized.json",
+  "pages_extracted": 6,
+  "carriers_extracted": 16,
+  "products_extracted": 49,
+  "rate_cells_digitized": 833,
+  "approved_backlog_rates": {
+    "Mutual of Omaha": {
+      "grid_product": "Final Expense",
+      "top_contract_percent": 125,
+      "level_source": "L145",
+      "level_used": 145,
+      "correction": {
+        "old_value": 130,
+        "new_value": 125,
+        "delta": -5,
+        "reason": "Old ffl_comp_grid had 130%, PDF v5 shows 125% at L145"
+      }
+    },
+    "Americo": {
+      "grid_product": "Eagle Premier",
+      "top_contract_percent": 135,
+      "level_source": "L145",
+      "level_used": 145,
+      "correction": {
+        "old_value": 140,
+        "new_value": 135,
+        "delta": -5,
+        "reason": "Old ffl_comp_grid had 140%, PDF v5 shows 135% at L145"
+      }
+    },
+    "Transamerica": {
+      "grid_product": "FE",
+      "top_contract_percent": 140,
+      "level_source": "L145",
+      "level_used": 145,
+      "correction": null
+    },
+    "Corebridge": {
+      "grid_product": "SIWL",
+      "top_contract_percent": 132,
+      "level_source": "L140 (no L145 exists)",
+      "level_used": 140,
+      "gi_product": "GIWL",
+      "gi_top_contract_percent": 80,
+      "gi_level_source": "L140 (no L145 exists)",
+      "correction": null,
+      "note": "Corebridge has no L145 level in FFL grid. L140 is highest available."
+    },
+    "Ethos": {
+      "grid_product": "LGA Prime",
+      "top_contract_percent": 120,
+      "level_source": "L145",
+      "level_used": 145,
+      "correction": null
+    },
+    "TruStage": {
+      "grid_product": "TruStage TAWL",
+      "grid_carrier": "Ethos",
+      "top_contract_percent": 120,
+      "level_source": "L145",
+      "level_used": 145,
+      "correction": null,
+      "note": "TruStage is not a separate carrier in FFL grid. TruStage products are under Ethos."
+    }
+  },
+  "business_rule": "Agency top contract should be based on the highest available upline/grid level for the exact carrier + product/product variant.",
+  "agent_payout": {
+    "payout_percent": 35,
+    "advance_months": 9,
+    "advance_factor": 0.75,
+    "formula": "AP × 35% × 0.75"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "diagnostic_type": "sold_sheet_vs_comp_engine_variance_v5",
+  "query_time": "2026-05-28T02:31:33.366Z",
+  "mutation_performed": false,
+  "rows_with_sold_sheet": 0,
+  "note": "ZERO review rows have sold_sheet_commission values. No variance. No sold-sheet values would be overwritten.",
+  "any_overwrite": false,
+  "details": []
+}

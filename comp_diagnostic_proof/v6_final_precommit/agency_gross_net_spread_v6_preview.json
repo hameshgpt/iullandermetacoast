@@ -1,0 +1,73 @@
+{
+  "diagnostic_type": "agency_gross_net_spread_v6_preview",
+  "query_time": "2026-05-28T13:58:24.280Z",
+  "mutation_performed": false,
+  "formula": {
+    "agency_gross": "AP × top_contract_percent",
+    "agent_commission": "AP × 35% × 0.75",
+    "net_spread": "gross - agent"
+  },
+  "by_carrier": [
+    {
+      "carrier": "Americo",
+      "grid_product": "Eagle Premier",
+      "top_pct": 135,
+      "level_source": "L145",
+      "rows": 50,
+      "total_ap": 52896.44,
+      "total_gross": 71410.18,
+      "total_agent": 13885.32,
+      "total_spread": 57524.89
+    },
+    {
+      "carrier": "Corebridge",
+      "grid_product": "SIWL",
+      "top_pct": 132,
+      "level_source": "L140 (no L145 exists)",
+      "rows": 14,
+      "total_ap": 15578.92,
+      "total_gross": 20564.17,
+      "total_agent": 4089.45,
+      "total_spread": 16474.72
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "grid_product": "Final Expense",
+      "top_pct": 125,
+      "level_source": "L145",
+      "rows": 48,
+      "total_ap": 38966.04,
+      "total_gross": 48707.55,
+      "total_agent": 10228.58,
+      "total_spread": 38478.96
+    },
+    {
+      "carrier": "Transamerica",
+      "grid_product": "FE",
+      "top_pct": 140,
+      "level_source": "L145",
+      "rows": 6,
+      "total_ap": 4955.28,
+      "total_gross": 6937.39,
+      "total_agent": 1300.75,
+      "total_spread": 5636.62
+    },
+    {
+      "carrier": "Ethos",
+      "grid_product": "LGA Prime",
+      "top_pct": 120,
+      "level_source": "L145",
+      "rows": 10,
+      "total_ap": 9607.44,
+      "total_gross": 11528.93,
+      "total_agent": 2521.95,
+      "total_spread": 9006.99
+    }
+  ],
+  "totals": {
+    "total_ap": 122004.12,
+    "total_agency_gross": 159148.22,
+    "total_agent_commission": 32026.05,
+    "total_net_spread": 127122.18
+  }
+}

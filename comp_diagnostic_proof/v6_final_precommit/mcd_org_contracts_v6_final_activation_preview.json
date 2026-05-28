@@ -1,0 +1,110 @@
+{
+  "diagnostic_type": "mcd_org_contracts_v6_final_activation_preview",
+  "query_time": "2026-05-28T13:58:24.276Z",
+  "mutation_performed": false,
+  "organization": "Meta Coast Direct",
+  "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "total_actions": 6,
+  "create_new": 4,
+  "update_existing": 2,
+  "keep_existing": 0,
+  "ethos_trustage_note": "ONE Ethos FINAL_EXPENSE contract at 120% covers both LGA Prime and TruStage TAWL. No separate TruStage contract created.",
+  "actions": [
+    {
+      "carrier_name": "Mutual of Omaha",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "product_type": "FINAL_EXPENSE",
+      "grid_product": "Final Expense",
+      "carrier_product_name": "Final Expense",
+      "top_contract_percent": 125,
+      "level_source": "L145",
+      "effective_start_date": "2024-01-01",
+      "effective_end_date": null,
+      "action": "UPDATE_EXISTING",
+      "old_value": 105,
+      "existing_contract_id": "a2f1ed0f-5a2d-42ba-8189-3ab16cc2c897",
+      "existing_carrier_product_name": "Final Expense",
+      "correction": {
+        "old_value": 130,
+        "new_value": 125,
+        "delta": -5,
+        "reason": "Old ffl_comp_grid had 130%, PDF v5 shows 125% at L145"
+      },
+      "note": "Existing contract (105%) differs from approved rate (125%). Will update."
+    },
+    {
+      "carrier_name": "Americo",
+      "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+      "product_type": "FINAL_EXPENSE",
+      "grid_product": "Eagle Premier",
+      "carrier_product_name": "Eagle Premier",
+      "top_contract_percent": 135,
+      "level_source": "L145",
+      "effective_start_date": "2024-01-01",
+      "effective_end_date": null,
+      "action": "UPDATE_EXISTING",
+      "old_value": 115,
+      "existing_contract_id": "ac11bfe0-f97f-40fd-b1c9-1406384a1ad0",
+      "existing_carrier_product_name": "Eagle Premier",
+      "correction": {
+        "old_value": 140,
+        "new_value": 135,
+        "delta": -5,
+        "reason": "Old ffl_comp_grid had 140%, PDF v5 shows 135% at L145"
+      },
+      "note": "Existing contract (115%) differs from approved rate (135%). Will update."
+    },
+    {
+      "carrier_name": "Transamerica",
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "product_type": "FINAL_EXPENSE",
+      "grid_product": "FE",
+      "carrier_product_name": null,
+      "top_contract_percent": 140,
+      "level_source": "L145",
+      "effective_start_date": "2024-01-01",
+      "effective_end_date": null,
+      "action": "CREATE_NEW",
+      "note": "No existing MCD contract for Transamerica/FINAL_EXPENSE. Will create with carrier_product_name=NULL."
+    },
+    {
+      "carrier_name": "Corebridge",
+      "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+      "product_type": "FINAL_EXPENSE",
+      "grid_product": "SIWL",
+      "carrier_product_name": null,
+      "top_contract_percent": 132,
+      "level_source": "L140 (no L145 exists)",
+      "effective_start_date": "2024-01-01",
+      "effective_end_date": null,
+      "action": "CREATE_NEW",
+      "note": "No existing MCD contract for Corebridge/FINAL_EXPENSE. Will create with carrier_product_name=NULL."
+    },
+    {
+      "carrier_name": "Corebridge",
+      "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+      "product_type": "FINAL_EXPENSE",
+      "grid_product": "GIWL",
+      "carrier_product_name": "GIWL",
+      "top_contract_percent": 80,
+      "level_source": "L140 (no L145 exists)",
+      "effective_start_date": "2024-01-01",
+      "effective_end_date": null,
+      "action": "CREATE_NEW",
+      "note": "Corebridge GIWL (GI variant) — separate contract for explicit GI rows. carrier_product_name='GIWL' distinguishes from SIWL."
+    },
+    {
+      "carrier_name": "Ethos",
+      "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+      "product_type": "FINAL_EXPENSE",
+      "grid_product": "LGA Prime",
+      "carrier_product_name": null,
+      "top_contract_percent": 120,
+      "level_source": "L145",
+      "effective_start_date": "2024-01-01",
+      "effective_end_date": null,
+      "action": "CREATE_NEW",
+      "note": "No existing MCD contract for Ethos/FINAL_EXPENSE. Will create with carrier_product_name=NULL."
+    }
+  ]
+}

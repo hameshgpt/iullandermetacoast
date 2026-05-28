@@ -1,0 +1,27 @@
+{
+  "diagnostic_type": "existing_direct_agent_comp_api",
+  "query_time": "2026-05-28T01:50:04.248Z",
+  "mutation_performed": false,
+  "api_preview_mode": {
+    "request": {
+      "method": "POST",
+      "path": "/api/admin/agencies/{orgId}/users/{userId}/comp",
+      "body": {
+        "payout_percent": 35,
+        "payout_role": "AGENT",
+        "effective_start_date": "2024-01-01",
+        "contract_assignment_type": "DIRECT_DOWNLINE_CONTRACT",
+        "mode": "preview"
+      }
+    },
+    "response_shape": {
+      "ok": true,
+      "projected_rules": "[{carrier_name, carrier_product_name, product_type, effectiveCap, agentPercent, totalUsed, remainingSpread, effective_start_date}]",
+      "expanded_count": "number"
+    },
+    "caps_enforced": true,
+    "no_insert": true,
+    "no_update": true,
+    "no_delete": true
+  }
+}

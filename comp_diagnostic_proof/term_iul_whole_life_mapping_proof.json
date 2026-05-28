@@ -1,0 +1,27 @@
+{
+  "diagnostic_type": "term_iul_whole_life_mapping",
+  "query_time": "2026-05-28T02:51:14.844Z",
+  "mutation_performed": false,
+  "products": {
+    "TERM": {
+      "in_enum": true,
+      "in_org_contracts": 67,
+      "in_comp_rules": 364
+    },
+    "IUL": {
+      "in_enum": true,
+      "in_org_contracts": 18,
+      "in_comp_rules": 99
+    },
+    "WHOLE_LIFE": {
+      "in_enum": true,
+      "in_org_contracts": 12,
+      "in_comp_rules": 66
+    },
+    "FINAL_EXPENSE": {
+      "in_enum": true,
+      "in_org_contracts": 37,
+      "in_comp_rules": 193
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "diagnostic_type": "provisional_values_rejected_or_confirmed",
+  "query_time": "2026-05-28T03:08:25.313Z",
+  "mutation_performed": false,
+  "values": {
+    "Mutual of Omaha": {
+      "previous": "105% (lower-level contract)",
+      "corrected": "130% (FFL L145)",
+      "status": "CONFIRMED_FROM_GRID"
+    },
+    "Americo": {
+      "previous": "115% (lower-level contract)",
+      "corrected": "140% (FFL L145)",
+      "status": "CONFIRMED_FROM_GRID"
+    },
+    "Corebridge": {
+      "previous": "132% (SIWL schedule)",
+      "corrected": null,
+      "status": "REJECTED — no FE in grid. Awaiting Alex."
+    },
+    "AIG": {
+      "previous": "132% (Corebridge alias)",
+      "corrected": null,
+      "status": "REJECTED — inherits Corebridge block."
+    },
+    "Transamerica": {
+      "previous": "140% (legacy schedule)",
+      "corrected": null,
+      "status": "REJECTED — no FE in grid. Awaiting Alex."
+    },
+    "TruStage": {
+      "previous": "115% (TERM contract)",
+      "corrected": null,
+      "status": "REJECTED — wrong product. Awaiting Alex."
+    },
+    "Ethos": {
+      "previous": "120% (seed LGA Prime)",
+      "corrected": null,
+      "status": "REJECTED — not in grid. Awaiting Alex."
+    }
+  }
+}

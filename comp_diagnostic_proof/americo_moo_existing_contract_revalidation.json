@@ -1,0 +1,21 @@
+{
+  "diagnostic_type": "americo_moo_existing_contract_revalidation",
+  "query_time": "2026-05-28T03:00:41.292Z",
+  "mutation_performed": false,
+  "carriers": [
+    {
+      "carrier": "Americo",
+      "existing_contract_percent": 115,
+      "ffl_grid_145": 140,
+      "matches": false,
+      "note": "Existing contract (115%) differs from FFL grid 145 (140%). Review needed."
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "existing_contract_percent": 105,
+      "ffl_grid_145": 130,
+      "matches": false,
+      "note": "Existing contract (105%) differs from FFL grid 145 (130%). Review needed."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "diagnostic_type": "payable_totals_after_recalculation",
+  "activation_time": "2026-05-28T16:03:34.983Z",
+  "total_agent_commission": 21126.02,
+  "total_agency_gross": 104797.77,
+  "total_net_spread": 83671.75,
+  "formula": {
+    "agent": "AP × 35% × 0.75",
+    "gross": "AP × top_contract_%",
+    "spread": "gross - agent"
+  },
+  "resolved_count": 86
+}

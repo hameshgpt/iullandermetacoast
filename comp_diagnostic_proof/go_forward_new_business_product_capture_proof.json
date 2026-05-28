@@ -1,0 +1,158 @@
+{
+  "diagnostic_type": "go_forward_product_capture",
+  "query_time": "2026-05-28T02:51:14.844Z",
+  "mutation_performed": false,
+  "applications_product_columns": [
+    {
+      "column_name": "carrier_id",
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "column_name": "product_type",
+      "data_type": "USER-DEFINED",
+      "udt_name": "product_type",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "column_name": "annual_premium",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "column_name": "monthly_premium",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "YES",
+      "column_default": "NULL::numeric"
+    },
+    {
+      "column_name": "existing_carrier_name",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "column_name": "existing_face_amount",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "YES",
+      "column_default": "NULL::numeric"
+    },
+    {
+      "column_name": "existing_monthly_premium",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "YES",
+      "column_default": "NULL::numeric"
+    },
+    {
+      "column_name": "existing_annual_premium",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "YES",
+      "column_default": "NULL::numeric"
+    },
+    {
+      "column_name": "face_amount",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "column_name": "expected_annual_premium",
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "column_name": "product_variant",
+      "data_type": "USER-DEFINED",
+      "udt_name": "product_variant_enum",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "column_name": "previous_carrier_raw",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "column_name": "previous_carrier_id",
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "column_name": "carrier_status_normalized",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "column_name": "last_carrier_update_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "column_name": "last_carrier_update_event_id",
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "column_name": "last_carrier_summary",
+      "data_type": "text",
+      "udt_name": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    }
+  ],
+  "policies_product_columns": [
+    {
+      "column_name": "carrier_id",
+      "data_type": "uuid",
+      "udt_name": "uuid"
+    },
+    {
+      "column_name": "annual_premium",
+      "data_type": "numeric",
+      "udt_name": "numeric"
+    },
+    {
+      "column_name": "monthly_premium",
+      "data_type": "numeric",
+      "udt_name": "numeric"
+    },
+    {
+      "column_name": "issued_product_variant",
+      "data_type": "character varying",
+      "udt_name": "varchar"
+    },
+    {
+      "column_name": "carrier_product_name",
+      "data_type": "character varying",
+      "udt_name": "varchar"
+    }
+  ],
+  "has_product_type": true,
+  "has_product_variant": true,
+  "has_carrier_product_name": true,
+  "has_product_subtype": false,
+  "recommendation": "Schema supports product_type and carrier_product_name. No product_subtype column exists — GI/graded/modified would need carrier_product_name or a new column."
+}

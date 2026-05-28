@@ -1,0 +1,18 @@
+{
+  "diagnostic_type": "Ethos_fe_145_level",
+  "query_time": "2026-05-28T03:00:41.292Z",
+  "mutation_performed": false,
+  "carrier": "Ethos",
+  "product_type": "FINAL_EXPENSE",
+  "top_contract_percent": null,
+  "source": "No FINAL_EXPENSE entry in FFL comp grid for Ethos.",
+  "is_exact": false,
+  "is_provisional": false,
+  "needs_approval": true,
+  "blocked": true,
+  "ffl_grid_fe_entries": [],
+  "ffl_grid_all_entries": [],
+  "notes": [
+    "Ethos has ZERO entries in FFL comp grid."
+  ]
+}

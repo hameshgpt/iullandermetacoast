@@ -1,0 +1,161 @@
+{
+  "diagnostic_type": "mcd_missing_org_contracts_activation_preview",
+  "query_time": "2026-05-28T02:31:32.860Z",
+  "mutation_performed": false,
+  "mcd_org_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+  "existing_contracts": [
+    {
+      "carrier": "Aetna",
+      "product_type": "WHOLE_LIFE",
+      "top": "110.0000"
+    },
+    {
+      "carrier": "Aflac",
+      "product_type": "FINAL_EXPENSE",
+      "top": "115.0000"
+    },
+    {
+      "carrier": "American Amicable",
+      "product_type": "TERM",
+      "top": "120.0000"
+    },
+    {
+      "carrier": "Americo",
+      "product_type": "FINAL_EXPENSE",
+      "top": "115.0000"
+    },
+    {
+      "carrier": "Americo",
+      "product_type": "TERM",
+      "top": "120.0000"
+    },
+    {
+      "carrier": "Corebridge",
+      "product_type": "TERM",
+      "top": "120.0000"
+    },
+    {
+      "carrier": "Foresters",
+      "product_type": "FINAL_EXPENSE",
+      "top": "110.0000"
+    },
+    {
+      "carrier": "InstaBrain",
+      "product_type": "TERM",
+      "top": "120.0000"
+    },
+    {
+      "carrier": "Ladder Life",
+      "product_type": "TERM",
+      "top": "120.0000"
+    },
+    {
+      "carrier": "Liberty Bankers",
+      "product_type": "FINAL_EXPENSE",
+      "top": "115.0000"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "top": "105.0000"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "product_type": "IUL",
+      "top": "105.0000"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "product_type": "IUL",
+      "top": "110.0000"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "product_type": "TERM",
+      "top": "110.0000"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "product_type": "TERM",
+      "top": "90.0000"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "product_type": "TERM",
+      "top": "120.0000"
+    },
+    {
+      "carrier": "Mutual of Omaha",
+      "product_type": "WHOLE_LIFE",
+      "top": "90.0000"
+    },
+    {
+      "carrier": "NLG",
+      "product_type": "IUL",
+      "top": "110.0000"
+    },
+    {
+      "carrier": "Royal Neighbors",
+      "product_type": "FINAL_EXPENSE",
+      "top": "115.0000"
+    },
+    {
+      "carrier": "Transamerica",
+      "product_type": "TERM",
+      "top": "120.0000"
+    },
+    {
+      "carrier": "TruStage",
+      "product_type": "TERM",
+      "top": "115.0000"
+    },
+    {
+      "carrier": "United Home Life",
+      "product_type": "TERM",
+      "top": "115.0000"
+    }
+  ],
+  "contracts_to_create": [
+    {
+      "carrier_name": "Corebridge",
+      "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": 132,
+      "source": "Legacy comp schedules / SIWL @ level 140",
+      "provisional": true,
+      "effective_start_date": "2024-01-01",
+      "effective_end_date": null
+    },
+    {
+      "carrier_name": "Transamerica",
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": 140,
+      "source": "Legacy comp schedules / FE @ level 145 + seed",
+      "provisional": false,
+      "effective_start_date": "2024-01-01",
+      "effective_end_date": null
+    },
+    {
+      "carrier_name": "TruStage",
+      "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": 115,
+      "source": "MCD existing TERM contract @ level 120",
+      "provisional": true,
+      "effective_start_date": "2024-01-01",
+      "effective_end_date": null
+    },
+    {
+      "carrier_name": "Ethos",
+      "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+      "product_type": "FINAL_EXPENSE",
+      "top_contract_percent": 120,
+      "source": "seed_ffl_comp.js / LGA Prime @ level 145",
+      "provisional": true,
+      "effective_start_date": "2024-01-01",
+      "effective_end_date": null
+    }
+  ],
+  "aig_note": "AIG maps to Corebridge. No separate AIG org contract created."
+}

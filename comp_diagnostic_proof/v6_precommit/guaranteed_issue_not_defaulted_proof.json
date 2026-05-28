@@ -1,0 +1,35 @@
+{
+  "diagnostic_type": "guaranteed_issue_not_defaulted",
+  "query_time": "2026-05-28T03:42:41.318Z",
+  "mutation_performed": false,
+  "rule": "No backlog row is treated as GI/GIWL unless the row explicitly indicates GI/Guaranteed Issue/GAWL/GIWL/Graded/Modified/Guaranteed Acceptance.",
+  "gi_indicators_checked": [
+    "GI",
+    "Guaranteed Issue",
+    "GAWL",
+    "GIWL",
+    "Graded",
+    "Modified",
+    "Guaranteed Acceptance"
+  ],
+  "total_mcd_rows": 153,
+  "rows_classified_as_gi": 2,
+  "gi_rows": [
+    {
+      "commission_id": "c324c9a6-f9c0-4572-9a4c-7b4a980eb98f",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "indicator_found_in": "CHARGEBACK: Declined for coverage and kept original policy",
+      "gi_rate_used": 125
+    },
+    {
+      "commission_id": "923c230b-f49f-430f-838b-53769e71065c",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "indicator_found_in": "CHARGEBACK: Declined for coverage and kept original policy",
+      "gi_rate_used": 125
+    }
+  ],
+  "rows_defaulted_to_standard": 151,
+  "statement": "2 row(s) were classified as GI based on explicit indicators."
+}

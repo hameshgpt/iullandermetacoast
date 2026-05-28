@@ -1,0 +1,30 @@
+{
+  "diagnostic_type": "effective_date_backlog_coverage",
+  "query_time": "2026-05-28T01:50:07.985Z",
+  "mutation_performed": false,
+  "proposed_effective_start": "2024-01-01",
+  "results": {
+    "all_production_rows_covered": true,
+    "uncovered_count": 0,
+    "date_distribution": [
+      {
+        "year": "2024",
+        "month": "1",
+        "rows": "6"
+      },
+      {
+        "year": "2026",
+        "month": "1",
+        "rows": "16"
+      },
+      {
+        "year": "2026",
+        "month": "5",
+        "rows": "153"
+      }
+    ],
+    "earliest_policy": "2024-01-01T08:00:00.000Z",
+    "latest_policy": "2026-05-01T07:00:00.000Z",
+    "conclusion": "2024-01-01 covers ALL production review policy dates."
+  }
+}

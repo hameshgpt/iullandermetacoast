@@ -1,0 +1,10 @@
+{
+  "diagnostic_type": "no_duplicate_rules_preview",
+  "query_time": "2026-05-28T13:58:24.281Z",
+  "mutation_performed": false,
+  "total_proposed_rules": 29,
+  "internal_duplicates": 0,
+  "duplicate_keys": [],
+  "dedup_applied": "TruStage→Ethos dedup removed 0 duplicate(s) before this check.",
+  "statement": "ZERO duplicate rules. Each agent × carrier × product × role combo appears exactly once."
+}

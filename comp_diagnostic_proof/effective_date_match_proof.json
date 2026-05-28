@@ -1,0 +1,123 @@
+{
+  "diagnostic_type": "effective_date_match",
+  "query_time": "2026-05-28T01:12:17.705Z",
+  "mutation_performed": false,
+  "results": {
+    "review_policy_dates": {
+      "earliest": "2024-01-01T08:00:00.000Z",
+      "latest": "2026-05-01T07:00:00.000Z",
+      "total": "178"
+    },
+    "active_contract_dates": {
+      "earliest_start": "2025-10-30T07:00:00.000Z",
+      "latest_start": "2026-05-16T07:00:00.000Z",
+      "open_ended": "134"
+    },
+    "active_rule_dates": {
+      "earliest": "2025-10-30T07:00:00.000Z",
+      "latest": "2026-05-17T07:00:00.000Z",
+      "open_ended": "47"
+    },
+    "per_org_carrier_overlap": [
+      {
+        "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+        "org_name": "Meta Coast Direct",
+        "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+        "carrier_name": "Mutual of Omaha",
+        "review_rows": "61",
+        "within_contract_dates": "0",
+        "outside_contract_dates": "61"
+      },
+      {
+        "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+        "org_name": "Meta Coast Direct",
+        "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+        "carrier_name": "Americo",
+        "review_rows": "57",
+        "within_contract_dates": "0",
+        "outside_contract_dates": "57"
+      },
+      {
+        "organization_id": "11111111-1111-1111-1111-111111111111",
+        "org_name": "Meta Coast Financial",
+        "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+        "carrier_name": "Mutual of Omaha",
+        "review_rows": "22",
+        "within_contract_dates": "0",
+        "outside_contract_dates": "22"
+      },
+      {
+        "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+        "org_name": "Meta Coast Direct",
+        "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+        "carrier_name": "Corebridge",
+        "review_rows": "11",
+        "within_contract_dates": "0",
+        "outside_contract_dates": "11"
+      },
+      {
+        "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+        "org_name": "Meta Coast Direct",
+        "carrier_id": "85d69273-631c-4d15-a401-aa8487d5895c",
+        "carrier_name": "TruStage",
+        "review_rows": "8",
+        "within_contract_dates": "0",
+        "outside_contract_dates": "8"
+      },
+      {
+        "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+        "org_name": "Meta Coast Direct",
+        "carrier_id": "b3fc927c-2562-4b83-925f-62af28700b7f",
+        "carrier_name": "American General / AIG",
+        "review_rows": "8",
+        "within_contract_dates": "0",
+        "outside_contract_dates": "8"
+      },
+      {
+        "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+        "org_name": "Meta Coast Direct",
+        "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+        "carrier_name": "Transamerica",
+        "review_rows": "6",
+        "within_contract_dates": "0",
+        "outside_contract_dates": "6"
+      },
+      {
+        "organization_id": "8346c555-91c2-44f9-b5af-806d84be990a",
+        "org_name": "Meta Coast Direct",
+        "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+        "carrier_name": "Ethos",
+        "review_rows": "2",
+        "within_contract_dates": "0",
+        "outside_contract_dates": "2"
+      },
+      {
+        "organization_id": "c8d0aca4-7519-4fc0-9706-0358b71bd2ce",
+        "org_name": "deleted_Test Comp Agency_deleted_cd5444_deleted_ab0b8b_deleted_9fc5a8_deleted_f36aad_deleted_bef9a3_del_84e31a_del_12a177_del_a2dcab_del_05d02c_del_7d5ab2_del_933318_del_bea80f_del_e9dfaa_del_c0784a_del_1e32db_del_bf03d5_del_94299b_del_613280_del_467b8a_del_7edc86_del_247748",
+        "carrier_id": "aa3b7638-894a-4e89-b84c-3d5ea7d334e5",
+        "carrier_name": "Test Comp Carrier",
+        "review_rows": "1",
+        "within_contract_dates": "0",
+        "outside_contract_dates": "1"
+      },
+      {
+        "organization_id": "d08b90c3-845b-40d2-90c7-0bf7bd1b03a0",
+        "org_name": "deleted_Test Comp Agency_deleted_9b1154_del_d888b9_del_b4c766_del_a0bb01_del_997a45_del_9a4987_del_43009b_del_87e3f7_del_a692a6_del_c20f45_del_957e54_del_2b60cf_del_eaad65_del_246964_del_e03083_del_14e9bd_del_68cbeb",
+        "carrier_id": "aa3b7638-894a-4e89-b84c-3d5ea7d334e5",
+        "carrier_name": "Test Comp Carrier",
+        "review_rows": "1",
+        "within_contract_dates": "0",
+        "outside_contract_dates": "1"
+      },
+      {
+        "organization_id": "5e58b1a9-4454-4131-8e03-6e492b8f0ef7",
+        "org_name": "deleted_Test Comp Agency_deleted_b1d34c_deleted_f37d21_deleted_51efd2_del_385bae_del_48e94e_del_0f5efb_del_5c9fec_del_17bea5_del_3e5fb9_del_59c922_del_8c7dbd_del_f201cc_del_d5a4c0_del_ca4130_del_097ddf_del_368337_del_d2b572_del_c44c85_del_581faa",
+        "carrier_id": "aa3b7638-894a-4e89-b84c-3d5ea7d334e5",
+        "carrier_name": "Test Comp Carrier",
+        "review_rows": "1",
+        "within_contract_dates": "0",
+        "outside_contract_dates": "1"
+      }
+    ]
+  }
+}

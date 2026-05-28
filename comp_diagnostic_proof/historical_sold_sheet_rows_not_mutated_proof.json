@@ -1,0 +1,8 @@
+{
+  "diagnostic_type": "historical_sold_sheet_rows_not_mutated",
+  "query_time": "2026-05-28T02:31:33.366Z",
+  "mutation_performed": false,
+  "statement": "ZERO rows modified. ZERO sold-sheet values overwritten. ZERO carrier names changed. ZERO raw import data touched. All calculations in-memory preview only.",
+  "rows_read": 178,
+  "rows_modified": 0
+}

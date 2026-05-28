@@ -1,0 +1,9 @@
+{
+  "diagnostic_type": "no_duplicate_rules_preview",
+  "query_time": "2026-05-28T03:42:41.322Z",
+  "mutation_performed": false,
+  "total_proposed_rules": 29,
+  "internal_duplicates": 0,
+  "duplicate_keys": [],
+  "statement": "ZERO duplicate rules in the proposed activation. Each agent × carrier × product × role combination appears exactly once."
+}

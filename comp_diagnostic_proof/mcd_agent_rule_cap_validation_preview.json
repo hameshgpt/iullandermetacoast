@@ -1,0 +1,8 @@
+{
+  "diagnostic_type": "mcd_agent_rule_cap_validation",
+  "query_time": "2026-05-28T02:31:33.131Z",
+  "mutation_performed": false,
+  "cap_violations": [],
+  "cap_safe": true,
+  "note": "All proposed agent payout percentages (35%) are below carrier top contract percentages. No cap violations."
+}

@@ -1,0 +1,351 @@
+{
+  "diagnostic_type": "product_type_enum_schema",
+  "query_time": "2026-05-28T02:51:14.842Z",
+  "mutation_performed": false,
+  "postgres_enums": {
+    "entity_type": [
+      "LEAD",
+      "CLIENT",
+      "APPLICATION",
+      "POLICY",
+      "IMPORT",
+      "USER",
+      "TASK",
+      "CONTACT_ATTEMPT",
+      "COMMISSION",
+      "RECRUITING_CANDIDATE",
+      "ORGANIZATION_CONTRACT",
+      "ORGANIZATION",
+      "COMP_RULE",
+      "MEMBERSHIP"
+    ],
+    "product_type": [
+      "IUL",
+      "TERM",
+      "FINAL_EXPENSE",
+      "ANNUITY",
+      "WHOLE_LIFE",
+      "GUARANTEED_ISSUE"
+    ],
+    "product_variant_enum": [
+      "STANDARD",
+      "GRADED",
+      "GUARANTEED_ISSUE"
+    ],
+    "role_type": [
+      "AGENT",
+      "MANAGER",
+      "ADMIN",
+      "OPS",
+      "RECRUITER"
+    ]
+  },
+  "column_info_by_table": {
+    "applications": [
+      {
+        "column_name": "product_type",
+        "data_type": "USER-DEFINED",
+        "udt_name": "product_type",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "column_name": "referred_to_underwriting",
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "YES",
+        "column_default": "false"
+      },
+      {
+        "column_name": "referred_to_underwriting_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "column_name": "product_variant",
+        "data_type": "USER-DEFINED",
+        "udt_name": "product_variant_enum",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "policies": [
+      {
+        "column_name": "issued_product_variant",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "column_name": "carrier_product_name",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "organization_contracts": [
+      {
+        "column_name": "product_type",
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "column_name": "carrier_product_name",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "organization_user_comp_rules": [
+      {
+        "column_name": "product_type",
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "column_name": "contract_assignment_type",
+        "data_type": "text",
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "column_name": "carrier_product_name",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "compensation_schedules": [
+      {
+        "column_name": "carrier_product_mapping_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "column_name": "product_variant",
+        "data_type": "USER-DEFINED",
+        "udt_name": "product_variant_enum",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "ffl_comp_grid": [
+      {
+        "column_name": "carrier_product_name",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "column_name": "coverage_family",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      }
+    ],
+    "carrier_product_mappings": [
+      {
+        "column_name": "crm_product_type",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "column_name": "schedule_product_code",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "column_name": "schedule_product_name",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null
+      }
+    ],
+    "comp_payout_templates": [
+      {
+        "column_name": "role_type",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null
+      }
+    ]
+  },
+  "distinct_values": {
+    "applications": {
+      "error": "for SELECT DISTINCT, ORDER BY expressions must appear in select list"
+    },
+    "organization_contracts": [
+      {
+        "val": "FINAL_EXPENSE",
+        "cnt": "37"
+      },
+      {
+        "val": "IUL",
+        "cnt": "18"
+      },
+      {
+        "val": "TERM",
+        "cnt": "67"
+      },
+      {
+        "val": "WHOLE_LIFE",
+        "cnt": "12"
+      }
+    ],
+    "organization_user_comp_rules": [
+      {
+        "val": "FINAL_EXPENSE",
+        "cnt": "193"
+      },
+      {
+        "val": "IUL",
+        "cnt": "99"
+      },
+      {
+        "val": "TERM",
+        "cnt": "364"
+      },
+      {
+        "val": "WHOLE_LIFE",
+        "cnt": "66"
+      }
+    ]
+  },
+  "subtype_variant_columns": [
+    {
+      "table_name": "_backup_compensation_schedules",
+      "column_name": "product_variant",
+      "data_type": "USER-DEFINED",
+      "udt_name": "product_variant_enum"
+    },
+    {
+      "table_name": "applications",
+      "column_name": "product_variant",
+      "data_type": "USER-DEFINED",
+      "udt_name": "product_variant_enum"
+    },
+    {
+      "table_name": "applications",
+      "column_name": "referred_to_underwriting",
+      "data_type": "boolean",
+      "udt_name": "bool"
+    },
+    {
+      "table_name": "applications",
+      "column_name": "referred_to_underwriting_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz"
+    },
+    {
+      "table_name": "backup_applications_1775874842331",
+      "column_name": "product_variant",
+      "data_type": "USER-DEFINED",
+      "udt_name": "product_variant_enum"
+    },
+    {
+      "table_name": "backup_applications_1775874842331",
+      "column_name": "referred_to_underwriting",
+      "data_type": "boolean",
+      "udt_name": "bool"
+    },
+    {
+      "table_name": "backup_applications_1775874842331",
+      "column_name": "referred_to_underwriting_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz"
+    },
+    {
+      "table_name": "backup_compensation_schedules_1775874843067",
+      "column_name": "product_variant",
+      "data_type": "USER-DEFINED",
+      "udt_name": "product_variant_enum"
+    },
+    {
+      "table_name": "backup_omnibus_applications_1775875854507",
+      "column_name": "product_variant",
+      "data_type": "USER-DEFINED",
+      "udt_name": "product_variant_enum"
+    },
+    {
+      "table_name": "backup_omnibus_applications_1775875854507",
+      "column_name": "referred_to_underwriting",
+      "data_type": "boolean",
+      "udt_name": "bool"
+    },
+    {
+      "table_name": "backup_omnibus_applications_1775875854507",
+      "column_name": "referred_to_underwriting_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz"
+    },
+    {
+      "table_name": "backup_omnibus_compensation_schedules_1775875854507",
+      "column_name": "product_variant",
+      "data_type": "USER-DEFINED",
+      "udt_name": "product_variant_enum"
+    },
+    {
+      "table_name": "compensation_schedules",
+      "column_name": "product_variant",
+      "data_type": "USER-DEFINED",
+      "udt_name": "product_variant_enum"
+    },
+    {
+      "table_name": "policies",
+      "column_name": "issued_product_variant",
+      "data_type": "character varying",
+      "udt_name": "varchar"
+    }
+  ],
+  "supported_product_types": [
+    "LEAD",
+    "CLIENT",
+    "APPLICATION",
+    "POLICY",
+    "IMPORT",
+    "USER",
+    "TASK",
+    "CONTACT_ATTEMPT",
+    "COMMISSION",
+    "RECRUITING_CANDIDATE",
+    "ORGANIZATION_CONTRACT",
+    "ORGANIZATION",
+    "COMP_RULE",
+    "MEMBERSHIP",
+    "IUL",
+    "TERM",
+    "FINAL_EXPENSE",
+    "ANNUITY",
+    "WHOLE_LIFE",
+    "GUARANTEED_ISSUE",
+    "STANDARD",
+    "GRADED",
+    "AGENT",
+    "MANAGER",
+    "ADMIN",
+    "OPS",
+    "RECRUITER"
+  ],
+  "guaranteed_issue_in_enum": true
+}

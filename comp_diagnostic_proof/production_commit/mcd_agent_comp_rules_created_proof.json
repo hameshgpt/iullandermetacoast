@@ -1,0 +1,452 @@
+{
+  "diagnostic_type": "mcd_agent_comp_rules_created",
+  "activation_time": "2026-05-28T16:03:34.983Z",
+  "batch_id": "v6_final_activation_1779984214666",
+  "mutation_performed": true,
+  "organization": "Meta Coast Direct",
+  "total_rules_created": 29,
+  "total_agents": 11,
+  "payout_config": {
+    "payout_percent": 35,
+    "advance_months": 9,
+    "advance_factor": 0.75,
+    "formula": "AP × 35% × 0.75"
+  },
+  "rules": [
+    {
+      "rule_id": "2a089e1b-73c2-427f-add8-e18919e4ebb1",
+      "agent_id": "28480834-a797-4d13-b282-d7def0716d42",
+      "agent_name": "Derrick Lee ",
+      "carrier": "Mutual of Omaha",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "43cb4b26-8b18-40de-ad98-405f0cddc8a3"
+      ]
+    },
+    {
+      "rule_id": "df95a2cb-68a5-491b-9aaa-030f4dca3a8a",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier": "Americo",
+      "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+      "carrier_product_name": "Eagle Premier",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "03c42a45-d503-47fb-96b2-e9ba65c404c0"
+      ]
+    },
+    {
+      "rule_id": "8dc441f6-2f40-455d-99b5-9881ccbd4412",
+      "agent_id": "8b8ebdb5-7b8f-4f3a-a010-89e11ba03380",
+      "agent_name": "Danny Belly",
+      "carrier": "Corebridge",
+      "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+      "carrier_product_name": "SIWL",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "4bdd8cb3-f7cd-493d-9b11-b1e98beade17"
+      ]
+    },
+    {
+      "rule_id": "b07d7a91-7db2-4b63-8dfc-ce6472061733",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier": "Americo",
+      "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+      "carrier_product_name": "Eagle Premier",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "a758d068-b2cc-4af0-b67b-74357c117672"
+      ]
+    },
+    {
+      "rule_id": "a6636991-67db-40fa-848e-57cf6db5dc49",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier": "Mutual of Omaha",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "7378af4f-3aca-43b8-a369-7c105757afa9"
+      ]
+    },
+    {
+      "rule_id": "4589553c-ef32-45f4-81ed-753a3094e4d5",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier": "Transamerica",
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "810a5297-44c9-4e10-9d7f-1341725827ca"
+      ]
+    },
+    {
+      "rule_id": "8d7af03e-4c63-468a-af51-f22af27c6ab1",
+      "agent_id": "5e21f1ad-f56c-4436-ab94-26b942d1d22d",
+      "agent_name": "John Buckley",
+      "carrier": "Ethos",
+      "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "aa44a558-6052-4a60-980a-c83e6a644c1b"
+      ]
+    },
+    {
+      "rule_id": "e1ed2a12-bdf4-4b0b-ad80-2f2303249400",
+      "agent_id": "b6dd27b5-1859-494c-961f-c933ef87d09c",
+      "agent_name": "Jonathan Burns",
+      "carrier": "Mutual of Omaha",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "7278b68c-7175-47d5-888d-0b6f7e0bff1a"
+      ]
+    },
+    {
+      "rule_id": "f22f352f-fab5-48c3-9ec1-a68bdc9d5d26",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "agent_name": "Kaleb Ferguson",
+      "carrier": "Corebridge",
+      "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+      "carrier_product_name": "SIWL",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "e68f587a-6720-4f84-be39-5bff3757d048"
+      ]
+    },
+    {
+      "rule_id": "168b3074-cb5f-4bfb-9aa0-34d77a59bd12",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "agent_name": "Kaleb Ferguson",
+      "carrier": "Americo",
+      "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+      "carrier_product_name": "Eagle Premier",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "a043536d-4d21-44b2-9196-9faf3989ca58"
+      ]
+    },
+    {
+      "rule_id": "fb0f47fa-fb7e-4e48-b8d9-9ec17bd6c370",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "agent_name": "Kaleb Ferguson",
+      "carrier": "Ethos",
+      "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "425a72a1-6d9f-459d-9e5b-ee59d1fb37bd"
+      ]
+    },
+    {
+      "rule_id": "e2050445-142e-4ca3-a8cb-62793db5fee2",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "agent_name": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "5dfb6ddc-324b-4cb1-83f7-454f70974f56"
+      ]
+    },
+    {
+      "rule_id": "c5a7d415-d041-43a3-90fb-f030a4094f61",
+      "agent_id": "8587528f-2da1-4870-a17b-8648cd8d43f4",
+      "agent_name": "Kaleb Ferguson",
+      "carrier": "Transamerica",
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "2d0d3bc0-5f05-4339-af44-9b6bd7d4cb9c"
+      ]
+    },
+    {
+      "rule_id": "5cf449f2-cc9f-4b82-adc4-0f8d7b65f7a7",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "agent_name": "Alex Montague",
+      "carrier": "Corebridge",
+      "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+      "carrier_product_name": "SIWL",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "e37487c0-0b27-448e-a111-c84c9057af52"
+      ]
+    },
+    {
+      "rule_id": "0602790d-1c3e-47f7-a41e-43ae2cdb9986",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "agent_name": "Alex Montague",
+      "carrier": "Americo",
+      "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+      "carrier_product_name": "Eagle Premier",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "354e8a34-1d22-404c-a863-a466faa2578e"
+      ]
+    },
+    {
+      "rule_id": "a4ff87c3-5057-48fc-a6c7-b449334254f0",
+      "agent_id": "6ab37de0-72b0-4783-b4af-1f6a07f6b241",
+      "agent_name": "Alex Montague",
+      "carrier": "Mutual of Omaha",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "17f7e510-3361-4613-afe4-17367318aae4"
+      ]
+    },
+    {
+      "rule_id": "b7144d13-aab7-46c3-a4d6-7c7b0a35fb9f",
+      "agent_id": "85d0a153-f054-40cd-8f4f-d4a0709e8276",
+      "agent_name": "Cliff Myrtil",
+      "carrier": "Mutual of Omaha",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "872c025a-21e8-4224-951f-6ddfd921d16d"
+      ]
+    },
+    {
+      "rule_id": "8949ce07-0b1b-4b92-a34e-8dd7bda1d063",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre",
+      "carrier": "Americo",
+      "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+      "carrier_product_name": "Eagle Premier",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "b4038e81-ad40-4fca-b8af-b0379b3a5987"
+      ]
+    },
+    {
+      "rule_id": "182f19a9-c4c2-4d28-9da9-b71096dd675f",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre",
+      "carrier": "Mutual of Omaha",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "03e375e5-aef3-4e5a-9dea-4e53bfc1d74d"
+      ]
+    },
+    {
+      "rule_id": "5861c291-1e0c-44b1-b5d1-ac20984d6e82",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre",
+      "carrier": "Transamerica",
+      "carrier_id": "ca2fb3b4-9d1e-47f1-b836-f7b20f95e431",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "c9b4387c-19d5-4519-afa5-0a8867e63f01"
+      ]
+    },
+    {
+      "rule_id": "48393377-10ce-4503-b81e-49637d0fc4d3",
+      "agent_id": "31604a67-0a5f-4886-9b25-d9d4dd41140f",
+      "agent_name": "Nixon Pierre",
+      "carrier": "Ethos",
+      "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "48c65ce4-b6ab-44a7-b452-f7b680082ab8"
+      ]
+    },
+    {
+      "rule_id": "0f2627a7-1036-4659-a87c-e396a3b6cce6",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier": "Corebridge",
+      "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+      "carrier_product_name": "SIWL",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "4a4c6096-6e7f-439d-95cd-f9adbcac73b3"
+      ]
+    },
+    {
+      "rule_id": "fb9ee73f-21ca-4ee1-97ef-c9eb627e7168",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier": "Americo",
+      "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+      "carrier_product_name": "Eagle Premier",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "7c4f597c-c7cb-4cd6-bd97-7f5ffcc01611"
+      ]
+    },
+    {
+      "rule_id": "01184f93-bbac-4b51-bb15-842c207eef8b",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier": "Ethos",
+      "carrier_id": "6970fbc3-5586-4798-9fe8-d6a7aa8b3a44",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "7e615d73-ea8d-4bd7-80de-e52e56798e50"
+      ]
+    },
+    {
+      "rule_id": "78a2393a-9948-4457-a2c0-92830004f996",
+      "agent_id": "2c5bf8bc-a05e-4081-be69-bd9210a8758c",
+      "agent_name": "James Plake",
+      "carrier": "Mutual of Omaha",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "69d87c29-c640-43ac-ba84-2074a00a9fe4"
+      ]
+    },
+    {
+      "rule_id": "5dd6a369-c8f6-464f-91d4-1934a2bb80fa",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "agent_name": "Admin User",
+      "carrier": "Americo",
+      "carrier_id": "31308d14-2220-4482-805c-7a8c1075152a",
+      "carrier_product_name": "Eagle Premier",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "dd2901ab-d2a3-47ac-8f5a-41e73e32d230"
+      ]
+    },
+    {
+      "rule_id": "7de6f833-6ca0-48c2-bac9-713a74195249",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "agent_name": "Admin User",
+      "carrier": "Corebridge",
+      "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+      "carrier_product_name": "SIWL",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "4f78f2f5-0837-4926-b725-8b24c7937f29"
+      ]
+    },
+    {
+      "rule_id": "5f98f5c0-38f9-437c-8f19-39b25c64d3ed",
+      "agent_id": "22222222-2222-2222-2222-222222222222",
+      "agent_name": "Admin User",
+      "carrier": "Mutual of Omaha",
+      "carrier_id": "38fa7c69-2e4d-45f2-a5b7-d3427ebd20ae",
+      "carrier_product_name": "Final Expense",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "88b7c97c-96b6-40f7-a4b6-6daedc81a078"
+      ]
+    },
+    {
+      "rule_id": "72677723-4912-4f38-8497-b4f59e124713",
+      "agent_id": "4bf107dd-8ce9-4e75-8bc0-2c93d74b6ae3",
+      "agent_name": "Charleston Wade",
+      "carrier": "Corebridge",
+      "carrier_id": "54e6b741-a91d-4f0f-9860-39516d729c2d",
+      "carrier_product_name": "SIWL",
+      "product_type": "FINAL_EXPENSE",
+      "payout_percent": 35,
+      "advance_months": 9,
+      "action": "AUTO_EXPIRE_AND_REPLACE",
+      "expired_rules": [
+        "401546c0-f4b0-4b34-9d21-0eb5c16f2a17"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "diagnostic_type": "future_deal_comp_calculation",
+  "query_time": "2026-05-28T01:50:07.986Z",
+  "mutation_performed": false,
+  "scenarios": [
+    {
+      "scenario": "New FINAL_EXPENSE policy written today",
+      "policy_date": "2026-05-28",
+      "annual_premium": 1200,
+      "carrier": "Mutual of Omaha",
+      "product_type": "FINAL_EXPENSE",
+      "rule_payout_percent": 35,
+      "advance_months": 9,
+      "advance_fraction": 0.75,
+      "agent_commission": 315,
+      "formula": "AP × advance_fraction × (payout% / 100) = 1200 × 0.75 × 0.35 = $315.00 | Agency Gross = 1200 × 1.05 = $1260.00 | Spread = $945.00",
+      "agency_gross": 1260,
+      "net_spread": 945,
+      "note": "Rule with effective_start_date=2024-01-01 and no end_date covers all future deals indefinitely.",
+      "rule_would_match": true
+    },
+    {
+      "scenario": "New deal written 2027-01-15",
+      "policy_date": "2027-01-15",
+      "rule_effective_start": "2024-01-01",
+      "rule_effective_end": null,
+      "rule_would_match": true,
+      "note": "Open-ended rule (no effective_end_date) matches all future dates."
+    }
+  ],
+  "conclusion": "The same rule with effective_start_date=2024-01-01 and no end_date covers both historical backlog AND all future deals."
+}

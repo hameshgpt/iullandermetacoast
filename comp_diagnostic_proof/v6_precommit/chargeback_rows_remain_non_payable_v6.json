@@ -1,0 +1,184 @@
+{
+  "diagnostic_type": "chargeback_rows_remain_non_payable_v6",
+  "query_time": "2026-05-28T03:42:41.321Z",
+  "mutation_performed": false,
+  "total_chargebacks": 25,
+  "statement": "25 chargeback rows remain NON-PAYABLE. Chargebacks are not eligible for comp payout.",
+  "rows": [
+    {
+      "commission_id": "1b0529ec-1de8-44e0-8997-78ab48b5b034",
+      "agent": "Derrick Lee ",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 1085.76,
+      "review_reason": "CHARGEBACK: Charged back"
+    },
+    {
+      "commission_id": "df052fb5-2bfa-4d27-8f46-1f8e162a604b",
+      "agent": "Kaleb Ferguson",
+      "carrier": "American General / AIG",
+      "annual_premium": 898.92,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    },
+    {
+      "commission_id": "350a0485-4a9f-4db6-87e6-823401794a7c",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Americo",
+      "annual_premium": 734.76,
+      "review_reason": "CHARGEBACK: Cancelled because hes scared"
+    },
+    {
+      "commission_id": "3425e4c5-3cb0-489a-b0f3-f1f6ea583a79",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Americo",
+      "annual_premium": 1248.6,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    },
+    {
+      "commission_id": "0c937be7-6193-4fc4-83cf-2253ae3f9e3e",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Americo",
+      "annual_premium": 0,
+      "review_reason": "CHARGEBACK: chargedback "
+    },
+    {
+      "commission_id": "870b6907-ce4d-461b-8d4e-fe42a39ede88",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Americo",
+      "annual_premium": 935.76,
+      "review_reason": "CHARGEBACK: Ins funds"
+    },
+    {
+      "commission_id": "e2a30dcf-5e2a-4659-b9cc-def7e692c5a4",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Corebridge",
+      "annual_premium": 1040.04,
+      "review_reason": "CHARGEBACK: funds were returned"
+    },
+    {
+      "commission_id": "6207acc7-7599-42a0-83fe-eb06c5ea57fe",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Corebridge",
+      "annual_premium": 898.92,
+      "review_reason": "CHARGEBACK: chargedback 5/1"
+    },
+    {
+      "commission_id": "14a70668-c603-4507-ad6b-95eac95166e4",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 672.84,
+      "review_reason": "CHARGEBACK: CHARGBACK"
+    },
+    {
+      "commission_id": "c324c9a6-f9c0-4572-9a4c-7b4a980eb98f",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 432,
+      "review_reason": "CHARGEBACK: Declined for coverage and kept original policy"
+    },
+    {
+      "commission_id": "923c230b-f49f-430f-838b-53769e71065c",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 353.88,
+      "review_reason": "CHARGEBACK: Declined for coverage and kept original policy"
+    },
+    {
+      "commission_id": "558d509b-67b0-4d89-94ab-77240f964a24",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 279.84,
+      "review_reason": "CHARGEBACK: CHARGEDBACK 5/7"
+    },
+    {
+      "commission_id": "09edd736-ae28-43ab-919e-d7be3b87f141",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 1089.6,
+      "review_reason": "CHARGEBACK: charged back 5/12 insufficent funds"
+    },
+    {
+      "commission_id": "62d84cac-1692-45a7-ab77-96dbbd4da777",
+      "agent": "Kaleb Ferguson",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 3870,
+      "review_reason": "CHARGEBACK: Cancelled because shes scared"
+    },
+    {
+      "commission_id": "4582a395-2b29-47fa-add1-9964ca50f557",
+      "agent": "Alex Montague",
+      "carrier": "Americo",
+      "annual_premium": 3636,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    },
+    {
+      "commission_id": "0fbd75d6-3253-463e-8e91-cb7bb7a7fe2d",
+      "agent": "James Plake",
+      "carrier": "Americo",
+      "annual_premium": 820.08,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    },
+    {
+      "commission_id": "985baae5-e0dc-45cc-9ada-2d4f5fbe085a",
+      "agent": "James Plake",
+      "carrier": "Americo",
+      "annual_premium": 701.4,
+      "review_reason": "CHARGEBACK: chargeback 5/8"
+    },
+    {
+      "commission_id": "b7dc87c4-c0a7-4526-b021-1e820e3f5526",
+      "agent": "James Plake",
+      "carrier": "Corebridge",
+      "annual_premium": 3691.44,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    },
+    {
+      "commission_id": "100bcbb1-9134-4625-9800-d64cfb2e776e",
+      "agent": "James Plake",
+      "carrier": "Corebridge",
+      "annual_premium": 363.6,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    },
+    {
+      "commission_id": "a2a15730-cfb8-4a52-9e24-883e48ceb9af",
+      "agent": "James Plake",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 1023.12,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    },
+    {
+      "commission_id": "35ddc0d3-74af-43b5-871d-8f4c66c1ac2d",
+      "agent": "James Plake",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 259.56,
+      "review_reason": "CHARGEBACK: stated they were cancelling"
+    },
+    {
+      "commission_id": "03425475-b6b9-4480-8ae1-c36a2ef13cdb",
+      "agent": "James Plake",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 335.04,
+      "review_reason": "CHARGEBACK: stated they were cancelling"
+    },
+    {
+      "commission_id": "682b67d0-de4f-4cff-8e9d-146db22ec19f",
+      "agent": "James Plake",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 609.72,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    },
+    {
+      "commission_id": "c33e8e71-0204-41b8-9f88-81065097fbaf",
+      "agent": "James Plake",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 120.24,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    },
+    {
+      "commission_id": "05985107-7506-4c06-8976-fad48c85c11e",
+      "agent": "James Plake",
+      "carrier": "Mutual of Omaha",
+      "annual_premium": 144.96,
+      "review_reason": "CHARGEBACK: inferred from sold sheet status"
+    }
+  ]
+}

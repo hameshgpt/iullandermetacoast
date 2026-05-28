@@ -1,0 +1,45 @@
+{
+  "diagnostic_type": "corebridge_aig_variant_contract",
+  "query_time": "2026-05-28T03:08:25.313Z",
+  "mutation_performed": false,
+  "corebridge": {
+    "carrier": "Corebridge",
+    "product_type": "FINAL_EXPENSE",
+    "ffl_fe_products": [],
+    "has_fe_in_grid": false,
+    "level_145_values": {},
+    "recommended_top_percent": null,
+    "source": null,
+    "is_exact": false,
+    "is_blocked": true,
+    "needs_alex_input": true,
+    "notes": [
+      "NO FINAL_EXPENSE entries in FFL grid for Corebridge.",
+      "Grid has: TERM/\"Term\" L145=145%",
+      "DO NOT use TERM/IUL/WL values as FE unless Alex confirms carrier pays same rate."
+    ]
+  },
+  "aig": {
+    "carrier": "American General / AIG",
+    "product_type": "FINAL_EXPENSE",
+    "ffl_fe_products": [],
+    "has_fe_in_grid": false,
+    "level_145_values": {},
+    "recommended_top_percent": null,
+    "source": null,
+    "is_exact": false,
+    "is_blocked": true,
+    "needs_alex_input": true,
+    "notes": [
+      "NO FINAL_EXPENSE entries in FFL grid for American General / AIG.",
+      "American General / AIG has ZERO entries in FFL comp grid.",
+      "Alex must provide FE contract rate or upload carrier to FFL grid.",
+      "AIG → Corebridge alias. Corebridge status: BLOCKED"
+    ]
+  },
+  "previous_provisional": {
+    "value": 132,
+    "source": "SIWL schedule — REJECTED as wrong product family"
+  },
+  "status": "BLOCKED — no FE in FFL grid. Alex must provide FE contract rate."
+}

@@ -1,0 +1,59 @@
+{
+  "diagnostic_type": "product_type_mapping_match",
+  "query_time": "2026-05-28T01:12:17.437Z",
+  "mutation_performed": false,
+  "results": {
+    "review_rows_product_types": [
+      {
+        "product_type": "FINAL_EXPENSE",
+        "cnt": "153"
+      },
+      {
+        "product_type": null,
+        "cnt": "25"
+      }
+    ],
+    "active_contracts_product_types": [
+      {
+        "product_type": "TERM",
+        "cnt": "67"
+      },
+      {
+        "product_type": "FINAL_EXPENSE",
+        "cnt": "37"
+      },
+      {
+        "product_type": "IUL",
+        "cnt": "18"
+      },
+      {
+        "product_type": "WHOLE_LIFE",
+        "cnt": "12"
+      }
+    ],
+    "active_rules_product_types": [
+      {
+        "product_type": "TERM",
+        "cnt": "23"
+      },
+      {
+        "product_type": "FINAL_EXPENSE",
+        "cnt": "14"
+      },
+      {
+        "product_type": "IUL",
+        "cnt": "6"
+      },
+      {
+        "product_type": "WHOLE_LIFE",
+        "cnt": "4"
+      }
+    ],
+    "mismatches": [
+      {
+        "product_type": null,
+        "cnt": "25"
+      }
+    ]
+  }
+}

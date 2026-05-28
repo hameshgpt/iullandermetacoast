@@ -1,0 +1,139 @@
+{
+  "diagnostic_type": "Transamerica_fe_145_level",
+  "query_time": "2026-05-28T03:00:41.292Z",
+  "mutation_performed": false,
+  "carrier": "Transamerica",
+  "product_type": "FINAL_EXPENSE",
+  "top_contract_percent": null,
+  "source": "No FINAL_EXPENSE entry in FFL comp grid for Transamerica.",
+  "is_exact": false,
+  "is_provisional": false,
+  "needs_approval": true,
+  "blocked": true,
+  "ffl_grid_fe_entries": [],
+  "ffl_grid_all_entries": [
+    {
+      "level": "65",
+      "payout": 65,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "70",
+      "payout": 70,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "75",
+      "payout": 75,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "80",
+      "payout": 80,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "85",
+      "payout": 85,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "90",
+      "payout": 90,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "95",
+      "payout": 95,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "100",
+      "payout": 100,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "105",
+      "payout": 105,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "110",
+      "payout": 110,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "115",
+      "payout": 115,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "120",
+      "payout": 120,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "125",
+      "payout": 125,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "130",
+      "payout": 130,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "135",
+      "payout": 135,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "140",
+      "payout": 140,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    },
+    {
+      "level": "145",
+      "payout": 145,
+      "product": "Trendsetter",
+      "family": "TERM",
+      "source": "FFL Comp Guide Revised 10/30/2025"
+    }
+  ],
+  "notes": [
+    "NO FINAL_EXPENSE entries in FFL grid for Transamerica.",
+    "Available families: TERM"
+  ]
+}
