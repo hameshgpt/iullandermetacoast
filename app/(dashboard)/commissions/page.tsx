@@ -86,7 +86,7 @@ export default function CommissionsListPage() {
             ) : <span className="text-slate-300 font-medium">—</span>
         )},
         { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-brand-navy font-bold hover:underline border-r border-slate-100 pr-4 block">{r.agent_first_name} {r.agent_last_name}</Link> },
-        { header: 'Class', cell: (r) => <Badge variant="neutral">{r.agent_payout_class || 'UNKNOWN'}</Badge> },
+        { header: 'Class', cell: (r) => <Badge variant="neutral">{r.agent_payout_class === 'UNKNOWN' && r.commission_source === 'SOLD_SHEET_IMPORTED' ? 'Imported' : r.agent_payout_class || 'N/A'}</Badge> },
         { header: 'AP', cell: (r) => <span className="font-mono text-slate-600 font-medium">${Number(r.estimated_annual_premium || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Agent Comm.', cell: (r) => <span className="font-mono text-slate-600 font-medium">${Number(r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Paid', cell: (r) => <span className={`font-mono font-bold ${r.commission_status === 'PAID' ? 'text-emerald-700' : 'text-slate-400'}`}>${Number(r.commission_status === 'PAID' ? (r.paid_commission || 0) : 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
