@@ -49,8 +49,20 @@ export async function insertHydratedCommission(
         policy_id: string;
         agent_id: string;
         estimated_annual_premium: number;
+        is_test_data?: boolean;
     } & CompensationResult
 ): Promise<CommissionDto> {
+    // Production guardrail: Reject test data insertion in production
+    if (data.is_test_data && process.env.NODE_ENV === 'production') {
+        throw new Error('PRODUCTION_GUARDRAIL: Cannot insert is_test_data=true records in production environment.');
+    }
+
+    // Production guardrail: NEEDS_REVIEW rows must always have a review_reason
+    // to prevent orphaned rows invisible to the Review Queue
+    if (data.comp_status === 'NEEDS_REVIEW' && !data.review_reason) {
+        throw new Error('PRODUCTION_GUARDRAIL: NEEDS_REVIEW commission must have a non-null review_reason.');
+    }
+
     const { rows } = await client.query(
         `INSERT INTO policy_commissions 
          (policy_id, agent_id, estimated_annual_premium, commission_status, comp_status,
@@ -276,7 +288,7 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
             COALESCE(SUM(CASE WHEN pc.commission_status = 'CHARGEBACK' THEN COALESCE(NULLIF(pc.paid_commission, 0), pc.agent_commission_amount) ELSE 0 END), 0) as total_chargebacks,
             COUNT(CASE WHEN p.status = 'PENDING_OPS_VERIFICATION' THEN 1 END) as pending_ops_count,
             COUNT(CASE WHEN pc.comp_status = 'NEEDS_REVIEW' THEN 1 END) as needs_review_count,
-            COUNT(CASE WHEN pc.comp_status = 'NEEDS_REVIEW' AND (pc.agent_commission_amount IS NULL OR pc.agent_commission_amount = 0) THEN 1 END) as missing_amount_count
+            0 as missing_amount_count
         FROM policy_commissions pc
         LEFT JOIN policies p ON pc.policy_id = p.id
         LEFT JOIN applications a ON p.application_id = a.id

@@ -30,7 +30,8 @@ export async function fetchQueueSummary(client: PoolClient, agentId?: string, sc
         SELECT COUNT(*) FROM policy_commissions pc 
         JOIN policies p ON pc.policy_id = p.id 
         JOIN applications a ON p.application_id = a.id
-        WHERE pc.comp_status = 'NEEDS_REVIEW' 
+        WHERE pc.comp_status = 'NEEDS_REVIEW'
+        AND (pc.is_test_data IS NULL OR pc.is_test_data = false)
         ${agentFilter.replace('agent_id', 'a.agent_id')} 
         ${orgFilter.replace('organization_id', 'a.organization_id')};
     `, params);
@@ -305,7 +306,7 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient, scopedOrganiz
     
     const { rows: activeNr } = await client.query(`
         SELECT COUNT(*) as count FROM policy_commissions pc
-        ${scopedOrganizationId ? `JOIN policies p ON pc.policy_id = p.id JOIN applications a ON p.application_id = a.id WHERE pc.comp_status = 'NEEDS_REVIEW' ${aOrgFilter}` : `WHERE comp_status = 'NEEDS_REVIEW'`}
+        ${scopedOrganizationId ? `JOIN policies p ON pc.policy_id = p.id JOIN applications a ON p.application_id = a.id WHERE pc.comp_status = 'NEEDS_REVIEW' AND (pc.is_test_data IS NULL OR pc.is_test_data = false) ${aOrgFilter}` : `WHERE comp_status = 'NEEDS_REVIEW' AND (is_test_data IS NULL OR is_test_data = false)`}
     `, params);
     
     const { rows: resolved7d } = await client.query(`
@@ -316,7 +317,7 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient, scopedOrganiz
     
     const { rows: oldPending } = await client.query(`
         SELECT MIN(pc.created_at) as oldest_date FROM policy_commissions pc
-        ${scopedOrganizationId ? `JOIN policies p ON pc.policy_id = p.id JOIN applications a ON p.application_id = a.id WHERE pc.comp_status = 'NEEDS_REVIEW' ${aOrgFilter}` : `WHERE comp_status = 'NEEDS_REVIEW'`}
+        ${scopedOrganizationId ? `JOIN policies p ON pc.policy_id = p.id JOIN applications a ON p.application_id = a.id WHERE pc.comp_status = 'NEEDS_REVIEW' AND (pc.is_test_data IS NULL OR pc.is_test_data = false) ${aOrgFilter}` : `WHERE comp_status = 'NEEDS_REVIEW' AND (is_test_data IS NULL OR is_test_data = false)`}
     `, params);
 
     // 2. Failure Breakdown
@@ -330,7 +331,7 @@ export async function fetchQueueAnomalyMetrics(client: PoolClient, scopedOrganiz
         JOIN policies p ON pc.policy_id = p.id
         JOIN applications a ON p.application_id = a.id
         JOIN carriers c ON a.carrier_id = c.id
-        WHERE pc.comp_status = 'NEEDS_REVIEW' ${aOrgFilter}
+        WHERE pc.comp_status = 'NEEDS_REVIEW' AND (pc.is_test_data IS NULL OR pc.is_test_data = false) ${aOrgFilter}
         GROUP BY c.name, a.product_type
         ORDER BY count DESC
     `, params);

@@ -51,3 +51,6 @@ MCF_Role_Dashboards/
 # env variants
 .env.preview
 .env.production
+scratch/
+scratch_*.js
+scripts/verification/
