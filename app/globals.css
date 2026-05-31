@@ -2,8 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ═══════ CRM Design Tokens ═══════ */
 :root {
   --font-inter: 'Inter', system-ui, sans-serif;
+
+  /* Backgrounds */
+  --crm-bg: #0a0f1a;
+  --crm-surface: #0f172a;            /* slate-900 */
+  --crm-surface-elevated: #1e293b;   /* slate-800 */
+  --crm-surface-muted: rgba(2,6,23,0.6); /* slate-950/60 */
+  --crm-surface-inset: rgba(2,6,23,0.2); /* slate-950/20 */
+
+  /* Borders */
+  --crm-border: #1e293b;             /* slate-800 */
+  --crm-border-hover: #334155;       /* slate-700 */
+
+  /* Text */
+  --crm-text-primary: #e2e8f0;       /* slate-200 */
+  --crm-text-secondary: #cbd5e1;     /* slate-300 */
+  --crm-text-muted: #64748b;         /* slate-500 */
+  --crm-text-label: #94a3b8;         /* slate-400 */
+
+  /* Accents */
+  --crm-accent-teal: #34d399;        /* emerald-400 */
+  --crm-accent-amber: #fcd34d;       /* amber-300 */
+  --crm-accent-red: #fb7185;         /* rose-400 */
+  --crm-accent-blue: #60a5fa;        /* blue-400 */
 }
 
 @layer base {
@@ -14,7 +38,7 @@
   }
 
   body {
-    @apply bg-white text-brand-navy font-sans;
+    @apply font-sans;
   }
 
   h1,
@@ -27,11 +51,19 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3.5 bg-brand-navy text-white font-medium rounded-md hover:bg-brand-slate transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-accent focus-visible:ring-offset-1 border border-transparent;
+    @apply inline-flex items-center justify-center px-5 py-2.5 bg-brand-navy text-white font-medium text-sm rounded-lg hover:bg-brand-slate transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-900 border border-slate-700;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 bg-slate-800 text-slate-200 font-medium text-sm rounded-lg hover:bg-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-slate-500 border border-slate-700;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-6 py-3.5 border border-brand-border text-brand-navy font-medium rounded-md hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-accent focus-visible:ring-offset-1;
+    @apply inline-flex items-center justify-center px-5 py-2.5 border border-slate-700 text-slate-300 font-medium text-sm rounded-lg hover:bg-slate-800 hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-slate-500;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-5 py-2.5 bg-rose-900/50 text-rose-300 font-medium text-sm rounded-lg hover:bg-rose-900/70 transition-colors border border-rose-800/50;
   }
 
   .section-container {
@@ -39,26 +71,24 @@
   }
 
   .card {
-    @apply bg-white border border-brand-border rounded-lg shadow-[0_1px_3px_0_rgba(0,0,0,0.02),0_1px_2px_-1px_rgba(0,0,0,0.03)];
+    @apply bg-slate-900 border border-slate-800 rounded-2xl shadow-xl;
   }
 
   .form-input {
-    @apply w-full rounded-md border border-brand-border bg-white px-3 py-2 text-brand-navy placeholder-brand-muted text-sm focus:outline-none focus:ring-1 focus:ring-brand-accent focus:border-brand-accent transition-colors;
+    @apply w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-slate-200 placeholder-slate-500 text-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 transition-colors;
   }
 
   .form-label {
-    @apply block text-sm font-medium text-brand-slate mb-1.5;
+    @apply block text-sm font-medium text-slate-400 mb-1.5;
   }
 
   .section-tag {
-    @apply inline-block text-xs font-semibold tracking-widest text-brand-accent uppercase mb-3;
+    @apply inline-block text-xs font-semibold tracking-widest text-emerald-400 uppercase mb-3;
   }
 }
 
-/* ═══════ Phase 3: Micro-Interactions ═══════ */
+/* ═══════ Micro-Interactions ═══════ */
 @layer utilities {
-
-  /* Button press feedback */
   .press-effect {
     @apply active:opacity-95 transition-opacity duration-100;
   }
@@ -77,15 +107,12 @@ button:active,
 }
 
 /* Card hover elevation */
-[data-testid="stat-card"],
-.card,
-.bg-white.rounded-xl {
+.card {
   transition: border-color 150ms ease;
 }
 
-[data-testid="stat-card"]:hover,
-.bg-white.rounded-xl.shadow-sm:hover {
-  border-color: var(--tw-colors-slate-300, #cbd5e1);
+.card:hover {
+  border-color: var(--crm-border-hover);
 }
 
 /* Fade-in animation */
@@ -107,7 +134,8 @@ button:active,
 
 /* Dashboard body tone */
 .dashboard-shell {
-  background-color: #F8FAFC; /* Clean white/light base */
+  background-color: var(--crm-bg);
+  color: var(--crm-text-primary);
   min-height: 100vh;
 }
 
@@ -117,5 +145,23 @@ tbody tr {
 }
 
 tbody tr:hover {
-  background-color: rgba(248, 250, 252, 1);
+  background-color: rgba(15, 23, 42, 0.4);
+}
+
+/* Dark scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #475569;
 }

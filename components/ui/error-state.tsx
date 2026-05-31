@@ -34,13 +34,13 @@ export function ErrorState({ title = 'System Interface Interrupted', message, re
 
   if (compact) {
     return (
-      <div className={`flex items-center justify-between gap-3 p-3 text-sm text-red-700 bg-red-50 border border-red-100 rounded-md ${className}`}>
+      <div className={`flex items-center justify-between gap-3 p-3 text-sm text-rose-400 bg-rose-900/30 border border-rose-800/50 rounded-md ${className}`}>
         <div className="flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span className="font-semibold">{displayMessage}</span>
         </div>
         {retry && (
-          <button onClick={retry} className="shrink-0 inline-flex items-center text-xs underline hover:text-red-900 font-bold transition-colors">
+          <button onClick={retry} className="shrink-0 inline-flex items-center text-xs underline hover:text-rose-300 font-bold transition-colors">
             <RefreshCw className="h-3 w-3 mr-1" /> Retry
           </button>
         )}
@@ -49,19 +49,19 @@ export function ErrorState({ title = 'System Interface Interrupted', message, re
   }
 
   return (
-    <div className={`p-6 flex flex-col items-center justify-center text-center space-y-4 rounded-2xl border border-rose-200 border-dashed bg-transparent sys-tbl-shell max-w-md mx-auto ${className}`}>
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-rose-600 border border-rose-200 shadow-sm">
+    <div className={`p-6 flex flex-col items-center justify-center text-center space-y-4 rounded-2xl border border-rose-800/50 bg-slate-900 max-w-md mx-auto ${className}`}>
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-rose-900/30 text-rose-400 border border-rose-800/50">
         <AlertCircle className="h-5 w-5" />
       </div>
       
       <div className="space-y-1.5 w-full">
-        <h3 className="font-bold text-[15px] text-slate-900">{title}</h3>
-        <p className="text-[11px] font-semibold text-rose-800 leading-relaxed bg-rose-100/50 p-3 rounded border border-rose-100 font-mono">
+        <h3 className="font-bold text-[15px] text-slate-200">{title}</h3>
+        <p className="text-[11px] font-semibold text-rose-400 leading-relaxed bg-rose-900/20 p-3 rounded border border-rose-800/50 font-mono">
             {displayMessage}
         </p>
       </div>
 
-      <div className="w-full pt-4 border-t border-rose-100 flex flex-col items-center gap-4">
+      <div className="w-full pt-4 border-t border-rose-800/50 flex flex-col items-center gap-4">
         <div className="text-[12px] font-medium text-slate-500 tracking-wide leading-relaxed">
             {displayResolution}
         </div>
@@ -69,7 +69,7 @@ export function ErrorState({ title = 'System Interface Interrupted', message, re
         {retry && (
             <button
             onClick={retry}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 text-[13px] font-medium text-slate-600 bg-transparent border border-slate-200 hover:border-slate-300 hover:text-slate-900 transition-colors rounded-xl w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 text-[13px] font-medium text-slate-400 bg-transparent border border-slate-700 hover:border-slate-600 hover:text-slate-200 transition-colors rounded-xl w-full sm:w-auto"
             >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry Operations

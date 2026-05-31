@@ -12,8 +12,8 @@ interface StatCardProps {
 
 export function StatCard({ title, value, icon, description, trendVariant = 'neutral', accentColor = 'neutral', size = 'default' }: StatCardProps) {
     const trendColors = {
-        up: 'text-green-600',
-        down: 'text-red-600',
+        up: 'text-emerald-400',
+        down: 'text-rose-400',
         neutral: 'text-slate-500'
     };
 
@@ -21,29 +21,29 @@ export function StatCard({ title, value, icon, description, trendVariant = 'neut
         primary: '',
         secondary: '',
         success: '',
-        warning: 'bg-amber-50/10',
+        warning: 'bg-amber-950/10',
         neutral: ''
     };
 
     const iconColors = {
-        primary: 'text-brand-navy',
-        secondary: 'text-brand-slate',
-        success: 'text-emerald-600',
-        warning: 'text-amber-500',
-        neutral: 'text-slate-400 group-hover:text-brand-accent'
+        primary: 'text-slate-300',
+        secondary: 'text-slate-400',
+        success: 'text-emerald-400',
+        warning: 'text-amber-400',
+        neutral: 'text-slate-500 group-hover:text-slate-300'
     };
 
     const isLarge = size === 'large';
 
     return (
-        <div className={`bg-white rounded-2xl shadow-[0_2px_16px_-6px_rgba(0,0,0,0.04)] border border-slate-100/60 flex flex-col justify-center relative transition-colors ${isLarge ? 'p-6 lg:p-8' : 'p-5 lg:p-6'} ${accentStyles[accentColor]}`} data-testid="stat-card">
+        <div className={`bg-slate-900 rounded-2xl shadow-xl border border-slate-800 hover:border-slate-700 transition-all flex flex-col justify-center relative ${isLarge ? 'p-6 lg:p-8' : 'p-5 lg:p-6'} ${accentStyles[accentColor]}`} data-testid="stat-card">
             <div className="flex items-start justify-between mb-1.5">
-                <span className="text-[13px] font-medium text-slate-500">{title}</span>
+                <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">{title}</span>
                 {icon && <span className={`transition-colors ${iconColors[accentColor]}`}>{icon}</span>}
             </div>
             
             <div className="flex items-baseline gap-2">
-                <div className={`${isLarge ? 'text-4xl lg:text-5xl font-normal' : 'text-2xl font-medium'} tracking-tight text-slate-900`}>{value}</div>
+                <div className={`${isLarge ? 'text-4xl lg:text-5xl font-normal' : 'text-2xl font-medium'} tracking-tight text-slate-100`}>{value}</div>
             </div>
 
             {description && (

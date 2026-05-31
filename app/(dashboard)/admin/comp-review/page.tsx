@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { EntityHeader } from '@/components/ui/entity-header';
+import { StatusBadge } from '@/components/ui/status-badge';
+import { MetricCard } from '@/components/ui/metric-card';
 import { differenceInDays, differenceInHours } from 'date-fns';
 
 // ── Review Reason Mapping ──
@@ -54,26 +56,14 @@ function formatReviewReason(raw: string | null): { label: string; badges: { code
     return { label, badges };
 }
 
-// ── Badge Colors ──
+// ── Badge Colors (dark theme) ──
 function reasonBadgeClass(code: string): string {
-    if (code.includes('CHARGEBACK')) return 'bg-red-50 text-red-700 ring-red-600/20';
-    if (code.includes('POST_DATED')) return 'bg-blue-50 text-blue-700 ring-blue-600/20';
-    if (code.includes('NOTES_REVIEW')) return 'bg-purple-50 text-purple-700 ring-purple-600/20';
-    if (code.includes('MISSING')) return 'bg-amber-50 text-amber-700 ring-amber-600/20';
-    if (code.includes('NO_ACTIVE')) return 'bg-orange-50 text-orange-700 ring-orange-600/20';
-    return 'bg-slate-50 text-slate-700 ring-slate-600/20';
-}
-
-function statusBadge(status: string) {
-    const cls: Record<string, string> = {
-        PAID: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-        PENDING: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-        POST_DATED: 'bg-blue-50 text-blue-700 ring-blue-600/20',
-        CHARGEBACK: 'bg-red-50 text-red-700 ring-red-600/20',
-        CALCULATED: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-        NEEDS_REVIEW: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-    };
-    return cls[status] || 'bg-slate-50 text-slate-700 ring-slate-600/20';
+    if (code.includes('CHARGEBACK')) return 'bg-rose-900/30 text-rose-400 ring-rose-800/50';
+    if (code.includes('POST_DATED')) return 'bg-blue-900/30 text-blue-400 ring-blue-800/50';
+    if (code.includes('NOTES_REVIEW')) return 'bg-purple-900/30 text-purple-400 ring-purple-800/50';
+    if (code.includes('MISSING')) return 'bg-amber-900/30 text-amber-400 ring-amber-800/50';
+    if (code.includes('NO_ACTIVE')) return 'bg-orange-900/30 text-orange-400 ring-orange-800/50';
+    return 'bg-slate-800/50 text-slate-400 ring-slate-700/50';
 }
 
 const fmt = (v: any) => v != null ? `$${parseFloat(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '—';
@@ -351,30 +341,23 @@ export default function AdminCompReviewPage() {
             {/* Stats Bar */}
             {view === 'QUEUE' && !loading && items.length > 0 && (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                    {[
-                        { label: 'In Review', value: queueStats.total, color: 'text-slate-800' },
-                        { label: 'Missing Commission', value: queueStats.missingComm, color: 'text-amber-700' },
-                        { label: 'Post-Dated', value: queueStats.postDated, color: 'text-blue-700' },
-                        { label: 'Chargebacks', value: queueStats.chargebacks, color: 'text-red-700' },
-                        { label: 'Notes Review', value: queueStats.notesReview, color: 'text-purple-700' },
-                        { label: 'No Comp Rule', value: queueStats.noCompRule, color: 'text-orange-700' },
-                    ].map(s => (
-                        <div key={s.label} className="bg-white rounded-lg border border-slate-200 p-3">
-                            <div className={`text-2xl font-bold ${s.color}`}>{s.value}</div>
-                            <div className="text-[11px] text-slate-500 font-medium uppercase tracking-wider">{s.label}</div>
-                        </div>
-                    ))}
+                    <MetricCard label="In Review" value={queueStats.total} />
+                    <MetricCard label="Missing Commission" value={queueStats.missingComm} valueColor="amber" />
+                    <MetricCard label="Post-Dated" value={queueStats.postDated} valueColor="blue" />
+                    <MetricCard label="Chargebacks" value={queueStats.chargebacks} valueColor="red" />
+                    <MetricCard label="Notes Review" value={queueStats.notesReview} valueColor="default" />
+                    <MetricCard label="No Comp Rule" value={queueStats.noCompRule} valueColor="amber" />
                 </div>
             )}
 
             {/* Tab Bar */}
             <div className="flex items-center space-x-4 mb-4">
-                <div className="bg-slate-100 p-1 rounded-lg flex space-x-1">
+                <div className="bg-slate-800 p-1 rounded-lg flex space-x-1">
                     {(['QUEUE', 'HISTORY', 'GAP_REPORT'] as const).map(tab => (
                         <button
                             key={tab}
                             onClick={() => setView(tab)}
-                            className={`px-4 py-1.5 text-sm font-medium rounded-md transition-colors ${view === tab ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500 hover:text-slate-700'}`}
+                            className={`px-4 py-1.5 text-sm font-medium rounded-md transition-colors ${view === tab ? 'bg-slate-700 shadow-sm text-slate-100' : 'text-slate-400 hover:text-slate-200'}`}
                         >
                             {tab === 'GAP_REPORT' ? 'Rule Gap Report' : tab === 'QUEUE' ? 'Active Queue' : 'History Logs'}
                         </button>
@@ -382,17 +365,17 @@ export default function AdminCompReviewPage() {
                 </div>
             </div>
 
-            {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm">{error}</div>}
+            {error && <div className="p-4 bg-rose-900/30 text-rose-400 rounded-md border border-rose-800/50 text-sm">{error}</div>}
 
             {/* ─── ACTIVE QUEUE ─── */}
             {view === 'QUEUE' && (
                 <>
                     <div className="flex flex-col sm:flex-row gap-4 mb-4">
-                        <select value={filterOrg} onChange={e => setFilterOrg(e.target.value)} className="p-2 border border-slate-200 rounded-md text-sm">
+                        <select value={filterOrg} onChange={e => setFilterOrg(e.target.value)} className="p-2 bg-slate-800 border border-slate-700 rounded-md text-sm text-slate-200">
                             <option value="">All Organizations</option>
                             {orgs.map(o => <option key={o} value={o}>{o}</option>)}
                         </select>
-                        <select value={filterReason} onChange={e => setFilterReason(e.target.value)} className="p-2 border border-slate-200 rounded-md text-sm">
+                        <select value={filterReason} onChange={e => setFilterReason(e.target.value)} className="p-2 bg-slate-800 border border-slate-700 rounded-md text-sm text-slate-200">
                             <option value="">All Reasons</option>
                             {reasonCodes.map(code => (
                                 <option key={code} value={code}>{REASON_LABELS[code] || code}</option>
@@ -401,8 +384,8 @@ export default function AdminCompReviewPage() {
 
                         {selectedIds.size > 0 && (
                             <div className="flex items-center gap-2 ml-auto flex-wrap">
-                                <span className="text-sm font-medium text-slate-600">{selectedIds.size} selected</span>
-                                <div className="h-4 w-px bg-slate-200" />
+                                <span className="text-sm font-medium text-slate-400">{selectedIds.size} selected</span>
+                                <div className="h-4 w-px bg-slate-700" />
                                 <button onClick={() => openBulkConfirmation('RECALCULATE')} disabled={actionLoading}
                                     className="px-3 py-1.5 text-sm bg-brand-navy text-white rounded-md hover:bg-brand-navy/90 disabled:opacity-50">
                                     🔄 Bulk Recalculate
@@ -412,26 +395,26 @@ export default function AdminCompReviewPage() {
                                     🚫 Mark Chargeback / Non-Payable
                                 </button>
                                 <button onClick={() => openBulkConfirmation('RESOLVE_REVIEW')} disabled={actionLoading}
-                                    className="px-3 py-1.5 text-sm border border-emerald-200 bg-emerald-50 text-emerald-700 rounded-md hover:bg-emerald-100 disabled:opacity-50">
+                                    className="px-3 py-1.5 text-sm border border-emerald-800 bg-emerald-900/30 text-emerald-400 rounded-md hover:bg-emerald-900/50 disabled:opacity-50">
                                     ✓ Resolve Review
                                 </button>
                                 <button onClick={() => openBulkConfirmation('MARK_PENDING')} disabled={actionLoading}
-                                    className="px-3 py-1.5 text-sm border border-slate-200 bg-white text-slate-700 rounded-md hover:bg-slate-50 disabled:opacity-50">
+                                    className="px-3 py-1.5 text-sm border border-slate-700 bg-slate-800 text-slate-300 rounded-md hover:bg-slate-700 disabled:opacity-50">
                                     Mark Pending
                                 </button>
                             </div>
                         )}
                     </div>
 
-                    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
                         {loading ? (
                             <div className="p-8 text-slate-400 text-center">Loading queue...</div>
                         ) : (
                             <table className="w-full text-sm text-left align-middle border-collapse">
-                                <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                                <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium tracking-wide text-[12px]">
                                     <tr>
                                         <th className="px-4 py-3.5 w-10">
-                                            <input type="checkbox" checked={selectedIds.size === filteredItems.length && filteredItems.length > 0} onChange={toggleAll} className="rounded border-slate-300" />
+                                            <input type="checkbox" checked={selectedIds.size === filteredItems.length && filteredItems.length > 0} onChange={toggleAll} className="rounded border-slate-600" />
                                         </th>
                                         <th className="px-6 py-3.5 whitespace-nowrap">Organization</th>
                                         <th className="px-6 py-3.5 whitespace-nowrap">Agent / Client</th>
@@ -442,27 +425,25 @@ export default function AdminCompReviewPage() {
                                         <th className="px-6 py-3.5 whitespace-nowrap text-right">Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100">
+                                <tbody className="divide-y divide-slate-800">
                                     {filteredItems.map(item => {
                                         const { badges } = formatReviewReason(item.review_reason);
                                         return (
-                                            <tr key={item.id} className="hover:bg-slate-50/50">
+                                            <tr key={item.id} className="hover:bg-slate-800/40">
                                                 <td className="px-4 py-4">
-                                                    <input type="checkbox" checked={selectedIds.has(item.id)} onChange={() => toggleSelect(item.id)} className="rounded border-slate-300" />
+                                                    <input type="checkbox" checked={selectedIds.has(item.id)} onChange={() => toggleSelect(item.id)} className="rounded border-slate-600" />
                                                 </td>
-                                                <td className="px-6 py-4 font-medium text-slate-800">{item.organization_name}</td>
+                                                <td className="px-6 py-4 font-medium text-slate-200">{item.organization_name}</td>
                                                 <td className="px-6 py-4">
-                                                    <div className="font-medium text-slate-800">{item.agent_name}</div>
-                                                    <div className="text-[12px] text-slate-500">Client: {item.client_name}</div>
-                                                    <div className="text-[11px] text-slate-400">{item.carrier_name} - {item.product_type}</div>
+                                                    <div className="font-medium text-slate-200">{item.agent_name}</div>
+                                                    <div className="text-[12px] text-slate-400">Client: {item.client_name}</div>
+                                                    <div className="text-[11px] text-slate-500">{item.carrier_name} - {item.product_type}</div>
                                                 </td>
-                                                <td className="px-6 py-4 text-right font-mono font-medium text-slate-800">
+                                                <td className="px-6 py-4 text-right font-mono font-medium text-emerald-400">
                                                     {fmt(item.annual_premium)}
                                                 </td>
                                                 <td className="px-6 py-4">
-                                                    <span className={`inline-flex items-center rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset ${statusBadge(item.commission_status || 'PENDING')}`}>
-                                                        {item.commission_status || 'PENDING'}
-                                                    </span>
+                                                    <StatusBadge status={item.commission_status || 'PENDING'} />
                                                 </td>
                                                 <td className="px-6 py-4">
                                                     <div className="flex flex-wrap gap-1">
@@ -473,9 +454,9 @@ export default function AdminCompReviewPage() {
                                                         ))}
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-4 text-right text-slate-500 font-medium text-xs">{formatAging(item.created_at)}</td>
+                                                <td className="px-6 py-4 text-right text-slate-400 font-medium text-xs">{formatAging(item.created_at)}</td>
                                                 <td className="px-6 py-4 text-right">
-                                                    <button onClick={() => openDrawer(item)} className="text-[13px] font-medium text-brand-navy hover:underline">
+                                                    <button onClick={() => openDrawer(item)} className="text-[13px] font-medium text-blue-400 hover:underline">
                                                         Resolve
                                                     </button>
                                                 </td>
@@ -483,7 +464,7 @@ export default function AdminCompReviewPage() {
                                         );
                                     })}
                                     {filteredItems.length === 0 && (
-                                        <tr><td colSpan={8} className="px-6 py-8 text-center text-slate-400">Queue is empty.</td></tr>
+                                        <tr><td colSpan={8} className="px-6 py-8 text-center text-slate-500">Queue is empty.</td></tr>
                                     )}
                                 </tbody>
                             </table>
@@ -494,12 +475,12 @@ export default function AdminCompReviewPage() {
 
             {/* ─── HISTORY ─── */}
             {view === 'HISTORY' && (
-                <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
                     {loading ? (
                         <div className="p-8 text-slate-400 text-center">Loading history...</div>
                     ) : (
                         <table className="w-full text-sm text-left align-middle border-collapse">
-                            <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                            <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium tracking-wide text-[12px]">
                                 <tr>
                                     <th className="px-6 py-3.5 whitespace-nowrap">Date</th>
                                     <th className="px-6 py-3.5 whitespace-nowrap">Organization</th>
@@ -509,25 +490,23 @@ export default function AdminCompReviewPage() {
                                     <th className="px-6 py-3.5">Note</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-slate-800">
                                 {history.map(item => (
-                                    <tr key={item.id} className="hover:bg-slate-50/50">
-                                        <td className="px-6 py-4 text-slate-500 text-xs">{new Date(item.created_at).toLocaleString()}</td>
-                                        <td className="px-6 py-4 font-medium text-slate-800">{item.organization_name}</td>
-                                        <td className="px-6 py-4">{item.actor_first_name} {item.actor_last_name}</td>
+                                    <tr key={item.id} className="hover:bg-slate-800/40">
+                                        <td className="px-6 py-4 text-slate-400 text-xs">{new Date(item.created_at).toLocaleString()}</td>
+                                        <td className="px-6 py-4 font-medium text-slate-200">{item.organization_name}</td>
+                                        <td className="px-6 py-4 text-slate-300">{item.actor_first_name} {item.actor_last_name}</td>
                                         <td className="px-6 py-4">
-                                            <span className="font-mono text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">{item.action_type}</span>
+                                            <span className="font-mono text-[11px] font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded">{item.action_type}</span>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`inline-flex items-center rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset ${statusBadge(item.resolution_status)}`}>
-                                                {item.resolution_status}
-                                            </span>
+                                            <StatusBadge status={item.resolution_status} />
                                         </td>
-                                        <td className="px-6 py-4 text-slate-600 max-w-xs truncate" title={item.note}>{item.note}</td>
+                                        <td className="px-6 py-4 text-slate-400 max-w-xs truncate" title={item.note}>{item.note}</td>
                                     </tr>
                                 ))}
                                 {history.length === 0 && (
-                                    <tr><td colSpan={6} className="px-6 py-8 text-center text-slate-400">No history found.</td></tr>
+                                    <tr><td colSpan={6} className="px-6 py-8 text-center text-slate-500">No history found.</td></tr>
                                 )}
                             </tbody>
                         </table>
@@ -537,18 +516,18 @@ export default function AdminCompReviewPage() {
 
             {/* ─── GAP REPORT ─── */}
             {view === 'GAP_REPORT' && (
-                <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
                     {loading ? (
                         <div className="p-8 text-slate-400 text-center">Loading gap report...</div>
                     ) : (
                         <>
-                            <div className="p-4 bg-amber-50 border-b border-amber-100">
-                                <p className="text-sm text-amber-800 font-medium">
+                            <div className="p-4 bg-amber-900/30 border-b border-amber-800/50">
+                                <p className="text-sm text-amber-300 font-medium">
                                     ⚠️ No agents have active compensation rules. All {gapReport.reduce((s: number, r: any) => s + parseInt(r.review_rows), 0)} review rows require either manual commission entry or new comp rules.
                                 </p>
                             </div>
                             <table className="w-full text-sm text-left align-middle border-collapse">
-                                <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                                <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium tracking-wide text-[12px]">
                                     <tr>
                                         <th className="px-6 py-3.5 whitespace-nowrap">Agent</th>
                                         <th className="px-6 py-3.5 whitespace-nowrap text-right">Review Rows</th>
@@ -559,28 +538,28 @@ export default function AdminCompReviewPage() {
                                         <th className="px-6 py-3.5 whitespace-nowrap">Missing Products</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100">
+                                <tbody className="divide-y divide-slate-800">
                                     {gapReport.map((row: any) => (
-                                        <tr key={row.agent_id} className="hover:bg-slate-50/50">
-                                            <td className="px-6 py-4 font-medium text-slate-800">{row.agent_name}</td>
-                                            <td className="px-6 py-4 text-right font-mono font-medium text-slate-800">{row.review_rows}</td>
-                                            <td className="px-6 py-4 text-right font-mono font-medium text-slate-800">{fmt(row.total_ap)}</td>
+                                        <tr key={row.agent_id} className="hover:bg-slate-800/40">
+                                            <td className="px-6 py-4 font-medium text-slate-200">{row.agent_name}</td>
+                                            <td className="px-6 py-4 text-right font-mono font-medium text-slate-200">{row.review_rows}</td>
+                                            <td className="px-6 py-4 text-right font-mono font-medium text-emerald-400">{fmt(row.total_ap)}</td>
                                             <td className="px-6 py-4 text-right">
-                                                <span className={parseInt(row.has_sold_commission) > 0 ? 'text-emerald-600 font-medium' : 'text-slate-400'}>{row.has_sold_commission}</span>
+                                                <span className={parseInt(row.has_sold_commission) > 0 ? 'text-emerald-400 font-medium' : 'text-slate-500'}>{row.has_sold_commission}</span>
                                             </td>
                                             <td className="px-6 py-4 text-right">
-                                                <span className={parseInt(row.active_rules) > 0 ? 'text-emerald-600 font-medium' : 'text-red-600 font-bold'}>{row.active_rules}</span>
+                                                <span className={parseInt(row.active_rules) > 0 ? 'text-emerald-400 font-medium' : 'text-rose-400 font-bold'}>{row.active_rules}</span>
                                             </td>
-                                            <td className="px-6 py-4 text-xs text-slate-600 max-w-[200px] truncate" title={parseArrayField(row.missing_carriers)}>
+                                            <td className="px-6 py-4 text-xs text-slate-400 max-w-[200px] truncate" title={parseArrayField(row.missing_carriers)}>
                                                 {parseArrayField(row.missing_carriers) || '—'}
                                             </td>
-                                            <td className="px-6 py-4 text-xs text-slate-600 max-w-[200px] truncate" title={parseArrayField(row.missing_products)}>
+                                            <td className="px-6 py-4 text-xs text-slate-400 max-w-[200px] truncate" title={parseArrayField(row.missing_products)}>
                                                 {parseArrayField(row.missing_products) || '—'}
                                             </td>
                                         </tr>
                                     ))}
                                     {gapReport.length === 0 && (
-                                        <tr><td colSpan={7} className="px-6 py-8 text-center text-slate-400">No gap data found.</td></tr>
+                                        <tr><td colSpan={7} className="px-6 py-8 text-center text-slate-500">No gap data found.</td></tr>
                                     )}
                                 </tbody>
                             </table>
@@ -591,15 +570,15 @@ export default function AdminCompReviewPage() {
 
             {/* ─── DETAIL DRAWER ─── */}
             {drawerItem && (
-                <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-sm" onClick={e => { if (e.target === e.currentTarget) closeDrawer(); }}>
-                    <div className="bg-white w-full max-w-2xl h-full overflow-y-auto shadow-2xl animate-slide-in">
+                <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/70 backdrop-blur-sm" onClick={e => { if (e.target === e.currentTarget) closeDrawer(); }}>
+                    <div className="bg-slate-900 w-full max-w-2xl h-full overflow-y-auto shadow-2xl animate-slide-in border-l border-slate-800">
                         {/* Header */}
-                        <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between z-10">
+                        <div className="sticky top-0 bg-slate-900 border-b border-slate-800 px-6 py-4 flex items-center justify-between z-10">
                             <div>
-                                <h3 className="text-lg font-semibold text-slate-800">Resolve Review Item</h3>
-                                <p className="text-[13px] text-slate-500 mt-0.5">Review details and take action</p>
+                                <h3 className="text-lg font-semibold text-slate-100">Resolve Review Item</h3>
+                                <p className="text-[13px] text-slate-400 mt-0.5">Review details and take action</p>
                             </div>
-                            <button onClick={closeDrawer} className="text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
+                            <button onClick={closeDrawer} className="text-slate-500 hover:text-slate-300 text-xl font-bold">✕</button>
                         </div>
 
                         <div className="p-6 space-y-6">
@@ -609,36 +588,32 @@ export default function AdminCompReviewPage() {
                                 <>
                                     {/* Section 1: Client & Policy */}
                                     <div className="space-y-3">
-                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Client & Policy</h4>
-                                        <div className="bg-slate-50 rounded-lg border border-slate-100 p-4 grid grid-cols-2 gap-3 text-sm">
-                                            <div><span className="text-slate-500">Client</span><div className="font-medium">{d?.client_name || drawerItem.client_name}</div></div>
-                                            <div><span className="text-slate-500">Phone</span><div className="font-medium">{fmtPhone(d?.client_phone, d?.client_phone_normalized)}</div></div>
-                                            <div><span className="text-slate-500">Agent</span><div className="font-medium">{d?.agent_name || drawerItem.agent_name}</div></div>
-                                            <div><span className="text-slate-500">Organization</span><div className="font-medium">{d?.organization_name || drawerItem.organization_name}</div></div>
-                                            <div><span className="text-slate-500">Carrier</span><div className="font-medium">{d?.carrier_name || drawerItem.carrier_name}</div></div>
-                                            <div><span className="text-slate-500">Product</span><div className="font-medium">{d?.product_type || drawerItem.product_type}</div></div>
-                                            <div><span className="text-slate-500">Annual Premium</span><div className="font-medium font-mono">{fmt(d?.annual_premium || drawerItem.annual_premium)}</div></div>
+                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Client & Policy</h4>
+                                        <div className="bg-slate-800 rounded-lg border border-slate-700 p-4 grid grid-cols-2 gap-3 text-sm">
+                                            <div><span className="text-slate-400">Client</span><div className="font-medium text-slate-200">{d?.client_name || drawerItem.client_name}</div></div>
+                                            <div><span className="text-slate-400">Phone</span><div className="font-medium text-slate-200">{fmtPhone(d?.client_phone, d?.client_phone_normalized)}</div></div>
+                                            <div><span className="text-slate-400">Agent</span><div className="font-medium text-slate-200">{d?.agent_name || drawerItem.agent_name}</div></div>
+                                            <div><span className="text-slate-400">Organization</span><div className="font-medium text-slate-200">{d?.organization_name || drawerItem.organization_name}</div></div>
+                                            <div><span className="text-slate-400">Carrier</span><div className="font-medium text-slate-200">{d?.carrier_name || drawerItem.carrier_name}</div></div>
+                                            <div><span className="text-slate-400">Product</span><div className="font-medium text-slate-200">{d?.product_type || drawerItem.product_type}</div></div>
+                                            <div><span className="text-slate-400">Annual Premium</span><div className="font-medium font-mono text-emerald-400">{fmt(d?.annual_premium || drawerItem.annual_premium)}</div></div>
                                         </div>
                                     </div>
 
                                     {/* Section 2: Commission Detail */}
                                     <div className="space-y-3">
-                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Commission Detail</h4>
-                                        <div className="bg-slate-50 rounded-lg border border-slate-100 p-4 space-y-3 text-sm">
+                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Commission Detail</h4>
+                                        <div className="bg-slate-800 rounded-lg border border-slate-700 p-4 space-y-3 text-sm">
                                             <div className="flex justify-between items-center">
-                                                <span className="text-slate-500">Commission Status</span>
-                                                <span className={`inline-flex items-center rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset ${statusBadge(d?.commission_status || drawerItem.commission_status || 'PENDING')}`}>
-                                                    {d?.commission_status || drawerItem.commission_status || 'PENDING'}
-                                                </span>
+                                                <span className="text-slate-400">Commission Status</span>
+                                                <StatusBadge status={d?.commission_status || drawerItem.commission_status || 'PENDING'} />
                                             </div>
                                             <div className="flex justify-between items-center">
-                                                <span className="text-slate-500">Comp Status</span>
-                                                <span className={`inline-flex items-center rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset ${statusBadge(d?.comp_status || 'NEEDS_REVIEW')}`}>
-                                                    {d?.comp_status || 'NEEDS_REVIEW'}
-                                                </span>
+                                                <span className="text-slate-400">Comp Status</span>
+                                                <StatusBadge status={d?.comp_status || 'NEEDS_REVIEW'} />
                                             </div>
                                             <div className="flex justify-between">
-                                                <span className="text-slate-500">Review Reason</span>
+                                                <span className="text-slate-400">Review Reason</span>
                                                 <div className="flex flex-wrap gap-1 justify-end max-w-[60%]">
                                                     {formatReviewReason(d?.review_reason || drawerItem.review_reason).badges.map((b, i) => (
                                                         <span key={i} className={`inline-flex items-center rounded-md px-2 py-1 text-[11px] font-medium ring-1 ring-inset ${reasonBadgeClass(b.code)}`}>
@@ -647,42 +622,42 @@ export default function AdminCompReviewPage() {
                                                     ))}
                                                 </div>
                                             </div>
-                                            <div className="flex justify-between"><span className="text-slate-500">Raw Reason</span>
+                                            <div className="flex justify-between"><span className="text-slate-400">Raw Reason</span>
                                                 <span className="text-[11px] font-mono text-slate-500 max-w-[60%] text-right break-all">{d?.review_reason || drawerItem.review_reason}</span>
                                             </div>
-                                            <div className="border-t border-slate-200 pt-3 grid grid-cols-3 gap-3">
-                                                <div><span className="text-slate-500 text-xs">Agent Commission</span><div className="font-mono font-medium">{fmt(d?.agent_commission_amount)}</div></div>
-                                                <div><span className="text-slate-500 text-xs">Paid Commission</span><div className="font-mono font-medium">{fmt(d?.paid_commission)}</div></div>
-                                                <div><span className="text-slate-500 text-xs">Estimated Commission</span><div className="font-mono font-medium">{fmt(d?.estimated_commission)}</div></div>
+                                            <div className="border-t border-slate-700 pt-3 grid grid-cols-3 gap-3">
+                                                <div><span className="text-slate-500 text-xs">Agent Commission</span><div className="font-mono font-medium text-emerald-400">{fmt(d?.agent_commission_amount)}</div></div>
+                                                <div><span className="text-slate-500 text-xs">Paid Commission</span><div className="font-mono font-medium text-emerald-400">{fmt(d?.paid_commission)}</div></div>
+                                                <div><span className="text-slate-500 text-xs">Estimated Commission</span><div className="font-mono font-medium text-emerald-400">{fmt(d?.estimated_commission)}</div></div>
                                             </div>
-                                            <div className="flex justify-between"><span className="text-slate-500">Commission Source</span><span className="font-medium">{d?.commission_source || '—'}</span></div>
+                                            <div className="flex justify-between"><span className="text-slate-400">Commission Source</span><span className="font-medium text-slate-200">{d?.commission_source || '—'}</span></div>
                                         </div>
                                     </div>
 
                                     {/* Section 3: Sold Sheet Context */}
                                     <div className="space-y-3">
-                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Sold Sheet Context</h4>
-                                        <div className="bg-slate-50 rounded-lg border border-slate-100 p-4 grid grid-cols-2 gap-3 text-sm">
-                                            <div><span className="text-slate-500">PAID TODAY</span><div className="font-medium">{d?.sold_sheet_paid_today || '—'}</div></div>
-                                            <div><span className="text-slate-500">Post Date</span><div className="font-medium">{d?.sold_sheet_post_date || '—'}</div></div>
-                                            <div><span className="text-slate-500">Agency Pay Date</span><div className="font-medium">{d?.sold_sheet_agency_pay_date || '—'}</div></div>
-                                            <div><span className="text-slate-500">Sold Sheet Commission</span><div className="font-medium font-mono">{d?.sold_sheet_commission || '—'}</div></div>
-                                            <div className="col-span-2"><span className="text-slate-500">Notes</span><div className="font-medium text-sm mt-1">{d?.sold_sheet_notes || '—'}</div></div>
+                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Sold Sheet Context</h4>
+                                        <div className="bg-slate-800 rounded-lg border border-slate-700 p-4 grid grid-cols-2 gap-3 text-sm">
+                                            <div><span className="text-slate-400">PAID TODAY</span><div className="font-medium text-slate-200">{d?.sold_sheet_paid_today || '—'}</div></div>
+                                            <div><span className="text-slate-400">Post Date</span><div className="font-medium text-slate-200">{d?.sold_sheet_post_date || '—'}</div></div>
+                                            <div><span className="text-slate-400">Agency Pay Date</span><div className="font-medium text-slate-200">{d?.sold_sheet_agency_pay_date || '—'}</div></div>
+                                            <div><span className="text-slate-400">Sold Sheet Commission</span><div className="font-medium font-mono text-emerald-400">{d?.sold_sheet_commission || '—'}</div></div>
+                                            <div className="col-span-2"><span className="text-slate-400">Notes</span><div className="font-medium text-sm mt-1 text-slate-300">{d?.sold_sheet_notes || '—'}</div></div>
                                         </div>
                                     </div>
 
                                     {/* Section 4: Comp Rule Status */}
                                     <div className="space-y-3">
-                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Comp Rule Status</h4>
-                                        <div className={`rounded-lg border p-4 text-sm ${d?.has_active_comp_rule ? 'bg-emerald-50 border-emerald-100' : 'bg-red-50 border-red-100'}`}>
+                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Comp Rule Status</h4>
+                                        <div className={`rounded-lg border p-4 text-sm ${d?.has_active_comp_rule ? 'bg-emerald-900/20 border-emerald-800/50' : 'bg-rose-900/20 border-rose-800/50'}`}>
                                             <div className="flex items-center gap-2">
                                                 <span className={`text-lg ${d?.has_active_comp_rule ? '🟢' : '🔴'}`}>{d?.has_active_comp_rule ? '✓' : '✗'}</span>
-                                                <span className="font-medium">
+                                                <span className="font-medium text-slate-200">
                                                     {d?.has_active_comp_rule ? 'Active comp rule exists for this agent' : 'No active comp rule found for this agent'}
                                                 </span>
                                             </div>
                                             {!d?.has_active_comp_rule && (
-                                                <p className="mt-2 text-sm text-red-700">
+                                                <p className="mt-2 text-sm text-rose-400">
                                                     Missing: {d?.carrier_name || drawerItem.carrier_name} / {d?.product_type || drawerItem.product_type} rule for agent.
                                                     Recalculate will fail until a comp rule is created.
                                                 </p>
@@ -691,8 +666,8 @@ export default function AdminCompReviewPage() {
                                     </div>
 
                                     {/* ─── RESOLVE ACTIONS ─── */}
-                                    <div className="space-y-4 border-t border-slate-200 pt-6">
-                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Resolve Actions</h4>
+                                    <div className="space-y-4 border-t border-slate-800 pt-6">
+                                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Resolve Actions</h4>
 
                                         {/* Action Buttons */}
                                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -709,7 +684,7 @@ export default function AdminCompReviewPage() {
                                                 <button
                                                     key={a.action}
                                                     onClick={() => setActiveAction(activeAction === a.action ? null : a.action)}
-                                                    className={`p-3 rounded-lg border text-sm font-medium text-left transition-colors ${activeAction === a.action ? 'border-brand-navy bg-brand-navy/5 text-brand-navy ring-2 ring-brand-navy/20' : 'border-slate-200 hover:bg-slate-50 text-slate-700'}`}
+                                                    className={`p-3 rounded-lg border text-sm font-medium text-left transition-colors ${activeAction === a.action ? 'border-blue-500 bg-blue-900/20 text-blue-400 ring-2 ring-blue-500/20' : 'border-slate-700 hover:bg-slate-800/60 text-slate-300'}`}
                                                 >
                                                     <span className="mr-1">{a.icon}</span> {a.label}
                                                 </button>
@@ -718,8 +693,8 @@ export default function AdminCompReviewPage() {
 
                                         {/* Active Action Panel */}
                                         {activeAction && (
-                                            <div className="bg-slate-50 rounded-lg border border-slate-200 p-4 space-y-3">
-                                                <h5 className="font-semibold text-sm text-slate-800">
+                                            <div className="bg-slate-800 rounded-lg border border-slate-700 p-4 space-y-3">
+                                                <h5 className="font-semibold text-sm text-slate-200">
                                                     {activeAction === 'SET_COMMISSION' ? 'Enter Commission Amount' :
                                                      activeAction === 'RECALCULATE' ? 'Recalculate Compensation' :
                                                      activeAction.replace('MARK_', 'Mark ').replace('_', ' ')}
@@ -727,32 +702,32 @@ export default function AdminCompReviewPage() {
 
                                                 {activeAction === 'SET_COMMISSION' && (
                                                     <div>
-                                                        <label className="block text-[13px] text-slate-600 mb-1">Commission Amount ($)</label>
+                                                        <label className="block text-[13px] text-slate-400 mb-1">Commission Amount ($)</label>
                                                         <input
                                                             type="number" step="0.01" min="0"
                                                             value={commissionAmountInput}
                                                             onChange={e => setCommissionAmountInput(e.target.value)}
                                                             placeholder="0.00"
-                                                            className="w-full border border-slate-200 rounded-lg p-2.5 text-sm font-mono focus:ring-2 focus:ring-brand-accent/50 outline-none"
+                                                            className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm font-mono text-slate-200 placeholder-slate-500 focus:ring-2 focus:ring-blue-500/30 outline-none"
                                                         />
                                                         <p className="text-[11px] text-slate-500 mt-1">Sets agent_commission_amount and commission_source = MANUAL_FINANCE_OVERRIDE. Does NOT mark as paid.</p>
                                                     </div>
                                                 )}
 
                                                 <div>
-                                                    <label className="block text-[13px] font-medium text-slate-700 mb-1">Resolution Note *</label>
+                                                    <label className="block text-[13px] font-medium text-slate-300 mb-1">Resolution Note *</label>
                                                     <textarea
                                                         value={actionNote}
                                                         onChange={e => setActionNote(e.target.value)}
                                                         placeholder="Explain the action taken..."
-                                                        className="w-full border border-slate-200 rounded-lg p-3 text-sm focus:ring-2 focus:ring-brand-accent/50 outline-none"
+                                                        className="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-slate-200 placeholder-slate-500 focus:ring-2 focus:ring-blue-500/30 outline-none"
                                                         rows={2}
                                                         required
                                                     />
                                                 </div>
 
                                                 <div className="flex justify-end gap-2">
-                                                    <button onClick={() => setActiveAction(null)} className="px-4 py-2 text-[13px] font-medium text-slate-500 hover:text-slate-700">Cancel</button>
+                                                    <button onClick={() => setActiveAction(null)} className="px-4 py-2 text-[13px] font-medium text-slate-400 hover:text-slate-200">Cancel</button>
                                                     <button
                                                         onClick={() => {
                                                             if (activeAction === 'RECALCULATE') {
@@ -797,51 +772,52 @@ export default function AdminCompReviewPage() {
                 });
 
                 return (
-                    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm" onClick={e => { if (e.target === e.currentTarget) { setBulkModal(null); setBulkNote(''); } }}>
-                        <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 overflow-hidden">
+                    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm" onClick={e => { if (e.target === e.currentTarget) { setBulkModal(null); setBulkNote(''); } }}>
+                        <div className="bg-slate-900 rounded-2xl shadow-2xl max-w-lg w-full mx-4 overflow-hidden border border-slate-800">
                             {/* Header */}
                             <div className={`px-6 py-4 border-b ${
-                                bulkModal.action === 'MARK_CHARGEBACK' ? 'bg-red-50 border-red-100' :
-                                bulkModal.action === 'RESOLVE_REVIEW' ? 'bg-emerald-50 border-emerald-100' :
-                                'bg-slate-50 border-slate-200'
+                                bulkModal.action === 'MARK_CHARGEBACK' ? 'bg-rose-900/20 border-rose-800/50' :
+                                bulkModal.action === 'RESOLVE_REVIEW' ? 'bg-emerald-900/20 border-emerald-800/50' :
+                                'bg-slate-800 border-slate-700'
                             }`}>
-                                <h3 className="text-lg font-semibold text-slate-800">Confirm Bulk Action</h3>
+                                <h3 className="text-lg font-semibold text-slate-100">Confirm Bulk Action</h3>
                                 <p className={`text-sm mt-0.5 ${
-                                    bulkModal.action === 'MARK_CHARGEBACK' ? 'text-red-700' :
-                                    bulkModal.action === 'RESOLVE_REVIEW' ? 'text-emerald-700' :
-                                    'text-slate-500'
+                                    bulkModal.action === 'MARK_CHARGEBACK' ? 'text-rose-400' :
+                                    bulkModal.action === 'RESOLVE_REVIEW' ? 'text-emerald-400' :
+                                    'text-slate-400'
                                 }`}>{bulkModal.label}</p>
                             </div>
 
                             <div className="px-6 py-5 space-y-4">
                                 {/* Impact Summary */}
-                                <div className="bg-slate-50 rounded-lg border border-slate-200 divide-y divide-slate-200">
+                                <div className="bg-slate-800 rounded-lg border border-slate-700 divide-y divide-slate-700">
                                     <div className="grid grid-cols-2 gap-x-6 gap-y-3 px-4 py-3">
                                         <div>
-                                            <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Rows Affected</p>
-                                            <p className="text-lg font-bold text-slate-800">{affected.length}</p>
+                                            <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Rows Affected</p>
+                                            <p className="text-lg font-bold text-slate-100">{affected.length}</p>
                                         </div>
                                         <div>
-                                            <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Total AP Affected</p>
-                                            <p className="text-lg font-bold text-slate-800">{fmt(totalAP)}</p>
+                                            <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Total AP Affected</p>
+                                            <p className="text-lg font-bold font-mono text-emerald-400">{fmt(totalAP)}</p>
                                         </div>
                                         <div>
-                                            <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Commission Amount</p>
-                                            <p className="text-lg font-bold text-slate-800">{totalComm > 0 ? fmt(totalComm) : '$0.00 (none set)'}</p>
+                                            <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Commission Amount</p>
+                                            <p className="text-lg font-bold font-mono text-emerald-400">{totalComm > 0 ? fmt(totalComm) : '$0.00 (none set)'}</p>
                                         </div>
                                         <div>
-                                            <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Audit Events</p>
-                                            <p className="text-lg font-bold text-emerald-600">✓ Written per row</p>
+                                            <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Audit Events</p>
+                                            <p className="text-lg font-bold text-emerald-400">✓ Written per row</p>
                                         </div>
                                     </div>
 
                                     {/* Current statuses */}
                                     <div className="px-4 py-3">
-                                        <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-1.5">Current Commission Statuses</p>
+                                        <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider mb-1.5">Current Commission Statuses</p>
                                         <div className="flex flex-wrap gap-1.5">
                                             {Object.entries(statusCounts).map(([st, cnt]) => (
-                                                <span key={st} className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium ring-1 ring-inset ${statusBadge(st)}`}>
-                                                    {st} <span className="text-[10px] opacity-70">×{cnt}</span>
+                                                <span key={st} className="inline-flex items-center gap-1">
+                                                    <StatusBadge status={st} size="sm" />
+                                                    <span className="text-[10px] text-slate-500">×{cnt}</span>
                                                 </span>
                                             ))}
                                         </div>
@@ -849,10 +825,10 @@ export default function AdminCompReviewPage() {
 
                                     {/* Review reasons */}
                                     <div className="px-4 py-3">
-                                        <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-1.5">Review Reasons</p>
+                                        <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider mb-1.5">Review Reasons</p>
                                         <div className="flex flex-wrap gap-1.5">
                                             {Object.entries(reasonCounts).sort((a,b) => b[1]-a[1]).slice(0,8).map(([reason, cnt]) => (
-                                                <span key={reason} className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-600">
+                                                <span key={reason} className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-slate-700 text-slate-300">
                                                     {reason} <span className="text-[10px] opacity-70">×{cnt}</span>
                                                 </span>
                                             ))}
@@ -861,36 +837,36 @@ export default function AdminCompReviewPage() {
                                 </div>
 
                                 {/* Status change */}
-                                <div className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
-                                    <p className="text-xs font-semibold text-amber-800 mb-1">Status Change</p>
-                                    <p className="text-sm text-amber-700 font-mono">{bulkModal.statusChange}</p>
+                                <div className="bg-amber-900/20 border border-amber-800/50 rounded-lg px-4 py-3">
+                                    <p className="text-xs font-semibold text-amber-300 mb-1">Status Change</p>
+                                    <p className="text-sm text-amber-400 font-mono">{bulkModal.statusChange}</p>
                                     {bulkModal.payableChange && (
-                                        <p className="text-xs text-red-700 font-semibold mt-1">⚠ Payable totals WILL change — these rows will be excluded from commission payouts.</p>
+                                        <p className="text-xs text-rose-400 font-semibold mt-1">⚠ Payable totals WILL change — these rows will be excluded from commission payouts.</p>
                                     )}
                                     {!bulkModal.payableChange && (
-                                        <p className="text-xs text-emerald-700 mt-1">✓ Payable totals will NOT change.</p>
+                                        <p className="text-xs text-emerald-400 mt-1">✓ Payable totals will NOT change.</p>
                                     )}
                                 </div>
 
                                 {/* Description */}
-                                <p className="text-sm text-slate-600">{bulkModal.description}</p>
+                                <p className="text-sm text-slate-400">{bulkModal.description}</p>
 
                                 {/* Note input */}
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-600 mb-1">Finance Note (required)</label>
+                                    <label className="block text-xs font-semibold text-slate-400 mb-1">Finance Note (required)</label>
                                     <textarea
                                         value={bulkNote}
                                         onChange={e => setBulkNote(e.target.value)}
                                         rows={2}
                                         placeholder="Reason for this bulk action..."
-                                        className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-brand-navy/30 focus:border-brand-navy"
+                                        className="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-700 rounded-lg text-slate-200 placeholder-slate-500 focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
                                     />
                                 </div>
                             </div>
 
                             {/* Footer */}
-                            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-                                <button onClick={() => { setBulkModal(null); setBulkNote(''); }} className="px-4 py-2 text-sm text-slate-500 hover:text-slate-700">
+                            <div className="px-6 py-4 bg-slate-800 border-t border-slate-700 flex items-center justify-between">
+                                <button onClick={() => { setBulkModal(null); setBulkNote(''); }} className="px-4 py-2 text-sm text-slate-400 hover:text-slate-200">
                                     Cancel
                                 </button>
                                 <button

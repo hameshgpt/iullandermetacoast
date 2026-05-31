@@ -22,13 +22,13 @@ export function CommissionStatusTable() {
 
     useEffect(() => { load(); }, [searchParams]);
 
-    if (loading) return <div className="h-32 bg-slate-50 border rounded-xl flex items-center justify-center text-slate-400">Loading...</div>;
+    if (loading) return <div className="h-32 bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-center text-slate-400">Loading...</div>;
 
     return (
-        <div className="bg-white border rounded-xl overflow-hidden shadow-sm">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
             <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                    <thead className="bg-slate-50 text-slate-500 border-b">
+                    <thead className="bg-slate-950/60 text-slate-400 border-b border-slate-800">
                         <tr>
                             <th className="px-4 py-3 font-medium">Policy</th>
                             <th className="px-4 py-3 font-medium">Carrier</th>
@@ -38,20 +38,20 @@ export function CommissionStatusTable() {
                             <th className="px-4 py-3 font-medium text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y">
+                    <tbody className="divide-y divide-slate-800">
                         {data.map((row, i) => (
-                            <tr key={i} className="hover:bg-slate-50">
+                            <tr key={i} className="hover:bg-slate-800/40 transition-colors">
                                 <td className="px-4 py-3">
-                                    <div className="font-medium text-slate-900">{row.policy_number || 'Unknown'}</div>
-                                    <div className="text-xs font-mono text-slate-400">{row.id.split('-')[0]}...</div>
+                                    <div className="font-medium text-slate-200">{row.policy_number || 'Unknown'}</div>
+                                    <div className="text-xs font-mono text-slate-500">{row.id.split('-')[0]}...</div>
                                 </td>
-                                <td className="px-4 py-3 text-slate-600">{row.carrier_name || row.carrier_id}</td>
-                                <td className="px-4 py-3 text-slate-600">{row.agent_first_name} {row.agent_last_name}</td>
+                                <td className="px-4 py-3 text-slate-300">{row.carrier_name || row.carrier_id}</td>
+                                <td className="px-4 py-3 text-slate-300">{row.agent_first_name} {row.agent_last_name}</td>
                                 <td className="px-4 py-3">
                                     <span className={`px-2 py-0.5 rounded text-xs font-medium border ${
-                                        row.commission_status === 'PAID' ? 'bg-emerald-50 text-emerald-700 border-emerald-100' :
-                                        row.commission_status === 'CHARGEBACK' ? 'bg-rose-50 text-rose-700 border-rose-100' :
-                                        'bg-amber-50 text-amber-700 border-amber-100'
+                                        row.commission_status === 'PAID' ? 'bg-emerald-900/40 text-emerald-400 border-emerald-800' :
+                                        row.commission_status === 'CHARGEBACK' ? 'bg-rose-900/40 text-rose-400 border-rose-800' :
+                                        'bg-amber-900/40 text-amber-300 border-amber-800'
                                     }`}>
                                         {row.commission_status}
                                     </span>
@@ -60,10 +60,10 @@ export function CommissionStatusTable() {
                                     {row.commission_status_updated_at ? new Date(row.commission_status_updated_at).toLocaleString() : 'Never'}
                                 </td>
                                 <td className="px-4 py-3 text-right space-x-3">
-                                    <Link href={`/admin/finance/commission-status/${row.id}`} className="text-slate-600 hover:text-slate-800 font-medium text-xs">
+                                    <Link href={`/admin/finance/commission-status/${row.id}`} className="text-slate-400 hover:text-slate-200 font-medium text-xs transition-colors">
                                         View History
                                     </Link>
-                                    <button onClick={() => setSelectedRecord(row)} className="text-blue-600 hover:text-blue-800 font-medium text-xs">
+                                    <button onClick={() => setSelectedRecord(row)} className="text-blue-400 hover:text-blue-300 font-medium text-xs transition-colors">
                                         Update Status
                                     </button>
                                 </td>

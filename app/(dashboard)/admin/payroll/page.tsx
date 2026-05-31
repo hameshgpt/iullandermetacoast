@@ -8,6 +8,7 @@ import {
     ChevronRight, Loader2, RefreshCw, FileText, CheckCircle2,
     Info, ArrowRight, LayoutList, Receipt
 } from 'lucide-react';
+import { StatusBadge } from '@/components/ui/status-badge';
 
 interface PayrollDashboard {
     eligible: {
@@ -145,7 +146,7 @@ export default function PayrollPage() {
             <div className="p-8 max-w-7xl mx-auto flex items-center justify-center min-h-[60vh]">
                 <div className="flex flex-col items-center gap-3">
                     <Loader2 className="h-8 w-8 animate-spin text-brand-accent" />
-                    <p className="text-sm text-slate-500">Loading payroll dashboard...</p>
+                    <p className="text-sm text-slate-400">Loading payroll dashboard...</p>
                 </div>
             </div>
         );
@@ -154,10 +155,10 @@ export default function PayrollPage() {
     if (error) {
         return (
             <div className="p-8 max-w-7xl mx-auto">
-                <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
-                    <AlertTriangle className="h-8 w-8 text-red-500 mx-auto mb-3" />
-                    <p className="text-red-800 font-medium">{error}</p>
-                    <button onClick={fetchData} className="mt-4 text-sm text-red-600 hover:text-red-800 underline">
+                <div className="bg-rose-950/40 border border-rose-800 rounded-xl p-6 text-center">
+                    <AlertTriangle className="h-8 w-8 text-rose-400 mx-auto mb-3" />
+                    <p className="text-rose-300 font-medium">{error}</p>
+                    <button onClick={fetchData} className="mt-4 text-sm text-rose-400 hover:text-rose-300 underline">
                         Try again
                     </button>
                 </div>
@@ -174,13 +175,13 @@ export default function PayrollPage() {
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight text-slate-900">Payroll</h1>
-                    <p className="text-slate-500 mt-1">Commission payroll management — review, approve, and track agent payments</p>
+                    <h1 className="text-3xl font-bold tracking-tight text-slate-100">Payroll</h1>
+                    <p className="text-slate-400 mt-1">Commission payroll management — review, approve, and track agent payments</p>
                 </div>
                 <div className="flex items-center gap-3">
                     <button
                         onClick={fetchData}
-                        className="inline-flex items-center gap-2 px-3 py-2 text-sm border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-600 transition-colors"
+                        className="inline-flex items-center gap-2 px-3 py-2 text-sm border border-slate-700 rounded-lg hover:bg-slate-800 text-slate-400 transition-colors"
                     >
                         <RefreshCw className="h-4 w-4" />
                         Refresh
@@ -240,10 +241,10 @@ export default function PayrollPage() {
             {/* STATE-SPECIFIC WARNINGS                                           */}
             {/* ================================================================= */}
             {data.eligible.active.count === 0 && data.draft_batch.count === 0 && (
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3">
-                    <Info className="h-5 w-5 text-slate-400 mt-0.5 flex-shrink-0" />
+                <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-4 flex items-start gap-3">
+                    <Info className="h-5 w-5 text-slate-500 mt-0.5 flex-shrink-0" />
                     <div>
-                        <p className="text-sm font-medium text-slate-700">No pending payroll batch</p>
+                        <p className="text-sm font-medium text-slate-300">No pending payroll batch</p>
                         <p className="text-xs text-slate-500 mt-0.5">
                             All currently recorded payable commissions have either been paid, held, or are not yet eligible. No commissions are currently ready for payment.
                         </p>
@@ -252,9 +253,9 @@ export default function PayrollPage() {
             )}
 
             {data.paid.lifetime > 0 && (
-                <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-start gap-3">
+                <div className="bg-blue-950/40 border border-blue-800/50 rounded-xl p-4 flex items-start gap-3">
                     <Info className="h-5 w-5 text-blue-400 mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-blue-700">
+                    <p className="text-sm text-blue-300">
                         Payments shown here were recorded from external bank activity. The CRM does not move money.
                     </p>
                 </div>
@@ -270,50 +271,48 @@ export default function PayrollPage() {
                     subtitle={`${data.eligible.active.count} commissions • ${fmt(data.eligible.active.amount)}`}
                     color="emerald"
                 />
-                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden mt-3 shadow-xl">
                     {data.eligible.by_agent.filter(a => a.is_active && a.agent_status === 'ACTIVE').length > 0 ? (
                         <div className="overflow-x-auto">
-                            <table className="min-w-full divide-y divide-slate-200">
-                                <thead className="bg-slate-50">
+                            <table className="min-w-full divide-y divide-slate-800">
+                                <thead className="bg-slate-950/60">
                                     <tr>
-                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Agent</th>
-                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
-                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Eligible Count</th>
-                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Eligible Unpaid</th>
+                                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Agent</th>
+                                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Status</th>
+                                        <th className="px-4 py-3 text-right text-xs font-semibold text-slate-400 uppercase tracking-wider">Eligible Count</th>
+                                        <th className="px-4 py-3 text-right text-xs font-semibold text-slate-400 uppercase tracking-wider">Eligible Unpaid</th>
                                         {data.paid_by_agent.length > 0 && (
                                             <>
-                                                <th className="px-4 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">MTD Paid</th>
-                                                <th className="px-4 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">YTD Paid</th>
-                                                <th className="px-4 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Lifetime Paid</th>
-                                                <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Last Payment</th>
-                                                <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Bank Ref</th>
+                                                <th className="px-4 py-3 text-right text-xs font-semibold text-slate-400 uppercase tracking-wider">MTD Paid</th>
+                                                <th className="px-4 py-3 text-right text-xs font-semibold text-slate-400 uppercase tracking-wider">YTD Paid</th>
+                                                <th className="px-4 py-3 text-right text-xs font-semibold text-slate-400 uppercase tracking-wider">Lifetime Paid</th>
+                                                <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Last Payment</th>
+                                                <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Bank Ref</th>
                                             </>
                                         )}
                                     </tr>
                                 </thead>
-                                <tbody className="bg-white divide-y divide-slate-100">
+                                <tbody className="divide-y divide-slate-800">
                                     {data.eligible.by_agent
                                         .filter(a => a.is_active && a.agent_status === 'ACTIVE')
                                         .map(agent => {
                                             const paidData = data.paid_by_agent.find(p => p.agent_id === agent.agent_id);
                                             return (
-                                                <tr key={agent.agent_id} className="hover:bg-slate-50 transition-colors">
+                                                <tr key={agent.agent_id} className="hover:bg-slate-800/40 transition-colors">
                                                     <td className="px-4 py-3">
-                                                        <div className="font-medium text-slate-900">{agent.agent_name}</div>
+                                                        <div className="font-medium text-slate-200">{agent.agent_name}</div>
                                                         <div className="text-xs text-slate-500">{agent.agent_email}</div>
                                                     </td>
                                                     <td className="px-4 py-3">
-                                                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                            Active
-                                                        </span>
+                                                        <StatusBadge status="Active" />
                                                     </td>
-                                                    <td className="px-4 py-3 text-right text-sm text-slate-700">{agent.count}</td>
-                                                    <td className="px-4 py-3 text-right text-sm font-semibold text-emerald-700">{fmt(agent.amount)}</td>
+                                                    <td className="px-4 py-3 text-right text-sm text-slate-300">{agent.count}</td>
+                                                    <td className="px-4 py-3 text-right text-sm font-semibold text-emerald-400 font-mono">{fmt(agent.amount)}</td>
                                                     {data.paid_by_agent.length > 0 && (
                                                         <>
-                                                            <td className="px-4 py-3 text-right text-sm text-slate-600">{fmt(paidData?.mtd || 0)}</td>
-                                                            <td className="px-4 py-3 text-right text-sm text-slate-600">{fmt(paidData?.ytd || 0)}</td>
-                                                            <td className="px-4 py-3 text-right text-sm text-slate-600">{fmt(paidData?.lifetime || 0)}</td>
+                                                            <td className="px-4 py-3 text-right text-sm text-slate-400 font-mono">{fmt(paidData?.mtd || 0)}</td>
+                                                            <td className="px-4 py-3 text-right text-sm text-slate-400 font-mono">{fmt(paidData?.ytd || 0)}</td>
+                                                            <td className="px-4 py-3 text-right text-sm text-slate-400 font-mono">{fmt(paidData?.lifetime || 0)}</td>
                                                             <td className="px-4 py-3 text-sm text-slate-500">
                                                                 {paidData?.last_payment_date
                                                                     ? new Date(paidData.last_payment_date).toLocaleDateString()
@@ -328,17 +327,17 @@ export default function PayrollPage() {
                                             );
                                         })}
                                 </tbody>
-                                <tfoot className="bg-slate-50">
+                                <tfoot className="bg-slate-950/60">
                                     <tr>
-                                        <td className="px-4 py-3 font-semibold text-slate-700">Total</td>
+                                        <td className="px-4 py-3 font-semibold text-slate-300">Total</td>
                                         <td className="px-4 py-3"></td>
-                                        <td className="px-4 py-3 text-right font-semibold text-slate-700">{data.eligible.active.count}</td>
-                                        <td className="px-4 py-3 text-right font-bold text-emerald-700">{fmt(data.eligible.active.amount)}</td>
+                                        <td className="px-4 py-3 text-right font-semibold text-slate-300">{data.eligible.active.count}</td>
+                                        <td className="px-4 py-3 text-right font-bold text-emerald-400 font-mono">{fmt(data.eligible.active.amount)}</td>
                                         {data.paid_by_agent.length > 0 && (
                                             <>
-                                                <td className="px-4 py-3 text-right font-semibold text-slate-600">{fmt(data.paid.mtd)}</td>
-                                                <td className="px-4 py-3 text-right font-semibold text-slate-600">{fmt(data.paid.ytd)}</td>
-                                                <td className="px-4 py-3 text-right font-semibold text-slate-600">{fmt(data.paid.lifetime)}</td>
+                                                <td className="px-4 py-3 text-right font-semibold text-slate-400 font-mono">{fmt(data.paid.mtd)}</td>
+                                                <td className="px-4 py-3 text-right font-semibold text-slate-400 font-mono">{fmt(data.paid.ytd)}</td>
+                                                <td className="px-4 py-3 text-right font-semibold text-slate-400 font-mono">{fmt(data.paid.lifetime)}</td>
                                                 <td className="px-4 py-3" colSpan={2}></td>
                                             </>
                                         )}
@@ -349,7 +348,7 @@ export default function PayrollPage() {
                     ) : (
                         <div className="p-8 text-center">
                             <CheckCircle2 className="h-8 w-8 text-emerald-400 mx-auto mb-2" />
-                            <p className="text-sm font-medium text-slate-700">No commissions are currently ready for payment</p>
+                            <p className="text-sm font-medium text-slate-300">No commissions are currently ready for payment</p>
                             <p className="text-xs text-slate-500 mt-1">All eligible commissions have been processed or are held for review.</p>
                         </div>
                     )}
@@ -369,26 +368,26 @@ export default function PayrollPage() {
                     color="indigo"
                 />
                 {data.draft_batch.count > 0 ? (
-                    <div className="bg-white border border-indigo-200 rounded-xl overflow-hidden mt-3">
-                        <div className="p-4 border-b bg-indigo-50 flex items-center justify-between">
+                    <div className="bg-slate-900 border border-indigo-800/50 rounded-xl overflow-hidden mt-3 shadow-xl">
+                        <div className="p-4 border-b border-indigo-800/50 bg-indigo-950/40 flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <FileText className="h-4 w-4 text-indigo-600" />
-                                <h3 className="font-semibold text-indigo-800">Draft Payroll Batch — Pending Finance Review</h3>
+                                <FileText className="h-4 w-4 text-indigo-400" />
+                                <h3 className="font-semibold text-indigo-300">Draft Payroll Batch — Pending Finance Review</h3>
                             </div>
                             <div className="flex items-center gap-3">
-                                <span className="text-sm text-indigo-600 font-medium">{fmt(data.draft_batch.amount)}</span>
+                                <span className="text-sm text-indigo-400 font-medium font-mono">{fmt(data.draft_batch.amount)}</span>
                                 {data.draft_batch.batch_id && (
                                     <>
                                         <Link
                                             href={`/api/admin/payroll/export?batch_id=${data.draft_batch.batch_id}&format=csv&type=summary`}
-                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-emerald-400 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors"
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-emerald-600 rounded-lg bg-emerald-950/40 text-emerald-400 hover:bg-emerald-900/40 transition-colors"
                                         >
                                             <Download className="h-3.5 w-3.5" />
                                             Wire Summary (for bank)
                                         </Link>
                                         <Link
                                             href={`/api/admin/payroll/export?batch_id=${data.draft_batch.batch_id}&format=csv&type=detail`}
-                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-300 rounded-lg bg-white text-slate-600 hover:bg-slate-50 transition-colors"
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-slate-700 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors"
                                         >
                                             <Download className="h-3.5 w-3.5" />
                                             Payroll Detail (backup)
@@ -397,48 +396,48 @@ export default function PayrollPage() {
                                 )}
                             </div>
                         </div>
-                        <div className="px-4 py-2 bg-emerald-50 border-b border-emerald-200">
-                            <p className="text-xs text-emerald-800">
+                        <div className="px-4 py-2 bg-emerald-950/30 border-b border-emerald-800/40">
+                            <p className="text-xs text-emerald-400">
                                 <strong>Use Wire Summary Export for bank payments.</strong> Payroll Detail Export is for backup/audit only and must not be used to determine payment amounts.
                             </p>
                         </div>
                         {data.draft_batch.batch_title && (
-                            <div className="px-4 py-2 bg-indigo-50/50 border-b border-indigo-100 text-xs text-indigo-600">
+                            <div className="px-4 py-2 bg-indigo-950/20 border-b border-indigo-800/30 text-xs text-indigo-400">
                                 {data.draft_batch.batch_title} • {data.draft_batch.pay_period}
                             </div>
                         )}
                         <div className="overflow-x-auto">
-                            <table className="min-w-full divide-y divide-indigo-100">
-                                <thead className="bg-indigo-50/30">
+                            <table className="min-w-full divide-y divide-slate-800">
+                                <thead className="bg-slate-950/60">
                                     <tr>
-                                        <th className="px-4 py-3 text-left text-xs font-medium text-indigo-500 uppercase tracking-wider">Agent</th>
-                                        <th className="px-4 py-3 text-right text-xs font-medium text-indigo-500 uppercase tracking-wider">Commissions</th>
-                                        <th className="px-4 py-3 text-right text-xs font-medium text-indigo-500 uppercase tracking-wider">Wire Amount</th>
+                                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Agent</th>
+                                        <th className="px-4 py-3 text-right text-xs font-semibold text-slate-400 uppercase tracking-wider">Commissions</th>
+                                        <th className="px-4 py-3 text-right text-xs font-semibold text-slate-400 uppercase tracking-wider">Wire Amount</th>
                                     </tr>
                                 </thead>
-                                <tbody className="bg-white divide-y divide-indigo-50">
+                                <tbody className="divide-y divide-slate-800">
                                     {data.draft_batch.agents.map(agent => (
-                                        <tr key={agent.agent_id} className="hover:bg-indigo-50/30 transition-colors">
+                                        <tr key={agent.agent_id} className="hover:bg-slate-800/40 transition-colors">
                                             <td className="px-4 py-3">
-                                                <div className="font-medium text-slate-900">{agent.agent_name}</div>
+                                                <div className="font-medium text-slate-200">{agent.agent_name}</div>
                                                 <div className="text-xs text-slate-500">{agent.agent_email}</div>
                                             </td>
-                                            <td className="px-4 py-3 text-right text-sm text-slate-700">{agent.count}</td>
-                                            <td className="px-4 py-3 text-right text-sm font-semibold text-indigo-700">{fmt(agent.amount)}</td>
+                                            <td className="px-4 py-3 text-right text-sm text-slate-300">{agent.count}</td>
+                                            <td className="px-4 py-3 text-right text-sm font-semibold text-indigo-400 font-mono">{fmt(agent.amount)}</td>
                                         </tr>
                                     ))}
                                 </tbody>
-                                <tfoot className="bg-indigo-50/50">
+                                <tfoot className="bg-slate-950/60">
                                     <tr>
-                                        <td className="px-4 py-3 font-semibold text-slate-700">Total</td>
-                                        <td className="px-4 py-3 text-right font-semibold text-slate-700">{data.draft_batch.count}</td>
-                                        <td className="px-4 py-3 text-right font-bold text-indigo-700">{fmt(data.draft_batch.amount)}</td>
+                                        <td className="px-4 py-3 font-semibold text-slate-300">Total</td>
+                                        <td className="px-4 py-3 text-right font-semibold text-slate-300">{data.draft_batch.count}</td>
+                                        <td className="px-4 py-3 text-right font-bold text-indigo-400 font-mono">{fmt(data.draft_batch.amount)}</td>
                                     </tr>
                                 </tfoot>
                             </table>
                         </div>
-                        <div className="px-4 py-3 bg-amber-50 border-t border-amber-200">
-                            <p className="text-xs text-amber-700">
+                        <div className="px-4 py-3 bg-amber-950/30 border-t border-amber-800/40">
+                            <p className="text-xs text-amber-300">
                                 <AlertTriangle className="h-3.5 w-3.5 inline mr-1" />
                                 <strong>DO NOT PAY YET.</strong> This batch is in DRAFT status pending finance review.
                                 Download the Wire Export CSV to review, then approve before sending bank payments.
@@ -446,7 +445,7 @@ export default function PayrollPage() {
                         </div>
                     </div>
                 ) : (
-                    <div className="bg-white border border-slate-200 rounded-xl p-6 mt-3 text-center">
+                    <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 mt-3 text-center shadow-xl">
                         <p className="text-sm text-slate-500">No draft batch currently pending. Create a new pay period to start a payroll cycle.</p>
                     </div>
                 )}
@@ -465,14 +464,14 @@ export default function PayrollPage() {
                     />
                     <div className="space-y-3 mt-3">
                         {/* Period totals */}
-                        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                            <div className="p-4 border-b bg-slate-50 flex items-center justify-between">
-                                <h3 className="font-semibold text-slate-800">Payment Period Totals</h3>
+                        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
+                            <div className="p-4 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between">
+                                <h3 className="font-semibold text-slate-200">Payment Period Totals</h3>
                                 <Link href="/admin/finance/disbursements" className="text-xs text-brand-accent hover:underline flex items-center gap-1">
                                     View Disbursements <ArrowRight className="h-3 w-3" />
                                 </Link>
                             </div>
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-slate-100">
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-slate-800">
                                 <PeriodStat label="Week-to-Date" value={fmt(data.paid.wtd)} />
                                 <PeriodStat label="Month-to-Date" value={fmt(data.paid.mtd)} />
                                 <PeriodStat label="Year-to-Date" value={fmt(data.paid.ytd)} />
@@ -482,14 +481,14 @@ export default function PayrollPage() {
 
                         {/* Batch status */}
                         {data.batches.total > 0 && (
-                            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                                <div className="p-4 border-b bg-slate-50 flex items-center justify-between">
-                                    <h3 className="font-semibold text-slate-800">Payout Batch Status</h3>
+                            <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
+                                <div className="p-4 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between">
+                                    <h3 className="font-semibold text-slate-200">Payout Batch Status</h3>
                                     <Link href="/admin/finance/payout-batches" className="text-xs text-brand-accent hover:underline flex items-center gap-1">
                                         View All Batches <ArrowRight className="h-3 w-3" />
                                     </Link>
                                 </div>
-                                <div className="grid grid-cols-2 md:grid-cols-5 gap-px bg-slate-100">
+                                <div className="grid grid-cols-2 md:grid-cols-5 gap-px bg-slate-800">
                                     <PeriodStat label="Draft" value={String(data.batches.draft)} />
                                     <PeriodStat label="Approved" value={String(data.batches.approved)} />
                                     <PeriodStat label="Paid" value={String(data.batches.paid)} />
@@ -497,7 +496,7 @@ export default function PayrollPage() {
                                     <PeriodStat label="Total" value={String(data.batches.total)} />
                                 </div>
                                 {closedBatches > 0 && (
-                                    <div className="px-4 py-2 bg-slate-50 border-t text-xs text-slate-500">
+                                    <div className="px-4 py-2 bg-slate-950/60 border-t border-slate-800 text-xs text-slate-500">
                                         {closedBatches === data.batches.total
                                             ? `All ${closedBatches} batches are closed/historical. Total paid through disbursement trail: ${fmt(data.paid.lifetime)}`
                                             : `${closedBatches} of ${data.batches.total} batches are closed/historical.`}
@@ -523,24 +522,24 @@ export default function PayrollPage() {
                     <div className="space-y-3 mt-3">
                         {/* Held Agents */}
                         {data.held.agents.length > 0 && (
-                            <div className="bg-white border border-amber-200 rounded-xl overflow-hidden">
-                                <div className="p-4 border-b bg-amber-50 flex items-center gap-2">
-                                    <ShieldAlert className="h-4 w-4 text-amber-600" />
-                                    <h3 className="font-semibold text-amber-800">Held — Pending Finance Decision</h3>
-                                    <span className="ml-auto text-sm text-amber-600 font-medium">{fmt(data.held.amount)}</span>
+                            <div className="bg-slate-900 border border-amber-800/50 rounded-xl overflow-hidden shadow-xl">
+                                <div className="p-4 border-b border-amber-800/50 bg-amber-950/30 flex items-center gap-2">
+                                    <ShieldAlert className="h-4 w-4 text-amber-400" />
+                                    <h3 className="font-semibold text-amber-300">Held — Pending Finance Decision</h3>
+                                    <span className="ml-auto text-sm text-amber-400 font-medium font-mono">{fmt(data.held.amount)}</span>
                                 </div>
-                                <div className="divide-y divide-amber-100">
+                                <div className="divide-y divide-slate-800">
                                     {data.held.agents.map(agent => (
-                                        <div key={agent.agent_id} className="px-4 py-3 flex items-center justify-between">
+                                        <div key={agent.agent_id} className="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 transition-colors">
                                             <div>
-                                                <span className="font-medium text-slate-800">{agent.agent_name}</span>
+                                                <span className="font-medium text-slate-200">{agent.agent_name}</span>
                                                 <span className="ml-2 text-xs text-slate-500">{agent.agent_email}</span>
-                                                <span className="ml-3 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">
+                                                <span className="ml-3 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-900/40 text-amber-300 border border-amber-700/50">
                                                     {agent.hold_reason}
                                                 </span>
                                             </div>
                                             <div className="text-right">
-                                                <span className="text-sm font-semibold text-amber-700">{fmt(agent.amount)}</span>
+                                                <span className="text-sm font-semibold text-amber-300 font-mono">{fmt(agent.amount)}</span>
                                                 <span className="text-xs text-slate-500 ml-2">({agent.count} commissions)</span>
                                             </div>
                                         </div>
@@ -551,22 +550,22 @@ export default function PayrollPage() {
 
                         {/* Excluded */}
                         {data.excluded.items.length > 0 && (
-                            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                                <div className="p-4 border-b bg-slate-50 flex items-center gap-2">
+                            <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
+                                <div className="p-4 border-b border-slate-800 bg-slate-950/60 flex items-center gap-2">
                                     <Ban className="h-4 w-4 text-slate-500" />
-                                    <h3 className="font-semibold text-slate-700">Excluded from Payroll</h3>
-                                    <span className="ml-auto text-sm text-slate-500">{fmt(data.excluded.amount)}</span>
+                                    <h3 className="font-semibold text-slate-300">Excluded from Payroll</h3>
+                                    <span className="ml-auto text-sm text-slate-400 font-mono">{fmt(data.excluded.amount)}</span>
                                 </div>
-                                <div className="divide-y divide-slate-100">
+                                <div className="divide-y divide-slate-800">
                                     {data.excluded.items.map(item => (
-                                        <div key={item.commission_id} className="px-4 py-3 flex items-center justify-between">
+                                        <div key={item.commission_id} className="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 transition-colors">
                                             <div>
-                                                <span className="text-sm text-slate-700">{item.agent_name}</span>
-                                                <span className="ml-3 font-mono text-xs text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                                                <span className="text-sm text-slate-300">{item.agent_name}</span>
+                                                <span className="ml-3 font-mono text-xs text-slate-500 bg-slate-800 px-2 py-0.5 rounded">
                                                     {item.exclusion_reason}
                                                 </span>
                                             </div>
-                                            <span className="text-sm text-slate-500">{fmt(item.amount)}</span>
+                                            <span className="text-sm text-slate-400 font-mono">{fmt(item.amount)}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -587,21 +586,21 @@ export default function PayrollPage() {
                         subtitle={`${data.eligible.by_agent.filter(a => !a.is_active || a.agent_status !== 'ACTIVE').length} agents with eligible commissions but non-active status`}
                         color="rose"
                     />
-                    <div className="bg-white border border-rose-200 rounded-xl overflow-hidden mt-3">
-                        <div className="divide-y divide-rose-100">
+                    <div className="bg-slate-900 border border-rose-800/50 rounded-xl overflow-hidden mt-3 shadow-xl">
+                        <div className="divide-y divide-slate-800">
                             {data.eligible.by_agent
                                 .filter(a => !a.is_active || a.agent_status !== 'ACTIVE')
                                 .map(agent => (
-                                    <div key={agent.agent_id} className="px-4 py-3 flex items-center justify-between">
+                                    <div key={agent.agent_id} className="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 transition-colors">
                                         <div>
-                                            <span className="font-medium text-slate-800">{agent.agent_name}</span>
+                                            <span className="font-medium text-slate-200">{agent.agent_name}</span>
                                             <span className="ml-2 text-xs text-slate-500">{agent.agent_email}</span>
-                                            <span className="ml-3 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-700">
+                                            <span className="ml-3 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-rose-900/40 text-rose-300 border border-rose-700/50">
                                                 {agent.agent_status}
                                             </span>
                                         </div>
                                         <div className="text-right">
-                                            <span className="text-sm font-semibold text-rose-700">{fmt(agent.amount)}</span>
+                                            <span className="text-sm font-semibold text-rose-400 font-mono">{fmt(agent.amount)}</span>
                                             <span className="text-xs text-slate-500 ml-2">({agent.count} commissions)</span>
                                         </div>
                                     </div>
@@ -614,32 +613,32 @@ export default function PayrollPage() {
             {/* ================================================================= */}
             {/* Finance Quick Links                                               */}
             {/* ================================================================= */}
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                <div className="p-4 border-b bg-slate-50">
-                    <h2 className="font-semibold text-slate-800">Finance Operations</h2>
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div className="p-4 border-b border-slate-800 bg-slate-950/60">
+                    <h2 className="font-semibold text-slate-200">Finance Operations</h2>
                     <p className="text-xs text-slate-500 mt-0.5">Manage pay periods, batches, disbursements, and reconciliation</p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-100">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-800">
                     {FINANCE_LINKS.map(link => {
                         const IconComponent = link.icon;
                         return (
                             <Link
                                 key={link.href}
                                 href={link.href}
-                                className="bg-white p-4 flex items-center justify-between hover:bg-slate-50 transition-colors group"
+                                className="bg-slate-900 p-4 flex items-center justify-between hover:bg-slate-800/40 transition-colors group"
                             >
                                 <div className="flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center group-hover:bg-brand-accent/10 transition-colors">
-                                        <IconComponent className="h-4 w-4 text-slate-500 group-hover:text-brand-accent transition-colors" />
+                                    <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center group-hover:bg-brand-accent/10 transition-colors">
+                                        <IconComponent className="h-4 w-4 text-slate-400 group-hover:text-brand-accent transition-colors" />
                                     </div>
                                     <div>
-                                        <div className="font-medium text-slate-800 group-hover:text-brand-accent transition-colors">
+                                        <div className="font-medium text-slate-200 group-hover:text-brand-accent transition-colors">
                                             {link.label}
                                         </div>
                                         <div className="text-xs text-slate-500 mt-0.5">{link.description}</div>
                                     </div>
                                 </div>
-                                <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-brand-accent transition-colors" />
+                                <ChevronRight className="h-4 w-4 text-slate-600 group-hover:text-brand-accent transition-colors" />
                             </Link>
                         );
                     })}
@@ -649,26 +648,26 @@ export default function PayrollPage() {
             {/* ================================================================= */}
             {/* Payroll Workflow Guide (Option A — linked steps)                   */}
             {/* ================================================================= */}
-            <div className="bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 rounded-xl p-6">
-                <h3 className="font-semibold text-slate-700 mb-1">Payroll Workflow Guide</h3>
+            <div className="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+                <h3 className="font-semibold text-slate-200 mb-1">Payroll Workflow Guide</h3>
                 <p className="text-xs text-slate-500 mb-4">Follow these steps to process a payroll cycle. Click each step to navigate to the relevant page.</p>
-                <div className="flex flex-wrap gap-2 items-center text-sm text-slate-600">
+                <div className="flex flex-wrap gap-2 items-center text-sm text-slate-400">
                     {WORKFLOW_STEPS.map((step, i) => (
                         <React.Fragment key={step.num}>
-                            {i > 0 && <ChevronRight className="h-4 w-4 text-slate-300 flex-shrink-0" />}
+                            {i > 0 && <ChevronRight className="h-4 w-4 text-slate-600 flex-shrink-0" />}
                             {step.href ? (
                                 <Link
                                     href={step.href}
-                                    className="flex items-center gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 hover:border-brand-accent hover:shadow-sm transition-all group"
+                                    className="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 hover:border-brand-accent hover:shadow-sm transition-all group"
                                 >
                                     <span className="w-5 h-5 rounded-full bg-brand-accent text-white text-xs flex items-center justify-center font-bold">
                                         {step.num}
                                     </span>
-                                    <span className="text-xs font-medium group-hover:text-brand-accent transition-colors">{step.label}</span>
+                                    <span className="text-xs font-medium text-slate-300 group-hover:text-brand-accent transition-colors">{step.label}</span>
                                 </Link>
                             ) : (
-                                <div className="flex items-center gap-2 bg-white border border-dashed border-slate-300 rounded-lg px-3 py-2 opacity-70">
-                                    <span className="w-5 h-5 rounded-full bg-slate-400 text-white text-xs flex items-center justify-center font-bold">
+                                <div className="flex items-center gap-2 bg-slate-800/50 border border-dashed border-slate-600 rounded-lg px-3 py-2 opacity-70">
+                                    <span className="w-5 h-5 rounded-full bg-slate-600 text-white text-xs flex items-center justify-center font-bold">
                                         {step.num}
                                     </span>
                                     <span className="text-xs font-medium text-slate-500">{step.label}</span>
@@ -694,30 +693,30 @@ function SummaryCard({ title, value, subtitle, icon, color }: {
     color: 'emerald' | 'amber' | 'slate' | 'blue' | 'indigo' | 'rose';
 }) {
     const colors: Record<string, string> = {
-        emerald: 'bg-emerald-50 text-emerald-600 border-emerald-200',
-        amber: 'bg-amber-50 text-amber-600 border-amber-200',
-        slate: 'bg-slate-50 text-slate-600 border-slate-200',
-        blue: 'bg-blue-50 text-blue-600 border-blue-200',
-        indigo: 'bg-indigo-50 text-indigo-600 border-indigo-200',
-        rose: 'bg-rose-50 text-rose-600 border-rose-200',
+        emerald: 'bg-slate-900 border-emerald-800/50 text-emerald-400',
+        amber: 'bg-slate-900 border-amber-800/50 text-amber-400',
+        slate: 'bg-slate-900 border-slate-700 text-slate-400',
+        blue: 'bg-slate-900 border-blue-800/50 text-blue-400',
+        indigo: 'bg-slate-900 border-indigo-800/50 text-indigo-400',
+        rose: 'bg-slate-900 border-rose-800/50 text-rose-400',
     };
     const valueColors: Record<string, string> = {
-        emerald: 'text-emerald-700',
-        amber: 'text-amber-700',
-        slate: 'text-slate-700',
-        blue: 'text-blue-700',
-        indigo: 'text-indigo-700',
-        rose: 'text-rose-700',
+        emerald: 'text-emerald-400',
+        amber: 'text-amber-300',
+        slate: 'text-slate-200',
+        blue: 'text-blue-400',
+        indigo: 'text-indigo-400',
+        rose: 'text-rose-400',
     };
 
     return (
-        <div className={`rounded-xl border p-4 ${colors[color]} transition-shadow hover:shadow-md`}>
+        <div className={`rounded-xl border p-4 ${colors[color]} transition-all hover:shadow-lg hover:border-slate-600 shadow-xl`}>
             <div className="flex items-center gap-2 mb-1.5">
                 {icon}
-                <span className="text-xs font-medium uppercase tracking-wider">{title}</span>
+                <span className="text-xs font-semibold uppercase tracking-wider">{title}</span>
             </div>
-            <div className={`text-xl font-bold ${valueColors[color]}`}>{value}</div>
-            <div className="text-xs mt-0.5 opacity-70">{subtitle}</div>
+            <div className={`text-xl font-bold font-mono ${valueColors[color]}`}>{value}</div>
+            <div className="text-xs mt-0.5 text-slate-500">{subtitle}</div>
         </div>
     );
 }
@@ -743,7 +742,7 @@ function SectionHeader({ letter, title, subtitle, color }: {
                 {letter}
             </span>
             <div>
-                <h2 className="text-lg font-semibold text-slate-800">{title}</h2>
+                <h2 className="text-lg font-semibold text-slate-200">{title}</h2>
                 <p className="text-xs text-slate-500">{subtitle}</p>
             </div>
         </div>
@@ -752,9 +751,9 @@ function SectionHeader({ letter, title, subtitle, color }: {
 
 function PeriodStat({ label, value }: { label: string; value: string }) {
     return (
-        <div className="bg-white p-4 text-center">
+        <div className="bg-slate-900 p-4 text-center">
             <div className="text-xs text-slate-500 uppercase tracking-wider">{label}</div>
-            <div className="text-lg font-bold text-slate-800 mt-1">{value}</div>
+            <div className="text-lg font-bold text-slate-200 mt-1 font-mono">{value}</div>
         </div>
     );
 }

@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { BreadcrumbBack } from '@/components/ui/breadcrumb-back';
+import { StatusBadge } from '@/components/ui/status-badge';
 
 export default function AdminProducerStatementsPage() {
     const [statements, setStatements] = useState<any[]>([]);
@@ -25,58 +25,46 @@ export default function AdminProducerStatementsPage() {
         }
     }
 
-    if (loading) return <div className="p-8">Loading statements...</div>;
+    if (loading) return <div className="p-8 text-slate-400">Loading statements...</div>;
 
     return (
         <div className="p-8 max-w-7xl mx-auto space-y-8">
+            <BreadcrumbBack href="/admin/payroll" label="Back to Payroll" />
+
             <div>
-                <div className="text-sm text-slate-500 flex items-center gap-1.5 mb-1">
-                    <Link href="/admin/payroll" className="text-brand-accent hover:underline">Payroll</Link>
-                    <span>/</span>
-                    <span className="text-slate-700">Producer Statements</span>
-                </div>
-                <div className="flex justify-between items-center">
-                    <div>
-                        <h1 className="text-2xl font-bold text-slate-900">Producer Statements</h1>
-                        <p className="text-sm text-slate-500 mt-1">Cross-organization view of all producer statements.</p>
-                    </div>
-                    <Link
-                        href="/admin/payroll"
-                        className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-600 transition-colors"
-                    >
-                        <ArrowLeft className="h-4 w-4" />
-                        Back to Payroll
-                    </Link>
-                </div>
+                <h1 className="text-2xl font-bold text-slate-100">Producer Statements</h1>
+                <p className="text-sm text-slate-400 mt-1">Cross-organization view of all producer statements.</p>
             </div>
 
-            <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
-                <table className="min-w-full divide-y divide-slate-200">
-                    <thead className="bg-slate-50">
-                        <tr>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">Period</th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">Agent</th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">Agency</th>
-                            <th className="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase">Gross</th>
-                            <th className="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase">Net Payable</th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase ml-4">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody className="bg-white divide-y divide-slate-200">
-                        {statements.map(s => (
-                            <tr key={s.id}>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">{new Date(s.period_end_date).toLocaleDateString()}</td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-brand-navy">{s.first_name} {s.last_name}</td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{s.org_name}</td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-700">${Number(s.gross_confirmed_commission).toFixed(2)}</td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-right font-bold text-emerald-700">${Number(s.net_payable).toFixed(2)}</td>
-                                <td className="px-6 py-4 whitespace-nowrap ml-4">
-                                    <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-800">{s.status}</span>
-                                </td>
+            <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+                <div className="overflow-hidden border border-slate-800 rounded-xl bg-slate-950/20">
+                    <table className="min-w-full divide-y divide-slate-800">
+                        <thead className="bg-slate-950/60">
+                            <tr>
+                                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Period</th>
+                                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Agent</th>
+                                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Agency</th>
+                                <th className="px-6 py-3 text-right text-xs font-semibold text-slate-400 uppercase tracking-wider">Gross</th>
+                                <th className="px-6 py-3 text-right text-xs font-semibold text-slate-400 uppercase tracking-wider">Net Payable</th>
+                                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Status</th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800">
+                            {statements.map(s => (
+                                <tr key={s.id} className="hover:bg-slate-800/40 transition-colors">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-300">{new Date(s.period_end_date).toLocaleDateString()}</td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-200">{s.first_name} {s.last_name}</td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-400">{s.org_name}</td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-300 font-mono">${Number(s.gross_confirmed_commission).toFixed(2)}</td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right font-bold text-emerald-400 font-mono">${Number(s.net_payable).toFixed(2)}</td>
+                                    <td className="px-6 py-4 whitespace-nowrap">
+                                        <StatusBadge status={s.status} />
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     );

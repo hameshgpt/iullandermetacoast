@@ -10,14 +10,14 @@ export function LoadingSpinner({ className = '', size = 'md' }: { className?: st
     };
     return (
         <div className={`flex items-center justify-center ${className}`} data-testid="loading-spinner">
-            <Loader2 className={`animate-spin text-blue-600 ${sizeMap[size]}`} />
+            <Loader2 className={`animate-spin text-emerald-500 ${sizeMap[size]}`} />
         </div>
     );
 }
 
 export function FullPageLoader() {
     return (
-        <div className="fixed inset-0 flex items-center justify-center bg-white/50 backdrop-blur-sm z-50" data-testid="full-page-loader">
+        <div className="fixed inset-0 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm z-50" data-testid="full-page-loader">
             <LoadingSpinner size="lg" />
         </div>
     );

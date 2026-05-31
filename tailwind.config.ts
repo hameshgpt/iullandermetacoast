@@ -24,6 +24,14 @@ module.exports = {
                     DEFAULT: '#94A3B8',   /* Base metallic */
                     dark: '#475569',      /* Engraved shadow silver */
                 },
+                /* CRM dark theme tokens */
+                crm: {
+                    bg: '#0a0f1a',
+                    surface: '#0f172a',
+                    'surface-elevated': '#1e293b',
+                    border: '#1e293b',
+                    'border-hover': '#334155',
+                },
             },
             maxWidth: {
                 '8xl': '88rem',

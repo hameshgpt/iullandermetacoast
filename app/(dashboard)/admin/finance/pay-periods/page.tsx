@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { BreadcrumbBack } from '@/components/ui/breadcrumb-back';
+import { StatusBadge } from '@/components/ui/status-badge';
 
 export default function AdminPayPeriodsPage() {
     const [periods, setPeriods] = useState<any[]>([]);
@@ -71,107 +71,88 @@ export default function AdminPayPeriodsPage() {
         }
     }
 
-    if (loading) return <div className="p-8">Loading pay periods...</div>;
+    if (loading) return <div className="p-8 text-slate-400">Loading pay periods...</div>;
 
     return (
         <div className="p-8 max-w-7xl mx-auto space-y-8">
+            <BreadcrumbBack href="/admin/payroll" label="Back to Payroll" />
+
             <div>
-                <div className="text-sm text-slate-500 flex items-center gap-1.5 mb-1">
-                    <Link href="/admin/payroll" className="text-brand-accent hover:underline">Payroll</Link>
-                    <span>/</span>
-                    <span className="text-slate-700">Pay Periods</span>
-                </div>
-                <div className="flex justify-between items-center">
-                    <div>
-                        <h1 className="text-2xl font-bold text-slate-900">Pay Periods</h1>
-                        <p className="text-sm text-slate-500 mt-1">Manage global payout periods, generate statements, and lock periods for final settlement.</p>
-                    </div>
-                    <Link
-                        href="/admin/payroll"
-                        className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-600 transition-colors"
-                    >
-                        <ArrowLeft className="h-4 w-4" />
-                        Back to Payroll
-                    </Link>
-                </div>
+                <h1 className="text-2xl font-bold text-slate-100">Pay Periods</h1>
+                <p className="text-sm text-slate-400 mt-1">Manage global payout periods, generate statements, and lock periods for final settlement.</p>
             </div>
 
-            {error && <div className="p-4 bg-red-50 text-red-600 rounded-md">{error}</div>}
+            {error && <div className="p-4 bg-rose-950/40 border border-rose-800 text-rose-400 rounded-xl">{error}</div>}
 
-            <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
-                <h2 className="text-lg font-semibold text-slate-800 mb-4">Open New Pay Period</h2>
+            <div className="bg-slate-900 p-6 rounded-2xl shadow-xl border border-slate-800">
+                <h2 className="text-base font-bold text-slate-200 border-b border-slate-800 pb-4 mb-4">Open New Pay Period</h2>
                 <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1">Type</label>
-                        <select value={periodType} onChange={e => setPeriodType(e.target.value)} className="w-full text-sm p-2 border border-slate-200 rounded-md focus:ring-1 focus:ring-brand-navy">
+                        <label className="block text-sm font-medium text-slate-400 mb-1">Type</label>
+                        <select value={periodType} onChange={e => setPeriodType(e.target.value)} className="w-full text-sm p-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 focus:ring-1 focus:ring-brand-navy focus:border-brand-navy">
                             <option value="WEEKLY">Weekly</option>
                             <option value="BIWEEKLY">Biweekly</option>
                             <option value="MONTHLY">Monthly</option>
                         </select>
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1">Start Date</label>
-                        <input type="date" required value={startDate} onChange={e => setStartDate(e.target.value)} className="w-full text-sm p-2 border border-slate-200 rounded-md focus:ring-1 focus:ring-brand-navy" />
+                        <label className="block text-sm font-medium text-slate-400 mb-1">Start Date</label>
+                        <input type="date" required value={startDate} onChange={e => setStartDate(e.target.value)} className="w-full text-sm p-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 focus:ring-1 focus:ring-brand-navy focus:border-brand-navy" />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1">End Date</label>
-                        <input type="date" required value={endDate} onChange={e => setEndDate(e.target.value)} className="w-full text-sm p-2 border border-slate-200 rounded-md focus:ring-1 focus:ring-brand-navy" />
+                        <label className="block text-sm font-medium text-slate-400 mb-1">End Date</label>
+                        <input type="date" required value={endDate} onChange={e => setEndDate(e.target.value)} className="w-full text-sm p-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 focus:ring-1 focus:ring-brand-navy focus:border-brand-navy" />
                     </div>
                     <div>
-                        <button type="submit" className="w-full bg-brand-navy text-white text-sm font-medium py-2 px-4 rounded-md hover:bg-slate-800 transition-colors">
+                        <button type="submit" className="w-full bg-brand-navy text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-brand-navy/90 transition-colors shadow-md">
                             Create Period
                         </button>
                     </div>
                 </form>
             </div>
 
-            <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
-                <table className="min-w-full divide-y divide-slate-200">
-                    <thead className="bg-slate-50">
-                        <tr>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Dates</th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Type</th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
-                            <th className="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody className="bg-white divide-y divide-slate-200">
-                        {periods.map(p => (
-                            <tr key={p.id}>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">
-                                    {new Date(p.period_start_date).toLocaleDateString()} - {new Date(p.period_end_date).toLocaleDateString()}
-                                </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{p.period_type}</td>
-                                <td className="px-6 py-4 whitespace-nowrap">
-                                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                                        p.status === 'CLOSED' ? 'bg-slate-100 text-slate-800' :
-                                        p.status === 'LOCKED' ? 'bg-amber-100 text-amber-800' :
-                                        p.status === 'OPEN' ? 'bg-emerald-100 text-emerald-800' :
-                                        'bg-blue-100 text-blue-800'
-                                    }`}>
-                                        {p.status}
-                                    </span>
-                                </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-right font-medium space-x-3">
-                                    {p.status !== 'CLOSED' && p.status !== 'LOCKED' && (
-                                        <>
-                                            <button onClick={() => handleAction(p.id, 'generate')} className="text-emerald-600 hover:text-emerald-900">Generate</button>
-                                            <button onClick={() => handleAction(p.id, 'lock')} className="text-amber-600 hover:text-amber-900">Lock</button>
-                                        </>
-                                    )}
-                                    {p.status === 'LOCKED' && (
-                                        <button onClick={() => handleAction(p.id, 'close')} className="text-brand-navy hover:underline">Close</button>
-                                    )}
-                                </td>
-                            </tr>
-                        ))}
-                        {periods.length === 0 && (
+            <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+                <div className="overflow-hidden border border-slate-800 rounded-xl bg-slate-950/20">
+                    <table className="min-w-full divide-y divide-slate-800">
+                        <thead className="bg-slate-950/60">
                             <tr>
-                                <td colSpan={4} className="px-6 py-4 text-center text-sm text-slate-500">No pay periods found.</td>
+                                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Dates</th>
+                                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Type</th>
+                                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Status</th>
+                                <th className="px-6 py-3 text-right text-xs font-semibold text-slate-400 uppercase tracking-wider">Actions</th>
                             </tr>
-                        )}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800">
+                            {periods.map(p => (
+                                <tr key={p.id} className="hover:bg-slate-800/40 transition-colors">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-200">
+                                        {new Date(p.period_start_date).toLocaleDateString()} - {new Date(p.period_end_date).toLocaleDateString()}
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-400">{p.period_type}</td>
+                                    <td className="px-6 py-4 whitespace-nowrap">
+                                        <StatusBadge status={p.status} />
+                                    </td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right font-medium space-x-3">
+                                        {p.status !== 'CLOSED' && p.status !== 'LOCKED' && (
+                                            <>
+                                                <button onClick={() => handleAction(p.id, 'generate')} className="text-emerald-400 hover:text-emerald-300 transition-colors">Generate</button>
+                                                <button onClick={() => handleAction(p.id, 'lock')} className="text-amber-300 hover:text-amber-200 transition-colors">Lock</button>
+                                            </>
+                                        )}
+                                        {p.status === 'LOCKED' && (
+                                            <button onClick={() => handleAction(p.id, 'close')} className="text-brand-accent hover:underline">Close</button>
+                                        )}
+                                    </td>
+                                </tr>
+                            ))}
+                            {periods.length === 0 && (
+                                <tr>
+                                    <td colSpan={4} className="px-6 py-4 text-center text-sm text-slate-500">No pay periods found.</td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     );

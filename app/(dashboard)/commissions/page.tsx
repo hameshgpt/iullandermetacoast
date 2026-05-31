@@ -93,33 +93,33 @@ export default function CommissionsListPage() {
                 {r.commission_status.replace('_', ' ')}
             </Badge>
         )},
-        { header: 'Client', cell: (r) => <span className="font-medium text-slate-900 border-r border-slate-100 pr-4">{r.client_first_name} {r.client_last_name}</span> },
-        ...(isOps ? [{ header: 'Policy Num', cell: (r: any) => <span className="font-mono text-xs text-slate-800 font-bold bg-slate-100 px-2 py-1 rounded max-w-[120px] truncate block">{r.policy_number || '—'}</span> }] : []),
+        { header: 'Client', cell: (r) => <span className="font-medium text-slate-100 border-r border-slate-700 pr-4">{r.client_first_name} {r.client_last_name}</span> },
+        ...(isOps ? [{ header: 'Policy Num', cell: (r: any) => <span className="font-mono text-xs text-slate-200 font-bold bg-slate-800 px-2 py-1 rounded max-w-[120px] truncate block">{r.policy_number || '—'}</span> }] : []),
         { header: 'Pol Status', cell: (r) => (
             r.policy_status ? (
                 <Badge variant={r.policy_status === 'IN_FORCE' ? 'active' : r.policy_status === 'CANCELLED' || r.policy_status === 'DECLINED' ? 'issue' : 'neutral'}>
                     {r.policy_status.replace('_', ' ')}
                 </Badge>
-            ) : <span className="text-slate-300 font-medium">—</span>
+            ) : <span className="text-slate-500 font-medium">—</span>
         )},
-        { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-brand-navy font-bold hover:underline border-r border-slate-100 pr-4 block">{r.agent_first_name} {r.agent_last_name}</Link> },
+        { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-brand-accent font-bold hover:underline border-r border-slate-700 pr-4 block">{r.agent_first_name} {r.agent_last_name}</Link> },
         { header: 'Class', cell: (r) => <Badge variant="neutral">{r.agent_payout_class === 'UNKNOWN' && r.commission_source === 'SOLD_SHEET_IMPORTED' ? 'Imported' : r.agent_payout_class || 'N/A'}</Badge> },
-        { header: 'AP', cell: (r) => <span className="font-mono text-slate-600 font-medium">${Number(r.estimated_annual_premium || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
-        { header: 'Agent Comm.', cell: (r) => <span className="font-mono text-slate-600 font-medium">${Number(r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
-        { header: 'Paid', cell: (r) => <span className={`font-mono font-bold ${r.commission_status === 'PAID' ? 'text-emerald-700' : 'text-slate-400'}`}>${Number(r.commission_status === 'PAID' ? (r.paid_commission || 0) : 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
-        { header: 'Post-Dated', cell: (r) => r.commission_status === 'POST_DATED' ? <span className="font-mono font-bold text-amber-600">${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-300">—</span> },
-        { header: 'Chargeback', cell: (r) => (r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED') ? <span className="font-mono font-bold text-red-600">-${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-300">—</span> },
-        { header: 'Notes', cell: (r) => r.review_reason ? <span className="text-amber-700 text-xs font-medium max-w-[160px] truncate block" title={r.review_reason}>{r.review_reason}</span> : <span className="text-slate-300">—</span> },
-        ...(isOps ? [{ header: 'Prior Carrier', cell: (r: any) => <span className="text-slate-600 text-xs font-semibold whitespace-nowrap">{r.previous_carrier || '—'}</span> }] : []),
-        ...(isOps ? [{ header: 'Campaign', cell: (r: any) => <span className="text-brand-navy text-xs font-mono bg-brand-slate/10 px-2 py-0.5 rounded max-w-[150px] truncate block">{r.utm_campaign || '—'}</span> }] : []),
+        { header: 'AP', cell: (r) => <span className="font-mono text-slate-300 font-medium">${Number(r.estimated_annual_premium || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'Agent Comm.', cell: (r) => <span className="font-mono text-slate-300 font-medium">${Number(r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'Paid', cell: (r) => <span className={`font-mono font-bold ${r.commission_status === 'PAID' ? 'text-emerald-400' : 'text-slate-500'}`}>${Number(r.commission_status === 'PAID' ? (r.paid_commission || 0) : 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'Post-Dated', cell: (r) => r.commission_status === 'POST_DATED' ? <span className="font-mono font-bold text-amber-300">${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-500">—</span> },
+        { header: 'Chargeback', cell: (r) => (r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED') ? <span className="font-mono font-bold text-rose-400">-${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-500">—</span> },
+        { header: 'Notes', cell: (r) => r.review_reason ? <span className="text-amber-300 text-xs font-medium max-w-[160px] truncate block" title={r.review_reason}>{r.review_reason}</span> : <span className="text-slate-500">—</span> },
+        ...(isOps ? [{ header: 'Prior Carrier', cell: (r: any) => <span className="text-slate-300 text-xs font-semibold whitespace-nowrap">{r.previous_carrier || '—'}</span> }] : []),
+        ...(isOps ? [{ header: 'Campaign', cell: (r: any) => <span className="text-brand-accent text-xs font-mono bg-slate-800 px-2 py-0.5 rounded max-w-[150px] truncate block">{r.utm_campaign || '—'}</span> }] : []),
         ...(isOps ? [{ header: 'Source', cell: (r: any) => {
             const src = r.commission_source || 'UNKNOWN';
             const label = src === 'SOLD_SHEET_IMPORTED' ? 'Import' : src === 'COMP_ENGINE_CALCULATED' ? 'Engine' : src === 'MANUAL_FINANCE_OVERRIDE' ? 'Manual' : src === 'CARRIER_STATEMENT_IMPORTED' ? 'Statement' : src;
-            const color = src === 'COMP_ENGINE_CALCULATED' ? 'bg-emerald-50 text-emerald-600' : src === 'SOLD_SHEET_IMPORTED' ? 'bg-blue-50 text-blue-600' : src === 'CARRIER_STATEMENT_IMPORTED' ? 'bg-purple-50 text-purple-600' : 'bg-slate-50 text-slate-600';
+            const color = src === 'COMP_ENGINE_CALCULATED' ? 'bg-emerald-900/50 text-emerald-400' : src === 'SOLD_SHEET_IMPORTED' ? 'bg-blue-900/50 text-blue-400' : src === 'CARRIER_STATEMENT_IMPORTED' ? 'bg-purple-900/50 text-purple-400' : 'bg-slate-800 text-slate-400';
             return <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${color}`}>{label}</span>;
         }}] : []),
-        { header: 'Statement', cell: (r) => <span className="text-slate-500 text-xs font-mono whitespace-nowrap">{r.carrier_statement_date ? new Date(r.carrier_statement_date).toLocaleDateString() : '—'}</span> },
-        { header: 'Logged', cell: (r) => <span className="text-slate-400 text-xs font-mono whitespace-nowrap">{new Date(r.created_at).toLocaleDateString()}</span> }
+        { header: 'Statement', cell: (r) => <span className="text-slate-400 text-xs font-mono whitespace-nowrap">{r.carrier_statement_date ? new Date(r.carrier_statement_date).toLocaleDateString() : '—'}</span> },
+        { header: 'Logged', cell: (r) => <span className="text-slate-500 text-xs font-mono whitespace-nowrap">{new Date(r.created_at).toLocaleDateString()}</span> }
     ];
 
     if (isError) return <ErrorState message={error.message} />;
@@ -161,19 +161,19 @@ export default function CommissionsListPage() {
                         <div className="flex items-center gap-2">
                             <Link
                                 href="/admin/comp-review"
-                                className="inline-flex items-center justify-center rounded-md bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-700 border border-amber-200 hover:bg-amber-100 transition-colors"
+                                className="inline-flex items-center justify-center rounded-md bg-amber-900/40 px-3 py-2 text-sm font-semibold text-amber-300 border border-amber-700/50 hover:bg-amber-900/60 transition-colors"
                             >
                                 <AlertTriangle className="mr-1.5 h-4 w-4" />
                                 Review Queue
                                 {summary.needs_review_count > 0 && (
-                                    <span className="ml-1.5 inline-flex items-center justify-center h-5 min-w-[20px] rounded-full bg-amber-200 text-[11px] font-bold text-amber-800 px-1">
+                                    <span className="ml-1.5 inline-flex items-center justify-center h-5 min-w-[20px] rounded-full bg-amber-800 text-[11px] font-bold text-amber-200 px-1">
                                         {summary.needs_review_count}
                                     </span>
                                 )}
                             </Link>
                             <a
                                 href={`/api/commissions/export?status=${statusFilter || ''}&compStatus=`}
-                                className="inline-flex items-center justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50 transition-colors"
+                                className="inline-flex items-center justify-center rounded-md bg-slate-800 px-3 py-2 text-sm font-semibold text-slate-300 border border-slate-700 hover:bg-slate-700 hover:border-slate-600 transition-colors"
                                 download
                             >
                                 <Download className="mr-1.5 h-4 w-4" />
@@ -192,13 +192,13 @@ export default function CommissionsListPage() {
             />
 
             {/* Tab Bar */}
-            <div className="flex items-center gap-1 border-b border-slate-200 mt-4 mb-0">
+            <div className="flex items-center gap-1 border-b border-slate-800 mt-4 mb-0">
                 <button
                     onClick={() => setActiveTab('earnings')}
                     className={`px-4 py-2.5 text-sm font-medium transition-colors relative ${
                         activeTab === 'earnings'
                             ? 'text-brand-accent'
-                            : 'text-slate-500 hover:text-slate-700'
+                            : 'text-slate-400 hover:text-slate-200'
                     }`}
                 >
                     <span className="flex items-center gap-1.5">
@@ -214,7 +214,7 @@ export default function CommissionsListPage() {
                     className={`px-4 py-2.5 text-sm font-medium transition-colors relative ${
                         activeTab === 'paid'
                             ? 'text-brand-accent'
-                            : 'text-slate-500 hover:text-slate-700'
+                            : 'text-slate-400 hover:text-slate-200'
                     }`}
                 >
                     <span className="flex items-center gap-1.5">
@@ -230,30 +230,30 @@ export default function CommissionsListPage() {
             {/* Accounting / Dashboard Cards */}
             {isOps ? (
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-5 mb-8 mt-6">
-                    <div className="bg-slate-50/50 rounded flex flex-col justify-center px-5 py-6 border border-slate-200 shadow-sm relative overflow-hidden group">
-                        <p className="text-[13px] font-medium text-slate-500 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Submitted Premium</p>
-                        <p className="text-3xl font-extrabold tracking-tighter text-slate-800 z-10">${Number(summary.total_ap || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+                    <div className="bg-slate-900 rounded-2xl flex flex-col justify-center px-5 py-6 border border-slate-800 shadow-xl relative overflow-hidden group">
+                        <p className="text-[13px] font-medium text-slate-400 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Submitted Premium</p>
+                        <p className="text-3xl font-extrabold tracking-tighter text-slate-100 z-10">${Number(summary.total_ap || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                     </div>
                     
-                    <div className="bg-emerald-50/50 rounded flex flex-col justify-center px-5 py-6 border border-emerald-100 shadow-sm relative overflow-hidden group">
-                        <p className="text-[13px] font-medium text-emerald-700 tracking-wide mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Commissions Pending</p>
-                        <p className="text-3xl font-extrabold tracking-tighter text-emerald-700 z-10">${Number(summary.total_pending_commission || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
-                        <div className="mt-3 text-xs text-emerald-700/70 font-semibold flex gap-4 border-t border-emerald-100 pt-3">
+                    <div className="bg-slate-900 rounded-2xl flex flex-col justify-center px-5 py-6 border border-emerald-800/50 shadow-xl relative overflow-hidden group">
+                        <p className="text-[13px] font-medium text-emerald-400 tracking-wide mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Commissions Pending</p>
+                        <p className="text-3xl font-extrabold tracking-tighter text-emerald-400 z-10">${Number(summary.total_pending_commission || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+                        <div className="mt-3 text-xs text-emerald-400/70 font-semibold flex gap-4 border-t border-emerald-800/40 pt-3">
                              <span>Paid: ${Number(summary.total_paid || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
                              <span>Post-Dated: ${Number(summary.total_post_dated || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
                         </div>
                     </div>
 
-                    <div className="bg-red-50/50 rounded flex flex-col justify-center px-5 py-6 border border-red-100 shadow-sm relative overflow-hidden group">
-                        <p className="text-[13px] font-medium text-red-600 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Chargebacks</p>
-                        <p className="text-3xl font-extrabold tracking-tighter text-red-600 z-10">-${Number(summary.total_chargebacks || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+                    <div className="bg-slate-900 rounded-2xl flex flex-col justify-center px-5 py-6 border border-rose-800/50 shadow-xl relative overflow-hidden group">
+                        <p className="text-[13px] font-medium text-rose-400 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Chargebacks</p>
+                        <p className="text-3xl font-extrabold tracking-tighter text-rose-400 z-10">-${Number(summary.total_chargebacks || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                     </div>
 
-                    <div className="bg-amber-50/50 rounded flex flex-col justify-center px-5 py-6 border border-amber-100 shadow-sm relative overflow-hidden group">
-                        <p className="text-[13px] font-medium text-amber-700 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Needs Review</p>
-                        <p className="text-3xl font-extrabold tracking-tighter text-amber-700 z-10">{summary.needs_review_count || 0}</p>
+                    <div className="bg-slate-900 rounded-2xl flex flex-col justify-center px-5 py-6 border border-amber-800/50 shadow-xl relative overflow-hidden group">
+                        <p className="text-[13px] font-medium text-amber-300 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Needs Review</p>
+                        <p className="text-3xl font-extrabold tracking-tighter text-amber-300 z-10">{summary.needs_review_count || 0}</p>
                         {summary.missing_amount_count > 0 && (
-                            <div className="mt-2 text-xs text-amber-600/80 font-semibold flex items-center gap-1 border-t border-amber-100 pt-2">
+                            <div className="mt-2 text-xs text-amber-400/80 font-semibold flex items-center gap-1 border-t border-amber-800/40 pt-2">
                                 <AlertTriangle className="w-3 h-3" />
                                 {summary.missing_amount_count} missing commission amount
                             </div>
@@ -262,17 +262,17 @@ export default function CommissionsListPage() {
                 </div>
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-6">
-                    <div className="bg-emerald-50/30 rounded flex flex-col justify-center px-6 py-8 border border-emerald-100 shadow-md relative overflow-hidden group">
-                        <p className="text-[13px] font-medium text-emerald-700 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Expected Pipeline</p>
-                        <p className="text-5xl font-extrabold tracking-tighter text-emerald-600 z-10">${(dashboardResp?.data?.kpi_summary?.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    <div className="bg-slate-900 rounded-2xl flex flex-col justify-center px-6 py-8 border border-emerald-800/50 shadow-xl relative overflow-hidden group">
+                        <p className="text-[13px] font-medium text-emerald-400 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Expected Pipeline</p>
+                        <p className="text-5xl font-extrabold tracking-tighter text-emerald-400 z-10">${(dashboardResp?.data?.kpi_summary?.total_agent_commission || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                     </div>
-                    <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
-                        <p className="text-[13px] font-medium text-slate-500 tracking-wide mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Settled YTD</p>
-                        <p className="text-4xl font-extrabold tracking-tighter text-slate-800 z-10">${Number(summary.total_paid || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    <div className="bg-slate-900 rounded-2xl flex flex-col justify-center px-6 py-8 border border-slate-800 shadow-xl relative overflow-hidden group">
+                        <p className="text-[13px] font-medium text-slate-400 tracking-wide mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Settled YTD</p>
+                        <p className="text-4xl font-extrabold tracking-tighter text-slate-100 z-10">${Number(summary.total_paid || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                     </div>
-                    <div className="bg-slate-50/50 rounded flex flex-col justify-center px-6 py-8 border-none shadow-sm relative overflow-hidden group">
-                        <p className="text-[13px] font-medium text-slate-500 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Post-Dated</p>
-                        <p className="text-4xl font-extrabold tracking-tighter text-amber-500 z-10">${Number(summary.total_post_dated || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                    <div className="bg-slate-900 rounded-2xl flex flex-col justify-center px-6 py-8 border border-slate-800 shadow-xl relative overflow-hidden group">
+                        <p className="text-[13px] font-medium text-slate-400 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> Post-Dated</p>
+                        <p className="text-4xl font-extrabold tracking-tighter text-amber-300 z-10">${Number(summary.total_post_dated || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
                     </div>
                 </div>
             )}
@@ -319,14 +319,14 @@ export default function CommissionsListPage() {
                                 value={previousCarrierFilter}
                                 onChange={(e) => { setPreviousCarrierFilter(e.target.value); setPage(1); }}
                                 placeholder="Prior Carrier..."
-                                className="w-32 lg:w-40 px-3 py-1.5 bg-white border border-slate-200 hover:border-slate-300 rounded-md text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-accent focus:border-brand-accent transition-colors"
+                                className="w-32 lg:w-40 px-3 py-1.5 bg-slate-800 border border-slate-700 hover:border-slate-600 rounded-md text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-brand-accent focus:border-brand-accent transition-colors"
                             />
                             <input
                                 type="text"
                                 value={campaignFilter}
                                 onChange={(e) => { setCampaignFilter(e.target.value); setPage(1); }}
                                 placeholder="Campaign..."
-                                className="w-32 lg:w-40 px-3 py-1.5 bg-white border border-slate-200 hover:border-slate-300 rounded-md text-sm text-brand-navy placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-accent focus:border-brand-accent transition-colors"
+                                className="w-32 lg:w-40 px-3 py-1.5 bg-slate-800 border border-slate-700 hover:border-slate-600 rounded-md text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-brand-accent focus:border-brand-accent transition-colors"
                             />
                         </div>
                     ) : undefined
@@ -354,7 +354,7 @@ export default function CommissionsListPage() {
                     onClose={() => setIsCreateOpen(false)} 
                     title="Log Manual Statement"
                 >
-                    <div className="p-4 mb-4 text-sm text-blue-800 bg-blue-50 rounded-md border border-blue-200">
+                    <div className="p-4 mb-4 text-sm text-blue-300 bg-blue-900/30 rounded-md border border-blue-800/50">
                         <strong>Notice:</strong> Carrier reconciliations automatically sync this ledger. Manual inputs are for edge-case exceptions only.
                     </div>
                     <CommissionForm 
@@ -372,47 +372,47 @@ export default function CommissionsListPage() {
                         <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-brand-accent"></div>
                     </div>
                 ) : paidCommissions.length === 0 ? (
-                    <div className="text-center py-16 bg-white border border-slate-200 rounded-xl">
-                        <Wallet className="h-12 w-12 text-slate-300 mx-auto mb-3" />
-                        <h3 className="text-lg font-semibold text-slate-700">No Paid Commissions Yet</h3>
-                        <p className="text-sm text-slate-500 mt-1">Commissions will appear here after finance processes your payroll.</p>
+                    <div className="text-center py-16 bg-slate-900 border border-slate-800 rounded-2xl shadow-xl">
+                        <Wallet className="h-12 w-12 text-slate-500 mx-auto mb-3" />
+                        <h3 className="text-lg font-semibold text-slate-200">No Paid Commissions Yet</h3>
+                        <p className="text-sm text-slate-400 mt-1">Commissions will appear here after finance processes your payroll.</p>
                     </div>
                 ) : (
-                    <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                        <div className="p-4 border-b bg-slate-50 flex items-center justify-between">
-                            <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-                                <CheckCircle className="h-4 w-4 text-emerald-600" />
+                    <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+                        <div className="p-4 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between">
+                            <h2 className="font-semibold text-slate-100 flex items-center gap-2">
+                                <CheckCircle className="h-4 w-4 text-emerald-400" />
                                 Paid to You ({paidCommissions.length})
                             </h2>
                         </div>
                         <div className="overflow-x-auto">
-                            <table className="min-w-full divide-y divide-slate-200">
-                                <thead className="bg-slate-50">
+                            <table className="min-w-full divide-y divide-slate-800">
+                                <thead className="bg-slate-950/60">
                                     <tr>
-                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Client</th>
-                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Carrier</th>
-                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Policy</th>
-                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-500 uppercase">Amount Paid</th>
-                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Payment Date</th>
-                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Method</th>
-                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Bank Ref</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Client</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Carrier</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Policy</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">Amount Paid</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Payment Date</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Method</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Bank Ref</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100">
+                                <tbody className="divide-y divide-slate-800">
                                     {paidCommissions.map((pc: any) => (
-                                        <tr key={pc.commission_id} className="hover:bg-slate-50 transition-colors">
-                                            <td className="px-4 py-3 text-sm font-medium text-slate-800">{pc.client_name || '—'}</td>
-                                            <td className="px-4 py-3 text-sm text-slate-600">{pc.carrier_name || '—'}</td>
-                                            <td className="px-4 py-3 text-sm font-mono text-slate-600">{pc.policy_number || '—'}</td>
-                                            <td className="px-4 py-3 text-right text-sm font-bold text-emerald-700">
+                                        <tr key={pc.commission_id} className="hover:bg-slate-800/40 transition-colors">
+                                            <td className="px-4 py-3 text-sm font-medium text-slate-200">{pc.client_name || '—'}</td>
+                                            <td className="px-4 py-3 text-sm text-slate-300">{pc.carrier_name || '—'}</td>
+                                            <td className="px-4 py-3 text-sm font-mono text-slate-300">{pc.policy_number || '—'}</td>
+                                            <td className="px-4 py-3 text-right text-sm font-bold text-emerald-400 font-mono">
                                                 ${Number(pc.amount_paid || pc.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                             </td>
-                                            <td className="px-4 py-3 text-sm text-slate-600">
+                                            <td className="px-4 py-3 text-sm text-slate-300">
                                                 {pc.payment_date ? new Date(pc.payment_date).toLocaleDateString() : '—'}
                                             </td>
                                             <td className="px-4 py-3 text-sm">
                                                 {pc.payment_method ? (
-                                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-900/50 text-blue-400 border border-blue-800/50">
                                                         {pc.payment_method}
                                                     </span>
                                                 ) : '—'}

@@ -23,14 +23,14 @@ export default function AdminChargebacksPage() {
 
     return (
         <div className="p-6">
-            <h1 className="text-2xl font-bold mb-6">Chargeback Accounting Engine</h1>
+            <h1 className="text-2xl font-bold mb-6 text-slate-100">Chargeback Accounting Engine</h1>
             <ChargebackOverviewCards data={overview} />
             <div className="mt-8">
-                <h2 className="text-xl font-bold mb-4">Agency Exposure</h2>
+                <h2 className="text-xl font-bold mb-4 text-slate-200">Agency Exposure</h2>
                 <AgencyChargebackExposureTable data={agencies} />
             </div>
             <div className="mt-8">
-                <h2 className="text-xl font-bold mb-4">Chargeback Cases</h2>
+                <h2 className="text-xl font-bold mb-4 text-slate-200">Chargeback Cases</h2>
                 <ChargebackFilters filters={filters} setFilters={setFilters} />
                 <ChargebackCaseTable data={cases} basePath="/admin/chargebacks" />
             </div>

@@ -32,16 +32,16 @@ export function DataTable<T extends { id?: string | number }>({
 
   if (isLoading) {
     return (
-      <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden">
-        <div className="bg-[#fafafb] border-b border-slate-200 h-11 w-full flex data-table-skeleton-header">
-           {columns.map((_, i) => <div key={i} className="flex-1 px-6 py-3"><div className="h-3 bg-slate-200/60 rounded w-1/3" /></div>)}
+      <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden">
+        <div className="bg-slate-950/60 border-b border-slate-800 h-11 w-full flex">
+           {columns.map((_, i) => <div key={i} className="flex-1 px-6 py-3"><div className="h-3 bg-slate-700/40 rounded w-1/3" /></div>)}
         </div>
-        <div className="divide-y divide-slate-50">
+        <div className="divide-y divide-slate-800">
           {[1, 2, 3].map((i) => (
             <div key={i} className="flex items-center w-full">
               {columns.map((_, cIdx) => (
                 <div key={cIdx} className="flex-1 px-6 py-5">
-                  <div className={`h-2.5 bg-slate-100 rounded animate-pulse ${cIdx === 0 ? 'w-16' : cIdx === 1 ? 'w-3/4' : 'w-1/2'}`} />
+                  <div className={`h-2.5 bg-slate-800 rounded animate-pulse ${cIdx === 0 ? 'w-16' : cIdx === 1 ? 'w-3/4' : 'w-1/2'}`} />
                 </div>
               ))}
             </div>
@@ -53,17 +53,17 @@ export function DataTable<T extends { id?: string | number }>({
 
   if (!data?.length) {
     return (
-      <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell py-16 px-6">
+      <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl py-16 px-6">
         <EmptyState title={emptyTitle} description={emptyDesc} action={emptyAction} />
       </div>
     );
   }
 
   return (
-    <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden">
+    <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="w-full text-sm text-left align-middle text-slate-700">
-          <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+        <table className="w-full text-sm text-left align-middle text-slate-300">
+          <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium tracking-wide text-[12px]">
             <tr>
               {columns.map((col, idx) => (
                 <th key={idx} className={`px-6 py-3.5 align-middle whitespace-nowrap ${col.className || ''}`}>
@@ -72,7 +72,7 @@ export function DataTable<T extends { id?: string | number }>({
               ))}
             </tr>
           </thead>
-          <tbody className="bg-transparent divide-y divide-slate-50">
+          <tbody className="bg-transparent divide-y divide-slate-800">
             {data.map((row, rIdx) => {
               const rowId = row.id ?? rIdx;
               return (
@@ -86,7 +86,7 @@ export function DataTable<T extends { id?: string | number }>({
                     }
                   }}
                   tabIndex={onRowClick ? 0 : undefined}
-                  className={`transition-colors hover:bg-slate-50/50 ${onRowClick ? 'cursor-pointer focus:outline-none focus:bg-slate-50 focus:ring-2 focus:ring-inset focus:ring-brand-navy' : ''} ${rowClassName ? rowClassName(row) : ''}`}
+                  className={`transition-colors hover:bg-slate-800/40 ${onRowClick ? 'cursor-pointer focus:outline-none focus:bg-slate-800 focus:ring-2 focus:ring-inset focus:ring-emerald-500' : ''} ${rowClassName ? rowClassName(row) : ''}`}
                 >
                   {columns.map((col, cIdx) => {
                     const val = col.accessorKey ? row[col.accessorKey] : undefined;

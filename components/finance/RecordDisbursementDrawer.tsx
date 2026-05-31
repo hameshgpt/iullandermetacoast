@@ -41,30 +41,33 @@ export function RecordDisbursementDrawer({ onSuccess, batchId }: { onSuccess?: (
         }
     };
 
+    const inputClass = "w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 placeholder-slate-500 focus:border-slate-600 focus:ring-1 focus:ring-slate-600 transition-colors";
+    const labelClass = "block text-sm font-medium text-slate-300 mb-1";
+
     return (
         <>
-            <button onClick={() => setOpen(true)} className="bg-slate-900 text-white px-4 py-2 rounded-md font-medium text-sm flex items-center gap-2">
+            <button onClick={() => setOpen(true)} className="bg-brand-navy text-white px-4 py-2 rounded-lg font-medium text-sm flex items-center gap-2 hover:bg-brand-navy/90 transition-colors">
                 <Plus className="w-4 h-4" /> Record External Payment
             </button>
             {open && (
-                <div className="fixed inset-0 z-50 bg-black/50 flex justify-end">
-                    <div className="w-full max-w-md bg-white h-full shadow-xl overflow-y-auto">
-                        <div className="p-6 border-b flex justify-between items-center">
-                            <h2 className="text-xl font-semibold">Record Disbursement</h2>
-                            <button onClick={() => setOpen(false)} className="text-slate-500 hover:text-slate-900">Close</button>
+                <div className="fixed inset-0 z-50 bg-black/60 flex justify-end">
+                    <div className="w-full max-w-md bg-slate-900 h-full shadow-2xl overflow-y-auto border-l border-slate-800">
+                        <div className="p-6 border-b border-slate-800 flex justify-between items-center bg-slate-950/60">
+                            <h2 className="text-xl font-semibold text-slate-100">Record Disbursement</h2>
+                            <button onClick={() => setOpen(false)} className="text-slate-500 hover:text-slate-300 transition-colors">Close</button>
                         </div>
                         <form onSubmit={handleSubmit} className="p-6 space-y-4">
                             <div>
-                                <label className="block text-sm font-medium mb-1">Payee Name</label>
-                                <input name="paid_to_name" required className="w-full border rounded-md px-3 py-2" placeholder="Jane Doe" />
+                                <label className={labelClass}>Payee Name</label>
+                                <input name="paid_to_name" required className={inputClass} placeholder="Jane Doe" />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium mb-1">Gross Amount</label>
-                                <input name="gross_amount" type="number" step="0.01" required className="w-full border rounded-md px-3 py-2" placeholder="1000.00" />
+                                <label className={labelClass}>Gross Amount</label>
+                                <input name="gross_amount" type="number" step="0.01" required className={inputClass} placeholder="1000.00" />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium mb-1">Payment Method</label>
-                                <select name="payment_method" required className="w-full border rounded-md px-3 py-2">
+                                <label className={labelClass}>Payment Method</label>
+                                <select name="payment_method" required className={inputClass}>
                                     <option value="ACH">ACH</option>
                                     <option value="WIRE">Wire Transfer</option>
                                     <option value="CHECK">Check</option>
@@ -74,18 +77,18 @@ export function RecordDisbursementDrawer({ onSuccess, batchId }: { onSuccess?: (
                                 </select>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium mb-1">Reference Number</label>
-                                <input name="reference_number" className="w-full border rounded-md px-3 py-2" placeholder="Check # or Tx ID" />
+                                <label className={labelClass}>Reference Number</label>
+                                <input name="reference_number" className={inputClass} placeholder="Check # or Tx ID" />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium mb-1">Date Paid</label>
-                                <input name="paid_at" type="date" required className="w-full border rounded-md px-3 py-2" defaultValue={new Date().toISOString().split('T')[0]} />
+                                <label className={labelClass}>Date Paid</label>
+                                <input name="paid_at" type="date" required className={inputClass} defaultValue={new Date().toISOString().split('T')[0]} />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium mb-1">Notes</label>
-                                <textarea name="notes" className="w-full border rounded-md px-3 py-2" rows={3}></textarea>
+                                <label className={labelClass}>Notes</label>
+                                <textarea name="notes" className={inputClass} rows={3}></textarea>
                             </div>
-                            <button disabled={saving} className="w-full bg-slate-900 text-white rounded-md px-4 py-2 font-medium flex items-center justify-center gap-2">
+                            <button disabled={saving} className="w-full bg-brand-navy text-white rounded-lg px-4 py-2 font-medium flex items-center justify-center gap-2 hover:bg-brand-navy/90 transition-colors disabled:opacity-50">
                                 {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                                 Save Record
                             </button>

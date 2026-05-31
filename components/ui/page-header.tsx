@@ -11,7 +11,7 @@ export function PageHeader({ title, description, actions, secondaryActions }: Pa
     return (
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
             <div className="flex flex-col gap-1 max-w-2xl">
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                <h1 className="text-2xl font-bold tracking-tight text-slate-200">
                     {title}
                 </h1>
                 {description && (
