@@ -82,9 +82,17 @@ export async function GET(request: NextRequest) {
             );
             const totalGoogleAdsSpend = spendTotals.total_google_ads_spend;
 
-            // Get last sync time
-            const { rows: syncRows } = await client.query('SELECT MAX(created_at) as last_sync FROM call_spend_allocations');
-            const lastSync = syncRows[0]?.last_sync ? new Date(syncRows[0].last_sync).toISOString() : new Date().toISOString();
+            // Get last Google Ads spend sync time from the actual webhook import batches
+            const { rows: syncRows } = await client.query(
+                "SELECT MAX(imported_at) as last_sync FROM paid_media_spend_batches WHERE source_platform = 'GOOGLE_ADS_WEBHOOK'"
+            );
+            const lastSync = syncRows[0]?.last_sync ? new Date(syncRows[0].last_sync).toISOString() : null;
+
+            // Get latest attribution date from actual spend data
+            const { rows: attrRows } = await client.query(
+                'SELECT MAX(spend_date) as latest_date FROM paid_media_spend_rows'
+            );
+            const latestAttributionDate = attrRows[0]?.latest_date ? new Date(attrRows[0].latest_date).toISOString() : null;
 
             if (groupBy === 'agent' || groupBy === 'company') {
                 // ═══════════════════════════════════════════════════════════
@@ -199,6 +207,7 @@ export async function GET(request: NextRequest) {
                                 total_net_margin: 0,
                                 blended_margin_per_dollar_spent: 0,
                                 last_sync_time: lastSync,
+                                latest_attribution_date: latestAttributionDate,
                                 unallocated_spend_count: 0,
                                 unallocated_spend_total: 0,
                                 has_unmapped_spend: false
@@ -226,6 +235,7 @@ export async function GET(request: NextRequest) {
                             total_net_margin: 0,
                             blended_margin_per_dollar_spent: 0,
                             last_sync_time: lastSync,
+                            latest_attribution_date: latestAttributionDate,
                             unallocated_spend_count: 0,
                             unallocated_spend_total: 0,
                             has_unmapped_spend: false
@@ -305,6 +315,7 @@ export async function GET(request: NextRequest) {
                             total_net_margin: 0,
                             blended_margin_per_dollar_spent: 0,
                             last_sync_time: lastSync,
+                            latest_attribution_date: latestAttributionDate,
                             unallocated_spend_count: 0,
                             unallocated_spend_total: 0,
                             has_unmapped_spend: false

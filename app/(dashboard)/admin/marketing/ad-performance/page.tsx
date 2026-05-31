@@ -91,14 +91,19 @@ function StatBar({ summary, groupBy }: { summary: any | undefined, groupBy?: str
                 <div className="px-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-slate-400">
                     {summary.latest_attribution_date && freshness && (
                         <div className="flex items-center gap-2">
-                            <span>Global Latest Attribution Date: <strong className="text-slate-600 font-medium">{new Date(summary.latest_attribution_date).toLocaleDateString()}</strong></span>
+                            <span>Latest Spend Date: <strong className="text-slate-600 font-medium">{new Date(summary.latest_attribution_date).toLocaleDateString()}</strong></span>
                             <span className={`px-2 py-0.5 rounded border text-[11px] font-semibold ${freshness.color}`}>{freshness.label}</span>
                         </div>
                     )}
                     {summary.last_sync_time && (
                         <div className="flex items-center gap-2">
-                            <span>Global Database Sync Time: <strong className="text-slate-600 font-medium">{new Date(summary.last_sync_time).toLocaleString()}</strong></span>
+                            <span>Google Ads Spend Sync: <strong className="text-slate-600 font-medium">{new Date(summary.last_sync_time).toLocaleString()}</strong></span>
                             <span className="flex items-center gap-1 text-slate-400"><Clock className="w-3 h-3" /> Updated {syncText}</span>
+                        </div>
+                    )}
+                    {!summary.last_sync_time && (
+                        <div className="flex items-center gap-2">
+                            <span className="text-red-500 font-medium">⚠ No Google Ads webhook data received yet</span>
                         </div>
                     )}
                 </div>

@@ -7,6 +7,7 @@ export async function POST(request: NextRequest) {
     try {
         const token = request.headers.get('Authorization');
         if (token !== `Bearer ${process.env.ADS_WEBHOOK_SECRET}`) {
+            console.warn('[Google Ads Webhook] Unauthorized request rejected');
             return NextResponse.json({ ok: false, error: { message: 'Unauthorized', code: 'UNAUTHORIZED' } }, { status: 401 });
         }
 
@@ -23,8 +24,16 @@ export async function POST(request: NextRequest) {
 
         const validFacts = parsedArray.data;
         if (validFacts.length === 0) {
+            console.log('[Google Ads Webhook] Received empty payload (0 valid facts)');
             return NextResponse.json({ ok: true, data: { processed: 0 } });
         }
+
+        // Log incoming payload summary (no secrets)
+        const spendDates = validFacts.map(f => f.attribution_date).filter(Boolean);
+        const minDate = spendDates.length > 0 ? spendDates.sort()[0] : 'N/A';
+        const maxDate = spendDates.length > 0 ? spendDates.sort().reverse()[0] : 'N/A';
+        const payloadSpend = validFacts.reduce((s, f) => s + (Number(f.spend_attributed) || 0), 0);
+        console.log(`[Google Ads Webhook] Received: ${validFacts.length} facts, dates ${minDate} to ${maxDate}, total spend $${payloadSpend.toFixed(2)}`);
 
         const client = await pool.connect();
 
@@ -186,7 +195,10 @@ export async function POST(request: NextRequest) {
             `, [batchId, JSON.stringify({ raw: totalSpend, allocated: allocatedTotal, unallocated: unallocatedTotal, rows: validFacts.length })]);
             
             await client.query('COMMIT');
-            return NextResponse.json({ ok: true, data: { processed: validFacts.length, batchId } });
+
+            console.log(`[Google Ads Webhook] Committed: batchId=${batchId}, rows=${validFacts.length}, spend=$${totalSpend.toFixed(2)}, allocated=$${allocatedTotal.toFixed(2)}, unallocated=$${unallocatedTotal.toFixed(2)}`);
+
+            return NextResponse.json({ ok: true, data: { processed: validFacts.length, batchId, totalSpend, allocatedTotal, unallocatedTotal } });
         } catch (e) {
             await client.query('ROLLBACK');
             throw e;
