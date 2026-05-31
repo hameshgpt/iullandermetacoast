@@ -4,27 +4,27 @@ import { formatCurrency } from '@/lib/utils/format';
 export function AgencyBookQualityTable({ data }: { data: any[] }) {
     if (!data || data.length === 0) return null;
     return (
-        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-            <h3 className="text-lg font-medium text-gray-900 mb-4">Agency Book Quality</h3>
+        <div className="bg-slate-900 p-6 rounded-lg shadow-xl border border-slate-800">
+            <h3 className="text-lg font-medium text-slate-100 mb-4">Agency Book Quality</h3>
             <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200">
+                <table className="min-w-full divide-y divide-slate-800">
                     <thead>
                         <tr>
-                            <th className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Agency</th>
-                            <th className="px-6 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Active In Force</th>
-                            <th className="px-6 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">AP Total</th>
-                            <th className="px-6 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Net (After CB & Spend)</th>
-                            <th className="px-6 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Active Producers</th>
+                            <th className="px-6 py-3 bg-slate-800 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Agency</th>
+                            <th className="px-6 py-3 bg-slate-800 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Active In Force</th>
+                            <th className="px-6 py-3 bg-slate-800 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">AP Total</th>
+                            <th className="px-6 py-3 bg-slate-800 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Net (After CB & Spend)</th>
+                            <th className="px-6 py-3 bg-slate-800 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Active Producers</th>
                         </tr>
                     </thead>
-                    <tbody className="bg-white divide-y divide-gray-200">
+                    <tbody className="bg-slate-900 divide-y divide-slate-800">
                         {data.map((row, i) => (
                             <tr key={i}>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{row.organization_name || 'Unknown Agency'}</td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{row.active_in_force || 0}</td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{formatCurrency(row.annual_premium_total)}</td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{formatCurrency(row.net_after_chargebacks_and_spend)}</td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{row.active_producer_count || 0}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-100">{row.organization_name || 'Unknown Agency'}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-100 text-right">{row.active_in_force || 0}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-100 text-right">{formatCurrency(row.annual_premium_total)}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-100 text-right">{formatCurrency(row.net_after_chargebacks_and_spend)}</td>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-100 text-right">{row.active_producer_count || 0}</td>
                             </tr>
                         ))}
                     </tbody>

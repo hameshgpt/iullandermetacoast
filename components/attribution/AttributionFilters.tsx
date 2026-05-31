@@ -29,8 +29,8 @@ export function AttributionFilters({ onFilterChange }: { onFilterChange: (filter
     };
 
     return (
-        <div className="flex space-x-4 mb-8 bg-white p-4 border rounded-xl shadow-sm">
-            <select className="border p-2 rounded-md bg-white text-sm" value={period} onChange={e => setPeriod(e.target.value)}>
+        <div className="flex space-x-4 mb-8 bg-slate-900 p-4 border rounded-xl shadow-xl">
+            <select className="border p-2 rounded-md bg-slate-900 text-sm" value={period} onChange={e => setPeriod(e.target.value)}>
                 <option value="">All Time</option>
                 <option value="30D">Last 30 Days</option>
                 <option value="90D">Last 90 Days</option>

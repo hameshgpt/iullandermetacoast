@@ -60,7 +60,7 @@ export default function OperationsQueuePage() {
                 subtitle="Manage manual case lifecycle, placement, payment confirmations, and discrepancies."
             />
 
-            <div className="flex space-x-4 border-b border-slate-200">
+            <div className="flex space-x-4 border-b border-slate-800">
                 {tabs.map(t => (
                     <button
                         key={t.id}
@@ -68,7 +68,7 @@ export default function OperationsQueuePage() {
                         className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                             activeTab === t.id 
                                 ? 'border-brand-navy text-brand-navy' 
-                                : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+                                : 'border-transparent text-slate-500 hover:text-slate-300 hover:border-slate-700'
                         }`}
                     >
                         {t.label} 
@@ -81,14 +81,14 @@ export default function OperationsQueuePage() {
                 ))}
             </div>
 
-            {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm">{error}</div>}
+            {error && <div className="p-4 bg-rose-900/30 text-rose-400 rounded-md border border-rose-800/50 text-sm">{error}</div>}
 
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div className="bg-slate-900 rounded-xl border border-slate-800 overflow-hidden">
                 {loading ? (
                     <div className="p-8 text-slate-400 text-center">Loading queue...</div>
                 ) : (
                     <table className="w-full text-sm text-left align-middle border-collapse">
-                        <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                        <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium tracking-wide text-[12px]">
                             <tr>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Case ID / Product</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Agent / Org</th>
@@ -97,23 +97,23 @@ export default function OperationsQueuePage() {
                                 <th className="px-6 py-3.5 whitespace-nowrap text-right">Action</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-800">
                             {cases.map(c => (
-                                <tr key={c.application_id} className="hover:bg-slate-50/50">
+                                <tr key={c.application_id} className="hover:bg-slate-800/40/50">
                                     <td className="px-6 py-4">
-                                        <div className="font-medium text-slate-800">{c.product_type}</div>
+                                        <div className="font-medium text-slate-200">{c.product_type}</div>
                                         <div className="text-xs text-slate-400 font-mono mt-1">{c.application_id.substring(0,8)}...</div>
                                     </td>
                                     <td className="px-6 py-4">
-                                        <div className="text-slate-700">{c.agent_id.substring(0,8)}...</div>
+                                        <div className="text-slate-300">{c.agent_id.substring(0,8)}...</div>
                                         <div className="text-xs text-slate-500 mt-1">{c.organization_id.substring(0,8)}...</div>
                                     </td>
                                     <td className="px-6 py-4">
-                                        <span className="inline-flex items-center rounded-md bg-brand-neutral/10 px-2 py-1 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-500/10">
+                                        <span className="inline-flex items-center rounded-md bg-brand-neutral/10 px-2 py-1 text-xs font-medium text-slate-300 ring-1 ring-inset ring-slate-500/10">
                                             {c.status}
                                         </span>
                                         {c.reconciliation_status && c.reconciliation_status !== 'PENDING' && (
-                                            <span className="ml-2 inline-flex items-center rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20">
+                                            <span className="ml-2 inline-flex items-center rounded-md bg-amber-900/30 px-2 py-1 text-xs font-medium text-amber-300 ring-1 ring-inset ring-amber-600/20">
                                                 {c.reconciliation_status}
                                             </span>
                                         )}

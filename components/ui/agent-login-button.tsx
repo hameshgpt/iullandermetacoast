@@ -46,7 +46,7 @@ export async function AgentLoginButton({ variant }: AgentLoginButtonProps) {
             href={href} 
             className="text-[#FAFAFA]/50 hover:text-[#22A559] transition-colors duration-400 flex items-center gap-5 group"
         >
-            <span className="w-2.5 h-2.5 rounded-full bg-white/20 group-hover:bg-[#22A559] group-hover:shadow-[0_0_12px_rgba(34,165,89,0.8)] transition-all duration-400"></span> 
+            <span className="w-2.5 h-2.5 rounded-full bg-slate-900/20 group-hover:bg-[#22A559] group-hover:shadow-[0_0_12px_rgba(34,165,89,0.8)] transition-all duration-400"></span> 
             {label}
         </Link>
     );

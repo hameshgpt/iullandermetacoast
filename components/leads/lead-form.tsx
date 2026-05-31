@@ -58,54 +58,54 @@ export function LeadForm({ initialData, onSuccess, onCancel }: LeadFormProps) {
             
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">First Name</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-100">First Name</label>
                     <input
                         type="text"
                         name="first_name"
                         required
                         value={formData.first_name}
                         onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
                     />
                 </div>
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Last Name</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-100">Last Name</label>
                     <input
                         type="text"
                         name="last_name"
                         required
                         value={formData.last_name}
                         onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
                     />
                 </div>
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Email Address</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-100">Email Address</label>
                     <input
                         type="email"
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
                     />
                 </div>
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Phone</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-100">Phone</label>
                     <input
                         type="tel"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
                     />
                 </div>
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Status</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-100">Status</label>
                     <select
                         name="status"
                         value={formData.status}
                         onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-slate-900"
                     >
                         <option value="NEW">New</option>
                         <option value="CONTACTED">Contacted</option>
@@ -116,13 +116,13 @@ export function LeadForm({ initialData, onSuccess, onCancel }: LeadFormProps) {
                 </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
                 {onCancel && (
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={mutation.isPending}
-                        className="rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 disabled:opacity-50"
+                        className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-100 shadow-xl ring-1 ring-inset ring-slate-300 hover:bg-slate-800/40 disabled:opacity-50"
                     >
                         Cancel
                     </button>
@@ -130,7 +130,7 @@ export function LeadForm({ initialData, onSuccess, onCancel }: LeadFormProps) {
                 <button
                     type="submit"
                     disabled={mutation.isPending}
-                    className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-50 transition-colors"
+                    className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xl hover:bg-blue-900/300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-50 transition-colors"
                 >
                     {mutation.isPending && <LoadingSpinner size="sm" className="mr-2 text-white" />}
                     {isEditing ? 'Save Changes' : 'Create Lead'}

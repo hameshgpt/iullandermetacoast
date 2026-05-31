@@ -102,7 +102,7 @@ export default function AdminLeadSourcesPage() {
         }
     }
 
-    if (loading) return <div className="p-8 text-gray-400">Loading tracking matrix...</div>;
+    if (loading) return <div className="p-8 text-slate-400">Loading tracking matrix...</div>;
 
     return (
         <div className="p-8 max-w-5xl mx-auto" data-testid="admin-leadsources-page">
@@ -115,20 +115,20 @@ export default function AdminLeadSourcesPage() {
                 </button>
             </div>
 
-            {error && <div className="p-4 bg-red-50 text-red-600 rounded-md mb-6 font-semibold">{error}</div>}
+            {error && <div className="p-4 bg-red-500/10 text-red-400 rounded-md mb-6 font-semibold">{error}</div>}
 
             {showCreate && (
-                <div className="p-6 mb-8 border border-slate-200 bg-white rounded-xl shadow-sm relative overflow-hidden">
+                <div className="p-6 mb-8 border border-slate-800 bg-slate-900 rounded-xl shadow-xl relative overflow-hidden">
                     <div className="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
-                    <h3 className="text-lg font-bold text-slate-800 mb-4">Provision Lead Channel</h3>
+                    <h3 className="text-lg font-bold text-slate-200 mb-4">Provision Lead Channel</h3>
                     <form onSubmit={handleCreate} className="grid grid-cols-2 gap-4 max-w-md">
                         <div>
-                            <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Source Name</label>
-                            <input required value={name} onChange={e => setName(e.target.value)} placeholder="e.g. FACEBOOK_ADS" className="w-full border border-slate-300 rounded-md p-2 text-sm" />
+                            <label className="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Source Name</label>
+                            <input required value={name} onChange={e => setName(e.target.value)} placeholder="e.g. FACEBOOK_ADS" className="w-full bg-slate-800 border border-slate-700 text-slate-200 placeholder-slate-500 rounded-md p-2 text-sm" />
                         </div>
                         <div>
-                            <label className="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Sort Priority</label>
-                            <input required type="number" value={sortOrder} onChange={e => setSortOrder(e.target.value)} className="w-full border border-slate-300 rounded-md p-2 text-sm" />
+                            <label className="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Sort Priority</label>
+                            <input required type="number" value={sortOrder} onChange={e => setSortOrder(e.target.value)} className="w-full bg-slate-800 border border-slate-700 text-slate-200 placeholder-slate-500 rounded-md p-2 text-sm" />
                         </div>
                         <div className="col-span-2 mt-2">
                             <button type="submit" className="w-full py-2.5 rounded-md text-white font-semibold text-sm bg-slate-900 hover:bg-slate-800 transition-colors transform duration-200 hover:shadow-md active:scale-[0.98]">Deploy Channel</button>
@@ -137,9 +137,9 @@ export default function AdminLeadSourcesPage() {
                 </div>
             )}
 
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
                 <table className="w-full text-sm text-left">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold tracking-wider">
+                    <thead className="bg-slate-950/60 border-b border-slate-800 text-xs uppercase text-slate-400 font-semibold tracking-wider">
                         <tr>
                             <th className="px-6 py-4">Lead Source Name</th>
                             <th className="px-6 py-4">Sort Order</th>
@@ -147,35 +147,35 @@ export default function AdminLeadSourcesPage() {
                             <th className="px-6 py-4 text-right">Controls</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-800">
                         {sources.map(s => {
                             const isEditing = editingId === s.id;
                             return (
-                                <tr key={s.id} className="hover:bg-slate-50/50 transition-colors">
+                                <tr key={s.id} className="hover:bg-slate-800/40 transition-colors">
                                     <td className="px-6 py-4">
                                         {isEditing ? (
-                                            <input autoFocus className="border border-slate-300 px-2 py-1 text-sm rounded w-full" value={editName} onChange={e => setEditName(e.target.value)} />
+                                            <input autoFocus className="bg-slate-800 border border-slate-700 text-slate-200 px-2 py-1 text-sm rounded w-full" value={editName} onChange={e => setEditName(e.target.value)} />
                                         ) : (
                                             <>
-                                                <div className="font-bold text-slate-900">{s.name}</div>
-                                                <div className="text-xs text-slate-400 font-mono mt-0.5">{s.id.split('-')[0]}***</div>
+                                                <div className="font-bold text-slate-100">{s.name}</div>
+                                                <div className="text-xs text-slate-500 font-mono mt-0.5">{s.id.split('-')[0]}***</div>
                                             </>
                                         )}
                                     </td>
                                     <td className="px-6 py-4">
                                         {isEditing ? (
-                                            <input type="number" className="border border-slate-300 px-2 py-1 text-sm rounded w-20" value={editSortOrder} onChange={e => setEditSortOrder(e.target.value)} />
+                                            <input type="number" className="bg-slate-800 border border-slate-700 text-slate-200 px-2 py-1 text-sm rounded w-20" value={editSortOrder} onChange={e => setEditSortOrder(e.target.value)} />
                                         ) : (
-                                            <span className="inline-flex px-2 py-1 rounded text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">Sort: {s.sort_order}</span>
+                                            <span className="inline-flex px-2 py-1 rounded text-[11px] font-bold bg-slate-800 text-slate-400 border border-slate-700">Sort: {s.sort_order}</span>
                                         )}
                                     </td>
                                     <td className="px-6 py-4">
                                         {s.is_active ? (
-                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
+                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-500/10 text-teal-400 border border-teal-500/20">
                                                 <div className="w-1.5 h-1.5 rounded-full bg-teal-500"></div> Active
                                             </span>
                                         ) : (
-                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-50 text-red-700 border border-red-200">
+                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/10 text-red-400 border border-red-500/20">
                                                 <div className="w-1.5 h-1.5 rounded-full bg-red-500"></div> Inactive
                                             </span>
                                         )}
@@ -183,15 +183,15 @@ export default function AdminLeadSourcesPage() {
                                     <td className="px-6 py-4 text-right space-x-2 whitespace-nowrap">
                                         {isEditing ? (
                                             <>
-                                                <button onClick={() => handleEditSave(s.id)} className="text-xs font-semibold px-3 py-1.5 rounded bg-brand-blue text-white hover:bg-blue-600 transition-colors shadow-sm">Save</button>
-                                                <button onClick={() => setEditingId(null)} className="text-xs font-semibold px-3 py-1.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors border border-slate-200">Cancel</button>
+                                                <button onClick={() => handleEditSave(s.id)} className="text-xs font-semibold px-3 py-1.5 rounded bg-brand-blue text-white hover:bg-blue-600 transition-colors shadow-xl">Save</button>
+                                                <button onClick={() => setEditingId(null)} className="text-xs font-semibold px-3 py-1.5 rounded bg-slate-800 text-slate-400 hover:bg-slate-700 transition-colors border border-slate-700">Cancel</button>
                                             </>
                                         ) : (
                                             <>
-                                                <button onClick={() => startEdit(s)} className="text-xs font-semibold px-3 py-1.5 rounded transition-colors text-blue-600 hover:bg-blue-50">Edit</button>
+                                                <button onClick={() => startEdit(s)} className="text-xs font-semibold px-3 py-1.5 rounded transition-colors text-blue-400 hover:bg-blue-500/10">Edit</button>
                                                 <button 
                                                     onClick={() => toggleStatus(s.id, s.is_active)} 
-                                                    className={`text-xs font-semibold px-3 py-1.5 rounded transition-colors ${s.is_active ? 'text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200' : 'text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100'}`}
+                                                    className={`text-xs font-semibold px-3 py-1.5 rounded transition-colors ${s.is_active ? 'text-slate-400 hover:text-slate-100 bg-slate-800 hover:bg-slate-700' : 'text-teal-400 hover:text-teal-300 bg-teal-500/10 hover:bg-teal-500/20'}`}
                                                 >
                                                     {s.is_active ? 'Disable' : 'Reactivate'}
                                                 </button>
@@ -203,7 +203,7 @@ export default function AdminLeadSourcesPage() {
                         })}
                         {sources.length === 0 && (
                             <tr>
-                                <td colSpan={4} className="px-6 py-10 text-center text-slate-500">
+                                <td colSpan={4} className="px-6 py-10 text-center text-slate-400">
                                     No dynamic lead sources configured yet.
                                 </td>
                             </tr>

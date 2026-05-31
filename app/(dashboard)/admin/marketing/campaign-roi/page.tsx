@@ -36,8 +36,8 @@ const pct = (n: number) => `${n}%`;
 // ─────────────────────────────────────────────
 // STYLES
 // ─────────────────────────────────────────────
-const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-[#fafafb]";
-const tableWrapperClass = "bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden";
+const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-slate-950/60";
+const tableWrapperClass = "bg-slate-900 rounded-2xl border border-slate-800 sys-tbl-shell overflow-hidden shadow-xl";
 
 // ─────────────────────────────────────────────
 // COMPONENTS
@@ -59,8 +59,8 @@ function StatBar({ totals }: { totals: any }) {
         <div className="pt-2 pb-6 mb-2 flex flex-wrap items-center gap-x-10 gap-y-6 px-2 overflow-x-auto">
             {stats.map(s => (
                 <div key={s.label} className="flex-shrink-0">
-                    <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1.5 opacity-90">{s.label}</p>
-                    <p className={`text-2xl tracking-tight font-medium ${s.highlight === 'emerald' ? 'text-emerald-700' : s.highlight === 'navy' ? 'text-slate-900' : 'text-slate-800'}`}>
+                    <p className="text-[12px] font-medium text-slate-400 tracking-wide mb-1.5 opacity-90">{s.label}</p>
+                    <p className={`text-2xl tracking-tight font-medium ${s.highlight === 'emerald' ? 'text-emerald-400' : s.highlight === 'navy' ? 'text-slate-100' : 'text-slate-200'}`}>
                         {s.value}
                     </p>
                 </div>
@@ -97,11 +97,11 @@ function InsightStrip({ data }: { data: any }) {
     return (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
             {blocks.map((b, i) => (
-                <div key={i} className="bg-transparent rounded-2xl border border-slate-200 border-dashed px-5 py-4 flex flex-col justify-between">
-                    <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-2 opacity-90">{b.label}</p>
+                <div key={i} className="bg-slate-900 rounded-2xl border border-slate-800 px-5 py-4 flex flex-col justify-between shadow-xl">
+                    <p className="text-[12px] font-medium text-slate-400 tracking-wide mb-2 opacity-90">{b.label}</p>
                     <div>
-                        <p className="text-sm font-semibold text-slate-800 line-clamp-1" title={b.value}>{b.value}</p>
-                        <p className="text-sm text-emerald-700 font-medium tracking-tight">{b.sub}</p>
+                        <p className="text-sm font-semibold text-slate-200 line-clamp-1" title={b.value}>{b.value}</p>
+                        <p className="text-sm text-emerald-400 font-medium tracking-tight">{b.sub}</p>
                     </div>
                 </div>
             ))}
@@ -117,7 +117,7 @@ function GroupedTable({ rows, mode, isLoading }: { rows: CarrierFlipGroupRow[], 
         <div className={tableWrapperClass}>
             <div className="overflow-x-auto">
                 <table className="min-w-full text-left align-middle border-collapse">
-                    <thead className="border-b border-slate-100">
+                    <thead className="border-b border-slate-800">
                         <tr>
                             {mode === 'previous' && <th className={`${tableHeaderClass} whitespace-nowrap`}>Previous Carrier</th>}
                             {mode === 'new' && <th className={`${tableHeaderClass} whitespace-nowrap`}>New Carrier</th>}
@@ -144,39 +144,39 @@ function GroupedTable({ rows, mode, isLoading }: { rows: CarrierFlipGroupRow[], 
                             <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Chargebacks</th>
                         </tr>
                     </thead>
-                    <tbody className="bg-transparent divide-y divide-slate-50">
+                    <tbody className="bg-transparent divide-y divide-slate-800">
                         {rows.map((row, i) => (
-                            <tr key={i} className="hover:bg-slate-50/50 transition-colors">
+                            <tr key={i} className="hover:bg-slate-800/40 transition-colors">
                                 {(mode === 'previous' || mode === 'pair') && (
-                                    <td className="px-6 py-4 font-medium text-[14px] text-slate-800 whitespace-nowrap max-w-[180px] truncate" title={row.group_key}>{row.group_key}</td>
+                                    <td className="px-6 py-4 font-medium text-[14px] text-slate-200 whitespace-nowrap max-w-[180px] truncate" title={row.group_key}>{row.group_key}</td>
                                 )}
                                 {(mode === 'new' || mode === 'pair') && (
-                                    <td className="px-6 py-4 font-medium text-[14px] text-slate-800 whitespace-nowrap max-w-[180px] truncate" title={mode === 'pair' ? row.group_key_2 : row.group_key}>
+                                    <td className="px-6 py-4 font-medium text-[14px] text-slate-200 whitespace-nowrap max-w-[180px] truncate" title={mode === 'pair' ? row.group_key_2 : row.group_key}>
                                         {mode === 'pair' ? row.group_key_2 : row.group_key}
                                     </td>
                                 )}
-                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.application_count}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.policy_count}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">{row.application_count}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">{row.policy_count}</td>
                                 <td className="px-6 py-4 text-[14px] text-right font-medium">
-                                    <span className={row.placement_rate >= 50 ? 'text-emerald-700' : row.placement_rate >= 25 ? 'text-amber-600' : 'text-slate-400'}>
+                                    <span className={row.placement_rate >= 50 ? 'text-emerald-400' : row.placement_rate >= 25 ? 'text-amber-400' : 'text-slate-500'}>
                                         {pct(row.placement_rate)}
                                     </span>
                                 </td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.written_premium)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-700">{fmt(row.placed_premium)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.avg_written_premium)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.median_written_premium)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-700">{fmt(row.avg_placed_premium)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-700">{fmt(row.median_placed_premium)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.smallest_premium)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.largest_premium)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.est_agent_commission)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-800">{fmt(row.est_agency_gross)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-900">{fmt(row.est_net_margin)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">{row.margin_pct}%</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.paid_commission)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.written_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-400">{fmt(row.placed_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.avg_written_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.median_written_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-400">{fmt(row.avg_placed_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-400">{fmt(row.median_placed_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.smallest_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.largest_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.est_agent_commission)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-200">{fmt(row.est_agency_gross)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-100">{fmt(row.est_net_margin)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.margin_pct}%</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.paid_commission)}</td>
                                 <td className="px-6 py-4 text-[14px] text-right font-medium">
-                                    {row.chargeback_count > 0 ? <span className="text-red-500 font-bold">{row.chargeback_count}</span> : <span className="text-slate-300">—</span>}
+                                    {row.chargeback_count > 0 ? <span className="text-rose-400 font-bold">{row.chargeback_count}</span> : <span className="text-slate-600">—</span>}
                                 </td>
                             </tr>
                         ))}
@@ -195,7 +195,7 @@ function DealDetailTable({ rows, isLoading }: { rows: CarrierFlipDealGrainRow[],
         <div className={tableWrapperClass}>
             <div className="overflow-x-auto">
                 <table className="min-w-full text-left align-middle border-collapse">
-                    <thead className="border-b border-slate-100">
+                    <thead className="border-b border-slate-800">
                         <tr>
                             <th className={`${tableHeaderClass} whitespace-nowrap`}>Date</th>
                             <th className={`${tableHeaderClass} whitespace-nowrap`}>Previous Carrier</th>
@@ -215,28 +215,28 @@ function DealDetailTable({ rows, isLoading }: { rows: CarrierFlipDealGrainRow[],
                             <th className={`${tableHeaderClass} text-center whitespace-nowrap`}>Chargeback</th>
                         </tr>
                     </thead>
-                    <tbody className="bg-transparent divide-y divide-slate-50">
+                    <tbody className="bg-transparent divide-y divide-slate-800">
                         {rows.map((row, i) => (
-                            <tr key={i} className="hover:bg-slate-50/50 transition-colors">
+                            <tr key={i} className="hover:bg-slate-800/40 transition-colors">
                                 <td className="px-6 py-4 text-[13px] text-slate-500 whitespace-nowrap">{new Date(row.application_created_at).toLocaleDateString()}</td>
-                                <td className="px-6 py-4 font-semibold text-[13px] text-slate-800 whitespace-nowrap max-w-[140px] truncate" title={row.previous_carrier_name}>{row.previous_carrier_name}</td>
-                                <td className="px-6 py-4 font-semibold text-[13px] text-brand-navy whitespace-nowrap max-w-[140px] truncate" title={row.new_carrier_name}>
-                                    {row.is_multi_carrier_anomaly ? <span className="text-amber-600">Multi-Policy Anomaly</span> : row.new_carrier_name}
+                                <td className="px-6 py-4 font-semibold text-[13px] text-slate-200 whitespace-nowrap max-w-[140px] truncate" title={row.previous_carrier_name}>{row.previous_carrier_name}</td>
+                                <td className="px-6 py-4 font-semibold text-[13px] text-emerald-400 whitespace-nowrap max-w-[140px] truncate" title={row.new_carrier_name}>
+                                    {row.is_multi_carrier_anomaly ? <span className="text-amber-400">Multi-Policy Anomaly</span> : row.new_carrier_name}
                                 </td>
-                                <td className="px-6 py-4 text-[13px] text-slate-400 whitespace-nowrap max-w-[120px] truncate">{row.application_carrier_name}</td>
-                                <td className="px-6 py-4 text-[13px] text-slate-600 whitespace-nowrap max-w-[120px] truncate">{row.policy_carrier_name || '—'}</td>
-                                <td className="px-6 py-4 text-[13px] text-emerald-700 font-medium whitespace-nowrap max-w-[140px] truncate">{row.agent_name || 'System Auth'}</td>
-                                <td className="px-6 py-4 text-[13px] text-slate-500 whitespace-nowrap">{row.product_type}</td>
-                                <td className="px-6 py-4 text-[12px]"><span className={`px-2.5 py-1 rounded-full font-medium border ${row.policy_status === 'IN_FORCE' || row.policy_status === 'APPROVED' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-50 text-slate-500 border-slate-200'}`}>{row.policy_status.replace(/_/g, ' ')}</span></td>
-                                <td className="px-6 py-4 text-[12px]"><span className={`px-2.5 py-1 rounded-full font-medium border ${row.commission_status === 'PAID' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-50 text-slate-500 border-slate-200'}`}>{row.commission_status.replace(/_/g, ' ')}</span></td>
-                                <td className="px-6 py-4 text-[13px] text-right tracking-tight text-slate-500">{fmt(row.annual_premium)}</td>
-                                <td className="px-6 py-4 text-[13px] text-right font-medium tracking-tight text-emerald-700">{fmt(row.placed_annual_premium)}</td>
-                                <td className="px-6 py-4 text-[13px] text-right tracking-tight text-slate-500">{fmt(row.est_agent_commission)}</td>
-                                <td className="px-6 py-4 text-[13px] text-right font-medium tracking-tight text-slate-800">{fmt(row.est_agency_gross)}</td>
-                                <td className="px-6 py-4 text-[13px] text-right font-medium tracking-tight text-slate-900">{fmt(row.est_net_margin)}</td>
-                                <td className="px-6 py-4 text-[13px] text-right tracking-tight text-slate-500">{fmt(row.paid_commission)}</td>
+                                <td className="px-6 py-4 text-[13px] text-slate-500 whitespace-nowrap max-w-[120px] truncate">{row.application_carrier_name}</td>
+                                <td className="px-6 py-4 text-[13px] text-slate-400 whitespace-nowrap max-w-[120px] truncate">{row.policy_carrier_name || '—'}</td>
+                                <td className="px-6 py-4 text-[13px] text-emerald-400 font-medium whitespace-nowrap max-w-[140px] truncate">{row.agent_name || 'System Auth'}</td>
+                                <td className="px-6 py-4 text-[13px] text-slate-400 whitespace-nowrap">{row.product_type}</td>
+                                <td className="px-6 py-4 text-[12px]"><span className={`px-2.5 py-1 rounded-full font-medium border ${row.policy_status === 'IN_FORCE' || row.policy_status === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>{row.policy_status.replace(/_/g, ' ')}</span></td>
+                                <td className="px-6 py-4 text-[12px]"><span className={`px-2.5 py-1 rounded-full font-medium border ${row.commission_status === 'PAID' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>{row.commission_status.replace(/_/g, ' ')}</span></td>
+                                <td className="px-6 py-4 text-[13px] text-right tracking-tight text-slate-400">{fmt(row.annual_premium)}</td>
+                                <td className="px-6 py-4 text-[13px] text-right font-medium tracking-tight text-emerald-400">{fmt(row.placed_annual_premium)}</td>
+                                <td className="px-6 py-4 text-[13px] text-right tracking-tight text-slate-400">{fmt(row.est_agent_commission)}</td>
+                                <td className="px-6 py-4 text-[13px] text-right font-medium tracking-tight text-slate-200">{fmt(row.est_agency_gross)}</td>
+                                <td className="px-6 py-4 text-[13px] text-right font-medium tracking-tight text-slate-100">{fmt(row.est_net_margin)}</td>
+                                <td className="px-6 py-4 text-[13px] text-right tracking-tight text-slate-400">{fmt(row.paid_commission)}</td>
                                 <td className="px-6 py-4 text-center">
-                                    {row.is_chargeback && <span className="text-red-500 font-bold block">CB</span>}
+                                    {row.is_chargeback && <span className="text-rose-400 font-bold block">CB</span>}
                                 </td>
                             </tr>
                         ))}
@@ -252,7 +252,7 @@ function TableSkeleton() {
         <div className={tableWrapperClass}>
             <div className="p-8 space-y-4">
                 {[...Array(5)].map((_, i) => (
-                    <div key={i} className="h-10 bg-slate-100 rounded animate-pulse" />
+                    <div key={i} className="h-10 bg-slate-700 rounded animate-pulse" />
                 ))}
             </div>
         </div>
@@ -263,11 +263,11 @@ function EmptyTableState() {
     return (
         <div className={tableWrapperClass}>
             <div className="py-24 flex flex-col items-center justify-center text-center px-4">
-                <div className="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
-                    <Repeat className="w-6 h-6 text-slate-300" />
+                <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mb-3">
+                    <Repeat className="w-6 h-6 text-slate-600" />
                 </div>
-                <p className="text-[14px] font-semibold text-slate-700">No Campaign ROI Data</p>
-                <p className="text-[13px] text-slate-500 mt-1 max-w-sm">No campaign data matches your active filters.</p>
+                <p className="text-[14px] font-semibold text-slate-300">No Campaign ROI Data</p>
+                <p className="text-[13px] text-slate-400 mt-1 max-w-sm">No campaign data matches your active filters.</p>
             </div>
         </div>
     );
@@ -374,7 +374,7 @@ export default function CarrierFlipsAnalyticsPage() {
 
             <InsightStrip data={res?.data} />
 
-            <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200">
+            <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-800">
                 <div className="flex items-center gap-1 overflow-x-auto w-full sm:w-auto -mb-[1px]">
                     {[
                         { id: 'previous', label: 'By Previous Carrier', icon: <FileText className="w-4 h-4" /> },
@@ -387,8 +387,8 @@ export default function CarrierFlipsAnalyticsPage() {
                             onClick={() => setActiveTab(t.id as any)}
                             className={`flex items-center gap-2 px-5 py-3 text-[13px] transition-all border-b-2 whitespace-nowrap ${
                                 activeTab === t.id 
-                                    ? 'border-brand-navy text-slate-900 font-medium' 
-                                    : 'border-transparent text-slate-500 font-medium hover:text-slate-800'
+                                    ? 'border-emerald-400 text-slate-100 font-medium' 
+                                    : 'border-transparent text-slate-400 font-medium hover:text-slate-200'
                             }`}
                         >
                             {t.icon} {t.label}
@@ -399,7 +399,7 @@ export default function CarrierFlipsAnalyticsPage() {
                 <button
                     onClick={handleExport}
                     disabled={isLoading || !res?.data}
-                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-600 bg-transparent border border-slate-200 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-xl mb-2"
+                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-400 bg-transparent border border-slate-700 hover:border-emerald-400 hover:text-emerald-400 transition-colors rounded-xl mb-2"
                 >
                     <Download className="w-3.5 h-3.5" />
                     Export Data (CSV)

@@ -13,10 +13,10 @@ export function RetentionRiskQueueTable({ scope = 'admin' }: { scope?: 'admin' }
     }, [searchParams, scope]);
 
     return (
-        <div className="bg-white border rounded-xl overflow-hidden shadow-sm mb-6">
-            <div className="px-4 py-3 border-b bg-slate-50"><h3 className="font-semibold text-slate-900">Retention Risk Queue (NSF / Late Paid To)</h3></div>
+        <div className="bg-slate-900 border rounded-xl overflow-hidden shadow-xl mb-6">
+            <div className="px-4 py-3 border-b bg-slate-800"><h3 className="font-semibold text-slate-100">Retention Risk Queue (NSF / Late Paid To)</h3></div>
             <table className="w-full text-sm text-left">
-                <thead className="bg-white text-slate-500 border-b">
+                <thead className="bg-slate-900 text-slate-500 border-b">
                     <tr>
                         <th className="px-4 py-3 font-medium">Policy #</th>
                         <th className="px-4 py-3 font-medium">Agent</th>
@@ -29,11 +29,11 @@ export function RetentionRiskQueueTable({ scope = 'admin' }: { scope?: 'admin' }
                 </thead>
                 <tbody className="divide-y">
                     {data.map((row, i) => (
-                        <tr key={i} className="hover:bg-slate-50">
-                            <td className="px-4 py-3 font-medium text-slate-900">{row.policy_number}</td>
+                        <tr key={i} className="hover:bg-slate-800/40">
+                            <td className="px-4 py-3 font-medium text-slate-100">{row.policy_number}</td>
                             <td className="px-4 py-3">{row.agent_first_name} {row.agent_last_name}</td>
                             <td className="px-4 py-3">{row.issue_date ? new Date(row.issue_date).toLocaleDateString('en-US', { timeZone: 'America/New_York' }) : '-'}</td>
-                            <td className="px-4 py-3 text-amber-600 font-medium">{row.paid_to_date ? new Date(row.paid_to_date).toLocaleDateString('en-US', { timeZone: 'America/New_York' }) : '-'}</td>
+                            <td className="px-4 py-3 text-amber-300 font-medium">{row.paid_to_date ? new Date(row.paid_to_date).toLocaleDateString('en-US', { timeZone: 'America/New_York' }) : '-'}</td>
                             <td className="px-4 py-3">{row.retention_status}</td>
                             <td className="px-4 py-3 text-slate-500">{row.status_reason_code || '-'}</td>
                             <td className="px-4 py-3">

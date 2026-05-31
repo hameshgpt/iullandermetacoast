@@ -17,19 +17,19 @@ export default function AdminDocumentsPage() {
 
     return (
         <div className="p-6 space-y-6">
-            <h1 className="text-3xl font-bold tracking-tight">Global Document Vault</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-slate-100">Global Document Vault</h1>
             
-            <div className="border rounded-lg shadow-sm bg-white overflow-hidden">
-                <div className="p-6 border-b">
-                    <h2 className="text-lg font-semibold">All Operational Documents</h2>
+            <div className="border border-slate-800 rounded-2xl shadow-xl bg-slate-900 overflow-hidden">
+                <div className="p-6 border-b border-slate-800">
+                    <h2 className="text-lg font-semibold text-slate-100">All Operational Documents</h2>
                 </div>
                 <div className="p-0">
                     {loading ? (
-                        <p>Loading documents...</p>
+                        <p className="text-slate-400">Loading documents...</p>
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm text-left">
-                                <thead className="text-xs uppercase bg-muted">
+                                <thead className="text-xs uppercase bg-slate-950/60 text-slate-400">
                                     <tr>
                                         <th className="px-4 py-3">File Name</th>
                                         <th className="px-4 py-3">Type</th>
@@ -38,15 +38,15 @@ export default function AdminDocumentsPage() {
                                         <th className="px-4 py-3">Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody className="divide-y divide-slate-800">
                                     {documents.map((doc: any) => (
-                                        <tr key={doc.id} className="border-b">
-                                            <td className="px-4 py-3">{doc.file_name}</td>
-                                            <td className="px-4 py-3">{doc.document_type}</td>
-                                            <td className="px-4 py-3">{doc.uploader_first} {doc.uploader_last}</td>
-                                            <td className="px-4 py-3">{new Date(doc.uploaded_at).toLocaleString()}</td>
+                                        <tr key={doc.id} className="border-b border-slate-800 hover:bg-slate-800/40">
+                                            <td className="px-4 py-3 text-slate-200">{doc.file_name}</td>
+                                            <td className="px-4 py-3 text-slate-300">{doc.document_type}</td>
+                                            <td className="px-4 py-3 text-slate-300">{doc.uploader_first} {doc.uploader_last}</td>
+                                            <td className="px-4 py-3 text-slate-400">{new Date(doc.uploaded_at).toLocaleString()}</td>
                                             <td className="px-4 py-3">
-                                                <a href={doc.file_url} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">
+                                                <a href={doc.file_url} target="_blank" rel="noreferrer" className="text-blue-400 hover:underline">
                                                     Download
                                                 </a>
                                             </td>
@@ -54,7 +54,7 @@ export default function AdminDocumentsPage() {
                                     ))}
                                     {documents.length === 0 && (
                                         <tr>
-                                            <td colSpan={5} className="px-4 py-4 text-center text-muted-foreground">
+                                            <td colSpan={5} className="px-4 py-4 text-center text-slate-400">
                                                 No documents found in vault.
                                             </td>
                                         </tr>

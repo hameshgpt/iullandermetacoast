@@ -17,8 +17,8 @@ export default async function AdminPersistencyPage() {
     return (
         <div className="p-6 max-w-7xl mx-auto space-y-6">
             <div>
-                <h1 className="text-2xl font-bold text-slate-900">Global Persistency & Retention</h1>
-                <p className="text-sm text-slate-500 mt-1">Lifecycle truth and retention operations</p>
+                <h1 className="text-2xl font-bold text-slate-100">Global Persistency & Retention</h1>
+                <p className="text-sm text-slate-400 mt-1">Lifecycle truth and retention operations</p>
             </div>
             
             <PersistencyFilters />

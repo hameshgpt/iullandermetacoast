@@ -56,11 +56,11 @@ export function UploadForm({ onSuccess, onCancel }: UploadFormProps) {
             
             <div className="space-y-4">
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Carrier Source</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-100">Carrier Source</label>
                     <select
                         value={carrier}
                         onChange={(e) => setCarrier(e.target.value)}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-slate-900"
                     >
                         <option value="AMERITAS">Ameritas</option>
                         <option value="MUTUAL_OF_OMAHA">Mutual of Omaha</option>
@@ -70,8 +70,8 @@ export function UploadForm({ onSuccess, onCancel }: UploadFormProps) {
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">CSV Extract File</label>
-                    <div className="mt-2 flex justify-center rounded-lg border border-dashed border-slate-300 px-6 py-10 bg-slate-50 hover:bg-slate-100 transition-colors">
+                    <label className="block text-sm font-medium leading-6 text-slate-100">CSV Extract File</label>
+                    <div className="mt-2 flex justify-center rounded-lg border border-dashed border-slate-700 px-6 py-10 bg-slate-800 hover:bg-slate-100 transition-colors">
                         <div className="text-center">
                             <UploadCloud className="mx-auto h-12 w-12 text-slate-300" aria-hidden="true" />
                             <div className="mt-4 flex text-sm leading-6 text-slate-600 justify-center">
@@ -87,13 +87,13 @@ export function UploadForm({ onSuccess, onCancel }: UploadFormProps) {
                 </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
                 {onCancel && (
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={mutation.isPending}
-                        className="rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 disabled:opacity-50"
+                        className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-100 shadow-xl ring-1 ring-inset ring-slate-300 hover:bg-slate-800/40 disabled:opacity-50"
                     >
                         Cancel
                     </button>
@@ -101,7 +101,7 @@ export function UploadForm({ onSuccess, onCancel }: UploadFormProps) {
                 <button
                     type="submit"
                     disabled={mutation.isPending || !file}
-                    className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 disabled:opacity-50 transition-colors"
+                    className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xl hover:bg-blue-900/300 disabled:opacity-50 transition-colors"
                 >
                     {mutation.isPending && <LoadingSpinner size="sm" className="mr-2 text-white" />}
                     Process Carrier Import

@@ -19,7 +19,7 @@ export function CaseSummaryCards({ metrics }: { metrics: Metrics | null }) {
 
     return (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <div className="border rounded-xl bg-white shadow-sm p-4">
+            <div className="border rounded-xl bg-slate-900 shadow-xl p-4">
                 <div className="flex flex-row items-center justify-between pb-2">
                     <h3 className="text-sm font-medium">Needs Agent Action</h3>
                     <AlertCircle className="h-4 w-4 text-rose-500" />
@@ -29,7 +29,7 @@ export function CaseSummaryCards({ metrics }: { metrics: Metrics | null }) {
                     <p className="text-xs text-muted-foreground">Cases requiring your attention</p>
                 </div>
             </div>
-            <div className="border rounded-xl bg-white shadow-sm p-4">
+            <div className="border rounded-xl bg-slate-900 shadow-xl p-4">
                 <div className="flex flex-row items-center justify-between pb-2">
                     <h3 className="text-sm font-medium">Needs Ops Action</h3>
                     <AlertCircle className="h-4 w-4 text-amber-500" />
@@ -39,7 +39,7 @@ export function CaseSummaryCards({ metrics }: { metrics: Metrics | null }) {
                     <p className="text-xs text-muted-foreground">Pending internal back-office</p>
                 </div>
             </div>
-            <div className="border rounded-xl bg-white shadow-sm p-4">
+            <div className="border rounded-xl bg-slate-900 shadow-xl p-4">
                 <div className="flex flex-row items-center justify-between pb-2">
                     <h3 className="text-sm font-medium">Open Requirements</h3>
                     <FileText className="h-4 w-4 text-amber-500" />
@@ -49,7 +49,7 @@ export function CaseSummaryCards({ metrics }: { metrics: Metrics | null }) {
                     <p className="text-xs text-muted-foreground">Cases with missing docs</p>
                 </div>
             </div>
-            <div className="border rounded-xl bg-white shadow-sm p-4">
+            <div className="border rounded-xl bg-slate-900 shadow-xl p-4">
                 <div className="flex flex-row items-center justify-between pb-2">
                     <h3 className="text-sm font-medium">Awaiting Underwriting</h3>
                     <Clock className="h-4 w-4 text-blue-500" />
@@ -59,7 +59,7 @@ export function CaseSummaryCards({ metrics }: { metrics: Metrics | null }) {
                     <p className="text-xs text-muted-foreground">Pending carrier review</p>
                 </div>
             </div>
-            <div className="border rounded-xl bg-white shadow-sm p-4">
+            <div className="border rounded-xl bg-slate-900 shadow-xl p-4">
                 <div className="flex flex-row items-center justify-between pb-2">
                     <h3 className="text-sm font-medium">Awaiting Placement</h3>
                     <Activity className="h-4 w-4 text-purple-500" />
@@ -69,7 +69,7 @@ export function CaseSummaryCards({ metrics }: { metrics: Metrics | null }) {
                     <p className="text-xs text-muted-foreground">Issued but not placed</p>
                 </div>
             </div>
-            <div className="border rounded-xl bg-white shadow-sm p-4">
+            <div className="border rounded-xl bg-slate-900 shadow-xl p-4">
                 <div className="flex flex-row items-center justify-between pb-2">
                     <h3 className="text-sm font-medium">Recently Updated</h3>
                     <Clock className="h-4 w-4 text-emerald-500" />
@@ -79,7 +79,7 @@ export function CaseSummaryCards({ metrics }: { metrics: Metrics | null }) {
                     <p className="text-xs text-muted-foreground">Updated in last 7 days</p>
                 </div>
             </div>
-            <div className="border rounded-xl bg-white shadow-sm p-4">
+            <div className="border rounded-xl bg-slate-900 shadow-xl p-4">
                 <div className="flex flex-row items-center justify-between pb-2">
                     <h3 className="text-sm font-medium">Stale Cases</h3>
                     <Clock className="h-4 w-4 text-slate-400" />
@@ -89,7 +89,7 @@ export function CaseSummaryCards({ metrics }: { metrics: Metrics | null }) {
                     <p className="text-xs text-muted-foreground">No update in 30+ days</p>
                 </div>
             </div>
-            <div className="border rounded-xl bg-white shadow-sm p-4">
+            <div className="border rounded-xl bg-slate-900 shadow-xl p-4">
                 <div className="flex flex-row items-center justify-between pb-2">
                     <h3 className="text-sm font-medium">Placed</h3>
                     <CheckCircle2 className="h-4 w-4 text-emerald-500" />

@@ -9,16 +9,16 @@ export function CaseCommandCenterTable({ cases, basePath }: { cases: any[], base
 
     if (!cases || cases.length === 0) {
         return (
-            <div className="text-center p-8 text-muted-foreground border rounded-lg bg-slate-50">
+            <div className="text-center p-8 text-muted-foreground border rounded-lg bg-slate-800">
                 No cases match your current filters.
             </div>
         );
     }
 
     return (
-        <div className="border rounded-md overflow-hidden bg-white overflow-x-auto">
+        <div className="border rounded-md overflow-hidden bg-slate-900 overflow-x-auto">
             <table className="w-full text-sm text-left">
-                <thead className="text-xs text-slate-500 bg-slate-50 border-b">
+                <thead className="text-xs text-slate-500 bg-slate-800 border-b">
                     <tr>
                         <th className="px-4 py-3 font-medium">Client</th>
                         <th className="px-4 py-3 font-medium">Carrier / Product</th>
@@ -30,7 +30,7 @@ export function CaseCommandCenterTable({ cases, basePath }: { cases: any[], base
                 </thead>
                 <tbody className="divide-y">
                     {cases.map((c: any) => (
-                        <tr key={c.id} className="cursor-pointer hover:bg-slate-50" onClick={() => router.push(`${basePath}/${c.id}`)}>
+                        <tr key={c.id} className="cursor-pointer hover:bg-slate-800/40" onClick={() => router.push(`${basePath}/${c.id}`)}>
                             <td className="px-4 py-3">
                                 <div className="font-medium">{c.client_first_name} {c.client_last_name}</div>
                                 <div className="text-xs text-muted-foreground">Agent: {c.agent_first_name} {c.agent_last_name}</div>
@@ -64,7 +64,7 @@ export function CaseCommandCenterTable({ cases, basePath }: { cases: any[], base
                                 </div>
                             </td>
                             <td className="px-4 py-3 text-right">
-                                <button className="text-sm font-medium text-slate-900 bg-white border border-slate-200 hover:bg-slate-100 hover:text-slate-900 h-8 px-3 rounded-md">View</button>
+                                <button className="text-sm font-medium text-slate-100 bg-slate-900 border border-slate-800 hover:bg-slate-100 hover:text-slate-100 h-8 px-3 rounded-md">View</button>
                             </td>
                         </tr>
                     ))}

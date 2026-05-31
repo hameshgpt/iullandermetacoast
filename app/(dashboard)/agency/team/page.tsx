@@ -225,12 +225,12 @@ export default function AgencyTeamPage() {
 
             {reactivateModal?.open && (
                 <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center" onClick={() => setReactivateModal(null)}>
-                    <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md mx-4 relative" onClick={e => e.stopPropagation()}>
-                        <h3 className="text-xl font-normal text-slate-900 mb-1">Reactivate User?</h3>
-                        <p className="text-sm text-slate-500 mb-6">A disabled user with the email <span className="font-bold text-slate-800">{reactivateModal.email}</span> already exists in the system. Would you like to reactivate them and add them to your Agency?</p>
+                    <div className="bg-slate-900 rounded-2xl shadow-xl p-8 w-full max-w-md mx-4 relative border border-slate-800" onClick={e => e.stopPropagation()}>
+                        <h3 className="text-xl font-normal text-slate-100 mb-1">Reactivate User?</h3>
+                        <p className="text-sm text-slate-400 mb-6">A disabled user with the email <span className="font-bold text-slate-200">{reactivateModal.email}</span> already exists in the system. Would you like to reactivate them and add them to your Agency?</p>
                         
                         <div className="flex gap-3">
-                            <button onClick={() => setReactivateModal(null)} className="flex-1 py-2.5 rounded-lg text-[13px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">Cancel</button>
+                            <button onClick={() => setReactivateModal(null)} className="flex-1 py-2.5 rounded-lg text-[13px] font-medium text-slate-400 bg-slate-800 hover:bg-slate-700 transition-colors">Cancel</button>
                             <button onClick={handleReactivate} disabled={createSubmitting} className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-brand-navy hover:bg-slate-800 disabled:opacity-50 transition-colors">
                                 {createSubmitting ? 'Processing...' : 'Reactivate User'}
                             </button>
@@ -241,16 +241,16 @@ export default function AgencyTeamPage() {
 
             {changeRoleModal?.open && (
                 <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center" onClick={() => setChangeRoleModal(null)}>
-                    <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md mx-4 relative" onClick={e => e.stopPropagation()}>
-                        <h3 className="text-xl font-normal text-slate-900 mb-1">Change Agency Role</h3>
-                        <p className="text-sm text-slate-500 mb-6">You are changing the role for <span className="font-bold text-slate-800">{changeRoleModal.userName}</span>.</p>
+                    <div className="bg-slate-900 rounded-2xl shadow-xl p-8 w-full max-w-md mx-4 relative border border-slate-800" onClick={e => e.stopPropagation()}>
+                        <h3 className="text-xl font-normal text-slate-100 mb-1">Change Agency Role</h3>
+                        <p className="text-sm text-slate-400 mb-6">You are changing the role for <span className="font-bold text-slate-200">{changeRoleModal.userName}</span>.</p>
                         
                         <div className="mb-4">
-                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">New Role</label>
+                            <label className="block text-[12px] font-medium text-slate-400 mb-1.5">New Role</label>
                             <select 
                                 value={changeRoleModal.newRole} 
                                 onChange={e => setChangeRoleModal({...changeRoleModal, newRole: e.target.value})}
-                                className="w-full border border-slate-300 rounded-lg p-2.5 text-[13px] focus:border-brand-navy outline-none"
+                                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-[13px] text-slate-200 focus:border-brand-navy outline-none"
                             >
                                 <option value="ORG_MANAGER">Manager</option>
                                 <option value="ORG_AGENT">Agent</option>
@@ -260,11 +260,11 @@ export default function AgencyTeamPage() {
 
                         {changeRoleModal.newRole === 'ORG_AGENT' && (
                             <div className="mb-4">
-                                <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Reports To (New Manager)</label>
+                                <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Reports To (New Manager)</label>
                                 <select 
                                     value={changeRoleModal.reportsTo} 
                                     onChange={e => setChangeRoleModal({...changeRoleModal, reportsTo: e.target.value})}
-                                    className="w-full border border-slate-300 rounded-lg p-2.5 text-[13px] focus:border-brand-navy outline-none"
+                                    className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-[13px] text-slate-200 focus:border-brand-navy outline-none"
                                 >
                                     <option value="">-- Direct to Agency --</option>
                                     {team.filter(m => (m.membership_role === 'ORG_MANAGER' || m.membership_role === 'ORG_OWNER') && m.id !== changeRoleModal.userId).map(m => (
@@ -276,11 +276,11 @@ export default function AgencyTeamPage() {
 
                         {changeRoleModal.currentRole === 'ORG_MANAGER' && changeRoleModal.newRole === 'ORG_AGENT' && (
                             <div className="mb-6">
-                                <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Reassign Direct Reports To (Required if they have reports)</label>
+                                <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Reassign Direct Reports To (Required if they have reports)</label>
                                 <select 
                                     value={changeRoleModal.reassignManagerId} 
                                     onChange={e => setChangeRoleModal({...changeRoleModal, reassignManagerId: e.target.value})}
-                                    className="w-full border border-slate-300 rounded-lg p-2.5 text-[13px] focus:border-brand-navy outline-none"
+                                    className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-[13px] text-slate-200 focus:border-brand-navy outline-none"
                                 >
                                     <option value="">-- None / Select Replacement Manager --</option>
                                     {team.filter(m => (m.membership_role === 'ORG_MANAGER' || m.membership_role === 'ORG_OWNER') && m.id !== changeRoleModal.userId).map(m => (
@@ -291,7 +291,7 @@ export default function AgencyTeamPage() {
                         )}
                         
                         <div className="flex gap-3 mt-6">
-                            <button onClick={() => setChangeRoleModal(null)} className="flex-1 py-2.5 rounded-lg text-[13px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">Cancel</button>
+                            <button onClick={() => setChangeRoleModal(null)} className="flex-1 py-2.5 rounded-lg text-[13px] font-medium text-slate-400 bg-slate-800 hover:bg-slate-700 transition-colors">Cancel</button>
                             <button onClick={handleChangeRole} disabled={actionLoading === changeRoleModal.userId} className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold text-white bg-brand-navy hover:bg-slate-800 disabled:opacity-50 transition-colors">
                                 {actionLoading === changeRoleModal.userId ? 'Processing...' : 'Confirm Role Change'}
                             </button>
@@ -302,17 +302,17 @@ export default function AgencyTeamPage() {
 
             {lifecycleModal?.open && (
                 <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center" onClick={() => setLifecycleModal(null)}>
-                    <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md mx-4 relative" onClick={e => e.stopPropagation()}>
-                        <h3 className="text-xl font-normal text-slate-900 mb-1">Confirm Lifecycle Action</h3>
-                        <p className="text-sm text-slate-500 mb-6">You are performing <span className="font-bold text-slate-800">{lifecycleModal.action}</span> on <span className="font-medium text-slate-700">{lifecycleModal.userName}</span>.</p>
+                    <div className="bg-slate-900 rounded-2xl shadow-xl p-8 w-full max-w-md mx-4 relative border border-slate-800" onClick={e => e.stopPropagation()}>
+                        <h3 className="text-xl font-normal text-slate-100 mb-1">Confirm Lifecycle Action</h3>
+                        <p className="text-sm text-slate-400 mb-6">You are performing <span className="font-bold text-slate-200">{lifecycleModal.action}</span> on <span className="font-medium text-slate-300">{lifecycleModal.userName}</span>.</p>
                         
                         {(lifecycleModal.action === 'REASSIGN_DIRECT_REPORTS' || lifecycleModal.action === 'DISABLE' || lifecycleModal.action === 'REMOVE_FROM_AGENCY') && (
                             <div className="mb-6">
-                                <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Reassign Direct Reports To (Optional unless required)</label>
+                                <label className="block text-[12px] font-medium text-slate-400 tracking-wide mb-1.5">Reassign Direct Reports To (Optional unless required)</label>
                                 <select 
                                     value={reassignManagerId} 
                                     onChange={e => setReassignManagerId(e.target.value)}
-                                    className="w-full border border-slate-300 rounded-lg p-2.5 text-[13px] focus:border-brand-navy outline-none"
+                                    className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-[13px] text-slate-200 focus:border-brand-navy outline-none"
                                 >
                                     <option value="">-- None / Do Not Reassign --</option>
                                     {team.filter(m => (m.membership_role === 'ORG_MANAGER' || m.membership_role === 'ORG_OWNER') && m.id !== lifecycleModal.userId).map(m => (
@@ -326,7 +326,7 @@ export default function AgencyTeamPage() {
                             <button
                                 type="button"
                                 onClick={() => setLifecycleModal(null)}
-                                className="flex-1 py-2.5 rounded-lg text-[13px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors"
+                                className="flex-1 py-2.5 rounded-lg text-[13px] font-medium text-slate-400 bg-slate-800 hover:bg-slate-700 transition-colors"
                             >
                                 Cancel
                             </button>
@@ -345,7 +345,7 @@ export default function AgencyTeamPage() {
 
             {showCreate && (
                 <div className="bg-transparent rounded-2xl border border-brand-accent/20 border-dashed overflow-hidden p-8" data-testid="new-member-form">
-                    <h3 className="text-lg font-medium text-slate-800 mb-6">Invite New Team Member</h3>
+                    <h3 className="text-lg font-medium text-slate-200 mb-6">Invite New Team Member</h3>
                     {createError && <div className="mb-4 p-3 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm" data-testid="create-error">{createError}</div>}
                     {createSuccess && (
                         <div className="mb-4 p-4 bg-emerald-50 text-emerald-700 rounded-md border border-emerald-100 text-sm" data-testid="create-success">
@@ -359,28 +359,28 @@ export default function AgencyTeamPage() {
                     )}
                     <form onSubmit={handleCreate} className="grid grid-cols-2 gap-x-6 gap-y-5 max-w-2xl">
                         <div className="col-span-2 sm:col-span-1">
-                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">First Name</label>
-                            <input required value={fName} onChange={e => setFName(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" />
+                            <label className="block text-[12px] font-medium text-slate-400 mb-1.5">First Name</label>
+                            <input required value={fName} onChange={e => setFName(e.target.value)} className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-[14px] text-slate-200 placeholder-slate-500" />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
-                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Last Name</label>
-                            <input required value={lName} onChange={e => setLName(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" />
+                            <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Last Name</label>
+                            <input required value={lName} onChange={e => setLName(e.target.value)} className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-[14px] text-slate-200 placeholder-slate-500" />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
-                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Email</label>
-                            <input required type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" />
+                            <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Email</label>
+                            <input required type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-[14px] text-slate-200 placeholder-slate-500" />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
-                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Role</label>
-                            <select value={role} onChange={e => setRole(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
+                            <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Role</label>
+                            <select value={role} onChange={e => setRole(e.target.value)} className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-[14px] text-slate-200">
                                 <option value="ORG_AGENT">Agent</option>
                                 <option value="ORG_MANAGER">Manager</option>
                             </select>
                         </div>
                         {role === 'ORG_AGENT' && (
                             <div className="col-span-2">
-                                <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Reports To (Optional)</label>
-                                <select value={reportsTo} onChange={e => setReportsTo(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
+                                <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Reports To (Optional)</label>
+                                <select value={reportsTo} onChange={e => setReportsTo(e.target.value)} className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-[14px] text-slate-200">
                                     <option value="">-- Direct to Agency --</option>
                                     {team.filter(m => m.membership_role === 'ORG_MANAGER' || m.membership_role === 'ORG_OWNER').map(m => (
                                         <option key={m.id} value={m.id}>{m.first_name} {m.last_name} ({m.membership_role})</option>
@@ -403,11 +403,11 @@ export default function AgencyTeamPage() {
                     placeholder="Search by name or email..." 
                     value={search}
                     onChange={(e) => { setSearch(e.target.value); setPage(0); }}
-                    className="w-full sm:w-1/3 px-3 py-2 text-sm border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-brand-navy"
+                    className="w-full sm:w-1/3 px-3 py-2 text-sm bg-slate-800 border border-slate-700 rounded-md text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-brand-navy"
                 />
                 <button 
                     onClick={handleExport}
-                    className="w-full sm:w-auto px-4 py-2 text-sm font-medium bg-white border border-slate-200 text-slate-700 rounded-md shadow-sm hover:bg-slate-50 transition-colors"
+                    className="w-full sm:w-auto px-4 py-2 text-sm font-medium bg-slate-900 border border-slate-800 text-slate-300 rounded-md shadow-xl hover:bg-slate-800 transition-colors"
                 >
                     Export to CSV
                 </button>
@@ -415,12 +415,12 @@ export default function AgencyTeamPage() {
 
             {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm">{error}</div>}
 
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
                 {loading ? (
-                    <div className="p-8 text-slate-400 text-center">Loading team...</div>
+                    <div className="p-8 text-slate-500 text-center">Loading team...</div>
                 ) : (
                     <table className="w-full text-sm text-left align-middle border-collapse">
-                        <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                        <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-500 font-medium tracking-wide text-[12px]">
                             <tr>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Agent Name</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Email</th>
@@ -430,19 +430,19 @@ export default function AgencyTeamPage() {
                                 <th className="px-6 py-3.5 whitespace-nowrap text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-800">
                             {team.map(member => (
-                                <tr key={member.id} className="hover:bg-slate-50/50">
-                                    <td className="px-6 py-4 font-medium text-slate-800">
+                                <tr key={member.id} className="hover:bg-slate-800/40">
+                                    <td className="px-6 py-4 font-medium text-slate-200">
                                         {member.first_name} {member.last_name}
                                     </td>
-                                    <td className="px-6 py-4 text-slate-500">{member.email}</td>
+                                    <td className="px-6 py-4 text-slate-400">{member.email}</td>
                                     <td className="px-6 py-4">
-                                        <span className="inline-flex items-center rounded-md bg-brand-neutral/10 px-2 py-1 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-500/10">
+                                        <span className="inline-flex items-center rounded-md bg-brand-neutral/10 px-2 py-1 text-xs font-medium text-slate-300 ring-1 ring-inset ring-slate-500/10">
                                             {member.membership_role}
                                         </span>
                                     </td>
-                                    <td className="px-6 py-4 text-slate-500">
+                                    <td className="px-6 py-4 text-slate-400">
                                         {member.manager_first_name ? `${member.manager_first_name} ${member.manager_last_name}` : 'N/A'}
                                     </td>
                                     <td className="px-6 py-4">
@@ -452,7 +452,7 @@ export default function AgencyTeamPage() {
                                     </td>
                                     <td className="px-6 py-4 text-right">
                                         <select 
-                                            className="bg-transparent border border-slate-200 rounded text-[12px] font-medium text-slate-700 px-2 py-1 focus:outline-none focus:border-brand-navy"
+                                            className="bg-slate-800 border border-slate-700 rounded text-[12px] font-medium text-slate-300 px-2 py-1 focus:outline-none focus:border-brand-navy"
                                             onChange={(e) => {
                                                 handleActionSelect(member.id, `${member.first_name} ${member.last_name}`, e.target.value);
                                                 e.target.value = '';
@@ -478,7 +478,7 @@ export default function AgencyTeamPage() {
                             ))}
                             {team.length === 0 && (
                                 <tr>
-                                    <td colSpan={6} className="px-6 py-8 text-center text-slate-400">No team members found.</td>
+                                    <td colSpan={6} className="px-6 py-8 text-center text-slate-500">No team members found.</td>
                                 </tr>
                             )}
                         </tbody>
@@ -487,7 +487,7 @@ export default function AgencyTeamPage() {
             </div>
 
             {totalCount > limit && (
-                <div className="flex items-center justify-between text-sm text-slate-500 mt-4">
+                <div className="flex items-center justify-between text-sm text-slate-400 mt-4">
                     <div>
                         Showing {page * limit + 1} to {Math.min((page + 1) * limit, totalCount)} of {totalCount} members
                     </div>
@@ -495,14 +495,14 @@ export default function AgencyTeamPage() {
                         <button 
                             disabled={page === 0} 
                             onClick={() => setPage(page - 1)}
-                            className="px-3 py-1 border rounded disabled:opacity-50 hover:bg-slate-50"
+                            className="px-3 py-1 border border-slate-700 rounded disabled:opacity-50 hover:bg-slate-800 text-slate-300"
                         >
                             Previous
                         </button>
                         <button 
                             disabled={(page + 1) * limit >= totalCount} 
                             onClick={() => setPage(page + 1)}
-                            className="px-3 py-1 border rounded disabled:opacity-50 hover:bg-slate-50"
+                            className="px-3 py-1 border border-slate-700 rounded disabled:opacity-50 hover:bg-slate-800 text-slate-300"
                         >
                             Next
                         </button>

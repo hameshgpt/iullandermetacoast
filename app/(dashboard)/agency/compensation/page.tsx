@@ -216,17 +216,17 @@ export default function AgencyCompensationPage() {
             {showCreate && (
                 <div className="bg-transparent rounded-2xl border border-brand-accent/20 border-dashed overflow-hidden p-8" data-testid="set-comp-form">
                     <div className="flex justify-between items-center mb-6">
-                        <h3 className="text-lg font-medium text-slate-800">Assign Compensation</h3>
-                        <div className="flex bg-slate-100 p-1 rounded-lg">
+                        <h3 className="text-lg font-medium text-slate-200">Assign Compensation</h3>
+                        <div className="flex bg-slate-800 p-1 rounded-lg">
                             <button 
                                 onClick={() => setActiveTab('BULK')}
-                                className={`px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${activeTab === 'BULK' ? 'bg-white shadow-sm text-brand-navy' : 'text-slate-500 hover:text-slate-700'}`}
+                                className={`px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${activeTab === 'BULK' ? 'bg-slate-900 shadow-sm text-brand-navy' : 'text-slate-400 hover:text-slate-300'}`}
                             >
                                 Apply Template Across All Products
                             </button>
                             <button 
                                 onClick={() => setActiveTab('MANUAL')}
-                                className={`px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${activeTab === 'MANUAL' ? 'bg-white shadow-sm text-brand-navy' : 'text-slate-500 hover:text-slate-700'}`}
+                                className={`px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${activeTab === 'MANUAL' ? 'bg-slate-900 shadow-sm text-brand-navy' : 'text-slate-400 hover:text-slate-300'}`}
                             >
                                 Manual Product Exception
                             </button>
@@ -238,7 +238,7 @@ export default function AgencyCompensationPage() {
                     
                     <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-x-6 gap-y-5 max-w-4xl">
                         <div className="col-span-2">
-                            <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Target User</label>
+                            <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Target User</label>
                             <select id="targetUserId" required value={targetUserId} onChange={e => {
                                 setTargetUserId(e.target.value);
                                 setSelectedTemplateId(''); setManagerPersonalPercent(''); setManagerOverridePercent(''); setAgentPersonalPercent('');
@@ -253,7 +253,7 @@ export default function AgencyCompensationPage() {
                         {targetUserId && activeTab === 'BULK' && (
                             <div className="col-span-2 space-y-5">
                                 <div>
-                                    <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Payout Template ({roleTypeFilter})</label>
+                                    <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Payout Template ({roleTypeFilter})</label>
                                     <select required value={selectedTemplateId} onChange={e => setSelectedTemplateId(e.target.value)} className="w-full sm:w-1/2 border rounded-lg p-2.5 text-[14px]">
                                         <option value="">-- Select Payout % --</option>
                                         {availableTemplates.map(t => {
@@ -269,23 +269,23 @@ export default function AgencyCompensationPage() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Applies To</label>
-                                    <input readOnly value="All active approved agency products" className="w-full sm:w-1/2 border bg-slate-50 rounded-lg p-2.5 text-[14px] text-slate-600" />
+                                    <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Applies To</label>
+                                    <input readOnly value="All active approved agency products" className="w-full sm:w-1/2 border bg-slate-800 rounded-lg p-2.5 text-[14px] text-slate-400" />
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-x-6">
                                     <div className="col-span-2 sm:col-span-1">
-                                        <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Effective Date</label>
+                                        <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Effective Date</label>
                                         <input required type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" />
                                     </div>
                                 </div>
 
                                 {previewRules.length > 0 && (
                                     <div className="mt-6">
-                                        <h4 className="text-sm font-medium text-slate-800 mb-3">Bulk Preview</h4>
-                                        <div className="bg-white rounded-lg border border-slate-200 overflow-hidden max-h-[300px] overflow-y-auto">
+                                        <h4 className="text-sm font-medium text-slate-200 mb-3">Bulk Preview</h4>
+                                        <div className="bg-slate-900 rounded-lg border border-slate-800 overflow-hidden max-h-[300px] overflow-y-auto">
                                             <table className="w-full text-[12px] text-left align-middle border-collapse">
-                                                <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-500 font-medium sticky top-0 z-10">
+                                                <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium sticky top-0 z-10">
                                                     <tr>
                                                         <th className="px-4 py-2 whitespace-nowrap">Carrier</th>
                                                         <th className="px-4 py-2 whitespace-nowrap">Carrier Product</th>
@@ -299,20 +299,20 @@ export default function AgencyCompensationPage() {
                                                         <th className="px-4 py-2 whitespace-nowrap text-right">Effective Date</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody className="divide-y divide-slate-100">
+                                                <tbody className="divide-y divide-slate-800">
                                                     {previewRules.map((pr, idx) => (
-                                                        <tr key={idx} className="hover:bg-slate-50/50">
-                                                            <td className="px-4 py-2 text-slate-600">{pr.carrier_name}</td>
-                                                            <td className="px-4 py-2 text-slate-600">{pr.carrier_product_name}</td>
-                                                            <td className="px-4 py-2 text-slate-500">{pr.product_type}</td>
-                                                            <td className="px-4 py-2 text-right font-medium text-slate-700">{pr.effectiveCap}%</td>
+                                                        <tr key={idx} className="hover:bg-slate-800/40">
+                                                            <td className="px-4 py-2 text-slate-400">{pr.carrier_name}</td>
+                                                            <td className="px-4 py-2 text-slate-400">{pr.carrier_product_name}</td>
+                                                            <td className="px-4 py-2 text-slate-400">{pr.product_type}</td>
+                                                            <td className="px-4 py-2 text-right font-medium text-slate-300">{pr.effectiveCap}%</td>
                                                             <td className="px-4 py-2 text-right font-medium text-brand-navy">{pr.final_payout_percent}%</td>
                                                             {isManager && (
                                                                 <td className="px-4 py-2 text-right font-medium text-emerald-600">
                                                                     Requires assigned agent payout
                                                                 </td>
                                                             )}
-                                                            <td className="px-4 py-2 text-right text-slate-500">{new Date(pr.effective_start_date).toLocaleDateString()}</td>
+                                                            <td className="px-4 py-2 text-right text-slate-400">{new Date(pr.effective_start_date).toLocaleDateString()}</td>
                                                         </tr>
                                                     ))}
                                                 </tbody>
@@ -321,11 +321,11 @@ export default function AgencyCompensationPage() {
                                     </div>
                                 )}
                                 
-                                <div className="mt-4 pt-4 border-t border-slate-100 flex items-center space-x-4">
+                                <div className="mt-4 pt-4 border-t border-slate-800 flex items-center space-x-4">
                                     <button type="submit" disabled={submitting || !selectedTemplateId || loadingPreview} className="px-8 py-3 rounded-lg text-white font-bold tracking-wide text-[13px] bg-brand-navy disabled:opacity-50 transition-colors shadow-sm uppercase">
                                         {submitting ? 'Saving...' : 'Apply Template Across All Products'}
                                     </button>
-                                    <button type="button" onClick={fetchPreview} disabled={loadingPreview || !selectedTemplateId} className="px-6 py-3 rounded-lg text-brand-navy font-bold tracking-wide text-[13px] bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-50 transition-colors shadow-sm uppercase">
+                                    <button type="button" onClick={fetchPreview} disabled={loadingPreview || !selectedTemplateId} className="px-6 py-3 rounded-lg text-brand-navy font-bold tracking-wide text-[13px] bg-slate-900 border border-slate-800 hover:bg-slate-800 disabled:opacity-50 transition-colors shadow-sm uppercase">
                                         {loadingPreview ? 'Loading...' : 'Preview Rules'}
                                     </button>
                                 </div>
@@ -336,7 +336,7 @@ export default function AgencyCompensationPage() {
                             <div className="col-span-2 space-y-5">
                                 <div className="grid grid-cols-2 gap-x-6 gap-y-5">
                                     <div className="col-span-2 sm:col-span-1">
-                                        <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Carrier</label>
+                                        <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Carrier</label>
                                         <select required value={carrierId} onChange={e => {
                                             setCarrierId(e.target.value);
                                             setCarrierProductName('');
@@ -349,7 +349,7 @@ export default function AgencyCompensationPage() {
                                         </select>
                                     </div>
                                     <div className="col-span-2 sm:col-span-1">
-                                        <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Carrier Product</label>
+                                        <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Carrier Product</label>
                                         <select required value={carrierProductName} onChange={e => {
                                             setCarrierProductName(e.target.value);
                                             const match = availableProducts.find(p => p.carrier_product_name === e.target.value);
@@ -362,11 +362,11 @@ export default function AgencyCompensationPage() {
                                         </select>
                                     </div>
                                     <div className="col-span-2 sm:col-span-1">
-                                        <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Coverage Family</label>
-                                        <input required readOnly value={productType} className="w-full border bg-slate-50 rounded-lg p-2.5 text-[14px]" placeholder="Auto-populated" />
+                                        <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Coverage Family</label>
+                                        <input required readOnly value={productType} className="w-full border bg-slate-800 rounded-lg p-2.5 text-[14px]" placeholder="Auto-populated" />
                                     </div>
                                     <div className="col-span-2 sm:col-span-1">
-                                        <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Payout Template ({roleTypeFilter})</label>
+                                        <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Payout Template ({roleTypeFilter})</label>
                                         <select required value={selectedTemplateId} onChange={e => setSelectedTemplateId(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]">
                                             <option value="">-- Select Payout % --</option>
                                             {availableTemplates.map(t => {
@@ -383,11 +383,11 @@ export default function AgencyCompensationPage() {
                                         </select>
                                     </div>
                                     <div className="col-span-2 sm:col-span-1">
-                                        <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Effective Date</label>
+                                        <label className="block text-[12px] font-medium text-slate-400 mb-1.5">Effective Date</label>
                                         <input required type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" />
                                     </div>
                                 </div>
-                                <div className="mt-4 pt-4 border-t border-slate-100">
+                                <div className="mt-4 pt-4 border-t border-slate-800">
                                     <button type="submit" disabled={submitting || !carrierProductName || !selectedTemplateId} className="px-8 py-3 rounded-lg text-white font-bold tracking-wide text-[13px] bg-brand-navy disabled:opacity-50 transition-colors shadow-sm uppercase">
                                         {submitting ? 'Saving...' : 'Apply Exception Override'}
                                     </button>
@@ -399,11 +399,11 @@ export default function AgencyCompensationPage() {
             )}
 
             <div className="mt-8 mb-6">
-                <h3 className="text-lg font-medium text-slate-800 mb-2">Agency Comp Schedule</h3>
-                <p className="text-sm text-slate-500 mb-4">This is your agency&apos;s maximum allowed compensation per carrier/product as defined by the Master Admin.</p>
-                <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                <h3 className="text-lg font-medium text-slate-200 mb-2">Agency Comp Schedule</h3>
+                <p className="text-sm text-slate-400 mb-4">This is your agency&apos;s maximum allowed compensation per carrier/product as defined by the Master Admin.</p>
+                <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
                     <table className="w-full text-sm text-left align-middle border-collapse">
-                        <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                        <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-500 font-medium tracking-wide text-[12px]">
                             <tr>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Carrier</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Carrier Product</th>
@@ -411,12 +411,12 @@ export default function AgencyCompensationPage() {
                                 <th className="px-6 py-3.5 whitespace-nowrap text-right">Max Agency Comp %</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-800">
                             {availableContracts.map(contract => (
-                                <tr key={contract.id} className="hover:bg-slate-50/50">
-                                    <td className="px-6 py-4 text-slate-500">{contract.carrier_name}</td>
-                                    <td className="px-6 py-4 text-slate-500">{contract.carrier_product_name}</td>
-                                    <td className="px-6 py-4 text-slate-500">{contract.product_type}</td>
+                                <tr key={contract.id} className="hover:bg-slate-800/40">
+                                    <td className="px-6 py-4 text-slate-400">{contract.carrier_name}</td>
+                                    <td className="px-6 py-4 text-slate-400">{contract.carrier_product_name}</td>
+                                    <td className="px-6 py-4 text-slate-400">{contract.product_type}</td>
                                     <td className="px-6 py-4 text-right font-mono font-medium text-brand-navy">
                                         {parseFloat(contract.max_agency_comp_percent).toFixed(2)}%
                                     </td>
@@ -424,7 +424,7 @@ export default function AgencyCompensationPage() {
                             ))}
                             {availableContracts.length === 0 && (
                                 <tr>
-                                    <td colSpan={4} className="px-6 py-8 text-center text-slate-400">No agency compensation schedule available.</td>
+                                    <td colSpan={4} className="px-6 py-8 text-center text-slate-500">No agency compensation schedule available.</td>
                                 </tr>
                             )}
                         </tbody>
@@ -435,7 +435,7 @@ export default function AgencyCompensationPage() {
             <div className="flex justify-between items-center mb-4 mt-8">
                 <button 
                     onClick={handleExport}
-                    className="px-4 py-2 text-sm font-medium bg-white border border-slate-200 text-slate-700 rounded-md shadow-sm hover:bg-slate-50 transition-colors"
+                    className="px-4 py-2 text-sm font-medium bg-slate-900 border border-slate-800 text-slate-300 rounded-md shadow-sm hover:bg-slate-800 transition-colors"
                 >
                     Export to CSV
                 </button>
@@ -443,15 +443,15 @@ export default function AgencyCompensationPage() {
 
             {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm">{error}</div>}
 
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-                <div className="px-6 py-5 border-b border-slate-200">
-                    <h3 className="text-[15px] font-medium text-slate-800">Current Payouts {targetUserId && team.find(m => m.id === targetUserId) ? `for ${team.find(m => m.id === targetUserId)?.first_name} ${team.find(m => m.id === targetUserId)?.last_name}` : ''}</h3>
+            <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
+                <div className="px-6 py-5 border-b border-slate-800">
+                    <h3 className="text-[15px] font-medium text-slate-200">Current Payouts {targetUserId && team.find(m => m.id === targetUserId) ? `for ${team.find(m => m.id === targetUserId)?.first_name} ${team.find(m => m.id === targetUserId)?.last_name}` : ''}</h3>
                 </div>
                 {loading ? (
-                    <div className="p-8 text-slate-400 text-center">Loading compensation rules...</div>
+                    <div className="p-8 text-slate-500 text-center">Loading compensation rules...</div>
                 ) : (
                     <table className="w-full text-sm text-left align-middle border-collapse">
-                        <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                        <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-500 font-medium tracking-wide text-[12px]">
                             <tr>
                                 <th className="px-6 py-3.5 whitespace-nowrap">User</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Role</th>
@@ -466,27 +466,27 @@ export default function AgencyCompensationPage() {
                                 <th className="px-6 py-3.5 whitespace-nowrap">Status</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-800">
                             {enrichedRules.map(rule => (
-                                <tr key={rule.id} className="hover:bg-slate-50/50">
-                                    <td className="px-6 py-4 font-medium text-slate-800">
+                                <tr key={rule.id} className="hover:bg-slate-800/40">
+                                    <td className="px-6 py-4 font-medium text-slate-200">
                                         {rule.first_name} {rule.last_name}
                                     </td>
-                                    <td className="px-6 py-4 text-slate-500">
+                                    <td className="px-6 py-4 text-slate-400">
                                         {rule.membership_role === 'ORG_OWNER' ? 'Agency Owner' : rule.membership_role === 'ORG_MANAGER' ? 'Manager' : rule.membership_role === 'ORG_AGENT' ? 'Agent' : rule.membership_role}
                                     </td>
-                                    <td className="px-6 py-4 text-slate-500 font-medium">
+                                    <td className="px-6 py-4 text-slate-400 font-medium">
                                         {rule.carrier_name || 'All Carriers'}
                                     </td>
-                                    <td className="px-6 py-4 text-slate-500">
+                                    <td className="px-6 py-4 text-slate-400">
                                         {rule.carrier_product_name || 'All Products'}
                                     </td>
-                                    <td className="px-6 py-4 text-slate-500">{rule.product_type}</td>
-                                    <td className="px-6 py-4 text-right text-slate-500 font-medium">{rule.agency_max_comp ? `${rule.agency_max_comp}%` : '-'}</td>
+                                    <td className="px-6 py-4 text-slate-400">{rule.product_type}</td>
+                                    <td className="px-6 py-4 text-right text-slate-400 font-medium">{rule.agency_max_comp ? `${rule.agency_max_comp}%` : '-'}</td>
                                     <td className="px-6 py-4 text-right font-mono font-medium text-brand-navy">
                                         {parseFloat(rule.payout_percent).toFixed(2)}%
                                     </td>
-                                    <td className="px-6 py-4 text-right text-slate-500 font-mono text-[13px]">{rule.advance_months} MO</td>
+                                    <td className="px-6 py-4 text-right text-slate-400 font-mono text-[13px]">{rule.advance_months} MO</td>
                                     <td className="px-6 py-4 text-slate-500 text-[13px] text-right">
                                         {new Date(rule.effective_start_date).toLocaleDateString()}
                                     </td>
@@ -501,7 +501,7 @@ export default function AgencyCompensationPage() {
                                                 Active
                                             </span>
                                         ) : (
-                                            <span className="inline-flex items-center rounded-md bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-600/20">
+                                            <span className="inline-flex items-center rounded-md bg-slate-800 px-2 py-1 text-xs font-medium text-slate-300 ring-1 ring-inset ring-slate-600/20">
                                                 Expired
                                             </span>
                                         )}
@@ -510,7 +510,7 @@ export default function AgencyCompensationPage() {
                             ))}
                             {enrichedRules.length === 0 && (
                                 <tr>
-                                    <td colSpan={11} className="px-6 py-8 text-center text-slate-400">No compensation rules configured.</td>
+                                    <td colSpan={11} className="px-6 py-8 text-center text-slate-500">No compensation rules configured.</td>
                                 </tr>
                             )}
                         </tbody>

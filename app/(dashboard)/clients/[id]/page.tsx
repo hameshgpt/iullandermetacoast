@@ -50,7 +50,7 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                 backHref="/clients"
                 backLabel="Back to Clients"
                 badge={
-                    <span className={`px-2.5 py-1 text-xs font-semibold rounded-full ${clientData.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-800'}`}>
+                    <span className={`px-2.5 py-1 text-xs font-semibold rounded-full ${clientData.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-800 text-slate-200'}`}>
                         {clientData.status}
                     </span>
                 }
@@ -72,9 +72,9 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                         </Link>
                         <button 
                             onClick={() => setIsEditOpen(true)}
-                            className="inline-flex items-center justify-center rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 hover:text-brand-navy transition-colors transform duration-200"
+                            className="inline-flex items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-300 shadow-xl ring-1 ring-inset ring-slate-600 hover:bg-slate-800/40 hover:text-brand-navy transition-colors transform duration-200"
                         >
-                            <Pencil className="mr-1.5 h-4 w-4 text-slate-400" />
+                            <Pencil className="mr-1.5 h-4 w-4 text-slate-500" />
                             Edit
                         </button>
                     </>
@@ -87,17 +87,17 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-4">
                         <DetailField label="First Name" value={clientData.first_name} />
                         <DetailField label="Last Name" value={clientData.last_name} />
-                        <DetailField label="Email Address" value={clientData.email || <span className="text-slate-400 italic text-xs">Not collected</span>} />
+                        <DetailField label="Email Address" value={clientData.email || <span className="text-slate-500 italic text-xs">Not collected</span>} />
                         <DetailField label="Phone Number" value={(() => {
                             const raw = clientData.phone ?? clientData.phone_normalized;
-                            if (!raw) return <span className="text-slate-400 italic text-xs">Not collected</span>;
+                            if (!raw) return <span className="text-slate-500 italic text-xs">Not collected</span>;
                             let cleaned = raw.replace(/\D/g, '');
                             if (cleaned.length === 11 && cleaned.startsWith('1')) cleaned = cleaned.slice(1);
                             const m = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
                             return m ? `(${m[1]}) ${m[2]}-${m[3]}` : raw;
                         })()} />
-                        <DetailField label="Location State" value={clientData.state?.toUpperCase() || <span className="text-slate-400 italic text-xs">Not collected</span>} />
-                        <DetailField label="DOB" value={clientData.date_of_birth ? new Date(clientData.date_of_birth).toLocaleDateString() : <span className="text-slate-400 italic font-mono text-xs">ENCRYPTED/PENDING</span>} />
+                        <DetailField label="Location State" value={clientData.state?.toUpperCase() || <span className="text-slate-500 italic text-xs">Not collected</span>} />
+                        <DetailField label="DOB" value={clientData.date_of_birth ? new Date(clientData.date_of_birth).toLocaleDateString() : <span className="text-slate-500 italic font-mono text-xs">ENCRYPTED/PENDING</span>} />
                     </div>
                 </DetailSection>
 
@@ -115,7 +115,7 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
 
                 <DetailSection title="Attribution">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-4">
-                        <DetailField label="Assigned Agent" value={clientData.agent_name || <span className="text-slate-400 italic text-xs">Unassigned</span>} />
+                        <DetailField label="Assigned Agent" value={clientData.agent_name || <span className="text-slate-500 italic text-xs">Unassigned</span>} />
                         <DetailField label="Source" value={clientData.source_lead_id ? 'Lead Conversion' : 'Direct / Import'} />
                         <DetailField label="Client Since" value={clientData.created_at ? new Date(clientData.created_at).toLocaleDateString() : '-'} />
                     </div>
@@ -157,8 +157,8 @@ export default function ClientDetailPage({ params }: { params: { id: string } })
                 <PoliciesPanel clientId={clientData.id} />
 
                 {isOperationalRole && (
-                    <div className="mt-12 pt-8 border-t border-slate-200">
-                        <h2 className="text-sm font-bold text-slate-900 mb-6 uppercase tracking-wider">Internal Activity</h2>
+                    <div className="mt-12 pt-8 border-t border-slate-800">
+                        <h2 className="text-sm font-bold text-slate-100 mb-6 uppercase tracking-wider">Internal Activity</h2>
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                             <CommunicationPanel entityType="CLIENT" entityId={clientData.id} entityData={clientData} />
                             <NotesPanel entityType="CLIENT" entityId={clientData.id} />

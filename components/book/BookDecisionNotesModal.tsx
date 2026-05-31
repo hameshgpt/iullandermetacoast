@@ -75,53 +75,53 @@ export function BookDecisionNotesModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 backdrop-blur-sm p-4">
-            <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full max-h-[85vh] flex flex-col">
-                <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50 rounded-t-xl">
-                    <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
-                    <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors">
+            <div className="bg-slate-900 rounded-xl shadow-2xl max-w-lg w-full max-h-[85vh] flex flex-col">
+                <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-800 rounded-t-xl">
+                    <h2 className="text-lg font-semibold text-slate-100">{title}</h2>
+                    <button onClick={onClose} className="text-slate-500 hover:text-slate-400 transition-colors">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
                 
-                <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50/50">
+                <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-800/50">
                     {loading ? (
-                        <div className="text-sm text-gray-500 text-center py-4">Loading notes...</div>
+                        <div className="text-sm text-slate-400 text-center py-4">Loading notes...</div>
                     ) : notes.length === 0 ? (
-                        <div className="text-sm text-gray-500 text-center py-8">No notes recorded yet.</div>
+                        <div className="text-sm text-slate-400 text-center py-8">No notes recorded yet.</div>
                     ) : (
                         notes.map(note => (
-                            <div key={note.id} className="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+                            <div key={note.id} className="bg-slate-900 p-4 rounded-lg shadow-xl border border-slate-800">
                                 <div className="flex items-center justify-between mb-2">
                                     <div className="flex items-center space-x-2">
                                         <div className="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-xs">
                                             {note.first_name?.[0]}{note.last_name?.[0]}
                                         </div>
-                                        <span className="text-xs font-semibold text-gray-900">{note.first_name} {note.last_name}</span>
-                                        <span className="text-xs text-gray-400">• {format(new Date(note.created_at), 'MMM d, yyyy h:mm a')}</span>
+                                        <span className="text-xs font-semibold text-slate-100">{note.first_name} {note.last_name}</span>
+                                        <span className="text-xs text-slate-500">• {format(new Date(note.created_at), 'MMM d, yyyy h:mm a')}</span>
                                     </div>
-                                    <button onClick={() => handleDeleteNote(note.id)} className="text-gray-400 hover:text-red-500 transition-colors">
+                                    <button onClick={() => handleDeleteNote(note.id)} className="text-slate-500 hover:text-rose-400 transition-colors">
                                         <Trash2 className="w-3.5 h-3.5" />
                                     </button>
                                 </div>
-                                <p className="text-sm text-gray-700 whitespace-pre-wrap leading-relaxed">{note.note}</p>
+                                <p className="text-sm text-slate-300 whitespace-pre-wrap leading-relaxed">{note.note}</p>
                             </div>
                         ))
                     )}
                 </div>
 
-                <div className="p-4 border-t border-gray-100 bg-white rounded-b-xl">
+                <div className="p-4 border-t border-slate-800 bg-slate-900 rounded-b-xl">
                     <div className="flex items-end space-x-2">
                         <textarea 
                             value={newNote}
                             onChange={(e) => setNewNote(e.target.value)}
                             placeholder="Add an operational note..."
-                            className="flex-1 text-sm border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 resize-none"
+                            className="flex-1 text-sm border-slate-700 rounded-lg shadow-xl focus:ring-indigo-500 focus:border-indigo-500 resize-none"
                             rows={3}
                         />
                         <button 
                             onClick={handleAddNote}
                             disabled={submitting || !newNote.trim()}
-                            className="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed mb-[2px]"
+                            className="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-xl text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed mb-[2px]"
                         >
                             <Send className="w-4 h-4" />
                         </button>

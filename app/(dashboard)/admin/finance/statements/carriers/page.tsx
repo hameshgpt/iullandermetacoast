@@ -44,23 +44,23 @@ type StatementRow = {
 };
 
 const statusColors: Record<string, string> = {
-    MATCHED: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-    UNMATCHED: 'bg-red-50 text-red-700 ring-red-600/20',
-    AMOUNT_VARIANCE: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-    CHARGEBACK: 'bg-red-50 text-red-700 ring-red-600/20',
-    NEEDS_REVIEW: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-    APPLIED: 'bg-blue-50 text-blue-700 ring-blue-600/20',
-    PENDING: 'bg-slate-50 text-slate-600 ring-slate-300',
-    SKIPPED: 'bg-slate-50 text-slate-400 ring-slate-200',
+    MATCHED: 'bg-emerald-900/30 text-emerald-400 ring-emerald-600/20',
+    UNMATCHED: 'bg-rose-900/30 text-rose-400 ring-red-600/20',
+    AMOUNT_VARIANCE: 'bg-amber-900/30 text-amber-300 ring-amber-600/20',
+    CHARGEBACK: 'bg-rose-900/30 text-rose-400 ring-red-600/20',
+    NEEDS_REVIEW: 'bg-amber-900/30 text-amber-300 ring-amber-600/20',
+    APPLIED: 'bg-blue-900/30 text-blue-700 ring-blue-600/20',
+    PENDING: 'bg-slate-800 text-slate-600 ring-slate-300',
+    SKIPPED: 'bg-slate-800 text-slate-400 ring-slate-200',
 };
 
 const batchStatusColors: Record<string, string> = {
     UPLOADED: 'bg-slate-100 text-slate-600',
-    MATCHING: 'bg-blue-50 text-blue-600',
-    PREVIEW_READY: 'bg-amber-50 text-amber-700',
-    PARTIALLY_APPLIED: 'bg-amber-50 text-amber-700',
-    FULLY_APPLIED: 'bg-emerald-50 text-emerald-700',
-    CANCELLED: 'bg-red-50 text-red-700',
+    MATCHING: 'bg-blue-900/30 text-blue-600',
+    PREVIEW_READY: 'bg-amber-900/30 text-amber-300',
+    PARTIALLY_APPLIED: 'bg-amber-900/30 text-amber-300',
+    FULLY_APPLIED: 'bg-emerald-900/30 text-emerald-400',
+    CANCELLED: 'bg-rose-900/30 text-rose-400',
 };
 
 export default function CarrierStatementsPage() {
@@ -176,15 +176,15 @@ export default function CarrierStatementsPage() {
                 subtitle="Upload, match, and reconcile carrier commission statements."
             />
 
-            {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm">{error}</div>}
+            {error && <div className="p-4 bg-rose-900/30 text-rose-400 rounded-md border border-rose-800/50 text-sm">{error}</div>}
 
             {view === 'BATCHES' && (
-                <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                <div className="bg-slate-900 rounded-xl border border-slate-800 overflow-hidden">
                     {loading ? (
                         <div className="p-8 text-slate-400 text-center">Loading batches...</div>
                     ) : (
                         <table className="w-full text-sm text-left align-middle border-collapse">
-                            <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                            <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium tracking-wide text-[12px]">
                                 <tr>
                                     <th className="px-6 py-3.5 whitespace-nowrap">Carrier</th>
                                     <th className="px-6 py-3.5 whitespace-nowrap">Statement Date</th>
@@ -197,18 +197,18 @@ export default function CarrierStatementsPage() {
                                     <th className="px-6 py-3.5 whitespace-nowrap">Uploaded</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-slate-800">
                                 {batches.map(b => (
-                                    <tr key={b.id} className="hover:bg-slate-50/50 cursor-pointer" onClick={() => openBatch(b)}>
-                                        <td className="px-6 py-4 font-medium text-slate-800">{b.carrier_name || '—'}</td>
+                                    <tr key={b.id} className="hover:bg-slate-800/40/50 cursor-pointer" onClick={() => openBatch(b)}>
+                                        <td className="px-6 py-4 font-medium text-slate-200">{b.carrier_name || '—'}</td>
                                         <td className="px-6 py-4 text-slate-600">{b.statement_date}</td>
                                         <td className="px-6 py-4 text-[12px] text-slate-500 max-w-[200px] truncate">{b.source_filename || '—'}</td>
-                                        <td className="px-6 py-4 text-center font-mono text-slate-700">{b.total_rows}</td>
-                                        <td className="px-6 py-4 text-center font-mono text-emerald-600">{b.matched_rows}</td>
-                                        <td className="px-6 py-4 text-center font-mono text-red-600">{b.unmatched_rows}</td>
-                                        <td className="px-6 py-4 text-right font-mono text-slate-800">${parseFloat(b.total_commission_amount || '0').toFixed(2)}</td>
+                                        <td className="px-6 py-4 text-center font-mono text-slate-300">{b.total_rows}</td>
+                                        <td className="px-6 py-4 text-center font-mono text-emerald-400">{b.matched_rows}</td>
+                                        <td className="px-6 py-4 text-center font-mono text-rose-400">{b.unmatched_rows}</td>
+                                        <td className="px-6 py-4 text-right font-mono text-slate-200">${parseFloat(b.total_commission_amount || '0').toFixed(2)}</td>
                                         <td className="px-6 py-4">
-                                            <span className={`inline-flex items-center rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset ${batchStatusColors[b.status] || 'bg-slate-50 text-slate-600'}`}>
+                                            <span className={`inline-flex items-center rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset ${batchStatusColors[b.status] || 'bg-slate-800 text-slate-600'}`}>
                                                 {b.status}
                                             </span>
                                         </td>
@@ -231,18 +231,18 @@ export default function CarrierStatementsPage() {
                     <div className="flex items-center space-x-4 mb-4">
                         <button
                             onClick={() => { setView('BATCHES'); fetchBatches(); }}
-                            className="text-sm font-medium text-slate-500 hover:text-slate-700"
+                            className="text-sm font-medium text-slate-500 hover:text-slate-300"
                         >
                             ← Back to Batches
                         </button>
                         <div className="flex-1" />
-                        <span className={`inline-flex items-center rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset ${batchStatusColors[selectedBatch.status] || 'bg-slate-50 text-slate-600'}`}>
+                        <span className={`inline-flex items-center rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-inset ${batchStatusColors[selectedBatch.status] || 'bg-slate-800 text-slate-600'}`}>
                             {selectedBatch.status}
                         </span>
                     </div>
 
-                    <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
-                        <h3 className="text-lg font-semibold text-slate-800">
+                    <div className="bg-slate-900 rounded-xl border border-slate-800 p-6 space-y-4">
+                        <h3 className="text-lg font-semibold text-slate-200">
                             {selectedBatch.carrier_name || 'Unknown Carrier'} — {selectedBatch.statement_date}
                         </h3>
 
@@ -250,16 +250,16 @@ export default function CarrierStatementsPage() {
                         {rowSummary && (
                             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
                                 {[
-                                    { label: 'Total', value: rowSummary.total_rows, color: 'text-slate-700' },
-                                    { label: 'Matched', value: rowSummary.matched, color: 'text-emerald-600' },
-                                    { label: 'Unmatched', value: rowSummary.unmatched, color: 'text-red-600' },
-                                    { label: 'Variance', value: rowSummary.variance, color: 'text-amber-600' },
-                                    { label: 'Chargebacks', value: rowSummary.chargebacks, color: 'text-red-600' },
-                                    { label: 'Review', value: rowSummary.needs_review, color: 'text-amber-600' },
+                                    { label: 'Total', value: rowSummary.total_rows, color: 'text-slate-300' },
+                                    { label: 'Matched', value: rowSummary.matched, color: 'text-emerald-400' },
+                                    { label: 'Unmatched', value: rowSummary.unmatched, color: 'text-rose-400' },
+                                    { label: 'Variance', value: rowSummary.variance, color: 'text-amber-300' },
+                                    { label: 'Chargebacks', value: rowSummary.chargebacks, color: 'text-rose-400' },
+                                    { label: 'Review', value: rowSummary.needs_review, color: 'text-amber-300' },
                                     { label: 'Applied', value: rowSummary.applied, color: 'text-blue-600' },
                                     { label: 'Pending', value: rowSummary.pending, color: 'text-slate-400' },
                                 ].map(card => (
-                                    <div key={card.label} className="bg-slate-50 rounded-lg p-3 border border-slate-100">
+                                    <div key={card.label} className="bg-slate-800 rounded-lg p-3 border border-slate-800">
                                         <div className="text-[11px] text-slate-400 uppercase font-medium tracking-wider">{card.label}</div>
                                         <div className={`text-xl font-bold ${card.color}`}>{card.value}</div>
                                     </div>
@@ -292,7 +292,7 @@ export default function CarrierStatementsPage() {
                             <select
                                 value={statusFilter}
                                 onChange={e => { setStatusFilter(e.target.value); fetchBatchDetail(selectedBatch.id); }}
-                                className="ml-auto p-2 border border-slate-200 rounded-md text-sm"
+                                className="ml-auto p-2 border border-slate-800 rounded-md text-sm"
                             >
                                 <option value="">All Statuses</option>
                                 {['PENDING', 'MATCHED', 'UNMATCHED', 'AMOUNT_VARIANCE', 'CHARGEBACK', 'NEEDS_REVIEW', 'APPLIED', 'SKIPPED'].map(s => (
@@ -303,19 +303,19 @@ export default function CarrierStatementsPage() {
                     </div>
 
                     {/* Rows table */}
-                    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <div className="bg-slate-900 rounded-xl border border-slate-800 overflow-hidden">
                         {loading ? (
                             <div className="p-8 text-slate-400 text-center">Loading rows...</div>
                         ) : (
                             <table className="w-full text-sm text-left align-middle border-collapse">
-                                <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                                <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium tracking-wide text-[12px]">
                                     <tr>
                                         <th className="px-4 py-3.5 w-10">
                                             <input
                                                 type="checkbox"
                                                 checked={selectedRowIds.size > 0}
                                                 onChange={toggleAll}
-                                                className="rounded border-slate-300"
+                                                className="rounded border-slate-700"
                                             />
                                         </th>
                                         <th className="px-4 py-3.5">#</th>
@@ -329,39 +329,39 @@ export default function CarrierStatementsPage() {
                                         <th className="px-4 py-3.5">Variance</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100">
+                                <tbody className="divide-y divide-slate-800">
                                     {rows.map(row => (
-                                        <tr key={row.id} className="hover:bg-slate-50/50">
+                                        <tr key={row.id} className="hover:bg-slate-800/40/50">
                                             <td className="px-4 py-3">
                                                 {['MATCHED', 'AMOUNT_VARIANCE', 'CHARGEBACK'].includes(row.match_status) && (
                                                     <input
                                                         type="checkbox"
                                                         checked={selectedRowIds.has(row.id)}
                                                         onChange={() => toggleRow(row.id)}
-                                                        className="rounded border-slate-300"
+                                                        className="rounded border-slate-700"
                                                     />
                                                 )}
                                             </td>
                                             <td className="px-4 py-3 text-xs text-slate-400">{row.source_row_number}</td>
-                                            <td className="px-4 py-3 font-mono text-xs text-slate-700">{row.policy_number || '—'}</td>
-                                            <td className="px-4 py-3 text-slate-800">
+                                            <td className="px-4 py-3 font-mono text-xs text-slate-300">{row.policy_number || '—'}</td>
+                                            <td className="px-4 py-3 text-slate-200">
                                                 {row.client_first_name} {row.client_last_name}
                                                 {row.matched_agent_name && (
                                                     <div className="text-[11px] text-slate-400">System: {row.matched_agent_name}</div>
                                                 )}
                                             </td>
                                             <td className="px-4 py-3 text-slate-600">{row.agent_name || '—'}</td>
-                                            <td className="px-4 py-3 text-right font-mono text-slate-700">
+                                            <td className="px-4 py-3 text-right font-mono text-slate-300">
                                                 {row.premium_amount ? `$${parseFloat(row.premium_amount).toFixed(2)}` : '—'}
                                             </td>
-                                            <td className="px-4 py-3 text-right font-mono font-medium text-slate-800">
+                                            <td className="px-4 py-3 text-right font-mono font-medium text-slate-200">
                                                 {row.commission_amount ? `$${parseFloat(row.commission_amount).toFixed(2)}` : '—'}
                                                 {row.chargeback_amount && parseFloat(row.chargeback_amount) > 0 && (
-                                                    <div className="text-[11px] text-red-500">-${parseFloat(row.chargeback_amount).toFixed(2)} CB</div>
+                                                    <div className="text-[11px] text-rose-400">-${parseFloat(row.chargeback_amount).toFixed(2)} CB</div>
                                                 )}
                                             </td>
                                             <td className="px-4 py-3">
-                                                <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ring-1 ring-inset ${statusColors[row.match_status] || 'bg-slate-50 text-slate-600'}`}>
+                                                <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ring-1 ring-inset ${statusColors[row.match_status] || 'bg-slate-800 text-slate-600'}`}>
                                                     {row.match_status}
                                                 </span>
                                             </td>
@@ -371,7 +371,7 @@ export default function CarrierStatementsPage() {
                                             </td>
                                             <td className="px-4 py-3">
                                                 {row.variance_amount && parseFloat(row.variance_amount) !== 0 ? (
-                                                    <span className="font-mono text-xs text-amber-600">${parseFloat(row.variance_amount).toFixed(2)}</span>
+                                                    <span className="font-mono text-xs text-amber-300">${parseFloat(row.variance_amount).toFixed(2)}</span>
                                                 ) : '—'}
                                                 {row.variance_reason && (
                                                     <div className="text-[10px] text-slate-400 max-w-[200px] truncate" title={row.variance_reason}>{row.variance_reason}</div>

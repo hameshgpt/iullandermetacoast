@@ -25,13 +25,13 @@ export default async function PolicyPersistencyPage({ params }: { params: { id: 
     return (
         <div className="p-6 max-w-5xl mx-auto space-y-6">
             <div className="flex items-center gap-4">
-                <Link href={`/agency/persistency`} className="text-sm text-slate-500 hover:text-slate-900 transition-colors">
+                <Link href={`/agency/persistency`} className="text-sm text-slate-400 hover:text-slate-100 transition-colors">
                     ← Back to Persistency
                 </Link>
             </div>
             <div>
-                <h1 className="text-2xl font-bold text-slate-900">{data.policy.policy_number}</h1>
-                <p className="text-sm text-slate-500 mt-1">
+                <h1 className="text-2xl font-bold text-slate-100">{data.policy.policy_number}</h1>
+                <p className="text-sm text-slate-400 mt-1">
                     {data.policy.first_name} {data.policy.last_name} • {data.policy.carrier_name}
                 </p>
             </div>

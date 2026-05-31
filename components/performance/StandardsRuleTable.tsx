@@ -6,7 +6,7 @@ export default function StandardsRuleTable({ standards }: { standards: any[] }) 
                         <h3 className="font-bold mb-2">{set.name} ({set.scope_type})</h3>
                         <table className="w-full border-collapse border text-sm">
                             <thead>
-                                <tr className="bg-gray-100">
+                                <tr className="bg-slate-800">
                                     <th className="p-2 border text-left">Metric</th>
                                     <th className="p-2 border text-left">Operator</th>
                                     <th className="p-2 border text-left">Threshold</th>

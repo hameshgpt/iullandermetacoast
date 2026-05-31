@@ -6,8 +6,8 @@ export function CaseStatusBlock({ caseData }: { caseData: any }) {
     if (!caseData) return null;
 
     return (
-        <div className="mb-6 border border-slate-200 rounded-xl shadow-sm bg-white overflow-hidden">
-            <div className="bg-slate-50 border-b p-6">
+        <div className="mb-6 border border-slate-800 rounded-xl shadow-xl bg-slate-900 overflow-hidden">
+            <div className="bg-slate-800 border-b p-6">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
                         <h2 className="text-2xl font-bold tracking-tight">

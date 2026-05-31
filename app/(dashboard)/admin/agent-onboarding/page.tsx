@@ -159,13 +159,13 @@ export default function BulkAgentOnboardingPage() {
     function getActionBadge(action: string) {
         switch (action) {
             case 'UPGRADE_EXISTING':
-                return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><Users className="w-2.5 h-2.5" /> Upgrade Existing</span>;
+                return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><Users className="w-2.5 h-2.5" /> Upgrade Existing</span>;
             case 'CREATE_NEW':
-                return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">+ Create New</span>;
+                return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">+ Create New</span>;
             case 'SKIP_CONFLICT':
-                return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-50 text-red-700 border border-red-200"><X className="w-2.5 h-2.5" /> Conflict</span>;
+                return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-500/10 text-red-400 border border-red-500/20"><X className="w-2.5 h-2.5" /> Conflict</span>;
             case 'AMBIGUOUS_REVIEW':
-                return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200"><AlertTriangle className="w-2.5 h-2.5" /> Review</span>;
+                return <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20"><AlertTriangle className="w-2.5 h-2.5" /> Review</span>;
             default:
                 return null;
         }
@@ -178,14 +178,14 @@ export default function BulkAgentOnboardingPage() {
                 subtitle="Upload or manually enter agents to onboard. Existing reporting identities will be matched and upgraded."
                 actions={
                     <div className="flex space-x-3">
-                        <a href="/admin/users" className="inline-flex items-center justify-center rounded-md bg-white border border-slate-200 px-4 py-2 text-[13px] font-medium text-slate-700 shadow-sm hover:bg-slate-50 transition-colors">
+                        <a href="/admin/users" className="inline-flex items-center justify-center rounded-md bg-slate-900 border border-slate-800 px-4 py-2 text-[13px] font-medium text-slate-300 shadow-xl hover:bg-slate-800/40 transition-colors">
                             <ArrowLeft className="mr-1.5 h-4 w-4" /> Back to User Management
                         </a>
                     </div>
                 }
             />
 
-            {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm font-medium">{error}</div>}
+            {error && <div className="p-4 bg-red-500/10 text-red-400 rounded-md border border-red-500/20 text-sm font-medium">{error}</div>}
 
             {/* STEP 1: INPUT */}
             {step === 'INPUT' && (
@@ -194,8 +194,8 @@ export default function BulkAgentOnboardingPage() {
                     <div className="bg-transparent rounded-2xl border border-brand-accent/20 border-dashed sys-tbl-shell p-6">
                         <div className="flex items-center justify-between mb-4">
                             <div>
-                                <h3 className="text-base font-medium text-slate-800">Import from CSV</h3>
-                                <p className="text-[13px] text-slate-500 mt-0.5">Upload a CSV with columns: first_name, last_name, email, send_invite</p>
+                                <h3 className="text-base font-medium text-slate-200">Import from CSV</h3>
+                                <p className="text-[13px] text-slate-400 mt-0.5">Upload a CSV with columns: first_name, last_name, email, send_invite</p>
                             </div>
                             <div className="flex gap-2">
                                 <input type="file" accept=".csv" ref={fileRef} onChange={handleCSV} className="hidden" />
@@ -207,16 +207,16 @@ export default function BulkAgentOnboardingPage() {
                     </div>
 
                     {/* Manual Entry Table */}
-                    <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden">
-                        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-                            <h3 className="text-sm font-medium text-slate-700">Agent List ({agents.length} entries)</h3>
-                            <button onClick={addRow} className="text-[12px] font-medium text-brand-navy hover:text-slate-900 flex items-center gap-1">
+                    <div className="bg-transparent rounded-2xl border border-slate-800 border-dashed sys-tbl-shell overflow-hidden">
+                        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+                            <h3 className="text-sm font-medium text-slate-300">Agent List ({agents.length} entries)</h3>
+                            <button onClick={addRow} className="text-[12px] font-medium text-brand-navy hover:text-slate-100 flex items-center gap-1">
                                 + Add Row
                             </button>
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm text-left align-middle border-collapse">
-                                <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                                <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium tracking-wide text-[12px]">
                                     <tr>
                                         <th className="px-4 py-3 w-8">#</th>
                                         <th className="px-4 py-3">First Name *</th>
@@ -226,16 +226,16 @@ export default function BulkAgentOnboardingPage() {
                                         <th className="px-4 py-3 w-12"></th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-50">
+                                <tbody className="divide-y divide-slate-800">
                                     {agents.map((agent, idx) => (
-                                        <tr key={idx} className="hover:bg-slate-50/50">
+                                        <tr key={idx} className="hover:bg-slate-800/40">
                                             <td className="px-4 py-2 text-[12px] text-slate-400">{idx + 1}</td>
                                             <td className="px-4 py-2">
                                                 <input
                                                     value={agent.first_name}
                                                     onChange={e => updateRow(idx, 'first_name', e.target.value)}
                                                     placeholder="First name"
-                                                    className="w-full border border-slate-200 rounded-md px-2.5 py-1.5 text-[13px] bg-white focus:border-brand-navy outline-none"
+                                                    className="w-full border border-slate-700 rounded-md px-2.5 py-1.5 text-[13px] bg-slate-800 text-slate-200 placeholder-slate-500 focus:border-brand-navy outline-none"
                                                 />
                                             </td>
                                             <td className="px-4 py-2">
@@ -243,7 +243,7 @@ export default function BulkAgentOnboardingPage() {
                                                     value={agent.last_name}
                                                     onChange={e => updateRow(idx, 'last_name', e.target.value)}
                                                     placeholder="Last name"
-                                                    className="w-full border border-slate-200 rounded-md px-2.5 py-1.5 text-[13px] bg-white focus:border-brand-navy outline-none"
+                                                    className="w-full border border-slate-700 rounded-md px-2.5 py-1.5 text-[13px] bg-slate-800 text-slate-200 placeholder-slate-500 focus:border-brand-navy outline-none"
                                                 />
                                             </td>
                                             <td className="px-4 py-2">
@@ -252,7 +252,7 @@ export default function BulkAgentOnboardingPage() {
                                                     onChange={e => updateRow(idx, 'email', e.target.value)}
                                                     placeholder="agent@example.com"
                                                     type="email"
-                                                    className="w-full border border-slate-200 rounded-md px-2.5 py-1.5 text-[13px] bg-white focus:border-brand-navy outline-none"
+                                                    className="w-full border border-slate-700 rounded-md px-2.5 py-1.5 text-[13px] bg-slate-800 text-slate-200 placeholder-slate-500 focus:border-brand-navy outline-none"
                                                 />
                                             </td>
                                             <td className="px-4 py-2 text-center">
@@ -276,8 +276,8 @@ export default function BulkAgentOnboardingPage() {
                                 </tbody>
                             </table>
                         </div>
-                        <div className="px-6 py-4 border-t border-slate-200 flex justify-between items-center">
-                            <button onClick={addRow} className="text-[13px] font-medium text-slate-500 hover:text-slate-700">+ Add Another Agent</button>
+                        <div className="px-6 py-4 border-t border-slate-800 flex justify-between items-center">
+                            <button onClick={addRow} className="text-[13px] font-medium text-slate-400 hover:text-slate-300">+ Add Another Agent</button>
                             <button
                                 onClick={runPreview}
                                 disabled={loading || !agents.some(a => a.first_name.trim() && a.last_name.trim())}
@@ -295,37 +295,37 @@ export default function BulkAgentOnboardingPage() {
                 <>
                     {/* Summary Cards */}
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-                        <div className="bg-white rounded-xl border border-slate-200 p-4">
+                        <div className="bg-slate-900 rounded-xl border border-slate-800 p-4">
                             <div className="text-[11px] font-medium text-slate-400 tracking-wide">TOTAL</div>
-                            <div className="text-2xl font-semibold text-slate-800 mt-1">{summary.total}</div>
+                            <div className="text-2xl font-semibold text-slate-200 mt-1">{summary.total}</div>
                         </div>
-                        <div className="bg-emerald-50/50 rounded-xl border border-emerald-200 p-4">
-                            <div className="text-[11px] font-medium text-emerald-600 tracking-wide">UPGRADES</div>
-                            <div className="text-2xl font-semibold text-emerald-700 mt-1">{summary.upgrades}</div>
+                        <div className="bg-emerald-500/10 rounded-xl border border-emerald-500/20 p-4">
+                            <div className="text-[11px] font-medium text-emerald-400 tracking-wide">UPGRADES</div>
+                            <div className="text-2xl font-semibold text-emerald-400 mt-1">{summary.upgrades}</div>
                         </div>
-                        <div className="bg-blue-50/50 rounded-xl border border-blue-200 p-4">
-                            <div className="text-[11px] font-medium text-blue-600 tracking-wide">NEW USERS</div>
-                            <div className="text-2xl font-semibold text-blue-700 mt-1">{summary.new_users}</div>
+                        <div className="bg-blue-500/10 rounded-xl border border-blue-500/20 p-4">
+                            <div className="text-[11px] font-medium text-blue-400 tracking-wide">NEW USERS</div>
+                            <div className="text-2xl font-semibold text-blue-400 mt-1">{summary.new_users}</div>
                         </div>
-                        <div className="bg-red-50/50 rounded-xl border border-red-200 p-4">
-                            <div className="text-[11px] font-medium text-red-600 tracking-wide">CONFLICTS</div>
-                            <div className="text-2xl font-semibold text-red-700 mt-1">{summary.conflicts}</div>
+                        <div className="bg-red-500/10 rounded-xl border border-red-500/20 p-4">
+                            <div className="text-[11px] font-medium text-red-400 tracking-wide">CONFLICTS</div>
+                            <div className="text-2xl font-semibold text-red-400 mt-1">{summary.conflicts}</div>
                         </div>
-                        <div className="bg-amber-50/50 rounded-xl border border-amber-200 p-4">
-                            <div className="text-[11px] font-medium text-amber-600 tracking-wide">REVIEW</div>
-                            <div className="text-2xl font-semibold text-amber-700 mt-1">{summary.ambiguous}</div>
+                        <div className="bg-amber-500/10 rounded-xl border border-amber-500/20 p-4">
+                            <div className="text-[11px] font-medium text-amber-400 tracking-wide">REVIEW</div>
+                            <div className="text-2xl font-semibold text-amber-400 mt-1">{summary.ambiguous}</div>
                         </div>
                     </div>
 
                     {/* Results Table */}
-                    <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden">
-                        <div className="px-6 py-4 border-b border-slate-200">
-                            <h3 className="text-sm font-medium text-slate-700">Match Preview</h3>
-                            <p className="text-[12px] text-slate-500 mt-0.5">Review matches before executing. Conflicts and ambiguous matches will be skipped.</p>
+                    <div className="bg-transparent rounded-2xl border border-slate-800 border-dashed sys-tbl-shell overflow-hidden">
+                        <div className="px-6 py-4 border-b border-slate-800">
+                            <h3 className="text-sm font-medium text-slate-300">Match Preview</h3>
+                            <p className="text-[12px] text-slate-400 mt-0.5">Review matches before executing. Conflicts and ambiguous matches will be skipped.</p>
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm text-left align-middle border-collapse">
-                                <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                                <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium tracking-wide text-[12px]">
                                     <tr>
                                         <th className="px-4 py-3">Agent Name</th>
                                         <th className="px-4 py-3">Email</th>
@@ -336,25 +336,25 @@ export default function BulkAgentOnboardingPage() {
                                         <th className="px-4 py-3">Warnings</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-50">
+                                <tbody className="divide-y divide-slate-800">
                                     {results.map((r, idx) => (
-                                        <tr key={idx} className={`${r.action === 'SKIP_CONFLICT' ? 'bg-red-50/30' : r.action === 'AMBIGUOUS_REVIEW' ? 'bg-amber-50/30' : 'hover:bg-slate-50/50'}`}>
+                                        <tr key={idx} className={`${r.action === 'SKIP_CONFLICT' ? 'bg-red-500/10' : r.action === 'AMBIGUOUS_REVIEW' ? 'bg-amber-500/10' : 'hover:bg-slate-800/40'}`}>
                                             <td className="px-4 py-3">
-                                                <div className="font-medium text-[13px] text-slate-800">{r.input.first_name} {r.input.last_name}</div>
+                                                <div className="font-medium text-[13px] text-slate-200">{r.input.first_name} {r.input.last_name}</div>
                                             </td>
-                                            <td className="px-4 py-3 text-[13px] text-slate-600">{r.input.email || <span className="text-slate-400 italic">none</span>}</td>
+                                            <td className="px-4 py-3 text-[13px] text-slate-400">{r.input.email || <span className="text-slate-400 italic">none</span>}</td>
                                             <td className="px-4 py-3">{getActionBadge(r.action)}</td>
                                             <td className="px-4 py-3">
                                                 {r.matched_user_name ? (
                                                     <div>
-                                                        <div className="text-[13px] font-medium text-slate-700">{r.matched_user_name}</div>
+                                                        <div className="text-[13px] font-medium text-slate-300">{r.matched_user_name}</div>
                                                         <div className="text-[11px] text-slate-400">{r.match_type}</div>
                                                     </div>
                                                 ) : <span className="text-[12px] text-slate-400">—</span>}
                                             </td>
                                             <td className="px-4 py-3">
                                                 {r.existing_data ? (
-                                                    <div className="text-[11px] text-slate-600 space-y-0.5">
+                                                    <div className="text-[11px] text-slate-400 space-y-0.5">
                                                         <div>{r.existing_data.policies} policies • ${r.existing_data.ap.toLocaleString()} AP</div>
                                                         <div>{r.existing_data.calls} calls</div>
                                                         {r.existing_data.aliases.length > 0 && <div className="text-slate-400">Aliases: {r.existing_data.aliases.join(', ')}</div>}
@@ -363,25 +363,25 @@ export default function BulkAgentOnboardingPage() {
                                             </td>
                                             <td className="px-4 py-3">
                                                 {r.will_send_invite ? (
-                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200"><Send className="w-2.5 h-2.5" /> Yes</span>
+                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20"><Send className="w-2.5 h-2.5" /> Yes</span>
                                                 ) : <span className="text-[12px] text-slate-400">No</span>}
                                             </td>
                                             <td className="px-4 py-3">
                                                 {r.warnings.length > 0 ? (
-                                                    <div className="text-[11px] text-amber-700">{r.warnings.join('; ')}</div>
-                                                ) : <span className="text-[12px] text-emerald-600">✓</span>}
+                                                    <div className="text-[11px] text-amber-400">{r.warnings.join('; ')}</div>
+                                                ) : <span className="text-[12px] text-emerald-400">✓</span>}
                                             </td>
                                         </tr>
                                     ))}
                                 </tbody>
                             </table>
                         </div>
-                        <div className="px-6 py-4 border-t border-slate-200 flex justify-between items-center">
-                            <button onClick={() => setStep('INPUT')} className="text-[13px] font-medium text-slate-600 hover:text-slate-800 flex items-center gap-1">
+                        <div className="px-6 py-4 border-t border-slate-800 flex justify-between items-center">
+                            <button onClick={() => setStep('INPUT')} className="text-[13px] font-medium text-slate-400 hover:text-slate-200 flex items-center gap-1">
                                 <ArrowLeft className="w-3.5 h-3.5" /> Back to Edit
                             </button>
                             <div className="flex gap-3">
-                                <button onClick={() => setStep('INPUT')} className="px-4 py-2.5 text-[13px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Cancel</button>
+                                <button onClick={() => setStep('INPUT')} className="px-4 py-2.5 text-[13px] font-medium text-slate-400 bg-slate-800 hover:bg-slate-700 rounded-md transition-colors">Cancel</button>
                                 <button
                                     onClick={executeOnboarding}
                                     disabled={!results.some(r => r.action === 'UPGRADE_EXISTING' || r.action === 'CREATE_NEW')}
@@ -400,8 +400,8 @@ export default function BulkAgentOnboardingPage() {
                 <div className="flex items-center justify-center py-20">
                     <div className="text-center">
                         <Loader2 className="w-10 h-10 text-brand-navy animate-spin mx-auto mb-4" />
-                        <h3 className="text-lg font-medium text-slate-800 mb-1">Executing Onboarding...</h3>
-                        <p className="text-sm text-slate-500">Creating users, sending invites, preserving data...</p>
+                        <h3 className="text-lg font-medium text-slate-200 mb-1">Executing Onboarding...</h3>
+                        <p className="text-sm text-slate-400">Creating users, sending invites, preserving data...</p>
                     </div>
                 </div>
             )}
@@ -410,14 +410,14 @@ export default function BulkAgentOnboardingPage() {
             {step === 'DONE' && summary && (
                 <>
                     {/* Success Banner */}
-                    <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6">
+                    <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-6">
                         <div className="flex items-center gap-3 mb-3">
-                            <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
-                                <Check className="w-5 h-5 text-emerald-700" />
+                            <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                                <Check className="w-5 h-5 text-emerald-400" />
                             </div>
                             <div>
-                                <h3 className="text-lg font-semibold text-emerald-800">Onboarding Complete</h3>
-                                <p className="text-sm text-emerald-700">
+                                <h3 className="text-lg font-semibold text-emerald-400">Onboarding Complete</h3>
+                                <p className="text-sm text-emerald-400">
                                     {summary.executed} agents processed • {summary.upgrades} upgraded • {summary.new_users} created • {summary.invites_sent || 0} invites sent
                                 </p>
                             </div>
@@ -425,13 +425,13 @@ export default function BulkAgentOnboardingPage() {
                     </div>
 
                     {/* Results Table */}
-                    <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden">
-                        <div className="px-6 py-4 border-b border-slate-200">
-                            <h3 className="text-sm font-medium text-slate-700">Execution Results</h3>
+                    <div className="bg-transparent rounded-2xl border border-slate-800 border-dashed sys-tbl-shell overflow-hidden">
+                        <div className="px-6 py-4 border-b border-slate-800">
+                            <h3 className="text-sm font-medium text-slate-300">Execution Results</h3>
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm text-left align-middle border-collapse">
-                                <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                                <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium tracking-wide text-[12px]">
                                     <tr>
                                         <th className="px-4 py-3">Agent</th>
                                         <th className="px-4 py-3">Action</th>
@@ -440,23 +440,23 @@ export default function BulkAgentOnboardingPage() {
                                         <th className="px-4 py-3">Invite Link</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-50">
+                                <tbody className="divide-y divide-slate-800">
                                     {results.map((r, idx) => (
-                                        <tr key={idx} className="hover:bg-slate-50/50">
-                                            <td className="px-4 py-3 font-medium text-[13px] text-slate-800">{r.input.first_name} {r.input.last_name}</td>
+                                        <tr key={idx} className="hover:bg-slate-800/40">
+                                            <td className="px-4 py-3 font-medium text-[13px] text-slate-200">{r.input.first_name} {r.input.last_name}</td>
                                             <td className="px-4 py-3">{getActionBadge(r.action)}</td>
                                             <td className="px-4 py-3">
                                                 {r.executed ? (
-                                                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700"><Check className="w-3 h-3" /> Done</span>
+                                                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400"><Check className="w-3 h-3" /> Done</span>
                                                 ) : (
                                                     <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400"><X className="w-3 h-3" /> Skipped</span>
                                                 )}
                                             </td>
-                                            <td className="px-4 py-3 text-[11px] font-mono text-slate-500">{r.result_user_id?.substring(0, 8) || '—'}</td>
+                                            <td className="px-4 py-3 text-[11px] font-mono text-slate-400">{r.result_user_id?.substring(0, 8) || '—'}</td>
                                             <td className="px-4 py-3">
                                                 {r.invite_url ? (
-                                                    <button onClick={() => copyLink(idx, r.invite_url!)} className="text-[12px] font-medium text-brand-navy hover:text-slate-800 flex items-center gap-1">
-                                                        {copiedLinks.has(idx) ? <><Check className="w-3 h-3 text-emerald-600" /> Copied</> : <><Copy className="w-3 h-3" /> Copy Link</>}
+                                                    <button onClick={() => copyLink(idx, r.invite_url!)} className="text-[12px] font-medium text-brand-navy hover:text-slate-200 flex items-center gap-1">
+                                                        {copiedLinks.has(idx) ? <><Check className="w-3 h-3 text-emerald-400" /> Copied</> : <><Copy className="w-3 h-3" /> Copy Link</>}
                                                     </button>
                                                 ) : <span className="text-[12px] text-slate-400">—</span>}
                                             </td>
@@ -465,11 +465,11 @@ export default function BulkAgentOnboardingPage() {
                                 </tbody>
                             </table>
                         </div>
-                        <div className="px-6 py-4 border-t border-slate-200 flex justify-between items-center">
-                            <a href="/admin/users" className="text-[13px] font-medium text-brand-navy hover:text-slate-800 flex items-center gap-1">
+                        <div className="px-6 py-4 border-t border-slate-800 flex justify-between items-center">
+                            <a href="/admin/users" className="text-[13px] font-medium text-brand-navy hover:text-slate-200 flex items-center gap-1">
                                 <ArrowLeft className="w-3.5 h-3.5" /> Go to User Management
                             </a>
-                            <button onClick={() => { setStep('INPUT'); setAgents([{ first_name: '', last_name: '', email: '', send_invite: false }]); setResults([]); setSummary(null); }} className="px-4 py-2.5 text-[13px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">
+                            <button onClick={() => { setStep('INPUT'); setAgents([{ first_name: '', last_name: '', email: '', send_invite: false }]); setResults([]); setSummary(null); }} className="px-4 py-2.5 text-[13px] font-medium text-slate-400 bg-slate-800 hover:bg-slate-700 rounded-md transition-colors">
                                 Start New Batch
                             </button>
                         </div>

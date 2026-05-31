@@ -18,7 +18,7 @@ export function BookOverviewCards({
     producers?: any[], 
     managers?: any[] 
 }) {
-    if (!overview) return <div className="animate-pulse h-24 bg-gray-100 rounded-xl"></div>;
+    if (!overview) return <div className="animate-pulse h-24 bg-slate-800 rounded-xl"></div>;
 
     // 1. Alerts
     const openAlerts = alerts.filter(a => ['OPEN', 'ACKNOWLEDGED'].includes(a.status));
@@ -66,7 +66,7 @@ export function BookOverviewCards({
             subvalue: `${criticalAlerts.length} Critical`,
             icon: AlertCircle,
             color: criticalAlerts.length > 0 ? 'text-red-600' : 'text-blue-600',
-            bg: criticalAlerts.length > 0 ? 'bg-red-50' : 'bg-blue-50',
+            bg: criticalAlerts.length > 0 ? 'bg-rose-900/30' : 'bg-blue-50',
             border: criticalAlerts.length > 0 ? 'border-red-100' : 'border-blue-100'
         },
         {
@@ -75,7 +75,7 @@ export function BookOverviewCards({
             subvalue: isSystemStale ? 'Data pipeline blocked' : 'All snapshots current',
             icon: ServerCrash,
             color: isSystemStale ? 'text-orange-600' : 'text-green-600',
-            bg: isSystemStale ? 'bg-orange-50' : 'bg-green-50',
+            bg: isSystemStale ? 'bg-orange-900/30' : 'bg-green-50',
             border: isSystemStale ? 'border-orange-100' : 'border-green-100'
         },
         {
@@ -84,7 +84,7 @@ export function BookOverviewCards({
             subvalue: worstPersistencyCarrier ? worstPersistencyCarrier.carrier_name : 'No risk detected',
             icon: Activity,
             color: worstPersistencyVal < 70 ? 'text-red-600' : 'text-yellow-600',
-            bg: worstPersistencyVal < 70 ? 'bg-red-50' : 'bg-yellow-50',
+            bg: worstPersistencyVal < 70 ? 'bg-rose-900/30' : 'bg-yellow-50',
             border: worstPersistencyVal < 70 ? 'border-red-100' : 'border-yellow-100'
         },
         {
@@ -93,7 +93,7 @@ export function BookOverviewCards({
             subvalue: highestChargebackProducer ? `${highestChargebackProducer.first_name} ${highestChargebackProducer.last_name}` : 'No producers',
             icon: Users,
             color: highestChargebackVal > 0.15 ? 'text-red-600' : 'text-gray-600',
-            bg: highestChargebackVal > 0.15 ? 'bg-red-50' : 'bg-gray-50',
+            bg: highestChargebackVal > 0.15 ? 'bg-rose-900/30' : 'bg-slate-800',
             border: highestChargebackVal > 0.15 ? 'border-red-100' : 'border-gray-100'
         },
         {
@@ -102,7 +102,7 @@ export function BookOverviewCards({
             subvalue: highestChargebackManager ? `${highestChargebackManager.first_name} ${highestChargebackManager.last_name}` : 'No managers',
             icon: Briefcase,
             color: highestChargebackManagerVal > 0.1 ? 'text-orange-600' : 'text-gray-600',
-            bg: highestChargebackManagerVal > 0.1 ? 'bg-orange-50' : 'bg-gray-50',
+            bg: highestChargebackManagerVal > 0.1 ? 'bg-orange-900/30' : 'bg-slate-800',
             border: highestChargebackManagerVal > 0.1 ? 'border-orange-100' : 'border-gray-100'
         },
         {

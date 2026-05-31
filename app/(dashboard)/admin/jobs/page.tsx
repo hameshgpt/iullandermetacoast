@@ -77,42 +77,42 @@ export default function JobsConsole() {
 
     return (
         <div className="p-6">
-            <h1 className="text-2xl font-bold mb-4">Job Queue Console</h1>
+            <h1 className="text-2xl font-bold mb-4 text-slate-100">Job Queue Console</h1>
             
             <div className="grid grid-cols-6 gap-4 mb-6">
-                <div className="bg-white p-4 border rounded shadow-sm">
-                    <div className="text-sm text-gray-500">PENDING</div>
-                    <div className="text-2xl font-bold">{aggregations['PENDING'] || 0}</div>
+                <div className="bg-slate-900 p-4 border border-slate-800 rounded-2xl shadow-xl">
+                    <div className="text-sm text-slate-400">PENDING</div>
+                    <div className="text-2xl font-bold text-slate-100">{aggregations['PENDING'] || 0}</div>
                 </div>
-                <div className="bg-white p-4 border rounded shadow-sm">
-                    <div className="text-sm text-gray-500">RUNNING</div>
-                    <div className="text-2xl font-bold">{aggregations['RUNNING'] || 0}</div>
+                <div className="bg-slate-900 p-4 border border-slate-800 rounded-2xl shadow-xl">
+                    <div className="text-sm text-slate-400">RUNNING</div>
+                    <div className="text-2xl font-bold text-slate-100">{aggregations['RUNNING'] || 0}</div>
                 </div>
-                <div className="bg-red-50 p-4 border border-red-200 rounded shadow-sm">
-                    <div className="text-sm text-red-500">FAILED</div>
-                    <div className="text-2xl font-bold text-red-700">{aggregations['FAILED'] || 0}</div>
+                <div className="bg-red-500/10 p-4 border border-red-500/20 rounded-2xl shadow-xl">
+                    <div className="text-sm text-red-400">FAILED</div>
+                    <div className="text-2xl font-bold text-red-400">{aggregations['FAILED'] || 0}</div>
                 </div>
-                <div className="bg-gray-800 p-4 border rounded shadow-sm text-white">
-                    <div className="text-sm text-gray-400">DEAD LETTER</div>
+                <div className="bg-gray-800 p-4 border border-slate-800 rounded-2xl shadow-xl text-white">
+                    <div className="text-sm text-slate-500">DEAD LETTER</div>
                     <div className="text-2xl font-bold">{aggregations['DEAD_LETTER'] || 0}</div>
                 </div>
-                <div className="bg-yellow-50 p-4 border border-yellow-200 rounded shadow-sm">
-                    <div className="text-sm text-yellow-700">RETRY HEAVY</div>
-                    <div className="text-2xl font-bold text-yellow-800">{aggregations['RETRY_HEAVY'] || 0}</div>
+                <div className="bg-yellow-500/10 p-4 border border-yellow-500/20 rounded-2xl shadow-xl">
+                    <div className="text-sm text-yellow-400">RETRY HEAVY</div>
+                    <div className="text-2xl font-bold text-yellow-400">{aggregations['RETRY_HEAVY'] || 0}</div>
                 </div>
-                <div className="bg-indigo-50 p-4 border border-indigo-200 rounded shadow-sm">
-                    <div className="text-sm text-indigo-700">MAX WAIT (SEC)</div>
-                    <div className="text-2xl font-bold text-indigo-800">{Math.round(aggregations['OLDEST_PENDING_AGE_SEC'] || 0)}</div>
+                <div className="bg-indigo-500/10 p-4 border border-indigo-500/20 rounded-2xl shadow-xl">
+                    <div className="text-sm text-indigo-400">MAX WAIT (SEC)</div>
+                    <div className="text-2xl font-bold text-indigo-400">{Math.round(aggregations['OLDEST_PENDING_AGE_SEC'] || 0)}</div>
                 </div>
             </div>
 
             <div className="mb-4 flex items-center gap-4">
                 <div>
-                    <label className="text-sm font-medium mr-2">Filter by Type:</label>
+                    <label className="text-sm font-medium mr-2 text-slate-300">Filter by Type:</label>
                     <select 
                         value={filterType} 
                         onChange={e => setFilterType(e.target.value)}
-                        className="border rounded px-3 py-1.5 text-sm"
+                        className="border border-slate-700 rounded px-3 py-1.5 text-sm bg-slate-800 text-slate-200"
                     >
                         <option value="">All Types</option>
                         {SUPPORTED_JOB_TYPES.map(t => (
@@ -126,51 +126,51 @@ export default function JobsConsole() {
                         id="retryHeavy" 
                         checked={filterRetryHeavy}
                         onChange={e => setFilterRetryHeavy(e.target.checked)}
-                        className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        className="rounded border-slate-700 text-indigo-600 focus:ring-indigo-500"
                     />
-                    <label htmlFor="retryHeavy" className="text-sm font-medium text-gray-700">
+                    <label htmlFor="retryHeavy" className="text-sm font-medium text-slate-300">
                         Retry-Heavy Only (≥2 attempts)
                     </label>
                 </div>
             </div>
 
-            <div className="bg-white rounded border shadow-sm overflow-hidden mb-8">
+            <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden mb-8">
                 <table className="w-full text-sm text-left">
-                    <thead className="bg-gray-50 border-b">
+                    <thead className="bg-slate-950/60 border-b border-slate-800">
                         <tr>
-                            <th className="px-4 py-3 font-medium text-gray-700">Job ID</th>
-                            <th className="px-4 py-3 font-medium text-gray-700">Type</th>
-                            <th className="px-4 py-3 font-medium text-gray-700">Status</th>
-                            <th className="px-4 py-3 font-medium text-gray-700">Attempts</th>
-                            <th className="px-4 py-3 font-medium text-gray-700">Next Attempt</th>
-                            <th className="px-4 py-3 font-medium text-gray-700">Actions</th>
+                            <th className="px-4 py-3 font-medium text-slate-300">Job ID</th>
+                            <th className="px-4 py-3 font-medium text-slate-300">Type</th>
+                            <th className="px-4 py-3 font-medium text-slate-300">Status</th>
+                            <th className="px-4 py-3 font-medium text-slate-300">Attempts</th>
+                            <th className="px-4 py-3 font-medium text-slate-300">Next Attempt</th>
+                            <th className="px-4 py-3 font-medium text-slate-300">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y">
+                    <tbody className="divide-y divide-slate-800">
                         {loading && jobs.length === 0 ? (
-                            <tr><td colSpan={6} className="p-4 text-center">Loading natively...</td></tr>
+                            <tr><td colSpan={6} className="p-4 text-center text-slate-400">Loading natively...</td></tr>
                         ) : jobs.map((j) => (
-                            <tr key={j.id} className="hover:bg-gray-50 cursor-pointer" onClick={() => fetchJobDetails(j.id)}>
-                                <td className="px-4 py-3 font-mono text-xs">{j.id.split('-')[0]}</td>
-                                <td className="px-4 py-3 font-medium">{j.job_type}</td>
+                            <tr key={j.id} className="hover:bg-slate-800/40 cursor-pointer" onClick={() => fetchJobDetails(j.id)}>
+                                <td className="px-4 py-3 font-mono text-xs text-slate-300">{j.id.split('-')[0]}</td>
+                                <td className="px-4 py-3 font-medium text-slate-200">{j.job_type}</td>
                                 <td className="px-4 py-3">
                                     <span className={`px-2 py-1 text-xs rounded-full ${
-                                        j.status === 'SUCCEEDED' ? 'bg-green-100 text-green-800' :
-                                        j.status === 'FAILED' ? 'bg-red-100 text-red-800' :
+                                        j.status === 'SUCCEEDED' ? 'bg-green-500/10 text-green-400' :
+                                        j.status === 'FAILED' ? 'bg-red-500/10 text-red-400' :
                                         j.status === 'DEAD_LETTER' ? 'bg-gray-800 text-white' :
-                                        j.status === 'RUNNING' ? 'bg-blue-100 text-blue-800' :
-                                        'bg-gray-100 text-gray-800'
+                                        j.status === 'RUNNING' ? 'bg-blue-500/10 text-blue-400' :
+                                        'bg-slate-800 text-slate-200'
                                     }`}>
                                         {j.status}
                                     </span>
                                 </td>
-                                <td className="px-4 py-3 text-gray-500">{j.attempts} / {j.max_attempts}</td>
-                                <td className="px-4 py-3 text-xs text-gray-500">{new Date(j.next_attempt_at).toLocaleString()}</td>
+                                <td className="px-4 py-3 text-slate-400">{j.attempts} / {j.max_attempts}</td>
+                                <td className="px-4 py-3 text-xs text-slate-400">{new Date(j.next_attempt_at).toLocaleString()}</td>
                                 <td className="px-4 py-3" onClick={e => e.stopPropagation()}>
                                     {(j.status === 'FAILED' || j.status === 'DEAD_LETTER') && (
                                         <button 
                                             onClick={() => handleRetry(j.id)}
-                                            className="text-indigo-600 hover:text-indigo-900 text-xs font-medium mr-3"
+                                            className="text-indigo-400 hover:text-indigo-300 text-xs font-medium mr-3"
                                         >
                                             Retry
                                         </button>
@@ -178,7 +178,7 @@ export default function JobsConsole() {
                                     {['PENDING', 'FAILED', 'DEAD_LETTER'].includes(j.status) && (
                                         <button 
                                             onClick={() => handleCancel(j.id)}
-                                            className="text-red-600 hover:text-red-900 text-xs font-medium"
+                                            className="text-red-400 hover:text-red-300 text-xs font-medium"
                                         >
                                             Cancel
                                         </button>
@@ -192,25 +192,25 @@ export default function JobsConsole() {
 
             {selectedJob && (
                 <div className="fixed inset-0 bg-black/50 flex justify-end z-50">
-                    <div className="bg-white w-[600px] h-full overflow-y-auto p-6 shadow-xl border-l">
+                    <div className="bg-slate-900 w-[600px] h-full overflow-y-auto p-6 shadow-xl border-l border-slate-800">
                         <div className="flex justify-between items-center mb-6">
-                            <h2 className="text-xl font-bold">Job Details</h2>
-                            <button onClick={() => setSelectedJob(null)} className="text-gray-500 hover:text-black">Close</button>
+                            <h2 className="text-xl font-bold text-slate-100">Job Details</h2>
+                            <button onClick={() => setSelectedJob(null)} className="text-slate-400 hover:text-slate-100">Close</button>
                         </div>
                         {detailsLoading ? (
-                            <p>Loading details...</p>
+                            <p className="text-slate-400">Loading details...</p>
                         ) : (
                             <div className="space-y-6">
                                 <div className="grid grid-cols-2 gap-4 text-sm">
-                                    <div><span className="text-gray-500 block">ID</span> <span className="font-mono">{selectedJob.id}</span></div>
-                                    <div><span className="text-gray-500 block">Type</span> {selectedJob.job_type}</div>
-                                    <div><span className="text-gray-500 block">Status</span> <span className="font-bold">{selectedJob.status}</span></div>
-                                    <div><span className="text-gray-500 block">Attempts</span> {selectedJob.attempts} / {selectedJob.max_attempts}</div>
-                                    <div><span className="text-gray-500 block">Created At</span> {new Date(selectedJob.created_at).toLocaleString()}</div>
-                                    <div><span className="text-gray-500 block">Finished At</span> {selectedJob.finished_at ? new Date(selectedJob.finished_at).toLocaleString() : 'N/A'}</div>
-                                    <div><span className="text-gray-500 block">Locked At</span> {selectedJob.locked_at ? new Date(selectedJob.locked_at).toLocaleString() : 'N/A'}</div>
-                                    <div><span className="text-gray-500 block">Locked By</span> {selectedJob.locked_by || 'N/A'}</div>
-                                    <div className="col-span-2"><span className="text-gray-500 block">Idempotency Key</span> <span className="font-mono break-all">{selectedJob.idempotency_key || 'N/A'}</span></div>
+                                    <div><span className="text-slate-400 block">ID</span> <span className="font-mono text-slate-200">{selectedJob.id}</span></div>
+                                    <div><span className="text-slate-400 block">Type</span> <span className="text-slate-200">{selectedJob.job_type}</span></div>
+                                    <div><span className="text-slate-400 block">Status</span> <span className="font-bold text-slate-200">{selectedJob.status}</span></div>
+                                    <div><span className="text-slate-400 block">Attempts</span> <span className="text-slate-200">{selectedJob.attempts} / {selectedJob.max_attempts}</span></div>
+                                    <div><span className="text-slate-400 block">Created At</span> <span className="text-slate-200">{new Date(selectedJob.created_at).toLocaleString()}</span></div>
+                                    <div><span className="text-slate-400 block">Finished At</span> <span className="text-slate-200">{selectedJob.finished_at ? new Date(selectedJob.finished_at).toLocaleString() : 'N/A'}</span></div>
+                                    <div><span className="text-slate-400 block">Locked At</span> <span className="text-slate-200">{selectedJob.locked_at ? new Date(selectedJob.locked_at).toLocaleString() : 'N/A'}</span></div>
+                                    <div><span className="text-slate-400 block">Locked By</span> <span className="text-slate-200">{selectedJob.locked_by || 'N/A'}</span></div>
+                                    <div className="col-span-2"><span className="text-slate-400 block">Idempotency Key</span> <span className="font-mono break-all text-slate-200">{selectedJob.idempotency_key || 'N/A'}</span></div>
                                 </div>
 
                                 <div className="flex gap-2 mt-4">
@@ -233,23 +233,23 @@ export default function JobsConsole() {
                                 </div>
 
                                 {selectedJob.last_error && (
-                                    <div className="bg-red-50 text-red-800 p-3 rounded border border-red-200 text-sm font-mono overflow-auto max-h-40">
+                                    <div className="bg-red-500/10 text-red-400 p-3 rounded border border-red-500/20 text-sm font-mono overflow-auto max-h-40">
                                         <div className="font-bold mb-1">Last Error:</div>
                                         {selectedJob.last_error}
                                     </div>
                                 )}
 
                                 <div>
-                                    <h3 className="font-bold text-gray-700 mb-2">Payload</h3>
-                                    <pre className="bg-gray-100 p-3 rounded text-xs overflow-auto max-h-60">
+                                    <h3 className="font-bold text-slate-300 mb-2">Payload</h3>
+                                    <pre className="bg-slate-800 p-3 rounded text-xs overflow-auto max-h-60 text-slate-200">
                                         {JSON.stringify(selectedJob.payload, null, 2)}
                                     </pre>
                                 </div>
 
                                 {selectedJob.result_payload && (
                                     <div>
-                                        <h3 className="font-bold text-gray-700 mb-2">Result Payload</h3>
-                                        <pre className="bg-gray-100 p-3 rounded text-xs overflow-auto max-h-60">
+                                        <h3 className="font-bold text-slate-300 mb-2">Result Payload</h3>
+                                        <pre className="bg-slate-800 p-3 rounded text-xs overflow-auto max-h-60 text-slate-200">
                                             {JSON.stringify(selectedJob.result_payload, null, 2)}
                                         </pre>
                                     </div>
@@ -257,13 +257,13 @@ export default function JobsConsole() {
 
                                 {selectedJob.history && selectedJob.history.length > 0 && (
                                     <div>
-                                        <h3 className="font-bold text-gray-700 mb-2">Attempt History</h3>
+                                        <h3 className="font-bold text-slate-300 mb-2">Attempt History</h3>
                                         <div className="space-y-2">
                                             {selectedJob.history.map((h: any) => (
-                                                <div key={h.id} className="text-xs border p-2 rounded">
-                                                    <div><span className="font-semibold text-gray-500">Attempt {h.attempt_number}</span> - {h.status}</div>
-                                                    <div>Started: {new Date(h.started_at).toLocaleString()}</div>
-                                                    {h.error_message && <div className="text-red-500 mt-1 font-mono truncate">{h.error_message}</div>}
+                                                <div key={h.id} className="text-xs border border-slate-800 p-2 rounded">
+                                                    <div><span className="font-semibold text-slate-400">Attempt {h.attempt_number}</span> - <span className="text-slate-200">{h.status}</span></div>
+                                                    <div className="text-slate-300">Started: {new Date(h.started_at).toLocaleString()}</div>
+                                                    {h.error_message && <div className="text-red-400 mt-1 font-mono truncate">{h.error_message}</div>}
                                                 </div>
                                             ))}
                                         </div>

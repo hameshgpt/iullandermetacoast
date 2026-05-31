@@ -64,14 +64,14 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
 
             {/* PERFORMANCE KPIs */}
             {kpis.written_deal_count === 0 && kpis.placed_deal_count === 0 ? (
-                <div className="bg-transparent sys-tbl-shell border border-slate-200 border-dashed rounded-2xl p-12 text-center my-8">
+                <div className="bg-transparent sys-tbl-shell border border-dashed border-slate-700 rounded-2xl p-12 text-center my-8">
                     <div className="relative z-10 max-w-lg mx-auto flex flex-col items-center">
-                        <div className="w-16 h-16 bg-slate-50 border border-slate-100 rounded-full flex items-center justify-center mb-5">
-                            <Target className="w-7 h-7 text-slate-300" />
+                        <div className="w-16 h-16 bg-slate-800 border border-slate-700 rounded-full flex items-center justify-center mb-5">
+                            <Target className="w-7 h-7 text-slate-500" />
                         </div>
-                        <h2 className="text-[18px] font-medium text-slate-800 tracking-tight mb-2">No production yet</h2>
-                        <p className="text-[14px] text-slate-500 mb-8">Start by producing your first application to initialize your flow metrics and join the leaderboard.</p>
-                        <Link href="/clients/new" className="inline-block bg-white hover:bg-slate-50 text-slate-700 font-medium text-[13px] border border-slate-200 px-6 py-2.5 rounded-md transition-colors shadow-sm">
+                        <h2 className="text-[18px] font-medium text-slate-200 tracking-tight mb-2">No production yet</h2>
+                        <p className="text-[14px] text-slate-400 mb-8">Start by producing your first application to initialize your flow metrics and join the leaderboard.</p>
+                        <Link href="/clients/new" className="inline-block bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-[13px] border border-slate-700 px-6 py-2.5 rounded-md transition-colors shadow-sm">
                             Add Client
                         </Link>
                     </div>
@@ -81,7 +81,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
                     {/* Action Queue */}
                     {queues && queues.underwriting_referrals > 0 && (
                         <div>
-                            <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight mb-4">Awaiting Your Action</h3>
+                            <h3 className="text-[15px] font-semibold text-slate-100 tracking-tight mb-4">Awaiting Your Action</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {queues.underwriting_referrals > 0 && (
                                     <ActionCard 
@@ -97,7 +97,7 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
 
                     {/* PRIMARY ROW — Top Level Reality */}
                     <div>
-                        <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight mb-4">Personal Production</h3>
+                        <h3 className="text-[15px] font-semibold text-slate-100 tracking-tight mb-4">Personal Production</h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
                         <StatCard 
                             title="Written Premium" 
@@ -144,41 +144,41 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
 
                 {/* SECONDARY ROW — Personal Bests */}
                     <div className="mt-12 mb-8">
-                        <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight mb-4">Personal Records</h3>
-                        <div className="bg-white rounded-2xl shadow-[0_2px_16px_-6px_rgba(0,0,0,0.04)] border border-slate-100/60 overflow-hidden">
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-b border-slate-100/60 divide-y md:divide-y-0 md:divide-x divide-slate-100/60">
-                                <div className="p-6 md:p-8 col-span-1 md:col-span-2 flex items-start justify-between bg-slate-50/30">
+                        <h3 className="text-[15px] font-semibold text-slate-100 tracking-tight mb-4">Personal Records</h3>
+                        <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-b border-slate-800 divide-y md:divide-y-0 md:divide-x divide-slate-800">
+                                <div className="p-6 md:p-8 col-span-1 md:col-span-2 flex items-start justify-between bg-slate-800/30">
                                     <div className="flex flex-col gap-1.5">
-                                        <div className="text-[12px] font-medium text-slate-500 tracking-wide">Largest Single Premium</div>
-                                        <div className="text-3xl lg:text-4xl font-normal tracking-tight text-slate-900">${(kpis.largest_single_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                                        <div className="text-[12px] font-medium text-slate-400 tracking-wide">Largest Single Premium</div>
+                                        <div className="text-3xl lg:text-4xl font-normal tracking-tight text-slate-100 font-mono">${(kpis.largest_single_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
                                     </div>
                                     <Star className="w-6 h-6 text-amber-400 opacity-80 mt-1" />
                                 </div>
                                 <div className="p-6 md:p-8 flex flex-col justify-center text-center md:text-left">
-                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mb-2">Best Day</div>
-                                    <div className="text-3xl font-normal tracking-tight text-slate-800">${(kpis.best_day_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-400 tracking-wide mb-2">Best Day</div>
+                                    <div className="text-3xl font-normal tracking-tight text-slate-200 font-mono">${(kpis.best_day_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
                                 </div>
                                 <div className="p-6 md:p-8 flex flex-col justify-center text-center md:text-left">
-                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mb-2">Best Week</div>
-                                    <div className="text-3xl font-normal tracking-tight text-slate-800">${(kpis.best_week_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-400 tracking-wide mb-2">Best Week</div>
+                                    <div className="text-3xl font-normal tracking-tight text-slate-200 font-mono">${(kpis.best_week_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
                                 </div>
                             </div>
-                            <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-slate-100/60 text-center">
+                            <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-slate-800 text-center">
                                 <div className="p-6 md:p-8">
-                                    <div className="text-2xl font-normal tracking-tight text-slate-800">${(kpis.best_month_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
-                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Best Month</div>
+                                    <div className="text-2xl font-normal tracking-tight text-slate-200 font-mono">${(kpis.best_month_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-400 tracking-wide mt-2">Best Month</div>
                                 </div>
                                 <div className="p-6 md:p-8">
-                                    <div className="text-2xl font-normal tracking-tight text-slate-800">{kpis.most_deals_day || 0}</div>
-                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Deals (Day)</div>
+                                    <div className="text-2xl font-normal tracking-tight text-slate-200">{kpis.most_deals_day || 0}</div>
+                                    <div className="text-[12px] font-medium text-slate-400 tracking-wide mt-2">Deals (Day)</div>
                                 </div>
-                                <div className="p-6 md:p-8 border-t lg:border-t-0 border-slate-100/60">
-                                    <div className="text-2xl font-normal tracking-tight text-slate-800">{kpis.most_deals_week || 0}</div>
-                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Deals (Week)</div>
+                                <div className="p-6 md:p-8 border-t lg:border-t-0 border-slate-800">
+                                    <div className="text-2xl font-normal tracking-tight text-slate-200">{kpis.most_deals_week || 0}</div>
+                                    <div className="text-[12px] font-medium text-slate-400 tracking-wide mt-2">Deals (Week)</div>
                                 </div>
-                                <div className="p-6 md:p-8 border-t lg:border-t-0 border-slate-100/60">
-                                    <div className="text-2xl font-normal tracking-tight text-slate-800">{kpis.most_deals_month || 0}</div>
-                                    <div className="text-[11px] font-medium text-slate-500 uppercase tracking-widest mt-2">Deals (Month)</div>
+                                <div className="p-6 md:p-8 border-t lg:border-t-0 border-slate-800">
+                                    <div className="text-2xl font-normal tracking-tight text-slate-200">{kpis.most_deals_month || 0}</div>
+                                    <div className="text-[11px] font-medium text-slate-400 uppercase tracking-widest mt-2">Deals (Month)</div>
                                 </div>
                             </div>
                         </div>
@@ -186,32 +186,32 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
 
                     {/* My Acquisition Efficiency */}
                     <div className="mt-12 mb-8">
-                        <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight mb-4">My Acquisition Efficiency</h3>
-                        <div className="bg-white rounded-2xl shadow-[0_2px_16px_-6px_rgba(0,0,0,0.04)] border border-slate-100/60 p-6 md:p-8">
-                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-y-8 gap-x-4 text-center lg:divide-x divide-slate-100/60">
-                                <div className="border-b lg:border-b-0 pb-6 lg:pb-0 border-slate-100/60">
-                                    <div className="text-3xl font-normal tracking-tight text-slate-900">${(myAttribution.spend_attributed || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
-                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Attributed Spend</div>
+                        <h3 className="text-[15px] font-semibold text-slate-100 tracking-tight mb-4">My Acquisition Efficiency</h3>
+                        <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 p-6 md:p-8">
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-y-8 gap-x-4 text-center lg:divide-x divide-slate-800">
+                                <div className="border-b lg:border-b-0 pb-6 lg:pb-0 border-slate-800">
+                                    <div className="text-3xl font-normal tracking-tight text-slate-100 font-mono">${(myAttribution.spend_attributed || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-400 tracking-wide mt-2">Attributed Spend</div>
                                 </div>
-                                <div className="border-b lg:border-b-0 pb-6 lg:pb-0 border-slate-100/60">
-                                    <div className="text-3xl font-normal tracking-tight text-slate-800">{myAttribution.sold_deals_attributed || 0}</div>
-                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Sold Deals</div>
+                                <div className="border-b lg:border-b-0 pb-6 lg:pb-0 border-slate-800">
+                                    <div className="text-3xl font-normal tracking-tight text-slate-200">{myAttribution.sold_deals_attributed || 0}</div>
+                                    <div className="text-[12px] font-medium text-slate-400 tracking-wide mt-2">Sold Deals</div>
                                 </div>
-                                <div className="border-b md:border-b-0 pb-6 md:pb-0 border-slate-100/60">
-                                    <div className="text-3xl font-medium tracking-tight text-brand-blue">${(myAttribution.cpa || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
-                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">My CPA</div>
+                                <div className="border-b md:border-b-0 pb-6 md:pb-0 border-slate-800">
+                                    <div className="text-3xl font-medium tracking-tight text-brand-blue font-mono">${(myAttribution.cpa || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-400 tracking-wide mt-2">My CPA</div>
                                 </div>
-                                <div className="border-b md:border-b-0 pb-6 md:pb-0 border-slate-100/60">
-                                    <div className="text-3xl font-normal tracking-tight text-slate-800">${(myAttribution.cost_per_qualified_call || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
-                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Cost / Qual Call</div>
-                                </div>
-                                <div>
-                                    <div className="text-3xl font-medium tracking-tight text-emerald-600">${(myAttribution.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
-                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Paid Media WP</div>
+                                <div className="border-b md:border-b-0 pb-6 md:pb-0 border-slate-800">
+                                    <div className="text-3xl font-normal tracking-tight text-slate-200 font-mono">${(myAttribution.cost_per_qualified_call || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-400 tracking-wide mt-2">Cost / Qual Call</div>
                                 </div>
                                 <div>
-                                    <div className="text-3xl font-medium tracking-tight text-emerald-600">${(myAttribution.net_margin || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
-                                    <div className="text-[12px] font-medium text-slate-500 tracking-wide mt-2">Net Margin</div>
+                                    <div className="text-3xl font-medium tracking-tight text-emerald-400 font-mono">${(myAttribution.written_premium || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-400 tracking-wide mt-2">Paid Media WP</div>
+                                </div>
+                                <div>
+                                    <div className="text-3xl font-medium tracking-tight text-emerald-400 font-mono">${(myAttribution.net_margin || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                                    <div className="text-[12px] font-medium text-slate-400 tracking-wide mt-2">Net Margin</div>
                                 </div>
                             </div>
                         </div>
@@ -222,17 +222,17 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
             {/* Pipeline Feed */}
             {recents.length > 0 && (
                 <div>
-                    <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight mb-4 flex items-center gap-2">
+                    <h3 className="text-[15px] font-semibold text-slate-100 tracking-tight mb-4 flex items-center gap-2">
                         Recent Deals
                     </h3>
-                    <div className="bg-transparent sys-tbl-shell border border-slate-200 border-dashed rounded-xl overflow-hidden max-w-2xl">
-                        <div className="divide-y divide-slate-50">
+                    <div className="bg-transparent sys-tbl-shell border border-dashed border-slate-700 rounded-xl overflow-hidden max-w-2xl">
+                        <div className="divide-y divide-slate-800">
                             {recents.slice(0, 3).map((app: any) => (
-                                <Link key={app.id} href={`/applications/${app.id}`} className="block px-6 py-4 hover:bg-slate-50/50 transition-colors group">
+                                <Link key={app.id} href={`/applications/${app.id}`} className="block px-6 py-4 hover:bg-slate-800/40 transition-colors group">
                                     <div className="flex items-center justify-between">
                                         <div>
-                                            <p className="font-medium text-[14px] text-slate-800 group-hover:text-slate-900">{app.first_name} {app.last_name}</p>
-                                            <p className="text-[12px] font-medium text-slate-500 mt-1">${Number(app.annual_premium || 0).toLocaleString()} • {app.product_type}</p>
+                                            <p className="font-medium text-[14px] text-slate-200 group-hover:text-slate-100">{app.first_name} {app.last_name}</p>
+                                            <p className="text-[12px] font-medium text-slate-400 mt-1">${Number(app.annual_premium || 0).toLocaleString()} • {app.product_type}</p>
                                         </div>
                                         <Badge variant={getApplicationDisplayBadgeVariant(app)}>
                                             {getApplicationDisplayStatus(app)}
@@ -247,24 +247,24 @@ export function AgentDashboard({ user, data }: { user: any, data: DashboardRespo
             
             {/* THIRD SECTION: PRESSURE MATRIX */}
             <div className="mt-12 mb-8">
-                <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight mb-4">Live Leaderboard Position</h3>
-                <div className="bg-white rounded-2xl shadow-[0_2px_16px_-6px_rgba(0,0,0,0.04)] border border-slate-100/60 p-6 md:p-8">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center lg:divide-x divide-slate-100/60">
-                        <div className="pb-4 lg:pb-0 border-b lg:border-b-0 border-slate-100/60">
-                            <div className="text-3xl lg:text-4xl font-normal tracking-tight text-slate-900">{myRankString}</div>
-                            <div className="text-[11px] font-medium text-slate-500 uppercase tracking-widest mt-2">Current Rank</div>
+                <h3 className="text-[15px] font-semibold text-slate-100 tracking-tight mb-4">Live Leaderboard Position</h3>
+                <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 p-6 md:p-8">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center lg:divide-x divide-slate-800">
+                        <div className="pb-4 lg:pb-0 border-b lg:border-b-0 border-slate-800">
+                            <div className="text-3xl lg:text-4xl font-normal tracking-tight text-slate-100">{myRankString}</div>
+                            <div className="text-[11px] font-medium text-slate-400 uppercase tracking-widest mt-2">Current Rank</div>
                         </div>
-                        <div className="pb-4 lg:pb-0 border-b lg:border-b-0 border-slate-100/60">
-                            <div className="text-3xl lg:text-4xl font-medium tracking-tight text-rose-500">{gapToNextNum}</div>
-                            <div className="text-[11px] font-medium text-slate-500 uppercase tracking-widest mt-2">Gap to Next</div>
-                        </div>
-                        <div>
-                            <div className="text-3xl lg:text-4xl font-normal tracking-tight text-amber-500">{gapToLeader}</div>
-                            <div className="text-[11px] font-medium text-slate-500 uppercase tracking-widest mt-2 mx-auto max-w-[120px] leading-tight">Gap to #{myRankIdx > 0 ? '1' : 'Next'} {(myRankIdx > 0 && rankings[0]) ? `(${rankings[0].agent_name.split(' ')[0]})` : ''}</div>
+                        <div className="pb-4 lg:pb-0 border-b lg:border-b-0 border-slate-800">
+                            <div className="text-3xl lg:text-4xl font-medium tracking-tight text-rose-400 font-mono">{gapToNextNum}</div>
+                            <div className="text-[11px] font-medium text-slate-400 uppercase tracking-widest mt-2">Gap to Next</div>
                         </div>
                         <div>
-                            <div className="text-3xl lg:text-4xl font-normal tracking-tight text-slate-300">N/A</div>
-                            <div className="text-[11px] font-medium text-slate-500 uppercase tracking-widest mt-2">Best Month Rank</div>
+                            <div className="text-3xl lg:text-4xl font-normal tracking-tight text-amber-300 font-mono">{gapToLeader}</div>
+                            <div className="text-[11px] font-medium text-slate-400 uppercase tracking-widest mt-2 mx-auto max-w-[120px] leading-tight">Gap to #{myRankIdx > 0 ? '1' : 'Next'} {(myRankIdx > 0 && rankings[0]) ? `(${rankings[0].agent_name.split(' ')[0]})` : ''}</div>
+                        </div>
+                        <div>
+                            <div className="text-3xl lg:text-4xl font-normal tracking-tight text-slate-600">N/A</div>
+                            <div className="text-[11px] font-medium text-slate-400 uppercase tracking-widest mt-2">Best Month Rank</div>
                         </div>
                     </div>
                 </div>

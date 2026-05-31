@@ -18,12 +18,12 @@ export function RecentWinsFeed() {
     }, []);
 
     if (loading) {
-        return <div className="p-4 flex justify-center"><div className="animate-spin rounded-full h-5 w-5 border-b-2 border-indigo-500"></div></div>;
+        return <div className="p-4 flex justify-center"><div className="animate-spin rounded-full h-5 w-5 border-b-2 border-indigo-400"></div></div>;
     }
 
     if (wins.length === 0) {
         return (
-             <div className="p-6 text-center text-sm font-semibold text-slate-400">
+             <div className="p-6 text-center text-sm font-semibold text-slate-500">
                  No recent wins broadcasted yet. Start closing to populate the feed!
              </div>
         );
@@ -37,21 +37,21 @@ export function RecentWinsFeed() {
     };
 
     return (
-         <div className="divide-y divide-slate-100">
+         <div className="divide-y divide-slate-800">
               {wins.slice(0, 5).map((win, i) => (
-                  <div key={win.id} className="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+                  <div key={win.id} className="p-4 flex items-center justify-between hover:bg-slate-800/40 transition-colors">
                        <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600">
+                            <div className="w-8 h-8 rounded-full bg-indigo-900/50 flex items-center justify-center text-indigo-400">
                                 <Trophy className="w-4 h-4" />
                             </div>
                             <div>
-                                <p className="text-sm font-bold text-slate-800">{win.agent_name} <span className="text-slate-500 font-semibold mx-1">unlocked</span> <span className="text-indigo-600">{win.achievement_name || 'New Record'}</span></p>
-                                <p className="text-xs font-semibold text-slate-400 mt-0.5">
+                                <p className="text-sm font-bold text-slate-200">{win.agent_name} <span className="text-slate-400 font-semibold mx-1">unlocked</span> <span className="text-indigo-400">{win.achievement_name || 'New Record'}</span></p>
+                                <p className="text-xs font-semibold text-slate-500 mt-0.5">
                                     {win.threshold_value ? `Value: ${win.threshold_value.toLocaleString()}` : ''}
                                 </p>
                             </div>
                        </div>
-                       <span className="text-xs font-bold text-slate-400">{formatDistanceToNow(new Date(win.created_at), { addSuffix: true })}</span>
+                       <span className="text-xs font-bold text-slate-500">{formatDistanceToNow(new Date(win.created_at), { addSuffix: true })}</span>
                   </div>
               ))}
          </div>

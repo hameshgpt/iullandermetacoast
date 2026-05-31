@@ -12,8 +12,8 @@ export default async function RepairsPage() {
     return (
         <div className="p-8 max-w-7xl mx-auto space-y-8">
             <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900">Operator Repair History</h1>
-                <p className="text-slate-500 mt-1">Durable audit ledger of manual state mutations and reconciliations.</p>
+                <h1 className="text-2xl font-bold tracking-tight text-slate-100">Operator Repair History</h1>
+                <p className="text-slate-400 mt-1">Durable audit ledger of manual state mutations and reconciliations.</p>
             </div>
             
             <ExceptionFilters isHistory={true} />

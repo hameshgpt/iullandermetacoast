@@ -19,8 +19,8 @@ export default function AgencyDocumentsPage() {
         <div className="p-6 space-y-6">
             <h1 className="text-3xl font-bold tracking-tight">Agency Document Vault</h1>
             
-            <div className="border rounded-lg shadow-sm bg-white overflow-hidden">
-                <div className="p-6 border-b">
+            <div className="border border-slate-800 rounded-2xl shadow-xl bg-slate-900 overflow-hidden">
+                <div className="p-6 border-b border-slate-800">
                     <h2 className="text-lg font-semibold">Organizational Documents</h2>
                 </div>
                 <div className="p-0">
@@ -40,7 +40,7 @@ export default function AgencyDocumentsPage() {
                                 </thead>
                                 <tbody>
                                     {documents.map((doc: any) => (
-                                        <tr key={doc.id} className="border-b">
+                                        <tr key={doc.id} className="border-b border-slate-800">
                                             <td className="px-4 py-3">{doc.file_name}</td>
                                             <td className="px-4 py-3">{doc.document_type}</td>
                                             <td className="px-4 py-3">{doc.uploader_first} {doc.uploader_last}</td>

@@ -22,18 +22,18 @@ export function GenericExceptionTable({ endpoint }: { endpoint: string }) {
 
     useEffect(() => { load(); }, [endpoint, searchParams]);
 
-    if (loading) return <div className="h-32 bg-slate-50 rounded-xl border flex items-center justify-center text-slate-400">Loading...</div>;
+    if (loading) return <div className="h-32 bg-slate-800 rounded-xl border flex items-center justify-center text-slate-400">Loading...</div>;
 
     if (data.length === 0) return (
-        <div className="bg-white border border-dashed rounded-xl p-8 text-center">
+        <div className="bg-slate-900 border border-dashed rounded-xl p-8 text-center">
             <p className="text-slate-500">No exceptions found in this queue.</p>
         </div>
     );
 
     return (
-        <div className="bg-white border rounded-xl overflow-hidden shadow-sm">
+        <div className="bg-slate-900 border rounded-xl overflow-hidden shadow-xl">
             <table className="w-full text-sm text-left">
-                <thead className="bg-slate-50 text-slate-500 border-b">
+                <thead className="bg-slate-800 text-slate-500 border-b">
                     <tr>
                         <th className="px-4 py-3 font-medium">Reason Code</th>
                         <th className="px-4 py-3 font-medium">Entity Type</th>
@@ -43,9 +43,9 @@ export function GenericExceptionTable({ endpoint }: { endpoint: string }) {
                 </thead>
                 <tbody className="divide-y">
                     {data.map((row, i) => (
-                        <tr key={i} className="hover:bg-slate-50">
+                        <tr key={i} className="hover:bg-slate-800/40">
                             <td className="px-4 py-3">
-                                <span className="font-medium text-red-700 bg-red-50 px-2 py-0.5 rounded text-xs border border-red-100">
+                                <span className="font-medium text-rose-400 bg-rose-900/30 px-2 py-0.5 rounded text-xs border border-rose-800/50">
                                     {row.reason_code}
                                 </span>
                             </td>

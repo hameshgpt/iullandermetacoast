@@ -63,16 +63,16 @@ export function CsvImportModal({ onClose }: { onClose: () => void }) {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-            <div className="bg-white rounded-2xl shadow-xl w-full max-w-3xl overflow-hidden max-h-[90vh] flex flex-col">
-                <div className="p-6 border-b border-slate-100 shrink-0">
-                    <h2 className="text-xl font-semibold text-slate-900">Import CSV Mappings</h2>
+            <div className="bg-slate-900 rounded-2xl shadow-xl w-full max-w-3xl overflow-hidden max-h-[90vh] flex flex-col">
+                <div className="p-6 border-b border-slate-800 shrink-0">
+                    <h2 className="text-xl font-semibold text-slate-100">Import CSV Mappings</h2>
                     <p className="text-sm text-slate-500 mt-1">Upload a CSV file to bulk create or update attribution mappings.</p>
                 </div>
                 <div className="flex-1 overflow-y-auto p-6">
                     {!preview ? (
-                        <div className="border-2 border-dashed border-slate-200 rounded-xl p-12 text-center hover:bg-slate-50 transition-colors">
+                        <div className="border-2 border-dashed border-slate-800 rounded-xl p-12 text-center hover:bg-slate-800/40 transition-colors">
                             <Upload className="w-8 h-8 text-slate-400 mx-auto mb-4" />
-                            <h3 className="text-sm font-semibold text-slate-900 mb-1">Click to upload or drag and drop</h3>
+                            <h3 className="text-sm font-semibold text-slate-100 mb-1">Click to upload or drag and drop</h3>
                             <p className="text-xs text-slate-500 mb-4">CSV up to 5MB</p>
                             <label className="cursor-pointer inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-brand-navy bg-brand-navy/10 hover:bg-brand-navy/20 rounded-lg">
                                 Select File
@@ -82,18 +82,18 @@ export function CsvImportModal({ onClose }: { onClose: () => void }) {
                     ) : (
                         <div className="space-y-6">
                             <div className="grid grid-cols-3 gap-4">
-                                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                <div className="p-4 bg-slate-800 rounded-xl border border-slate-800">
                                     <div className="text-sm text-slate-500 mb-1">Total Rows</div>
-                                    <div className="text-2xl font-semibold text-slate-900">{preview.total}</div>
+                                    <div className="text-2xl font-semibold text-slate-100">{preview.total}</div>
                                 </div>
-                                <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
-                                    <div className="flex items-center gap-2 text-sm text-emerald-700 mb-1">
+                                <div className="p-4 bg-emerald-900/30 rounded-xl border border-emerald-200">
+                                    <div className="flex items-center gap-2 text-sm text-emerald-400 mb-1">
                                         <CheckCircle2 className="w-4 h-4" /> Valid to Import
                                     </div>
                                     <div className="text-2xl font-semibold text-emerald-800">{preview.validRows.length}</div>
                                 </div>
-                                <div className="p-4 bg-red-50 rounded-xl border border-red-200">
-                                    <div className="flex items-center gap-2 text-sm text-red-700 mb-1">
+                                <div className="p-4 bg-rose-900/30 rounded-xl border border-red-200">
+                                    <div className="flex items-center gap-2 text-sm text-rose-400 mb-1">
                                         <XCircle className="w-4 h-4" /> Invalid
                                     </div>
                                     <div className="text-2xl font-semibold text-red-800">{preview.invalidRows.length}</div>
@@ -102,24 +102,24 @@ export function CsvImportModal({ onClose }: { onClose: () => void }) {
 
                             {preview.invalidRows.length > 0 && (
                                 <div>
-                                    <h4 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
+                                    <h4 className="text-sm font-semibold text-slate-100 mb-3 flex items-center gap-2">
                                         <AlertTriangle className="w-4 h-4 text-amber-500" /> 
                                         Validation Errors
                                     </h4>
-                                    <div className="border border-slate-200 rounded-lg overflow-hidden">
+                                    <div className="border border-slate-800 rounded-lg overflow-hidden">
                                         <table className="w-full text-left text-sm whitespace-nowrap">
-                                            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500">
+                                            <thead className="bg-slate-800 border-b border-slate-800 text-slate-500">
                                                 <tr>
                                                     <th className="px-4 py-2 font-medium">Row</th>
                                                     <th className="px-4 py-2 font-medium">Errors</th>
                                                     <th className="px-4 py-2 font-medium">Carrier</th>
                                                 </tr>
                                             </thead>
-                                            <tbody className="divide-y divide-slate-100">
+                                            <tbody className="divide-y divide-slate-800">
                                                 {preview.invalidRows.slice(0, 10).map((ir: any, idx: number) => (
-                                                    <tr key={idx} className="bg-red-50/30">
+                                                    <tr key={idx} className="bg-rose-900/30/30">
                                                         <td className="px-4 py-2 text-slate-600 font-mono text-xs">{ir.rowNumber}</td>
-                                                        <td className="px-4 py-2 text-red-600">{ir.errors.join(', ')}</td>
+                                                        <td className="px-4 py-2 text-rose-400">{ir.errors.join(', ')}</td>
                                                         <td className="px-4 py-2 text-slate-600">{ir.data.carrier || '-'}</td>
                                                     </tr>
                                                 ))}
@@ -135,7 +135,7 @@ export function CsvImportModal({ onClose }: { onClose: () => void }) {
                         </div>
                     )}
                 </div>
-                <div className="p-6 border-t border-slate-100 flex items-center justify-between bg-slate-50 shrink-0">
+                <div className="p-6 border-t border-slate-800 flex items-center justify-between bg-slate-800 shrink-0">
                     <button type="button" onClick={() => setPreview(null)} className="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200 rounded-lg transition-colors">
                         Upload Different File
                     </button>

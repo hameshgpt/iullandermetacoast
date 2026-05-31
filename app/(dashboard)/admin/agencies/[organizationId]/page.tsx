@@ -98,8 +98,8 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
         }
     }
 
-    if (loading) return <div className="p-8 text-slate-400">Loading agency overview...</div>;
-    if (error) return <div className="p-8 text-red-500 font-medium">{error}</div>;
+    if (loading) return <div className="p-8 text-slate-500">Loading agency overview...</div>;
+    if (error) return <div className="p-8 text-red-400 font-medium">{error}</div>;
 
     const checklist = data?.checklist || {};
     const invite = data?.invite;
@@ -117,19 +117,19 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
     return (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start" data-testid="agency-overview-page">
             {/* Setup Checklist */}
-            <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-6">
-                <h3 className="text-base font-semibold text-slate-900 mb-1">Agency Setup Checklist</h3>
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl p-6">
+                <h3 className="text-base font-semibold text-slate-100 mb-1">Agency Setup Checklist</h3>
                 <p className="text-sm text-slate-500 mb-6">Complete these steps to fully activate the agency for production.</p>
 
                 <div className="space-y-4">
                     {checklistItems.map((item, i) => (
                         <div key={item.key} className="flex items-center gap-3">
                             {item.active ? (
-                                <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />
+                                <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
                             ) : (
-                                <Circle className="w-5 h-5 text-slate-200 flex-shrink-0" />
+                                <Circle className="w-5 h-5 text-slate-700 flex-shrink-0" />
                             )}
-                            <span className={`text-sm font-medium ${item.active ? 'text-slate-900' : 'text-slate-400'}`}>
+                            <span className={`text-sm font-medium ${item.active ? 'text-slate-100' : 'text-slate-500'}`}>
                                 {item.label}
                             </span>
                         </div>
@@ -138,36 +138,36 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
             </div>
 
             {/* Invite Owner Section */}
-            <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
-                <div className="p-6 border-b border-slate-100 bg-slate-50/50">
-                    <h3 className="text-base font-semibold text-slate-900 mb-1">Invite Agency Owner</h3>
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col">
+                <div className="p-6 border-b border-slate-800 bg-slate-950/60">
+                    <h3 className="text-base font-semibold text-slate-100 mb-1">Invite Agency Owner</h3>
                     <p className="text-sm text-slate-500">Provision the primary organizational administrator.</p>
                 </div>
 
                 <div className="p-6">
-                    {inviteError && <div className="mb-4 p-3 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm font-medium">{inviteError}</div>}
-                    {inviteSuccess && <div className="mb-4 p-3 bg-emerald-50 text-emerald-700 rounded-md border border-emerald-100 text-sm font-medium">{inviteSuccess}</div>}
+                    {inviteError && <div className="mb-4 p-3 bg-red-500/10 text-red-400 rounded-md border border-red-500/30 text-sm font-medium">{inviteError}</div>}
+                    {inviteSuccess && <div className="mb-4 p-3 bg-emerald-500/10 text-emerald-400 rounded-md border border-emerald-500/30 text-sm font-medium">{inviteSuccess}</div>}
 
                     {invite ? (
                         <div className="space-y-4">
-                            <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                            <div className="flex items-center justify-between p-4 bg-slate-800 border border-slate-700 rounded-lg">
                                 <div>
-                                    <div className="text-sm font-medium text-slate-900">{invite.email}</div>
+                                    <div className="text-sm font-medium text-slate-100">{invite.email}</div>
                                     <div className="text-[12px] text-slate-500 mt-1 flex items-center gap-2">
                                         <Clock className="w-3 h-3" />
                                         Sent: {new Date(invite.sent_at).toLocaleString()}
                                     </div>
                                     {invite.accepted_at && (
-                                        <div className="text-[12px] text-emerald-600 font-medium mt-1">
+                                        <div className="text-[12px] text-emerald-400 font-medium mt-1">
                                             Accepted: {new Date(invite.accepted_at).toLocaleString()}
                                         </div>
                                     )}
                                 </div>
                                 <div className="text-right">
                                     <span className={`inline-flex px-2.5 py-1 rounded-full text-[11px] font-medium border ${
-                                        invite.status === 'ACCEPTED' ? 'bg-emerald-50 text-emerald-700 border-emerald-200/60' :
-                                        invite.status === 'PENDING' ? 'bg-amber-50 text-amber-700 border-amber-200/60' :
-                                        'bg-slate-100 text-slate-600 border-slate-200'
+                                        invite.status === 'ACCEPTED' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' :
+                                        invite.status === 'PENDING' ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' :
+                                        'bg-slate-800 text-slate-400 border-slate-700'
                                     }`}>
                                         {invite.status}
                                     </span>
@@ -178,7 +178,7 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
                                 <button 
                                     onClick={handleResendInvite}
                                     disabled={inviting}
-                                    className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50"
+                                    className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-slate-800 border border-slate-700 text-slate-300 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors disabled:opacity-50"
                                 >
                                     {inviting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />}
                                     Resend Invite
@@ -190,20 +190,20 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-[12px] font-medium text-slate-500 mb-1.5">First Name</label>
-                                    <input required value={inviteFName} onChange={e => setInviteFName(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-sm outline-none focus:border-brand-navy" />
+                                    <input required value={inviteFName} onChange={e => setInviteFName(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-sm bg-slate-800 text-slate-200 placeholder-slate-500 outline-none focus:border-brand-navy" />
                                 </div>
                                 <div>
                                     <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Last Name</label>
-                                    <input required value={inviteLName} onChange={e => setInviteLName(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-sm outline-none focus:border-brand-navy" />
+                                    <input required value={inviteLName} onChange={e => setInviteLName(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-sm bg-slate-800 text-slate-200 placeholder-slate-500 outline-none focus:border-brand-navy" />
                                 </div>
                             </div>
                             <div>
                                 <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Email Address</label>
-                                <input required type="email" value={inviteEmail} onChange={e => setInviteEmail(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-sm outline-none focus:border-brand-navy" />
+                                <input required type="email" value={inviteEmail} onChange={e => setInviteEmail(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-sm bg-slate-800 text-slate-200 placeholder-slate-500 outline-none focus:border-brand-navy" />
                             </div>
                             <div>
                                 <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Role</label>
-                                <input disabled value="ORG_OWNER" className="w-full border border-slate-200 rounded-lg p-2.5 text-sm bg-slate-50 text-slate-500 outline-none cursor-not-allowed" />
+                                <input disabled value="ORG_OWNER" className="w-full border border-slate-700 rounded-lg p-2.5 text-sm bg-slate-800 text-slate-500 outline-none cursor-not-allowed" />
                             </div>
                             <button 
                                 type="submit" 

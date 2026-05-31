@@ -51,32 +51,32 @@ export default function ManagerActionPage() {
         switch (signal) {
             case 'COMP_REVIEW':
                 return (
-                    <Link href={`/admin/compensation`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:border-amber-400 text-amber-700 hover:text-amber-800 text-xs font-bold rounded-md shadow-sm transition-colors uppercase tracking-wider">
+                    <Link href={`/admin/compensation`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 border border-slate-700 hover:border-amber-400 text-amber-400 hover:text-amber-300 text-xs font-bold rounded-md shadow-xl transition-colors uppercase tracking-wider">
                         Resolve Queues <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                 );
             case 'CRITICAL_UNDER':
                 return (
-                    <Link href={`/admin/users?highlight=${agentId}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:border-rose-400 text-rose-700 text-[10px] font-bold rounded-md shadow-sm transition-colors uppercase tracking-wider">
+                    <Link href={`/admin/users?highlight=${agentId}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 border border-slate-700 hover:border-rose-400 text-rose-400 text-[10px] font-bold rounded-md shadow-xl transition-colors uppercase tracking-wider">
                         Investigate Agent <ArrowRight className="w-3 h-3" />
                     </Link>
                 );
             case 'WEAK_MARGIN':
                 return (
-                    <Link href={`/admin/revenue-intelligence`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:border-orange-400 text-orange-700 text-xs font-bold rounded-md shadow-sm transition-colors uppercase tracking-wider">
+                    <Link href={`/admin/revenue-intelligence`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 border border-slate-700 hover:border-orange-400 text-orange-400 text-xs font-bold rounded-md shadow-xl transition-colors uppercase tracking-wider">
                         Check Revenue <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                 );
             case 'STRONG_PERFORMER':
                 return (
-                    <Link href={`/admin/leaderboard`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:border-emerald-400 text-emerald-700 text-xs font-bold rounded-md shadow-sm transition-colors uppercase tracking-wider">
+                    <Link href={`/admin/leaderboard`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 border border-slate-700 hover:border-emerald-400 text-emerald-400 text-xs font-bold rounded-md shadow-xl transition-colors uppercase tracking-wider">
                         View Lead Board <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                 );
             case 'BEHIND_PACE':
             default:
                 return (
-                    <Link href={`/admin/users?highlight=${agentId}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 hover:border-slate-400 text-slate-600 text-[10px] font-bold rounded-md shadow-sm transition-colors uppercase tracking-wider">
+                    <Link href={`/admin/users?highlight=${agentId}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 border border-slate-700 hover:border-slate-600 text-slate-400 text-[10px] font-bold rounded-md shadow-xl transition-colors uppercase tracking-wider">
                         Investigate Agent <Search className="w-3 h-3" />
                     </Link>
                 );
@@ -88,7 +88,7 @@ export default function ManagerActionPage() {
             return (
                 <button 
                     onClick={() => setAssignTarget({ id: ag.agent_id, name: ag.agent_name, signal: ag.active_signal })} 
-                    className="ml-3 inline-flex items-center px-3 py-1.5 border border-dashed border-slate-300 hover:border-brand-navy text-[10px] font-bold text-slate-500 hover:text-brand-navy bg-slate-50 hover:bg-white rounded-md transition-colors uppercase tracking-wider"
+                    className="ml-3 inline-flex items-center px-3 py-1.5 border border-dashed border-slate-700 hover:border-brand-navy text-[10px] font-bold text-slate-400 hover:text-brand-navy bg-slate-800 hover:bg-slate-700 rounded-md transition-colors uppercase tracking-wider"
                 >
                     Assign Task
                 </button>
@@ -156,15 +156,15 @@ export default function ManagerActionPage() {
                     </div>
                 </div>
 
-                <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+                <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
                     <div className="overflow-x-auto">
-                        <table className="w-full text-sm text-left align-middle text-slate-700 border-collapse">
-                            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[11px]">
+                        <table className="w-full text-sm text-left align-middle text-slate-300 border-collapse">
+                            <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-bold uppercase tracking-wider text-[11px]">
                                 <tr>
                                     <th className="px-4 py-2.5 w-12">
                                         <input 
                                             type="checkbox" 
-                                            className="rounded border-slate-300 text-brand-navy focus:ring-brand-navy shadow-sm cursor-pointer"
+                                            className="rounded border-slate-700 text-brand-navy focus:ring-brand-navy shadow-xl cursor-pointer"
                                             checked={actionableAgents.length > 0 && selectedIds.length === actionableAgents.length}
                                             onChange={() => {
                                                 if (selectedIds.length === actionableAgents.length) setSelectedIds([]);
@@ -173,53 +173,53 @@ export default function ManagerActionPage() {
                                         />
                                     </th>
                                     <th className="px-4 py-2.5 w-1/6">Producer</th>
-                                    <th className="px-4 py-2.5 w-32 border-l border-slate-100 text-right">Current Comm</th>
-                                    <th className="px-4 py-2.5 w-32 border-l border-slate-100 text-right text-brand-navy">Net Margin</th>
-                                    <th className="px-4 py-2.5 w-32 border-l border-slate-100 text-right">Pace %</th>
-                                    <th className="px-4 py-2.5 w-32 border-l border-slate-100 text-right">Projected</th>
-                                    <th className="px-4 py-2.5 w-2/5 border-l border-slate-100 pl-8">System Signal</th>
+                                    <th className="px-4 py-2.5 w-32 border-l border-slate-800 text-right">Current Comm</th>
+                                    <th className="px-4 py-2.5 w-32 border-l border-slate-800 text-right text-brand-navy">Net Margin</th>
+                                    <th className="px-4 py-2.5 w-32 border-l border-slate-800 text-right">Pace %</th>
+                                    <th className="px-4 py-2.5 w-32 border-l border-slate-800 text-right">Projected</th>
+                                    <th className="px-4 py-2.5 w-2/5 border-l border-slate-800 pl-8">System Signal</th>
                                     <th className="px-4 py-2.5 text-right w-48">Decision Space</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-slate-800">
                                 {agentPacing.map((ag: any) => {
                                     const isTargeted = targetUserId === ag.agent_id;
                                     const isCriticalOrBlocked = ag.active_signal === 'CRITICAL_UNDER' || ag.active_signal === 'WEAK_MARGIN';
                                     const isActionable = ['CRITICAL_UNDER', 'WEAK_MARGIN', 'BEHIND_PACE'].includes(ag.active_signal);
                                     return (
-                                        <tr key={ag.agent_id} className={`hover:bg-slate-50/60 transition-colors ${
-                                            isTargeted ? 'bg-amber-50 shadow-inner' : isCriticalOrBlocked ? 'bg-orange-50/10' : ''
+                                        <tr key={ag.agent_id} className={`hover:bg-slate-800/40 transition-colors ${
+                                            isTargeted ? 'bg-amber-500/10 shadow-inner' : isCriticalOrBlocked ? 'bg-orange-500/5' : ''
                                         } ${selectedIds.includes(ag.agent_id) ? 'bg-brand-navy/5' : ''}`}>
                                             <td className="px-4 py-2">
                                                 {isActionable && (
                                                     <input 
                                                         type="checkbox" 
-                                                        className="rounded border-slate-300 text-brand-navy focus:ring-brand-navy shadow-sm cursor-pointer"
+                                                        className="rounded border-slate-700 text-brand-navy focus:ring-brand-navy shadow-xl cursor-pointer"
                                                         checked={selectedIds.includes(ag.agent_id)}
                                                         onChange={() => setSelectedIds(prev => prev.includes(ag.agent_id) ? prev.filter(x => x !== ag.agent_id) : [...prev, ag.agent_id])}
                                                     />
                                                 )}
                                             </td>
-                                            <td className="px-4 py-2 font-bold text-slate-900 whitespace-nowrap">{ag.agent_name}</td>
+                                            <td className="px-4 py-2 font-bold text-slate-100 whitespace-nowrap">{ag.agent_name}</td>
                                             
-                                            <td className="px-4 py-2 font-mono text-xs border-l border-slate-100 font-medium text-slate-500 text-right">
+                                            <td className="px-4 py-2 font-mono text-xs border-l border-slate-800 font-medium text-slate-400 text-right">
                                                 ${(ag.current_commission || 0).toLocaleString()}
                                             </td>
-                                            <td className="px-4 py-2 font-mono text-xs font-bold text-brand-navy border-l border-slate-100 text-right">
+                                            <td className="px-4 py-2 font-mono text-xs font-bold text-brand-navy border-l border-slate-800 text-right">
                                                 ${(ag.current_override || 0).toLocaleString()}
                                             </td>
                                             
-                                            <td className="px-4 py-2 font-mono text-xs font-bold border-l border-slate-100 text-right">
+                                            <td className="px-4 py-2 font-mono text-xs font-bold border-l border-slate-800 text-right">
                                                 {ag.pace_percentage > 0 ? ag.pace_percentage.toFixed(0) : 0}%
                                             </td>
-                                            <td className="px-4 py-2 font-mono text-xs font-bold border-l border-slate-100 text-right">
+                                            <td className="px-4 py-2 font-mono text-xs font-bold border-l border-slate-800 text-right">
                                                 ${(ag.projected_finish || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}
                                             </td>
                                             
-                                            <td className="px-4 py-2 border-l border-slate-100 pl-8">
+                                            <td className="px-4 py-2 border-l border-slate-800 pl-8">
                                                 <Badge statusType="signal" statusValue={ag.active_signal} />
                                                 {ag.unresolved_comp_issues > 0 && ag.active_signal !== 'COMP_REVIEW' && (
-                                                    <span className="ml-2 inline-flex items-center text-[9px] px-1 py-0.5 rounded text-slate-500 font-bold tracking-wider">
+                                                    <span className="ml-2 inline-flex items-center text-[9px] px-1 py-0.5 rounded text-slate-400 font-bold tracking-wider">
                                                         +{ag.unresolved_comp_issues} review{ag.unresolved_comp_issues > 1 ? 's': ''}
                                                     </span>
                                                 )}
@@ -235,7 +235,7 @@ export default function ManagerActionPage() {
                                     )
                                 })}
                                 {agentPacing.length === 0 && (
-                                    <tr><td colSpan={8} className="px-6 py-12 text-center text-slate-400 uppercase tracking-widest text-[10px] font-bold">No Producer Pacing Telemetry Active</td></tr>
+                                    <tr><td colSpan={8} className="px-6 py-12 text-center text-slate-500 uppercase tracking-widest text-[10px] font-bold">No Producer Pacing Telemetry Active</td></tr>
                                 )}
                             </tbody>
                         </table>

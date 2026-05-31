@@ -75,9 +75,9 @@ export default function LeadDetailPage({ params }: { params: { id: string } }) {
                     <>
                         <button 
                             onClick={() => setIsEditOpen(true)}
-                            className="inline-flex items-center justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 transition-colors"
+                            className="inline-flex items-center justify-center rounded-md bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-300 shadow-xl ring-1 ring-inset ring-slate-600 hover:bg-slate-800/40 transition-colors"
                         >
-                            <Pencil className="mr-1.5 h-4 w-4 text-slate-400" />
+                            <Pencil className="mr-1.5 h-4 w-4 text-slate-500" />
                             Edit
                         </button>
                         {lead.status !== 'CONVERTED' && lead.status !== 'DISQUALIFIED' && (

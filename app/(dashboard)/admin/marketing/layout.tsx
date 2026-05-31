@@ -21,35 +21,35 @@ export default function MarketingAnalyticsLayout({ children }: { children: React
                 subtitle="Track paid media efficiency, replacement performance, and acquisition ROI."
             />
 
-            <div className="border-b border-slate-200">
+            <div className="border-b border-slate-800">
                 <nav className="-mb-px flex space-x-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
                     <Link
                         href="/admin/marketing/ad-performance"
-                        className={`${isAdPerformance ? 'border-brand-navy text-brand-navy font-bold' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
+                        className={`${isAdPerformance ? 'border-emerald-400 text-slate-100 font-bold' : 'border-transparent text-slate-400 hover:border-slate-600 hover:text-slate-200'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
                     >
                         Ad Performance
                     </Link>
                     <Link
                         href="/admin/marketing/call-performance"
-                        className={`${isCallPerformance ? 'border-brand-navy text-brand-navy font-bold' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
+                        className={`${isCallPerformance ? 'border-emerald-400 text-slate-100 font-bold' : 'border-transparent text-slate-400 hover:border-slate-600 hover:text-slate-200'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
                     >
                         Call Performance
                     </Link>
                     <Link
                         href="/admin/marketing/call-reports"
-                        className={`${isCallReports ? 'border-brand-navy text-brand-navy font-bold' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
+                        className={`${isCallReports ? 'border-emerald-400 text-slate-100 font-bold' : 'border-transparent text-slate-400 hover:border-slate-600 hover:text-slate-200'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
                     >
                         Call Reports
                     </Link>
                     <Link
                         href="/admin/marketing/carrier-replacement"
-                        className={`${isCarrierReplacement ? 'border-brand-navy text-brand-navy font-bold' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
+                        className={`${isCarrierReplacement ? 'border-emerald-400 text-slate-100 font-bold' : 'border-transparent text-slate-400 hover:border-slate-600 hover:text-slate-200'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
                     >
                         Carrier Replacement
                     </Link>
                     <Link
                         href="/admin/marketing/campaign-roi"
-                        className={`${isCampaignRoi ? 'border-brand-navy text-brand-navy font-bold' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
+                        className={`${isCampaignRoi ? 'border-emerald-400 text-slate-100 font-bold' : 'border-transparent text-slate-400 hover:border-slate-600 hover:text-slate-200'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
                     >
                         Campaign ROI
                     </Link>

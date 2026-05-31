@@ -32,8 +32,8 @@ export default function InstitutionalLeaderboardPage() {
         return (
             <div className="p-12 text-center">
                 <ShieldAlert className="w-12 h-12 text-rose-500 mx-auto mb-4" />
-                <h2 className="text-xl font-bold text-slate-800">Access Denied</h2>
-                <p className="text-slate-500 mt-2">Institutional ranking views are restricted to operations payload.</p>
+                <h2 className="text-xl font-bold text-slate-200">Access Denied</h2>
+                <p className="text-slate-400 mt-2">Institutional ranking views are restricted to operations payload.</p>
             </div>
         );
     }
@@ -62,25 +62,25 @@ export default function InstitutionalLeaderboardPage() {
     return (
         <div className="py-6 max-w-5xl mx-auto space-y-6 fade-in" data-testid="institutional-leaderboard-page">
             <div className="mb-8">
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900 border-b-4 border-brand-navy inline-block pb-1">
+                <h1 className="text-3xl font-bold tracking-tight text-slate-100 border-b-4 border-brand-navy inline-block pb-1">
                     Institutional Leaderboard
                 </h1>
-                <p className="text-sm text-slate-500 mt-2 font-medium">Verified financial hierarchy mapping to business execution dates.</p>
+                <p className="text-sm text-slate-400 mt-2 font-medium">Verified financial hierarchy mapping to business execution dates.</p>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div className="px-6 py-5 border-b border-slate-100 bg-slate-50 flex flex-col sm:flex-row justify-between items-center gap-4">
-                    <div className="flex gap-2 bg-slate-200/50 p-1 rounded-lg">
+            <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+                <div className="px-6 py-5 border-b border-slate-800 bg-slate-950/60 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div className="flex gap-2 bg-slate-800/50 p-1 rounded-lg">
                         <button 
                             onClick={() => setMode('commission')}
-                            className={`px-4 py-2 text-sm font-bold rounded-md transition-colors ${mode === 'commission' ? 'bg-white text-brand-navy shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                            className={`px-4 py-2 text-sm font-bold rounded-md transition-colors ${mode === 'commission' ? 'bg-slate-700 text-brand-navy shadow-xl' : 'text-slate-400 hover:text-slate-300'}`}
                         >
                             <Banknote className="w-4 h-4 inline-block mr-2" />
                             Commission Earned
                         </button>
                         <button 
                             onClick={() => setMode('override')}
-                            className={`px-4 py-2 text-sm font-bold rounded-md transition-colors ${mode === 'override' ? 'bg-white text-brand-navy shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                            className={`px-4 py-2 text-sm font-bold rounded-md transition-colors ${mode === 'override' ? 'bg-slate-700 text-brand-navy shadow-xl' : 'text-slate-400 hover:text-slate-300'}`}
                         >
                             <Target className="w-4 h-4 inline-block mr-2" />
                             Net Override Contribution
@@ -90,7 +90,7 @@ export default function InstitutionalLeaderboardPage() {
                     <select 
                         value={period}
                         onChange={(e) => setPeriod(e.target.value as any)}
-                        className="text-xs font-bold text-brand-navy uppercase tracking-widest bg-white border border-slate-200 rounded-md py-2 px-4 focus:outline-none focus:ring-2 focus:ring-brand-blue shadow-sm cursor-pointer"
+                        className="text-xs font-bold text-brand-navy uppercase tracking-widest bg-slate-800 border border-slate-700 rounded-md py-2 px-4 focus:outline-none focus:ring-2 focus:ring-brand-blue shadow-xl cursor-pointer"
                     >
                         <option value="today">Today</option>
                         <option value="week">This Week</option>
@@ -101,7 +101,7 @@ export default function InstitutionalLeaderboardPage() {
                     <button
                         onClick={handleExport}
                         disabled={!rankings.length}
-                        className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-600 bg-white border border-slate-200 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-md disabled:opacity-50"
+                        className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-400 bg-slate-800 border border-slate-700 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-md disabled:opacity-50"
                     >
                         <Download className="w-3.5 h-3.5" />
                         Export
@@ -109,8 +109,8 @@ export default function InstitutionalLeaderboardPage() {
                 </div>
 
                 <div className="overflow-x-auto">
-                    <table className="w-full text-sm text-left align-middle text-slate-600">
-                        <thead className="text-[10px] text-slate-400 uppercase bg-slate-50 border-b border-slate-100">
+                    <table className="w-full text-sm text-left align-middle text-slate-400">
+                        <thead className="text-[10px] text-slate-400 uppercase bg-slate-950/60 border-b border-slate-800">
                             <tr>
                                 <th className="px-6 py-3 w-20">Rank</th>
                                 <th className="px-6 py-3">Agent</th>
@@ -120,21 +120,21 @@ export default function InstitutionalLeaderboardPage() {
                                 </th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-50">
+                        <tbody className="divide-y divide-slate-800">
                             {rankings.map((r: any) => {
                                 const renderMetric = mode === 'commission' ? r.total_commission : r.total_override;
                                 return (
-                                    <tr key={r.agent_id} className="hover:bg-slate-50 transition-colors group">
-                                        <td className="px-6 py-4 font-black text-slate-400 text-lg">
+                                    <tr key={r.agent_id} className="hover:bg-slate-800/40 transition-colors group">
+                                        <td className="px-6 py-4 font-black text-slate-500 text-lg">
                                             #{r.rank}
                                         </td>
                                         <td className="px-6 py-4 font-bold text-brand-navy text-base">
                                             {r.agent_name}
                                         </td>
-                                        <td className="px-6 py-4 font-mono text-sm text-slate-500 text-right">
+                                        <td className="px-6 py-4 font-mono text-sm text-slate-400 text-right">
                                             {r.deal_count}
                                         </td>
-                                        <td className="px-6 py-4 font-mono text-base font-black text-emerald-600 text-right">
+                                        <td className="px-6 py-4 font-mono text-base font-black text-emerald-400 text-right">
                                             ${(renderMetric || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
                                         </td>
                                     </tr>

@@ -33,7 +33,7 @@ export function CaseDetailClient({ apiPath, applicationId, isAgentOrManager = fa
 
     if (!caseData) {
         return (
-            <div className="text-center p-12 border rounded bg-slate-50 text-slate-500">
+            <div className="text-center p-12 border rounded bg-slate-800 text-slate-500">
                 Case not found or you do not have permission to view it.
             </div>
         );

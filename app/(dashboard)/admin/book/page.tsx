@@ -60,7 +60,7 @@ export default async function AdminBookPage({ searchParams }: { searchParams: { 
         <div className="p-6 max-w-7xl mx-auto space-y-6">
             <div className="flex items-center justify-between mb-2">
                 <div>
-                    <h1 className="text-2xl font-semibold text-gray-900">Book Intelligence</h1>
+                    <h1 className="text-2xl font-semibold text-slate-100">Book Intelligence</h1>
                     <p className="text-sm text-gray-500">Global Realized Value & Composition</p>
                 </div>
                 <ForceGenerateButton />

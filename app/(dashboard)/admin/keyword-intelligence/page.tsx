@@ -32,8 +32,8 @@ function exportCsv(rows: any[], cols: { label: string; key: string; format?: (v:
 const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
 
-const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-[#fafafb]";
-const tableWrapperClass = "bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden";
+const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-slate-950/60";
+const tableWrapperClass = "bg-slate-900 rounded-2xl border border-slate-800 border-dashed sys-tbl-shell overflow-hidden shadow-xl";
 
 
 
@@ -42,7 +42,7 @@ function TableSkeleton() {
         <div className={tableWrapperClass}>
             <div className="p-8 space-y-4">
                 {[...Array(5)].map((_, i) => (
-                    <div key={i} className="h-10 bg-slate-100 rounded animate-pulse" />
+                    <div key={i} className="h-10 bg-slate-800 rounded animate-pulse" />
                 ))}
             </div>
         </div>
@@ -52,13 +52,13 @@ const formatCurrency = (val: number) => `$${(val || 0).toLocaleString(undefined,
 const formatNumber = (val: number) => (val || 0).toLocaleString();
 
 function IntelligenceTable({ rows, isLoading }: { rows: any[] | undefined, isLoading: boolean }) {
-    if (isLoading) return <div className="p-8 text-center text-slate-500">Loading data...</div>;
+    if (isLoading) return <div className="p-8 text-center text-slate-400">Loading data...</div>;
 
     return (
         <div className={tableWrapperClass}>
             <div className="overflow-x-auto">
                 <table className="min-w-full text-left align-middle border-collapse">
-                    <thead className="border-b border-slate-100">
+                    <thead className="border-b border-slate-800">
                         <tr>
                             <th className={`${tableHeaderClass} whitespace-nowrap`}>Campaign & Ad Group</th>
                             <th className={`${tableHeaderClass} whitespace-nowrap`}>Keyword</th>
@@ -72,55 +72,55 @@ function IntelligenceTable({ rows, isLoading }: { rows: any[] | undefined, isLoa
                             <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Cost/Qual Call</th>
                         </tr>
                     </thead>
-                    <tbody className="bg-transparent divide-y divide-slate-50">
+                    <tbody className="bg-transparent divide-y divide-slate-800">
                         {!rows || rows.length === 0 ? (
                             <tr>
-                                <td colSpan={10} className="px-6 py-12 text-center text-slate-500">
+                                <td colSpan={10} className="px-6 py-12 text-center text-slate-400">
                                     <div className="flex flex-col items-center justify-center">
-                                        <Activity className="w-8 h-8 text-slate-300 mb-2" />
-                                        <p className="text-sm font-medium text-slate-700">No Intelligence Data</p>
+                                        <Activity className="w-8 h-8 text-slate-500 mb-2" />
+                                        <p className="text-sm font-medium text-slate-300">No Intelligence Data</p>
                                     </div>
                                 </td>
                             </tr>
                         ) : (
                             rows.map((row, idx) => (
-                                <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
+                                <tr key={idx} className="hover:bg-slate-800/40 transition-colors">
                                     <td className="px-6 py-4 whitespace-nowrap">
-                                        <div className="text-sm font-medium text-slate-900">{row.campaign_name}</div>
-                                        <div className="text-xs text-slate-500">{row.ad_group_name}</div>
+                                        <div className="text-sm font-medium text-slate-100">{row.campaign_name}</div>
+                                        <div className="text-xs text-slate-400">{row.ad_group_name}</div>
                                     </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-700">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-300">
                                         {row.keyword_text}
                                     </td>
                                     <td className="px-6 py-4 whitespace-nowrap">
                                         {row.did_number ? (
                                             <div className="flex flex-col">
-                                                <span className="text-sm font-medium text-slate-800">{row.did_number}</span>
-                                                <span className="text-xs text-slate-500">{row.did_label}</span>
+                                                <span className="text-sm font-medium text-slate-200">{row.did_number}</span>
+                                                <span className="text-xs text-slate-400">{row.did_label}</span>
                                             </div>
                                         ) : (
-                                            <span className="text-xs text-slate-400 italic">None</span>
+                                            <span className="text-xs text-slate-500 italic">None</span>
                                         )}
                                     </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-900 font-medium">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-100 font-medium">
                                         {formatCurrency(row.spend_attributed)}
                                     </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-600">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-400">
                                         {formatNumber(row.calls_attributed)}
                                     </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-600">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-400">
                                         {formatNumber(row.qualified_calls_attributed)}
                                     </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-600">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-400">
                                         {formatNumber(row.leads_attributed)}
                                     </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-900 font-medium">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-100 font-medium">
                                         {formatNumber(row.sold_deals_attributed)}
                                     </td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-right font-semibold text-brand-blue">
                                         {formatCurrency(row.cpa)}
                                     </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-600">
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-right text-slate-400">
                                         {formatCurrency(row.cost_per_qualified_call)}
                                     </td>
                                 </tr>
@@ -183,11 +183,11 @@ export default function KeywordIntelligencePage() {
             />
 
 
-            <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-end gap-4 border-b border-slate-200 pb-4">
+            <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-end gap-4 border-b border-slate-800 pb-4">
                 <button
                     onClick={handleExport}
                     disabled={isLoading || !res?.data}
-                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-600 bg-transparent border border-slate-200 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-xl"
+                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-400 bg-transparent border border-slate-700 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-xl"
                 >
                     <Download className="w-3.5 h-3.5" />
                     Export Data (CSV)

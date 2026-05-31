@@ -224,7 +224,7 @@ export default function InternalTeamCompPage() {
                 actions={
                     <button 
                         onClick={() => setShowCreate(!showCreate)}
-                        className="inline-flex items-center justify-center rounded-md bg-brand-navy border border-transparent px-4 py-2 text-[13px] font-medium text-white shadow-sm hover:bg-brand-navy/90 transition-colors"
+                        className="inline-flex items-center justify-center rounded-md bg-brand-navy border border-transparent px-4 py-2 text-[13px] font-medium text-white shadow-xl hover:bg-brand-navy/90 transition-colors"
                     >
                         {showCreate ? 'Cancel' : <><Plus className="mr-1.5 h-4 w-4" /> Set New Payout</>}
                     </button>
@@ -234,25 +234,25 @@ export default function InternalTeamCompPage() {
             {showCreate && (
                 <div className="bg-transparent rounded-2xl border border-brand-accent/20 border-dashed overflow-hidden p-8" data-testid="new-comp-form">
                     <div className="flex justify-between items-center mb-6">
-                        <h3 className="text-lg font-medium text-slate-800">Assign Compensation</h3>
+                        <h3 className="text-lg font-medium text-slate-200">Assign Compensation</h3>
                         <div className="flex bg-slate-100 p-1 rounded-lg">
                             <button 
                                 onClick={() => setActiveTab('BULK')}
-                                className={`px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${activeTab === 'BULK' ? 'bg-white shadow-sm text-brand-navy' : 'text-slate-500 hover:text-slate-700'}`}
+                                className={`px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${activeTab === 'BULK' ? 'bg-slate-900 shadow-xl text-brand-navy' : 'text-slate-500 hover:text-slate-300'}`}
                             >
                                 Apply Template Across All Products
                             </button>
                             <button 
                                 onClick={() => setActiveTab('MANUAL')}
-                                className={`px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${activeTab === 'MANUAL' ? 'bg-white shadow-sm text-brand-navy' : 'text-slate-500 hover:text-slate-700'}`}
+                                className={`px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${activeTab === 'MANUAL' ? 'bg-slate-900 shadow-xl text-brand-navy' : 'text-slate-500 hover:text-slate-300'}`}
                             >
                                 Manual Product Exception
                             </button>
                         </div>
                     </div>
 
-                    {createError && <div className="mb-4 p-3 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm" data-testid="create-error">{createError}</div>}
-                    {createSuccess && <div className="mb-4 p-4 bg-emerald-50 text-emerald-700 rounded-md border border-emerald-100 text-sm" data-testid="create-success">{createSuccess}</div>}
+                    {createError && <div className="mb-4 p-3 bg-rose-900/30 text-rose-400 rounded-md border border-rose-800/50 text-sm" data-testid="create-error">{createError}</div>}
+                    {createSuccess && <div className="mb-4 p-4 bg-emerald-900/30 text-emerald-400 rounded-md border border-emerald-800/50 text-sm" data-testid="create-success">{createSuccess}</div>}
                     
                     <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-x-6 gap-y-5 max-w-4xl">
                         <div className="col-span-2">
@@ -271,8 +271,8 @@ export default function InternalTeamCompPage() {
                         {targetUserId && activeTab === 'BULK' && (
                             <div className="col-span-2 space-y-5">
                                 {!isManager ? (
-                                    <div className="bg-slate-50 border rounded-lg p-4">
-                                        <h4 className="text-sm font-medium text-slate-800 mb-1">Internal Agent Standard Payout</h4>
+                                    <div className="bg-slate-800 border rounded-lg p-4">
+                                        <h4 className="text-sm font-medium text-slate-200 mb-1">Internal Agent Standard Payout</h4>
                                         <p className="text-[13px] text-slate-600 mb-2">This standard payout will be applied to all active products in the Meta Coast house schedule.</p>
                                         <div className="flex items-center space-x-6 text-sm">
                                             <div><span className="text-slate-500">Payout:</span> <span className="font-medium text-brand-navy">{defaultAgentPayout}%</span></div>
@@ -322,7 +322,7 @@ export default function InternalTeamCompPage() {
 
                                 <div>
                                     <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Applies To</label>
-                                    <input readOnly value="All active Meta Coast HQ products" className="w-full sm:w-1/2 border bg-slate-50 rounded-lg p-2.5 text-[14px] text-slate-600" />
+                                    <input readOnly value="All active Meta Coast HQ products" className="w-full sm:w-1/2 border bg-slate-800 rounded-lg p-2.5 text-[14px] text-slate-600" />
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-x-6">
@@ -334,10 +334,10 @@ export default function InternalTeamCompPage() {
 
                                 {previewRules.length > 0 && (
                                     <div className="mt-6">
-                                        <h4 className="text-sm font-medium text-slate-800 mb-3">Bulk Preview</h4>
-                                        <div className="bg-white rounded-lg border border-slate-200 overflow-hidden max-h-[300px] overflow-y-auto">
+                                        <h4 className="text-sm font-medium text-slate-200 mb-3">Bulk Preview</h4>
+                                        <div className="bg-slate-900 rounded-lg border border-slate-800 overflow-hidden max-h-[300px] overflow-y-auto">
                                             <table className="w-full text-[12px] text-left align-middle border-collapse">
-                                                <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-500 font-medium sticky top-0 z-10">
+                                                <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-500 font-medium sticky top-0 z-10">
                                                     <tr>
                                                         <th className="px-4 py-2 whitespace-nowrap">Carrier</th>
                                                         <th className="px-4 py-2 whitespace-nowrap">Carrier Product</th>
@@ -351,28 +351,28 @@ export default function InternalTeamCompPage() {
                                                         <th className="px-4 py-2 whitespace-nowrap text-right">Effective Date</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody className="divide-y divide-slate-100">
+                                                <tbody className="divide-y divide-slate-800">
                                                     {previewRules.map((pr, idx) => (
-                                                        <tr key={idx} className="hover:bg-slate-50/50">
+                                                        <tr key={idx} className="hover:bg-slate-800/40/50">
                                                             <td className="px-4 py-2 text-slate-600">{pr.carrier_name}</td>
                                                             <td className="px-4 py-2 text-slate-600">{pr.carrier_product_name}</td>
                                                             <td className="px-4 py-2 text-slate-500">{pr.product_type}</td>
-                                                            <td className="px-4 py-2 text-right font-medium text-slate-700">{pr.effectiveCap}%</td>
+                                                            <td className="px-4 py-2 text-right font-medium text-slate-300">{pr.effectiveCap}%</td>
                                                             {isManager && (
                                                                 <td className="px-4 py-2 text-right font-medium text-brand-navy">{pr.managerPersonalPercent}%</td>
                                                             )}
                                                             {isManager && (
-                                                                <td className="px-4 py-2 text-right font-medium text-amber-600">{pr.managerOverridePercent}%</td>
+                                                                <td className="px-4 py-2 text-right font-medium text-amber-300">{pr.managerOverridePercent}%</td>
                                                             )}
                                                             <td className="px-4 py-2 text-right font-medium text-slate-600">
                                                                 {isManager ? (
                                                                     pr.agentPercentFound ? `${pr.agentPercent}%` : <span className="text-slate-400 italic font-normal" title="Projected using default agent template">Projected {defaultAgentPayout}%</span>
                                                                 ) : `${pr.agentPercent}%`}
                                                             </td>
-                                                            <td className="px-4 py-2 text-right font-medium text-slate-700">
+                                                            <td className="px-4 py-2 text-right font-medium text-slate-300">
                                                                 {isManager ? (pr.agentPercentFound ? pr.agentPercent : defaultAgentPayout) + pr.managerOverridePercent : pr.agentPercent}%
                                                             </td>
-                                                            <td className="px-4 py-2 text-right font-medium text-emerald-600">
+                                                            <td className="px-4 py-2 text-right font-medium text-emerald-400">
                                                                 {pr.effectiveCap - (isManager ? (pr.agentPercentFound ? pr.agentPercent : defaultAgentPayout) + pr.managerOverridePercent : pr.agentPercent)}%
                                                             </td>
                                                             <td className="px-4 py-2 text-right text-slate-500">{new Date(pr.effective_start_date).toLocaleDateString()}</td>
@@ -384,11 +384,11 @@ export default function InternalTeamCompPage() {
                                     </div>
                                 )}
                                 
-                                <div className="mt-4 pt-4 border-t border-slate-100 flex items-center space-x-4">
-                                    <button type="submit" disabled={submitting || (isManager && (!managerPersonalPercent || !managerOverridePercent)) || loadingPreview} className="px-8 py-3 rounded-lg text-white font-bold tracking-wide text-[13px] bg-brand-navy disabled:opacity-50 transition-colors shadow-sm uppercase">
+                                <div className="mt-4 pt-4 border-t border-slate-800 flex items-center space-x-4">
+                                    <button type="submit" disabled={submitting || (isManager && (!managerPersonalPercent || !managerOverridePercent)) || loadingPreview} className="px-8 py-3 rounded-lg text-white font-bold tracking-wide text-[13px] bg-brand-navy disabled:opacity-50 transition-colors shadow-xl uppercase">
                                         {submitting ? 'Saving...' : 'Apply Template Across All Products'}
                                     </button>
-                                    <button type="button" onClick={fetchPreview} disabled={loadingPreview || (isManager && (!managerPersonalPercent || !managerOverridePercent))} className="px-6 py-3 rounded-lg text-brand-navy font-bold tracking-wide text-[13px] bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-50 transition-colors shadow-sm uppercase">
+                                    <button type="button" onClick={fetchPreview} disabled={loadingPreview || (isManager && (!managerPersonalPercent || !managerOverridePercent))} className="px-6 py-3 rounded-lg text-brand-navy font-bold tracking-wide text-[13px] bg-slate-900 border border-slate-800 hover:bg-slate-800/40 disabled:opacity-50 transition-colors shadow-xl uppercase">
                                         {loadingPreview ? 'Loading...' : 'Preview Rules'}
                                     </button>
                                 </div>
@@ -426,7 +426,7 @@ export default function InternalTeamCompPage() {
                                     </div>
                                     <div className="col-span-2 sm:col-span-1">
                                         <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Coverage Family</label>
-                                        <input required readOnly value={productType} className="w-full border bg-slate-50 rounded-lg p-2.5 text-[14px]" placeholder="Auto-populated" />
+                                        <input required readOnly value={productType} className="w-full border bg-slate-800 rounded-lg p-2.5 text-[14px]" placeholder="Auto-populated" />
                                     </div>
                                     <div className="col-span-2 sm:col-span-1">
                                         <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Payout %</label>
@@ -437,8 +437,8 @@ export default function InternalTeamCompPage() {
                                         <input required type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" />
                                     </div>
                                 </div>
-                                <div className="mt-4 pt-4 border-t border-slate-100">
-                                    <button type="submit" disabled={submitting || !carrierProductName || !manualPayoutPercent} className="px-8 py-3 rounded-lg text-white font-bold tracking-wide text-[13px] bg-brand-navy disabled:opacity-50 transition-colors shadow-sm uppercase">
+                                <div className="mt-4 pt-4 border-t border-slate-800">
+                                    <button type="submit" disabled={submitting || !carrierProductName || !manualPayoutPercent} className="px-8 py-3 rounded-lg text-white font-bold tracking-wide text-[13px] bg-brand-navy disabled:opacity-50 transition-colors shadow-xl uppercase">
                                         {submitting ? 'Saving...' : 'Apply Exception Override'}
                                     </button>
                                 </div>
@@ -448,17 +448,17 @@ export default function InternalTeamCompPage() {
                 </div>
             )}
 
-            {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm">{error}</div>}
+            {error && <div className="p-4 bg-rose-900/30 text-rose-400 rounded-md border border-rose-800/50 text-sm">{error}</div>}
 
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-                <div className="px-6 py-5 border-b border-slate-200">
-                    <h3 className="text-[15px] font-medium text-slate-800">Current Payouts {targetUserId && team.find(m => m.id === targetUserId) ? `for ${team.find(m => m.id === targetUserId)?.first_name} ${team.find(m => m.id === targetUserId)?.last_name}` : ''}</h3>
+            <div className="bg-slate-900 rounded-xl border border-slate-800 overflow-hidden">
+                <div className="px-6 py-5 border-b border-slate-800">
+                    <h3 className="text-[15px] font-medium text-slate-200">Current Payouts {targetUserId && team.find(m => m.id === targetUserId) ? `for ${team.find(m => m.id === targetUserId)?.first_name} ${team.find(m => m.id === targetUserId)?.last_name}` : ''}</h3>
                 </div>
                 {loading ? (
                     <div className="p-8 text-slate-400 text-center">Loading compensation rules...</div>
                 ) : (
                     <table className="w-full text-sm text-left align-middle border-collapse" data-testid="internal-comp-table">
-                        <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                        <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-400 font-medium tracking-wide text-[12px]">
                             <tr>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Carrier</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Carrier Product</th>
@@ -470,9 +470,9 @@ export default function InternalTeamCompPage() {
                                 <th className="px-6 py-3.5 whitespace-nowrap">Source</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-800">
                             {enrichedRules.map(rule => (
-                                <tr key={rule.id} className="hover:bg-slate-50/50">
+                                <tr key={rule.id} className="hover:bg-slate-800/40/50">
                                     <td className="px-6 py-4 text-slate-600 font-medium">{rule.carrier_name || 'All Carriers'}</td>
                                     <td className="px-6 py-4 text-slate-600">{rule.carrier_product_name || 'All Products'}</td>
                                     <td className="px-6 py-4 text-slate-500">{rule.product_type}</td>
@@ -485,7 +485,7 @@ export default function InternalTeamCompPage() {
                                         {new Date(rule.effective_start_date).toLocaleDateString()}
                                     </td>
                                     <td className="px-6 py-4">
-                                        <span className={`inline-flex items-center rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${rule.source === 'Template' ? 'bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-600/20' : 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20'}`}>
+                                        <span className={`inline-flex items-center rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${rule.source === 'Template' ? 'bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-600/20' : 'bg-amber-900/30 text-amber-300 ring-1 ring-inset ring-amber-600/20'}`}>
                                             {rule.source}
                                         </span>
                                     </td>

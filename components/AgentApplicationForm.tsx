@@ -87,14 +87,14 @@ export default function AgentApplicationForm() {
 
     if (status === 'success') {
         return (
-            <div className="text-center py-20 px-6 sm:px-12 bg-white rounded-[2rem] border border-[#22A559]/30 shadow-sm transition-all duration-500">
-                <div className="w-20 h-20 bg-green-50 text-[#22A559] rounded-full flex items-center justify-center mx-auto mb-6">
+            <div className="text-center py-20 px-6 sm:px-12 bg-slate-900 rounded-[2rem] border border-[#22A559]/30 shadow-xl transition-all duration-500">
+                <div className="w-20 h-20 bg-emerald-900/30 text-[#22A559] rounded-full flex items-center justify-center mx-auto mb-6">
                     <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                 </div>
-                <h3 className="text-[32px] font-black text-[#0F2A44] mb-4">Application Received</h3>
-                <p className="text-lg text-[#0F2A44]/70 mb-8 max-w-lg mx-auto">
+                <h3 className="text-[32px] font-black text-slate-100 mb-4">Application Received</h3>
+                <p className="text-lg text-slate-400 mb-8 max-w-lg mx-auto">
                     We&apos;ve received your information. A member of our leadership team will reach out to schedule an introductory call.
                 </p>
             </div>
@@ -111,44 +111,44 @@ export default function AgentApplicationForm() {
                 </div>
                 
                 <div>
-                    <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">First Name *</label>
-                    <input required type="text" name="first_name" value={formData.first_name} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="Alexander" />
+                    <label className="block text-[13px] md:text-[14px] font-bold text-slate-200 uppercase tracking-wider mb-1.5">First Name *</label>
+                    <input required type="text" name="first_name" value={formData.first_name} onChange={handleChange} className="w-full bg-slate-800 border border-slate-700 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium text-slate-200 placeholder-slate-500 shadow-xl" placeholder="Alexander" />
                 </div>
                 <div>
-                    <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">Last Name *</label>
-                    <input required type="text" name="last_name" value={formData.last_name} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="Smith" />
+                    <label className="block text-[13px] md:text-[14px] font-bold text-slate-200 uppercase tracking-wider mb-1.5">Last Name *</label>
+                    <input required type="text" name="last_name" value={formData.last_name} onChange={handleChange} className="w-full bg-slate-800 border border-slate-700 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium text-slate-200 placeholder-slate-500 shadow-xl" placeholder="Smith" />
                 </div>
             </div>
             <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                 <div>
-                    <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">Email Address *</label>
-                    <input required type="email" name="email" value={formData.email} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="alex@example.com" />
+                    <label className="block text-[13px] md:text-[14px] font-bold text-slate-200 uppercase tracking-wider mb-1.5">Email Address *</label>
+                    <input required type="email" name="email" value={formData.email} onChange={handleChange} className="w-full bg-slate-800 border border-slate-700 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium text-slate-200 placeholder-slate-500 shadow-xl" placeholder="alex@example.com" />
                 </div>
                 <div>
-                    <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">Phone Number *</label>
-                    <input required type="tel" name="phone" value={formData.phone} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="(555) 000-0000" />
+                    <label className="block text-[13px] md:text-[14px] font-bold text-slate-200 uppercase tracking-wider mb-1.5">Phone Number *</label>
+                    <input required type="tel" name="phone" value={formData.phone} onChange={handleChange} className="w-full bg-slate-800 border border-slate-700 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium text-slate-200 placeholder-slate-500 shadow-xl" placeholder="(555) 000-0000" />
                 </div>
             </div>
             
             <div>
-                <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">Are you currently a licensed life insurance agent? *</label>
+                <label className="block text-[13px] md:text-[14px] font-bold text-slate-200 uppercase tracking-wider mb-1.5">Are you currently a licensed life insurance agent? *</label>
                 <div className="grid grid-cols-2 gap-4">
-                    <label className="flex items-center justify-center p-3.5 md:p-4 border border-gray-300 bg-white shadow-sm rounded-xl cursor-pointer hover:border-[#22A559] transition-colors relative">
+                    <label className="flex items-center justify-center p-3.5 md:p-4 border border-slate-700 bg-slate-800 shadow-xl rounded-xl cursor-pointer hover:border-[#22A559] transition-colors relative">
                         <input required type="radio" name="licensed" value="yes" onChange={handleChange} className="hidden peer" />
                         <div className="absolute inset-0 border-2 border-transparent peer-checked:border-[#22A559] rounded-xl pointer-events-none"></div>
-                        <span className="font-bold text-[15px] md:text-[16px] text-[#0F2A44]">Yes, I am licensed</span>
+                        <span className="font-bold text-[15px] md:text-[16px] text-slate-200">Yes, I am licensed</span>
                     </label>
-                    <label className="flex items-center justify-center p-3.5 md:p-4 border border-gray-300 bg-white shadow-sm rounded-xl cursor-pointer hover:border-[#22A559] transition-colors relative">
+                    <label className="flex items-center justify-center p-3.5 md:p-4 border border-slate-700 bg-slate-800 shadow-xl rounded-xl cursor-pointer hover:border-[#22A559] transition-colors relative">
                         <input required type="radio" name="licensed" value="no" onChange={handleChange} className="hidden peer" />
                         <div className="absolute inset-0 border-2 border-transparent peer-checked:border-[#22A559] rounded-xl pointer-events-none"></div>
-                        <span className="font-bold text-[15px] md:text-[16px] text-[#0F2A44]">Not licensed, but willing to learn</span>
+                        <span className="font-bold text-[15px] md:text-[16px] text-slate-200">Not licensed, but willing to learn</span>
                     </label>
                 </div>
             </div>
 
             <div>
-                <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">Experience Level *</label>
-                <select required name="experience" value={formData.experience} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium text-[#0F2A44] shadow-sm appearance-none">
+                <label className="block text-[13px] md:text-[14px] font-bold text-slate-200 uppercase tracking-wider mb-1.5">Experience Level *</label>
+                <select required name="experience" value={formData.experience} onChange={handleChange} className="w-full bg-slate-800 border border-slate-700 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium text-slate-200 placeholder-slate-500 shadow-xl appearance-none">
                     <option value="">Select your experience</option>
                     <option value="new">New / Unlicensed</option>
                     <option value="1-3">1-3 Years</option>
@@ -158,12 +158,12 @@ export default function AgentApplicationForm() {
             </div>
 
             <div>
-                <label className="block text-[13px] md:text-[14px] font-bold text-[#0F2A44] uppercase tracking-wider mb-1.5">NPN (Optional)</label>
-                <input type="text" name="npn" value={formData.npn} onChange={handleChange} className="w-full bg-white border border-gray-300 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium shadow-sm" placeholder="12345678" />
+                <label className="block text-[13px] md:text-[14px] font-bold text-slate-200 uppercase tracking-wider mb-1.5">NPN (Optional)</label>
+                <input type="text" name="npn" value={formData.npn} onChange={handleChange} className="w-full bg-slate-800 border border-slate-700 px-4 py-2.5 md:py-3 rounded-xl focus:border-[#22A559] focus:ring-1 focus:ring-[#22A559] outline-none transition-all text-[16px] md:text-lg font-medium text-slate-200 placeholder-slate-500 shadow-xl" placeholder="12345678" />
             </div>
             
             {status === 'error' && (
-                <div className="p-4 bg-red-50 text-red-600 border border-red-200 rounded-xl text-center font-medium text-[15px]">
+                <div className="p-4 bg-red-900/30 text-red-400 border border-red-800 rounded-xl text-center font-medium text-[15px]">
                     {errorMessage}
                 </div>
             )}

@@ -44,20 +44,20 @@ export function NotificationBell() {
         <div className="relative" ref={dropdownRef}>
             <button 
                 onClick={() => setIsOpen(!isOpen)}
-                className="relative p-2 text-gray-400 hover:text-slate-700 rounded-full hover:bg-slate-100 transition-colors group"
+                className="relative p-2 text-slate-500 hover:text-slate-300 rounded-full hover:bg-slate-100 transition-colors group"
             >
                 <Bell className="h-5 w-5 group-hover:scale-110 transition-transform" />
                 {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-red-500 ring-2 ring-white text-[9px] font-bold text-white">
+                    <span className="absolute top-1 right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-rose-900/300 ring-2 ring-white text-[9px] font-bold text-white">
                         {unreadCount > 9 ? '9+' : unreadCount}
                     </span>
                 )}
             </button>
 
             {isOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-slate-200 z-50 overflow-hidden">
-                    <div className="px-4 py-3 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
-                        <h3 className="font-semibold text-slate-800 text-sm">Notifications</h3>
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-slate-900 rounded-xl shadow-xl border border-slate-800 z-50 overflow-hidden">
+                    <div className="px-4 py-3 border-b border-slate-800 bg-slate-800 flex items-center justify-between">
+                        <h3 className="font-semibold text-slate-200 text-sm">Notifications</h3>
                         {unreadCount > 0 && (
                             <span className="text-xs bg-brand-light text-brand-navy px-2 py-0.5 rounded-full font-medium">
                                 {unreadCount} new
@@ -72,16 +72,16 @@ export function NotificationBell() {
                                 <p className="text-slate-500 text-sm">You are all caught up.</p>
                             </div>
                         ) : (
-                            <div className="divide-y divide-slate-100">
+                            <div className="divide-y divide-slate-800">
                                 {notifications.map((n: any) => (
                                     <div 
                                         key={n.id} 
-                                        className={`p-4 flex gap-3 transition-colors hover:bg-slate-50 cursor-default ${!n.is_read ? 'bg-blue-50/50' : ''}`}
+                                        className={`p-4 flex gap-3 transition-colors hover:bg-slate-800/40 cursor-default ${!n.is_read ? 'bg-blue-900/30/50' : ''}`}
                                     >
                                         <div className="mt-0.5 relative flex-shrink-0">
                                             {n.type === 'SLA_BREACH' ? (
                                                 <div className="h-8 w-8 rounded-full bg-red-100 flex items-center justify-center">
-                                                    <Clock className="w-4 h-4 text-red-600" />
+                                                    <Clock className="w-4 h-4 text-rose-400" />
                                                 </div>
                                             ) : (
                                                 <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
@@ -90,7 +90,7 @@ export function NotificationBell() {
                                             )}
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <p className={`text-sm tracking-tight ${!n.is_read ? 'font-semibold text-slate-900' : 'font-medium text-slate-700'}`}>
+                                            <p className={`text-sm tracking-tight ${!n.is_read ? 'font-semibold text-slate-100' : 'font-medium text-slate-300'}`}>
                                                 {n.title}
                                             </p>
                                             <p className="text-[13px] text-slate-500 mt-0.5 leading-snug truncate text-wrap break-words">{n.message}</p>

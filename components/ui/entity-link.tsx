@@ -30,14 +30,14 @@ export function EntityLink({ entityType, entityId, label, className = '' }: Enti
         defaultLabel = `User / ${defaultLabel}`;
     } else if (entityType === 'TASK') {
         href = `/admin/tasks?highlight=${entityId}`;
-        icon = <ShieldAlert className="w-3 h-3 text-amber-600" />;
+        icon = <ShieldAlert className="w-3 h-3 text-amber-500" />;
         defaultLabel = `Task / ${defaultLabel}`;
     }
 
     return (
         <Link 
             href={href} 
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 hover:bg-slate-100 hover:border-slate-300 transition-colors text-[11px] font-medium text-slate-600 tracking-wide ${className}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 hover:bg-slate-800/40 hover:border-slate-600 transition-colors text-[11px] font-medium text-slate-400 tracking-wide ${className}`}
         >
             {icon}
             {label || defaultLabel}

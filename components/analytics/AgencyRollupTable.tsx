@@ -20,18 +20,18 @@ export function AgencyRollupTable({ baseUrl, filters }: { baseUrl: string, filte
     if (!data?.agencies) return null;
 
     return (
-        <div className="bg-white rounded-xl border shadow-sm overflow-hidden mb-6">
-            <div className="p-4 border-b bg-slate-50 font-semibold">Agency Rollup</div>
+        <div className="bg-slate-900 rounded-xl border shadow-xl overflow-hidden mb-6">
+            <div className="p-4 border-b bg-slate-800 font-semibold">Agency Rollup</div>
             <table className="w-full text-sm text-left">
-                <thead className="bg-slate-50/50 text-slate-500 border-b">
+                <thead className="bg-slate-800/50 text-slate-500 border-b">
                     <tr><th className="px-4 py-2">Organization</th><th className="px-4 py-2 text-right">Active Cases</th><th className="px-4 py-2 text-right">Needs Action</th><th className="px-4 py-2 text-right">Stale Cases</th></tr>
                 </thead>
                 <tbody className="divide-y">
                     {data.agencies.map((a:any) => (
-                        <tr key={a.organization_id} className="hover:bg-slate-50">
+                        <tr key={a.organization_id} className="hover:bg-slate-800/40">
                             <td className="px-4 py-3 font-medium">{a.organization_name || 'System / Direct'}</td>
                             <td className="px-4 py-3 text-right">{a.active_cases}</td>
-                            <td className="px-4 py-3 text-right text-amber-600">{a.needs_action_cases}</td>
+                            <td className="px-4 py-3 text-right text-amber-300">{a.needs_action_cases}</td>
                             <td className="px-4 py-3 text-right text-rose-600">{a.stale_cases}</td>
                         </tr>
                     ))}

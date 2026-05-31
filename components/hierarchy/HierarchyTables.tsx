@@ -3,12 +3,12 @@
 const formatCurrency = (val: string | number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Number(val || 0));
 
 export function GenericRollupTable({ data, groupingName, showSpend = true }: { data: any[], groupingName: string, showSpend?: boolean }) {
-    if (!data || data.length === 0) return <div className="text-sm text-gray-500">No data available.</div>;
+    if (!data || data.length === 0) return <div className="text-sm text-slate-400">No data available.</div>;
 
     return (
         <div className="border rounded-lg overflow-x-auto w-full">
             <table className="w-full text-sm text-left">
-                <thead className="text-xs text-gray-700 uppercase bg-gray-50 border-b">
+                <thead className="text-xs text-slate-300 uppercase bg-slate-800 border-b">
                     <tr>
                         <th className="px-4 py-3">{groupingName}</th>
                         <th className="px-4 py-3 text-right">Issued</th>
@@ -23,12 +23,12 @@ export function GenericRollupTable({ data, groupingName, showSpend = true }: { d
                 </thead>
                 <tbody>
                     {data.map((row) => (
-                        <tr key={row.grouping_id || 'unknown'} className="bg-white border-b hover:bg-gray-50">
+                        <tr key={row.grouping_id || 'unknown'} className="bg-slate-900 border-b hover:bg-slate-800/40">
                             <td className="px-4 py-3 font-medium">{row.grouping_name || 'Unknown'}</td>
                             <td className="px-4 py-3 text-right">{row.issued_policies}</td>
                             <td className="px-4 py-3 text-right">{formatCurrency(row.gross_commission)}</td>
                             <td className="px-4 py-3 text-right">{formatCurrency(row.paid_commission)}</td>
-                            <td className="px-4 py-3 text-right text-red-600">{formatCurrency(row.chargeback_amount)}</td>
+                            <td className="px-4 py-3 text-right text-rose-400">{formatCurrency(row.chargeback_amount)}</td>
                             <td className="px-4 py-3 text-right text-blue-600">{formatCurrency(row.override_spread_generated)}</td>
                             {showSpend && <td className="px-4 py-3 text-right">{formatCurrency(row.allocated_ad_spend)}</td>}
                             <td className="px-4 py-3 text-right text-yellow-600">{formatCurrency(row.unpaid_payout_exposure)}</td>

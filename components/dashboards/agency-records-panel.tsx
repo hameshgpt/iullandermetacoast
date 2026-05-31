@@ -47,7 +47,7 @@ export function AgencyRecordsPanel() {
 
     if (loading) {
         return (
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 shadow-sm min-h-[300px] flex items-center justify-center">
+            <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl min-h-[300px] flex items-center justify-center">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
             </div>
         );
@@ -68,7 +68,7 @@ export function AgencyRecordsPanel() {
         <div className="mb-8">
             <div className="flex items-center gap-3 mb-4 px-1">
                 <Trophy className="h-6 w-6 text-brand-blue" />
-                <h2 className="text-xl font-black text-brand-navy tracking-tight">Agency Production Records</h2>
+                <h2 className="text-xl font-black text-slate-100 tracking-tight">Agency Production Records</h2>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -79,28 +79,28 @@ export function AgencyRecordsPanel() {
                     const isFeatured = index === 0;
 
                     return (
-                        <div key={type} className={`bg-white rounded-xl border ${isFeatured ? 'col-span-1 md:col-span-2 lg:col-span-2 border-brand-blue/30 shadow-md bg-gradient-to-br from-white to-blue-50/30' : 'border-slate-200 shadow-sm'} p-5 relative overflow-hidden group hover:border-brand-blue/50 transition-colors`}>
+                        <div key={type} className={`bg-slate-900 rounded-xl border ${isFeatured ? 'col-span-1 md:col-span-2 lg:col-span-2 border-brand-blue/40 shadow-xl bg-gradient-to-br from-slate-900 to-blue-950/30' : 'border-slate-800 shadow-xl'} p-5 relative overflow-hidden group hover:border-brand-blue/50 transition-colors`}>
                             {/* Subtle background icon */}
-                            <Icon className={`absolute -right-4 -bottom-4 w-24 h-24 text-slate-100 group-hover:text-blue-50/50 transition-colors pointer-events-none ${isFeatured ? 'text-blue-50' : ''}`} />
+                            <Icon className={`absolute -right-4 -bottom-4 w-24 h-24 text-slate-800 group-hover:text-slate-700/50 transition-colors pointer-events-none ${isFeatured ? 'text-blue-950/50' : ''}`} />
                             
                             <div className="relative z-10 flex flex-col h-full">
                                 <div className="flex items-center gap-2 mb-3">
-                                    <div className={`p-2 rounded-lg ${isFeatured ? 'bg-brand-blue text-white' : 'bg-slate-100 text-slate-600'}`}>
+                                    <div className={`p-2 rounded-lg ${isFeatured ? 'bg-brand-blue text-white' : 'bg-slate-800 text-slate-300'}`}>
                                         <Icon className="h-4 w-4" />
                                     </div>
-                                    <p className={`text-sm font-semibold ${isFeatured ? 'text-brand-blue' : 'text-slate-600'}`}>{meta.label}</p>
+                                    <p className={`text-sm font-semibold ${isFeatured ? 'text-brand-blue' : 'text-slate-300'}`}>{meta.label}</p>
                                 </div>
                                 
                                 {record ? (
                                     <div className="mt-auto pt-2">
-                                        <div className={`font-black tracking-tight ${isFeatured ? 'text-4xl text-brand-navy' : 'text-3xl text-slate-900'}`}>
+                                        <div className={`font-black tracking-tight font-mono ${isFeatured ? 'text-4xl text-slate-100' : 'text-3xl text-slate-100'}`}>
                                             {formatVal(Number(record.value), meta.format)}
                                         </div>
-                                        <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-100">
-                                            <span className="text-sm font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
+                                        <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-800">
+                                            <span className="text-sm font-bold text-slate-200 bg-slate-800 px-2 py-0.5 rounded">
                                                 {record.agent_name}
                                             </span>
-                                            <span className="text-xs font-semibold text-slate-400 flex items-center gap-1.5 uppercase tracking-wider">
+                                            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 uppercase tracking-wider">
                                                 <CalendarDays className="h-3.5 w-3.5" />
                                                 {formatDistanceToNow(new Date(record.achieved_at), { addSuffix: true })}
                                             </span>
@@ -108,9 +108,9 @@ export function AgencyRecordsPanel() {
                                     </div>
                                 ) : (
                                     <div className="mt-auto pt-4 pb-2">
-                                        <p className="text-sm font-bold text-slate-400 italic">Record unconquered</p>
-                                        <div className="mt-3 pt-3 border-t border-slate-50">
-                                            <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Awaiting Production</span>
+                                        <p className="text-sm font-bold text-slate-500 italic">Record unconquered</p>
+                                        <div className="mt-3 pt-3 border-t border-slate-800">
+                                            <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider">Awaiting Production</span>
                                         </div>
                                     </div>
                                 )}

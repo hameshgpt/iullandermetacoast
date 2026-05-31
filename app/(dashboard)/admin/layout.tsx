@@ -10,11 +10,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     if (session?.role === 'AGENT') {
         return (
             <div className="w-full flex items-center justify-center p-12 h-[80vh] fade-in">
-                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center max-w-lg mx-auto">
-                    <div className="bg-rose-100/50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <ShieldAlert className="w-8 h-8 text-rose-600" />
+                <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 p-12 text-center max-w-lg mx-auto">
+                    <div className="bg-rose-500/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <ShieldAlert className="w-8 h-8 text-rose-400" />
                     </div>
-                    <h2 className="text-2xl font-black tracking-tight text-slate-800 mb-2">Access Restricted</h2>
+                    <h2 className="text-2xl font-black tracking-tight text-slate-100 mb-2">Access Restricted</h2>
                     <p className="text-slate-500 font-medium mb-8 leading-relaxed">
                         This workspace is explicitly reserved for Administrative, Operational, and Managerial routing. Your agent provisioning profile does not carry execution bounds for these internal surfaces.
                     </p>

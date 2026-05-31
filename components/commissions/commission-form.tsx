@@ -58,7 +58,7 @@ export function CommissionForm({ initialData, policyIdOverride, onSuccess, onCan
 
     if (!isOps) {
         return (
-            <div className="p-4 bg-red-50 text-red-900 border border-red-200 rounded-md">
+            <div className="p-4 bg-rose-900/30 text-red-900 border border-red-200 rounded-md">
                 <strong>Access Denied:</strong> Only Operations and Administrator roles can explicitly write Financial bindings.
             </div>
         );
@@ -72,7 +72,7 @@ export function CommissionForm({ initialData, policyIdOverride, onSuccess, onCan
             
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Policy ID Reference</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-100">Policy ID Reference</label>
                     <input
                         type="text"
                         name="policy_id"
@@ -80,11 +80,11 @@ export function CommissionForm({ initialData, policyIdOverride, onSuccess, onCan
                         disabled={!!policyIdOverride || isEditing}
                         value={formData.policy_id}
                         onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-slate-50 font-mono text-xs"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-slate-800 font-mono text-xs"
                     />
                 </div>
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Commission Amount ($)</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-100">Commission Amount ($)</label>
                     <input
                         type="number"
                         name="amount"
@@ -93,28 +93,28 @@ export function CommissionForm({ initialData, policyIdOverride, onSuccess, onCan
                         step="0.01"
                         value={formData.amount}
                         onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 font-mono"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 font-mono"
                     />
                 </div>
                 <div>
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Statement Date</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-100">Statement Date</label>
                     <input
                         type="date"
                         name="statement_date"
                         required
                         value={formData.statement_date}
                         onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2"
                     />
                 </div>
                 <div className="sm:col-span-2">
-                    <label className="block text-sm font-medium leading-6 text-slate-900">Status</label>
+                    <label className="block text-sm font-medium leading-6 text-slate-100">Status</label>
                     <select
                         name="status"
                         required
                         value={formData.status}
                         onChange={handleChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-white"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-blue-500 focus:ring-blue-500 sm:text-sm border p-2 bg-slate-900"
                     >
                         <option value="PENDING">Pending Recognition</option>
                         <option value="PAID">Confirmed Paid (Matched)</option>
@@ -123,13 +123,13 @@ export function CommissionForm({ initialData, policyIdOverride, onSuccess, onCan
                 </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
                 {onCancel && (
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={mutation.isPending}
-                        className="rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 disabled:opacity-50"
+                        className="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-100 shadow-xl ring-1 ring-inset ring-slate-300 hover:bg-slate-800/40 disabled:opacity-50"
                     >
                         Cancel
                     </button>
@@ -137,7 +137,7 @@ export function CommissionForm({ initialData, policyIdOverride, onSuccess, onCan
                 <button
                     type="submit"
                     disabled={mutation.isPending}
-                    className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 disabled:opacity-50 transition-colors"
+                    className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xl hover:bg-blue-900/300 disabled:opacity-50 transition-colors"
                 >
                     {mutation.isPending && <LoadingSpinner size="sm" className="mr-2 text-white" />}
                     {isEditing ? 'Save Commision File' : 'Log Direct File'}

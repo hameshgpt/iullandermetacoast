@@ -35,17 +35,17 @@ const fmt = (n: number | null | undefined) => {
     return `$${Math.round(n).toLocaleString()}`;
 };
 
-const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-[#fafafb]";
-const tableWrapperClass = "bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden";
+const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-slate-950/60";
+const tableWrapperClass = "bg-slate-900 rounded-2xl border border-slate-800 sys-tbl-shell overflow-hidden shadow-xl";
 
 function getFreshnessStatus(latestAttrDate?: string) {
     if (!latestAttrDate) return null;
     const attr = new Date(latestAttrDate);
     const now = new Date();
     const diffHours = (now.getTime() - attr.getTime()) / (1000 * 60 * 60);
-    if (diffHours < 48) return { label: 'Fresh', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
-    if (diffHours < 72) return { label: 'Delayed', color: 'text-amber-700 bg-amber-50 border-amber-200' };
-    return { label: 'Stale', color: 'text-red-700 bg-red-50 border-red-200' };
+    if (diffHours < 48) return { label: 'Fresh', color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30' };
+    if (diffHours < 72) return { label: 'Delayed', color: 'text-amber-300 bg-amber-500/10 border-amber-500/30' };
+    return { label: 'Stale', color: 'text-rose-400 bg-rose-500/10 border-rose-500/30' };
 }
 
 function StatBar({ summary, groupBy }: { summary: any | undefined, groupBy?: string }) {
@@ -80,30 +80,30 @@ function StatBar({ summary, groupBy }: { summary: any | undefined, groupBy?: str
             <div className="flex flex-wrap items-center gap-x-10 gap-y-6 px-2 overflow-x-auto mb-4">
                 {stats.map(s => (
                     <div key={s.label} className="flex-shrink-0">
-                        <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1.5 opacity-90">{s.label}</p>
-                        <p className={`text-2xl tracking-tight font-medium ${s.highlight === 'emerald' ? 'text-emerald-700' : s.highlight === 'navy' ? 'text-slate-900' : 'text-slate-800'}`}>
+                        <p className="text-[12px] font-medium text-slate-400 tracking-wide mb-1.5 opacity-90">{s.label}</p>
+                        <p className={`text-2xl tracking-tight font-medium ${s.highlight === 'emerald' ? 'text-emerald-400' : s.highlight === 'navy' ? 'text-slate-100' : 'text-slate-200'}`}>
                             {s.value}
                         </p>
                     </div>
                 ))}
             </div>
             {(summary.last_sync_time || summary.latest_attribution_date) && (
-                <div className="px-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-slate-400">
+                <div className="px-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-slate-500">
                     {summary.latest_attribution_date && freshness && (
                         <div className="flex items-center gap-2">
-                            <span>Latest Spend Date: <strong className="text-slate-600 font-medium">{new Date(summary.latest_attribution_date).toLocaleDateString()}</strong></span>
+                            <span>Latest Spend Date: <strong className="text-slate-400 font-medium">{new Date(summary.latest_attribution_date).toLocaleDateString()}</strong></span>
                             <span className={`px-2 py-0.5 rounded border text-[11px] font-semibold ${freshness.color}`}>{freshness.label}</span>
                         </div>
                     )}
                     {summary.last_sync_time && (
                         <div className="flex items-center gap-2">
-                            <span>Google Ads Spend Sync: <strong className="text-slate-600 font-medium">{new Date(summary.last_sync_time).toLocaleString()}</strong></span>
-                            <span className="flex items-center gap-1 text-slate-400"><Clock className="w-3 h-3" /> Updated {syncText}</span>
+                            <span>Google Ads Spend Sync: <strong className="text-slate-400 font-medium">{new Date(summary.last_sync_time).toLocaleString()}</strong></span>
+                            <span className="flex items-center gap-1 text-slate-500"><Clock className="w-3 h-3" /> Updated {syncText}</span>
                         </div>
                     )}
                     {!summary.last_sync_time && (
                         <div className="flex items-center gap-2">
-                            <span className="text-red-500 font-medium">⚠ No Google Ads webhook data received yet</span>
+                            <span className="text-rose-400 font-medium">⚠ No Google Ads webhook data received yet</span>
                         </div>
                     )}
                 </div>
@@ -117,7 +117,7 @@ function TableSkeleton() {
         <div className={tableWrapperClass}>
             <div className="p-8 space-y-4">
                 {[...Array(5)].map((_, i) => (
-                    <div key={i} className="h-10 bg-slate-100 rounded animate-pulse" />
+                    <div key={i} className="h-10 bg-slate-700 rounded animate-pulse" />
                 ))}
             </div>
         </div>
@@ -128,19 +128,19 @@ function EmptyTableState() {
     return (
         <div className={tableWrapperClass}>
             <div className="py-24 flex flex-col items-center justify-center text-center px-6">
-                <div className="w-14 h-14 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center mb-4 shadow-sm animate-pulse">
-                    <BarChart3 className="w-6 h-6 text-slate-400" />
+                <div className="w-14 h-14 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mb-4 shadow-sm animate-pulse">
+                    <BarChart3 className="w-6 h-6 text-slate-500" />
                 </div>
-                <p className="text-[15px] font-semibold text-slate-800 leading-tight">
+                <p className="text-[15px] font-semibold text-slate-200 leading-tight">
                     No mapped ad performance data found
                 </p>
-                <p className="text-[13px] text-slate-500 mt-2 max-w-md mx-auto leading-relaxed">
+                <p className="text-[13px] text-slate-400 mt-2 max-w-md mx-auto leading-relaxed">
                     Imported Google Ads spend may be waiting in Paid Media Mapping &rarr; Unmapped Spend.
                 </p>
                 <div className="mt-6">
                     <Link
                         href="/admin/marketing/mapping"
-                        className="inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-brand-navy hover:bg-brand-navy/90 transition-all rounded-xl shadow-sm hover:shadow active:scale-95 duration-150"
+                        className="inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-emerald-500 hover:bg-emerald-600 transition-all rounded-xl shadow-sm hover:shadow active:scale-95 duration-150"
                     >
                         View Unmapped Spend
                     </Link>
@@ -158,7 +158,7 @@ function AdPerformanceTable({ rows, isLoading, groupBy }: { rows: AdPerformanceR
         <div className={tableWrapperClass}>
             <div className="overflow-x-auto">
                 <table className="min-w-full text-left align-middle border-collapse">
-                    <thead className="border-b border-slate-100">
+                    <thead className="border-b border-slate-800">
                         <tr>
                             <th className={`${tableHeaderClass} whitespace-nowrap`}>
                                 {groupBy === 'campaign' ? 'Campaign / Carrier' : 'Agent'}
@@ -175,34 +175,34 @@ function AdPerformanceTable({ rows, isLoading, groupBy }: { rows: AdPerformanceR
                             <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>Margin / $</th>
                         </tr>
                     </thead>
-                    <tbody className="bg-transparent divide-y divide-slate-50">
+                    <tbody className="bg-transparent divide-y divide-slate-800">
                         {rows.map((row, i) => (
-                            <tr key={i} className="hover:bg-slate-50/50 transition-colors">
-                                <td className="px-6 py-4 font-medium text-[14px] text-slate-800 whitespace-nowrap">
+                            <tr key={i} className="hover:bg-slate-800/40 transition-colors">
+                                <td className="px-6 py-4 font-medium text-[14px] text-slate-200 whitespace-nowrap">
                                     {row.first_name} {row.last_name}
                                 </td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.spend_attributed)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.calls_attributed}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.qualified_calls_attributed}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.sold_deals_attributed}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-brand-navy">
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.spend_attributed)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">{row.calls_attributed}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">{row.qualified_calls_attributed}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">{row.sold_deals_attributed}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-400">
                                     {row.sold_deals_attributed === 0 && row.spend_attributed > 0 ? (
-                                        <span className="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200/50 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                        <span className="text-[11px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full whitespace-nowrap">
                                             Pending Call Attrib
                                         </span>
                                     ) : fmt(row.cpa)}
                                 </td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">
                                     {row.qualified_calls_attributed === 0 && row.spend_attributed > 0 ? (
-                                        <span className="text-[11px] font-semibold text-slate-500 bg-slate-50 border border-slate-200/50 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                        <span className="text-[11px] font-semibold text-slate-400 bg-slate-800 border border-slate-700 px-2 py-0.5 rounded-full whitespace-nowrap">
                                             Pending
                                         </span>
                                     ) : fmt(row.cost_per_qualified_call)}
                                 </td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-700">{fmt(row.written_premium)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.paid_commission)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-brand-navy">{fmt(row.net_margin)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">${(row.margin_per_dollar_spent || 0).toFixed(2)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-400">{fmt(row.written_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.paid_commission)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-400">{fmt(row.net_margin)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">${(row.margin_per_dollar_spent || 0).toFixed(2)}</td>
                             </tr>
                         ))}
                     </tbody>
@@ -278,9 +278,9 @@ export default function AdPerformancePage() {
                 <StatBar summary={res?.data?.summary} groupBy={groupBy} />
             </div>
 
-            <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+            <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
                 <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
-                    <div className={`flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto ${hasCustomDates ? 'opacity-50 pointer-events-none' : ''}`}>
+                    <div className={`flex items-center gap-1 bg-slate-800 p-1 rounded-xl overflow-x-auto ${hasCustomDates ? 'opacity-50 pointer-events-none' : ''}`}>
                         {[
                             { id: 'today', label: 'Today' },
                             { id: 'week', label: 'Week' },
@@ -290,14 +290,14 @@ export default function AdPerformancePage() {
                             <button
                                 key={p.id}
                                 onClick={() => handlePeriodChange(p.id)}
-                                className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap ${currentPeriod === p.id && !hasCustomDates ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
+                                className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap ${currentPeriod === p.id && !hasCustomDates ? 'bg-slate-700 text-slate-100 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-700/50'}`}
                             >
                                 {p.label}
                             </button>
                         ))}
                     </div>
 
-                    <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto">
+                    <div className="flex items-center gap-1 bg-slate-800 p-1 rounded-xl overflow-x-auto">
                         {[
                             { id: 'agent', label: 'Group by Agent' },
                             { id: 'campaign', label: 'Group by Campaign/Carrier' }
@@ -305,7 +305,7 @@ export default function AdPerformancePage() {
                             <button
                                 key={g.id}
                                 onClick={() => setGroupBy(g.id as any)}
-                                className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap ${groupBy === g.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
+                                className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap ${groupBy === g.id ? 'bg-slate-700 text-slate-100 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-700/50'}`}
                             >
                                 {g.label}
                             </button>
@@ -317,7 +317,7 @@ export default function AdPerformancePage() {
                     <button
                     onClick={() => refetch()}
                     disabled={isLoading || isRefetching}
-                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-600 bg-transparent border border-slate-200 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-xl disabled:opacity-50"
+                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-400 bg-transparent border border-slate-700 hover:border-emerald-400 hover:text-emerald-400 transition-colors rounded-xl disabled:opacity-50"
                 >
                     <RefreshCw className={`w-3.5 h-3.5 ${isRefetching ? 'animate-spin' : ''}`} />
                     Refresh
@@ -325,7 +325,7 @@ export default function AdPerformancePage() {
                 <button
                     onClick={handleExport}
                     disabled={isLoading || !res?.data}
-                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-600 bg-transparent border border-slate-200 hover:border-brand-navy hover:text-brand-navy transition-colors rounded-xl disabled:opacity-50"
+                    className="flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-400 bg-transparent border border-slate-700 hover:border-emerald-400 hover:text-emerald-400 transition-colors rounded-xl disabled:opacity-50"
                 >
                     <Download className="w-3.5 h-3.5" />
                     Export Data (CSV)
@@ -334,25 +334,25 @@ export default function AdPerformancePage() {
             </div>
 
             {res?.data?.summary && res?.data?.summary?.has_unmapped_spend && (
-                <div className="mb-6 p-6 rounded-2xl bg-amber-50/50 border border-amber-200/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm hover:shadow transition-shadow">
+                <div className="mb-6 p-6 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl hover:shadow transition-shadow">
                     <div className="flex gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-amber-100/70 flex items-center justify-center flex-shrink-0 text-amber-800">
+                        <div className="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center flex-shrink-0 text-amber-300">
                             <AlertCircle className="w-6 h-6 animate-pulse" />
                         </div>
                         <div>
-                            <h4 className="text-[15px] font-semibold text-slate-800">Unmapped Google Ads Spend Waiting</h4>
-                            <p className="text-[13px] text-slate-600 mt-1 max-w-2xl leading-relaxed">
+                            <h4 className="text-[15px] font-semibold text-slate-200">Unmapped Google Ads Spend Waiting</h4>
+                            <p className="text-[13px] text-slate-400 mt-1 max-w-2xl leading-relaxed">
                                 Google Ads spend has been imported, but it has not been mapped to an agent or organization yet. Go to Paid Media Mapping to assign campaigns.
                             </p>
-                            <div className="flex gap-6 mt-3 text-[12px] font-medium text-slate-500">
-                                <span>Unmapped Spend: <strong className="text-amber-800 font-semibold">{fmt(res.data.summary.unallocated_spend_total)}</strong></span>
-                                <span>Unmapped Rows: <strong className="text-amber-800 font-semibold">{res.data.summary.unallocated_spend_count}</strong></span>
+                            <div className="flex gap-6 mt-3 text-[12px] font-medium text-slate-400">
+                                <span>Unmapped Spend: <strong className="text-amber-300 font-semibold">{fmt(res.data.summary.unallocated_spend_total)}</strong></span>
+                                <span>Unmapped Rows: <strong className="text-amber-300 font-semibold">{res.data.summary.unallocated_spend_count}</strong></span>
                             </div>
                         </div>
                     </div>
                     <Link
                         href="/admin/marketing/mapping?tab=unmapped"
-                        className="inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-brand-navy hover:bg-brand-navy/90 transition-all rounded-xl shadow-sm hover:shadow whitespace-nowrap active:scale-95 duration-150"
+                        className="inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-emerald-500 hover:bg-emerald-600 transition-all rounded-xl shadow-sm hover:shadow whitespace-nowrap active:scale-95 duration-150"
                     >
                         View Unmapped Spend
                     </Link>
@@ -360,9 +360,9 @@ export default function AdPerformancePage() {
             )}
 
             {groupBy === 'agent' && res?.data?.rows?.some(r => r.agent_id === null) && (
-                <div className="mb-6 p-4 rounded-2xl bg-brand-navy/[0.03] border border-brand-navy/10 flex items-center gap-3 shadow-sm">
-                    <AlertCircle className="w-5 h-5 text-brand-navy flex-shrink-0" />
-                    <p className="text-[13px] text-slate-700 font-medium">
+                <div className="mb-6 p-4 rounded-2xl bg-emerald-400/5 border border-emerald-400/10 flex items-center gap-3 shadow-sm">
+                    <AlertCircle className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+                    <p className="text-[13px] text-slate-300 font-medium">
                         Company ad spend is mapped at the campaign level. Agent-level CPA is pending call report attribution.
                     </p>
                 </div>

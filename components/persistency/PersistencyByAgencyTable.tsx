@@ -12,10 +12,10 @@ export function PersistencyByAgencyTable() {
     }, [searchParams]);
 
     return (
-        <div className="bg-white border rounded-xl overflow-hidden shadow-sm mb-6">
-            <div className="px-4 py-3 border-b bg-slate-50"><h3 className="font-semibold text-slate-900">Persistency by Agency</h3></div>
+        <div className="bg-slate-900 border rounded-xl overflow-hidden shadow-xl mb-6">
+            <div className="px-4 py-3 border-b bg-slate-800"><h3 className="font-semibold text-slate-100">Persistency by Agency</h3></div>
             <table className="w-full text-sm text-left">
-                <thead className="bg-white text-slate-500 border-b">
+                <thead className="bg-slate-900 text-slate-500 border-b">
                     <tr>
                         <th className="px-4 py-3 font-medium">Agency Name</th>
                         <th className="px-4 py-3 font-medium">Issued Policies</th>
@@ -25,8 +25,8 @@ export function PersistencyByAgencyTable() {
                 </thead>
                 <tbody className="divide-y">
                     {data.map((row, i) => (
-                        <tr key={i} className="hover:bg-slate-50">
-                            <td className="px-4 py-3 font-medium text-slate-900">{row.dimension_name || 'Unknown'}</td>
+                        <tr key={i} className="hover:bg-slate-800/40">
+                            <td className="px-4 py-3 font-medium text-slate-100">{row.dimension_name || 'Unknown'}</td>
                             <td className="px-4 py-3">{row.issued_count}</td>
                             <td className="px-4 py-3">{row.active_count}</td>
                             <td className="px-4 py-3 text-rose-600">{row.early_lapse_count}</td>

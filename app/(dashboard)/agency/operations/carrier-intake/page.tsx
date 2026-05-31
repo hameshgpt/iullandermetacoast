@@ -42,31 +42,31 @@ export default function AgencyCarrierIntake() {
                 </button>
             </div>
 
-            <div className="bg-white rounded border shadow-sm overflow-hidden">
+            <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
                 <table className="w-full text-sm text-left">
-                    <thead className="bg-gray-50 border-b">
+                    <thead className="bg-slate-950/60 border-b border-slate-800">
                         <tr>
-                            <th className="px-4 py-3 text-gray-700">App ID</th>
-                            <th className="px-4 py-3 text-gray-700">Type</th>
-                            <th className="px-4 py-3 text-gray-700">Summary</th>
-                            <th className="px-4 py-3 text-gray-700">Status</th>
-                            <th className="px-4 py-3 text-gray-700">Actions</th>
+                            <th className="px-4 py-3 text-slate-300">App ID</th>
+                            <th className="px-4 py-3 text-slate-300">Type</th>
+                            <th className="px-4 py-3 text-slate-300">Summary</th>
+                            <th className="px-4 py-3 text-slate-300">Status</th>
+                            <th className="px-4 py-3 text-slate-300">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y">
+                    <tbody className="divide-y divide-slate-800">
                         {events.map((ev) => (
-                            <tr key={ev.id} className="hover:bg-gray-50">
+                            <tr key={ev.id} className="hover:bg-slate-800/40">
                                 <td className="px-4 py-3 font-mono text-xs">{ev.application_id.split('-')[0]}</td>
                                 <td className="px-4 py-3">
                                     <div className="font-bold">{ev.normalized_event_type.replace(/_/g, ' ')}</div>
-                                    <div className="text-xs text-gray-500">via {ev.source_type}</div>
+                                    <div className="text-xs text-slate-400">via {ev.source_type}</div>
                                 </td>
                                 <td className="px-4 py-3">{ev.summary}</td>
                                 <td className="px-4 py-3">
                                     <span className={`px-2 py-1 text-xs rounded-full ${
                                         ev.applied_state === 'PENDING' ? 'bg-yellow-100 text-yellow-800' :
                                         ev.applied_state === 'APPLIED' ? 'bg-green-100 text-green-800' :
-                                        'bg-gray-100 text-gray-800'
+                                        'bg-slate-800 text-slate-200'
                                     }`}>
                                         {ev.applied_state}
                                     </span>

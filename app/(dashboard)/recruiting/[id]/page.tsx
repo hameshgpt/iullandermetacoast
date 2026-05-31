@@ -115,7 +115,7 @@ export default function RecruitingDetailPage({ params }: { params: { id: string 
             <div className="flex items-center gap-2 text-sm text-slate-500 mb-2">
                 <Link href="/recruiting" className="hover:text-blue-600 transition-colors">Recruiting</Link>
                 <span>/</span>
-                <span className="font-medium text-slate-900 truncate max-w-xs">{candidate.first_name}</span>
+                <span className="font-medium text-slate-100 truncate max-w-xs">{candidate.first_name}</span>
             </div>
 
             <EntityHeader 
@@ -127,7 +127,7 @@ export default function RecruitingDetailPage({ params }: { params: { id: string 
                             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-300 tracking-wide uppercase">
                                 🔒 LOCKED — SLA BREACH
                                 {candidate.escalation_level && candidate.escalation_level !== 'NONE' && (
-                                    <span className="ml-1.5 text-red-600">• Escalated to {candidate.escalation_level}</span>
+                                    <span className="ml-1.5 text-rose-400">• Escalated to {candidate.escalation_level}</span>
                                 )}
                             </span>
                         )}
@@ -163,7 +163,7 @@ export default function RecruitingDetailPage({ params }: { params: { id: string 
                             onChange={(e) => statusMutation.mutate(e.target.value)}
                             disabled={statusMutation.isPending || candidate.stage === 'HIRED' || (isLocked && !isAdmin)}
                             className={`px-3 py-1.5 border rounded-md text-sm font-medium focus:ring-2 focus:ring-blue-500 ${
-                                isLocked && !isAdmin ? 'border-red-300 bg-red-50 text-red-400 cursor-not-allowed' : 'border-slate-200'
+                                isLocked && !isAdmin ? 'border-red-300 bg-rose-900/30 text-red-400 cursor-not-allowed' : 'border-slate-800'
                             }`}
                         >
                             <option value="NEW">New</option>
@@ -198,12 +198,12 @@ export default function RecruitingDetailPage({ params }: { params: { id: string 
                 <div className="xl:col-span-2 space-y-8">
                     <DetailSection title="Applicant Profile">
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Email</p><p className="font-medium text-slate-900">{candidate.email}</p></div>
-                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Phone</p><p className="font-medium text-slate-900">{candidate.phone}</p></div>
-                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Location</p><p className="font-medium text-slate-900">{candidate.city}, {candidate.state}</p></div>
-                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Source</p><p className="font-medium text-slate-900">{candidate.source || 'WEBSITE'}</p></div>
-                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Experience</p><p className="font-medium text-slate-900">{candidate.years_experience ? `${candidate.years_experience} Yrs` : 'N/A'}</p></div>
-                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Current Agency</p><p className="font-medium text-slate-900">{candidate.current_agency || 'Unknown'}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Email</p><p className="font-medium text-slate-100">{candidate.email}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Phone</p><p className="font-medium text-slate-100">{candidate.phone}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Location</p><p className="font-medium text-slate-100">{candidate.city}, {candidate.state}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Source</p><p className="font-medium text-slate-100">{candidate.source || 'WEBSITE'}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Experience</p><p className="font-medium text-slate-100">{candidate.years_experience ? `${candidate.years_experience} Yrs` : 'N/A'}</p></div>
+                            <div><p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1">Current Agency</p><p className="font-medium text-slate-100">{candidate.current_agency || 'Unknown'}</p></div>
                         </div>
                     </DetailSection>
 
@@ -212,7 +212,7 @@ export default function RecruitingDetailPage({ params }: { params: { id: string 
                             <div className="flex-1">
                                 <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Assign To Recruiter</label>
                                 <select 
-                                    className="w-full max-w-xs border border-slate-300 rounded-md p-2 text-sm bg-white"
+                                    className="w-full max-w-xs border border-slate-700 rounded-md p-2 text-sm bg-slate-900"
                                     value={candidate.assigned_recruiter_id || ''}
                                     onChange={e => assignMutation.mutate(e.target.value || null)}
                                     disabled={!isLeadership || assignMutation.isPending}
@@ -227,7 +227,7 @@ export default function RecruitingDetailPage({ params }: { params: { id: string 
                                 <button 
                                     onClick={() => assignMutation.mutate(user.id)}
                                     disabled={assignMutation.isPending}
-                                    className="mt-5 px-4 py-2 bg-slate-900 text-white font-medium rounded-md text-sm hover:bg-slate-800 transition"
+                                    className="mt-5 px-4 py-2 bg-slate-900 text-white font-medium rounded-md text-sm hover:bg-slate-800/40 transition"
                                 >
                                     Claim Candidate
                                 </button>
@@ -238,14 +238,14 @@ export default function RecruitingDetailPage({ params }: { params: { id: string 
 
                     {candidate.notes && (
                         <DetailSection title="Initial Applicant Context">
-                            <p className="text-slate-700 whitespace-pre-wrap leading-relaxed">{candidate.notes}</p>
+                            <p className="text-slate-300 whitespace-pre-wrap leading-relaxed">{candidate.notes}</p>
                         </DetailSection>
                     )}
                 </div>
 
                 <div className="space-y-6">
                     <DetailSection title="Activity Timeline">
-                        <div className="-mx-5 -my-5 p-4 bg-slate-50/50">
+                        <div className="-mx-5 -my-5 p-4 bg-slate-800/50">
                             <ActivityTimeline logs={mappedLogs} />
                         </div>
                     </DetailSection>

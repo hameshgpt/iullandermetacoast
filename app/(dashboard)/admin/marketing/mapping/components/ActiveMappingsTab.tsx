@@ -37,14 +37,14 @@ export function ActiveMappingsTab() {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h3 className="text-lg font-semibold text-slate-900">Active Mappings</h3>
+                    <h3 className="text-lg font-semibold text-slate-100">Active Mappings</h3>
                     <p className="text-sm text-slate-500 mt-1">Manage deterministic and pattern-based attribution rules.</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <button onClick={() => setCsvModalOpen(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50">
+                    <button onClick={() => setCsvModalOpen(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 bg-slate-900 border border-slate-800 rounded-lg hover:bg-slate-800/40">
                         <Upload className="w-4 h-4" /> Import CSV
                     </button>
-                    <button className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50">
+                    <button className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 bg-slate-900 border border-slate-800 rounded-lg hover:bg-slate-800/40">
                         <Download className="w-4 h-4" /> Export
                     </button>
                     <button onClick={() => setAddModalOpen(true)} className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90">
@@ -53,10 +53,10 @@ export function ActiveMappingsTab() {
                 </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm whitespace-nowrap">
-                        <thead className="bg-slate-50 border-b border-slate-200 text-slate-500">
+                        <thead className="bg-slate-800 border-b border-slate-800 text-slate-500">
                             <tr>
                                 <th className="px-6 py-4 font-medium">Carrier</th>
                                 <th className="px-6 py-4 font-medium">Match Type</th>
@@ -67,18 +67,18 @@ export function ActiveMappingsTab() {
                                 <th className="px-6 py-4 font-medium text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-800">
                             {isLoading ? (
                                 <tr><td colSpan={7} className="px-6 py-12 text-center text-slate-500">Loading mappings...</td></tr>
                             ) : mappings.length === 0 ? (
                                 <tr><td colSpan={7} className="px-6 py-12 text-center text-slate-500">No mappings found.</td></tr>
                             ) : mappings.map((m: any) => (
-                                <tr key={m.id} className="hover:bg-slate-50/50">
-                                    <td className="px-6 py-4 font-medium text-slate-900">{m.carrier || 'Unknown'}</td>
+                                <tr key={m.id} className="hover:bg-slate-800/40/50">
+                                    <td className="px-6 py-4 font-medium text-slate-100">{m.carrier || 'Unknown'}</td>
                                     <td className="px-6 py-4">
                                         <div className="flex flex-col gap-1">
-                                            <span className="font-medium text-slate-700">{m.type}</span>
-                                            <span className={`text-xs ${m.confidence === 'High' ? 'text-emerald-600' : 'text-amber-600'}`}>
+                                            <span className="font-medium text-slate-300">{m.type}</span>
+                                            <span className={`text-xs ${m.confidence === 'High' ? 'text-emerald-400' : 'text-amber-300'}`}>
                                                 {m.confidence} Confidence
                                             </span>
                                         </div>
@@ -103,7 +103,7 @@ export function ActiveMappingsTab() {
                                     </td>
                                     <td className="px-6 py-4">
                                         {m.status === 'ACTIVE' ? (
-                                            <span className="inline-flex items-center gap-1.5 text-emerald-700"><CheckCircle2 className="w-4 h-4" /> Active</span>
+                                            <span className="inline-flex items-center gap-1.5 text-emerald-400"><CheckCircle2 className="w-4 h-4" /> Active</span>
                                         ) : (
                                             <span className="inline-flex items-center gap-1.5 text-slate-500"><Archive className="w-4 h-4" /> Ended</span>
                                         )}
@@ -112,7 +112,7 @@ export function ActiveMappingsTab() {
                                         {m.status === 'ACTIVE' && (
                                             <button 
                                                 onClick={() => handleEndClick(m)}
-                                                className="text-red-600 hover:text-red-700 font-medium text-sm"
+                                                className="text-rose-400 hover:text-rose-400 font-medium text-sm"
                                             >
                                                 End Mapping
                                             </button>
@@ -128,28 +128,28 @@ export function ActiveMappingsTab() {
             {/* End Mapping Modal */}
             {isEndModalOpen && selectedMapping && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-                        <div className="p-6 border-b border-slate-100">
-                            <h2 className="text-xl font-semibold text-slate-900">End Mapping</h2>
+                    <div className="bg-slate-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+                        <div className="p-6 border-b border-slate-800">
+                            <h2 className="text-xl font-semibold text-slate-100">End Mapping</h2>
                             <p className="text-sm text-slate-500 mt-1">This preserves historical attribution but stops applying to new spend.</p>
                         </div>
                         <div className="p-6 space-y-4">
-                            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-amber-800">
-                                <AlertCircle className="w-5 h-5 mb-2 text-amber-600" />
+                            <div className="bg-amber-900/30 border border-amber-200 rounded-lg p-4 text-sm text-amber-800">
+                                <AlertCircle className="w-5 h-5 mb-2 text-amber-300" />
                                 <p>You are ending the rule for <strong>{selectedMapping.carrier} ({selectedMapping.type})</strong>.</p>
                                 <p className="mt-1">Future spend matching this rule will fall into Unallocated.</p>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-1">Effective End Date</label>
+                                <label className="block text-sm font-medium text-slate-300 mb-1">Effective End Date</label>
                                 <input 
                                     type="date" 
                                     id="end_date"
-                                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-navy"
+                                    className="w-full px-3 py-2 border border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-navy"
                                     defaultValue={new Date().toISOString().split('T')[0]}
                                 />
                             </div>
                         </div>
-                        <div className="p-6 border-t border-slate-100 flex items-center justify-end gap-3 bg-slate-50">
+                        <div className="p-6 border-t border-slate-800 flex items-center justify-end gap-3 bg-slate-800">
                             <button onClick={() => setEndModalOpen(false)} className="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200 rounded-lg transition-colors">
                                 Cancel
                             </button>

@@ -43,7 +43,7 @@ export default async function AgencyBookPage() {
 
     return (
         <div className="p-6 max-w-7xl mx-auto space-y-6">
-            <h1 className="text-2xl font-semibold text-gray-900">Agency Book Intelligence</h1>
+            <h1 className="text-2xl font-semibold text-slate-100">Agency Book Intelligence</h1>
             <p className="text-sm text-gray-500">Organizational Realized Value & Composition</p>
             
             <BookFreshnessIndicator health={health} />

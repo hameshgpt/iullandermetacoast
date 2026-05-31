@@ -39,8 +39,8 @@ const pct = (n: number) => `${n}%`;
 // ─────────────────────────────────────────────
 // COMMON STYLES
 // ─────────────────────────────────────────────
-const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-[#fafafb]";
-const tableWrapperClass = "bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden";
+const tableHeaderClass = "px-6 py-3.5 text-[12px] font-medium text-slate-400 tracking-wide bg-slate-950/60";
+const tableWrapperClass = "bg-slate-900 rounded-2xl border border-slate-800 sys-tbl-shell overflow-hidden shadow-xl";
 
 // ─────────────────────────────────────────────
 // STAT BAR
@@ -62,8 +62,8 @@ function StatBar({ totals }: { totals: any }) {
         <div className="pt-2 pb-6 mb-2 flex flex-wrap items-center gap-x-10 gap-y-6 px-2 overflow-x-auto">
             {stats.map(s => (
                 <div key={s.label} className="flex-shrink-0">
-                    <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1.5 opacity-90">{s.label}</p>
-                    <p className={`text-2xl tracking-tight font-medium ${s.highlight === 'emerald' ? 'text-emerald-700' : s.highlight === 'navy' ? 'text-slate-900' : 'text-slate-800'}`}>
+                    <p className="text-[12px] font-medium text-slate-400 tracking-wide mb-1.5 opacity-90">{s.label}</p>
+                    <p className={`text-2xl tracking-tight font-medium ${s.highlight === 'emerald' ? 'text-emerald-400' : s.highlight === 'navy' ? 'text-slate-100' : 'text-slate-200'}`}>
                         {s.value}
                     </p>
                 </div>
@@ -89,7 +89,7 @@ function GroupedTable({ rows, mode, isLoading }: GroupedTableProps) {
         <div className={tableWrapperClass}>
             <div className="overflow-x-auto">
                 <table className="min-w-full text-left align-middle border-collapse">
-                    <thead className="border-b border-slate-100">
+                    <thead className="border-b border-slate-800">
                         <tr>
                             {mode === 'carrier' && <th className={`${tableHeaderClass} whitespace-nowrap`}>Previous Carrier</th>}
                             {mode === 'campaign' && <th className={`${tableHeaderClass} whitespace-nowrap`}>Campaign</th>}
@@ -109,32 +109,32 @@ function GroupedTable({ rows, mode, isLoading }: GroupedTableProps) {
                             <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>CB</th>
                         </tr>
                     </thead>
-                    <tbody className="bg-transparent divide-y divide-slate-50">
+                    <tbody className="bg-transparent divide-y divide-slate-800">
                         {rows.map((row, i) => (
-                            <tr key={i} className="hover:bg-slate-50/50 transition-colors">
+                            <tr key={i} className="hover:bg-slate-800/40 transition-colors">
                                 {(mode === 'carrier' || mode === 'carrier_campaign') && (
-                                    <td className="px-6 py-4 font-medium text-[14px] text-slate-800 whitespace-nowrap max-w-[180px] truncate">{row.group_key}</td>
+                                    <td className="px-6 py-4 font-medium text-[14px] text-slate-200 whitespace-nowrap max-w-[180px] truncate">{row.group_key}</td>
                                 )}
                                 {(mode === 'campaign' || mode === 'carrier_campaign') && (
-                                    <td className="px-6 py-4 font-medium text-[14px] text-slate-800 whitespace-nowrap max-w-[180px] truncate">{mode === 'carrier_campaign' ? row.group_key_2 : row.group_key}</td>
+                                    <td className="px-6 py-4 font-medium text-[14px] text-slate-200 whitespace-nowrap max-w-[180px] truncate">{mode === 'carrier_campaign' ? row.group_key_2 : row.group_key}</td>
                                 )}
-                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.application_count}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-500">{row.policy_count}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">{row.application_count}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium text-slate-400">{row.policy_count}</td>
                                 <td className="px-6 py-4 text-[14px] text-right font-medium">
-                                    <span className={row.placement_rate >= 50 ? 'text-emerald-700' : row.placement_rate >= 25 ? 'text-amber-600' : 'text-slate-400'}>
+                                    <span className={row.placement_rate >= 50 ? 'text-emerald-400' : row.placement_rate >= 25 ? 'text-amber-400' : 'text-slate-500'}>
                                         {pct(row.placement_rate)}
                                     </span>
                                 </td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.annual_premium)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-700">{fmt(row.placed_premium)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-800">{fmt(row.est_agency_gross)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.est_agent_commission)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-900">{fmt(row.est_net_margin)}</td>
-                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-500">{fmt(row.paid_commission)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.annual_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-emerald-400">{fmt(row.placed_premium)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-200">{fmt(row.est_agency_gross)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.est_agent_commission)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-100">{fmt(row.est_net_margin)}</td>
+                                <td className="px-6 py-4 text-[14px] text-right font-medium tracking-tight text-slate-400">{fmt(row.paid_commission)}</td>
                                 <td className="px-6 py-4 text-[14px] text-right font-medium">
                                     {row.chargeback_count > 0
-                                        ? <span className="text-red-500">{row.chargeback_count}</span>
-                                        : <span className="text-slate-300">—</span>}
+                                        ? <span className="text-rose-400">{row.chargeback_count}</span>
+                                        : <span className="text-slate-600">—</span>}
                                 </td>
                             </tr>
                         ))}
@@ -155,7 +155,7 @@ function DealGrainTable({ rows, isLoading }: { rows: DealGrainRow[]; isLoading: 
         <div className={tableWrapperClass}>
             <div className="overflow-x-auto">
                 <table className="min-w-full text-left align-middle border-collapse">
-                    <thead className="border-b border-slate-100">
+                    <thead className="border-b border-slate-800">
                         <tr>
                             <th className={`${tableHeaderClass} whitespace-nowrap`}>Date</th>
                             <th className={`${tableHeaderClass} whitespace-nowrap`}>Campaign</th>
@@ -169,20 +169,20 @@ function DealGrainTable({ rows, isLoading }: { rows: DealGrainRow[]; isLoading: 
                             <th className={`${tableHeaderClass} text-right whitespace-nowrap`}>CB</th>
                         </tr>
                     </thead>
-                    <tbody className="bg-transparent divide-y divide-slate-50">
+                    <tbody className="bg-transparent divide-y divide-slate-800">
                         {rows.map(r => (
-                            <tr key={r.application_id} className="hover:bg-slate-50/50 transition-colors">
-                                <td className="px-6 py-4 text-[13px] text-slate-400 whitespace-nowrap">{new Date(r.application_created_at).toLocaleDateString()}</td>
-                                <td className="px-6 py-4 text-[14px] text-slate-800 font-medium max-w-[130px] truncate">{r.utm_campaign}</td>
-                                <td className="px-6 py-4 text-[14px] text-slate-700 font-medium max-w-[130px] truncate">{r.previous_carrier_name}</td>
-                                <td className="px-6 py-4 text-[14px] text-slate-600 max-w-[120px] truncate">{r.agent_name ?? '—'}</td>
-                                <td className="px-6 py-4 text-[13px] text-slate-500">{r.product_type ?? '—'}</td>
+                            <tr key={r.application_id} className="hover:bg-slate-800/40 transition-colors">
+                                <td className="px-6 py-4 text-[13px] text-slate-500 whitespace-nowrap">{new Date(r.application_created_at).toLocaleDateString()}</td>
+                                <td className="px-6 py-4 text-[14px] text-slate-200 font-medium max-w-[130px] truncate">{r.utm_campaign}</td>
+                                <td className="px-6 py-4 text-[14px] text-slate-300 font-medium max-w-[130px] truncate">{r.previous_carrier_name}</td>
+                                <td className="px-6 py-4 text-[14px] text-slate-400 max-w-[120px] truncate">{r.agent_name ?? '—'}</td>
+                                <td className="px-6 py-4 text-[13px] text-slate-400">{r.product_type ?? '—'}</td>
                                 <td className="px-6 py-4"><StatusPill value={r.policy_status} /></td>
-                                <td className="px-6 py-4 text-[14px] text-right tracking-tight font-medium text-slate-500">{fmt(Number(r.annual_premium))}</td>
-                                <td className="px-6 py-4 text-[14px] text-right tracking-tight font-medium text-emerald-700">{fmt(Number(r.placed_annual_premium))}</td>
-                                <td className="px-6 py-4 text-[14px] text-right tracking-tight font-medium text-slate-900">{fmt(Number(r.est_net_margin))}</td>
+                                <td className="px-6 py-4 text-[14px] text-right tracking-tight font-medium text-slate-400">{fmt(Number(r.annual_premium))}</td>
+                                <td className="px-6 py-4 text-[14px] text-right tracking-tight font-medium text-emerald-400">{fmt(Number(r.placed_annual_premium))}</td>
+                                <td className="px-6 py-4 text-[14px] text-right tracking-tight font-medium text-slate-100">{fmt(Number(r.est_net_margin))}</td>
                                 <td className="px-6 py-4 text-[13px] text-center font-medium">
-                                    {r.is_chargeback ? <span className="text-red-500">CB</span> : <span className="text-slate-300">—</span>}
+                                    {r.is_chargeback ? <span className="text-rose-400">CB</span> : <span className="text-slate-600">—</span>}
                                 </td>
                             </tr>
                         ))}
@@ -195,11 +195,11 @@ function DealGrainTable({ rows, isLoading }: { rows: DealGrainRow[]; isLoading: 
 
 function StatusPill({ value }: { value: string }) {
     const color =
-        value === 'IN_FORCE' || value === 'APPROVED' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-        value === 'PENDING_OPS_VERIFICATION' ? 'bg-amber-50 text-amber-700 border-amber-200' :
-        value === 'NO_POLICY' || value === 'NO_COMMISSION' ? 'bg-slate-50 text-slate-400 border-slate-200' :
-        value === 'CHARGEBACK' || value === 'DECLINED' ? 'bg-red-50 text-red-600 border-red-200' :
-        'bg-slate-50 text-slate-500 border-slate-200';
+        value === 'IN_FORCE' || value === 'APPROVED' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' :
+        value === 'PENDING_OPS_VERIFICATION' ? 'bg-amber-500/10 text-amber-300 border-amber-500/30' :
+        value === 'NO_POLICY' || value === 'NO_COMMISSION' ? 'bg-slate-800 text-slate-400 border-slate-700' :
+        value === 'CHARGEBACK' || value === 'DECLINED' ? 'bg-rose-500/10 text-rose-400 border-rose-500/30' :
+        'bg-slate-800 text-slate-400 border-slate-700';
     return <span className={`text-[11px] font-medium px-2.5 py-1 rounded-full border whitespace-nowrap ${color}`}>{value.replace(/_/g, ' ')}</span>;
 }
 
@@ -208,11 +208,11 @@ function TableSkeleton() {
         <div className={tableWrapperClass}>
             <div className="animate-pulse">
                 {[0,1,2,3,4].map(i => (
-                    <div key={i} className="flex gap-6 px-6 py-5 border-b border-slate-50">
-                        <div className="h-2.5 bg-slate-100 rounded w-1/5" />
-                        <div className="h-2.5 bg-slate-100 rounded w-1/5" />
-                        <div className="h-2.5 bg-slate-100 rounded w-1/5" />
-                        <div className="h-2.5 bg-slate-100 rounded w-1/5" />
+                    <div key={i} className="flex gap-6 px-6 py-5 border-b border-slate-800">
+                        <div className="h-2.5 bg-slate-700 rounded w-1/5" />
+                        <div className="h-2.5 bg-slate-700 rounded w-1/5" />
+                        <div className="h-2.5 bg-slate-700 rounded w-1/5" />
+                        <div className="h-2.5 bg-slate-700 rounded w-1/5" />
                     </div>
                 ))}
             </div>
@@ -224,9 +224,9 @@ function EmptyTableState() {
     return (
         <div className={tableWrapperClass}>
             <div className="py-16 px-6 text-center flex flex-col items-center">
-                <BarChart2 className="w-8 h-8 text-slate-300 mx-auto mb-3 opacity-30" />
-                <p className="text-[14px] font-medium text-slate-600 mb-0.5">No replacement data yet.</p>
-                <p className="text-[13px] text-slate-500 max-w-md mx-auto mt-2">Once policies are placed with prior-carrier information, this report will show which carrier replacement sources produce premium, margin, and chargebacks.</p>
+                <BarChart2 className="w-8 h-8 text-slate-600 mx-auto mb-3 opacity-30" />
+                <p className="text-[14px] font-medium text-slate-400 mb-0.5">No replacement data yet.</p>
+                <p className="text-[13px] text-slate-400 max-w-md mx-auto mt-2">Once policies are placed with prior-carrier information, this report will show which carrier replacement sources produce premium, margin, and chargebacks.</p>
             </div>
         </div>
     );
@@ -323,9 +323,9 @@ export default function InterceptReportingPage() {
     if (!isOps) {
         return (
             <div className="flex flex-col items-center justify-center py-24 text-center">
-                <Target className="w-10 h-10 text-slate-300 mb-4" />
-                <h1 className="text-xl font-bold text-slate-700 mb-1">Restricted</h1>
-                <p className="text-slate-500 text-sm">Attribution reporting is restricted to operations staff.</p>
+                <Target className="w-10 h-10 text-slate-600 mb-4" />
+                <h1 className="text-xl font-bold text-slate-300 mb-1">Restricted</h1>
+                <p className="text-slate-400 text-sm">Attribution reporting is restricted to operations staff.</p>
             </div>
         );
     }
@@ -412,7 +412,7 @@ export default function InterceptReportingPage() {
 
             {/* Tabs & Content Container */}
             <div>
-                <div className="flex items-center gap-1 mb-6 border-b border-slate-200">
+                <div className="flex items-center gap-1 mb-6 border-b border-slate-800">
                     {TABS.map(tab => {
                         const Icon = tab.icon;
                         const active = activeTab === tab.id;
@@ -422,8 +422,8 @@ export default function InterceptReportingPage() {
                                 onClick={() => updateUrl({ tab: tab.id })}
                                 className={`flex items-center gap-2 px-5 py-3 text-[13px] transition-all border-b-2 -mb-px ${
                                     active
-                                        ? 'border-brand-navy text-slate-900 font-medium'
-                                        : 'border-transparent text-slate-500 font-medium hover:text-slate-800'
+                                        ? 'border-emerald-400 text-slate-100 font-medium'
+                                        : 'border-transparent text-slate-400 font-medium hover:text-slate-200'
                                 }`}
                             >
                                 <Icon className="w-4 h-4" />
@@ -439,7 +439,7 @@ export default function InterceptReportingPage() {
                             value={localCarrier}
                             onChange={e => handleCarrierChange(e.target.value)}
                             placeholder="Prior Carrier..."
-                            className="w-40 px-3 py-1.5 bg-transparent border-0 border-b border-slate-200 text-[13px] font-medium placeholder:text-slate-400 focus:outline-none focus:border-brand-navy transition-colors"
+                            className="w-40 px-3 py-1.5 bg-transparent border-0 border-b border-slate-700 text-[13px] font-medium text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-emerald-400 transition-colors"
                         />
                         <button
                             onClick={() => {
@@ -448,7 +448,7 @@ export default function InterceptReportingPage() {
                                 else if (activeTab === 'campaign') exportGrouped(byCampaign, 'by_campaign');
                                 else exportGrouped(byCarrierCampaign, 'carrier_campaign');
                             }}
-                            className="flex items-center gap-1.5 text-[12px] font-medium text-slate-500 hover:text-slate-800 px-3 py-1.5 transition-colors"
+                            className="flex items-center gap-1.5 text-[12px] font-medium text-slate-400 hover:text-slate-200 px-3 py-1.5 transition-colors"
                         >
                             <Download className="w-4 h-4" /> Export
                         </button>

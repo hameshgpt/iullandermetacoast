@@ -77,10 +77,10 @@ export function BookAlertsPanel({ initialAlerts, userRole, defaultScope }: { ini
     const renderAlerts = (alertList: any[], listType: 'ACTIVE' | 'HISTORY') => {
         if (alertList.length === 0) {
             return (
-                <div className="p-8 text-center bg-gray-50 rounded-lg border border-gray-200">
-                    <ShieldCheck className="mx-auto h-12 w-12 text-gray-400" />
-                    <h3 className="mt-2 text-sm font-medium text-gray-900">No {listType.toLowerCase()} alerts</h3>
-                    <p className="mt-1 text-sm text-gray-500">All clear on the executive front.</p>
+                <div className="p-8 text-center bg-slate-800 rounded-lg border border-slate-800">
+                    <ShieldCheck className="mx-auto h-12 w-12 text-slate-500" />
+                    <h3 className="mt-2 text-sm font-medium text-slate-100">No {listType.toLowerCase()} alerts</h3>
+                    <p className="mt-1 text-sm text-slate-400">All clear on the executive front.</p>
                 </div>
             );
         }
@@ -89,15 +89,15 @@ export function BookAlertsPanel({ initialAlerts, userRole, defaultScope }: { ini
             <div className="grid grid-cols-1 gap-4">
                 {alertList.map(alert => {
                     let Icon = Info;
-                    let bgColor = 'bg-blue-50 border-blue-200';
+                    let bgColor = 'bg-blue-900/30 border-blue-200';
                     let textColor = 'text-blue-800';
                     let iconColor = 'text-blue-500';
 
                     if (alert.severity === 'CRITICAL') {
                         Icon = AlertCircle;
-                        bgColor = 'bg-red-50 border-red-200';
+                        bgColor = 'bg-rose-900/30 border-red-200';
                         textColor = 'text-red-800';
-                        iconColor = 'text-red-500';
+                        iconColor = 'text-rose-400';
                     } else if (alert.severity === 'WARNING') {
                         Icon = AlertTriangle;
                         bgColor = 'bg-yellow-50 border-yellow-200';
@@ -106,9 +106,9 @@ export function BookAlertsPanel({ initialAlerts, userRole, defaultScope }: { ini
                     }
 
                     if (listType === 'HISTORY') {
-                        bgColor = 'bg-gray-50 border-gray-200';
-                        textColor = 'text-gray-800';
-                        iconColor = 'text-gray-400';
+                        bgColor = 'bg-slate-800 border-slate-800';
+                        textColor = 'text-slate-200';
+                        iconColor = 'text-slate-500';
                     }
 
                     return (
@@ -120,7 +120,7 @@ export function BookAlertsPanel({ initialAlerts, userRole, defaultScope }: { ini
                                         <h3 className={`text-sm font-medium ${textColor}`}>
                                             {alert.title}
                                         </h3>
-                                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold tracking-wider ${listType === 'HISTORY' ? 'bg-gray-200 text-gray-600' : 'bg-white/50 text-current'}`}>
+                                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold tracking-wider ${listType === 'HISTORY' ? 'bg-slate-700 text-slate-400' : 'bg-slate-900/50 text-current'}`}>
                                             {alert.status}
                                         </span>
                                     </div>
@@ -136,7 +136,7 @@ export function BookAlertsPanel({ initialAlerts, userRole, defaultScope }: { ini
                             <div className="mt-4 sm:mt-0 flex items-center space-x-2 shrink-0">
                                 <button 
                                     onClick={() => setSelectedAlert(alert)}
-                                    className={`inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md shadow-sm ${listType === 'HISTORY' ? 'text-gray-700 bg-white border-gray-300 hover:bg-gray-50' : `text-${iconColor.split('-')[1]}-700 bg-white hover:bg-${iconColor.split('-')[1]}-50`}`}
+                                    className={`inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md shadow-xl ${listType === 'HISTORY' ? 'text-slate-300 bg-slate-900 border-slate-700 hover:bg-slate-800/40' : `text-${iconColor.split('-')[1]}-700 bg-slate-900 hover:bg-${iconColor.split('-')[1]}-50`}`}
                                 >
                                     <Search className="h-4 w-4 mr-1" />
                                     Details
@@ -146,7 +146,7 @@ export function BookAlertsPanel({ initialAlerts, userRole, defaultScope }: { ini
                                     <button 
                                         onClick={() => handleStatusUpdate(alert.id, 'ACKNOWLEDGED')}
                                         disabled={loading === alert.id}
-                                        className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50"
+                                        className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md shadow-xl text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50"
                                     >
                                         <Check className="h-4 w-4 mr-1" />
                                         Acknowledge
@@ -158,7 +158,7 @@ export function BookAlertsPanel({ initialAlerts, userRole, defaultScope }: { ini
                                         <button 
                                             onClick={() => handleStatusUpdate(alert.id, 'RESOLVED')}
                                             disabled={loading === alert.id}
-                                            className="inline-flex items-center px-3 py-1.5 border border-gray-300 text-xs font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-green-50 focus:outline-none disabled:opacity-50"
+                                            className="inline-flex items-center px-3 py-1.5 border border-slate-700 text-xs font-medium rounded-md shadow-xl text-slate-300 bg-slate-900 hover:bg-green-50 focus:outline-none disabled:opacity-50"
                                         >
                                             <ShieldCheck className="h-4 w-4 mr-1 text-green-600" />
                                             Resolve
@@ -166,9 +166,9 @@ export function BookAlertsPanel({ initialAlerts, userRole, defaultScope }: { ini
                                         <button 
                                             onClick={() => handleStatusUpdate(alert.id, 'DISMISSED')}
                                             disabled={loading === alert.id}
-                                            className="inline-flex items-center px-3 py-1.5 border border-gray-300 text-xs font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-red-50 focus:outline-none disabled:opacity-50"
+                                            className="inline-flex items-center px-3 py-1.5 border border-slate-700 text-xs font-medium rounded-md shadow-xl text-slate-300 bg-slate-900 hover:bg-rose-900/30 focus:outline-none disabled:opacity-50"
                                         >
-                                            <X className="h-4 w-4 mr-1 text-red-600" />
+                                            <X className="h-4 w-4 mr-1 text-rose-400" />
                                             Dismiss
                                         </button>
                                     </>
@@ -182,12 +182,12 @@ export function BookAlertsPanel({ initialAlerts, userRole, defaultScope }: { ini
     };
 
     return (
-        <div className="space-y-4 mb-8 bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-            <div className="flex items-center justify-between border-b border-gray-200 pb-4">
+        <div className="space-y-4 mb-8 bg-slate-900 p-6 rounded-xl border border-slate-800 shadow-xl">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
                 <div className="flex space-x-8">
                     <button
                         onClick={() => setActiveTab('ACTIVE')}
-                        className={`pb-4 text-sm font-medium border-b-2 -mb-[17px] transition-colors ${activeTab === 'ACTIVE' ? 'border-indigo-500 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'}`}
+                        className={`pb-4 text-sm font-medium border-b-2 -mb-[17px] transition-colors ${activeTab === 'ACTIVE' ? 'border-indigo-500 text-indigo-600' : 'border-transparent text-slate-400 hover:text-slate-300 hover:border-slate-700'}`}
                     >
                         Active Alerts
                         {alerts.length > 0 && (
@@ -198,14 +198,14 @@ export function BookAlertsPanel({ initialAlerts, userRole, defaultScope }: { ini
                     </button>
                     <button
                         onClick={() => setActiveTab('HISTORY')}
-                        className={`pb-4 text-sm font-medium border-b-2 -mb-[17px] transition-colors ${activeTab === 'HISTORY' ? 'border-gray-900 text-gray-900' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'}`}
+                        className={`pb-4 text-sm font-medium border-b-2 -mb-[17px] transition-colors ${activeTab === 'HISTORY' ? 'border-gray-900 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-300 hover:border-slate-700'}`}
                     >
                         Alert History
                     </button>
                     {isAdmin && (
                         <button
                             onClick={() => setActiveTab('TUNING')}
-                            className={`pb-4 text-sm font-medium border-b-2 -mb-[17px] transition-colors ${activeTab === 'TUNING' ? 'border-orange-500 text-orange-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'}`}
+                            className={`pb-4 text-sm font-medium border-b-2 -mb-[17px] transition-colors ${activeTab === 'TUNING' ? 'border-orange-500 text-orange-600' : 'border-transparent text-slate-400 hover:text-slate-300 hover:border-slate-700'}`}
                         >
                             Rule Tuning
                         </button>
@@ -216,7 +216,7 @@ export function BookAlertsPanel({ initialAlerts, userRole, defaultScope }: { ini
             <div className="pt-4">
                 {activeTab === 'ACTIVE' && renderAlerts(alerts, 'ACTIVE')}
                 {activeTab === 'HISTORY' && (
-                    historyLoading ? <div className="text-gray-500 text-sm py-4">Loading history...</div> : renderAlerts(historyAlerts, 'HISTORY')
+                    historyLoading ? <div className="text-slate-400 text-sm py-4">Loading history...</div> : renderAlerts(historyAlerts, 'HISTORY')
                 )}
                 {activeTab === 'TUNING' && isAdmin && <BookAlertTuningPanel />}
             </div>

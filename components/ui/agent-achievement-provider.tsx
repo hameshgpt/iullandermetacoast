@@ -72,25 +72,25 @@ export function AgentAchievementProvider() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: -50 }}
           transition={{ type: "spring", damping: 20, stiffness: 300 }}
-          className={`relative z-[100] pointer-events-auto bg-white dark:bg-zinc-900 border overflow-hidden rounded-2xl shadow-2xl flex flex-col items-center justify-center p-8 text-center max-w-md w-full ${isLarge ? 'border-primary shadow-primary/20 ring-4 ring-primary/10' : 'border-zinc-200 dark:border-zinc-800'}`}
+          className={`relative z-[100] pointer-events-auto bg-slate-900 border overflow-hidden rounded-2xl shadow-2xl flex flex-col items-center justify-center p-8 text-center max-w-md w-full ${isLarge ? 'border-primary shadow-primary/20 ring-4 ring-primary/10' : 'border-slate-800'}`}
         >
           {/* Subtle background glow */}
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none" />
 
-          <button onClick={handleClose} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">
+          <button onClick={handleClose} className="absolute top-4 right-4 text-slate-500 hover:text-slate-100 transition-colors">
              <X className="h-5 w-5" />
           </button>
 
-          <div className={`p-4 rounded-full mb-6 ${isLarge ? 'bg-primary/20 text-primary animate-pulse' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white'}`}>
+          <div className={`p-4 rounded-full mb-6 ${isLarge ? 'bg-primary/20 text-primary animate-pulse' : 'bg-slate-800 text-slate-100'}`}>
             <IconToRender className={`h-8 w-8 ${isLarge ? 'text-primary' : ''}`} />
           </div>
 
-          <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white mb-2">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-100 mb-2">
              Milestone Reached!
           </h2>
           
-          <p className="text-zinc-600 dark:text-zinc-400 mb-6">
-             You successfully unlocked <strong className="text-zinc-900 dark:text-white">{current.achievement_id.replace(/_/g, ' ').toUpperCase()}</strong>. Keep up the tremendous momentum.
+          <p className="text-slate-400 mb-6">
+             You successfully unlocked <strong className="text-slate-100">{current.achievement_id.replace(/_/g, ' ').toUpperCase()}</strong>. Keep up the tremendous momentum.
           </p>
 
           <button 

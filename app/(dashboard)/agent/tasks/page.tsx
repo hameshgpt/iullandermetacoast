@@ -42,22 +42,22 @@ export default function AgentTasksPage() {
         <div className="p-8 max-w-7xl mx-auto space-y-8">
             <div className="flex justify-between items-end">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-900">My Tasks</h1>
-                    <p className="text-sm text-slate-500 mt-1">Your pending actions and required follow-ups.</p>
+                    <h1 className="text-2xl font-bold text-slate-100">My Tasks</h1>
+                    <p className="text-sm text-slate-400 mt-1">Your pending actions and required follow-ups.</p>
                 </div>
             </div>
 
-            <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
-                <table className="min-w-full divide-y divide-slate-200">
-                    <thead className="bg-slate-50">
+            <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+                <table className="min-w-full divide-y divide-slate-800">
+                    <thead className="bg-slate-950/60">
                         <tr>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Priority</th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Type / Title</th>
-                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
-                            <th className="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Priority</th>
+                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Type / Title</th>
+                            <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">Status</th>
+                            <th className="px-6 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className="bg-white divide-y divide-slate-200">
+                    <tbody className="bg-slate-900 divide-y divide-slate-800">
                         {tasks.map(t => (
                             <tr key={t.id}>
                                 <td className="px-6 py-4 whitespace-nowrap">
@@ -65,14 +65,14 @@ export default function AgentTasksPage() {
                                         t.priority === 'CRITICAL' ? 'bg-red-100 text-red-800' :
                                         t.priority === 'HIGH' ? 'bg-orange-100 text-orange-800' :
                                         t.priority === 'MEDIUM' ? 'bg-blue-100 text-blue-800' :
-                                        'bg-slate-100 text-slate-800'
+                                        'bg-slate-800 text-slate-200'
                                     }`}>
                                         {t.priority}
                                     </span>
                                 </td>
                                 <td className="px-6 py-4">
-                                    <div className="text-sm font-medium text-slate-900">{t.title}</div>
-                                    <div className="text-xs text-slate-500">{t.task_type}</div>
+                                    <div className="text-sm font-medium text-slate-100">{t.title}</div>
+                                    <div className="text-xs text-slate-400">{t.task_type}</div>
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap">
                                     <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
@@ -92,7 +92,7 @@ export default function AgentTasksPage() {
                             </tr>
                         ))}
                         {tasks.length === 0 && (
-                            <tr><td colSpan={4} className="px-6 py-4 text-center text-sm text-slate-500">No tasks found.</td></tr>
+                            <tr><td colSpan={4} className="px-6 py-4 text-center text-sm text-slate-400">No tasks found.</td></tr>
                         )}
                     </tbody>
                 </table>

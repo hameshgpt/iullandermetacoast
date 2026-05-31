@@ -23,14 +23,14 @@ export default function PaidMediaMappingPage() {
         <div className="p-8 pb-24 max-w-7xl mx-auto">
             <EntityHeader title="Paid Media Mapping" subtitle="Global control center for campaign attribution rules, DID normalization, and unallocated spend resolution." />
             
-            <div className="mt-8 border-b border-slate-200">
+            <div className="mt-8 border-b border-slate-800">
                 <nav className="-mb-px flex space-x-8" aria-label="Tabs">
                     <button
                         onClick={() => setActiveTab('mappings')}
                         className={`whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm ${
                             activeTab === 'mappings'
-                                ? 'border-brand-navy text-brand-navy'
-                                : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+                                ? 'border-emerald-400 text-slate-100'
+                                : 'border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-600'
                         }`}
                     >
                         Active Mappings
@@ -39,8 +39,8 @@ export default function PaidMediaMappingPage() {
                         onClick={() => setActiveTab('unmapped')}
                         className={`whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm ${
                             activeTab === 'unmapped'
-                                ? 'border-brand-navy text-brand-navy'
-                                : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+                                ? 'border-emerald-400 text-slate-100'
+                                : 'border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-600'
                         }`}
                     >
                         Unmapped Spend Inbox
@@ -49,8 +49,8 @@ export default function PaidMediaMappingPage() {
                         onClick={() => setActiveTab('inventory')}
                         className={`whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm ${
                             activeTab === 'inventory'
-                                ? 'border-brand-navy text-brand-navy'
-                                : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+                                ? 'border-emerald-400 text-slate-100'
+                                : 'border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-600'
                         }`}
                     >
                         Carrier / DID Inventory

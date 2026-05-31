@@ -66,7 +66,7 @@ export function DocumentPanel({ entityType, entityId }: DocumentPanelProps) {
     };
 
     return (
-        <div className="border rounded-lg shadow-sm bg-white">
+        <div className="border rounded-lg shadow-xl bg-slate-900">
             <div className="p-6 border-b flex flex-row items-center justify-between">
                 <h2 className="text-lg font-semibold">Documents</h2>
                 <button className="px-3 py-1 bg-black text-white rounded text-sm" onClick={handleUploadMock} disabled={uploading}>
@@ -87,7 +87,7 @@ export function DocumentPanel({ entityType, entityId }: DocumentPanelProps) {
                                     <p className="text-xs text-muted-foreground">{doc.document_type}</p>
                                 </div>
                                 <div className="space-x-2">
-                                    <a href={doc.file_url} target="_blank" rel="noreferrer" className="px-3 py-1 border rounded text-sm hover:bg-gray-50">
+                                    <a href={doc.file_url} target="_blank" rel="noreferrer" className="px-3 py-1 border rounded text-sm hover:bg-slate-800/40">
                                         View
                                     </a>
                                     <button className="px-3 py-1 bg-red-600 text-white rounded text-sm" onClick={() => handleUnlink(doc.id)}>

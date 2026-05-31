@@ -95,19 +95,19 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
             )}
             
             {/* BLOCK 1: Policy Details */}
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+            <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
+                <div className="bg-slate-800 px-6 py-4 border-b border-slate-800">
                     <h2 className="text-lg font-bold text-brand-navy">1. Policy Details</h2>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Product Type</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Product Type</label>
                         <select
                             name="product_type"
                             required
                             value={formData.product_type}
                             onChange={handleChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="TERM">Term Life</option>
                             <option value="WHOLE_LIFE">Whole Life</option>
@@ -116,13 +116,13 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                         </select>
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Status</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Status</label>
                         <select
                             name="status"
                             required
                             value={formData.status}
                             onChange={handleChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="STARTED">Started</option>
                             <option value="SUBMITTED">Submitted</option>
@@ -134,13 +134,13 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
             </div>
 
             {/* BLOCK 2: Financials */}
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+            <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
+                <div className="bg-slate-800 px-6 py-4 border-b border-slate-800">
                     <h2 className="text-lg font-bold text-brand-navy">2. Financials</h2>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Face Amount ($)</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Face Amount ($)</label>
                         <input
                             type="number"
                             name="face_amount"
@@ -148,11 +148,11 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                             step="0.01"
                             value={formData.face_amount}
                             onChange={handleChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100"
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Monthly Premium ($)</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Monthly Premium ($)</label>
                         <input
                             type="number"
                             name="monthly_premium"
@@ -161,28 +161,28 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                             step="0.01"
                             value={formData.monthly_premium}
                             onChange={handleChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 bg-brand-navy/5 text-brand-navy font-bold"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 bg-brand-navy/5 text-brand-navy font-bold"
                         />
                     </div>
                 </div>
             </div>
 
             {/* BLOCK 3: Prior Coverage Analysis */}
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+            <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
+                <div className="bg-slate-800 px-6 py-4 border-b border-slate-800 flex items-center justify-between">
                     <div>
                         <h2 className="text-lg font-bold text-brand-navy">3. Prior Coverage Analysis</h2>
                     </div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 shadow-sm">Optional</span>
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded border border-slate-800 shadow-xl">Optional</span>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Prior Carrier</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Prior Carrier</label>
                         <select
                             name="previous_carrier_id"
                             value={formData.previous_carrier_id}
                             onChange={handleChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="">-- Select Prior Carrier --</option>
                             {interceptCarriers.map((c: any) => (
@@ -192,19 +192,19 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                     </div>
                     {isOtherSelected && (
                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Specify Prior Carrier</label>
+                            <label className="block text-sm font-semibold leading-6 text-slate-100">Specify Prior Carrier</label>
                             <input
                                 type="text"
                                 name="previous_carrier_raw"
                                 value={formData.previous_carrier_raw}
                                 onChange={handleChange}
-                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100"
                                 placeholder="e.g. Mutual of Omaha"
                             />
                         </div>
                     )}
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Prior Face Amount ($)</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Prior Face Amount ($)</label>
                         <input
                             type="number"
                             name="existing_face_amount"
@@ -212,12 +212,12 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                             step="0.01"
                             value={formData.existing_face_amount}
                             onChange={handleChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100"
                             placeholder="100000"
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Prior Monthly Premium ($)</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Prior Monthly Premium ($)</label>
                         <input
                             type="number"
                             name="existing_monthly_premium"
@@ -225,7 +225,7 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                             step="0.01"
                             value={formData.existing_monthly_premium}
                             onChange={handleChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100"
                             placeholder="85.50"
                         />
                     </div>
@@ -234,12 +234,12 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
 
             {/* BLOCK 4: Administrative Workflow */}
             {isEditing && (
-                <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
+                    <div className="bg-slate-800 px-6 py-4 border-b border-slate-800">
                         <h2 className="text-lg font-bold text-brand-navy">4. Administrative Workflow</h2>
                     </div>
                     <div className="p-6">
-                        <div className="flex items-start gap-3 bg-slate-50 border border-slate-200 rounded-md p-4 max-w-2xl">
+                        <div className="flex items-start gap-3 bg-slate-800 border border-slate-800 rounded-md p-4 max-w-2xl">
                             <div className="flex h-6 items-center">
                                 <input
                                     id="referred_to_underwriting"
@@ -247,11 +247,11 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                                     type="checkbox"
                                     checked={formData.referred_to_underwriting}
                                     onChange={handleChange}
-                                    className="h-4 w-4 rounded border-slate-300 text-brand-navy focus:ring-brand-navy"
+                                    className="h-4 w-4 rounded border-slate-700 text-brand-navy focus:ring-brand-navy"
                                 />
                             </div>
-                            <label htmlFor="referred_to_underwriting" className="text-sm text-slate-700">
-                                <span className="font-bold text-slate-900 block">Refer to Underwriting</span>
+                            <label htmlFor="referred_to_underwriting" className="text-sm text-slate-300">
+                                <span className="font-bold text-slate-100 block">Refer to Underwriting</span>
                                 <span className="text-xs text-slate-500 mt-1 block leading-relaxed">Checking this box instantly dispatches system Task creation and logs Underwriting queue assignment securely.</span>
                             </label>
                         </div>
@@ -260,13 +260,13 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
             )}
 
             {/* Footer Actions */}
-            <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-200 mt-8">
+            <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-800 mt-8">
                 {onCancel && (
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={mutation.isPending}
-                        className="rounded-md bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 disabled:opacity-50 hover:text-brand-navy transition-colors"
+                        className="rounded-md bg-slate-900 px-6 py-2.5 text-sm font-semibold text-slate-300 shadow-xl ring-1 ring-inset ring-slate-300 hover:bg-slate-800/40 disabled:opacity-50 hover:text-brand-navy transition-colors"
                     >
                         Cancel
                     </button>
@@ -274,7 +274,7 @@ export function ApplicationForm({ initialData, clientIdOverride, onSuccess, onCa
                 <button
                     type="submit"
                     disabled={mutation.isPending}
-                    className="inline-flex items-center rounded-md bg-brand-navy px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:hover:bg-brand-slate disabled:opacity-50 transition-colors"
+                    className="inline-flex items-center rounded-md bg-brand-navy px-6 py-2.5 text-sm font-bold text-white shadow-xl hover:hover:bg-brand-slate disabled:opacity-50 transition-colors"
                 >
                     {mutation.isPending && <LoadingSpinner size="sm" className="mr-2 text-white" />}
                     {isEditing ? 'Save Application Changes' : 'Draft Application'}

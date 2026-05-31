@@ -58,44 +58,44 @@ export default function AgencyAdminLayout({ children, params }: { children: Reac
             />
 
             {!hasContracts && (
-                <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-center justify-between">
-                    <p className="text-sm font-medium text-amber-800">
+                <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4 flex items-center justify-between">
+                    <p className="text-sm font-medium text-amber-300">
                         Next: Apply agency comp schedule
                     </p>
-                    <Link href={`/admin/agencies/${params.organizationId}/contracts`} className="text-xs font-semibold bg-white border border-amber-200 text-amber-800 px-3 py-1.5 rounded-md hover:bg-amber-100 transition-colors">
+                    <Link href={`/admin/agencies/${params.organizationId}/contracts`} className="text-xs font-semibold bg-slate-800 border border-amber-500/30 text-amber-300 px-3 py-1.5 rounded-md hover:bg-amber-500/10 transition-colors">
                         Go to Agency Comp Schedule
                     </Link>
                 </div>
             )}
 
             {hasContracts && !hasOwner && (
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-center justify-between">
-                    <p className="text-sm font-medium text-blue-800">
+                <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4 flex items-center justify-between">
+                    <p className="text-sm font-medium text-blue-400">
                         Next: Invite the agency owner
                     </p>
-                    <Link href={`/admin/agencies/${params.organizationId}/team`} className="text-xs font-semibold bg-white border border-blue-200 text-blue-800 px-3 py-1.5 rounded-md hover:bg-blue-100 transition-colors">
+                    <Link href={`/admin/agencies/${params.organizationId}/team`} className="text-xs font-semibold bg-slate-800 border border-blue-500/30 text-blue-400 px-3 py-1.5 rounded-md hover:bg-blue-500/10 transition-colors">
                         Go to Team
                     </Link>
                 </div>
             )}
 
-            <div className="border-b border-slate-200">
+            <div className="border-b border-slate-800">
                 <nav className="-mb-px flex space-x-8">
                     <Link
                         href={`/admin/agencies/${params.organizationId}`}
-                        className={`${pathname === `/admin/agencies/${params.organizationId}` ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
+                        className={`${pathname === `/admin/agencies/${params.organizationId}` ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:border-slate-600 hover:text-slate-300'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
                     >
                         Overview
                     </Link>
                     <Link
                         href={`/admin/agencies/${params.organizationId}/contracts`}
-                        className={`${isContracts ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
+                        className={`${isContracts ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:border-slate-600 hover:text-slate-300'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
                     >
                         {orgType === 'MASTER_AGENCY' ? 'Direct Agent Comp' : 'Agency Comp Schedule'}
                     </Link>
                     <Link
                         href={`/admin/agencies/${params.organizationId}/team`}
-                        className={`${isTeam ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-700'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
+                        className={`${isTeam ? 'border-brand-navy text-brand-navy' : 'border-transparent text-slate-500 hover:border-slate-600 hover:text-slate-300'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}
                     >
                         {orgType === 'MASTER_AGENCY' ? 'Internal Team' : 'Agency Team'}
                     </Link>

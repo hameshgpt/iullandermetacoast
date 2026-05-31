@@ -31,7 +31,7 @@ export function AnalyticsFilters({ onFilterChange, hideOrgFilter }: { onFilterCh
     };
 
     return (
-        <div className="bg-white rounded-xl border p-4 shadow-sm mb-6 flex flex-col gap-4">
+        <div className="bg-slate-900 rounded-xl border p-4 shadow-xl mb-6 flex flex-col gap-4">
             <div className="flex gap-4 items-end flex-wrap">
                 {!hideOrgFilter && (
                     <div>
@@ -70,9 +70,9 @@ export function AnalyticsFilters({ onFilterChange, hideOrgFilter }: { onFilterCh
                         <option value="VARIANCE">Variance</option>
                     </select>
                 </div>
-                <button onClick={apply} className="bg-slate-900 text-white px-4 py-1.5 rounded text-sm font-medium hover:bg-slate-800 transition">Apply Filters</button>
+                <button onClick={apply} className="bg-slate-900 text-white px-4 py-1.5 rounded text-sm font-medium hover:bg-slate-800/40 transition">Apply Filters</button>
             </div>
-            <div className="flex gap-4 items-center flex-wrap text-sm text-slate-700">
+            <div className="flex gap-4 items-center flex-wrap text-sm text-slate-300">
                 <label className="flex items-center gap-2"><input type="checkbox" checked={needsAgentAction} onChange={e => setNeedsAgentAction(e.target.checked)} /> Needs Agent Action</label>
                 <label className="flex items-center gap-2"><input type="checkbox" checked={needsOpsAction} onChange={e => setNeedsOpsAction(e.target.checked)} /> Needs Ops Action</label>
                 <label className="flex items-center gap-2"><input type="checkbox" checked={staleOnly} onChange={e => setStaleOnly(e.target.checked)} /> Stale Only ({'>'}14d)</label>

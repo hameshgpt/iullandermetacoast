@@ -14,7 +14,7 @@ export default function AgencyAnalyticsPage() {
     return (
         <div className="p-6 max-w-[1400px] mx-auto">
             <div className="mb-6">
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900">Agency Management Analytics</h1>
+                <h1 className="text-3xl font-bold tracking-tight text-slate-100">Agency Management Analytics</h1>
                 <p className="text-muted-foreground mt-2">Pipeline forecasting and operational capacity for your organization.</p>
             </div>
             

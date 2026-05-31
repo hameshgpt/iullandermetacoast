@@ -60,7 +60,7 @@ function formatPhone(raw: string): string {
 
 function FieldError({ msg }: { msg?: string }) {
     if (!msg) return null;
-    return <p className="mt-1.5 text-xs text-red-500 font-medium">{msg}</p>;
+    return <p className="mt-1.5 text-xs text-red-400 font-medium">{msg}</p>;
 }
 
 
@@ -258,7 +258,7 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
                     id="primary_interest" name="primary_interest"
                     value={formData.primary_interest}
                     onChange={handleChange}
-                    className="form-input bg-white"
+                    className="form-input bg-slate-800"
                 >
                     <option value="">Select range...</option>
                     {SAVINGS_RANGE_OPTIONS.map((opt) => (
@@ -283,7 +283,7 @@ export default function LeadForm({ onSuccess }: LeadFormProps) {
             <FieldError msg={errors.tcpa} />
 
             {apiError && (
-                <p className="text-red-600 text-sm font-medium bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+                <p className="text-red-400 text-sm font-medium bg-red-900/30 border border-red-800 rounded-lg px-4 py-3">
                     {apiError}
                 </p>
             )}

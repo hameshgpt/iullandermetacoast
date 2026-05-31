@@ -44,13 +44,13 @@ export function BookSavedViews({ activeView }: { activeView: string }) {
                     <button
                         key={v.name}
                         onClick={() => handleViewChange(v.name)}
-                        className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors shadow-sm border ${
+                        className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors shadow-xl border ${
                             isActive 
                                 ? 'bg-indigo-50 border-indigo-200 text-indigo-700' 
-                                : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                                : 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800/40 hover:text-slate-100'
                         }`}
                     >
-                        <Icon className={`w-3.5 h-3.5 mr-1.5 ${isActive ? 'text-indigo-500' : 'text-gray-400'}`} />
+                        <Icon className={`w-3.5 h-3.5 mr-1.5 ${isActive ? 'text-indigo-500' : 'text-slate-500'}`} />
                         {v.name}
                     </button>
                 );

@@ -10,7 +10,7 @@ export function BaseAttributionTable({ data, title, columns, renderRow }: any) {
             </div>
             <div className="w-full overflow-auto">
                 <table className="w-full text-sm">
-                    <thead className="bg-gray-50 border-b">
+                    <thead className="bg-slate-800 border-b">
                         <tr>
                             {columns.map((c: string, i: number) => (
                                 <th key={i} className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">{c}</th>
@@ -115,7 +115,7 @@ export function AmbiguousSpendTable({ data }: { data: any[] }) {
         columns={['Date', 'Batch', 'Platform', 'Campaign', 'Spend Amount']} 
         data={data}
         renderRow={(row: any) => (
-            <tr key={row.id} className="border-b transition-colors hover:bg-muted/50 bg-orange-50/30">
+            <tr key={row.id} className="border-b transition-colors hover:bg-muted/50 bg-orange-900/30/30">
                 <td className="p-4 align-middle text-muted-foreground">{new Date(row.spend_date).toLocaleDateString()}</td>
                 <td className="p-4 align-middle">{row.batch_name}</td>
                 <td className="p-4 align-middle">{row.source_platform}</td>

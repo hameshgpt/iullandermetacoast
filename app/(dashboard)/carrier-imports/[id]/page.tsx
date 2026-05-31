@@ -44,7 +44,7 @@ export default function ImportDetailPage({ params }: { params: { id: string } })
 
             <DetailSection title="Job Metadata">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-4">
-                    <DetailField label="Job Reference" value={<span className="font-mono text-xs text-slate-600">{job.id}</span>} />
+                    <DetailField label="Job Reference" value={<span className="font-mono text-xs text-slate-400">{job.id}</span>} />
                     <DetailField label="Carrier" value={job.carrier} />
                     <DetailField label="Uploader" value={job.uploaded_by_name || job.uploaded_by} />
                     <DetailField label="Upload Time" value={new Date(job.created_at).toLocaleString()} />
@@ -52,11 +52,11 @@ export default function ImportDetailPage({ params }: { params: { id: string } })
             </DetailSection>
 
             <div className="mt-8">
-                <h3 className="text-lg font-semibold text-slate-900 mb-4">Row Analysis & Operations Match</h3>
+                <h3 className="text-lg font-semibold text-slate-100 mb-4">Row Analysis & Operations Match</h3>
                 {job.rows ? (
                     <ReconciliationTable jobId={job.id} rows={job.rows} />
                 ) : (
-                    <div className="text-center p-8 bg-slate-50 border border-slate-200 rounded-lg text-slate-500 italic">
+                    <div className="text-center p-8 bg-slate-800 border border-slate-800 rounded-lg text-slate-400 italic">
                         No sub-rows identified or returned by backend matrix.
                     </div>
                 )}

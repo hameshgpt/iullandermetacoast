@@ -57,8 +57,8 @@ export function NotesPanel({ entityType, entityId }: NotesPanelProps) {
     const notes = response?.data?.items || [];
 
     return (
-        <div className="bg-white border text-sm border-slate-200 rounded-lg overflow-hidden flex flex-col max-h-[500px] shadow-sm">
-            <div className="p-4 bg-slate-50 border-b border-slate-200 font-bold text-brand-navy flex items-center justify-between">
+        <div className="bg-slate-900 border text-sm border-slate-800 rounded-lg overflow-hidden flex flex-col max-h-[500px] shadow-xl">
+            <div className="p-4 bg-slate-800 border-b border-slate-800 font-bold text-brand-navy flex items-center justify-between">
                 <span>Activity Timeline ({notes.length})</span>
             </div>
             
@@ -67,21 +67,21 @@ export function NotesPanel({ entityType, entityId }: NotesPanelProps) {
                 
                 <div className="space-y-6 relative z-10">
                     {notes.length === 0 ? (
-                        <div className="text-center text-slate-400 italic py-8 bg-white pl-4 relative">No activity recorded yet.</div>
+                        <div className="text-center text-slate-400 italic py-8 bg-slate-900 pl-4 relative">No activity recorded yet.</div>
                     ) : (
                         notes.map((note: any) => (
                             <div key={note.id} className="relative flex gap-4">
-                                <div className="mt-4 w-4 h-4 rounded-full bg-brand-accent shadow-sm border-2 border-white shrink-0 z-10 ml-0.5"></div>
-                                <div className="bg-white border border-slate-200 rounded-lg p-4 shadow-sm w-[90%] flex-1">
+                                <div className="mt-4 w-4 h-4 rounded-full bg-brand-accent shadow-xl border-2 border-white shrink-0 z-10 ml-0.5"></div>
+                                <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 shadow-xl w-[90%] flex-1">
                                     <div className="flex items-center justify-between mb-2">
                                         <span className="font-semibold text-brand-navy">{note.author_name}</span>
-                                        <span className="text-[11px] text-slate-500 font-mono bg-slate-50 px-2 py-0.5 rounded border border-slate-100 uppercase tracking-wide">
+                                        <span className="text-[11px] text-slate-500 font-mono bg-slate-800 px-2 py-0.5 rounded border border-slate-800 uppercase tracking-wide">
                                             {new Date(note.created_at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
                                         </span>
                                     </div>
-                                    <div className="whitespace-pre-wrap text-slate-700 leading-relaxed text-sm">{note.body}</div>
+                                    <div className="whitespace-pre-wrap text-slate-300 leading-relaxed text-sm">{note.body}</div>
                                     {note.visibility === 'MANAGEMENT_ONLY' && (
-                                        <span className="mt-3 inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-50 text-red-700 border border-red-100">
+                                        <span className="mt-3 inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-900/30 text-rose-400 border border-rose-800/50">
                                             MGT ONLY
                                         </span>
                                     )}
@@ -92,20 +92,20 @@ export function NotesPanel({ entityType, entityId }: NotesPanelProps) {
                 </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-200">
+            <div className="p-4 bg-slate-800 border-t border-slate-800">
                 <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                     <textarea 
                         value={body}
                         onChange={(e) => setBody(e.target.value)}
                         placeholder="Log an activity or note..."
-                        className="w-full text-sm rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy p-3 border resize-none"
+                        className="w-full text-sm rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy p-3 border resize-none"
                         rows={3}
                     />
                     <div className="flex items-center justify-between">
                         <select 
                             value={visibility}
                             onChange={(e) => setVisibility(e.target.value as any)}
-                            className="text-xs py-1.5 px-2 border border-slate-300 rounded focus:ring-brand-navy outline-none bg-white font-medium text-slate-700 shadow-sm"
+                            className="text-xs py-1.5 px-2 border border-slate-700 rounded focus:ring-brand-navy outline-none bg-slate-900 font-medium text-slate-300 shadow-xl"
                         >
                             <option value="PUBLIC">Standard Log</option>
                             <option value="INTERNAL">Agency Internal</option>
@@ -114,7 +114,7 @@ export function NotesPanel({ entityType, entityId }: NotesPanelProps) {
                         <button 
                             type="submit" 
                             disabled={mutation.isPending || !body.trim()}
-                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-brand-slate disabled:opacity-50 transition-all"
+                            className="inline-flex items-center justify-center rounded-md bg-brand-navy px-4 py-2 text-xs font-bold text-white shadow-xl hover:bg-brand-slate disabled:opacity-50 transition-all"
                         >
                             {mutation.isPending ? <LoadingSpinner size="sm" className="mr-2" /> : <MessageSquarePlus className="w-4 h-4 mr-2" />}
                             Post Log

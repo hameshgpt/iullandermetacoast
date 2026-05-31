@@ -18,13 +18,13 @@ export function RepairHistoryTable() {
         });
     }, [searchParams]);
 
-    if (loading) return <div className="h-64 bg-slate-50 rounded-xl border"></div>;
+    if (loading) return <div className="h-64 bg-slate-800 rounded-xl border"></div>;
 
     return (
-        <div className="bg-white border rounded-xl overflow-hidden shadow-sm flex flex-col">
+        <div className="bg-slate-900 border rounded-xl overflow-hidden shadow-xl flex flex-col">
             <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                    <thead className="bg-slate-50 text-slate-500 border-b">
+                    <thead className="bg-slate-800 text-slate-500 border-b">
                         <tr>
                             <th className="px-4 py-3 font-medium">Timestamp</th>
                             <th className="px-4 py-3 font-medium">Status</th>
@@ -36,18 +36,18 @@ export function RepairHistoryTable() {
                     </thead>
                     <tbody className="divide-y">
                         {data.map((row, i) => (
-                            <tr key={i} className="hover:bg-slate-50">
+                            <tr key={i} className="hover:bg-slate-800/40">
                                 <td className="px-4 py-3 whitespace-nowrap text-slate-500">{new Date(row.created_at).toLocaleString()}</td>
                                 <td className="px-4 py-3">
                                     <span className={`px-2 py-0.5 rounded text-xs font-medium border ${
-                                        row.status === 'SUCCEEDED' ? 'bg-emerald-50 text-emerald-700 border-emerald-100' :
-                                        row.status === 'FAILED' ? 'bg-red-50 text-red-700 border-red-100' :
-                                        'bg-amber-50 text-amber-700 border-amber-100'
+                                        row.status === 'SUCCEEDED' ? 'bg-emerald-900/30 text-emerald-400 border-emerald-800/50' :
+                                        row.status === 'FAILED' ? 'bg-rose-900/30 text-rose-400 border-rose-800/50' :
+                                        'bg-amber-900/30 text-amber-300 border-amber-800/50'
                                     }`}>
                                         {row.status}
                                     </span>
                                 </td>
-                                <td className="px-4 py-3 font-medium text-slate-700">{row.repair_type}</td>
+                                <td className="px-4 py-3 font-medium text-slate-300">{row.repair_type}</td>
                                 <td className="px-4 py-3 font-mono text-xs text-slate-500">{row.target_entity_type}</td>
                                 <td className="px-4 py-3 text-slate-600">{row.operator_email || 'Unknown'}</td>
                                 <td className="px-4 py-3 text-right">
@@ -60,20 +60,20 @@ export function RepairHistoryTable() {
             </div>
             
             {selected && (
-                <div className="fixed inset-y-0 right-0 w-1/3 bg-white shadow-2xl border-l flex flex-col z-50">
-                    <div className="p-4 border-b flex justify-between items-center bg-slate-50">
-                        <h3 className="font-semibold text-slate-900">Repair Audit Detail</h3>
+                <div className="fixed inset-y-0 right-0 w-1/3 bg-slate-900 shadow-2xl border-l flex flex-col z-50">
+                    <div className="p-4 border-b flex justify-between items-center bg-slate-800">
+                        <h3 className="font-semibold text-slate-100">Repair Audit Detail</h3>
                         <button onClick={() => setSelected(null)} className="text-slate-400 hover:text-slate-600">×</button>
                     </div>
                     <div className="p-4 flex-1 overflow-y-auto space-y-6">
                         <div>
                             <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Operator Note</h4>
-                            <p className="text-sm bg-slate-50 p-3 rounded border text-slate-700 italic">&quot;{selected.note}&quot;</p>
+                            <p className="text-sm bg-slate-800 p-3 rounded border text-slate-300 italic">&quot;{selected.note}&quot;</p>
                         </div>
                         {selected.error_message && (
                             <div>
-                                <h4 className="text-xs font-semibold text-red-500 uppercase tracking-wider mb-2">Error</h4>
-                                <p className="text-sm bg-red-50 p-3 rounded border border-red-100 text-red-700">{selected.error_message}</p>
+                                <h4 className="text-xs font-semibold text-rose-400 uppercase tracking-wider mb-2">Error</h4>
+                                <p className="text-sm bg-rose-900/30 p-3 rounded border border-rose-800/50 text-rose-400">{selected.error_message}</p>
                             </div>
                         )}
                         <div className="grid grid-cols-2 gap-4">

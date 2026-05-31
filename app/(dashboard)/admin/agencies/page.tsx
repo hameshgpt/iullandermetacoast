@@ -96,7 +96,7 @@ export default function AdminAgenciesPage() {
         }
     }
 
-    if (loading) return <div className="p-8 text-slate-400">Loading directory...</div>;
+    if (loading) return <div className="p-8 text-slate-500">Loading directory...</div>;
 
     return (
         <div className="w-full relative space-y-6" data-testid="admin-agencies-page">
@@ -106,30 +106,30 @@ export default function AdminAgenciesPage() {
                 actions={
                     <button 
                         onClick={() => setShowCreate(!showCreate)}
-                        className="inline-flex items-center justify-center rounded-md bg-white border border-slate-200 px-4 py-2 text-[13px] font-medium text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900 transition-colors"
+                        className="inline-flex items-center justify-center rounded-md bg-slate-800 border border-slate-700 px-4 py-2 text-[13px] font-medium text-slate-300 shadow-sm hover:bg-slate-700 hover:text-slate-100 transition-colors"
                     >
-                        {showCreate ? 'Cancel Session' : <><Plus className="mr-1.5 h-4 w-4 text-slate-400" /> New Agency</>}
+                        {showCreate ? 'Cancel Session' : <><Plus className="mr-1.5 h-4 w-4 text-slate-500" /> New Agency</>}
                     </button>
                 }
             />
 
-            {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm font-medium">{error}</div>}
+            {error && <div className="p-4 bg-red-500/10 text-red-400 rounded-md border border-red-500/30 text-sm font-medium">{error}</div>}
 
             {showCreate && (
-                <div className="bg-transparent rounded-2xl border border-brand-accent/20 border-dashed sys-tbl-shell overflow-hidden p-8 relative">
-                    <h3 className="text-lg font-medium text-slate-800 mb-6">Provision Agency</h3>
+                <div className="bg-transparent rounded-2xl border border-slate-700 border-dashed sys-tbl-shell overflow-hidden p-8 relative">
+                    <h3 className="text-lg font-medium text-slate-200 mb-6">Provision Agency</h3>
                     <form onSubmit={handleCreate} className="grid grid-cols-2 gap-x-6 gap-y-5 max-w-2xl">
                         <div className="col-span-2 sm:col-span-1">
                             <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Common Name</label>
-                            <input required value={name} onChange={e => setName(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-[14px] bg-slate-50/50 focus:bg-white focus:border-brand-navy outline-none transition-all" />
+                            <input required value={name} onChange={e => setName(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-[14px] bg-slate-800 text-slate-200 placeholder-slate-500 focus:bg-slate-700 focus:border-brand-navy outline-none transition-all" />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
                             <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Legal Entity Name</label>
-                            <input value={legalName} onChange={e => setLegalName(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-[14px] bg-slate-50/50 focus:bg-white focus:border-brand-navy outline-none transition-all" placeholder="Optional..." />
+                            <input value={legalName} onChange={e => setLegalName(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-[14px] bg-slate-800 text-slate-200 placeholder-slate-500 focus:bg-slate-700 focus:border-brand-navy outline-none transition-all" placeholder="Optional..." />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
                             <label className="block text-[12px] font-medium text-slate-500 tracking-wide mb-1.5">Organization Type</label>
-                            <select value={orgType} onChange={e => setOrgType(e.target.value)} className="w-full border border-slate-200 rounded-lg p-2.5 text-[14px] bg-slate-50/50 focus:bg-white focus:border-brand-navy outline-none transition-all">
+                            <select value={orgType} onChange={e => setOrgType(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-[14px] bg-slate-800 text-slate-200 focus:bg-slate-700 focus:border-brand-navy outline-none transition-all">
                                 <option value="DOWNLINE_AGENCY">DOWNLINE_AGENCY</option>
                                 <option value="MASTER_AGENCY">MASTER_AGENCY</option>
                             </select>
@@ -144,11 +144,11 @@ export default function AdminAgenciesPage() {
             )}
 
             {!showCreate && agencies.filter(a => a.org_type !== 'MASTER_AGENCY').length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-20 bg-white border border-slate-200 border-dashed rounded-2xl">
-                    <div className="w-12 h-12 bg-brand-navy/5 rounded-xl flex items-center justify-center mb-4">
+                <div className="flex flex-col items-center justify-center py-20 bg-slate-900 border border-slate-800 border-dashed rounded-2xl">
+                    <div className="w-12 h-12 bg-brand-navy/10 rounded-xl flex items-center justify-center mb-4">
                         <Plus className="w-6 h-6 text-brand-navy/60" />
                     </div>
-                    <h3 className="text-sm font-semibold text-slate-900 mb-1">No agencies yet</h3>
+                    <h3 className="text-sm font-semibold text-slate-100 mb-1">No agencies yet</h3>
                     <p className="text-[13px] text-slate-500 mb-6 text-center max-w-md">
                         No agencies yet. Create your first downline agency to begin setting comp schedules, inviting agency owners, and onboarding managers/agents.
                     </p>
@@ -160,10 +160,10 @@ export default function AdminAgenciesPage() {
                     </button>
                 </div>
             ) : (
-                <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden">
+                <div className="bg-slate-900 rounded-2xl border border-slate-800 sys-tbl-shell overflow-hidden shadow-xl">
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm text-left align-middle border-collapse">
-                        <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                        <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-500 font-medium tracking-wide text-[12px]">
                             <tr>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Organization</th>
                                 <th className="px-6 py-3.5 whitespace-nowrap">Type</th>
@@ -172,30 +172,30 @@ export default function AdminAgenciesPage() {
                                 <th className="px-6 py-3.5 whitespace-nowrap text-right">Controls</th>
                             </tr>
                         </thead>
-                        <tbody className="bg-transparent divide-y divide-slate-50">
+                        <tbody className="bg-transparent divide-y divide-slate-800">
                             {agencies.map(a => (
-                                <tr key={a.id} className="hover:bg-slate-50/50 transition-colors duration-200">
+                                <tr key={a.id} className="hover:bg-slate-800/40 transition-colors duration-200">
                                     <td className="px-6 py-4">
-                                        <div className="font-medium text-[14px] text-slate-800 tracking-tight">{a.name}</div>
+                                        <div className="font-medium text-[14px] text-slate-200 tracking-tight">{a.name}</div>
                                         <div className="text-[12px] font-normal text-slate-500 mt-0.5">{a.legal_name || 'No Legal Name'}</div>
                                     </td>
                                     <td className="px-6 py-4">
-                                        <span className={`inline-flex px-2.5 py-1 rounded-md text-[11px] font-medium border ${a.org_type === 'MASTER_AGENCY' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-slate-50 text-slate-600 border-slate-200'}`}>
+                                        <span className={`inline-flex px-2.5 py-1 rounded-md text-[11px] font-medium border ${a.org_type === 'MASTER_AGENCY' ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>
                                             {a.org_type}
                                         </span>
                                     </td>
                                     <td className="px-6 py-4">
-                                        <div className="text-[13px] text-slate-600">
+                                        <div className="text-[13px] text-slate-400">
                                             {a.parent_name ? `Reports to: ${a.parent_name}` : 'Root Node'}
                                         </div>
                                     </td>
                                     <td className="px-6 py-4">
                                         {a.is_active ? (
-                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                                                 Active
                                             </span>
                                         ) : (
-                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-50 text-slate-500 border border-slate-200/60">
+                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-800 text-slate-500 border border-slate-700">
                                                 Disabled
                                             </span>
                                         )}
@@ -203,7 +203,7 @@ export default function AdminAgenciesPage() {
                                     <td className="px-6 py-4 text-right space-x-2">
                                         <button 
                                             onClick={() => toggleStatus(a.id, a.is_active)} 
-                                            className={`text-[12px] font-medium px-3 py-1.5 rounded-md shadow-sm transition-colors border ${a.is_active ? 'text-red-600 hover:text-red-700 bg-white hover:bg-red-50 border-red-200' : 'text-slate-600 hover:text-slate-700 bg-white hover:bg-slate-50 border-slate-200'}`}
+                                            className={`text-[12px] font-medium px-3 py-1.5 rounded-md shadow-sm transition-colors border ${a.is_active ? 'text-red-400 hover:text-red-300 bg-slate-800 hover:bg-red-500/10 border-red-500/30' : 'text-slate-400 hover:text-slate-300 bg-slate-800 hover:bg-slate-700 border-slate-700'}`}
                                         >
                                             {a.is_active ? 'Disable' : 'Reactivate'}
                                         </button>

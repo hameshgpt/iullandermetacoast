@@ -12,11 +12,11 @@ export function PersistencyCohortTable({ scope = 'admin' }: { scope?: 'admin' | 
     }, [searchParams, scope]);
 
     return (
-        <div className="bg-white border rounded-xl overflow-hidden shadow-sm mb-6">
-            <div className="px-4 py-3 border-b bg-slate-50"><h3 className="font-semibold text-slate-900">Persistency Cohorts (By Issue Month)</h3></div>
+        <div className="bg-slate-900 border rounded-xl overflow-hidden shadow-xl mb-6">
+            <div className="px-4 py-3 border-b bg-slate-800"><h3 className="font-semibold text-slate-100">Persistency Cohorts (By Issue Month)</h3></div>
             <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                    <thead className="bg-white text-slate-500 border-b">
+                    <thead className="bg-slate-900 text-slate-500 border-b">
                         <tr>
                             <th className="px-4 py-3 font-medium">Cohort Month</th>
                             <th className="px-4 py-3 font-medium">Issued</th>
@@ -30,8 +30,8 @@ export function PersistencyCohortTable({ scope = 'admin' }: { scope?: 'admin' | 
                     </thead>
                     <tbody className="divide-y">
                         {data.map((row, i) => (
-                            <tr key={i} className="hover:bg-slate-50">
-                                <td className="px-4 py-3 font-medium text-slate-900">{new Date(row.cohort_month).toLocaleString('default', { month: 'short', year: 'numeric' })}</td>
+                            <tr key={i} className="hover:bg-slate-800/40">
+                                <td className="px-4 py-3 font-medium text-slate-100">{new Date(row.cohort_month).toLocaleString('default', { month: 'short', year: 'numeric' })}</td>
                                 <td className="px-4 py-3">{row.issued_count}</td>
                                 <td className="px-4 py-3">{row.perc_30d ? `${row.perc_30d}%` : '-'} <span className="text-xs text-slate-400">({row.retained_30d}/{row.eligible_30d})</span></td>
                                 <td className="px-4 py-3">{row.perc_60d ? `${row.perc_60d}%` : '-'} <span className="text-xs text-slate-400">({row.retained_60d}/{row.eligible_60d})</span></td>

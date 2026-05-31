@@ -17,8 +17,8 @@ export default async function ExceptionsPage() {
     return (
         <div className="p-8 max-w-7xl mx-auto space-y-8">
             <div>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900">Exception Operations Hub</h1>
-                <p className="text-slate-500 mt-1">Deterministic anomaly queues and operator repair surfaces.</p>
+                <h1 className="text-2xl font-bold tracking-tight text-slate-100">Exception Operations Hub</h1>
+                <p className="text-slate-400 mt-1">Deterministic anomaly queues and operator repair surfaces.</p>
             </div>
             
             <ExceptionOverviewCards />
@@ -27,17 +27,17 @@ export default async function ExceptionsPage() {
             
             <div className="space-y-12">
                 <section>
-                    <h2 className="text-lg font-semibold text-slate-900 mb-4 border-b pb-2">Case & Pipeline Exceptions</h2>
+                    <h2 className="text-lg font-semibold text-slate-100 mb-4 border-b border-slate-800 pb-2">Case & Pipeline Exceptions</h2>
                     <CaseExceptionsTable />
                 </section>
                 
                 <section>
-                    <h2 className="text-lg font-semibold text-slate-900 mb-4 border-b pb-2">Financial & Payout Exceptions</h2>
+                    <h2 className="text-lg font-semibold text-slate-100 mb-4 border-b border-slate-800 pb-2">Financial & Payout Exceptions</h2>
                     <PayoutExceptionsTable />
                 </section>
                 
                 <section>
-                    <h2 className="text-lg font-semibold text-slate-900 mb-4 border-b pb-2">Job & Automation Exceptions</h2>
+                    <h2 className="text-lg font-semibold text-slate-100 mb-4 border-b border-slate-800 pb-2">Job & Automation Exceptions</h2>
                     <div className="space-y-6">
                         <JobExceptionsTable />
                         <AutomationExceptionsTable />
@@ -45,7 +45,7 @@ export default async function ExceptionsPage() {
                 </section>
                 
                 <section>
-                    <h2 className="text-lg font-semibold text-slate-900 mb-4 border-b pb-2">Data Integrity Exceptions</h2>
+                    <h2 className="text-lg font-semibold text-slate-100 mb-4 border-b border-slate-800 pb-2">Data Integrity Exceptions</h2>
                     <IntegrityExceptionsTable />
                 </section>
             </div>

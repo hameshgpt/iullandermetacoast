@@ -25,7 +25,7 @@ export default function AgencyCompReviewPage() {
         }
     }
 
-    if (loading) return <div className="p-8 text-slate-400">Loading queue...</div>;
+    if (loading) return <div className="p-8 text-slate-500">Loading queue...</div>;
 
     return (
         <div className="w-full relative space-y-6">
@@ -36,9 +36,9 @@ export default function AgencyCompReviewPage() {
 
             {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm">{error}</div>}
 
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
                 <table className="w-full text-sm text-left align-middle border-collapse">
-                    <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-400 font-medium tracking-wide text-[12px]">
+                    <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-500 font-medium tracking-wide text-[12px]">
                         <tr>
                             <th className="px-6 py-3.5 whitespace-nowrap">Agent / Client</th>
                             <th className="px-6 py-3.5 whitespace-nowrap">Carrier / Product</th>
@@ -46,18 +46,18 @@ export default function AgencyCompReviewPage() {
                             <th className="px-6 py-3.5 whitespace-nowrap">Reason</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-800">
                         {items.map(item => (
-                            <tr key={item.id} className="hover:bg-slate-50/50">
+                            <tr key={item.id} className="hover:bg-slate-800/40">
                                 <td className="px-6 py-4">
-                                    <div className="font-medium text-slate-800">{item.agent_name}</div>
-                                    <div className="text-[12px] text-slate-500">Client: {item.client_name}</div>
+                                    <div className="font-medium text-slate-200">{item.agent_name}</div>
+                                    <div className="text-[12px] text-slate-400">Client: {item.client_name}</div>
                                 </td>
                                 <td className="px-6 py-4">
-                                    <div className="font-medium text-slate-800">{item.carrier_name}</div>
-                                    <div className="text-[12px] text-slate-500">{item.product_type}</div>
+                                    <div className="font-medium text-slate-200">{item.carrier_name}</div>
+                                    <div className="text-[12px] text-slate-400">{item.product_type}</div>
                                 </td>
-                                <td className="px-6 py-4 text-right font-mono font-medium text-slate-800">
+                                <td className="px-6 py-4 text-right font-mono font-medium text-slate-200">
                                     ${parseFloat(item.annual_premium).toFixed(2)}
                                 </td>
                                 <td className="px-6 py-4">
@@ -69,7 +69,7 @@ export default function AgencyCompReviewPage() {
                         ))}
                         {items.length === 0 && (
                             <tr>
-                                <td colSpan={4} className="px-6 py-8 text-center text-slate-400">Queue is empty.</td>
+                                <td colSpan={4} className="px-6 py-8 text-center text-slate-500">Queue is empty.</td>
                             </tr>
                         )}
                     </tbody>

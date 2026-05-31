@@ -179,56 +179,56 @@ export function UnifiedDealForm() {
             )}
 
             {/* BLOCK 1: Client Intel */}
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+            <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
+                <div className="bg-slate-800 px-6 py-4 border-b border-slate-800">
                     <h2 className="text-lg font-bold text-brand-navy">1. Client Information</h2>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">First Name</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">First Name</label>
                         <input type="text" name="first_name" required value={clientData.first_name} onChange={handleClientChange}
-                               className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Last Name</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Last Name</label>
                         <input type="text" name="last_name" required value={clientData.last_name} onChange={handleClientChange}
-                               className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Phone</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Phone</label>
                         <input type="tel" name="phone" required placeholder="(555) 555-5555" value={clientData.phone} onChange={handleClientChange}
-                               className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">State</label>
+                            <label className="block text-sm font-semibold leading-6 text-slate-100">State</label>
                             <select 
                                 name="state" 
                                 required 
                                 value={clientData.state} 
                                 onChange={handleClientChange}
-                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                             >
                                 <option value="">-- State --</option>
                                 <option value="AL">Alabama (AL)</option><option value="AK">Alaska (AK)</option><option value="AZ">Arizona (AZ)</option><option value="AR">Arkansas (AR)</option><option value="CA">California (CA)</option><option value="CO">Colorado (CO)</option><option value="CT">Connecticut (CT)</option><option value="DE">Delaware (DE)</option><option value="FL">Florida (FL)</option><option value="GA">Georgia (GA)</option><option value="HI">Hawaii (HI)</option><option value="ID">Idaho (ID)</option><option value="IL">Illinois (IL)</option><option value="IN">Indiana (IN)</option><option value="IA">Iowa (IA)</option><option value="KS">Kansas (KS)</option><option value="KY">Kentucky (KY)</option><option value="LA">Louisiana (LA)</option><option value="ME">Maine (ME)</option><option value="MD">Maryland (MD)</option><option value="MA">Massachusetts (MA)</option><option value="MI">Michigan (MI)</option><option value="MN">Minnesota (MN)</option><option value="MS">Mississippi (MS)</option><option value="MO">Missouri (MO)</option><option value="MT">Montana (MT)</option><option value="NE">Nebraska (NE)</option><option value="NV">Nevada (NV)</option><option value="NH">New Hampshire (NH)</option><option value="NJ">New Jersey (NJ)</option><option value="NM">New Mexico (NM)</option><option value="NY">New York (NY)</option><option value="NC">North Carolina (NC)</option><option value="ND">North Dakota (ND)</option><option value="OH">Ohio (OH)</option><option value="OK">Oklahoma (OK)</option><option value="OR">Oregon (OR)</option><option value="PA">Pennsylvania (PA)</option><option value="RI">Rhode Island (RI)</option><option value="SC">South Carolina (SC)</option><option value="SD">South Dakota (SD)</option><option value="TN">Tennessee (TN)</option><option value="TX">Texas (TX)</option><option value="UT">Utah (UT)</option><option value="VT">Vermont (VT)</option><option value="VA">Virginia (VA)</option><option value="WA">Washington (WA)</option><option value="WV">West Virginia (WV)</option><option value="WI">Wisconsin (WI)</option><option value="WY">Wyoming (WY)</option>
                             </select>
                         </div>
                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Date of Birth</label>
+                            <label className="block text-sm font-semibold leading-6 text-slate-100">Date of Birth</label>
                             <input type="date" name="date_of_birth" required value={clientData.date_of_birth} onChange={handleClientChange}
-                                   className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                   className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
                         </div>
                     </div>
                 </div>
-                <div className="p-6 bg-slate-50 border-t border-slate-200">
+                <div className="p-6 bg-slate-800 border-t border-slate-800">
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Carrier <span className="text-red-500">*</span></label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Previous Carrier <span className="text-rose-400">*</span></label>
                         <select
                             name="previous_carrier_id"
                             required
                             value={dealData.previous_carrier_id}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="">-- Select Previous Carrier --</option>
                             {interceptCarriers.map((c: any) => (
@@ -238,7 +238,7 @@ export function UnifiedDealForm() {
                     </div>
                     {isOtherSelected && (
                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Specify Previous Carrier <span className="text-red-500">*</span></label>
+                            <label className="block text-sm font-semibold leading-6 text-slate-100">Specify Previous Carrier <span className="text-rose-400">*</span></label>
                             <input
                                 type="text"
                                 name="previous_carrier_raw"
@@ -246,7 +246,7 @@ export function UnifiedDealForm() {
                                 placeholder="Enter carrier name"
                                 value={dealData.previous_carrier_raw}
                                 onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                             />
                         </div>
                     )}
@@ -254,19 +254,19 @@ export function UnifiedDealForm() {
             </div>
 
             {/* BLOCK 2: Policy Details */}
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+            <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
+                <div className="bg-slate-800 px-6 py-4 border-b border-slate-800">
                     <h2 className="text-lg font-bold text-brand-navy">2. Policy Details</h2>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Carrier</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Carrier</label>
                         <select
                             name="carrier_id"
                             required
                             value={dealData.carrier_id}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="">-- Select Carrier --</option>
                             {writingCarriers.map((c: any) => (
@@ -275,13 +275,13 @@ export function UnifiedDealForm() {
                         </select>
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Product Type</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Product Type</label>
                         <select
                             name="product_type"
                             required
                             value={dealData.product_type}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="TERM">Term</option>
                             <option value="IUL">IUL</option>
@@ -292,13 +292,13 @@ export function UnifiedDealForm() {
                     </div>
                     {dealData.product_type === 'TERM' && (
                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Term Length (Years)</label>
+                            <label className="block text-sm font-semibold leading-6 text-slate-100">Term Length (Years)</label>
                             <select
                                 name="term_years"
                                 required
                                 value={dealData.term_years}
                                 onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                             >
                                 <option value="">-- Select Term --</option>
                                 <option value="10">10 Years</option>
@@ -310,13 +310,13 @@ export function UnifiedDealForm() {
                     )}
                     {['FINAL_EXPENSE', 'WHOLE_LIFE', 'GUARANTEED_ISSUE'].includes(dealData.product_type) && (
                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Product Variant</label>
+                            <label className="block text-sm font-semibold leading-6 text-slate-100">Product Variant</label>
                             <select
                                 name="product_variant"
                                 required
                                 value={dealData.product_variant}
                                 onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                             >
                                 <option value="">-- Select Variant --</option>
                                 <option value="STANDARD">Standard</option>
@@ -325,53 +325,53 @@ export function UnifiedDealForm() {
                             </select>
                         </div>
                     )}
-                    <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-slate-100 mt-2">
+                    <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-slate-800 mt-2">
                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Policy Number <span className="text-red-500">*</span></label>
+                            <label className="block text-sm font-semibold leading-6 text-slate-100">Policy Number <span className="text-rose-400">*</span></label>
                             <input type="text" name="policy_number" required placeholder="Required" value={dealData.policy_number} onChange={handleDealChange}
-                                   className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                   className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
                         </div>
                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Effective Date <span className="text-red-500">*</span></label>
+                            <label className="block text-sm font-semibold leading-6 text-slate-100">Effective Date <span className="text-rose-400">*</span></label>
                             <input type="date" name="effective_date" required value={dealData.effective_date} onChange={handleDealChange}
-                                   className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                   className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
                         </div>
                     </div>
                 </div>
             </div>
 
             {/* BLOCK 3: Financials */}
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+            <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
+                <div className="bg-slate-800 px-6 py-4 border-b border-slate-800">
                     <h2 className="text-lg font-bold text-brand-navy">3. Financials</h2>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Face Amount ($)</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Face Amount ($)</label>
                         <input type="number" name="face_amount" min="0" step="1" placeholder="250000" value={dealData.face_amount} onChange={handleDealChange}
-                               className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Monthly Premium ($)</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Monthly Premium ($)</label>
                         <input type="number" name="monthly_premium" required min="0" step="0.01" placeholder="0.00" value={dealData.monthly_premium} onChange={handleDealChange}
-                               className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 bg-brand-navy/5 text-brand-navy font-bold" />
+                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 bg-brand-navy/5 text-brand-navy font-bold" />
                     </div>
                 </div>
             </div>
 
             {/* BLOCK 4: Administrative & Payment */}
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+            <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
+                <div className="bg-slate-800 px-6 py-4 border-b border-slate-800">
                     <h2 className="text-lg font-bold text-brand-navy">4. Administrative & Payment</h2>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Lead Source</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Lead Source</label>
                         <select
                             name="lead_source_id"
                             value={dealData.lead_source_id}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="">-- Select Source --</option>
                             {leadSources.map((ls: any) => (
@@ -380,13 +380,13 @@ export function UnifiedDealForm() {
                         </select>
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Paid Today?</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Paid Today?</label>
                         <select
                             name="paid_today"
                             required
                             value={dealData.paid_today}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="YES">Yes — Paid Today</option>
                             <option value="NO">No — Scheduled Payment</option>
@@ -394,14 +394,14 @@ export function UnifiedDealForm() {
                     </div>
                     {dealData.paid_today === 'NO' && (
                         <div className="sm:col-span-2">
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Scheduled Payment Date</label>
+                            <label className="block text-sm font-semibold leading-6 text-slate-100">Scheduled Payment Date</label>
                             <input
                                 type="date"
                                 name="scheduled_draft_date"
                                 required
                                 value={dealData.scheduled_draft_date}
                                 onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-brand-navy font-semibold"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-brand-navy font-semibold"
                             />
                         </div>
                     )}
@@ -410,24 +410,24 @@ export function UnifiedDealForm() {
 
             {/* Informational Earnings Summary */}
             {dealData.monthly_premium && Number(dealData.monthly_premium) > 0 && (
-                <div className={`rounded-xl border overflow-hidden mb-6 bg-emerald-50/50 border-emerald-100`}>
+                <div className={`rounded-xl border overflow-hidden mb-6 bg-emerald-900/30/50 border-emerald-800/50`}>
                     <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
                             <h3 className="text-sm font-bold text-emerald-800">
                                 My Estimated Commission
                             </h3>
-                            <p className="text-xs mt-0.5 text-emerald-600">
+                            <p className="text-xs mt-0.5 text-emerald-400">
                                 Pending Verification when Sold
                             </p>
                         </div>
                         <div className="flex items-center gap-6">
                             <div>
-                                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600/70">Annual Premium</p>
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400/70">Annual Premium</p>
                                 <p className="text-lg font-bold text-emerald-800">{autoAnnual}</p>
                             </div>
                             <div className="border-l pl-6 border-emerald-200">
-                                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600/70">My Est. Comm.</p>
-                                <p className="text-lg font-bold text-emerald-700">
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400/70">My Est. Comm.</p>
+                                <p className="text-lg font-bold text-emerald-400">
                                     {estCommission.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })}
                                 </p>
                             </div>
@@ -437,19 +437,19 @@ export function UnifiedDealForm() {
             )}
 
             {/* Footer Actions */}
-            <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-200 mt-8">
+            <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-800 mt-8">
                 <button
                     type="button"
                     onClick={() => router.back()}
                     disabled={mutation.isPending}
-                    className="rounded-md bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 disabled:opacity-50 hover:text-brand-navy transition-colors"
+                    className="rounded-md bg-slate-900 px-6 py-2.5 text-sm font-semibold text-slate-300 shadow-xl ring-1 ring-inset ring-slate-300 hover:bg-slate-800/40 disabled:opacity-50 hover:text-brand-navy transition-colors"
                 >
                     Cancel
                 </button>
                 <button
                     type="submit"
                     disabled={mutation.isPending}
-                    className="inline-flex items-center rounded-md bg-brand-navy px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:hover:bg-brand-slate disabled:opacity-50 transition-colors"
+                    className="inline-flex items-center rounded-md bg-brand-navy px-6 py-2.5 text-sm font-bold text-white shadow-xl hover:hover:bg-brand-slate disabled:opacity-50 transition-colors"
                 >
                     {mutation.isPending && <LoadingSpinner size="sm" className="mr-2 text-white" />}
                     Add Client & Policy

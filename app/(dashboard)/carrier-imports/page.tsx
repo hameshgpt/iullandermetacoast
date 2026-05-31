@@ -45,8 +45,8 @@ export default function ImportsListPage() {
     });
 
     const columns: ColumnDef<any>[] = [
-        { header: 'Job ID', cell: (r) => <span className="font-mono text-xs text-slate-500">{r.id.split('-')[0]}</span> },
-        { header: 'Carrier', accessorKey: 'carrier', className: 'text-slate-900 font-semibold' },
+        { header: 'Job ID', cell: (r) => <span className="font-mono text-xs text-slate-400">{r.id.split('-')[0]}</span> },
+        { header: 'Carrier', accessorKey: 'carrier', className: 'text-slate-100 font-semibold' },
         { header: 'Status', cell: (r) => (
             <Badge variant={
                 r.status === 'COMPLETED' ? 'active' :
@@ -58,7 +58,7 @@ export default function ImportsListPage() {
             </Badge>
         )},
         { header: 'Rows Parsed', cell: (r) => <span className="font-mono">{r.total_records}</span> },
-        { header: 'Uploaded', cell: (r) => <span className="text-slate-500 font-mono text-sm">{new Date(r.upload_date).toLocaleString()}</span> }
+        { header: 'Uploaded', cell: (r) => <span className="text-slate-400 font-mono text-sm">{new Date(r.upload_date).toLocaleString()}</span> }
     ];
 
     if (isError) return <ErrorState message={error.message} />;

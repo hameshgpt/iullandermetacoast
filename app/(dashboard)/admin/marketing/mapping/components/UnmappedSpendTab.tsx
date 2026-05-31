@@ -140,11 +140,11 @@ export function UnmappedSpendTab() {
             {/* Header section */}
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                    <h3 className="text-xl font-semibold text-slate-900 flex items-center gap-2">
+                    <h3 className="text-xl font-semibold text-slate-100 flex items-center gap-2">
                         <span>Unmapped Spend Inbox</span>
                         {highConfidenceSuggestions.length > 0 && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full animate-pulse">
-                                <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold text-emerald-400 bg-emerald-900/30 border border-emerald-200 rounded-full animate-pulse">
+                                <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
                                 {highConfidenceSuggestions.length} Suggested Mappings Ready
                             </span>
                         )}
@@ -154,7 +154,7 @@ export function UnmappedSpendTab() {
                 {highConfidenceSuggestions.length > 0 && (
                     <button 
                         onClick={() => setBulkApplyPreview(true)}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 rounded-xl transition-all shadow-sm shadow-emerald-600/10 hover:shadow-emerald-600/20 hover:-translate-y-0.5"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 rounded-xl transition-all shadow-xl shadow-emerald-600/10 hover:shadow-emerald-600/20 hover:-translate-y-0.5"
                     >
                         <Sparkles className="w-4 h-4" />
                         <span>Bulk Apply High Confidence</span>
@@ -164,36 +164,36 @@ export function UnmappedSpendTab() {
 
             {/* Suggested Mappings Section */}
             {suggestions.length > 0 && (
-                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 space-y-4">
+                <div className="bg-slate-800 border border-slate-800/80 rounded-2xl p-6 space-y-4">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                             <Sparkles className="w-5 h-5 text-brand-navy" />
-                            <h4 className="font-semibold text-slate-800 text-base">Suggested Campaign Mappings</h4>
+                            <h4 className="font-semibold text-slate-200 text-base">Suggested Campaign Mappings</h4>
                         </div>
                         <span className="text-xs text-slate-500 font-medium">Derived from CRM carrier & DID inventory</span>
                     </div>
 
-                    <div className="bg-white border border-slate-100 rounded-xl overflow-hidden shadow-sm divide-y divide-slate-100">
+                    <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl divide-y divide-slate-800">
                         {suggestions.map((s: any) => (
-                            <div key={s.campaign_id} className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50/50 transition-colors">
+                            <div key={s.campaign_id} className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-800/40/50 transition-colors">
                                 <div className="space-y-1.5 flex-1">
                                     <div className="flex items-center flex-wrap gap-2">
-                                        <span className="font-semibold text-slate-900 text-sm">{s.campaign_name}</span>
+                                        <span className="font-semibold text-slate-100 text-sm">{s.campaign_name}</span>
                                         {s.ad_group_name && <span className="text-xs text-slate-400 font-mono">({s.ad_group_name})</span>}
                                         
                                         {/* Confidence Badge */}
                                         <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold ${
                                             s.confidence === 'HIGH' 
-                                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' 
+                                                ? 'bg-emerald-900/30 text-emerald-400 border border-emerald-800/50' 
                                                 : s.confidence === 'MEDIUM'
-                                                    ? 'bg-amber-50 text-amber-700 border border-amber-100'
+                                                    ? 'bg-amber-900/30 text-amber-300 border border-amber-800/50'
                                                     : 'bg-slate-100 text-slate-600'
                                         }`}>
                                             {s.confidence} Confidence
                                         </span>
                                     </div>
                                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-                                        <span className="font-medium text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">
+                                        <span className="font-medium text-amber-300 bg-amber-900/30 px-1.5 py-0.5 rounded">
                                             {s.row_count} rows affected • ${s.spend_total.toFixed(2)}
                                         </span>
                                         {s.suggested_carrier_name && (
@@ -223,7 +223,7 @@ export function UnmappedSpendTab() {
                                     {s.confidence === 'HIGH' ? (
                                         <button 
                                             onClick={() => handleApplyInstant(s)}
-                                            className="px-3.5 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors shadow-sm"
+                                            className="px-3.5 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors shadow-xl"
                                         >
                                             Apply
                                         </button>
@@ -261,14 +261,14 @@ export function UnmappedSpendTab() {
             {/* Unallocated Raw Spend Section */}
             <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                    <h4 className="font-semibold text-slate-800 text-base">Unallocated Raw Spend Rows</h4>
+                    <h4 className="font-semibold text-slate-200 text-base">Unallocated Raw Spend Rows</h4>
                     <span className="text-xs text-slate-500 font-medium">Showing latest {unmapped.length} unallocated records</span>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm whitespace-nowrap">
-                            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500">
+                            <thead className="bg-slate-800 border-b border-slate-800 text-slate-500">
                                 <tr>
                                     <th className="px-6 py-4 font-medium">Attribution Date</th>
                                     <th className="px-6 py-4 font-medium">Spend</th>
@@ -277,7 +277,7 @@ export function UnmappedSpendTab() {
                                     <th className="px-6 py-4 font-medium text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-slate-800">
                                 {isUnmappedLoading ? (
                                     <tr><td colSpan={5} className="px-6 py-12 text-center text-slate-500">Loading unmapped spend...</td></tr>
                                 ) : unmapped.length === 0 ? (
@@ -291,9 +291,9 @@ export function UnmappedSpendTab() {
                                         </td>
                                     </tr>
                                 ) : unmapped.map((r: any) => (
-                                    <tr key={r.allocation_id} className="hover:bg-slate-50/50 transition-colors">
-                                        <td className="px-6 py-4 text-slate-700">{new Date(r.attribution_date).toLocaleDateString()}</td>
-                                        <td className="px-6 py-4 font-medium text-amber-700">${Number(r.allocated_amount).toFixed(2)}</td>
+                                    <tr key={r.allocation_id} className="hover:bg-slate-800/40/50 transition-colors">
+                                        <td className="px-6 py-4 text-slate-300">{new Date(r.attribution_date).toLocaleDateString()}</td>
+                                        <td className="px-6 py-4 font-medium text-amber-300">${Number(r.allocated_amount).toFixed(2)}</td>
                                         <td className="px-6 py-4">
                                             <div className="flex flex-col text-slate-600">
                                                 <span className="font-semibold text-slate-850">{r.source_campaign_name || r.source_campaign_id}</span>
@@ -327,18 +327,18 @@ export function UnmappedSpendTab() {
             {/* Resolve Modal */}
             {selectedRow && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
-                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden max-h-[90vh] flex flex-col border border-slate-100">
-                        <div className="p-6 border-b border-slate-100 shrink-0 bg-slate-50/50">
+                    <div className="bg-slate-900 rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden max-h-[90vh] flex flex-col border border-slate-800">
+                        <div className="p-6 border-b border-slate-800 shrink-0 bg-slate-800/50">
                             <div className="flex items-center gap-2">
                                 <Sparkles className="w-5 h-5 text-brand-navy" />
-                                <h2 className="text-xl font-bold text-slate-900">Resolve Unmapped Spend Mapping</h2>
+                                <h2 className="text-xl font-bold text-slate-100">Resolve Unmapped Spend Mapping</h2>
                             </div>
                             <p className="text-sm text-slate-500 mt-1">Configure mapping allocation rules for company intercept campaigns.</p>
                         </div>
                         <div className="flex-1 overflow-y-auto p-6 space-y-6">
                             {selectedRow.suggested_carrier_name && (
-                                <div className="p-4 bg-emerald-50 border border-emerald-200/80 rounded-xl flex gap-3">
-                                    <Sparkles className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                                <div className="p-4 bg-emerald-900/30 border border-emerald-200/80 rounded-xl flex gap-3">
+                                    <Sparkles className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                                     <div>
                                         <h4 className="text-sm font-semibold text-emerald-800">Auto-Resolver Suggested Mapping</h4>
                                         <p className="text-xs text-slate-650 mt-0.5">We suggest matching this to Carrier <strong>{selectedRow.suggested_carrier_name}</strong> allocated <strong>DIRECT_ORG</strong> to Meta Coast HQ.</p>
@@ -353,41 +353,41 @@ export function UnmappedSpendTab() {
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
                                         <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Ad Group ID (Preferred)</label>
-                                        <input name="ad_group_id" defaultValue={selectedRow.source_ad_group_id} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-800 font-mono" />
+                                        <input name="ad_group_id" defaultValue={selectedRow.source_ad_group_id} className="w-full px-3.5 py-2.5 border border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-200 font-mono" />
                                     </div>
                                     <div>
                                         <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Campaign ID</label>
-                                        <input name="campaign_id" defaultValue={selectedRow.source_campaign_id} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-800 font-mono" />
+                                        <input name="campaign_id" defaultValue={selectedRow.source_campaign_id} className="w-full px-3.5 py-2.5 border border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-200 font-mono" />
                                     </div>
                                     <div>
                                         <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">DID Number (Acceptable)</label>
-                                        <input name="did_number" defaultValue={selectedRow.did_number} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-800 font-mono" />
+                                        <input name="did_number" defaultValue={selectedRow.did_number} className="w-full px-3.5 py-2.5 border border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-200 font-mono" />
                                     </div>
                                     <div>
                                         <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Pattern (Fallback)</label>
-                                        <input name="campaign_name" defaultValue={selectedRow.source_campaign_name} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-800 font-medium" />
+                                        <input name="campaign_name" defaultValue={selectedRow.source_campaign_name} className="w-full px-3.5 py-2.5 border border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-200 font-medium" />
                                     </div>
                                 </div>
-                                <hr className="border-slate-100" />
+                                <hr className="border-slate-800" />
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
                                         <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Carrier</label>
-                                        <input name="carrier" required defaultValue={selectedRow.suggested_carrier_name} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-800 font-medium" placeholder="e.g. MassMutual" />
+                                        <input name="carrier" required defaultValue={selectedRow.suggested_carrier_name} className="w-full px-3.5 py-2.5 border border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-200 font-medium" placeholder="e.g. MassMutual" />
                                     </div>
                                     <div>
                                         <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Allocation Mode</label>
-                                        <select name="allocation_mode" defaultValue={selectedRow.suggested_allocation_mode || 'DIRECT_ORG'} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-800 font-medium">
+                                        <select name="allocation_mode" defaultValue={selectedRow.suggested_allocation_mode || 'DIRECT_ORG'} className="w-full px-3.5 py-2.5 border border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-200 font-medium">
                                             <option value="DIRECT_ORG">Direct to Organization</option>
                                             <option value="DIRECT_AGENT">Direct to Agent</option>
                                         </select>
                                     </div>
                                     <div>
                                         <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Agent ID</label>
-                                        <input name="agent_id" defaultValue="" className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-800 font-mono" placeholder="Default DIRECT_ORG (none)" />
+                                        <input name="agent_id" defaultValue="" className="w-full px-3.5 py-2.5 border border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-200 font-mono" placeholder="Default DIRECT_ORG (none)" />
                                     </div>
                                     <div>
                                         <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Organization ID</label>
-                                        <input name="organization_id" defaultValue={selectedRow.suggested_organization_id || '11111111-1111-1111-1111-111111111111'} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-800 font-mono" />
+                                        <input name="organization_id" defaultValue={selectedRow.suggested_organization_id || '11111111-1111-1111-1111-111111111111'} className="w-full px-3.5 py-2.5 border border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy text-sm text-slate-200 font-mono" />
                                     </div>
                                 </div>
                             </form>
@@ -399,7 +399,7 @@ export function UnmappedSpendTab() {
                                         <div>
                                             <h4 className="font-semibold text-brand-navy text-sm">Preview Validation</h4>
                                             <p className="text-xs text-slate-600 mt-1">If saved, this rule will retroactively resolve:</p>
-                                            <ul className="list-disc pl-5 mt-2 text-xs text-slate-700 space-y-1">
+                                            <ul className="list-disc pl-5 mt-2 text-xs text-slate-300 space-y-1">
                                                 <li><strong>{previewStats.matchedRows}</strong> unallocated rows</li>
                                                 <li><strong>${Number(previewStats.matchedSpend).toFixed(2)}</strong> in total spend</li>
                                             </ul>
@@ -408,7 +408,7 @@ export function UnmappedSpendTab() {
                                 </div>
                             )}
                         </div>
-                        <div className="p-6 border-t border-slate-100 flex items-center justify-between bg-slate-50 shrink-0">
+                        <div className="p-6 border-t border-slate-800 flex items-center justify-between bg-slate-800 shrink-0">
                             <button onClick={(e) => handlePreview(e)} disabled={previewMutation.isPending} className="px-4 py-2 text-sm font-semibold text-brand-navy bg-brand-navy/10 hover:bg-brand-navy/20 rounded-xl transition-colors">
                                 {previewMutation.isPending ? 'Testing...' : 'Test Rule'}
                             </button>
@@ -428,44 +428,44 @@ export function UnmappedSpendTab() {
             {/* Bulk Apply Preview Modal */}
             {bulkApplyPreview && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
-                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden max-h-[90vh] flex flex-col border border-slate-100">
-                        <div className="p-6 border-b border-slate-100 shrink-0 bg-emerald-50/50">
+                    <div className="bg-slate-900 rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden max-h-[90vh] flex flex-col border border-slate-800">
+                        <div className="p-6 border-b border-slate-800 shrink-0 bg-emerald-900/30/50">
                             <div className="flex items-center gap-2">
-                                <Sparkles className="w-5 h-5 text-emerald-600" />
-                                <h2 className="text-xl font-bold text-slate-900">Confirm Bulk Apply High Confidence</h2>
+                                <Sparkles className="w-5 h-5 text-emerald-400" />
+                                <h2 className="text-xl font-bold text-slate-100">Confirm Bulk Apply High Confidence</h2>
                             </div>
                             <p className="text-sm text-slate-500 mt-1">Review the preview of campaign mappings and spend allocations before applying.</p>
                         </div>
                         <div className="flex-1 overflow-y-auto p-6 space-y-6">
                             {/* Summary Metrics */}
                             <div className="grid grid-cols-3 gap-4">
-                                <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl text-center">
+                                <div className="p-4 bg-slate-800 border border-slate-800 rounded-xl text-center">
                                     <span className="block text-xs font-semibold text-slate-500 uppercase tracking-wider">Campaigns Mapped</span>
-                                    <span className="block text-2xl font-bold text-slate-800 mt-1">{highConfidenceSuggestions.length}</span>
+                                    <span className="block text-2xl font-bold text-slate-200 mt-1">{highConfidenceSuggestions.length}</span>
                                 </div>
-                                <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl text-center">
+                                <div className="p-4 bg-slate-800 border border-slate-800 rounded-xl text-center">
                                     <span className="block text-xs font-semibold text-slate-500 uppercase tracking-wider">Rows Affected</span>
-                                    <span className="block text-2xl font-bold text-slate-800 mt-1">{totalHighCount}</span>
+                                    <span className="block text-2xl font-bold text-slate-200 mt-1">{totalHighCount}</span>
                                 </div>
-                                <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl text-center">
+                                <div className="p-4 bg-slate-800 border border-slate-800 rounded-xl text-center">
                                     <span className="block text-xs font-semibold text-slate-500 uppercase tracking-wider">Spend Allocated</span>
-                                    <span className="block text-2xl font-bold text-emerald-600 mt-1">${totalHighSpend.toFixed(2)}</span>
+                                    <span className="block text-2xl font-bold text-emerald-400 mt-1">${totalHighSpend.toFixed(2)}</span>
                                 </div>
                             </div>
 
                             {/* Detailed mapping list */}
                             <div className="space-y-3">
-                                <h4 className="text-sm font-semibold text-slate-800">Suggested Mappings to Create:</h4>
-                                <div className="border border-slate-200 rounded-xl divide-y divide-slate-150 overflow-hidden max-h-[25vh] overflow-y-auto">
+                                <h4 className="text-sm font-semibold text-slate-200">Suggested Mappings to Create:</h4>
+                                <div className="border border-slate-800 rounded-xl divide-y divide-slate-150 overflow-hidden max-h-[25vh] overflow-y-auto">
                                     {highConfidenceSuggestions.map((s: any) => (
-                                        <div key={s.campaign_id} className="p-3 text-xs flex justify-between items-center bg-white">
+                                        <div key={s.campaign_id} className="p-3 text-xs flex justify-between items-center bg-slate-900">
                                             <div>
                                                 <span className="font-semibold text-slate-850 block">{s.campaign_name}</span>
                                                 <span className="text-slate-500">
                                                     Carrier: <strong>{s.suggested_carrier_name || '-'}</strong> • Organization: Meta Coast HQ
                                                 </span>
                                             </div>
-                                            <span className="font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded shrink-0">
+                                            <span className="font-semibold text-amber-300 bg-amber-900/30 px-2 py-0.5 rounded shrink-0">
                                                 ${s.spend_total.toFixed(2)} ({s.row_count} rows)
                                             </span>
                                         </div>
@@ -474,8 +474,8 @@ export function UnmappedSpendTab() {
                             </div>
 
                             {/* Remaining Unallocated */}
-                            <div className="p-4 bg-amber-50 border border-amber-200/80 rounded-xl flex gap-3">
-                                <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                            <div className="p-4 bg-amber-900/30 border border-amber-200/80 rounded-xl flex gap-3">
+                                <ShieldAlert className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
                                 <div>
                                     <h4 className="text-sm font-semibold text-amber-800">Remaining UNALLOCATED Spend</h4>
                                     <p className="text-xs text-slate-650 mt-1">
@@ -495,7 +495,7 @@ export function UnmappedSpendTab() {
                                 Note: This operation is idempotent and reversible. An auditable log event will be created. The raw imported spend records will not be mutated.
                             </p>
                         </div>
-                        <div className="p-6 border-t border-slate-100 flex items-center justify-end bg-slate-50 shrink-0 gap-3">
+                        <div className="p-6 border-t border-slate-800 flex items-center justify-end bg-slate-800 shrink-0 gap-3">
                             <button type="button" onClick={() => setBulkApplyPreview(false)} className="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200 rounded-xl transition-colors">
                                 Cancel
                             </button>

@@ -4,7 +4,7 @@ import Link from 'next/link';
         return (
             <table className="w-full border-collapse border mt-4">
                 <thead>
-                    <tr className="bg-gray-100">
+                    <tr className="bg-slate-800">
                         <th className="p-2 border">Producer</th>
                         <th className="p-2 border">Status</th>
                         <th className="p-2 border">Placed</th>

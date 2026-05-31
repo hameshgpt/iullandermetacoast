@@ -93,7 +93,7 @@ export function CaseListClient({ apiPath, basePath }: { apiPath: string, basePat
 
             {!loading && hasMore && (
                 <div className="flex justify-center mt-4">
-                    <button className="text-sm font-medium text-slate-900 bg-white border border-slate-200 hover:bg-slate-100 hover:text-slate-900 h-10 px-4 py-2 rounded-md" onClick={() => fetchCases(false)}>
+                    <button className="text-sm font-medium text-slate-100 bg-slate-900 border border-slate-800 hover:bg-slate-100 hover:text-slate-100 h-10 px-4 py-2 rounded-md" onClick={() => fetchCases(false)}>
                         Load More
                     </button>
                 </div>

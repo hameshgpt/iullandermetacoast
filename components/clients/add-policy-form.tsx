@@ -158,13 +158,13 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
-                    <label className="block text-sm font-semibold leading-6 text-slate-900">Carrier</label>
+                    <label className="block text-sm font-semibold leading-6 text-slate-100">Carrier</label>
                     <select
                         name="carrier_id"
                         required
                         value={dealData.carrier_id}
                         onChange={handleDealChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                     >
                         <option value="">-- Select Carrier --</option>
                         {writingCarriers.map((c: any) => (
@@ -173,13 +173,13 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                     </select>
                 </div>
                 <div>
-                    <label className="block text-sm font-semibold leading-6 text-slate-900">Product Type</label>
+                    <label className="block text-sm font-semibold leading-6 text-slate-100">Product Type</label>
                     <select
                         name="product_type"
                         required
                         value={dealData.product_type}
                         onChange={handleDealChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                     >
                         <option value="TERM">Term</option>
                         <option value="IUL">IUL</option>
@@ -190,13 +190,13 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                 </div>
                 {dealData.product_type === 'TERM' && (
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Term Length (Years)</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Term Length (Years)</label>
                         <select
                             name="term_years"
                             required
                             value={dealData.term_years}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="">-- Select Term --</option>
                             <option value="10">10 Years</option>
@@ -208,13 +208,13 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                 )}
                 {['FINAL_EXPENSE', 'WHOLE_LIFE', 'GUARANTEED_ISSUE'].includes(dealData.product_type) && (
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Product Variant</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Product Variant</label>
                         <select
                             name="product_variant"
                             required
                             value={dealData.product_variant}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="">-- Select Variant --</option>
                             <option value="STANDARD">Standard</option>
@@ -224,15 +224,15 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                     </div>
                 )}
                 
-                <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 pb-2 border-slate-100">
+                <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 pb-2 border-slate-800">
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Carrier <span className="text-red-500">*</span></label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Previous Carrier <span className="text-rose-400">*</span></label>
                         <select
                             name="previous_carrier_id"
                             required
                             value={dealData.previous_carrier_id}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="">-- Select Previous Carrier --</option>
                             {interceptCarriers.map((c: any) => (
@@ -242,7 +242,7 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                     </div>
                     {isOtherSelected && (
                         <div>
-                            <label className="block text-sm font-semibold leading-6 text-slate-900">Specify Previous Carrier <span className="text-red-500">*</span></label>
+                            <label className="block text-sm font-semibold leading-6 text-slate-100">Specify Previous Carrier <span className="text-rose-400">*</span></label>
                             <input
                                 type="text"
                                 name="previous_carrier_raw"
@@ -250,45 +250,45 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                                 placeholder="Enter carrier name"
                                 value={dealData.previous_carrier_raw}
                                 onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                             />
                         </div>
                     )}
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Previous Policy Number <span className="text-red-500">*</span></label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Previous Policy Number <span className="text-rose-400">*</span></label>
                         <input type="text" name="existing_policy_number" required placeholder="Number of previous policy" value={dealData.existing_policy_number} onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Policy Number <span className="text-red-500">*</span></label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Policy Number <span className="text-rose-400">*</span></label>
                         <input type="text" name="policy_number" required placeholder="Enter active policy number" value={dealData.policy_number} onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
                     </div>
                     <div>
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Effective Date <span className="text-red-500">*</span></label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Effective Date <span className="text-rose-400">*</span></label>
                         <input type="date" name="effective_date" required value={dealData.effective_date} onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
                     </div>
                 </div>
 
                 <div>
-                    <label className="block text-sm font-semibold leading-6 text-slate-900">Face Amount ($)</label>
+                    <label className="block text-sm font-semibold leading-6 text-slate-100">Face Amount ($)</label>
                     <input type="number" name="face_amount" min="0" step="1" placeholder="250000" value={dealData.face_amount} onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900" />
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
                 </div>
                 <div>
-                    <label className="block text-sm font-semibold leading-6 text-slate-900">Monthly Premium ($)</label>
+                    <label className="block text-sm font-semibold leading-6 text-slate-100">Monthly Premium ($)</label>
                     <input type="number" name="monthly_premium" required min="0" step="0.01" placeholder="0.00" value={dealData.monthly_premium} onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 bg-brand-navy/5 text-brand-navy font-bold" />
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 bg-brand-navy/5 text-brand-navy font-bold" />
                 </div>
 
                 <div>
-                    <label className="block text-sm font-semibold leading-6 text-slate-900">Lead Source</label>
+                    <label className="block text-sm font-semibold leading-6 text-slate-100">Lead Source</label>
                     <select
                         name="lead_source_id"
                         value={dealData.lead_source_id}
                         onChange={handleDealChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                     >
                         <option value="">-- Select Source --</option>
                         {leadSources.map((ls: any) => (
@@ -297,13 +297,13 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                     </select>
                 </div>
                 <div>
-                    <label className="block text-sm font-semibold leading-6 text-slate-900">Paid Today?</label>
+                    <label className="block text-sm font-semibold leading-6 text-slate-100">Paid Today?</label>
                     <select
                         name="paid_today"
                         required
                         value={dealData.paid_today}
                         onChange={handleDealChange}
-                        className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-900 bg-white"
+                        className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                     >
                         <option value="YES">Yes — Paid Today</option>
                         <option value="NO">No — Scheduled Payment</option>
@@ -311,38 +311,38 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                 </div>
                 {dealData.paid_today === 'NO' && (
                     <div className="sm:col-span-2">
-                        <label className="block text-sm font-semibold leading-6 text-slate-900">Scheduled Payment Date</label>
+                        <label className="block text-sm font-semibold leading-6 text-slate-100">Scheduled Payment Date</label>
                         <input
                             type="date"
                             name="scheduled_draft_date"
                             required
                             value={dealData.scheduled_draft_date}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-brand-navy font-semibold"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-brand-navy font-semibold"
                         />
                     </div>
                 )}
             </div>
 
             {dealData.monthly_premium && Number(dealData.monthly_premium) > 0 && (
-                <div className={`rounded-xl border overflow-hidden mb-6 bg-emerald-50/50 border-emerald-100`}>
+                <div className={`rounded-xl border overflow-hidden mb-6 bg-emerald-900/30/50 border-emerald-800/50`}>
                     <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
                             <h3 className="text-sm font-bold text-emerald-800">
                                 My Estimated Commission
                             </h3>
-                            <p className="text-xs mt-0.5 text-emerald-600">
+                            <p className="text-xs mt-0.5 text-emerald-400">
                                 Pending Verification when Sold
                             </p>
                         </div>
                         <div className="flex items-center gap-6">
                             <div>
-                                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600/70">Annual Premium</p>
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400/70">Annual Premium</p>
                                 <p className="text-lg font-bold text-emerald-800">{autoAnnual}</p>
                             </div>
                             <div className="border-l pl-6 border-emerald-200">
-                                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600/70">My Est. Comm.</p>
-                                <p className="text-lg font-bold text-emerald-700">
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400/70">My Est. Comm.</p>
+                                <p className="text-lg font-bold text-emerald-400">
                                     {estCommission.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })}
                                 </p>
                             </div>
@@ -351,13 +351,13 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                 </div>
             )}
 
-            <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-800">
                 {onCancel && (
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={mutation.isPending}
-                        className="rounded-md bg-white px-5 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 disabled:opacity-50 hover:text-brand-navy transition-colors"
+                        className="rounded-md bg-slate-900 px-5 py-2 text-sm font-semibold text-slate-300 shadow-xl ring-1 ring-inset ring-slate-300 hover:bg-slate-800/40 disabled:opacity-50 hover:text-brand-navy transition-colors"
                     >
                         Cancel
                     </button>
@@ -365,7 +365,7 @@ export function AddPolicyForm({ clientId, onSuccess, onCancel }: AddPolicyFormPr
                 <button
                     type="submit"
                     disabled={mutation.isPending}
-                    className="inline-flex items-center rounded-md bg-brand-navy px-5 py-2 text-sm font-bold text-white shadow-sm hover:hover:bg-brand-slate disabled:opacity-50 transition-colors"
+                    className="inline-flex items-center rounded-md bg-brand-navy px-5 py-2 text-sm font-bold text-white shadow-xl hover:hover:bg-brand-slate disabled:opacity-50 transition-colors"
                 >
                     {mutation.isPending && <LoadingSpinner size="sm" className="mr-2 text-white" />}
                     Log Additional Policy

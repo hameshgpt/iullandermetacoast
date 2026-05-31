@@ -20,19 +20,19 @@ export function ExecutiveOverviewCards({ baseUrl, filters }: { baseUrl: string, 
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-            <div className="bg-white p-5 rounded-xl border shadow-sm">
+            <div className="bg-slate-900 p-5 rounded-xl border shadow-xl">
                 <div className="text-sm text-slate-500 font-medium mb-1">Active Pipeline</div>
                 <div className="text-3xl font-bold">{data.active_pipeline_count}</div>
             </div>
-            <div className="bg-white p-5 rounded-xl border shadow-sm">
+            <div className="bg-slate-900 p-5 rounded-xl border shadow-xl">
                 <div className="text-sm text-slate-500 font-medium mb-1">In Underwriting</div>
                 <div className="text-3xl font-bold">{data.underwriting_count}</div>
             </div>
-            <div className="bg-white p-5 rounded-xl border shadow-sm">
+            <div className="bg-slate-900 p-5 rounded-xl border shadow-xl">
                 <div className="text-sm text-slate-500 font-medium mb-1">Action Required</div>
-                <div className="text-3xl font-bold text-amber-600">{data.action_required_count}</div>
+                <div className="text-3xl font-bold text-amber-300">{data.action_required_count}</div>
             </div>
-            <div className="bg-white p-5 rounded-xl border shadow-sm">
+            <div className="bg-slate-900 p-5 rounded-xl border shadow-xl">
                 <div className="text-sm text-slate-500 font-medium mb-1">Stale (&gt;14d)</div>
                 <div className="text-3xl font-bold text-rose-600">{data.stale_case_count}</div>
             </div>

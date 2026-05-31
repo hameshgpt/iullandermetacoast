@@ -59,20 +59,20 @@ export function CaseDetailDrawer({ applicationId, commissionId, onClose }: { app
 
     return (
         <div className="fixed inset-0 z-50 overflow-hidden bg-slate-900/40 backdrop-blur-sm flex justify-end">
-            <div className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col transform transition-transform border-l border-slate-200">
-                <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-                    <h3 className="text-lg font-medium text-slate-800">Case Workflow: {applicationId.substring(0,8)}...</h3>
+            <div className="w-full max-w-md bg-slate-900 h-full shadow-2xl flex flex-col transform transition-transform border-l border-slate-800">
+                <div className="px-6 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-800">
+                    <h3 className="text-lg font-medium text-slate-200">Case Workflow: {applicationId.substring(0,8)}...</h3>
                     <button onClick={onClose} className="text-slate-400 hover:text-slate-600 font-bold p-2 text-xl">&times;</button>
                 </div>
                 
                 <div className="flex-1 overflow-y-auto p-6 space-y-8">
                     {/* Case Status Section */}
                     <div className="space-y-4">
-                        <h4 className="text-sm font-semibold text-slate-800 uppercase tracking-wide border-b pb-2">Case Status Workflow</h4>
+                        <h4 className="text-sm font-semibold text-slate-200 uppercase tracking-wide border-b pb-2">Case Status Workflow</h4>
                         <select 
                             value={status} 
                             onChange={e => setStatus(e.target.value)}
-                            className="w-full text-sm p-2 border border-slate-200 rounded-md focus:ring-1 focus:ring-brand-navy"
+                            className="w-full text-sm p-2 border border-slate-800 rounded-md focus:ring-1 focus:ring-brand-navy"
                         >
                             <option value="">-- Select New Status --</option>
                             <option value="IN_UNDERWRITING">In Underwriting</option>
@@ -86,7 +86,7 @@ export function CaseDetailDrawer({ applicationId, commissionId, onClose }: { app
                             value={note}
                             onChange={e => setNote(e.target.value)}
                             placeholder="Add a note for this workflow action..."
-                            className="w-full text-sm p-2 border border-slate-200 rounded-md min-h-[80px]"
+                            className="w-full text-sm p-2 border border-slate-800 rounded-md min-h-[80px]"
                         />
                         <button 
                             onClick={handleUpdateStatus} 
@@ -99,14 +99,14 @@ export function CaseDetailDrawer({ applicationId, commissionId, onClose }: { app
 
                     {/* Financial Ledger Section */}
                     <div className="space-y-4 pt-4">
-                        <h4 className="text-sm font-semibold text-slate-800 uppercase tracking-wide border-b pb-2">Financial Ledger (Reconciliation)</h4>
+                        <h4 className="text-sm font-semibold text-slate-200 uppercase tracking-wide border-b pb-2">Financial Ledger (Reconciliation)</h4>
                         {commissionId ? (
                             <>
                                 <div className="text-xs text-brand-navy mb-2 font-mono bg-slate-100 p-2 rounded">Linked Ledger: {commissionId}</div>
                                 <select 
                                     value={reconStatus} 
                                     onChange={e => setReconStatus(e.target.value)}
-                                    className="w-full text-sm p-2 border border-slate-200 rounded-md focus:ring-1 focus:ring-brand-navy"
+                                    className="w-full text-sm p-2 border border-slate-800 rounded-md focus:ring-1 focus:ring-brand-navy"
                                 >
                                     <option value="">-- Select Recon Status --</option>
                                     <option value="PENDING">Pending</option>
@@ -119,14 +119,14 @@ export function CaseDetailDrawer({ applicationId, commissionId, onClose }: { app
                                     placeholder="Confirmed Amount ($)" 
                                     value={confirmedAmount}
                                     onChange={e => setConfirmedAmount(e.target.value)}
-                                    className="w-full text-sm p-2 border border-slate-200 rounded-md"
+                                    className="w-full text-sm p-2 border border-slate-800 rounded-md"
                                 />
-                                <label className="flex items-center space-x-2 text-sm text-slate-700">
+                                <label className="flex items-center space-x-2 text-sm text-slate-300">
                                     <input 
                                         type="checkbox" 
                                         checked={discrepancy} 
                                         onChange={e => setDiscrepancy(e.target.checked)} 
-                                        className="rounded border-slate-300 text-brand-navy"
+                                        className="rounded border-slate-700 text-brand-navy"
                                     />
                                     <span>Flag Discrepancy</span>
                                 </label>
@@ -139,7 +139,7 @@ export function CaseDetailDrawer({ applicationId, commissionId, onClose }: { app
                                 </button>
                             </>
                         ) : (
-                            <div className="text-sm text-slate-500 italic p-4 bg-slate-50 border border-slate-100 rounded-md">
+                            <div className="text-sm text-slate-500 italic p-4 bg-slate-800 border border-slate-800 rounded-md">
                                 No policy/commission ledger is linked to this case yet.
                             </div>
                         )}
@@ -147,8 +147,8 @@ export function CaseDetailDrawer({ applicationId, commissionId, onClose }: { app
 
                     {/* Evidence Section */}
                     <div className="space-y-4 pt-4">
-                        <h4 className="text-sm font-semibold text-slate-800 uppercase tracking-wide border-b pb-2">Evidence & Attachments</h4>
-                        <button disabled className="w-full border-2 border-dashed border-slate-200 text-slate-400 py-6 rounded-md text-sm font-medium flex items-center justify-center">
+                        <h4 className="text-sm font-semibold text-slate-200 uppercase tracking-wide border-b pb-2">Evidence & Attachments</h4>
+                        <button disabled className="w-full border-2 border-dashed border-slate-800 text-slate-400 py-6 rounded-md text-sm font-medium flex items-center justify-center">
                             Upload File (S3 Not Connected)
                         </button>
                     </div>

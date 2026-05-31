@@ -27,7 +27,7 @@ export interface LeaderboardContext {
 }
 
 const tableHeaderClass = "px-6 py-3.5 text-left text-[12px] font-medium text-slate-400 tracking-wide";
-const tableWrapperClass = "bg-transparent rounded-2xl border border-slate-200 border-dashed sys-tbl-shell overflow-hidden mt-6";
+const tableWrapperClass = "bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden mt-6";
 
 export function AgentPerformanceTable({ compact = false }: { compact?: boolean } = {}) {
     const { data: user } = useUser();
@@ -127,19 +127,19 @@ export function AgentPerformanceTable({ compact = false }: { compact?: boolean }
     return (
         <div className={compact ? "w-full overflow-hidden" : tableWrapperClass}>
             {!compact && (
-                <div className="px-8 py-5 border-b border-slate-200 bg-white flex justify-between items-center rounded-t-2xl">
+                <div className="px-8 py-5 border-b border-slate-800 bg-slate-950/60 flex justify-between items-center rounded-t-2xl">
                     <div className="flex items-center gap-4">
-                        <h3 className="text-[15px] font-semibold text-slate-900 tracking-tight">Production Ladder</h3>
+                        <h3 className="text-[15px] font-semibold text-slate-100 tracking-tight">Production Ladder</h3>
                         {ctx && ctx.rank && (
-                            <span className="text-[12px] font-medium text-slate-500 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full flex items-center">
-                                Your Active Rank <span className="ml-2 font-bold text-slate-700">#{ctx.rank}</span>
+                            <span className="text-[12px] font-medium text-slate-400 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full flex items-center">
+                                Your Active Rank <span className="ml-2 font-bold text-slate-200">#{ctx.rank}</span>
                             </span>
                         )}
                     </div>
                     <select
                         value={period}
                         onChange={(e) => setPeriod(e.target.value)}
-                        className="text-[13px] font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded-md py-1.5 pl-3 pr-8 focus:ring-1 focus:ring-brand-navy cursor-pointer transition-shadow"
+                        className="text-[13px] font-medium text-slate-200 bg-slate-800 border border-slate-700 rounded-md py-1.5 pl-3 pr-8 focus:ring-1 focus:ring-brand-navy cursor-pointer transition-shadow"
                     >
                         <option value="DAY">Daily</option>
                         <option value="WEEK">Weekly</option>
@@ -163,22 +163,22 @@ export function AgentPerformanceTable({ compact = false }: { compact?: boolean }
                 <div className={`bg-transparent px-6 py-3 flex items-center justify-between`}>
                     {ctx && ctx.rank ? (
                         <div className="flex flex-wrap items-center gap-4">
-                            <span className="text-[12px] font-medium text-slate-500 tracking-wide flex items-center">
-                                Your Active Rank <span className="ml-2 px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md">#{ctx.rank}</span>
+                            <span className="text-[12px] font-medium text-slate-400 tracking-wide flex items-center">
+                                Your Active Rank <span className="ml-2 px-2 py-0.5 bg-slate-800 text-slate-300 rounded-md">#{ctx.rank}</span>
                             </span>
                             {ctx.gap_to_next > 0 && (
-                                <span className="text-[12px] font-medium text-slate-400 tracking-wide">
-                                    <span className="text-amber-500 mr-1">+${(ctx.gap_to_next || 0).toLocaleString()}</span> to pass #{ctx.rank - 1}
+                                <span className="text-[12px] font-medium text-slate-500 tracking-wide">
+                                    <span className="text-amber-300 mr-1">+${(ctx.gap_to_next || 0).toLocaleString()}</span> to pass #{ctx.rank - 1}
                                 </span>
                             )}
                             {ctx.rank === 1 && (
-                                <span className="px-2 py-0.5 text-[11px] font-medium text-emerald-600 bg-emerald-50 border border-emerald-200/50 rounded-md">
+                                <span className="px-2 py-0.5 text-[11px] font-medium text-emerald-400 bg-emerald-950/30 border border-emerald-800 rounded-md">
                                     Institutional Leader
                                 </span>
                             )}
                         </div>
                     ) : (
-                        <div className="text-[12px] font-medium text-slate-400 tracking-wide">
+                        <div className="text-[12px] font-medium text-slate-500 tracking-wide">
                             Waiting for rank data.
                         </div>
                     )}
@@ -190,27 +190,27 @@ export function AgentPerformanceTable({ compact = false }: { compact?: boolean }
             ) : rankings.length === 0 ? (
                 <div className="py-12 px-6 flex flex-col items-center justify-center text-center">
                      <TrendingUp className="w-8 h-8 opacity-10 mb-3" />
-                     <p className="text-[14px] font-medium text-slate-600">
+                     <p className="text-[14px] font-medium text-slate-300">
                          {period === 'ALL_TIME' ? 'Waiting for performance data' : `No production recorded for this ${period === 'DAY' ? 'day' : period === 'WEEK' ? 'week' : 'month'}.`}
                      </p>
-                     <p className="text-[13px] text-slate-400 max-w-sm mt-1 mb-0">
+                     <p className="text-[13px] text-slate-500 max-w-sm mt-1 mb-0">
                          {period === 'ALL_TIME' ? 'Ranking updates will appear here as production is recorded.' : 'Try switching to All Time or Monthly for full production rankings.'}
                      </p>
                 </div>
             ) : (
                 <div className="overflow-x-auto">
-                    <table className="min-w-full text-left align-middle text-slate-700 border-collapse">
-                        <thead className="bg-[#fafafb] border-y border-slate-100">
+                    <table className="min-w-full text-left align-middle text-slate-200 border-collapse">
+                        <thead className="bg-slate-950/60 border-y border-slate-800">
                             <tr>
                                 <th className={tableHeaderClass} title="Ties are broken by lower cost per acquisition within the current ranking window.">
-                                    Rank <span className="ml-1 cursor-help text-slate-300 opacity-60">ⓘ</span>
+                                    Rank <span className="ml-1 cursor-help text-slate-600 opacity-60">ⓘ</span>
                                 </th>
                                 <th className={tableHeaderClass}>Agent Name</th>
                                 <th className={tableHeaderClass + " text-right"}>Deals</th>
                                 <th className={tableHeaderClass + " text-right"}>Estimated Production</th>
                             </tr>
                         </thead>
-                        <tbody className="bg-transparent divide-y divide-slate-50">
+                        <tbody className="bg-transparent divide-y divide-slate-800">
                             {rankings.map((p: LeaderboardRanking) => {
                                 const isMe = user?.id === p.agent_id;
                                 const diff = rankDiffs[p.agent_id] || 0;
@@ -219,30 +219,30 @@ export function AgentPerformanceTable({ compact = false }: { compact?: boolean }
                                 const isDown = !isNew && (diff as number) < 0;
                                 const isTop3 = p.rank <= 3;
 
-                                let highlightClass = isMe ? "bg-slate-50/80" : "";
-                                if (isNew) highlightClass = "bg-slate-50/50 border-l-2 border-slate-300";
-                                if (isUp) highlightClass = "bg-emerald-50/30 border-l-2 border-emerald-400";
-                                if (isDown) highlightClass = "bg-rose-50/30 border-l-2 border-rose-400";
+                                let highlightClass = isMe ? "bg-slate-800/50" : "";
+                                if (isNew) highlightClass = "bg-slate-800/30 border-l-2 border-slate-600";
+                                if (isUp) highlightClass = "bg-emerald-950/20 border-l-2 border-emerald-500";
+                                if (isDown) highlightClass = "bg-rose-950/20 border-l-2 border-rose-500";
 
                                 return (
-                                    <tr key={p.agent_id} className={`${highlightClass} hover:bg-slate-50/40 transition-colors border-b border-slate-100 last:border-0`}>
-                                        <td className="px-6 py-4 text-[14px] font-medium text-slate-700 relative">
-                                            {isMe && <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-slate-400"></div>}
+                                    <tr key={p.agent_id} className={`${highlightClass} hover:bg-slate-800/40/40 transition-colors border-b border-slate-800 last:border-0`}>
+                                        <td className="px-6 py-4 text-[14px] font-medium text-slate-200 relative">
+                                            {isMe && <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-slate-8000"></div>}
                                             <span className="flex items-center">
-                                                <span className={isTop3 ? "text-slate-900 font-bold" : "text-slate-500"}>#{p.rank}</span>
-                                                {isNew && <span className="ml-3 hidden sm:inline-flex text-[10px] text-slate-500 font-medium px-1.5 py-0.5 bg-slate-100 rounded-sm">Active</span>}
-                                                {isUp && <span className="ml-3 hidden sm:inline-flex text-[10px] text-emerald-600 font-medium px-1.5 py-0.5 bg-emerald-50 rounded-sm"><TrendingUp className="w-3 h-3 mr-0.5" /> {diff}</span>}
-                                                {isDown && <span className="ml-3 hidden sm:inline-flex text-[10px] text-rose-600 font-medium px-1.5 py-0.5 bg-rose-50 rounded-sm"><TrendingDown className="w-3 h-3 mr-0.5" /> {Math.abs(diff as number)}</span>}
+                                                <span className={isTop3 ? "text-slate-100 font-bold" : "text-slate-400"}>#{p.rank}</span>
+                                                {isNew && <span className="ml-3 hidden sm:inline-flex text-[10px] text-slate-400 font-medium px-1.5 py-0.5 bg-slate-800 rounded-sm">Active</span>}
+                                                {isUp && <span className="ml-3 hidden sm:inline-flex text-[10px] text-emerald-400 font-medium px-1.5 py-0.5 bg-emerald-950/30 rounded-sm"><TrendingUp className="w-3 h-3 mr-0.5" /> {diff}</span>}
+                                                {isDown && <span className="ml-3 hidden sm:inline-flex text-[10px] text-rose-400 font-medium px-1.5 py-0.5 bg-rose-950/30 rounded-sm"><TrendingDown className="w-3 h-3 mr-0.5" /> {Math.abs(diff as number)}</span>}
                                             </span>
                                         </td>
-                                        <td className={`px-6 py-4 text-[14px] min-w-[120px] ${isTop3 ? 'font-semibold text-slate-900' : 'font-medium text-slate-800'}`}>
+                                        <td className={`px-6 py-4 text-[14px] min-w-[120px] ${isTop3 ? 'font-semibold text-slate-100' : 'font-medium text-slate-200'}`}>
                                             {p.first_name} {p.last_name}
-                                            {isMe && <span className="ml-2 text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded-sm">You</span>}
+                                            {isMe && <span className="ml-2 text-[10px] text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded-sm">You</span>}
                                         </td>
-                                        <td className="px-6 py-4 text-[14px] font-medium text-slate-500 text-right">
+                                        <td className="px-6 py-4 text-[14px] font-medium text-slate-400 text-right">
                                             {p.deals_count || 0}
                                         </td>
-                                        <td className={`px-6 py-4 text-[14px] tracking-tight text-right ${isTop3 ? 'font-bold text-slate-900' : 'font-medium text-slate-700'}`}>
+                                        <td className={`px-6 py-4 text-[14px] tracking-tight text-right font-mono ${isTop3 ? 'font-bold text-slate-100' : 'font-medium text-slate-200'}`}>
                                             ${Number(p.total_premium || 0).toLocaleString()}
                                         </td>
                                     </tr>
@@ -259,9 +259,9 @@ export function AgentPerformanceTable({ compact = false }: { compact?: boolean }
 export function LeadSourceTable() {
     const { data, isLoading, isError } = usePerformanceMetrics();
 
-    if (isLoading) return <div className="p-12 border rounded-xl flex justify-center"><LoadingSpinner /></div>;
+    if (isLoading) return <div className="p-12 border border-slate-800 rounded-xl flex justify-center"><LoadingSpinner /></div>;
     if (isError) return (
-        <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed mt-6 p-8">
+        <div className="bg-transparent rounded-2xl border border-dashed border-slate-700 mt-6 p-8">
             <ErrorState title="Telemetry Error" message="Metrics will populate as production is recorded." />
         </div>
     );
@@ -271,12 +271,12 @@ export function LeadSourceTable() {
 
     return (
         <div className={tableWrapperClass}>
-            <div className="px-6 py-5 border-b border-slate-100 bg-[#fafafb]">
-                <h3 className="text-[14px] font-medium text-slate-700 tracking-tight">Lead Source ROI Attribution</h3>
+            <div className="px-6 py-5 border-b border-slate-800 bg-slate-950/60">
+                <h3 className="text-[14px] font-medium text-slate-200 tracking-tight">Lead Source ROI Attribution</h3>
             </div>
             <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-100">
-                    <thead className="bg-[#fafafb]">
+                <table className="min-w-full divide-y divide-slate-800">
+                    <thead className="bg-slate-950/60">
                         <tr>
                             <th className={tableHeaderClass}>Source Code</th>
                             <th className={tableHeaderClass}>Apps Entered</th>
@@ -285,23 +285,23 @@ export function LeadSourceTable() {
                             <th className={tableHeaderClass}>Placement Rate</th>
                         </tr>
                     </thead>
-                    <tbody className="bg-transparent divide-y divide-slate-100">
+                    <tbody className="bg-transparent divide-y divide-slate-800">
                         {sources.length === 0 ? (
                             <tr>
                                 <td colSpan={5} className="py-12 px-6 flex flex-col items-center justify-center text-center">
                                     <Target className="w-8 h-8 opacity-10 mb-3" />
-                                    <p className="text-[14px] font-medium text-slate-600">No attribution data yet</p>
-                                    <p className="text-[13px] text-slate-400 max-w-sm mt-1 mb-0">Tracking will appear here once applications are placed.</p>
+                                    <p className="text-[14px] font-medium text-slate-300">No attribution data yet</p>
+                                    <p className="text-[13px] text-slate-500 max-w-sm mt-1 mb-0">Tracking will appear here once applications are placed.</p>
                                 </td>
                             </tr>
                         ) : (
                             sources.map((s: LeadSourceMetric) => (
-                                <tr key={s.source} className="hover:bg-slate-50/50 transition-colors">
-                                    <td className="px-6 py-4 text-[14px] font-medium text-slate-800 min-w-[120px]">{s.source}</td>
-                                    <td className="px-6 py-4 text-[14px] text-slate-500">{s.deal_count || 0}</td>
-                                    <td className="px-6 py-4 text-[14px] font-medium tracking-tight text-slate-800">${Number(s.placed_premium || 0).toLocaleString()}</td>
-                                    <td className="px-6 py-4 text-[14px] font-medium tracking-tight text-slate-600">${Number(s.paid_commissions || 0).toLocaleString()}</td>
-                                    <td className="px-6 py-4 text-[14px] text-slate-500">{s.placement_rate || 0}%</td>
+                                <tr key={s.source} className="hover:bg-slate-800/40/40 transition-colors">
+                                    <td className="px-6 py-4 text-[14px] font-medium text-slate-200 min-w-[120px]">{s.source}</td>
+                                    <td className="px-6 py-4 text-[14px] text-slate-400">{s.deal_count || 0}</td>
+                                    <td className="px-6 py-4 text-[14px] font-medium tracking-tight text-slate-200 font-mono">${Number(s.placed_premium || 0).toLocaleString()}</td>
+                                    <td className="px-6 py-4 text-[14px] font-medium tracking-tight text-slate-300 font-mono">${Number(s.paid_commissions || 0).toLocaleString()}</td>
+                                    <td className="px-6 py-4 text-[14px] text-slate-400">{s.placement_rate || 0}%</td>
                                 </tr>
                             )))}
                     </tbody>
@@ -314,9 +314,9 @@ export function LeadSourceTable() {
 export function RecruiterPerformanceTable() {
     const { data, isLoading, isError } = usePerformanceMetrics();
 
-    if (isLoading) return <div className="p-12 border rounded-xl flex justify-center"><LoadingSpinner /></div>;
+    if (isLoading) return <div className="p-12 border border-slate-800 rounded-xl flex justify-center"><LoadingSpinner /></div>;
     if (isError) return (
-        <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed mt-6 p-8">
+        <div className="bg-transparent rounded-2xl border border-dashed border-slate-700 mt-6 p-8">
             <ErrorState title="Data Unavailable" message="Metrics will populate as production is recorded." />
         </div>
     );
@@ -326,12 +326,12 @@ export function RecruiterPerformanceTable() {
 
     return (
         <div className={tableWrapperClass}>
-            <div className="px-6 py-5 border-b border-slate-100 bg-[#fafafb]">
-                <h3 className="text-[14px] font-medium text-slate-700 tracking-tight">Recruiter Conversion Metrics</h3>
+            <div className="px-6 py-5 border-b border-slate-800 bg-slate-950/60">
+                <h3 className="text-[14px] font-medium text-slate-200 tracking-tight">Recruiter Conversion Metrics</h3>
             </div>
             <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-100">
-                    <thead className="bg-[#fafafb]">
+                <table className="min-w-full divide-y divide-slate-800">
+                    <thead className="bg-slate-950/60">
                         <tr>
                             <th className={tableHeaderClass}>Recruiter</th>
                             <th className={tableHeaderClass}>Assigned</th>
@@ -342,25 +342,25 @@ export function RecruiterPerformanceTable() {
                             <th className={tableHeaderClass}>Contracted Rate</th>
                         </tr>
                     </thead>
-                    <tbody className="bg-transparent divide-y divide-slate-100">
+                    <tbody className="bg-transparent divide-y divide-slate-800">
                         {recruiters.length === 0 ? (
                             <tr>
                                 <td colSpan={7} className="py-12 px-6 flex flex-col items-center justify-center text-center">
                                     <Users className="w-8 h-8 opacity-10 mb-3" />
-                                    <p className="text-[14px] font-medium text-slate-600">No recruitment data yet</p>
-                                    <p className="text-[13px] text-slate-400 max-w-sm mt-1 mb-0">Metrics will populate as candidates progress through the pipeline.</p>
+                                    <p className="text-[14px] font-medium text-slate-300">No recruitment data yet</p>
+                                    <p className="text-[13px] text-slate-500 max-w-sm mt-1 mb-0">Metrics will populate as candidates progress through the pipeline.</p>
                                 </td>
                             </tr>
                         ) : (
                             recruiters.map((r: RecruiterPerformance) => (
-                                <tr key={r.recruiter_id} className="hover:bg-slate-50/50 transition-colors">
-                                    <td className="px-6 py-4 text-[14px] font-medium text-slate-800 min-w-[120px]">{r.recruiter_name}</td>
-                                    <td className="px-6 py-4 text-[14px] text-slate-500">{r.assigned_count || 0}</td>
-                                    <td className="px-6 py-4 text-[14px] font-medium text-slate-800 min-w-[120px]">{r.hired_count || 0} <span className="text-[12px] text-slate-400 font-normal">/ {r.contracted_count || 0}</span></td>
-                                    <td className="px-6 py-4 text-[14px] text-slate-500">{r.contact_rate || 0}%</td>
-                                    <td className="px-6 py-4 text-[14px] text-slate-500">{r.qualification_rate || 0}%</td>
-                                    <td className="px-6 py-4 text-[14px] text-slate-500">{r.hire_rate || 0}%</td>
-                                    <td className="px-6 py-4 text-[14px] text-slate-500">{r.contracted_rate || 0}%</td>
+                                <tr key={r.recruiter_id} className="hover:bg-slate-800/40/40 transition-colors">
+                                    <td className="px-6 py-4 text-[14px] font-medium text-slate-200 min-w-[120px]">{r.recruiter_name}</td>
+                                    <td className="px-6 py-4 text-[14px] text-slate-400">{r.assigned_count || 0}</td>
+                                    <td className="px-6 py-4 text-[14px] font-medium text-slate-200 min-w-[120px]">{r.hired_count || 0} <span className="text-[12px] text-slate-500 font-normal">/ {r.contracted_count || 0}</span></td>
+                                    <td className="px-6 py-4 text-[14px] text-slate-400">{r.contact_rate || 0}%</td>
+                                    <td className="px-6 py-4 text-[14px] text-slate-400">{r.qualification_rate || 0}%</td>
+                                    <td className="px-6 py-4 text-[14px] text-slate-400">{r.hire_rate || 0}%</td>
+                                    <td className="px-6 py-4 text-[14px] text-slate-400">{r.contracted_rate || 0}%</td>
                                 </tr>
                             )))}
                     </tbody>
@@ -373,14 +373,14 @@ export function RecruiterPerformanceTable() {
 export function PersonalPerformancePace() {
     const { data, isLoading, isError } = usePerformanceMetrics();
 
-    if (isLoading) return <div className="p-12 border rounded-xl flex justify-center"><LoadingSpinner /></div>;
+    if (isLoading) return <div className="p-12 border border-slate-800 rounded-xl flex justify-center"><LoadingSpinner /></div>;
     if (isError) return null;
 
     const pd = data || {};
     const me = (pd as any).agent_performances?.[0];
 
     if (!me) return (
-        <div className="bg-transparent rounded-2xl border border-slate-200 border-dashed p-8 text-center text-slate-500">
+        <div className="bg-transparent rounded-2xl border border-dashed border-slate-700 p-8 text-center text-slate-400">
             No production data available for this period.
         </div>
     );
@@ -400,11 +400,11 @@ export function PersonalPerformancePace() {
                         </div>
                         <div>
                             <p className="text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Placed</p>
-                            <p className="text-3xl font-normal text-white">${Number(me.placed_premium || 0).toLocaleString()}</p>
+                            <p className="text-3xl font-normal text-white font-mono">${Number(me.placed_premium || 0).toLocaleString()}</p>
                         </div>
                         <div>
                             <p className="text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Paid</p>
-                            <p className="text-3xl font-normal text-white">${Number(me.paid_commissions || 0).toLocaleString()}</p>
+                            <p className="text-3xl font-normal text-white font-mono">${Number(me.paid_commissions || 0).toLocaleString()}</p>
                         </div>
                         <div>
                             <p className="text-[11px] font-medium text-slate-400 uppercase tracking-widest mb-1">Placement / Persistency</p>

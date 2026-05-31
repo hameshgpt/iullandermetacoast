@@ -37,7 +37,7 @@ export default function LeadsListPage() {
     });
 
     const columns: ColumnDef<any>[] = [
-        { header: 'Name', cell: (r) => <span className="font-semibold text-slate-900">{r.first_name} {r.last_name}</span> },
+        { header: 'Name', cell: (r) => <span className="font-semibold text-slate-100">{r.first_name} {r.last_name}</span> },
         { header: 'Status', cell: (r) => (
             <Badge variant={
                 r.status === 'NEW' ? 'info' :
@@ -48,10 +48,10 @@ export default function LeadsListPage() {
                 {r.status}
             </Badge>
         )},
-        { header: 'Email', accessorKey: 'email', className: 'text-slate-500' },
-        { header: 'Phone', accessorKey: 'phone', className: 'text-slate-500' },
-        { header: 'State', accessorKey: 'state', className: 'text-slate-500 uppercase' },
-        { header: 'Created', cell: (r) => <span className="text-slate-500 font-mono text-xs">{new Date(r.created_at).toLocaleDateString()}</span> }
+        { header: 'Email', accessorKey: 'email', className: 'text-slate-400' },
+        { header: 'Phone', accessorKey: 'phone', className: 'text-slate-400' },
+        { header: 'State', accessorKey: 'state', className: 'text-slate-400 uppercase' },
+        { header: 'Created', cell: (r) => <span className="text-slate-400 font-mono text-xs">{new Date(r.created_at).toLocaleDateString()}</span> }
     ];
 
     if (isError) return <ErrorState message={error.message} />;

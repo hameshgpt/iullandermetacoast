@@ -43,10 +43,10 @@ export default function CarrierUpdateDrawer({ isOpen, onClose, applicationId, on
 
     return (
         <div className="fixed inset-0 bg-black/50 flex justify-end z-50">
-            <div className="bg-white w-[500px] h-full overflow-y-auto p-6 shadow-xl border-l">
+            <div className="bg-slate-900 w-[500px] h-full overflow-y-auto p-6 shadow-xl border-l">
                 <div className="flex justify-between items-center mb-6">
                     <h2 className="text-xl font-bold">New Carrier Update</h2>
-                    <button onClick={onClose} className="text-gray-500 hover:text-black">Close</button>
+                    <button onClick={onClose} className="text-slate-400 hover:text-black">Close</button>
                 </div>
 
                 <div className="space-y-4">

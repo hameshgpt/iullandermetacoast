@@ -147,12 +147,12 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
     const uniqueCarriers = Array.from(new Set(gridRows.filter(r => r.carrier_id).map(r => JSON.stringify({id: r.carrier_id, name: r.carrier_name})))).map((s: any) => JSON.parse(s));
     const availableProducts = gridRows.filter(r => r.carrier_id === carrierId);
 
-    if (loading) return <div className="p-8 text-slate-400">Loading contracts...</div>;
+    if (loading) return <div className="p-8 text-slate-500">Loading contracts...</div>;
 
     return (
         <div className="w-full relative space-y-6">
             <div className="flex justify-between items-center">
-                <h2 className="text-xl font-semibold text-slate-800">
+                <h2 className="text-xl font-semibold text-slate-200">
                     {orgType === 'MASTER_AGENCY' ? 'House Available Comp Schedule' : 'Agency Comp Schedule'}
                 </h2>
                 
@@ -161,14 +161,14 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                         <div className="text-[12px] text-slate-500 max-w-[300px] text-right">
                             {orgType === 'MASTER_AGENCY' 
                                 ? "Select the house contract level. The system will apply the corresponding carrier/product max comp rows for direct agent caps."
-                                : "Select the agency’s contract level. The system will apply the corresponding carrier/product max comp rows from the master compensation grid."}
+                                : "Select the agency's contract level. The system will apply the corresponding carrier/product max comp rows from the master compensation grid."}
                         </div>
                         <div className="flex space-x-4 items-center">
-                            <div className="flex bg-slate-50 border border-slate-200 rounded-lg overflow-hidden">
+                            <div className="flex bg-slate-800 border border-slate-700 rounded-lg overflow-hidden">
                                 <select 
                                     value={bulkLevel} 
                                     onChange={e => setBulkLevel(e.target.value)}
-                                className="px-3 py-2 text-sm bg-transparent border-none outline-none focus:ring-0 text-slate-700 font-medium"
+                                className="px-3 py-2 text-sm bg-transparent border-none outline-none focus:ring-0 text-slate-300 font-medium"
                             >
                                 {fflLevels.map(lvl => (
                                     <option key={lvl} value={lvl}>Level {lvl}</option>
@@ -185,7 +185,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
 
                         <button 
                             onClick={() => setShowForm(!showForm)}
-                            className="inline-flex items-center justify-center rounded-md bg-white border border-slate-300 px-4 py-2 text-[13px] font-medium text-slate-700 shadow-sm hover:bg-slate-50 transition-colors"
+                            className="inline-flex items-center justify-center rounded-md bg-slate-800 border border-slate-700 px-4 py-2 text-[13px] font-medium text-slate-300 shadow-sm hover:bg-slate-700 transition-colors"
                         >
                             {showForm ? 'Cancel' : <><Plus className="mr-1.5 h-4 w-4" /> Manual Exception</>}
                         </button>
@@ -194,11 +194,11 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                 )}
             </div>
 
-            {error && <div className="p-4 bg-red-50 text-red-600 rounded-md border border-red-100 text-sm">{error}</div>}
+            {error && <div className="p-4 bg-red-500/10 text-red-400 rounded-md border border-red-500/30 text-sm">{error}</div>}
 
             {isAdmin && showForm && (
-                <div className="bg-white rounded-2xl border border-brand-accent/20 border-solid overflow-hidden p-8 shadow-sm">
-                    <h3 className="text-lg font-medium text-slate-800 mb-6">Add Manual Exception</h3>
+                <div className="bg-slate-900 rounded-2xl border border-slate-700 border-solid overflow-hidden p-8 shadow-xl">
+                    <h3 className="text-lg font-medium text-slate-200 mb-6">Add Manual Exception</h3>
                     <form onSubmit={handleManualSubmit} className="grid grid-cols-2 gap-x-6 gap-y-5 max-w-3xl">
                         <div className="col-span-2 sm:col-span-1">
                             <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Carrier</label>
@@ -206,7 +206,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                                 setCarrierId(e.target.value);
                                 setCarrierProductName('');
                                 setProductType('');
-                            }} className="w-full border rounded-lg p-2.5 text-[14px]">
+                            }} className="w-full border border-slate-700 rounded-lg p-2.5 text-[14px] bg-slate-800 text-slate-200">
                                 <option value="">-- Select Carrier --</option>
                                 {uniqueCarriers.map((c: any) => (
                                     <option key={c.id} value={c.id}>{c.name}</option>
@@ -219,7 +219,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                                 setCarrierProductName(e.target.value);
                                 const match = availableProducts.find(p => p.carrier_product_name === e.target.value);
                                 if (match) setProductType(match.coverage_family);
-                            }} className="w-full border rounded-lg p-2.5 text-[14px]" disabled={!carrierId}>
+                            }} className="w-full border border-slate-700 rounded-lg p-2.5 text-[14px] bg-slate-800 text-slate-200" disabled={!carrierId}>
                                 <option value="">-- Select Product --</option>
                                 {Array.from(new Set(availableProducts.map(p => p.carrier_product_name))).map((name: any) => (
                                     <option key={name} value={name}>{name}</option>
@@ -228,22 +228,22 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                         </div>
                         <div className="col-span-2 sm:col-span-1">
                             <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Coverage Family</label>
-                            <input required readOnly value={productType} className="w-full border bg-slate-50 rounded-lg p-2.5 text-[14px]" placeholder="Auto-populated" />
+                            <input required readOnly value={productType} className="w-full border border-slate-700 bg-slate-800 rounded-lg p-2.5 text-[14px] text-slate-200" placeholder="Auto-populated" />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
                             <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Max Agency Comp %</label>
-                            <input required type="number" step="0.01" value={maxAgencyComp} onChange={e => setMaxAgencyComp(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" placeholder="e.g. 115.00" />
+                            <input required type="number" step="0.01" value={maxAgencyComp} onChange={e => setMaxAgencyComp(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-[14px] bg-slate-800 text-slate-200 placeholder-slate-500" placeholder="e.g. 115.00" />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
                             <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Contract Level (Reference)</label>
-                            <input type="number" step="0.01" value={fflContractLevel} onChange={e => setFflContractLevel(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" placeholder="e.g. 120" />
+                            <input type="number" step="0.01" value={fflContractLevel} onChange={e => setFflContractLevel(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-[14px] bg-slate-800 text-slate-200 placeholder-slate-500" placeholder="e.g. 120" />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
                             <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Effective Start Date</label>
-                            <input required type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" />
+                            <input required type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-[14px] bg-slate-800 text-slate-200" />
                         </div>
                         
-                        <div className="col-span-2 pt-2 border-t mt-2">
+                        <div className="col-span-2 pt-2 border-t border-slate-800 mt-2">
                             <button type="button" onClick={() => setShowAdvanced(!showAdvanced)} className="text-brand-accent text-sm font-medium hover:underline">
                                 {showAdvanced ? '- Hide Advanced Settings' : '+ Show Advanced Settings'}
                             </button>
@@ -252,8 +252,8 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                         {showAdvanced && (
                             <div className="col-span-2 sm:col-span-1">
                                 <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Allowed Agency Retention %</label>
-                                <input type="number" step="0.01" value={agencyRetention} onChange={e => setAgencyRetention(e.target.value)} className="w-full border rounded-lg p-2.5 text-[14px]" placeholder="e.g. 10.00" />
-                                <p className="text-[11px] text-slate-400 mt-1">Optional internal holdback. Leave blank unless intentionally configured by Master Admin.</p>
+                                <input type="number" step="0.01" value={agencyRetention} onChange={e => setAgencyRetention(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-[14px] bg-slate-800 text-slate-200 placeholder-slate-500" placeholder="e.g. 10.00" />
+                                <p className="text-[11px] text-slate-500 mt-1">Optional internal holdback. Leave blank unless intentionally configured by Master Admin.</p>
                             </div>
                         )}
                         
@@ -267,9 +267,9 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
             )}
 
             <div>
-                <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
                     <table className="w-full text-sm text-left align-middle border-collapse">
-                        <thead className="bg-[#fafafb] border-b border-slate-200 text-slate-500 font-medium tracking-wide text-[12px]">
+                        <thead className="bg-slate-950/60 border-b border-slate-800 text-slate-500 font-medium tracking-wide text-[12px]">
                             <tr>
                                 <th className="px-6 py-4 whitespace-nowrap">Carrier</th>
                                 <th className="px-6 py-4 whitespace-nowrap">Carrier Product</th>
@@ -280,19 +280,19 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                                 {isAdmin && <th className="px-6 py-4 whitespace-nowrap text-right">Actions</th>}
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-800">
                             {contracts.map(c => (
-                                <tr key={c.id} className={`hover:bg-slate-50/50 transition-colors ${!c.is_active && 'opacity-50 grayscale'}`}>
-                                    <td className="px-6 py-4 font-medium text-slate-800">
+                                <tr key={c.id} className={`hover:bg-slate-800/40 transition-colors ${!c.is_active && 'opacity-50 grayscale'}`}>
+                                    <td className="px-6 py-4 font-medium text-slate-200">
                                         {c.carrier_name}
                                     </td>
-                                    <td className="px-6 py-4 text-slate-700 font-medium flex items-center">
+                                    <td className="px-6 py-4 text-slate-300 font-medium flex items-center">
                                         {c.carrier_product_name || 'All Products'}
                                         {c.is_manual_override && (
-                                            <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-amber-100 text-amber-800 font-bold tracking-wider">OVERRIDE</span>
+                                            <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-400 font-bold tracking-wider">OVERRIDE</span>
                                         )}
                                     </td>
-                                    <td className="px-6 py-4 text-slate-600">
+                                    <td className="px-6 py-4 text-slate-400">
                                         {c.product_type}
                                     </td>
                                     {isAdmin && <td className="px-6 py-4 text-right font-mono text-slate-500">{c.ffl_contract_level || '-'}</td>}
@@ -307,7 +307,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                                             {c.is_active && (
                                                 <button 
                                                     onClick={() => handleDeactivate(c.id)}
-                                                    className="text-[13px] font-medium text-red-600 hover:text-red-700 transition-colors"
+                                                    className="text-[13px] font-medium text-red-400 hover:text-red-300 transition-colors"
                                                 >
                                                     Deactivate
                                                 </button>
@@ -318,7 +318,7 @@ export default function AgencyContractsAdminPage({ params }: { params: { organiz
                             ))}
                             {contracts.length === 0 && (
                                 <tr>
-                                    <td colSpan={isAdmin ? 7 : 6} className="px-6 py-12 text-center text-slate-500 bg-slate-50/50">
+                                    <td colSpan={isAdmin ? 7 : 6} className="px-6 py-12 text-center text-slate-500 bg-slate-800/40">
                                         {orgType === 'MASTER_AGENCY' ? 'No house comp schedule configured. ' : 'No agency comp schedule configured. '}
                                         {isAdmin && "Select a Contract Level and click 'Apply Master Comp Grid' to get started."}
                                     </td>
