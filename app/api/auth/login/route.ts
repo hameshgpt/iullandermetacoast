@@ -94,4 +94,4 @@ export async function POST(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
     clearSessionCookie();
     return NextResponse.json({ ok: true, data: { message: 'Logout executed.' } });
-}
+}// env vars refreshed Sat May 30 21:42:52 PDT 2026
