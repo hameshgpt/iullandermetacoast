@@ -57,3 +57,4 @@ scripts/verification/
 
 # Ensure .env.example is trackable
 !.env.example
+.neon
