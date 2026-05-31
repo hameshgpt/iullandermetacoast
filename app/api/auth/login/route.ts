@@ -86,7 +86,10 @@ export async function POST(req: NextRequest) {
     } catch (e: any) {
         // Infrastructure errors (DB connection, network) should NOT count
         // toward rate limiting — the user did nothing wrong.
-        console.error("Login Exception:", e?.message || e);
+        const dbUrl = (process.env.DATABASE_URL || process.env.POSTGRES_URL || '');
+        const dbHost = dbUrl.includes('@') ? dbUrl.split('@')[1]?.split('/')[0] : 'NO_HOST';
+        const pwLen = dbUrl.includes(':') ? (dbUrl.split(':')[2]?.split('@')[0]?.length || 0) : 0;
+        console.error("Login Exception:", e?.message || e, `| DB_HOST=${dbHost} | PW_LEN=${pwLen} | HAS_PGPASSWORD=${!!process.env.PGPASSWORD}`);
         return NextResponse.json({ ok: false, error: { message: 'Internal server error.', code: AppErrorCodes.INTERNAL_ERROR } }, { status: 500 });
     }
 }
