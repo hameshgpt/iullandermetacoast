@@ -13,7 +13,7 @@ import { PaginationFooter } from '@/components/ui/pagination-footer';
 import { SidePanel } from '@/components/ui/side-panel';
 import { CommissionForm } from '@/components/commissions/commission-form';
 import { AdminPayoutStatusControl } from '@/components/commissions/admin-payout-status-control';
-import { Plus, Trophy, DollarSign, Activity, Clock, Download, ArrowUpRight, AlertTriangle, CheckCircle, Wallet } from 'lucide-react';
+import { Plus, Trophy, DollarSign, Activity, Clock, Download, ArrowUpRight, AlertTriangle, CheckCircle, Wallet, BarChart3, XCircle, CalendarOff } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
 import { hasCapability, useUser } from '@/hooks/use-user';
 import { Badge } from '@/components/ui/badge';
@@ -28,7 +28,9 @@ export default function CommissionsListPage() {
     const [campaignFilter, setCampaignFilter] = React.useState('');
     const [previousCarrierFilter, setPreviousCarrierFilter] = React.useState('');
     const [isCreateOpen, setIsCreateOpen] = React.useState(false);
-    const [activeTab, setActiveTab] = React.useState<'earnings' | 'paid'>('earnings');
+    const [activeTab, setActiveTab] = React.useState<'earnings' | 'paid' | 'chargebacks'>('earnings');
+    const [cbData, setCbData] = React.useState<any>(null);
+    const [cbLoading, setCbLoading] = React.useState(false);
     const [paidCommissions, setPaidCommissions] = React.useState<any[]>([]);
     const [paidLoading, setPaidLoading] = React.useState(false);
 
@@ -74,6 +76,20 @@ export default function CommissionsListPage() {
                 .catch(() => setPaidLoading(false));
         }
     }, [activeTab, user?.id]);
+
+    // Fetch chargeback analytics when tab is active
+    React.useEffect(() => {
+        if (activeTab === 'chargebacks' && isOps && !cbData) {
+            setCbLoading(true);
+            fetch('/api/commissions/chargebacks')
+                .then(res => res.json())
+                .then(json => {
+                    setCbData(json.data || null);
+                    setCbLoading(false);
+                })
+                .catch(() => setCbLoading(false));
+        }
+    }, [activeTab, isOps, cbData]);
 
     const columns: ColumnDef<any>[] = [
         { header: 'Status', cell: (r) => isOps ? (
@@ -244,6 +260,24 @@ export default function CommissionsListPage() {
                         <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-accent rounded-t" />
                     )}
                 </button>
+                {isOps && (
+                    <button
+                        onClick={() => setActiveTab('chargebacks')}
+                        className={`px-4 py-2.5 text-sm font-medium transition-colors relative ${
+                            activeTab === 'chargebacks'
+                                ? 'text-brand-accent'
+                                : 'text-slate-400 hover:text-slate-200'
+                        }`}
+                    >
+                        <span className="flex items-center gap-1.5">
+                            <BarChart3 className="h-3.5 w-3.5" />
+                            Chargebacks
+                        </span>
+                        {activeTab === 'chargebacks' && (
+                            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-accent rounded-t" />
+                        )}
+                    </button>
+                )}
             </div>
 
             {/* Accounting / Dashboard Cards */}
@@ -388,7 +422,7 @@ export default function CommissionsListPage() {
                 </SidePanel>
             )}
             </>
-            ) : (
+            ) : activeTab === 'paid' ? (
             /* Paid Commissions Tab */
             <div className="mt-6">
                 {paidLoading ? (
@@ -450,7 +484,208 @@ export default function CommissionsListPage() {
                     </div>
                 )}
             </div>
-            )}
+            ) : activeTab === 'chargebacks' && isOps ? (
+            /* Chargebacks Analytics Tab */
+            <div className="mt-6">
+                {cbLoading ? (
+                    <div className="flex items-center justify-center py-20">
+                        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-brand-accent"></div>
+                    </div>
+                ) : !cbData ? (
+                    <div className="text-center py-16 bg-slate-900 border border-slate-800 rounded-2xl shadow-xl">
+                        <XCircle className="h-12 w-12 text-slate-500 mx-auto mb-3" />
+                        <h3 className="text-lg font-semibold text-slate-200">Unable to Load Chargeback Data</h3>
+                        <p className="text-sm text-slate-400 mt-1">Try refreshing the page.</p>
+                    </div>
+                ) : (
+                <>
+                    {/* Summary Cards */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+                        <div className="bg-slate-900 rounded-2xl px-5 py-5 border border-slate-800 shadow-xl">
+                            <p className="text-[12px] font-medium text-slate-400 tracking-wide mb-1.5 flex items-center gap-1"><XCircle className="w-3.5 h-3.5" /> Chargeback Rows</p>
+                            <p className="text-2xl font-extrabold tracking-tight text-slate-100">{cbData.summary.chargeback_count}</p>
+                            <p className="text-[11px] text-slate-500 mt-1 font-medium">{cbData.summary.needs_review_count} needs review</p>
+                        </div>
+                        <div className="bg-slate-900 rounded-2xl px-5 py-5 border border-slate-800 shadow-xl">
+                            <p className="text-[12px] font-medium text-slate-400 tracking-wide mb-1.5 flex items-center gap-1"><DollarSign className="w-3.5 h-3.5" /> Chargeback AP</p>
+                            <p className="text-2xl font-extrabold tracking-tight text-slate-100">${Number(cbData.summary.chargeback_ap || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                        </div>
+                        <div className="bg-slate-900 rounded-2xl px-5 py-5 border border-rose-800/50 shadow-xl">
+                            <p className="text-[12px] font-medium text-rose-400 tracking-wide mb-1.5 flex items-center gap-1"><DollarSign className="w-3.5 h-3.5" /> Agent Clawbacks</p>
+                            <p className="text-2xl font-extrabold tracking-tight text-rose-400">{Number(cbData.summary.agent_clawbacks || 0) > 0 ? `-$${Number(cbData.summary.agent_clawbacks).toLocaleString(undefined, { maximumFractionDigits: 0 })}` : '$0'}</p>
+                            <p className="text-[11px] text-rose-400/60 mt-1 font-medium">{Number(cbData.summary.agent_clawbacks || 0) > 0 ? 'Paid commissions to recover' : 'No paid agent commissions to recover'}</p>
+                        </div>
+                        <div className="bg-slate-900 rounded-2xl px-5 py-5 border border-amber-800/50 shadow-xl">
+                            <p className="text-[12px] font-medium text-amber-300 tracking-wide mb-1.5 flex items-center gap-1"><BarChart3 className="w-3.5 h-3.5" /> Chargeback Rate</p>
+                            <p className="text-2xl font-extrabold tracking-tight text-amber-300">{cbData.summary.chargeback_rate}%</p>
+                            <p className="text-[11px] text-amber-300/60 mt-1 font-medium">{cbData.summary.chargeback_count} of {cbData.summary.total_commission_rows} commission-stage policies</p>
+                        </div>
+                        <div className="bg-slate-900 rounded-2xl px-5 py-5 border border-amber-800/50 shadow-xl">
+                            <p className="text-[12px] font-medium text-amber-300 tracking-wide mb-1.5 flex items-center gap-1"><AlertTriangle className="w-3.5 h-3.5" /> Needs Review</p>
+                            <p className="text-2xl font-extrabold tracking-tight text-amber-300">{cbData.summary.needs_review_count}</p>
+                        </div>
+                        <div className="bg-slate-900 rounded-2xl px-5 py-5 border border-slate-800 shadow-xl">
+                            <p className="text-[12px] font-medium text-slate-500 tracking-wide mb-1.5 flex items-center gap-1"><DollarSign className="w-3.5 h-3.5" /> Agency Lost Gross</p>
+                            <p className="text-2xl font-extrabold tracking-tight text-slate-400">${Number(cbData.summary.known_agency_lost_gross || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                            <p className="text-[11px] text-slate-600 mt-1 font-medium">Partial — {cbData.summary.agency_gross_populated_count} of {cbData.summary.chargeback_count} rows calculated</p>
+                        </div>
+                    </div>
+
+                    {/* By Agent Table */}
+                    <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden mb-6">
+                        <div className="p-4 border-b border-slate-800 bg-slate-950/60">
+                            <h2 className="font-semibold text-slate-100 flex items-center gap-2">
+                                <Activity className="h-4 w-4 text-brand-accent" />
+                                Chargeback Rate by Agent
+                            </h2>
+                        </div>
+                        <div className="overflow-x-auto">
+                            <table className="min-w-full divide-y divide-slate-800">
+                                <thead className="bg-slate-950/60">
+                                    <tr>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Agent</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">Total Policies</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">Chargebacks</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">CB Rate</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">CB AP</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">Agent Clawback</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-800">
+                                    {cbData.by_agent.map((a: any) => (
+                                        <tr key={a.agent_name} className="hover:bg-slate-800/40 transition-colors">
+                                            <td className="px-4 py-3 text-sm font-medium text-slate-200">{a.agent_name}</td>
+                                            <td className="px-4 py-3 text-sm text-right font-mono text-slate-300">{a.total_policies}</td>
+                                            <td className="px-4 py-3 text-sm text-right font-mono font-bold text-rose-400">{a.chargebacks}</td>
+                                            <td className="px-4 py-3 text-sm text-right font-mono font-bold">
+                                                <span className={a.cb_rate > 15 ? 'text-rose-400' : a.cb_rate > 10 ? 'text-amber-300' : 'text-slate-300'}>{a.cb_rate}%</span>
+                                            </td>
+                                            <td className="px-4 py-3 text-sm text-right font-mono text-slate-300">${Number(a.cb_ap).toLocaleString(undefined, { maximumFractionDigits: 0 })}</td>
+                                            <td className="px-4 py-3 text-sm text-right font-mono">
+                                                {a.agent_clawback > 0 ? <span className="text-rose-400 font-bold">-${Number(a.agent_clawback).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-500">$0</span>}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    {/* By Carrier Table */}
+                    <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden mb-6">
+                        <div className="p-4 border-b border-slate-800 bg-slate-950/60">
+                            <h2 className="font-semibold text-slate-100 flex items-center gap-2">
+                                <Activity className="h-4 w-4 text-brand-accent" />
+                                Chargeback Rate by Carrier
+                            </h2>
+                        </div>
+                        <div className="overflow-x-auto">
+                            <table className="min-w-full divide-y divide-slate-800">
+                                <thead className="bg-slate-950/60">
+                                    <tr>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Carrier</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">Total Policies</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">Chargebacks</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">CB Rate</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">CB AP</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-800">
+                                    {cbData.by_carrier.map((c: any) => (
+                                        <tr key={c.carrier_name} className="hover:bg-slate-800/40 transition-colors">
+                                            <td className="px-4 py-3 text-sm font-medium text-slate-200">{c.carrier_name}</td>
+                                            <td className="px-4 py-3 text-sm text-right font-mono text-slate-300">{c.total_policies}</td>
+                                            <td className="px-4 py-3 text-sm text-right font-mono font-bold text-rose-400">{c.chargebacks}</td>
+                                            <td className="px-4 py-3 text-sm text-right font-mono font-bold">
+                                                <span className={c.cb_rate > 15 ? 'text-rose-400' : c.cb_rate > 10 ? 'text-amber-300' : 'text-slate-300'}>{c.cb_rate}%</span>
+                                            </td>
+                                            <td className="px-4 py-3 text-sm text-right font-mono text-slate-300">${Number(c.cb_ap).toLocaleString(undefined, { maximumFractionDigits: 0 })}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    {/* Aging Unavailable Panel */}
+                    <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl p-6 mb-6">
+                        <div className="flex items-start gap-3">
+                            <CalendarOff className="h-5 w-5 text-slate-500 mt-0.5 flex-shrink-0" />
+                            <div>
+                                <h3 className="text-sm font-semibold text-slate-300">Chargeback aging unavailable</h3>
+                                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                                    Chargeback/cancel dates are not currently captured. Aging buckets will become available once <code className="text-slate-400 bg-slate-800 px-1 py-0.5 rounded text-[10px]">chargeback_detected_at</code> or <code className="text-slate-400 bg-slate-800 px-1 py-0.5 rounded text-[10px]">cancel_date</code> is populated on policy records.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* All Chargebacks Detail Table */}
+                    <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+                        <div className="p-4 border-b border-slate-800 bg-slate-950/60">
+                            <h2 className="font-semibold text-slate-100 flex items-center gap-2">
+                                <XCircle className="h-4 w-4 text-rose-400" />
+                                All Chargeback Rows ({cbData.details.length})
+                            </h2>
+                        </div>
+                        <div className="overflow-x-auto">
+                            <table className="min-w-full divide-y divide-slate-800">
+                                <thead className="bg-slate-950/60">
+                                    <tr>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Client</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Agent</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Carrier</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Policy #</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Pol Status</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">AP</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">Paid to Agent</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">Agent Clawback</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase">Est. Cancelled Comm.</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Review</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase">Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-800">
+                                    {cbData.details.map((d: any) => {
+                                        const wasPaid = Number(d.paid_commission || 0) > 0;
+                                        return (
+                                            <tr key={d.id} className="hover:bg-slate-800/40 transition-colors">
+                                                <td className="px-4 py-3 text-sm font-medium text-slate-200 whitespace-nowrap">{d.client_name || '—'}</td>
+                                                <td className="px-4 py-3 text-sm text-brand-accent font-mono text-xs whitespace-nowrap">{d.agent_name}</td>
+                                                <td className="px-4 py-3 text-sm text-slate-300 whitespace-nowrap">{d.carrier_name}</td>
+                                                <td className="px-4 py-3 text-sm font-mono text-xs text-slate-300">{d.policy_number || '—'}</td>
+                                                <td className="px-4 py-3 text-sm">
+                                                    <Badge variant={d.policy_status === 'CANCELLED' ? 'issue' : 'neutral'}>{(d.policy_status || 'UNKNOWN').replace('_', ' ')}</Badge>
+                                                </td>
+                                                <td className="px-4 py-3 text-sm text-right font-mono text-slate-500 line-through">${Number(d.ap || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                                                <td className="px-4 py-3 text-sm text-right font-mono text-slate-500">${Number(d.paid_commission || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                                                <td className="px-4 py-3 text-sm text-right font-mono">
+                                                    {wasPaid
+                                                        ? <span className="font-bold text-rose-400">-${Number(d.paid_commission).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+                                                        : <span className="text-slate-500">$0.00</span>
+                                                    }
+                                                </td>
+                                                <td className="px-4 py-3 text-sm text-right font-mono">
+                                                    {Number(d.agent_commission_amount || 0) > 0
+                                                        ? <span className="text-slate-500">${Number(d.agent_commission_amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+                                                        : <span className="text-slate-600">—</span>
+                                                    }
+                                                </td>
+                                                <td className="px-4 py-3 text-sm">
+                                                    <Badge variant={d.comp_status === 'NEEDS_REVIEW' ? 'review' : 'neutral'}>{(d.comp_status || '').replace('_', ' ')}</Badge>
+                                                </td>
+                                                <td className="px-4 py-3 text-xs text-amber-300 max-w-[200px] truncate font-medium" title={d.review_reason || ''}>{d.review_reason || '—'}</td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </>
+                )}
+            </div>
+            ) : null}
         </div>
     );
 }
