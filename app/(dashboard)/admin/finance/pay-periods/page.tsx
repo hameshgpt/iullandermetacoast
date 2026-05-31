@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
 export default function AdminPayPeriodsPage() {
     const [periods, setPeriods] = useState<any[]>([]);
@@ -74,8 +76,24 @@ export default function AdminPayPeriodsPage() {
     return (
         <div className="p-8 max-w-7xl mx-auto space-y-8">
             <div>
-                <h1 className="text-2xl font-bold text-slate-900">Pay Periods</h1>
-                <p className="text-sm text-slate-500 mt-1">Manage global payout periods, generate statements, and lock periods for final settlement.</p>
+                <div className="text-sm text-slate-500 flex items-center gap-1.5 mb-1">
+                    <Link href="/admin/payroll" className="text-brand-accent hover:underline">Payroll</Link>
+                    <span>/</span>
+                    <span className="text-slate-700">Pay Periods</span>
+                </div>
+                <div className="flex justify-between items-center">
+                    <div>
+                        <h1 className="text-2xl font-bold text-slate-900">Pay Periods</h1>
+                        <p className="text-sm text-slate-500 mt-1">Manage global payout periods, generate statements, and lock periods for final settlement.</p>
+                    </div>
+                    <Link
+                        href="/admin/payroll"
+                        className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-600 transition-colors"
+                    >
+                        <ArrowLeft className="h-4 w-4" />
+                        Back to Payroll
+                    </Link>
+                </div>
             </div>
 
             {error && <div className="p-4 bg-red-50 text-red-600 rounded-md">{error}</div>}

@@ -44,7 +44,7 @@ export function RecordDisbursementDrawer({ onSuccess, batchId }: { onSuccess?: (
     return (
         <>
             <button onClick={() => setOpen(true)} className="bg-slate-900 text-white px-4 py-2 rounded-md font-medium text-sm flex items-center gap-2">
-                <Plus className="w-4 h-4" /> Record Cash
+                <Plus className="w-4 h-4" /> Record External Payment
             </button>
             {open && (
                 <div className="fixed inset-0 z-50 bg-black/50 flex justify-end">

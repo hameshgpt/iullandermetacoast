@@ -49,7 +49,17 @@ export function ReconciliationTable() {
                         </tr>
                     ))}
                     {entries.length === 0 && (
-                        <tr><td colSpan={6} className="p-8 text-center text-slate-500">No reconciliation entries found</td></tr>
+                        <tr>
+                            <td colSpan={6} className="p-12 text-center">
+                                <div className="flex flex-col items-center gap-2">
+                                    <div className="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center mb-1">
+                                        <svg className="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                                    </div>
+                                    <p className="text-base font-semibold text-slate-700">No unresolved reconciliation items</p>
+                                    <p className="text-sm text-slate-500 max-w-md">All recorded payroll disbursements are fully allocated. No cash variances require review.</p>
+                                </div>
+                            </td>
+                        </tr>
                     )}
                 </tbody>
             </table>
