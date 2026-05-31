@@ -108,7 +108,9 @@ export default function CommissionsListPage() {
         { header: 'Agent Comm.', cell: (r) => <span className="font-mono text-slate-300 font-medium">${Number(r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Paid', cell: (r) => <span className={`font-mono font-bold ${r.commission_status === 'PAID' ? 'text-emerald-400' : 'text-slate-500'}`}>${Number(r.commission_status === 'PAID' ? (r.paid_commission || 0) : 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Post-Dated', cell: (r) => r.commission_status === 'POST_DATED' ? <span className="font-mono font-bold text-amber-300">${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-500">—</span> },
-        { header: 'Chargeback', cell: (r) => (r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED') ? <span className="font-mono font-bold text-rose-400">-${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-500">—</span> },
+        { header: 'Clawback', cell: (r) => (r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED') ? (
+            r.paid_commission > 0 ? <span className="font-mono font-bold text-rose-400">-${Number(r.paid_commission).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-500 text-xs">$0 — not paid</span>
+        ) : <span className="text-slate-500">—</span> },
         { header: 'Notes', cell: (r) => r.review_reason ? <span className="text-amber-300 text-xs font-medium max-w-[160px] truncate block" title={r.review_reason}>{r.review_reason}</span> : <span className="text-slate-500">—</span> },
         ...(isOps ? [{ header: 'Prior Carrier', cell: (r: any) => <span className="text-slate-300 text-xs font-semibold whitespace-nowrap">{r.previous_carrier || '—'}</span> }] : []),
         ...(isOps ? [{ header: 'Campaign', cell: (r: any) => <span className="text-brand-accent text-xs font-mono bg-slate-800 px-2 py-0.5 rounded max-w-[150px] truncate block">{r.utm_campaign || '—'}</span> }] : []),
@@ -245,8 +247,13 @@ export default function CommissionsListPage() {
                     </div>
 
                     <div className="bg-slate-900 rounded-2xl flex flex-col justify-center px-5 py-6 border border-rose-800/50 shadow-xl relative overflow-hidden group">
-                        <p className="text-[13px] font-medium text-rose-400 tracking-wide mb-2 z-10 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5"/> Chargebacks</p>
-                        <p className="text-3xl font-extrabold tracking-tighter text-rose-400 z-10">-${Number(summary.total_chargebacks || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+                        <p className="text-[13px] font-medium text-rose-400 tracking-wide mb-2 z-10 flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5"/> Agent Clawbacks</p>
+                        <p className="text-3xl font-extrabold tracking-tighter text-rose-400 z-10">{Number(summary.agent_clawbacks || 0) > 0 ? `-$${Number(summary.agent_clawbacks).toLocaleString(undefined, { maximumFractionDigits: 0 })}` : '$0'}</p>
+                        <div className="mt-3 text-xs text-rose-400/70 font-semibold flex flex-wrap gap-x-4 gap-y-1 border-t border-rose-800/40 pt-3">
+                             <span>Cancelled AP: ${Number(summary.cancelled_ap || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
+                             <span>Rows: {summary.chargeback_count || 0}</span>
+                             <span>Needs Review: {summary.chargeback_needs_review_count || 0}</span>
+                        </div>
                     </div>
 
                     <div className="bg-slate-900 rounded-2xl flex flex-col justify-center px-5 py-6 border border-amber-800/50 shadow-xl relative overflow-hidden group">

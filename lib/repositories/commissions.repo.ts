@@ -285,7 +285,10 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
             COALESCE(SUM(pc.agency_net_override_spread), 0) as total_net_margin,
             COALESCE(SUM(CASE WHEN pc.commission_status = 'PAID' THEN pc.paid_commission ELSE 0 END), 0) as total_paid,
             COALESCE(SUM(CASE WHEN pc.commission_status = 'POST_DATED' THEN COALESCE(NULLIF(pc.paid_commission, 0), pc.agent_commission_amount) ELSE 0 END), 0) as total_post_dated,
-            COALESCE(SUM(CASE WHEN pc.commission_status = 'CHARGEBACK' THEN COALESCE(NULLIF(pc.paid_commission, 0), pc.agent_commission_amount) ELSE 0 END), 0) as total_chargebacks,
+            COALESCE(SUM(CASE WHEN pc.commission_status = 'CHARGEBACK' AND pc.paid_commission > 0 THEN pc.paid_commission ELSE 0 END), 0) as agent_clawbacks,
+            COALESCE(SUM(CASE WHEN pc.commission_status = 'CHARGEBACK' THEN pc.estimated_annual_premium ELSE 0 END), 0) as cancelled_ap,
+            COUNT(CASE WHEN pc.commission_status = 'CHARGEBACK' THEN 1 END) as chargeback_count,
+            COUNT(CASE WHEN pc.commission_status = 'CHARGEBACK' AND pc.comp_status = 'NEEDS_REVIEW' THEN 1 END) as chargeback_needs_review_count,
             COUNT(CASE WHEN p.status = 'PENDING_OPS_VERIFICATION' THEN 1 END) as pending_ops_count,
             COUNT(CASE WHEN pc.comp_status = 'NEEDS_REVIEW' THEN 1 END) as needs_review_count,
             0 as missing_amount_count
