@@ -586,8 +586,10 @@ async function commitImport(filePath, pool) {
     const minTime = times.length > 0 ? new Date(Math.min(...times)).toISOString() : new Date().toISOString();
     const maxTime = times.length > 0 ? new Date(Math.max(...times)).toISOString() : new Date().toISOString();
 
-    // 5. Insert batch record (use system user ID for CLI imports)
-    const systemUserId = '00000000-0000-0000-0000-000000000000';
+    // 5. Insert batch record (use admin user ID for CLI imports)
+    const adminRes = await client.query(`SELECT id FROM users WHERE role = 'ADMIN' LIMIT 1`);
+    if (adminRes.rows.length === 0) throw new Error('No ADMIN user found in users table');
+    const uploadedByUserId = adminRes.rows[0].id;
     const batchRes = await client.query(`
       INSERT INTO call_import_batches (
         source_system, uploaded_by_user_id, original_filename,
@@ -595,7 +597,7 @@ async function commitImport(filePath, pool) {
         date_min, date_max, status
       ) VALUES ($1, $2, $3, $4, $5, 0, 0, $6, $7, 'COMMITTED')
       RETURNING id
-    `, [sourceSystem, systemUserId, filename, legs.length, legs.length, minTime, maxTime]);
+    `, [sourceSystem, uploadedByUserId, filename, legs.length, legs.length, minTime, maxTime]);
 
     const batchId = batchRes.rows[0].id;
     console.log(`  📦 Batch created: ${batchId}`);
@@ -636,8 +638,9 @@ async function commitImport(filePath, pool) {
     );
     console.log(`  ⏱  Session reconstruction: ${sessions.length} sessions in ${Date.now() - t0}ms`);
 
-    // 8. Insert call_facts (chunked by 1000)
+    // 8. Insert call_facts (chunked by 1000, deduplicated by session key)
     let factsInserted = 0;
+    let factsDeduped = 0;
     const factChunkSize = 1000;
     for (let i = 0; i < sessions.length; i += factChunkSize) {
       const chunk = sessions.slice(i, i + factChunkSize);
@@ -656,7 +659,7 @@ async function commitImport(filePath, pool) {
           s.call_source_registry_id, s.source_type
         );
       });
-      await client.query(`
+      const insertResult = await client.query(`
         INSERT INTO call_facts (
           source_system, import_batch_id, call_session_key, call_date,
           call_start_time, call_end_time, from_phone_normalized, to_did_normalized,
@@ -666,9 +669,12 @@ async function commitImport(filePath, pool) {
           is_repeat_call, is_qualified_call, qualification_threshold_seconds, needs_review, confidence,
           call_source_registry_id, source_type
         ) VALUES ${placeholders.join(', ')}
+        ON CONFLICT (call_session_key) DO NOTHING
       `, values);
-      factsInserted += chunk.length;
-      process.stdout.write(`\r  📊 Call facts: ${factsInserted}/${sessions.length}`);
+      const chunkInserted = insertResult.rowCount || 0;
+      factsInserted += chunkInserted;
+      factsDeduped += (chunk.length - chunkInserted);
+      process.stdout.write(`\r  📊 Call facts: ${factsInserted} inserted, ${factsDeduped} deduped / ${sessions.length} total`);
     }
     console.log('');
 
@@ -795,6 +801,7 @@ async function commitImport(filePath, pool) {
     console.log(`│  Batch ID:                ${batchId}`);
     console.log(`│  Rows Inserted:           ${String(rowsInserted).padStart(8)}`);
     console.log(`│  Facts Created:           ${String(factsInserted).padStart(8)}`);
+    console.log(`│  Facts Deduped:           ${String(factsDeduped).padStart(8)}`);
     console.log(`│  Spend Allocations:       ${String(spendAllocationsCreated).padStart(8)}`);
     console.log(`│  Duration:                ${elapsed}s`);
     console.log('└──────────────────────────────────────────────────────────┘');
