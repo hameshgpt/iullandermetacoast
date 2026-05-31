@@ -54,3 +54,6 @@ MCF_Role_Dashboards/
 scratch/
 scratch_*.js
 scripts/verification/
+
+# Ensure .env.example is trackable
+!.env.example

@@ -14,8 +14,9 @@
 const { Pool } = require('pg');
 const crypto = require('crypto');
 
-const DB_URL = process.env.DATABASE_URL_UNPOOLED
-  || 'postgresql://neondb_owner:REDACTED_NEON_TOKEN@REDACTED_NEON_HOST/neondb?sslmode=require';
+
+const DB_URL = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
+if (!DB_URL) { throw new Error('DATABASE_URL is required. Set DATABASE_URL_UNPOOLED or DATABASE_URL env var.'); }
 
 const pool = new Pool({ connectionString: DB_URL });
 
