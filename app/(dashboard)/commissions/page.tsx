@@ -104,13 +104,30 @@ export default function CommissionsListPage() {
         )},
         { header: 'Agent', cell: (r) => <Link href={`/applications?agentId=${r.agent_id}`} className="font-mono text-xs text-brand-accent font-bold hover:underline border-r border-slate-700 pr-4 block">{r.agent_first_name} {r.agent_last_name}</Link> },
         { header: 'Class', cell: (r) => <Badge variant="neutral">{r.agent_payout_class === 'UNKNOWN' && r.commission_source === 'SOLD_SHEET_IMPORTED' ? 'Imported' : r.agent_payout_class || 'N/A'}</Badge> },
-        { header: 'AP', cell: (r) => <span className="font-mono text-slate-300 font-medium">${Number(r.estimated_annual_premium || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
-        { header: 'Agent Comm.', cell: (r) => <span className="font-mono text-slate-300 font-medium">${Number(r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
-        { header: 'Paid', cell: (r) => <span className={`font-mono font-bold ${r.commission_status === 'PAID' ? 'text-emerald-400' : 'text-slate-500'}`}>${Number(r.commission_status === 'PAID' ? (r.paid_commission || 0) : 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
+        { header: 'AP', cell: (r) => {
+            const isChargeback = r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED';
+            return <span className={`font-mono font-medium ${isChargeback ? 'text-slate-500 line-through' : 'text-slate-300'}`}>${Number(r.estimated_annual_premium || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>;
+        }},
+        { header: 'Payable Comm.', cell: (r) => {
+            const isChargeback = r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED';
+            if (isChargeback) {
+                const wasPaid = Number(r.paid_commission || 0) > 0;
+                return wasPaid
+                    ? <span className="font-mono text-rose-400 font-medium">${Number(r.paid_commission).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+                    : <span className="text-slate-500 text-xs">$0 — cancelled</span>;
+            }
+            return <span className="font-mono text-slate-300 font-medium">${Number(r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>;
+        }},
+        { header: 'Paid to Agent', cell: (r) => <span className={`font-mono font-bold ${r.commission_status === 'PAID' ? 'text-emerald-400' : 'text-slate-500'}`}>${Number(r.commission_status === 'PAID' ? (r.paid_commission || 0) : 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> },
         { header: 'Post-Dated', cell: (r) => r.commission_status === 'POST_DATED' ? <span className="font-mono font-bold text-amber-300">${Number(r.paid_commission || r.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-500">—</span> },
-        { header: 'Clawback', cell: (r) => (r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED') ? (
-            r.paid_commission > 0 ? <span className="font-mono font-bold text-rose-400">-${Number(r.paid_commission).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span> : <span className="text-slate-500 text-xs">$0 — not paid</span>
-        ) : <span className="text-slate-500">—</span> },
+        { header: 'Clawback', cell: (r) => {
+            const isChargeback = r.commission_status === 'CHARGEBACK' || r.commission_status === 'REJECTED';
+            if (!isChargeback) return <span className="text-slate-500">—</span>;
+            const wasPaid = Number(r.paid_commission || 0) > 0;
+            return wasPaid
+                ? <span className="font-mono font-bold text-rose-400">-${Number(r.paid_commission).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+                : <span className="text-slate-500 text-xs">$0 — not paid</span>;
+        }},
         { header: 'Notes', cell: (r) => r.review_reason ? <span className="text-amber-300 text-xs font-medium max-w-[160px] truncate block" title={r.review_reason}>{r.review_reason}</span> : <span className="text-slate-500">—</span> },
         ...(isOps ? [{ header: 'Prior Carrier', cell: (r: any) => <span className="text-slate-300 text-xs font-semibold whitespace-nowrap">{r.previous_carrier || '—'}</span> }] : []),
         ...(isOps ? [{ header: 'Campaign', cell: (r: any) => <span className="text-brand-accent text-xs font-mono bg-slate-800 px-2 py-0.5 rounded max-w-[150px] truncate block">{r.utm_campaign || '—'}</span> }] : []),
