@@ -13,7 +13,7 @@ import { PaginationFooter } from '@/components/ui/pagination-footer';
 import { SidePanel } from '@/components/ui/side-panel';
 import { CommissionForm } from '@/components/commissions/commission-form';
 import { AdminPayoutStatusControl } from '@/components/commissions/admin-payout-status-control';
-import { Plus, Trophy, DollarSign, Activity, Clock, Download, ArrowUpRight, AlertTriangle } from 'lucide-react';
+import { Plus, Trophy, DollarSign, Activity, Clock, Download, ArrowUpRight, AlertTriangle, CheckCircle, Wallet } from 'lucide-react';
 import { ErrorState } from '@/components/ui/error-state';
 import { hasCapability, useUser } from '@/hooks/use-user';
 import { Badge } from '@/components/ui/badge';
@@ -28,6 +28,9 @@ export default function CommissionsListPage() {
     const [campaignFilter, setCampaignFilter] = React.useState('');
     const [previousCarrierFilter, setPreviousCarrierFilter] = React.useState('');
     const [isCreateOpen, setIsCreateOpen] = React.useState(false);
+    const [activeTab, setActiveTab] = React.useState<'earnings' | 'paid'>('earnings');
+    const [paidCommissions, setPaidCommissions] = React.useState<any[]>([]);
+    const [paidLoading, setPaidLoading] = React.useState(false);
 
     const searchParams = useSearchParams();
     const agentIdParam = searchParams.get('agentId') || undefined;
@@ -57,6 +60,20 @@ export default function CommissionsListPage() {
         queryFn: () => apiClient<any>(`/api/dashboards?dateRange=mtd`),
         enabled: !!user
     });
+
+    // Fetch paid commissions when tab is active
+    React.useEffect(() => {
+        if (activeTab === 'paid' && user?.id) {
+            setPaidLoading(true);
+            fetch('/api/commissions/paid')
+                .then(res => res.json())
+                .then(json => {
+                    setPaidCommissions(json.data || []);
+                    setPaidLoading(false);
+                })
+                .catch(() => setPaidLoading(false));
+        }
+    }, [activeTab, user?.id]);
 
     const columns: ColumnDef<any>[] = [
         { header: 'Status', cell: (r) => isOps ? (
@@ -174,6 +191,42 @@ export default function CommissionsListPage() {
                 }
             />
 
+            {/* Tab Bar */}
+            <div className="flex items-center gap-1 border-b border-slate-200 mt-4 mb-0">
+                <button
+                    onClick={() => setActiveTab('earnings')}
+                    className={`px-4 py-2.5 text-sm font-medium transition-colors relative ${
+                        activeTab === 'earnings'
+                            ? 'text-brand-accent'
+                            : 'text-slate-500 hover:text-slate-700'
+                    }`}
+                >
+                    <span className="flex items-center gap-1.5">
+                        <Activity className="h-3.5 w-3.5" />
+                        Commission Tracking
+                    </span>
+                    {activeTab === 'earnings' && (
+                        <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-accent rounded-t" />
+                    )}
+                </button>
+                <button
+                    onClick={() => setActiveTab('paid')}
+                    className={`px-4 py-2.5 text-sm font-medium transition-colors relative ${
+                        activeTab === 'paid'
+                            ? 'text-brand-accent'
+                            : 'text-slate-500 hover:text-slate-700'
+                    }`}
+                >
+                    <span className="flex items-center gap-1.5">
+                        <Wallet className="h-3.5 w-3.5" />
+                        Paid Commissions
+                    </span>
+                    {activeTab === 'paid' && (
+                        <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-accent rounded-t" />
+                    )}
+                </button>
+            </div>
+
             {/* Accounting / Dashboard Cards */}
             {isOps ? (
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-5 mb-8 mt-6">
@@ -223,6 +276,9 @@ export default function CommissionsListPage() {
                     </div>
                 </div>
             )}
+
+            {activeTab === 'earnings' ? (
+            <>
 
             <FilterBar 
                 searchPlaceholder="Search entries..."
@@ -306,6 +362,70 @@ export default function CommissionsListPage() {
                         onCancel={() => setIsCreateOpen(false)} 
                     />
                 </SidePanel>
+            )}
+            </>
+            ) : (
+            /* Paid Commissions Tab */
+            <div className="mt-6">
+                {paidLoading ? (
+                    <div className="flex items-center justify-center py-20">
+                        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-brand-accent"></div>
+                    </div>
+                ) : paidCommissions.length === 0 ? (
+                    <div className="text-center py-16 bg-white border border-slate-200 rounded-xl">
+                        <Wallet className="h-12 w-12 text-slate-300 mx-auto mb-3" />
+                        <h3 className="text-lg font-semibold text-slate-700">No Paid Commissions Yet</h3>
+                        <p className="text-sm text-slate-500 mt-1">Commissions will appear here after finance processes your payroll.</p>
+                    </div>
+                ) : (
+                    <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                        <div className="p-4 border-b bg-slate-50 flex items-center justify-between">
+                            <h2 className="font-semibold text-slate-800 flex items-center gap-2">
+                                <CheckCircle className="h-4 w-4 text-emerald-600" />
+                                Paid to You ({paidCommissions.length})
+                            </h2>
+                        </div>
+                        <div className="overflow-x-auto">
+                            <table className="min-w-full divide-y divide-slate-200">
+                                <thead className="bg-slate-50">
+                                    <tr>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Client</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Carrier</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Policy</th>
+                                        <th className="px-4 py-3 text-right text-xs font-medium text-slate-500 uppercase">Amount Paid</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Payment Date</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Method</th>
+                                        <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Bank Ref</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-100">
+                                    {paidCommissions.map((pc: any) => (
+                                        <tr key={pc.commission_id} className="hover:bg-slate-50 transition-colors">
+                                            <td className="px-4 py-3 text-sm font-medium text-slate-800">{pc.client_name || '—'}</td>
+                                            <td className="px-4 py-3 text-sm text-slate-600">{pc.carrier_name || '—'}</td>
+                                            <td className="px-4 py-3 text-sm font-mono text-slate-600">{pc.policy_number || '—'}</td>
+                                            <td className="px-4 py-3 text-right text-sm font-bold text-emerald-700">
+                                                ${Number(pc.amount_paid || pc.agent_commission_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                            </td>
+                                            <td className="px-4 py-3 text-sm text-slate-600">
+                                                {pc.payment_date ? new Date(pc.payment_date).toLocaleDateString() : '—'}
+                                            </td>
+                                            <td className="px-4 py-3 text-sm">
+                                                {pc.payment_method ? (
+                                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                                                        {pc.payment_method}
+                                                    </span>
+                                                ) : '—'}
+                                            </td>
+                                            <td className="px-4 py-3 text-sm font-mono text-xs text-slate-500">{pc.bank_reference || '—'}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                )}
+            </div>
             )}
         </div>
     );

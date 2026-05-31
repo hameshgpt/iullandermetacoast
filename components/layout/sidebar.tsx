@@ -7,7 +7,7 @@ import { useUser, hasCapability } from '@/hooks/use-user';
 import {
     LayoutDashboard, Users, FileText, FileSignature,
     Briefcase, CalendarClock, Shield, Database,
-    CreditCard, Plus, GitMerge, Target, PieChart, Activity, Building
+    CreditCard, Plus, GitMerge, Target, PieChart, Activity, Building, Wallet
 } from 'lucide-react';
 
 export function Sidebar() {
@@ -27,6 +27,7 @@ export function Sidebar() {
 
         // Operations 
         { label: 'Earnings', href: '/commissions', icon: CreditCard, show: isNotRecruiter },
+        { label: 'Payroll', href: '/admin/payroll', icon: Wallet, show: isOps },
 
         // Admins & Ops exclusive
         { label: 'Marketing Analytics', href: '/admin/marketing/ad-performance', icon: Activity, show: isOps },

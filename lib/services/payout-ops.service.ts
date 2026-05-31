@@ -603,4 +603,104 @@ export class PayoutOpsService {
             client.release();
         }
     }
+
+    // ==========================================
+    // COMMISSION PAYOUT STATUS CASCADE
+    // ==========================================
+
+    /**
+     * After a disbursement is allocated, trace back through the payout chain
+     * and mark source policy_commissions as PAID to the agent — but ONLY
+     * for commissions linked to fully-paid payout batch items.
+     * 
+     * Chain: disbursement → allocations → batch_items → statements → statement_lines → commissions
+     * 
+     * Safety rules:
+     * - Only marks commissions when payout_batch_item.status = 'PAID' (fully allocated)
+     * - Skips VOIDED disbursements
+     * - Skips CANCELLED batch items
+     * - Partial allocations leave source commissions unpaid
+     * 
+     * commission_status = PAID means carrier paid agency.
+     * payout_status = PAID means agent was paid by finance via bank.
+     */
+    static async markCommissionsAsPaidFromDisbursement(disbursementId: string) {
+        const client = await pool.connect();
+        try {
+            await client.query('BEGIN');
+
+            // Guard: verify disbursement is not voided
+            const { rows: [disb] } = await client.query(
+                `SELECT id, status, recorded_by_user_id FROM disbursements WHERE id = $1 FOR SHARE`,
+                [disbursementId]
+            );
+            if (!disb) throw new Error('Disbursement not found');
+            if (disb.status === 'VOIDED') {
+                await client.query('COMMIT');
+                return { commissions_updated: 0, skipped_reason: 'DISBURSEMENT_VOIDED' };
+            }
+
+            // Only mark commissions for payout batch items that are FULLY PAID
+            // (meaning total allocated amount equals approved amount)
+            // The recomputePayoutItemState() method sets status = 'PAID' when variance = 0
+            const result = await client.query(`
+                UPDATE policy_commissions
+                SET payout_status = 'PAID',
+                    updated_at = NOW()
+                WHERE id IN (
+                    SELECT psl.policy_commission_id
+                    FROM producer_statement_lines psl
+                    JOIN producer_statements ps ON psl.producer_statement_id = ps.id
+                    JOIN payout_batch_items pbi ON pbi.producer_statement_id = ps.id
+                    JOIN disbursement_allocations da ON da.payout_batch_item_id = pbi.id
+                    WHERE da.disbursement_id = $1
+                      AND psl.policy_commission_id IS NOT NULL
+                      -- Only for fully-paid batch items (not partial)
+                      AND pbi.status = 'PAID'
+                      -- Skip cancelled/voided items
+                      AND pbi.status NOT IN ('CANCELLED')
+                )
+                AND payout_status NOT IN ('PAID', 'REVERSED', 'HELD')
+            `, [disbursementId]);
+
+            // Count items that are still partially paid (for audit logging)
+            const { rows: [partial] } = await client.query(`
+                SELECT COUNT(DISTINCT pbi.id) AS count
+                FROM payout_batch_items pbi
+                JOIN disbursement_allocations da ON da.payout_batch_item_id = pbi.id
+                WHERE da.disbursement_id = $1
+                  AND pbi.status IN ('PARTIALLY_PAID', 'APPROVED')
+            `, [disbursementId]);
+
+            await client.query(`
+                INSERT INTO system_events (actor_user_id, event_type, entity_type, entity_id, payload, created_at)
+                VALUES (
+                    $2,
+                    'COMMISSIONS_MARKED_PAID',
+                    'DISBURSEMENT',
+                    $1,
+                    $3,
+                    NOW()
+                )
+            `, [
+                disbursementId,
+                disb.recorded_by_user_id,
+                JSON.stringify({
+                    commissions_updated: result.rowCount,
+                    partial_items_remaining: parseInt(partial.count),
+                })
+            ]);
+
+            await client.query('COMMIT');
+            return {
+                commissions_updated: result.rowCount,
+                partial_items_remaining: parseInt(partial.count),
+            };
+        } catch (e) {
+            await client.query('ROLLBACK');
+            throw e;
+        } finally {
+            client.release();
+        }
+    }
 }

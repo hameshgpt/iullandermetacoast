@@ -34,19 +34,34 @@ export async function generateStatements(payPeriodId: string, actorId: string) {
         // Also clear pay_period_id from policy_commissions for this period
         await client.query(`UPDATE policy_commissions SET pay_period_id = NULL WHERE pay_period_id = $1`, [payPeriodId]);
 
-        // Find eligible commissions
-        // Eligibility rules:
-        // reconciliation_status in PAYMENT_CONFIRMED, COMMISSION_CONFIRMED
-        // payout_status not in PAID, REVERSED
-        // not assigned to another period
+        // Find eligible commissions using canonical payroll_eligible_commissions_v1 query
+        // Eligibility gates:
+        // 1. comp_status = CALCULATED (compensation engine resolved)
+        // 2. commission_status = PAID (carrier has paid)
+        // 3. agent_commission_amount > 0 (positive payout)
+        // 4. payout_status not in PAID, REVERSED (not already paid/reversed)
+        // 5. pay_period_id IS NULL (not assigned to another period)
+        // 6. Not already in a non-voided producer statement line (double-pay guard)
+        // 7. Not test data
+        // FOR UPDATE OF pc provides row-level locking to prevent concurrent generation
         const eligibleCommissionsQuery = `
             SELECT pc.*, p.application_id, a.carrier_id
             FROM policy_commissions pc
             JOIN policies p ON pc.policy_id = p.id
             JOIN applications a ON p.application_id = a.id
-            WHERE pc.reconciliation_status IN ('PAYMENT_CONFIRMED', 'COMMISSION_CONFIRMED')
-              AND pc.payout_status NOT IN ('PAID', 'REVERSED')
+            WHERE pc.comp_status = 'CALCULATED'
+              AND pc.commission_status = 'PAID'
+              AND pc.agent_commission_amount > 0
+              AND pc.payout_status NOT IN ('PAID', 'REVERSED', 'HELD')
               AND pc.pay_period_id IS NULL
+              AND NOT EXISTS (
+                  SELECT 1 FROM producer_statement_lines psl
+                  JOIN producer_statements ps ON psl.producer_statement_id = ps.id
+                  WHERE psl.policy_commission_id = pc.id
+                    AND ps.status NOT IN ('VOIDED')
+              )
+              AND (pc.is_test_data IS NULL OR pc.is_test_data = false)
+            FOR UPDATE OF pc
         `;
         const { rows: commissions } = await client.query(eligibleCommissionsQuery);
 
