@@ -7,59 +7,86 @@ import { AppErrorCodes, ApiSuccess, ApiError } from '@/lib/validators/shared';
 
 export const dynamic = 'force-dynamic';
 
-
-// Basic in-memory rate limiter per email bounds globally natively
+// In-memory rate limiter per email — only counts actual auth failures,
+// not infrastructure errors (DB down, connection refused, etc.)
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
 const rateLimitCache = new Map<string, { count: number, resetAt: number }>();
 
+function checkRateLimit(email: string): { blocked: boolean, retryAfterSec: number } {
+    const now = Date.now();
+    const entry = rateLimitCache.get(email);
+    if (!entry || entry.resetAt <= now) {
+        return { blocked: false, retryAfterSec: 0 };
+    }
+    if (entry.count >= RATE_LIMIT_MAX) {
+        return { blocked: true, retryAfterSec: Math.ceil((entry.resetAt - now) / 1000) };
+    }
+    return { blocked: false, retryAfterSec: 0 };
+}
+
+function recordFailedAttempt(email: string): void {
+    const now = Date.now();
+    const entry = rateLimitCache.get(email);
+    if (entry && entry.resetAt > now) {
+        entry.count++;
+    } else {
+        rateLimitCache.set(email, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    }
+}
+
 export async function POST(req: NextRequest) {
+    let email: string | undefined;
+
     try {
         const body = await req.json();
-        const { email, password } = body;
-        
+        email = body.email;
+        const password = body.password;
+
         if (!email || !password) {
-            return NextResponse.json({ ok: false, error: { message: 'Missing credentials mapping constraints natively.', code: AppErrorCodes.VALIDATION_ERROR } }, { status: 400 });
+            return NextResponse.json({ ok: false, error: { message: 'Missing credentials.', code: AppErrorCodes.VALIDATION_ERROR } }, { status: 400 });
         }
-        
-        // Block brutal loops 
-        const now = Date.now();
-        const wl = rateLimitCache.get(email);
-        if (wl && wl.resetAt > now) {
-            if (wl.count >= 5) {
-                return NextResponse.json({ ok: false, error: { message: 'Too many login attempts.', code: AppErrorCodes.UNPROCESSABLE_ENTITY } }, { status: 429 });
-            }
-            wl.count++;
-        } else {
-            rateLimitCache.set(email, { count: 1, resetAt: now + 15 * 60 * 1000 }); // 15 min lock
+
+        // Check rate limit before any work
+        const rl = checkRateLimit(email);
+        if (rl.blocked) {
+            return NextResponse.json(
+                { ok: false, error: { message: 'Too many login attempts. Please wait and try again.', code: AppErrorCodes.UNPROCESSABLE_ENTITY } },
+                { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+            );
         }
-        
+
         const { rows } = await pool.query(`SELECT id, role, password_hash, session_version, status FROM users WHERE email = $1 LIMIT 1`, [email]);
         const user = rows[0];
-        
+
         if (!user || !user.password_hash || user.status !== 'ACTIVE') {
-            await new Promise(r => setTimeout(r, 800)); // Constant time masking
+            recordFailedAttempt(email);
+            await new Promise(r => setTimeout(r, 800)); // Constant-time masking
             return NextResponse.json({ ok: false, error: { message: 'Invalid credentials or account suspended.', code: AppErrorCodes.UNAUTHORIZED } }, { status: 401 });
         }
-        
+
         const isValid = await bcryptjs.compare(password, user.password_hash);
         if (!isValid) {
+            recordFailedAttempt(email);
             return NextResponse.json({ ok: false, error: { message: 'Invalid credentials.', code: AppErrorCodes.UNAUTHORIZED } }, { status: 401 });
         }
-        
-        // Log explicitly dynamically nicely cleanly inherently globally completely robustly securely smoothly natively intelligently optimally tightly inherently stably natively seamlessly securely organically flexibly neatly inherently flawlessly beautifully securely natively organically gracefully efficiently easily securely naturally
+
+        // Successful login — update timestamp and clear rate limit
         await pool.query(`UPDATE users SET last_login_at = NOW() WHERE id = $1`, [user.id]);
-        
-        // Issue minimal strict cookie dynamically
+
         await setSessionCookie({
             sub: user.id,
             role: user.role,
             session_version: user.session_version
         });
-        
+
         rateLimitCache.delete(email);
-        
+
         return NextResponse.json({ ok: true, data: { id: user.id, role: user.role } });
     } catch (e: any) {
-        console.error("Login Exception:", e);
+        // Infrastructure errors (DB connection, network) should NOT count
+        // toward rate limiting — the user did nothing wrong.
+        console.error("Login Exception:", e?.message || e);
         return NextResponse.json({ ok: false, error: { message: 'Internal server error.', code: AppErrorCodes.INTERNAL_ERROR } }, { status: 500 });
     }
 }
