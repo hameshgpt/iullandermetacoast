@@ -19,7 +19,8 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ ok: false, error: 'Rows array is required' }, { status: 400 });
         }
 
-        console.log(`[Call Report Commit] Committing ${rows.length} rows from "${filename}" by user ${user.id}`);
+        const payloadSize = JSON.stringify(body).length;
+        console.log(`[Call Report Commit] START | rows=${rows.length} file="${filename}" user=${user.id} payloadBytes=${payloadSize}`);
 
         // Normalize keys
         const legs = rows.map(r => ({
@@ -36,16 +37,19 @@ export async function POST(request: NextRequest) {
             external: r['External'] || r.external || ''
         }));
 
+        const t1 = Date.now();
         const result = await DialerCallSessionReconstructionService.commitImport(
             user.id,
             filename || 'call_report.csv',
             sourceSystem || 'Nextiva / Dialer',
             legs
         );
+        const elapsed = ((Date.now() - t1) / 1000).toFixed(2);
+        console.log(`[Call Report Commit] DONE | rows=${rows.length} batchId=${result.batchId} facts=${result.factCount} duration=${elapsed}s`);
 
         return NextResponse.json({ ok: true, data: result });
     } catch (e: any) {
-        console.error('Call Report Commit endpoint error:', e);
+        console.error(`[Call Report Commit] ERROR | ${e.message}`);
         return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
     }
 }

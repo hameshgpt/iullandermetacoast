@@ -104,92 +104,189 @@ export class DialerCallSessionReconstructionService {
         dbRegistry: any[] = [],
         timeWindowMinutes: number = 10
     ): any[] {
-        // 1. Identify all potential anchors
-        // FIXED: Accept BOTH call-flow anchors AND queue/ring-group anchors (MCF)
-        // so that MCF sessions with agent legs are properly reconstructed.
-        const anchors = legs.filter(leg => {
-            const nameClass = this.classifyLegName(leg.name, dbCarriers);
-            const isCallFlow = nameClass === 'CALL_FLOW';
-            const isQueue = nameClass === 'QUEUE_OR_RING_GROUP';
-            const isExternal = leg.internal?.toLowerCase() === 'no';
-            const isInbound = leg.direction?.toLowerCase() === 'inbound' || leg.direction?.toLowerCase() === 'terminating' || leg.call_type?.toLowerCase()?.includes('inbound');
-            // Call-flow legs: require external + inbound (original logic)
+        const t0 = Date.now();
+
+        // ── Phase 1: Pre-compute lookup indexes (O(n) setup) ─────────────
+
+        // 1a. Build carrier lookup maps for O(1) name classification
+        const carrierNameMap = new Map<string, any>();    // lowercase name → carrier
+        const carrierNormMap = new Map<string, any>();    // normalized name → carrier
+        const carrierAliasMap = new Map<string, any>();   // lowercase alias → carrier
+        const carrierIdMap = new Map<string, any>();      // id → carrier
+        for (const c of dbCarriers) {
+            const lower = c.name?.toLowerCase() || '';
+            carrierNameMap.set(lower, c);
+            carrierNormMap.set(this.normalizeName(c.name || ''), c);
+            carrierIdMap.set(c.id, c);
+            const validAliases = (c.aliases || []).filter((a: any) => typeof a === 'string' && a.trim() !== '');
+            for (const alias of validAliases) {
+                carrierAliasMap.set(alias.toLowerCase(), c);
+                carrierAliasMap.set(this.normalizeName(alias), c);
+            }
+        }
+
+        // 1b. Fast name classifier using pre-built maps (avoids re-iterating carriers)
+        const classifyNameFast = (name: string | null | undefined): 'CALL_FLOW' | 'QUEUE_OR_RING_GROUP' | 'CARRIER_LINE' | 'SYSTEM' | 'NEXTIVA_INTERNAL_SYSTEM' | 'AGENT' | 'EMPTY' => {
+            if (!name || name.trim() === '') return 'EMPTY';
+            const lower = name.toLowerCase().trim();
+            if (lower.startsWith('call flow')) return 'CALL_FLOW';
+            if (this.QUEUE_NAMES.has(lower)) return 'QUEUE_OR_RING_GROUP';
+            if (this.SYSTEM_NAMES.has(lower)) return 'SYSTEM';
+            if (this.NEXTIVA_SYSTEM_PATTERN.test(name)) return 'NEXTIVA_INTERNAL_SYSTEM';
+            if (carrierNameMap.has(lower) || carrierNormMap.has(this.normalizeName(name)) ||
+                carrierAliasMap.has(lower) || carrierAliasMap.has(this.normalizeName(name))) {
+                return 'CARRIER_LINE';
+            }
+            return 'AGENT';
+        };
+
+        // 1c. Pre-classify all legs and cache normalized phones/times
+        interface EnrichedLeg {
+            leg: DialerCallLeg;
+            nameClass: string;
+            phone: string;
+            startMs: number;
+            endMs: number;
+        }
+        const enrichedLegs: EnrichedLeg[] = legs.map(leg => ({
+            leg,
+            nameClass: classifyNameFast(leg.name),
+            phone: this.normalizePhone(leg.from),
+            startMs: new Date(leg.time).getTime(),
+            endMs: new Date(leg.time).getTime() + leg.duration * 1000
+        }));
+
+        // 1d. Index enriched legs by normalized phone for O(1) session leg lookup
+        const legsByPhone = new Map<string, EnrichedLeg[]>();
+        for (const el of enrichedLegs) {
+            const existing = legsByPhone.get(el.phone);
+            if (existing) {
+                existing.push(el);
+            } else {
+                legsByPhone.set(el.phone, [el]);
+            }
+        }
+
+        // 1e. Build registry lookup map by DID
+        const registryByDid = new Map<string, any>();
+        for (const r of dbRegistry) {
+            if (r.did_number_normalized) registryByDid.set(r.did_number_normalized, r);
+            if (r.did_number_e164) registryByDid.set(r.did_number_e164, r);
+        }
+        const findRegistry = (did: string): any | undefined => {
+            return registryByDid.get(did) ||
+                   (did.startsWith('1') ? registryByDid.get(did.substring(1)) : undefined) ||
+                   registryByDid.get('1' + did);
+        };
+
+        // 1f. Build DID inventory lookup map
+        const inventoryByDid = new Map<string, any>();
+        for (const inv of dbInventory) {
+            inventoryByDid.set(inv.did_number_normalized, inv);
+        }
+
+        // 1g. Build user lookup maps
+        const userByFullName = new Map<string, any>();
+        const userByFirstName = new Map<string, any>();
+        for (const u of dbUsers) {
+            userByFullName.set(`${u.first_name} ${u.last_name}`.toLowerCase(), u);
+            userByFirstName.set(u.first_name.toLowerCase(), u);
+        }
+        const aliasByName = new Map<string, any>();
+        for (const a of dbAliases) {
+            aliasByName.set(a.alias_name.toLowerCase(), a);
+        }
+
+        // 1h. Build membership lookup by user_id
+        const membershipsByUser = new Map<string, any[]>();
+        for (const m of dbMemberships) {
+            const existing = membershipsByUser.get(m.user_id);
+            if (existing) {
+                existing.push(m);
+            } else {
+                membershipsByUser.set(m.user_id, [m]);
+            }
+        }
+
+        const t1 = Date.now();
+
+        // ── Phase 2: Identify anchors (O(n)) ────────────────────────────
+
+        const anchors = enrichedLegs.filter(el => {
+            const isCallFlow = el.nameClass === 'CALL_FLOW';
+            const isQueue = el.nameClass === 'QUEUE_OR_RING_GROUP';
+            const isExternal = el.leg.internal?.toLowerCase() === 'no';
+            const isInbound = el.leg.direction?.toLowerCase() === 'inbound' || el.leg.direction?.toLowerCase() === 'terminating' || el.leg.call_type?.toLowerCase()?.includes('inbound');
             if (isCallFlow && isExternal && isInbound) return true;
-            // Queue/ring-group legs: accept as anchors if inbound
-            // (MCF queue legs may show Internal=Yes because they're internal routing)
             if (isQueue && isInbound) return true;
             return false;
         });
 
-        // Deduplicate anchors: if a call-flow anchor and a queue anchor exist
-        // for the same (from_phone, time), prefer the call-flow anchor.
-        const anchorMap = new Map<string, DialerCallLeg>();
-        for (const A of anchors) {
-            const key = `${this.normalizePhone(A.from)}__${A.time}`;
+        // Deduplicate anchors: prefer call-flow over queue for same (phone, time)
+        const anchorMap = new Map<string, EnrichedLeg>();
+        for (const el of anchors) {
+            const key = `${el.phone}__${el.leg.time}`;
             const existing = anchorMap.get(key);
             if (!existing) {
-                anchorMap.set(key, A);
+                anchorMap.set(key, el);
             } else {
-                // Prefer call-flow over queue
-                const existingClass = this.classifyLegName(existing.name, dbCarriers);
-                const newClass = this.classifyLegName(A.name, dbCarriers);
-                if (newClass === 'CALL_FLOW' && existingClass !== 'CALL_FLOW') {
-                    anchorMap.set(key, A);
-                }
-                // If both are call-flow, prefer the one with longer duration
-                if (newClass === 'CALL_FLOW' && existingClass === 'CALL_FLOW' && A.duration > existing.duration) {
-                    anchorMap.set(key, A);
+                if (el.nameClass === 'CALL_FLOW' && existing.nameClass !== 'CALL_FLOW') {
+                    anchorMap.set(key, el);
+                } else if (el.nameClass === 'CALL_FLOW' && existing.nameClass === 'CALL_FLOW' && el.leg.duration > existing.leg.duration) {
+                    anchorMap.set(key, el);
                 }
             }
         }
         const dedupedAnchors = Array.from(anchorMap.values());
 
+        // ── Phase 3: Pre-index anchors by phone for O(1) ambiguity check ─
+
+        const anchorsByPhone = new Map<string, EnrichedLeg[]>();
+        for (const el of dedupedAnchors) {
+            const existing = anchorsByPhone.get(el.phone);
+            if (existing) {
+                existing.push(el);
+            } else {
+                anchorsByPhone.set(el.phone, [el]);
+            }
+        }
+
+        const t2 = Date.now();
+
+        // ── Phase 4: Build sessions (O(anchors × legs_per_phone)) ───────
+
         const timeWindowMs = timeWindowMinutes * 60 * 1000;
         const sessions: any[] = [];
         const uniqueCallersSet = new Set<string>();
 
-        // Build anchors and find associated legs
-        for (const A of dedupedAnchors) {
-            const A_start = new Date(A.time).getTime();
-            const A_end = A_start + A.duration * 1000;
-            const caller_phone = this.normalizePhone(A.from);
+        for (const aEl of dedupedAnchors) {
+            const A = aEl.leg;
+            const A_start = aEl.startMs;
+            const A_end = aEl.endMs;
+            const caller_phone = aEl.phone;
             const to_did = this.normalizeDid(A.to);
 
-            // Find all matching legs for this anchor
-            const sessionLegs = legs.filter(L => {
-                const legPhone = this.normalizePhone(L.from);
-                if (legPhone !== caller_phone) return false;
-
-                const L_start = new Date(L.time).getTime();
-                const L_end = L_start + L.duration * 1000;
-
-                // Time window check
-                if (Math.abs(L_start - A_start) > timeWindowMs) return false;
-
-                // Nesting checks (start/end nested within anchor with a 5-sec buffer)
-                if (L_start < A_start - 5000) return false;
-                if (L_end > A_end + 5000) return false;
-
+            // Find session legs from same-phone index (O(legs_per_phone) not O(all_legs))
+            const candidateLegs = legsByPhone.get(caller_phone) || [];
+            const sessionLegs: EnrichedLeg[] = candidateLegs.filter(el => {
+                if (Math.abs(el.startMs - A_start) > timeWindowMs) return false;
+                if (el.startMs < A_start - 5000) return false;
+                if (el.endMs > A_end + 5000) return false;
                 return true;
             });
 
-            // Ambiguity check: check if any of these legs belong to other anchors too
+            // Ambiguity check: only check anchors with same phone (O(anchors_per_phone))
             let isAmbiguous = false;
-            for (const otherA of dedupedAnchors) {
-                if (otherA === A) continue;
-                const otherPhone = this.normalizePhone(otherA.from);
-                if (otherPhone !== caller_phone) continue;
-
-                const otherA_start = new Date(otherA.time).getTime();
-                const otherA_end = otherA_start + otherA.duration * 1000;
-
-                // If other anchor overlaps in time, mark as ambiguous
-                if (otherA_start <= A_end + 5000 && A_start <= otherA_end + 5000) {
+            const samePhoneAnchors = anchorsByPhone.get(caller_phone) || [];
+            for (const otherEl of samePhoneAnchors) {
+                if (otherEl === aEl) continue;
+                if (otherEl.startMs <= A_end + 5000 && A_start <= otherEl.endMs + 5000) {
                     isAmbiguous = true;
+                    break;
                 }
             }
 
-            // Resolve Carrier & Source Registry Match
+            // Resolve Carrier & Source Registry Match (O(1) map lookups)
             let carrierId: string | null = null;
             let carrierName: string | null = null;
             let didLabel: string | null = null;
@@ -200,12 +297,7 @@ export class DialerCallSessionReconstructionService {
             let includeInAgentActivity = true;
             let includeInCloseRate = false;
 
-            const registryMatch = dbRegistry.find(r => 
-                r.did_number_normalized === to_did ||
-                r.did_number_e164 === to_did ||
-                (to_did.startsWith('1') && to_did.substring(1) === r.did_number_normalized) ||
-                (r.did_number_normalized.startsWith('1') && r.did_number_normalized.substring(1) === to_did)
-            );
+            const registryMatch = findRegistry(to_did);
 
             if (registryMatch) {
                 registryId = registryMatch.id;
@@ -222,7 +314,6 @@ export class DialerCallSessionReconstructionService {
                     didLabel = registryMatch.did_label;
                 }
             } else {
-                // Default classification for unclassified DIDs/flows
                 const flowLower = A.name?.toLowerCase() || '';
                 const didClean = to_did.replace(/\D/g, '');
                 
@@ -239,9 +330,9 @@ export class DialerCallSessionReconstructionService {
                 }
             }
 
-            // Standard DID mapping as fallback if carrierId still unresolved
+            // Standard DID mapping fallback (O(1) map lookup)
             if (!carrierId) {
-                const didMatch = dbInventory.find(i => i.did_number_normalized === to_did);
+                const didMatch = inventoryByDid.get(to_did);
                 if (didMatch) {
                     didLabel = didLabel || didMatch.label;
                     carrierId = didMatch.carrier_id;
@@ -250,10 +341,7 @@ export class DialerCallSessionReconstructionService {
                         const parts = didLabel.split(' - ');
                         if (parts.length >= 2) {
                             const extractedName = parts[1].trim().toLowerCase();
-                            const c = dbCarriers.find(cr => 
-                                cr.name.toLowerCase() === extractedName || 
-                                (cr.aliases && cr.aliases.some((a: string) => a.toLowerCase() === extractedName))
-                            );
+                            const c = carrierNameMap.get(extractedName) || carrierAliasMap.get(extractedName);
                             if (c) {
                                 carrierId = c.id;
                                 carrierName = c.name;
@@ -262,28 +350,31 @@ export class DialerCallSessionReconstructionService {
                     }
 
                     if (carrierId) {
-                        const c = dbCarriers.find(cr => cr.id === carrierId);
+                        const c = carrierIdMap.get(carrierId);
                         carrierName = c ? c.name : (carrierName || 'Unknown');
                     }
                 }
             }
 
-            // Standard Call Flow Name matching as fallback if carrierId still unresolved
+            // Call Flow Name matching fallback
             if (!carrierId) {
                 const flowNameClean = A.name.replace(/^call flow\s*/i, '').trim().toLowerCase();
-                const aliasMatch = dbCarriers.find(c => {
-                    const cName = c.name?.toLowerCase()?.replace(/[^a-z0-9]/g, '') || '';
-                    const flowName = flowNameClean.replace(/[^a-z0-9]/g, '');
-                    
-                    // Filter out null/undefined/empty string aliases to prevent false-positives
-                    const validAliases = (c.aliases || []).filter((a: any) => typeof a === 'string' && a.trim() !== '');
-                    
-                    return cName.includes(flowName) || flowName.includes(cName) || 
-                           (validAliases.length > 0 && validAliases.some((a: string) => {
-                               const aName = a?.toLowerCase()?.replace(/[^a-z0-9]/g, '') || '';
-                               return aName.includes(flowName) || flowName.includes(aName);
-                           }));
-                });
+                const flowNameNorm = flowNameClean.replace(/[^a-z0-9]/g, '');
+                // Try direct carrier name/alias match first (O(1))
+                let aliasMatch = carrierNameMap.get(flowNameClean) || carrierNormMap.get(flowNameNorm) ||
+                                 carrierAliasMap.get(flowNameClean) || carrierAliasMap.get(flowNameNorm);
+                // Fallback to substring match (O(carriers), but carriers list is small ~15)
+                if (!aliasMatch) {
+                    aliasMatch = dbCarriers.find(c => {
+                        const cName = c.name?.toLowerCase()?.replace(/[^a-z0-9]/g, '') || '';
+                        const validAliases = (c.aliases || []).filter((a: any) => typeof a === 'string' && a.trim() !== '');
+                        return cName.includes(flowNameNorm) || flowNameNorm.includes(cName) || 
+                               (validAliases.length > 0 && validAliases.some((a: string) => {
+                                   const aName = a?.toLowerCase()?.replace(/[^a-z0-9]/g, '') || '';
+                                   return aName.includes(flowNameNorm) || flowNameNorm.includes(aName);
+                               }));
+                    });
+                }
 
                 if (aliasMatch) {
                     carrierId = aliasMatch.id;
@@ -291,12 +382,10 @@ export class DialerCallSessionReconstructionService {
                 }
             }
 
-            // FIXED: Use the name classifier to find real agent legs.
-            // Reject call-flow, queue/ring-group, carrier, system, and empty names.
-            const agentLegs = sessionLegs.filter(L => {
-                const nameClass = this.classifyLegName(L.name, dbCarriers);
-                return nameClass === 'AGENT' && L.name && L.name.trim() !== '';
-            });
+            // Agent resolution using pre-classified legs (no re-classification needed)
+            const agentLegs = sessionLegs.filter(el =>
+                el.nameClass === 'AGENT' && el.leg.name && el.leg.name.trim() !== ''
+            );
 
             let matchedAgentName = '';
             let agentId: string | null = null;
@@ -313,38 +402,32 @@ export class DialerCallSessionReconstructionService {
             }
 
             if (agentLegs.length > 0) {
-                // Multi-agent leg resolution: Prioritize answered legs with positive duration
-                const answeredLegs = agentLegs.filter(L => L.answered?.toLowerCase() === 'yes' && L.duration > 0);
-                let selectedLeg = agentLegs[0];
+                const answeredLegs = agentLegs.filter(el => el.leg.answered?.toLowerCase() === 'yes' && el.leg.duration > 0);
+                let selectedEl = agentLegs[0];
                 if (answeredLegs.length > 0) {
-                    selectedLeg = answeredLegs.reduce((max, curr) => curr.duration > max.duration ? curr : max, answeredLegs[0]);
+                    selectedEl = answeredLegs.reduce((max, curr) => curr.leg.duration > max.leg.duration ? curr : max, answeredLegs[0]);
                 }
                 
-                matchedAgentName = selectedLeg.name;
-                answered = selectedLeg.answered?.toLowerCase() === 'yes' && selectedLeg.duration > 0;
-                durationSeconds = Math.max(...sessionLegs.map(l => l.duration));
+                matchedAgentName = selectedEl.leg.name;
+                answered = selectedEl.leg.answered?.toLowerCase() === 'yes' && selectedEl.leg.duration > 0;
+                durationSeconds = Math.max(...sessionLegs.map(el => el.leg.duration));
 
-                // Match CRM user
+                // Match CRM user (O(1) map lookup)
                 const userClean = matchedAgentName.trim().toLowerCase();
-                const directUser = dbUsers.find(u => 
-                    `${u.first_name} ${u.last_name}`.toLowerCase() === userClean ||
-                    u.first_name.toLowerCase() === userClean
-                );
-
-                const aliasUser = dbAliases.find(a => a.alias_name.toLowerCase() === userClean);
+                const directUser = userByFullName.get(userClean) || userByFirstName.get(userClean);
+                const aliasUser = aliasByName.get(userClean);
                 const resolvedUserId = directUser?.id || aliasUser?.user_id || null;
 
                 if (resolvedUserId) {
                     agentId = resolvedUserId;
 
-                    // Strict Cardinality resolution - exactly 1 active primary membership
-                    const memberships = dbMemberships.filter(m => m.user_id === resolvedUserId);
+                    // Membership resolution (O(1) map lookup)
+                    const memberships = membershipsByUser.get(resolvedUserId) || [];
                     if (memberships.length === 1) {
                         orgId = memberships[0].organization_id;
                         managerId = memberships[0].reports_to_user_id;
                         membershipRole = memberships[0].membership_role;
                     } else {
-                        // 0 or >1 active primary memberships flags Needs Review!
                         orgId = null;
                         needsReview = true;
                         confidence = 'MEDIUM';
@@ -378,7 +461,7 @@ export class DialerCallSessionReconstructionService {
                 call_end_time: new Date(A_end).toISOString(),
                 call_date: new Date(A.time).toISOString().split('T')[0],
                 session_key: `${caller_phone}_${A.time}`,
-                legs: sessionLegs,
+                legs: sessionLegs.map(el => el.leg),
                 agent_name: matchedAgentName || 'Unmatched Agent',
                 agent_id: agentId,
                 organization_id: orgId,
@@ -398,6 +481,9 @@ export class DialerCallSessionReconstructionService {
                 include_in_close_rate: includeInCloseRate
             });
         }
+
+        const t3 = Date.now();
+        console.log(`[Session Reconstruction] ${legs.length} legs → ${sessions.length} sessions | Index: ${t1 - t0}ms, Anchors: ${t2 - t1}ms, Build: ${t3 - t2}ms, Total: ${t3 - t0}ms`);
 
         return sessions;
     }

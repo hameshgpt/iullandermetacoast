@@ -19,7 +19,8 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ ok: false, error: 'Rows array is required' }, { status: 400 });
         }
 
-        console.log(`[Call Report Preview] Processing ${rows.length} rows from "${filename}" by user ${user.id}`);
+        const payloadSize = JSON.stringify(body).length;
+        console.log(`[Call Report Preview] START | rows=${rows.length} file="${filename}" user=${user.id} payloadBytes=${payloadSize}`);
 
         // Normalize keys to standard typing format
         const legs = rows.map(r => ({
@@ -36,11 +37,14 @@ export async function POST(request: NextRequest) {
             external: r['External'] || r.external || ''
         }));
 
+        const t1 = Date.now();
         const preview = await DialerCallSessionReconstructionService.generatePreview(filename || 'call_report.csv', legs);
+        const elapsed = ((Date.now() - t1) / 1000).toFixed(2);
+        console.log(`[Call Report Preview] DONE | rows=${rows.length} sessions=${preview.estimated_sessions} qualified=${preview.qualified_calls} duration=${elapsed}s`);
 
         return NextResponse.json({ ok: true, data: preview });
     } catch (e: any) {
-        console.error('Call Report Preview endpoint error:', e);
+        console.error(`[Call Report Preview] ERROR | ${e.message}`);
         return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
     }
 }

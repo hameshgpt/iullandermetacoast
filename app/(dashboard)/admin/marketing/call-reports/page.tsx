@@ -15,6 +15,7 @@ export default function CallReportsPage() {
     const [uploadStatus, setUploadStatus] = useState<'idle' | 'parsing' | 'previewing' | 'preview_ready' | 'committing' | 'committed' | 'error'>('idle');
     const [uploadError, setUploadError] = useState<string | null>(null);
     const [rowCount, setRowCount] = useState<number>(0);
+    const [largeFileWarning, setLargeFileWarning] = useState(false);
     
     // Alias creation form state
     const [users, setUsers] = useState<any[]>([]);
@@ -109,6 +110,7 @@ export default function CallReportsPage() {
             skipEmptyLines: true,
             complete: async (results) => {
                 setRowCount(results.data.length);
+                setLargeFileWarning(results.data.length > 15000);
                 setUploadStatus('previewing');
                 try {
                     const res = await fetch('/api/admin/call-reports/preview', {
@@ -297,7 +299,7 @@ export default function CallReportsPage() {
                             </div>
                             <div className="flex gap-3">
                                 <button 
-                                    onClick={() => { setFile(null); setPreviewData(null); setUploadStatus('idle'); setUploadError(null); setRowCount(0); }}
+                                    onClick={() => { setFile(null); setPreviewData(null); setUploadStatus('idle'); setUploadError(null); setRowCount(0); setLargeFileWarning(false); }}
                                     className="px-4 py-2 border border-slate-800 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-colors text-xs font-semibold"
                                 >
                                     Cancel
@@ -344,6 +346,15 @@ export default function CallReportsPage() {
                     </div>
                 )}
 
+                {/* Large file warning */}
+                {largeFileWarning && (
+                    <div className="mt-4 flex items-center gap-3 p-4 bg-amber-950/40 border border-amber-800 rounded-xl">
+                        <AlertTriangle className="w-5 h-5 text-amber-400 flex-shrink-0" />
+                        <span className="text-sm text-amber-300 font-medium">
+                            Large file detected ({rowCount.toLocaleString()} rows). Import may take several minutes. Do not close this page.
+                        </span>
+                    </div>
+                )}
                 {/* Live Dry-run Preview Panels */}
                 {previewData && (
                     <div className="mt-8 space-y-6">

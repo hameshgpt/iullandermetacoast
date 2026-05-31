@@ -7,7 +7,8 @@
     "start": "next start",
     "lint": "next lint",
     "test:security": "tsx scripts/verify-security-fixes.ts",
-    "test:integration": "tsx --test tests/integration/security-boundaries.test.ts"
+    "test:integration": "tsx --test tests/integration/security-boundaries.test.ts",
+    "import:nextiva": "node scripts/import-nextiva.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1014.0",
