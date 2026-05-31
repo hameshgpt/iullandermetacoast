@@ -86,17 +86,7 @@ export async function POST(req: NextRequest) {
     } catch (e: any) {
         // Infrastructure errors (DB connection, network) should NOT count
         // toward rate limiting — the user did nothing wrong.
-        const dbUrl = (process.env.DATABASE_URL || process.env.POSTGRES_URL || '');
-        const dbHost = dbUrl.includes('@') ? dbUrl.split('@')[1]?.split('/')[0] : 'NO_HOST';
-        // Extract password between second : and @
-        const pwMatch = dbUrl.match(/:([^:]+)@/);
-        const pw = pwMatch ? pwMatch[1] : '';
-        const pwFirst4 = pw.substring(0, 4);
-        const pwLast2 = pw.substring(pw.length - 2);
-        const rawDbUrlLen = dbUrl.length;
-        const rawDbUrlFirst30 = dbUrl.substring(0, 30);
-        console.error("Login Exception:", e?.message || e, 
-          `| DB_HOST=${dbHost} | PW=${pwFirst4}...${pwLast2} (${pw.length}) | URL_LEN=${rawDbUrlLen} | URL_START=${rawDbUrlFirst30} | PGPASSWORD=${process.env.PGPASSWORD?.substring(0,4)}...${process.env.PGPASSWORD?.substring((process.env.PGPASSWORD?.length||0)-2)}`);
+        console.error("Login Exception:", e?.message || e);
         return NextResponse.json({ ok: false, error: { message: 'Internal server error.', code: AppErrorCodes.INTERNAL_ERROR } }, { status: 500 });
     }
 }
@@ -104,7 +94,4 @@ export async function POST(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
     clearSessionCookie();
     return NextResponse.json({ ok: true, data: { message: 'Logout executed.' } });
-}// env vars refreshed Sat May 30 21:42:52 PDT 2026
-// deploy 1780203347
-// direct-endpoint 1780230511
-// neon-integration-disconnected 1780231179
+}
