@@ -3,6 +3,7 @@ import { requireUser } from '@/lib/auth/require-user';
 import { DialerCallSessionReconstructionService } from '@/lib/services/dialer-call-session-reconstruction.service';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 300; // 5 minutes — commit does session reconstruction + bulk inserts + spend allocation
 
 export async function POST(request: NextRequest) {
     try {
@@ -17,6 +18,8 @@ export async function POST(request: NextRequest) {
         if (!Array.isArray(rows) || rows.length === 0) {
             return NextResponse.json({ ok: false, error: 'Rows array is required' }, { status: 400 });
         }
+
+        console.log(`[Call Report Commit] Committing ${rows.length} rows from "${filename}" by user ${user.id}`);
 
         // Normalize keys
         const legs = rows.map(r => ({

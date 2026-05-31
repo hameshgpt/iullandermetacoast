@@ -3,6 +3,7 @@ import { requireUser } from '@/lib/auth/require-user';
 import { DialerCallSessionReconstructionService } from '@/lib/services/dialer-call-session-reconstruction.service';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 120; // 2 minutes — large CSVs (8K+ rows) require session reconstruction + 6 DB queries
 
 export async function POST(request: NextRequest) {
     try {
@@ -17,6 +18,8 @@ export async function POST(request: NextRequest) {
         if (!Array.isArray(rows) || rows.length === 0) {
             return NextResponse.json({ ok: false, error: 'Rows array is required' }, { status: 400 });
         }
+
+        console.log(`[Call Report Preview] Processing ${rows.length} rows from "${filename}" by user ${user.id}`);
 
         // Normalize keys to standard typing format
         const legs = rows.map(r => ({

@@ -12,6 +12,9 @@ export default function CallReportsPage() {
     const [loading, setLoading] = useState(false);
     const [batches, setBatches] = useState<any[]>([]);
     const [unmatchedFacts, setUnmatchedFacts] = useState<any[]>([]);
+    const [uploadStatus, setUploadStatus] = useState<'idle' | 'parsing' | 'previewing' | 'preview_ready' | 'committing' | 'committed' | 'error'>('idle');
+    const [uploadError, setUploadError] = useState<string | null>(null);
+    const [rowCount, setRowCount] = useState<number>(0);
     
     // Alias creation form state
     const [users, setUsers] = useState<any[]>([]);
@@ -99,10 +102,14 @@ export default function CallReportsPage() {
 
     const parseAndPreview = (csvFile: File) => {
         setLoading(true);
+        setUploadStatus('parsing');
+        setUploadError(null);
         Papa.parse(csvFile, {
             header: true,
             skipEmptyLines: true,
             complete: async (results) => {
+                setRowCount(results.data.length);
+                setUploadStatus('previewing');
                 try {
                     const res = await fetch('/api/admin/call-reports/preview', {
                         method: 'POST',
@@ -112,15 +119,24 @@ export default function CallReportsPage() {
                             rows: results.data
                         })
                     });
+                    if (!res.ok && res.status === 504) {
+                        throw new Error(`Server timeout processing ${results.data.length} rows. The file may be too large — try splitting it into smaller batches.`);
+                    }
                     const data = await res.json();
                     if (data.ok) {
                         setPreviewData(data.data);
+                        setUploadStatus('preview_ready');
                         toast.success('Dry-run preview metrics calculated successfully!');
                     } else {
+                        setUploadStatus('error');
+                        setUploadError(data.error || 'Preview extraction failed.');
                         toast.error(data.error || 'Preview extraction failed.');
                     }
                 } catch (err: any) {
-                    toast.error(err.message || 'Error executing preview.');
+                    const msg = err.message || 'Error executing preview. The server may have timed out.';
+                    setUploadStatus('error');
+                    setUploadError(msg);
+                    toast.error(msg);
                 } finally {
                     setLoading(false);
                 }
@@ -131,6 +147,8 @@ export default function CallReportsPage() {
     const commitImport = async () => {
         if (!file || !previewData) return;
         setLoading(true);
+        setUploadStatus('committing');
+        setUploadError(null);
         Papa.parse(file, {
             header: true,
             skipEmptyLines: true,
@@ -145,18 +163,28 @@ export default function CallReportsPage() {
                             rows: results.data
                         })
                     });
+                    if (!res.ok && res.status === 504) {
+                        throw new Error(`Server timeout committing ${results.data.length} rows. The import may still be processing — check batch history before retrying.`);
+                    }
                     const data = await res.json();
                     if (data.ok) {
-                        toast.success('Call report ingestion and proportional spend allocation committed!');
+                        setUploadStatus('committed');
+                        toast.success(`Committed! ${data.data.factCount} call facts created, batch ${data.data.batchId.substring(0, 8)}...`);
                         setFile(null);
                         setPreviewData(null);
+                        setRowCount(0);
                         fetchBatches();
                         fetchUnmatched();
                     } else {
+                        setUploadStatus('error');
+                        setUploadError(data.error || 'Commit failed.');
                         toast.error(data.error || 'Commit failed.');
                     }
                 } catch (err: any) {
-                    toast.error(err.message || 'Error committing data.');
+                    const msg = err.message || 'Error committing data. The server may have timed out.';
+                    setUploadStatus('error');
+                    setUploadError(msg);
+                    toast.error(msg);
                 } finally {
                     setLoading(false);
                 }
@@ -269,7 +297,7 @@ export default function CallReportsPage() {
                             </div>
                             <div className="flex gap-3">
                                 <button 
-                                    onClick={() => { setFile(null); setPreviewData(null); }}
+                                    onClick={() => { setFile(null); setPreviewData(null); setUploadStatus('idle'); setUploadError(null); setRowCount(0); }}
                                     className="px-4 py-2 border border-slate-800 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-colors text-xs font-semibold"
                                 >
                                     Cancel
@@ -287,11 +315,32 @@ export default function CallReportsPage() {
                     )}
                 </div>
 
-                {/* Loading state indicator */}
+                {/* Progress state indicator */}
                 {loading && (
                     <div className="mt-4 flex items-center justify-center gap-3 p-4 bg-slate-950/40 border border-slate-800 rounded-xl">
                         <RefreshCw className="w-5 h-5 text-brand-navy animate-spin" />
-                        <span className="text-sm text-slate-300 font-medium">Reconstructing sessions and resolving CRM assets...</span>
+                        <span className="text-sm text-slate-300 font-medium">
+                            {uploadStatus === 'parsing' && `Parsing ${file?.name || 'CSV'}...`}
+                            {uploadStatus === 'previewing' && `Reconstructing sessions from ${rowCount.toLocaleString()} rows — this may take 1-2 minutes for large files...`}
+                            {uploadStatus === 'committing' && `Committing ${rowCount.toLocaleString()} rows — inserting call facts and recalculating spend allocation...`}
+                            {!['parsing', 'previewing', 'committing'].includes(uploadStatus) && 'Reconstructing sessions and resolving CRM assets...'}
+                        </span>
+                    </div>
+                )}
+
+                {/* Error state with retry */}
+                {uploadError && !loading && (
+                    <div className="mt-4 flex items-center justify-between gap-3 p-4 bg-red-950/40 border border-red-800 rounded-xl">
+                        <div className="flex items-center gap-3">
+                            <XCircle className="w-5 h-5 text-red-400 flex-shrink-0" />
+                            <span className="text-sm text-red-300 font-medium">{uploadError}</span>
+                        </div>
+                        <button
+                            onClick={() => { setUploadError(null); if (file) parseAndPreview(file); }}
+                            className="px-4 py-2 bg-red-900 hover:bg-red-800 border border-red-700 text-red-200 rounded-lg text-xs font-semibold transition-colors flex-shrink-0"
+                        >
+                            Retry Preview
+                        </button>
                     </div>
                 )}
 
