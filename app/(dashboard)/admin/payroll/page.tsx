@@ -6,7 +6,7 @@ import {
     DollarSign, Clock, ShieldAlert, Ban, TrendingUp,
     Download, ExternalLink, Users, Wallet, AlertTriangle,
     ChevronRight, Loader2, RefreshCw, FileText, CheckCircle2,
-    Info, ArrowRight, LayoutList, Receipt
+    Info, ArrowRight, LayoutList, Receipt, Eye, X
 } from 'lucide-react';
 import { StatusBadge } from '@/components/ui/status-badge';
 
@@ -123,6 +123,40 @@ export default function PayrollPage() {
     const [data, setData] = useState<PayrollDashboard | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [drawerAgentId, setDrawerAgentId] = useState<string | null>(null);
+    const [drawerData, setDrawerData] = useState<any>(null);
+    const [drawerLoading, setDrawerLoading] = useState(false);
+
+    const openAgentDrawer = async (agentId: string) => {
+        setDrawerAgentId(agentId);
+        setDrawerLoading(true);
+        setDrawerData(null);
+        try {
+            const res = await fetch(`/api/admin/payroll/agents/${agentId}`);
+            const json = await res.json();
+            if (json.ok) setDrawerData(json.data);
+        } catch {} finally {
+            setDrawerLoading(false);
+        }
+    };
+
+    const closeDrawer = () => { setDrawerAgentId(null); setDrawerData(null); };
+
+    const exportAgentCSV = () => {
+        if (!drawerData) return;
+        const rows = drawerData.commissions.map((c: any) => ([
+            drawerData.agent.name, drawerData.agent.email, c.client_name, c.carrier_name,
+            c.policy_number, c.annual_premium, c.agent_commission, c.amount_paid || c.paid_to_agent,
+            c.net_payable, c.payout_status || '', c.batch_id || '', c.pay_period_start ? `${c.pay_period_start} to ${c.pay_period_end}` : '',
+            c.bank_reference || '', c.review_reason || ''
+        ].map(v => `"${v}"`).join(',')));
+        const header = 'Agent,Email,Client,Carrier,Policy,AP,Commission,Paid,Net Payable,Payout Status,Batch ID,Pay Period,Bank Ref,Notes';
+        const blob = new Blob([header + '\n' + rows.join('\n')], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `payroll-detail-${drawerData.agent.name.replace(/\s+/g, '-')}.csv`; a.click();
+        URL.revokeObjectURL(url);
+    };
 
     const fetchData = async () => {
         setLoading(true);
@@ -300,8 +334,10 @@ export default function PayrollPage() {
                                             return (
                                                 <tr key={agent.agent_id} className="hover:bg-slate-800/40 transition-colors">
                                                     <td className="px-4 py-3">
-                                                        <div className="font-medium text-slate-200">{agent.agent_name}</div>
-                                                        <div className="text-xs text-slate-500">{agent.agent_email}</div>
+                                                        <button onClick={() => openAgentDrawer(agent.agent_id)} className="text-left group">
+                                                            <div className="font-medium text-slate-200 group-hover:text-brand-accent group-hover:underline transition-colors flex items-center gap-1.5">{agent.agent_name} <Eye className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" /></div>
+                                                            <div className="text-xs text-slate-500">{agent.agent_email}</div>
+                                                        </button>
                                                     </td>
                                                     <td className="px-4 py-3">
                                                         <StatusBadge status="Active" />
@@ -419,8 +455,10 @@ export default function PayrollPage() {
                                     {data.draft_batch.agents.map(agent => (
                                         <tr key={agent.agent_id} className="hover:bg-slate-800/40 transition-colors">
                                             <td className="px-4 py-3">
-                                                <div className="font-medium text-slate-200">{agent.agent_name}</div>
-                                                <div className="text-xs text-slate-500">{agent.agent_email}</div>
+                                                <button onClick={() => openAgentDrawer(agent.agent_id)} className="text-left group">
+                                                    <div className="font-medium text-slate-200 group-hover:text-brand-accent group-hover:underline transition-colors flex items-center gap-1.5">{agent.agent_name} <Eye className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" /></div>
+                                                    <div className="text-xs text-slate-500">{agent.agent_email}</div>
+                                                </button>
                                             </td>
                                             <td className="px-4 py-3 text-right text-sm text-slate-300">{agent.count}</td>
                                             <td className="px-4 py-3 text-right text-sm font-semibold text-indigo-400 font-mono">{fmt(agent.amount)}</td>
@@ -532,7 +570,10 @@ export default function PayrollPage() {
                                     {data.held.agents.map(agent => (
                                         <div key={agent.agent_id} className="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 transition-colors">
                                             <div>
-                                                <span className="font-medium text-slate-200">{agent.agent_name}</span>
+                                                <button onClick={() => openAgentDrawer(agent.agent_id)} className="text-left group inline-flex items-center gap-1.5">
+                                                    <span className="font-medium text-slate-200 group-hover:text-brand-accent group-hover:underline transition-colors">{agent.agent_name}</span>
+                                                    <Eye className="h-3 w-3 text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                                </button>
                                                 <span className="ml-2 text-xs text-slate-500">{agent.agent_email}</span>
                                                 <span className="ml-3 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-900/40 text-amber-300 border border-amber-700/50">
                                                     {agent.hold_reason}
@@ -593,7 +634,10 @@ export default function PayrollPage() {
                                 .map(agent => (
                                     <div key={agent.agent_id} className="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 transition-colors">
                                         <div>
-                                            <span className="font-medium text-slate-200">{agent.agent_name}</span>
+                                            <button onClick={() => openAgentDrawer(agent.agent_id)} className="text-left group inline-flex items-center gap-1.5">
+                                                <span className="font-medium text-slate-200 group-hover:text-brand-accent group-hover:underline transition-colors">{agent.agent_name}</span>
+                                                <Eye className="h-3 w-3 text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                            </button>
                                             <span className="ml-2 text-xs text-slate-500">{agent.agent_email}</span>
                                             <span className="ml-3 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-rose-900/40 text-rose-300 border border-rose-700/50">
                                                 {agent.agent_status}
@@ -677,6 +721,167 @@ export default function PayrollPage() {
                     ))}
                 </div>
             </div>
+
+            {/* Agent Payroll Detail Drawer */}
+            {drawerAgentId && (
+                <div className="fixed inset-0 z-50 flex justify-end">
+                    <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeDrawer} />
+                    <div className="relative w-full max-w-4xl bg-slate-950 border-l border-slate-800 shadow-2xl overflow-y-auto animate-in slide-in-from-right duration-300">
+                        {/* Drawer Header */}
+                        <div className="sticky top-0 z-10 bg-slate-950/95 backdrop-blur-sm border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+                            <div>
+                                <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
+                                    <Users className="h-5 w-5 text-brand-accent" />
+                                    {drawerData?.agent?.name || 'Loading...'}
+                                </h2>
+                                {drawerData?.agent && (
+                                    <p className="text-xs text-slate-500 mt-0.5">{drawerData.agent.email} • {drawerData.agent.status}{!drawerData.agent.is_active && ' (Inactive)'}</p>
+                                )}
+                            </div>
+                            <div className="flex items-center gap-2">
+                                {drawerData && (
+                                    <button onClick={exportAgentCSV} className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs font-medium text-slate-300 hover:text-brand-accent hover:border-brand-accent transition-colors">
+                                        <Download className="h-3.5 w-3.5" /> Export CSV
+                                    </button>
+                                )}
+                                <button onClick={closeDrawer} className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors">
+                                    <X className="h-5 w-5" />
+                                </button>
+                            </div>
+                        </div>
+
+                        {drawerLoading ? (
+                            <div className="flex items-center justify-center py-20">
+                                <Loader2 className="h-8 w-8 animate-spin text-brand-accent" />
+                            </div>
+                        ) : drawerData ? (
+                            <div className="p-6 space-y-6">
+                                {/* Summary Cards */}
+                                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                    <div className="bg-slate-900 rounded-xl px-4 py-3 border border-emerald-800/50">
+                                        <p className="text-[11px] font-medium text-emerald-400 tracking-wide mb-1">Eligible Unpaid</p>
+                                        <p className="text-xl font-extrabold text-emerald-400 font-mono">{fmt(drawerData.summary.eligible_unpaid)}</p>
+                                        <p className="text-[10px] text-slate-500 mt-0.5">{drawerData.summary.eligible_count} commissions</p>
+                                    </div>
+                                    <div className="bg-slate-900 rounded-xl px-4 py-3 border border-slate-700">
+                                        <p className="text-[11px] font-medium text-slate-400 tracking-wide mb-1">Total Paid</p>
+                                        <p className="text-xl font-extrabold text-slate-100 font-mono">{fmt(drawerData.summary.total_paid)}</p>
+                                    </div>
+                                    <div className="bg-slate-900 rounded-xl px-4 py-3 border border-amber-800/50">
+                                        <p className="text-[11px] font-medium text-amber-300 tracking-wide mb-1">Held</p>
+                                        <p className="text-xl font-extrabold text-amber-300 font-mono">{fmt(drawerData.summary.total_held)}</p>
+                                    </div>
+                                    <div className="bg-slate-900 rounded-xl px-4 py-3 border border-amber-800/50">
+                                        <p className="text-[11px] font-medium text-amber-300 tracking-wide mb-1">Needs Review</p>
+                                        <p className="text-xl font-extrabold text-amber-300 font-mono">{fmt(drawerData.summary.total_review)}</p>
+                                    </div>
+                                </div>
+
+                                {/* Paid Period Cards */}
+                                <div className="grid grid-cols-4 gap-3">
+                                    {[
+                                        { label: 'WTD Paid', val: drawerData.summary.wtd_paid },
+                                        { label: 'MTD Paid', val: drawerData.summary.mtd_paid },
+                                        { label: 'YTD Paid', val: drawerData.summary.ytd_paid },
+                                        { label: 'Lifetime Paid', val: drawerData.summary.lifetime_paid },
+                                    ].map(s => (
+                                        <div key={s.label} className="bg-slate-900 rounded-xl px-4 py-3 border border-slate-800">
+                                            <p className="text-[10px] font-medium text-slate-500 uppercase tracking-wider mb-1">{s.label}</p>
+                                            <p className="text-lg font-bold text-slate-200 font-mono">{fmt(s.val)}</p>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                {drawerData.summary.total_clawback > 0 && (
+                                    <div className="bg-rose-950/30 border border-rose-800/50 rounded-xl px-4 py-3">
+                                        <p className="text-xs font-medium text-rose-400">Agent Clawback: <span className="font-bold font-mono">-{fmt(drawerData.summary.total_clawback)}</span></p>
+                                    </div>
+                                )}
+
+                                {/* Commission Line Items */}
+                                <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+                                    <div className="p-3 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between">
+                                        <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
+                                            <FileText className="h-4 w-4 text-brand-accent" />
+                                            Commission Detail ({drawerData.commissions.length})
+                                        </h3>
+                                    </div>
+                                    <div className="overflow-x-auto max-h-[50vh] overflow-y-auto">
+                                        <table className="min-w-full divide-y divide-slate-800 text-xs">
+                                            <thead className="bg-slate-950/60 sticky top-0">
+                                                <tr>
+                                                    <th className="px-3 py-2 text-left font-medium text-slate-400 uppercase">Client</th>
+                                                    <th className="px-3 py-2 text-left font-medium text-slate-400 uppercase">Carrier</th>
+                                                    <th className="px-3 py-2 text-left font-medium text-slate-400 uppercase">Policy</th>
+                                                    <th className="px-3 py-2 text-left font-medium text-slate-400 uppercase">Status</th>
+                                                    <th className="px-3 py-2 text-left font-medium text-slate-400 uppercase">Payout</th>
+                                                    <th className="px-3 py-2 text-right font-medium text-slate-400 uppercase">AP</th>
+                                                    <th className="px-3 py-2 text-right font-medium text-slate-400 uppercase">Commission</th>
+                                                    <th className="px-3 py-2 text-right font-medium text-slate-400 uppercase">Paid</th>
+                                                    <th className="px-3 py-2 text-left font-medium text-slate-400 uppercase">Batch</th>
+                                                    <th className="px-3 py-2 text-left font-medium text-slate-400 uppercase">Ref</th>
+                                                    <th className="px-3 py-2 text-left font-medium text-slate-400 uppercase">Notes</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-slate-800/50">
+                                                {drawerData.commissions.map((c: any) => {
+                                                    const statusColor = c.payout_status === 'PAID' ? 'text-emerald-400' :
+                                                        c.payout_status === 'HELD' ? 'text-amber-300' :
+                                                        c.commission_status === 'CHARGEBACK' ? 'text-rose-400' : 'text-slate-300';
+                                                    const payoutLabel = c.payout_status === 'PAID' ? 'Paid' :
+                                                        c.payout_status === 'HELD' ? 'Held' :
+                                                        c.batch_id ? 'In Batch' :
+                                                        c.comp_status === 'NEEDS_REVIEW' ? 'Review' :
+                                                        c.commission_status === 'CHARGEBACK' ? 'Chargeback' :
+                                                        c.commission_status === 'PAID' && c.comp_status === 'CALCULATED' ? 'Ready' : c.payout_status || '—';
+                                                    return (
+                                                        <tr key={c.id} className="hover:bg-slate-800/30 transition-colors">
+                                                            <td className="px-3 py-2 text-slate-200 whitespace-nowrap max-w-[140px] truncate">{c.client_name}</td>
+                                                            <td className="px-3 py-2 text-slate-300 whitespace-nowrap max-w-[120px] truncate">{c.carrier_name}</td>
+                                                            <td className="px-3 py-2 font-mono text-slate-400">{c.policy_number}</td>
+                                                            <td className="px-3 py-2">
+                                                                <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                                                                    c.commission_status === 'PAID' ? 'bg-emerald-900/40 text-emerald-400 border border-emerald-800/50' :
+                                                                    c.commission_status === 'CHARGEBACK' ? 'bg-rose-900/40 text-rose-400 border border-rose-800/50' :
+                                                                    c.commission_status === 'POST_DATED' ? 'bg-blue-900/40 text-blue-400 border border-blue-800/50' :
+                                                                    'bg-slate-800 text-slate-400 border border-slate-700'
+                                                                }`}>
+                                                                    {(c.commission_status || '').replace('_', ' ')}
+                                                                </span>
+                                                            </td>
+                                                            <td className="px-3 py-2">
+                                                                <span className={`font-semibold ${statusColor}`}>{payoutLabel}</span>
+                                                            </td>
+                                                            <td className="px-3 py-2 text-right font-mono text-slate-400">{fmt(c.annual_premium)}</td>
+                                                            <td className="px-3 py-2 text-right font-mono font-semibold text-slate-200">{fmt(c.agent_commission)}</td>
+                                                            <td className="px-3 py-2 text-right font-mono">
+                                                                {c.amount_paid > 0 ? (
+                                                                    <span className="text-emerald-400 font-semibold">{fmt(c.amount_paid)}</span>
+                                                                ) : c.paid_to_agent > 0 ? (
+                                                                    <span className="text-emerald-400/60">{fmt(c.paid_to_agent)}</span>
+                                                                ) : (
+                                                                    <span className="text-slate-600">—</span>
+                                                                )}
+                                                            </td>
+                                                            <td className="px-3 py-2 text-slate-500 font-mono max-w-[80px] truncate" title={c.batch_id || ''}>{c.batch_id ? c.batch_id.slice(0, 8) + '…' : '—'}</td>
+                                                            <td className="px-3 py-2 text-slate-500 font-mono max-w-[80px] truncate">{c.bank_reference || '—'}</td>
+                                                            <td className="px-3 py-2 text-amber-300/80 max-w-[120px] truncate" title={c.review_reason || ''}>{c.review_reason || '—'}</td>
+                                                        </tr>
+                                                    );
+                                                })}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="flex items-center justify-center py-20">
+                                <p className="text-slate-500">Failed to load agent data.</p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
