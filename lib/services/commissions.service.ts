@@ -5,6 +5,7 @@ import { writeActivity } from '../activities/write-activity';
 import { writeAuditLog } from '../audit/write-audit-log';
 import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
 import { decryptString } from '../security/crypto';
+import { getScopedAgentIds } from '../auth/scope-enforcer';
 
 export async function updateCommissionService(user: AppUser, id: string, payload: UpdateCommissionInput): Promise<CommissionDto> {
     return await withDbSessionContext(user, async (client) => {
@@ -37,31 +38,34 @@ export async function updateCommissionService(user: AppUser, id: string, payload
 }
 
 export async function listCommissionsService(user: AppUser, filters: CommissionListFilters) {
-   const scopedFilters: CommissionListFilters = { ...filters };
-   if (user.role === 'AGENT') {
-       scopedFilters.agentId = user.id;
-   }
-
    return await withDbSessionContext(user, async (client) => {
-        const results = await fetchCommissionsList(client, scopedFilters);
-        
-        if (!['ADMIN', 'OPS'].includes(user.role)) {
-            results.items = results.items.map(item => scrubCommissionForAgent(item) as CommissionDto);
-        } else {
-            // Decrypt policy numbers securely server-side for Admin access
-            results.items = results.items.map(item => {
-                if (item.policy_number) {
-                    try {
-                        const decrypted = decryptString(item.policy_number);
-                        item.policy_number = decrypted;
-                    } catch (e) {
-                         // gracefully leave as-is if parsing fails
-                    }
-                }
-                return item;
-            });
-        }
-        
-        return results;
+       const scopedFilters: any = { ...filters };
+       if (user.role === 'AGENT') {
+           scopedFilters.agentId = user.id;
+       } else if (user.role === 'MANAGER' || user.role === 'RECRUITER') {
+           const agentIds = await getScopedAgentIds(client, user);
+           if (agentIds) scopedFilters.agentIds = agentIds;
+       }
+
+       const results = await fetchCommissionsList(client, scopedFilters);
+       
+       if (!['ADMIN', 'OPS'].includes(user.role)) {
+           results.items = results.items.map(item => scrubCommissionForAgent(item) as CommissionDto);
+       } else {
+           // Decrypt policy numbers securely server-side for Admin access
+           results.items = results.items.map(item => {
+               if (item.policy_number) {
+                   try {
+                       const decrypted = decryptString(item.policy_number);
+                       item.policy_number = decrypted;
+                   } catch (e) {
+                        // gracefully leave as-is if parsing fails
+                   }
+               }
+               return item;
+           });
+       }
+       
+       return results;
    });
 }

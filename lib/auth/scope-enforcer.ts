@@ -52,3 +52,49 @@ export async function enforceAgentOwnershipScope(client: PoolClient, user: AppUs
         }
     }
 }
+
+/**
+ * Returns the list of agent IDs visible to a MANAGER user.
+ * Uses the same recursive org tree walk as enforceAgentOwnershipScope.
+ * ADMIN/OPS return null (meaning: no filter, see everything).
+ * AGENT returns [user.id] (strict self-only).
+ * MANAGER/ORG_OWNER/ORG_ADMIN returns self + all reports in org tree.
+ */
+export async function getScopedAgentIds(client: PoolClient, user: AppUser): Promise<string[] | null> {
+    if (user.role === 'ADMIN' || user.role === 'OPS') return null; // bypass
+    if (user.role === 'AGENT' && user.membership_role !== 'ORG_OWNER' && user.membership_role !== 'ORG_ADMIN' && user.membership_role !== 'ORG_MANAGER') {
+        return [user.id];
+    }
+
+    // Manager/ORG_OWNER/ORG_ADMIN: recursive tree walk
+    const { rows: treeRows } = await client.query(`
+        WITH RECURSIVE org_tree AS (
+            SELECT user_id
+            FROM organization_memberships
+            WHERE reports_to_user_id = $1 AND is_active = true
+
+            UNION ALL
+
+            SELECT om.user_id
+            FROM organization_memberships om
+            INNER JOIN org_tree ot ON om.reports_to_user_id = ot.user_id
+            WHERE om.is_active = true
+        )
+        SELECT user_id FROM org_tree
+    `, [user.id]);
+
+    const ids = [user.id, ...treeRows.map((r: any) => r.user_id)];
+
+    // ORG_ADMIN and ORG_OWNER also see anyone in their primary organization
+    if ((user.membership_role === 'ORG_ADMIN' || user.membership_role === 'ORG_OWNER') && user.organization_id) {
+        const { rows: orgRows } = await client.query(`
+            SELECT user_id FROM organization_memberships
+            WHERE organization_id = $1 AND is_primary = true AND is_active = true
+        `, [user.organization_id]);
+        for (const r of orgRows) {
+            if (!ids.includes(r.user_id)) ids.push(r.user_id);
+        }
+    }
+
+    return ids;
+}

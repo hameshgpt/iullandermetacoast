@@ -5,6 +5,7 @@ import { encryptString } from '../security/crypto';
 import { writeActivity } from '../activities/write-activity';
 import { writeAuditLog } from '../audit/write-audit-log';
 import { ApiErrorResponse, AppErrorCodes } from '../validators/shared';
+import { getScopedAgentIds } from '../auth/scope-enforcer';
 
 // Ensures strict decoupling: Encryption logic exclusively lives in Business Application Layer, never Repositories
 
@@ -92,9 +93,12 @@ export async function getClientService(user: AppUser, id: string) {
 
 export async function listClientsService(user: AppUser, filters: ClientListFilters) {
    return await withDbSessionContext(user, async (client) => {
-        const scopedFilters: ClientListFilters = { ...filters };
+        const scopedFilters: any = { ...filters };
         if (user.role === 'AGENT') {
             scopedFilters.agentId = user.id;
+        } else if (user.role === 'MANAGER' || user.role === 'RECRUITER') {
+            const agentIds = await getScopedAgentIds(client, user);
+            if (agentIds) scopedFilters.agentIds = agentIds;
         }
         return await fetchClientsList(client, scopedFilters);
    });

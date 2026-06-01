@@ -263,6 +263,14 @@ export async function fetchCommissionsList(client: PoolClient, filters: Commissi
     if (filters.status) { queryClause += `AND pc.commission_status = $${idx++} `; values.push(filters.status); }
     if (filters.compStatus) { queryClause += `AND pc.comp_status = $${idx++} `; values.push(filters.compStatus); }
     if (filters.agentId) { queryClause += `AND pc.agent_id = $${idx++} `; values.push(filters.agentId); }
+
+    if ((filters as any).agentIds && (filters as any).agentIds.length > 0) {
+        const placeholders = (filters as any).agentIds.map((_: any, i: number) => `$${idx + i}`).join(', ');
+        queryClause += `AND pc.agent_id IN (${placeholders}) `;
+        values.push(...(filters as any).agentIds);
+        idx += (filters as any).agentIds.length;
+    }
+
     if (filters.policyId) { queryClause += `AND pc.policy_id = $${idx++} `; values.push(filters.policyId); }
     if (filters.previousCarrier) { queryClause += `AND COALESCE(pc_carrier.name, 'Unknown') ILIKE $${idx++} `; values.push(`%${filters.previousCarrier}%`); }
     if (filters.campaign) { queryClause += `AND l.raw_source_data->>'utm_campaign' ILIKE $${idx++} `; values.push(`%${filters.campaign}%`); }

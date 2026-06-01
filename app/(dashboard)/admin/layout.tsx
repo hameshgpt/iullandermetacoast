@@ -6,8 +6,9 @@ import Link from 'next/link';
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
     const session = await getSessionCookie();
     
-    // Natively enforce that AGENT role cannot evaluate or render an admin partial shell tree anywhere internally
-    if (session?.role === 'AGENT') {
+    // Natively enforce that only ADMIN/OPS roles can evaluate or render an admin partial shell tree anywhere internally
+    const ADMIN_ALLOWED_ROLES = ['ADMIN', 'OPS'];
+    if (!session?.role || !ADMIN_ALLOWED_ROLES.includes(session.role)) {
         return (
             <div className="w-full flex items-center justify-center p-12 h-[80vh] fade-in">
                 <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 p-12 text-center max-w-lg mx-auto">

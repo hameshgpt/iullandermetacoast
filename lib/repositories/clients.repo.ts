@@ -81,6 +81,13 @@ export async function fetchClientsList(client: PoolClient, filters: ClientListFi
         values.push(filters.agentId); 
     }
 
+    if ((filters as any).agentIds && (filters as any).agentIds.length > 0) {
+        const placeholders = (filters as any).agentIds.map((_: any, i: number) => `$${idx + i}`).join(', ');
+        queryClause += `AND c.assigned_agent_id IN (${placeholders}) `;
+        values.push(...(filters as any).agentIds);
+        idx += (filters as any).agentIds.length;
+    }
+
     if (filters.status) {
         queryClause += `AND c.status = $${idx++} `;
         values.push(filters.status);
