@@ -35,11 +35,35 @@ export async function POST(req: NextRequest) {
          if (errorCode === AppErrorCodes.VALIDATION_ERROR) {
              message = e.message;
              status = 400;
-         } else if (errorCode === AppErrorCodes.FORBIDDEN) {
+         } else if (errorCode === AppErrorCodes.FORBIDDEN || errorCode === AppErrorCodes.UNAUTHORIZED) {
              message = e.message;
-             status = 403;
+             status = e.status || 403;
          } else if (status === 409) {
              message = e.message;
+         } else if (e.code === '23505') {
+             // PostgreSQL unique constraint violation
+             message = 'A duplicate record was detected. This client or policy may already exist.';
+             status = 409;
+             errorCode = AppErrorCodes.VALIDATION_ERROR;
+         } else if (e.code === '23503') {
+             // PostgreSQL foreign key violation
+             message = 'An invalid reference was provided (e.g., carrier, lead source, or agent). Please check your selections.';
+             status = 400;
+             errorCode = AppErrorCodes.VALIDATION_ERROR;
+         } else if (e.code === '23502') {
+             // PostgreSQL NOT NULL violation
+             message = 'A required field was missing. Please fill in all required fields and try again.';
+             status = 400;
+             errorCode = AppErrorCodes.VALIDATION_ERROR;
+         } else if (e.code === 'P0001') {
+             // PostgreSQL raised exception (e.g., trigger: organization_id missing)
+             message = e.message || 'A database constraint was not met. Please contact support.';
+             status = 400;
+             errorCode = AppErrorCodes.VALIDATION_ERROR;
+         } else if (e.code === '42601') {
+             // SQL syntax error — should not happen in production
+             message = 'An internal data error occurred. The team has been notified.';
+             status = 500;
          }
 
          return NextResponse.json<ApiError>({ 

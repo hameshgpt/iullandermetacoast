@@ -14,7 +14,7 @@ export async function insertApplication(client: PoolClient, data: CreateApplicat
     const { rows } = await client.query(
         `INSERT INTO applications 
          (client_id, agent_id, carrier_id, product_type, face_amount, term_years, product_variant, monthly_premium, annual_premium, payment_timing, scheduled_draft_date, submission_date, state_written, referred_to_underwriting, referred_to_underwriting_at, previous_carrier_raw, previous_carrier_id, existing_policy_number, existing_face_amount, existing_monthly_premium, existing_annual_premium, lead_source_id, is_eligible_for_ranking)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, CASE WHEN $14 = true THEN NOW() ELSE NULL END, $15, $16, $17, $18, $19, $20, $21) 
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, CASE WHEN $14 = true THEN NOW() ELSE NULL END, $15, $16, $17, $18, $19, $20, $21, $22) 
          RETURNING ${APPLICATION_PROJECTION};`,
         [
           data.client_id, data.assigned_agent_id, data.carrier_id, data.product_type, 
