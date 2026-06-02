@@ -43,7 +43,7 @@ export default function NewClientPage() {
         <div className="max-w-4xl mx-auto py-8">
             <div className="mb-8 flex items-baseline justify-between">
                 <div>
-                    <h1 className="text-2xl font-extrabold tracking-tight text-brand-navy">Add Client & Enter Deal</h1>
+                    <h1 className="text-2xl font-extrabold tracking-tight text-slate-100">Add Client & Enter Deal</h1>
                 </div>
             </div>
 

@@ -181,7 +181,7 @@ export function UnifiedDealForm() {
             {/* BLOCK 1: Client Intel */}
             <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
                 <div className="bg-slate-800 px-6 py-4 border-b border-slate-800">
-                    <h2 className="text-lg font-bold text-brand-navy">1. Client Information</h2>
+                    <h2 className="text-lg font-bold text-slate-100">1. Client Information</h2>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
@@ -256,7 +256,7 @@ export function UnifiedDealForm() {
             {/* BLOCK 2: Policy Details */}
             <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
                 <div className="bg-slate-800 px-6 py-4 border-b border-slate-800">
-                    <h2 className="text-lg font-bold text-brand-navy">2. Policy Details</h2>
+                    <h2 className="text-lg font-bold text-slate-100">2. Policy Details</h2>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
@@ -343,7 +343,7 @@ export function UnifiedDealForm() {
             {/* BLOCK 3: Financials */}
             <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
                 <div className="bg-slate-800 px-6 py-4 border-b border-slate-800">
-                    <h2 className="text-lg font-bold text-brand-navy">3. Financials</h2>
+                    <h2 className="text-lg font-bold text-slate-100">3. Financials</h2>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
@@ -362,7 +362,7 @@ export function UnifiedDealForm() {
             {/* BLOCK 4: Administrative & Payment */}
             <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 overflow-hidden">
                 <div className="bg-slate-800 px-6 py-4 border-b border-slate-800">
-                    <h2 className="text-lg font-bold text-brand-navy">4. Administrative & Payment</h2>
+                    <h2 className="text-lg font-bold text-slate-100">4. Administrative & Payment</h2>
                 </div>
                 <div className="p-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
