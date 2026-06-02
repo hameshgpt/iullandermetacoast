@@ -187,17 +187,17 @@ export function UnifiedDealForm() {
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-100">First Name</label>
                         <input type="text" name="first_name" required value={clientData.first_name} onChange={handleClientChange}
-                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
+                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-950/60 placeholder:text-slate-500" />
                     </div>
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-100">Last Name</label>
                         <input type="text" name="last_name" required value={clientData.last_name} onChange={handleClientChange}
-                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
+                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-950/60 placeholder:text-slate-500" />
                     </div>
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-100">Phone</label>
                         <input type="tel" name="phone" required placeholder="(555) 555-5555" value={clientData.phone} onChange={handleClientChange}
-                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
+                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-950/60 placeholder:text-slate-500" />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                         <div>
@@ -207,7 +207,7 @@ export function UnifiedDealForm() {
                                 required 
                                 value={clientData.state} 
                                 onChange={handleClientChange}
-                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                             >
                                 <option value="">-- State --</option>
                                 <option value="AL">Alabama (AL)</option><option value="AK">Alaska (AK)</option><option value="AZ">Arizona (AZ)</option><option value="AR">Arkansas (AR)</option><option value="CA">California (CA)</option><option value="CO">Colorado (CO)</option><option value="CT">Connecticut (CT)</option><option value="DE">Delaware (DE)</option><option value="FL">Florida (FL)</option><option value="GA">Georgia (GA)</option><option value="HI">Hawaii (HI)</option><option value="ID">Idaho (ID)</option><option value="IL">Illinois (IL)</option><option value="IN">Indiana (IN)</option><option value="IA">Iowa (IA)</option><option value="KS">Kansas (KS)</option><option value="KY">Kentucky (KY)</option><option value="LA">Louisiana (LA)</option><option value="ME">Maine (ME)</option><option value="MD">Maryland (MD)</option><option value="MA">Massachusetts (MA)</option><option value="MI">Michigan (MI)</option><option value="MN">Minnesota (MN)</option><option value="MS">Mississippi (MS)</option><option value="MO">Missouri (MO)</option><option value="MT">Montana (MT)</option><option value="NE">Nebraska (NE)</option><option value="NV">Nevada (NV)</option><option value="NH">New Hampshire (NH)</option><option value="NJ">New Jersey (NJ)</option><option value="NM">New Mexico (NM)</option><option value="NY">New York (NY)</option><option value="NC">North Carolina (NC)</option><option value="ND">North Dakota (ND)</option><option value="OH">Ohio (OH)</option><option value="OK">Oklahoma (OK)</option><option value="OR">Oregon (OR)</option><option value="PA">Pennsylvania (PA)</option><option value="RI">Rhode Island (RI)</option><option value="SC">South Carolina (SC)</option><option value="SD">South Dakota (SD)</option><option value="TN">Tennessee (TN)</option><option value="TX">Texas (TX)</option><option value="UT">Utah (UT)</option><option value="VT">Vermont (VT)</option><option value="VA">Virginia (VA)</option><option value="WA">Washington (WA)</option><option value="WV">West Virginia (WV)</option><option value="WI">Wisconsin (WI)</option><option value="WY">Wyoming (WY)</option>
@@ -216,7 +216,7 @@ export function UnifiedDealForm() {
                         <div>
                             <label className="block text-sm font-semibold leading-6 text-slate-100">Date of Birth</label>
                             <input type="date" name="date_of_birth" required value={clientData.date_of_birth} onChange={handleClientChange}
-                                   className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
+                                   className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-950/60 placeholder:text-slate-500" />
                         </div>
                     </div>
                 </div>
@@ -228,7 +228,7 @@ export function UnifiedDealForm() {
                             required
                             value={dealData.previous_carrier_id}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="">-- Select Previous Carrier --</option>
                             {interceptCarriers.map((c: any) => (
@@ -246,7 +246,7 @@ export function UnifiedDealForm() {
                                 placeholder="Enter carrier name"
                                 value={dealData.previous_carrier_raw}
                                 onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                             />
                         </div>
                     )}
@@ -266,7 +266,7 @@ export function UnifiedDealForm() {
                             required
                             value={dealData.carrier_id}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="">-- Select Carrier --</option>
                             {writingCarriers.map((c: any) => (
@@ -281,7 +281,7 @@ export function UnifiedDealForm() {
                             required
                             value={dealData.product_type}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="TERM">Term</option>
                             <option value="IUL">IUL</option>
@@ -298,7 +298,7 @@ export function UnifiedDealForm() {
                                 required
                                 value={dealData.term_years}
                                 onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                             >
                                 <option value="">-- Select Term --</option>
                                 <option value="10">10 Years</option>
@@ -316,7 +316,7 @@ export function UnifiedDealForm() {
                                 required
                                 value={dealData.product_variant}
                                 onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                             >
                                 <option value="">-- Select Variant --</option>
                                 <option value="STANDARD">Standard</option>
@@ -329,12 +329,12 @@ export function UnifiedDealForm() {
                         <div>
                             <label className="block text-sm font-semibold leading-6 text-slate-100">Policy Number <span className="text-rose-400">*</span></label>
                             <input type="text" name="policy_number" required placeholder="Required" value={dealData.policy_number} onChange={handleDealChange}
-                                   className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
+                                   className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-950/60 placeholder:text-slate-500" />
                         </div>
                         <div>
                             <label className="block text-sm font-semibold leading-6 text-slate-100">Effective Date <span className="text-rose-400">*</span></label>
                             <input type="date" name="effective_date" required value={dealData.effective_date} onChange={handleDealChange}
-                                   className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
+                                   className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-950/60 placeholder:text-slate-500" />
                         </div>
                     </div>
                 </div>
@@ -349,12 +349,12 @@ export function UnifiedDealForm() {
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-100">Face Amount ($)</label>
                         <input type="number" name="face_amount" min="0" step="1" placeholder="250000" value={dealData.face_amount} onChange={handleDealChange}
-                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100" />
+                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-950/60 placeholder:text-slate-500" />
                     </div>
                     <div>
                         <label className="block text-sm font-semibold leading-6 text-slate-100">Monthly Premium ($)</label>
                         <input type="number" name="monthly_premium" required min="0" step="0.01" placeholder="0.00" value={dealData.monthly_premium} onChange={handleDealChange}
-                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 bg-brand-navy/5 text-brand-navy font-bold" />
+                               className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 bg-slate-950/60 text-emerald-300 font-bold placeholder:text-slate-500" />
                     </div>
                 </div>
             </div>
@@ -371,7 +371,7 @@ export function UnifiedDealForm() {
                             name="lead_source_id"
                             value={dealData.lead_source_id}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="">-- Select Source --</option>
                             {leadSources.map((ls: any) => (
@@ -386,7 +386,7 @@ export function UnifiedDealForm() {
                             required
                             value={dealData.paid_today}
                             onChange={handleDealChange}
-                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
+                            className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 text-slate-100 bg-slate-900"
                         >
                             <option value="YES">Yes — Paid Today</option>
                             <option value="NO">No — Scheduled Payment</option>
@@ -401,7 +401,7 @@ export function UnifiedDealForm() {
                                 required
                                 value={dealData.scheduled_draft_date}
                                 onChange={handleDealChange}
-                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-brand-navy focus:ring-brand-navy sm:text-sm border px-3 py-2 text-brand-navy font-semibold"
+                                className="mt-1 block w-full rounded-md border-slate-700 shadow-xl focus:border-emerald-500 focus:ring-emerald-500/20 sm:text-sm border px-3 py-2 bg-slate-950/60 text-slate-100 font-semibold"
                             />
                         </div>
                     )}
