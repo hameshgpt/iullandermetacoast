@@ -48,12 +48,21 @@ function getFreshnessStatus(latestAttrDate?: string) {
     return { label: 'Stale', color: 'text-rose-400 bg-rose-500/10 border-rose-500/30' };
 }
 
-function StatBar({ summary, groupBy }: { summary: any | undefined, groupBy?: string }) {
+function StatBar({ summary, groupBy, isAgencyLevel }: { summary: any | undefined, groupBy?: string, isAgencyLevel?: boolean }) {
     if (!summary) return null;
     const googleSpend = (summary as any).total_google_ads_spend || summary.total_spend;
     const agentSpend = (summary as any).agent_allocated_spend ?? summary.total_spend;
     const companySpend = (summary as any).company_review_spend ?? 0;
-    const stats = [
+
+    // Agency owners see scoped labels — no global spend visibility
+    const stats = isAgencyLevel ? [
+        { label: 'Allocated Spend', value: fmt(googleSpend) },
+        { label: 'Qualified Calls', value: summary.total_qualified_calls.toLocaleString() },
+        { label: 'Cost / Qual Call', value: fmt(summary.blended_cost_per_qualified_call) },
+        { label: 'Sold Deals', value: summary.total_sold_deals.toLocaleString() },
+        { label: 'CPA', value: fmt(summary.blended_cpa), highlight: 'navy' },
+        { label: 'Written Premium', value: fmt(summary.total_written_premium), highlight: 'emerald' },
+    ] : [
         { label: 'Total Google Ads Spend', value: fmt(googleSpend) },
         ...(groupBy !== 'campaign' ? [
             { label: 'Agent Allocated Spend', value: fmt(agentSpend) },
@@ -87,7 +96,8 @@ function StatBar({ summary, groupBy }: { summary: any | undefined, groupBy?: str
                     </div>
                 ))}
             </div>
-            {(summary.last_sync_time || summary.latest_attribution_date) && (
+            {/* Google Ads sync metadata — only visible to global admins */}
+            {!isAgencyLevel && (summary.last_sync_time || summary.latest_attribution_date) && (
                 <div className="px-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-slate-500">
                     {summary.latest_attribution_date && freshness && (
                         <div className="flex items-center gap-2">
@@ -124,7 +134,7 @@ function TableSkeleton() {
     );
 }
 
-function EmptyTableState() {
+function EmptyTableState({ isAgencyLevel }: { isAgencyLevel?: boolean }) {
     return (
         <div className={tableWrapperClass}>
             <div className="py-24 flex flex-col items-center justify-center text-center px-6">
@@ -132,27 +142,31 @@ function EmptyTableState() {
                     <BarChart3 className="w-6 h-6 text-slate-500" />
                 </div>
                 <p className="text-[15px] font-semibold text-slate-200 leading-tight">
-                    No mapped ad performance data found
+                    {isAgencyLevel ? 'No ad performance data for your agency yet' : 'No mapped ad performance data found'}
                 </p>
                 <p className="text-[13px] text-slate-400 mt-2 max-w-md mx-auto leading-relaxed">
-                    Imported Google Ads spend may be waiting in Paid Media Mapping &rarr; Unmapped Spend.
+                    {isAgencyLevel 
+                        ? 'Spend allocation will appear here once calls are attributed to your agents.'
+                        : <>Imported Google Ads spend may be waiting in Paid Media Mapping &rarr; Unmapped Spend.</>}
                 </p>
-                <div className="mt-6">
-                    <Link
-                        href="/admin/marketing/mapping"
-                        className="inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-emerald-500 hover:bg-emerald-600 transition-all rounded-xl shadow-sm hover:shadow active:scale-95 duration-150"
-                    >
-                        View Unmapped Spend
-                    </Link>
-                </div>
+                {!isAgencyLevel && (
+                    <div className="mt-6">
+                        <Link
+                            href="/admin/marketing/mapping"
+                            className="inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold text-white bg-emerald-500 hover:bg-emerald-600 transition-all rounded-xl shadow-sm hover:shadow active:scale-95 duration-150"
+                        >
+                            View Unmapped Spend
+                        </Link>
+                    </div>
+                )}
             </div>
         </div>
     );
 }
 
-function AdPerformanceTable({ rows, isLoading, groupBy }: { rows: AdPerformanceRowDto[] | undefined, isLoading: boolean, groupBy: 'agent' | 'campaign' }) {
+function AdPerformanceTable({ rows, isLoading, groupBy, isAgencyLevel }: { rows: AdPerformanceRowDto[] | undefined, isLoading: boolean, groupBy: 'agent' | 'campaign', isAgencyLevel?: boolean }) {
     if (isLoading) return <TableSkeleton />;
-    if (!rows?.length) return <EmptyTableState />;
+    if (!rows?.length) return <EmptyTableState isAgencyLevel={isAgencyLevel} />;
 
     return (
         <div className={tableWrapperClass}>
@@ -238,6 +252,7 @@ export default function AdPerformancePage() {
     });
 
     const isAuthorized = hasCapability(user, ['ADMIN', 'OPS']) || ['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(user?.membership_role || '');
+    const isAgencyLevel = ['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(user?.membership_role || '');
 
     const handleExport = () => {
         if (!res?.data?.rows) return;
@@ -275,7 +290,7 @@ export default function AdPerformancePage() {
 
     return (
         <div>            <div className="mt-8 mb-4">
-                <StatBar summary={res?.data?.summary} groupBy={groupBy} />
+                <StatBar summary={res?.data?.summary} groupBy={groupBy} isAgencyLevel={isAgencyLevel} />
             </div>
 
             <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
@@ -333,7 +348,8 @@ export default function AdPerformancePage() {
                 </div>
             </div>
 
-            {res?.data?.summary && res?.data?.summary?.has_unmapped_spend && (
+            {/* Unmapped spend banner — global admin only */}
+            {!isAgencyLevel && res?.data?.summary && res?.data?.summary?.has_unmapped_spend && (
                 <div className="mb-6 p-6 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl hover:shadow transition-shadow">
                     <div className="flex gap-4">
                         <div className="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center flex-shrink-0 text-amber-300">
@@ -359,7 +375,8 @@ export default function AdPerformancePage() {
                 </div>
             )}
 
-            {groupBy === 'agent' && res?.data?.rows?.some(r => r.agent_id === null) && (
+            {/* Company review/unattributed info — global admin only */}
+            {!isAgencyLevel && groupBy === 'agent' && res?.data?.rows?.some(r => r.agent_id === null) && (
                 <div className="mb-6 p-4 rounded-2xl bg-emerald-400/5 border border-emerald-400/10 flex items-center gap-3 shadow-sm">
                     <AlertCircle className="w-5 h-5 text-emerald-400 flex-shrink-0" />
                     <p className="text-[13px] text-slate-300 font-medium">
@@ -368,7 +385,7 @@ export default function AdPerformancePage() {
                 </div>
             )}
 
-            <AdPerformanceTable rows={res?.data?.rows} isLoading={isLoading} groupBy={groupBy} />
+            <AdPerformanceTable rows={res?.data?.rows} isLoading={isLoading} groupBy={groupBy} isAgencyLevel={isAgencyLevel} />
             <div className="h-32" />
         </div>
     );
