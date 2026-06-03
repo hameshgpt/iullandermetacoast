@@ -74,8 +74,6 @@ export async function PATCH(req: Request) {
             if (is_active !== undefined) { updates.push(`is_active = $${idx++}`); values.push(is_active); }
 
             if (updates.length === 0) return NextResponse.json({ error: 'No fields to update' }, { status: 400 });
-            
-            updates.push(`updated_at = NOW()`);
 
             const { rows } = await client.query(
                 `UPDATE lead_sources SET ${updates.join(', ')} WHERE id = $1 RETURNING *`,
@@ -87,6 +85,7 @@ export async function PATCH(req: Request) {
             
         } catch (e: any) {
             if (e.code === '23505') return NextResponse.json({ error: 'Lead source with this name already exists' }, { status: 409 });
+            console.error('[PATCH /api/lead-sources] DB error:', e.message, e.code);
             throw e;
         } finally {
             client.release();
