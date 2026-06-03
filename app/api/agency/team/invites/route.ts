@@ -11,19 +11,31 @@ export const dynamic = 'force-dynamic';
 export async function POST(request: NextRequest) {
     try {
         const user = await requireUser();
-        
-        if (!user.organization_id) {
-            return NextResponse.json({ ok: false, error: { message: 'User has no primary organization', code: 'FORBIDDEN' } }, { status: 403 });
-        }
-
-        if (user.membership_role !== 'ORG_OWNER' && user.membership_role !== 'ORG_ADMIN') {
-             return NextResponse.json({ ok: false, error: { message: 'Insufficient organization permissions', code: 'FORBIDDEN' } }, { status: 403 });
-        }
-
         const body = await request.json();
+
+        // Determine which organization this invite is for.
+        // Global ADMIN/OPS can pass target_organization_id to invite for any agency.
+        // Org owners/admins use their own organization_id.
+        const isGlobalAdmin = user.role === 'ADMIN' || user.role === 'OPS';
+        const targetOrgId = (isGlobalAdmin && body.organization_id) ? body.organization_id : user.organization_id;
+
+        if (!targetOrgId) {
+            return NextResponse.json({ ok: false, error: { message: 'No target organization specified. Provide organization_id or have a primary org.', code: 'FORBIDDEN' } }, { status: 403 });
+        }
+
+        // Permission check: global ADMIN/OPS can always invite.
+        // Otherwise, user must be ORG_OWNER or ORG_ADMIN of their own org.
+        if (!isGlobalAdmin) {
+            if (user.membership_role !== 'ORG_OWNER' && user.membership_role !== 'ORG_ADMIN') {
+                return NextResponse.json({ ok: false, error: { message: 'Insufficient organization permissions', code: 'FORBIDDEN' } }, { status: 403 });
+            }
+        }
+
         const parsed = CreateInviteSchema.safeParse(body);
         if (!parsed.success) {
-            return NextResponse.json({ ok: false, error: { message: 'Invalid input', details: parsed.error.issues } }, { status: 400 });
+            // Return field-level errors for better UX
+            const fieldErrors = parsed.error.issues.map(i => `${i.path.join('.')}: ${i.message}`).join('; ');
+            return NextResponse.json({ ok: false, error: { message: fieldErrors || 'Invalid input', details: parsed.error.issues } }, { status: 400 });
         }
         
         const data = parsed.data;
@@ -52,7 +64,7 @@ export async function POST(request: NextRequest) {
             if (data.reports_to_user_id) {
                 const { rowCount } = await client.query(
                     'SELECT 1 FROM organization_memberships WHERE user_id = $1 AND organization_id = $2 AND is_active = true',
-                    [data.reports_to_user_id, user.organization_id]
+                    [data.reports_to_user_id, targetOrgId]
                 );
                 if (!rowCount) {
                     throw new Error('Reports_to user is not an active member of this organization.');
@@ -66,11 +78,11 @@ export async function POST(request: NextRequest) {
                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW() + INTERVAL '7 days')
                 RETURNING id
             `, [
-                user.organization_id, normalizedEmail, data.first_name, data.last_name, 
+                targetOrgId, normalizedEmail, data.first_name, data.last_name, 
                 data.invited_role, user.id, data.reports_to_user_id || null, tokenHash
             ]);
 
-            await writeAuditLog(client, user.id, 'INVITE_CREATED', 'USER', inviteRows[0].id, null, { email: normalizedEmail, role: data.invited_role }, 'UI_ADMIN');
+            await writeAuditLog(client, user.id, 'INVITE_CREATED', 'USER', inviteRows[0].id, null, { email: normalizedEmail, role: data.invited_role, organization_id: targetOrgId }, 'UI_ADMIN');
 
             // Generate full URL
             const protocol = request.headers.get('x-forwarded-proto') || 'http';

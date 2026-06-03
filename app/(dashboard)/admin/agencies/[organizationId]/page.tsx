@@ -51,7 +51,7 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
                     first_name: inviteFName,
                     last_name: inviteLName,
                     email: inviteEmail,
-                    role: 'ORG_OWNER'
+                    invited_role: 'ORG_OWNER'
                 })
             });
             const json = await res.json();
@@ -83,8 +83,10 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     organization_id: params.organizationId,
+                    first_name: invite.first_name || 'Agency',
+                    last_name: invite.last_name || 'Owner',
                     email: data.invite.email,
-                    role: 'ORG_OWNER'
+                    invited_role: 'ORG_OWNER'
                 })
             });
             const json = await res.json();
