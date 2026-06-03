@@ -456,12 +456,28 @@ export async function fetchAdminDashboardExtras(client: PoolClient, scopedOrgani
         params.push(scopedOrganizationId);
     }
 
+    const emptyDefaults = {
+        marketing_snapshot: {
+            total_spend: 0, qualified_calls: 0, sold_deals: 0,
+            cost_per_deal: 0, cost_per_qualified_call: 0,
+            latest_spend_date: null, is_stale: false
+        },
+        commission_snapshot: {
+            pending_count: 0, pending_amount: 0, paid_count: 0, paid_amount: 0,
+            chargeback_count: 0, chargeback_amount: 0, needs_review: 0,
+            held_count: 0, held_amount: 0
+        },
+        recent_activity: []
+    };
+
+    try {
+
     // =========================================================================
     // Marketing Snapshot
     // =========================================================================
 
     const { rows: spendRows } = await client.query(`
-        SELECT COALESCE(SUM(spend), 0) AS total_spend,
+        SELECT COALESCE(SUM(spend_amount), 0) AS total_spend,
                MAX(spend_date) AS latest_spend_date
         FROM paid_media_spend_rows
     `);
@@ -475,7 +491,7 @@ export async function fetchAdminDashboardExtras(client: PoolClient, scopedOrgani
     const { rows: soldRows } = await client.query(`
         SELECT COUNT(*) AS sold_deals
         FROM applications a
-        WHERE a.status IN ('APPROVED', 'SOLD', 'ISSUED')
+        WHERE a.status IN ('APPROVED', 'ISSUED')
         ${appOrgFilter}
     `, params);
 
@@ -561,7 +577,7 @@ export async function fetchAdminDashboardExtras(client: PoolClient, scopedOrgani
                    al.action_type || ': ' || al.entity_type AS description,
                    al.created_at AS timestamp
             FROM audit_logs al
-            WHERE al.action_type IN ('COMMISSION_RECALCULATED', 'PAYOUT_BATCH_CREATED', 'DISBURSEMENT_RECORDED')
+            WHERE al.action_type IN ('COMMISSION_RECONCILIATION_UPDATE', 'STATEMENT_APPLIED', 'BULK_CONTRACT_APPLIED', 'COMMISSION_LEDGER_GENERATED')
             ORDER BY al.created_at DESC LIMIT 2
         )
         ORDER BY timestamp DESC
@@ -579,4 +595,9 @@ export async function fetchAdminDashboardExtras(client: PoolClient, scopedOrgani
         commission_snapshot,
         recent_activity
     };
+
+    } catch (err: any) {
+        console.error('[fetchAdminDashboardExtras] Query failed, returning empty defaults:', err.message);
+        return emptyDefaults;
+    }
 }
