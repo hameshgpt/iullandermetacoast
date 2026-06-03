@@ -1,6 +1,7 @@
 import { withDbSessionContext, AppUser } from '../db/with-db-session';
 import { DashboardQueryFilters, DashboardResponseDto } from '../validators/dashboards';
-import { fetchProductionMetrics, fetchQueueSummary, fetchPremiumByCarrier, fetchPremiumByAgent, fetchRecentApplications, fetchTopProfitDrivers, fetchQueueAnomalyMetrics, fetchCompactAttributionSummary } from '../repositories/dashboards.repo';
+import { fetchProductionMetrics, fetchQueueSummary, fetchPremiumByCarrier, fetchPremiumByAgent, fetchRecentApplications, fetchTopProfitDrivers, fetchQueueAnomalyMetrics, fetchCompactAttributionSummary, fetchAdminDashboardExtras } from '../repositories/dashboards.repo';
+import { PayrollRepo } from '../repositories/payroll.repo';
 import { getAgentPerformanceRankings } from './performance.service';
 import { getPersistencyMetrics } from './persistency.service';
 
@@ -116,6 +117,8 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
 
             const profitDrivers = await fetchTopProfitDrivers(client, filters, scopedOrganizationId);
             const anomaly_metrics = await fetchQueueAnomalyMetrics(client, scopedOrganizationId);
+            const extras = await fetchAdminDashboardExtras(client, scopedOrganizationId);
+            const payrollSnapshot = await PayrollRepo.getPayrollDashboard();
 
             // --- Alert Generation Logic ---
             const QUEUE_WARNING_THRESHOLD = 1;
@@ -197,7 +200,21 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
                 alerts: computed_alerts,
                 active_organization_id: scopedOrganizationId,
                 active_organization_name,
-                is_global_view: !scopedOrganizationId
+                is_global_view: !scopedOrganizationId,
+                marketing_snapshot: extras.marketing_snapshot,
+                commission_snapshot: extras.commission_snapshot,
+                recent_activity: extras.recent_activity,
+                payroll_snapshot: {
+                    eligible_count: payrollSnapshot.eligible.all.count,
+                    eligible_amount: payrollSnapshot.eligible.all.amount,
+                    held_count: payrollSnapshot.held.count,
+                    held_amount: payrollSnapshot.held.amount,
+                    draft_batch_count: payrollSnapshot.draft_batch.agents.length,
+                    paid_lifetime: payrollSnapshot.paid.lifetime,
+                    paid_mtd: payrollSnapshot.paid.mtd,
+                    paid_wtd: payrollSnapshot.paid.wtd,
+                    last_payment_date: payrollSnapshot.paid_by_agent.length > 0 ? payrollSnapshot.paid_by_agent[0].last_payment_date : null
+                }
             };
             
             compact_attribution = await fetchCompactAttributionSummary(client, scopedOrganizationId);

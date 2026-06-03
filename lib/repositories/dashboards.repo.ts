@@ -443,3 +443,140 @@ export async function fetchCompactAttributionSummary(client: PoolClient, scopedO
         best_combo: combos.length ? { campaign: combos[0].campaign, carrier: combos[0].carrier, premium: parseFloat(combos[0].premium) } : null
     };
 }
+
+export async function fetchAdminDashboardExtras(client: PoolClient, scopedOrganizationId?: string) {
+    const params: any[] = [];
+    let pIdx = 1;
+    let appOrgFilter = '';
+    let policyOrgFilter = '';
+
+    if (scopedOrganizationId) {
+        appOrgFilter = `AND a.organization_id = $${pIdx}`;
+        policyOrgFilter = `AND p.organization_id = $${pIdx}`;
+        params.push(scopedOrganizationId);
+    }
+
+    // =========================================================================
+    // Marketing Snapshot
+    // =========================================================================
+
+    const { rows: spendRows } = await client.query(`
+        SELECT COALESCE(SUM(spend), 0) AS total_spend,
+               MAX(spend_date) AS latest_spend_date
+        FROM paid_media_spend_rows
+    `);
+
+    const { rows: callRows } = await client.query(`
+        SELECT COUNT(*) FILTER (WHERE is_qualified_call = true) AS qualified_calls,
+               COUNT(DISTINCT agent_id) AS active_agents_calling
+        FROM call_facts
+    `);
+
+    const { rows: soldRows } = await client.query(`
+        SELECT COUNT(*) AS sold_deals
+        FROM applications a
+        WHERE a.status IN ('APPROVED', 'SOLD', 'ISSUED')
+        ${appOrgFilter}
+    `, params);
+
+    const totalSpend = parseFloat(spendRows[0].total_spend);
+    const qualifiedCalls = parseInt(callRows[0].qualified_calls, 10);
+    const soldDeals = parseInt(soldRows[0].sold_deals, 10);
+    const latestSpendDate = spendRows[0].latest_spend_date || null;
+
+    let isStale = false;
+    if (latestSpendDate) {
+        const staleThreshold = new Date();
+        staleThreshold.setDate(staleThreshold.getDate() - 3);
+        isStale = new Date(latestSpendDate) < staleThreshold;
+    }
+
+    const marketing_snapshot = {
+        total_spend: totalSpend,
+        qualified_calls: qualifiedCalls,
+        sold_deals: soldDeals,
+        cost_per_deal: soldDeals > 0 ? totalSpend / soldDeals : 0,
+        cost_per_qualified_call: qualifiedCalls > 0 ? totalSpend / qualifiedCalls : 0,
+        latest_spend_date: latestSpendDate ? String(latestSpendDate) : null,
+        is_stale: isStale
+    };
+
+    // =========================================================================
+    // Commission Snapshot
+    // =========================================================================
+
+    const { rows: commSnap } = await client.query(`
+        SELECT
+            COUNT(*) FILTER (WHERE commission_status = 'PENDING') AS pending_count,
+            COALESCE(SUM(agent_commission_amount) FILTER (WHERE commission_status = 'PENDING'), 0) AS pending_amount,
+            COUNT(*) FILTER (WHERE commission_status = 'PAID') AS paid_count,
+            COALESCE(SUM(agent_commission_amount) FILTER (WHERE commission_status = 'PAID'), 0) AS paid_amount,
+            COUNT(*) FILTER (WHERE commission_status = 'CHARGEBACK') AS chargeback_count,
+            COALESCE(SUM(agent_commission_amount) FILTER (WHERE commission_status = 'CHARGEBACK'), 0) AS chargeback_amount,
+            COUNT(*) FILTER (WHERE comp_status = 'NEEDS_REVIEW') AS needs_review,
+            COUNT(*) FILTER (WHERE payout_status = 'HELD') AS held_count,
+            COALESCE(SUM(agent_commission_amount) FILTER (WHERE payout_status = 'HELD'), 0) AS held_amount
+        FROM policy_commissions
+        WHERE (is_test_data IS NULL OR is_test_data = false)
+    `);
+
+    const commission_snapshot = {
+        pending_count: parseInt(commSnap[0].pending_count, 10),
+        pending_amount: parseFloat(commSnap[0].pending_amount),
+        paid_count: parseInt(commSnap[0].paid_count, 10),
+        paid_amount: parseFloat(commSnap[0].paid_amount),
+        chargeback_count: parseInt(commSnap[0].chargeback_count, 10),
+        chargeback_amount: parseFloat(commSnap[0].chargeback_amount),
+        needs_review: parseInt(commSnap[0].needs_review, 10),
+        held_count: parseInt(commSnap[0].held_count, 10),
+        held_amount: parseFloat(commSnap[0].held_amount)
+    };
+
+    // =========================================================================
+    // Recent Activity
+    // =========================================================================
+
+    const { rows: activityRows } = await client.query(`
+        (
+            SELECT 'deal_submitted' AS type,
+                   'New deal: ' || c.first_name || ' ' || c.last_name AS description,
+                   a.created_at AS timestamp
+            FROM applications a
+            JOIN clients c ON a.client_id = c.id
+            WHERE 1=1 ${appOrgFilter}
+            ORDER BY a.created_at DESC LIMIT 3
+        )
+        UNION ALL
+        (
+            SELECT 'policy_created' AS type,
+                   'Policy created: ' || p.policy_number AS description,
+                   p.created_at AS timestamp
+            FROM policies p
+            WHERE 1=1 ${policyOrgFilter}
+            ORDER BY p.created_at DESC LIMIT 3
+        )
+        UNION ALL
+        (
+            SELECT al.action_type AS type,
+                   al.action_type || ': ' || al.entity_type AS description,
+                   al.created_at AS timestamp
+            FROM audit_logs al
+            WHERE al.action_type IN ('COMMISSION_RECALCULATED', 'PAYOUT_BATCH_CREATED', 'DISBURSEMENT_RECORDED')
+            ORDER BY al.created_at DESC LIMIT 2
+        )
+        ORDER BY timestamp DESC
+        LIMIT 8
+    `, params);
+
+    const recent_activity = activityRows.map(r => ({
+        type: r.type as string,
+        description: r.description as string,
+        timestamp: String(r.timestamp)
+    }));
+
+    return {
+        marketing_snapshot,
+        commission_snapshot,
+        recent_activity
+    };
+}

@@ -138,6 +138,42 @@ export type AdminMetricsDto = {
   active_organization_id?: string;
   active_organization_name?: string;
   is_global_view?: boolean;
+  marketing_snapshot?: {
+    total_spend: number;
+    qualified_calls: number;
+    sold_deals: number;
+    cost_per_deal: number;
+    cost_per_qualified_call: number;
+    latest_spend_date: string | null;
+    is_stale: boolean;
+  };
+  commission_snapshot?: {
+    pending_count: number;
+    pending_amount: number;
+    paid_count: number;
+    paid_amount: number;
+    chargeback_count: number;
+    chargeback_amount: number;
+    needs_review: number;
+    held_count: number;
+    held_amount: number;
+  };
+  recent_activity?: {
+    type: string;
+    description: string;
+    timestamp: string;
+  }[];
+  payroll_snapshot?: {
+    eligible_count: number;
+    eligible_amount: number;
+    held_count: number;
+    held_amount: number;
+    draft_batch_count: number;
+    paid_lifetime: number;
+    paid_mtd: number;
+    paid_wtd: number;
+    last_payment_date: string | null;
+  };
 };
 
 export type DashboardResponseDto = {

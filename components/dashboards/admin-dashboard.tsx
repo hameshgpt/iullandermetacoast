@@ -6,7 +6,10 @@ import { apiClient } from '@/lib/api-client';
 import { DashboardResponseDto } from '@/lib/validators/dashboards';
 import { 
     TrendingUp, UserPlus, ArrowUpRight, 
-    CheckCircle2, ChevronDown, ChevronUp, MapPin
+    CheckCircle2, ChevronDown, ChevronUp, MapPin,
+    DollarSign, PhoneCall, BarChart3, Wallet,
+    AlertTriangle, Clock, Activity, FileText,
+    CreditCard, Shield, Users, Megaphone
 } from 'lucide-react';
 import { TopProducerCard } from '@/components/dashboards/top-producer-card';
 import { AgentPerformanceTable } from '@/components/dashboards/performance-tables';
@@ -48,9 +51,39 @@ function QueueRow({ label, count, href, urgency }: { label: string, count: numbe
     );
 }
 
+function KpiCard({ label, value, icon: Icon, color = 'text-slate-100', subtext, href }: {
+    label: string;
+    value: string | number;
+    icon: React.ElementType;
+    color?: string;
+    subtext?: string;
+    href?: string;
+}) {
+    const content = (
+        <div className={`bg-slate-900 rounded-xl border border-slate-800 p-5 hover:border-slate-700 transition-all ${href ? 'cursor-pointer group' : ''}`}>
+            <div className="flex items-center justify-between mb-3">
+                <span className="text-[12px] font-medium text-slate-500 uppercase tracking-wider">{label}</span>
+                <Icon className="w-4 h-4 text-slate-600" />
+            </div>
+            <div className={`text-2xl font-semibold tracking-tight ${color}`}>{value}</div>
+            {subtext && <div className="text-[11px] font-medium text-slate-500 mt-1">{subtext}</div>}
+        </div>
+    );
+    return href ? <Link href={href}>{content}</Link> : content;
+}
+
+function SnapshotRow({ label, value, color = 'text-slate-200' }: { label: string; value: string | number; color?: string }) {
+    return (
+        <div className="flex items-center justify-between py-2.5 px-4 border-b border-slate-800/50 last:border-0">
+            <span className="text-[13px] text-slate-400">{label}</span>
+            <span className={`text-[13px] font-semibold ${color}`}>{value}</span>
+        </div>
+    );
+}
+
 export function AdminDashboard({ user, data }: { user: any, data: DashboardResponseDto }) {
     const kpis = data.kpi_summary;
-    const admin = data.admin_metrics;
+    const admin = data.admin_metrics as any;
 
     const { data: excQuery } = useQuery({
         queryKey: ['admin-exceptions'],
@@ -75,62 +108,88 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
     const formatMoney = (val: number) => '$' + (val || 0).toLocaleString(undefined, { maximumFractionDigits: 0 });
     const formatSmallMoney = (val: number) => '$' + (val || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     
-    return (
-        <div className="space-y-16 fade-in pb-24 -mx-4 px-4 sm:-mx-8 sm:px-8 pt-6 min-h-screen" data-testid="admin-command-center">
+    // Extract new snapshot data
+    const mktg = admin?.marketing_snapshot;
+    const payroll = admin?.payroll_snapshot;
+    const commSnap = admin?.commission_snapshot;
+    const recentActivity = admin?.recent_activity || [];
 
-            {/* ═════════ ZONE 1: TRUE HERO ═════════ */}
-            <section className="mb-8">
-                <SectionHeading title="Executive Overview" testId="zone1-finance" />
-                <div className="mb-6">
-                    <ObservabilityWidget />
-                </div>
-                <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
-                    {/* Primary Meta-Row */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-800 bg-slate-900">
-                        <div className="p-8 lg:p-10 flex flex-col justify-center">
-                            <div className={labelClass}>Written Premium</div>
-                            <div className="text-4xl lg:text-6xl font-normal tracking-tight text-slate-100">
-                                {formatMoney(kpis.written_premium)}
-                            </div>
-                            <div className="mt-3 text-sm font-medium text-emerald-400 flex items-center gap-1.5">
-                                <TrendingUp className="w-3.5 h-3.5"/> Active Pipeline
-                            </div>
-                        </div>
-                        <div className="p-8 lg:p-10 flex flex-col justify-center bg-slate-950/30">
-                            <div className={labelClass}>Agency Gross</div>
-                            <div className="text-3xl lg:text-5xl font-normal tracking-tight text-slate-200">
-                                {formatMoney(kpis.total_agency_gross_commission || 0)}
-                            </div>
-                        </div>
-                    </div>
-                    
-                    {/* Secondary Data Strip */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-slate-800 border-t border-slate-800 bg-slate-950/40">
-                        <div className="p-5 lg:p-6">
-                            <div className="text-[12px] font-medium text-slate-500 mb-1">Net Margin</div>
-                            <div className="text-xl font-medium tracking-tight text-slate-200">{formatMoney(kpis.total_agency_override || 0)}</div>
-                            <div className="mt-1 text-[11px] font-medium text-slate-500">{kpis.profit_margin_pct?.toFixed(1) || '0.0'}% margin</div>
-                        </div>
-                        <div className="p-5 lg:p-6">
-                            <div className="text-[12px] font-medium text-slate-500 mb-1">Paid Commission</div>
-                            <div className="text-xl font-medium tracking-tight text-emerald-400">{formatMoney(kpis.paid_commission)}</div>
-                        </div>
-                        <div className="p-5 lg:p-6">
-                            <div className="text-[12px] font-medium text-slate-500 mb-1">Post-Dated Premium</div>
-                            <div className="text-xl font-medium tracking-tight text-amber-300">{formatMoney(kpis.post_dated_premium)}</div>
-                        </div>
-                        <div className="p-5 lg:p-6">
-                            <div className="text-[12px] font-medium text-slate-500 mb-1">Chargebacks</div>
-                            <div className={`text-xl font-medium tracking-tight ${kpis.chargeback_count > 0 ? 'text-rose-400' : 'text-slate-200'}`}>
-                                {(kpis.chargeback_count || 0).toString()}
-                            </div>
-                        </div>
-                    </div>
+    return (
+        <div className="space-y-10 fade-in pb-24 -mx-4 px-4 sm:-mx-8 sm:px-8 pt-2 min-h-screen" data-testid="admin-command-center">
+
+            {/* ═════════ KPI CARDS ═════════ */}
+            <section>
+                <SectionHeading title="Key Metrics" testId="kpi-cards" />
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <KpiCard
+                        label="Written Premium"
+                        value={formatMoney(kpis.written_premium)}
+                        icon={DollarSign}
+                        color="text-slate-100"
+                        subtext={`${kpis.written_deal_count} deals`}
+                    />
+                    <KpiCard
+                        label="Agency Gross"
+                        value={formatMoney(kpis.total_agency_gross_commission || 0)}
+                        icon={TrendingUp}
+                        color="text-emerald-400"
+                        subtext={`${(kpis.profit_margin_pct || 0).toFixed(1)}% margin`}
+                    />
+                    <KpiCard
+                        label="Paid Commission"
+                        value={formatMoney(kpis.paid_commission)}
+                        icon={Wallet}
+                        color="text-emerald-400"
+                    />
+                    <KpiCard
+                        label="Net Margin"
+                        value={formatMoney(kpis.total_agency_override || 0)}
+                        icon={BarChart3}
+                        color="text-teal-400"
+                    />
+                    {mktg ? (
+                        <>
+                            <KpiCard
+                                label="Marketing Spend"
+                                value={formatMoney(mktg.total_spend)}
+                                icon={Megaphone}
+                                color="text-slate-200"
+                                subtext={mktg.is_stale ? '⚠ Sync stale' : undefined}
+                                href="/admin/marketing/call-performance"
+                            />
+                            <KpiCard
+                                label="Qualified Calls"
+                                value={(mktg.qualified_calls || 0).toLocaleString()}
+                                icon={PhoneCall}
+                                color="text-slate-200"
+                                href="/admin/marketing/call-performance"
+                            />
+                            <KpiCard
+                                label="Cost / Qual. Call"
+                                value={mktg.cost_per_qualified_call > 0 ? formatSmallMoney(mktg.cost_per_qualified_call) : 'N/A'}
+                                icon={PhoneCall}
+                                color={mktg.cost_per_qualified_call > 100 ? 'text-amber-300' : 'text-slate-200'}
+                            />
+                            <KpiCard
+                                label="Cost / Sold Deal"
+                                value={mktg.cost_per_deal > 0 ? formatSmallMoney(mktg.cost_per_deal) : 'N/A'}
+                                icon={CreditCard}
+                                color={mktg.cost_per_deal > 500 ? 'text-amber-300' : 'text-slate-200'}
+                            />
+                        </>
+                    ) : (
+                        <>
+                            <KpiCard label="Marketing Spend" value="Unavailable" icon={Megaphone} color="text-slate-500" />
+                            <KpiCard label="Qualified Calls" value="Unavailable" icon={PhoneCall} color="text-slate-500" />
+                            <KpiCard label="Cost / Qual. Call" value="N/A" icon={PhoneCall} color="text-slate-500" />
+                            <KpiCard label="Cost / Sold Deal" value="N/A" icon={CreditCard} color="text-slate-500" />
+                        </>
+                    )}
                 </div>
             </section>
 
-            {/* ═════════ ZONE 2: ACTION INBOX ═════════ */}
-            <section className="mb-12">
+            {/* ═════════ ACTION REQUIRED ═════════ */}
+            <section>
                 <SectionHeading title="Action Required" testId="zone2-queue" />
                 {!hasQueueItems && (!admin?.alerts || admin.alerts.length === 0) ? (
                     <div className="flex items-center gap-3 p-4 bg-emerald-900/20 border border-emerald-800/40 rounded-xl">
@@ -181,6 +240,12 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                                 urgency="high" 
                             />
                             <QueueRow 
+                                label="Chargebacks" 
+                                count={kpis.chargeback_count || 0} 
+                                href="/commissions?status=CHARGEBACK" 
+                                urgency="high" 
+                            />
+                            <QueueRow 
                                 label="Disabled User Orphans" 
                                 count={exc.disabledOwners || 0} 
                                 href="/admin/users" 
@@ -191,8 +256,144 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                 )}
             </section>
 
-            {/* ═════════ ZONE 3: EDITORIAL PERFORMANCE ═════════ */}
-            <section className="mb-12">
+            {/* ═════════ SNAPSHOTS GRID: Marketing / Payroll / Commission ═════════ */}
+            <section>
+                <SectionHeading title="Operational Snapshots" testId="snapshots-grid" />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                    {/* Marketing Snapshot */}
+                    <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+                        <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                                <Megaphone className="w-4 h-4 text-slate-500" />
+                                <h4 className="text-[13px] font-semibold text-slate-300">Marketing</h4>
+                            </div>
+                            <Link href="/admin/marketing/call-performance" className="text-[11px] font-medium text-slate-500 hover:text-slate-300 transition-colors">
+                                View →
+                            </Link>
+                        </div>
+                        {mktg ? (
+                            <div className="flex flex-col">
+                                <SnapshotRow label="Total Spend" value={formatMoney(mktg.total_spend)} color="text-slate-200" />
+                                <SnapshotRow label="Qualified Calls" value={mktg.qualified_calls.toLocaleString()} color="text-slate-200" />
+                                <SnapshotRow label="Sold Deals" value={mktg.sold_deals.toLocaleString()} color="text-emerald-400" />
+                                <SnapshotRow label="CPA" value={mktg.cost_per_deal > 0 ? formatSmallMoney(mktg.cost_per_deal) : 'N/A'} color="text-slate-200" />
+                                <SnapshotRow
+                                    label="Latest Spend Date"
+                                    value={mktg.latest_spend_date ? new Date(mktg.latest_spend_date).toLocaleDateString() : 'N/A'}
+                                    color={mktg.is_stale ? 'text-amber-300' : 'text-slate-400'}
+                                />
+                                {mktg.is_stale && (
+                                    <div className="px-4 py-2 bg-amber-950/20 flex items-center gap-2">
+                                        <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                                        <span className="text-[11px] font-medium text-amber-300">Sync may be stale</span>
+                                    </div>
+                                )}
+                            </div>
+                        ) : (
+                            <div className="p-6 text-center text-[13px] text-slate-500">No marketing data available</div>
+                        )}
+                    </div>
+
+                    {/* Payroll Snapshot */}
+                    <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+                        <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                                <Wallet className="w-4 h-4 text-slate-500" />
+                                <h4 className="text-[13px] font-semibold text-slate-300">Payroll</h4>
+                            </div>
+                            <Link href="/admin/payroll" className="text-[11px] font-medium text-slate-500 hover:text-slate-300 transition-colors">
+                                View →
+                            </Link>
+                        </div>
+                        {payroll ? (
+                            <div className="flex flex-col">
+                                <SnapshotRow
+                                    label="Eligible Unpaid"
+                                    value={`${payroll.eligible_count} · ${formatMoney(payroll.eligible_amount)}`}
+                                    color="text-emerald-400"
+                                />
+                                <SnapshotRow
+                                    label="In Draft Batch"
+                                    value={payroll.draft_batch_count.toString()}
+                                    color={payroll.draft_batch_count > 0 ? 'text-amber-300' : 'text-slate-400'}
+                                />
+                                <SnapshotRow
+                                    label="Held / Review"
+                                    value={`${payroll.held_count} · ${formatMoney(payroll.held_amount)}`}
+                                    color={payroll.held_count > 0 ? 'text-amber-300' : 'text-slate-400'}
+                                />
+                                <SnapshotRow
+                                    label="Paid (MTD)"
+                                    value={formatMoney(payroll.paid_mtd)}
+                                    color="text-emerald-400"
+                                />
+                                <SnapshotRow
+                                    label="Paid (Lifetime)"
+                                    value={formatMoney(payroll.paid_lifetime)}
+                                    color="text-slate-300"
+                                />
+                                {payroll.last_payment_date && (
+                                    <SnapshotRow
+                                        label="Last Payment"
+                                        value={new Date(payroll.last_payment_date).toLocaleDateString()}
+                                        color="text-slate-400"
+                                    />
+                                )}
+                            </div>
+                        ) : (
+                            <div className="p-6 text-center text-[13px] text-slate-500">No payroll data available</div>
+                        )}
+                    </div>
+
+                    {/* Commission Snapshot */}
+                    <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+                        <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                                <Shield className="w-4 h-4 text-slate-500" />
+                                <h4 className="text-[13px] font-semibold text-slate-300">Commissions</h4>
+                            </div>
+                            <Link href="/commissions" className="text-[11px] font-medium text-slate-500 hover:text-slate-300 transition-colors">
+                                View →
+                            </Link>
+                        </div>
+                        {commSnap ? (
+                            <div className="flex flex-col">
+                                <SnapshotRow
+                                    label="Pending"
+                                    value={`${commSnap.pending_count} · ${formatMoney(commSnap.pending_amount)}`}
+                                    color="text-slate-200"
+                                />
+                                <SnapshotRow
+                                    label="Paid"
+                                    value={`${commSnap.paid_count} · ${formatMoney(commSnap.paid_amount)}`}
+                                    color="text-emerald-400"
+                                />
+                                <SnapshotRow
+                                    label="Chargebacks"
+                                    value={commSnap.chargeback_count.toString()}
+                                    color={commSnap.chargeback_count > 0 ? 'text-rose-400' : 'text-slate-400'}
+                                />
+                                <SnapshotRow
+                                    label="Needs Review"
+                                    value={commSnap.needs_review.toString()}
+                                    color={commSnap.needs_review > 0 ? 'text-amber-300' : 'text-slate-400'}
+                                />
+                                <SnapshotRow
+                                    label="Held"
+                                    value={`${commSnap.held_count} · ${formatMoney(commSnap.held_amount)}`}
+                                    color={commSnap.held_count > 0 ? 'text-amber-300' : 'text-slate-400'}
+                                />
+                            </div>
+                        ) : (
+                            <div className="p-6 text-center text-[13px] text-slate-500">No commission data available</div>
+                        )}
+                    </div>
+                </div>
+            </section>
+
+            {/* ═════════ PERFORMANCE & PROFITABILITY ═════════ */}
+            <section>
                 <SectionHeading title="Performance & Profitability" testId="zone3-perf" />
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     
@@ -231,7 +432,7 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-slate-800">
-                                            {admin.top_profit_drivers.slice(0, 5).map((driver) => (
+                                            {admin.top_profit_drivers.slice(0, 5).map((driver: any) => (
                                                 <tr key={driver.agent_id} className="hover:bg-slate-800/40 transition-colors group">
                                                     <td className="px-6 py-4 text-[14px] font-medium text-slate-200">{driver.agent_name}</td>
                                                     <td className="px-6 py-4 text-[14px] text-right font-light tracking-tight text-slate-300">{formatSmallMoney(driver.total_premium)}</td>
@@ -263,8 +464,8 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                 </div>
             </section>
 
-            {/* ═════════ 4. UNIFIED ATTRIBUTION ═════════ */}
-            <section className="mb-12">
+            {/* ═════════ ATTRIBUTION ═════════ */}
+            <section>
                 <SectionHeading title="Attribution Baseline" testId="zone4-attrib" />
                 {data.compact_attribution ? (
                     <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
@@ -312,9 +513,34 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                 )}
             </section>
 
-            {/* ═════════ 5. PREMIUM ROSTER ═════════ */}
+            {/* ═════════ RECENT ACTIVITY ═════════ */}
+            {recentActivity.length > 0 && (
+                <section>
+                    <SectionHeading title="Recent Activity" testId="recent-activity" />
+                    <div className="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+                        {recentActivity.map((event: any, idx: number) => (
+                            <div key={idx} className="flex items-center gap-4 px-5 py-3.5 border-b border-slate-800/50 last:border-0">
+                                <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center flex-shrink-0">
+                                    <Activity className="w-3.5 h-3.5 text-slate-500" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                    <p className="text-[13px] font-medium text-slate-300 truncate">{event.description}</p>
+                                    <p className="text-[11px] text-slate-500 mt-0.5">
+                                        {event.type?.replace(/_/g, ' ').toLowerCase()}
+                                    </p>
+                                </div>
+                                <span className="text-[11px] text-slate-600 flex-shrink-0">
+                                    {event.timestamp ? new Date(event.timestamp).toLocaleDateString() : ''}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            {/* ═════════ ORGANIZATION ROSTER ═════════ */}
             {admin?.roster && (
-                <section className="mb-12">
+                <section>
                     <SectionHeading title="Organization Roster" testId="zone5-team">
                         <span className="text-[13px] font-medium text-slate-500">
                             {admin.roster.active_agents} Active Personnel
@@ -332,7 +558,7 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-800">
-                                    {admin.roster.users_list.slice(0, 8).map(u => (
+                                    {admin.roster.users_list.slice(0, 8).map((u: any) => (
                                         <tr key={u.id} className="hover:bg-slate-800/40 transition-colors">
                                             <td className="px-6 py-3.5 text-[14px] font-medium text-slate-200">{u.name}</td>
                                             <td className="px-6 py-3.5 text-[13px] text-slate-400 capitalize">{u.role.toLowerCase()}</td>
@@ -359,7 +585,7 @@ export function AdminDashboard({ user, data }: { user: any, data: DashboardRespo
                 </section>
             )}
 
-            {/* ═════════ 6. RECRUITING ═════════ */}
+            {/* ═════════ RECRUITING ═════════ */}
             {admin?.recruiting && (
                 <section>
                     <button 

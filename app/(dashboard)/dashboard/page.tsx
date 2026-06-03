@@ -16,14 +16,55 @@ import { AdminDashboard } from '@/components/dashboards/admin-dashboard';
 import { RecruiterDashboard } from '@/components/dashboards/recruiter-dashboard';
 import { OrganizationSelector } from '@/components/dashboards/OrganizationSelector';
 
+type PeriodKey = 'today' | 'week' | 'month' | 'all';
+
+const PERIOD_OPTIONS: { key: PeriodKey; label: string }[] = [
+    { key: 'today', label: 'Today' },
+    { key: 'week', label: 'Week' },
+    { key: 'month', label: 'Month' },
+    { key: 'all', label: 'All Time' },
+];
+
+function getDateRange(period: PeriodKey): { dateFrom?: string; dateTo?: string } {
+    const now = new Date();
+    const to = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1); // end of today
+
+    switch (period) {
+        case 'today': {
+            const from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            return { dateFrom: from.toISOString(), dateTo: to.toISOString() };
+        }
+        case 'week': {
+            const day = now.getDay();
+            const from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day);
+            return { dateFrom: from.toISOString(), dateTo: to.toISOString() };
+        }
+        case 'month': {
+            const from = new Date(now.getFullYear(), now.getMonth(), 1);
+            return { dateFrom: from.toISOString(), dateTo: to.toISOString() };
+        }
+        case 'all':
+        default:
+            return {};
+    }
+}
+
 export default function DashboardPage() {
     const { data: user, isLoading: isUserLoading } = useUser();
     const searchParams = useSearchParams();
     const organizationId = searchParams.get('organizationId') || undefined;
+    const [period, setPeriod] = React.useState<PeriodKey>('month');
+
+    const dateRange = getDateRange(period);
+    const dateParams = [
+        dateRange.dateFrom ? `dateFrom=${encodeURIComponent(dateRange.dateFrom)}` : '',
+        dateRange.dateTo ? `dateTo=${encodeURIComponent(dateRange.dateTo)}` : '',
+        organizationId ? `organizationId=${organizationId}` : '',
+    ].filter(Boolean).join('&');
 
     const { data: response, isLoading, isError, error } = useQuery({
-        queryKey: [...queryKeys.dashboards.summary({ userId: user?.id, role: user?.role }), organizationId],
-        queryFn: () => apiClient<any>(`/api/dashboards?dateRange=mtd${organizationId ? `&organizationId=${organizationId}` : ''}`),
+        queryKey: [...queryKeys.dashboards.summary({ userId: user?.id, role: user?.role }), organizationId, period],
+        queryFn: () => apiClient<any>(`/api/dashboards${dateParams ? `?${dateParams}` : ''}`),
         enabled: !!user && user.role !== 'RECRUITER',
     });
 
@@ -58,11 +99,10 @@ export default function DashboardPage() {
 
     const kpis = response?.data as any;
 
+    // Only show first-run empty state if no agencies exist at all (truly empty system)
     if (user.role === 'ADMIN' && kpis?.admin_metrics) {
         const admin = kpis.admin_metrics;
         const totalAgencies = admin.roster?.total_agencies || 0;
-        const totalPolicies = kpis.kpi_summary?.written_deal_count || 0;
-        const totalStatements = admin.roster?.total_statements || 0;
 
         if (totalAgencies === 0) {
             return (
@@ -76,26 +116,6 @@ export default function DashboardPage() {
                     </div>
                 </div>
             );
-        } else if (totalPolicies === 0) {
-            return (
-                <div className="w-full h-[80vh] flex flex-col items-center justify-center fade-in">
-                    <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 p-12 text-center max-w-lg">
-                        <h2 className="text-lg font-semibold text-slate-200 mb-2">Platform Active</h2>
-                        <p className="text-sm font-medium text-slate-400">Waiting for first policy...</p>
-                        <p className="text-[13px] text-slate-500 mt-2">Agencies are provisioned, but no applications have been submitted.</p>
-                    </div>
-                </div>
-            );
-        } else if (totalStatements === 0) {
-            return (
-                <div className="w-full h-[80vh] flex flex-col items-center justify-center fade-in">
-                    <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 p-12 text-center max-w-lg">
-                        <h2 className="text-lg font-semibold text-slate-200 mb-2">Production Active</h2>
-                        <p className="text-sm font-medium text-slate-400">Waiting for first statement...</p>
-                        <p className="text-[13px] text-slate-500 mt-2">Policies exist, but no commission statements have been imported.</p>
-                    </div>
-                </div>
-            );
         }
     }
 
@@ -103,15 +123,36 @@ export default function DashboardPage() {
         return <RecruiterDashboard user={user} counts={{ /* In a real scenario, this fetches from /api/recruiting/stats */ }} />;
     }
 
+    const isAdminOrOps = ['ADMIN', 'OPS'].includes(user.role);
+
     return (
         <div className="py-6 max-w-6xl" data-testid="dashboard-page">
-            <div className="mb-8 flex justify-between items-end border-b border-slate-800 pb-4">
-                <h1 className="text-3xl font-bold tracking-tight text-slate-100 border-b-4 border-brand-navy inline-block pb-1" data-testid="dashboard-heading">
-                    Production Overview
+            <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-b border-slate-800 pb-4">
+                <h1 className="text-3xl font-bold tracking-tight text-slate-100 border-b-4 border-emerald-500 inline-block pb-1" data-testid="dashboard-heading">
+                    {isAdminOrOps ? 'Business Overview' : 'Production Overview'}
                 </h1>
-                {['ADMIN', 'OPS'].includes(user.role) && (
-                    <OrganizationSelector />
-                )}
+                <div className="flex items-center gap-3">
+                    {isAdminOrOps && (
+                        <div className="flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5" data-testid="period-toggle">
+                            {PERIOD_OPTIONS.map((opt) => (
+                                <button
+                                    key={opt.key}
+                                    onClick={() => setPeriod(opt.key)}
+                                    className={`px-3 py-1.5 text-[13px] font-medium rounded-md transition-all ${
+                                        period === opt.key
+                                            ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                                            : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                                    }`}
+                                >
+                                    {opt.label}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                    {isAdminOrOps && (
+                        <OrganizationSelector />
+                    )}
+                </div>
             </div>
 
             {user.role === 'AGENT' && <AgentDashboard user={user} data={kpis} />}
