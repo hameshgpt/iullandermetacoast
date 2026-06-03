@@ -11,7 +11,9 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
         let scopedOrganizationId: string | undefined = undefined;
 
         // Resolve Scoped Agent
-        if (user.role === 'AGENT' || user.membership_role === 'ORG_AGENT') {
+        // ORG_OWNER/ORG_ADMIN/ORG_MANAGER with role=AGENT must NOT be bounded to their own agent ID
+        const isOrgLeader = ['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(user.membership_role || '');
+        if ((user.role === 'AGENT' && !isOrgLeader) || user.membership_role === 'ORG_AGENT') {
             boundedAgentId = user.id; 
         } else if (filters.targetUserId) {
             boundedAgentId = filters.targetUserId; 
@@ -39,7 +41,7 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
         let admin_metrics = undefined;
         let compact_attribution = undefined;
         
-        if (user.role !== 'AGENT' && !boundedAgentId) {
+        if ((user.role !== 'AGENT' || isOrgLeader) && !boundedAgentId) {
              premium_by_agent = await fetchPremiumByAgent(client, filters, scopedOrganizationId);
              performance_rankings = await getAgentPerformanceRankings(user, filters.dateFrom ? new Date(filters.dateFrom).getTime() : undefined, filters.dateTo ? new Date(filters.dateTo).getTime() : undefined);
              persistency = await getPersistencyMetrics(user);
@@ -49,7 +51,9 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
              persistency = await getPersistencyMetrics(user, boundedAgentId);
         }
 
-        if (['ADMIN', 'OPS'].includes(user.role) && !boundedAgentId) {
+        const isAdminLevel = ['ADMIN', 'OPS'].includes(user.role);
+        const isOrgAdmin = ['ORG_OWNER', 'ORG_ADMIN'].includes(user.membership_role || '');
+        if ((isAdminLevel || isOrgAdmin) && !boundedAgentId) {
             let adminOrgFilter = '';
             let adminOrgFilterUsers = '';
             let adminOrgParams: any[] = [];
@@ -230,9 +234,9 @@ export async function getDashboardSummaryService(user: AppUser, filters: Dashboa
             chargeback_count: prod.chargeback_count,
             post_dated_premium: prod.post_dated_premium,
             total_agent_commission: prod.total_agent_commission,
-            total_agency_gross_commission: user.role === 'AGENT' ? undefined : prod.total_agency_gross_commission,
-            total_agency_override: user.role === 'AGENT' ? undefined : prod.total_agency_override,
-            profit_margin_pct: user.role === 'AGENT' ? undefined : prod.profit_margin_pct,
+            total_agency_gross_commission: (user.role === 'AGENT' && !isOrgLeader) ? undefined : prod.total_agency_gross_commission,
+            total_agency_override: (user.role === 'AGENT' && !isOrgLeader) ? undefined : prod.total_agency_override,
+            profit_margin_pct: (user.role === 'AGENT' && !isOrgLeader) ? undefined : prod.profit_margin_pct,
             needs_review_commissions: queue_summary.needs_review_commissions,
             policies_in_force: prod.policies_in_force,
             largest_single_premium: prod.largest_single_premium,

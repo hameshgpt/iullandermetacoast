@@ -7,7 +7,8 @@ import { useUser, hasCapability } from '@/hooks/use-user';
 import {
     LayoutDashboard, Users, FileText, FileSignature,
     Briefcase, CalendarClock, Shield, Database,
-    CreditCard, Plus, GitMerge, Target, PieChart, Activity, Building, Wallet
+    CreditCard, Plus, GitMerge, Target, PieChart, Activity, Building, Wallet,
+    UserPlus
 } from 'lucide-react';
 
 export function Sidebar() {
@@ -19,25 +20,40 @@ export function Sidebar() {
     const isRecruiter = user?.role === 'RECRUITER';
     const isNotRecruiter = user?.role !== 'RECRUITER';
 
+    // Membership-role-aware detection for agency owners/admins/managers
+    const isAgencyOwner = user?.membership_role === 'ORG_OWNER' || user?.membership_role === 'ORG_ADMIN';
+    const isAgencyManager = user?.membership_role === 'ORG_MANAGER';
+    const isAgencyLevel = isAgencyOwner || isAgencyManager;
+
+    // Display label: show membership context for agency owners
+    const displayRole = isAgencyOwner ? 'Agency Owner' : isAgencyManager ? 'Agency Manager' : user?.role;
+
     const routes = [
         { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, show: true },
         // Recruiting Isolation
-        { label: 'Recruiting Pipeline', href: '/recruiting', icon: Users, show: isRecruiter || isManager },
+        { label: 'Recruiting Pipeline', href: '/recruiting', icon: Users, show: (isRecruiter || isManager) && !isAgencyLevel },
+
+        // Agency owner/manager links — scoped to their agency
+        { label: 'My Team', href: '/agency/team', icon: UserPlus, show: isAgencyLevel },
+
         { label: 'Book of Business', href: '/clients', icon: Briefcase, show: isNotRecruiter },
 
         // Operations 
         { label: 'Earnings', href: '/commissions', icon: CreditCard, show: isNotRecruiter },
-        { label: 'Payroll', href: '/admin/payroll', icon: Wallet, show: isOps },
 
-        // Admins & Ops exclusive
-        { label: 'Marketing Analytics', href: '/admin/marketing/ad-performance', icon: Activity, show: isOps },
-        { label: 'Agency Management', href: '/admin/agencies', icon: Briefcase, show: isOps },
-        { label: 'Meta Coast HQ', href: '/admin/internal-team', icon: Building, show: isOps },
-        { label: 'User Management', href: '/admin/users', icon: Shield, show: isOps },
-        { label: 'Agent Onboarding', href: '/admin/agent-onboarding', icon: Users, show: isOps },
-        { label: 'Lead Sources', href: '/admin/lead-sources', icon: GitMerge, show: isOps },
-        { label: 'Carrier Management', href: '/admin/carriers', icon: Database, show: isOps },
-        { label: 'Imports & Sync', href: '/carrier-imports', icon: Database, show: isOps },
+        // Agency owner compensation view
+        { label: 'Agency Compensation', href: '/agency/compensation', icon: Wallet, show: isAgencyOwner },
+
+        // Admins & Ops exclusive — hidden from agency owners
+        { label: 'Payroll', href: '/admin/payroll', icon: Wallet, show: isOps && !isAgencyLevel },
+        { label: 'Marketing Analytics', href: '/admin/marketing/ad-performance', icon: Activity, show: isOps && !isAgencyLevel },
+        { label: 'Agency Management', href: '/admin/agencies', icon: Briefcase, show: isOps && !isAgencyLevel },
+        { label: 'Meta Coast HQ', href: '/admin/internal-team', icon: Building, show: isOps && !isAgencyLevel },
+        { label: 'User Management', href: '/admin/users', icon: Shield, show: isOps && !isAgencyLevel },
+        { label: 'Agent Onboarding', href: '/admin/agent-onboarding', icon: Users, show: isOps && !isAgencyLevel },
+        { label: 'Lead Sources', href: '/admin/lead-sources', icon: GitMerge, show: isOps && !isAgencyLevel },
+        { label: 'Carrier Management', href: '/admin/carriers', icon: Database, show: isOps && !isAgencyLevel },
+        { label: 'Imports & Sync', href: '/carrier-imports', icon: Database, show: isOps && !isAgencyLevel },
         { label: 'Leaderboard', href: '/leaderboards', icon: FileText, show: isNotRecruiter },
     ];
 
@@ -80,7 +96,7 @@ export function Sidebar() {
             <div className="p-5 border-t border-white/5 flex flex-col gap-4 bg-transparent">
                 <div className="flex flex-col px-1">
                     <span className="text-sm font-medium text-slate-200">{user?.first_name} {user?.last_name}</span>
-                    <span className="text-[10px] font-medium tracking-wider text-brand-muted uppercase mt-0.5">{user?.role}</span>
+                    <span className="text-[10px] font-medium tracking-wider text-brand-muted uppercase mt-0.5">{displayRole}</span>
                 </div>
                 <form action="/api/auth/logout" method="GET" className="w-full">
                     <button type="submit" className="w-full text-left text-sm text-slate-400 hover:text-slate-200 transition-colors px-1 py-1">

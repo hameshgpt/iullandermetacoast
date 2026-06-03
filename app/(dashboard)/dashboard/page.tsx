@@ -14,6 +14,7 @@ import { ManagerDashboard } from '@/components/dashboards/manager-dashboard';
 import { OpsDashboard } from '@/components/dashboards/ops-dashboard';
 import { AdminDashboard } from '@/components/dashboards/admin-dashboard';
 import { RecruiterDashboard } from '@/components/dashboards/recruiter-dashboard';
+import { AgencyOwnerDashboard } from '@/components/dashboards/agency-owner-dashboard';
 import { OrganizationSelector } from '@/components/dashboards/OrganizationSelector';
 
 type PeriodKey = 'today' | 'week' | 'month' | 'all';
@@ -124,15 +125,18 @@ export default function DashboardPage() {
     }
 
     const isAdminOrOps = ['ADMIN', 'OPS'].includes(user.role);
+    const isAgencyOwner = user.membership_role === 'ORG_OWNER' || user.membership_role === 'ORG_ADMIN';
+    const showPeriodToggle = isAdminOrOps || isAgencyOwner;
+    const orgName = kpis?.admin_metrics?.active_organization_name;
 
     return (
         <div className="py-6 max-w-6xl" data-testid="dashboard-page">
             <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-b border-slate-800 pb-4">
                 <h1 className="text-3xl font-bold tracking-tight text-slate-100 border-b-4 border-emerald-500 inline-block pb-1" data-testid="dashboard-heading">
-                    {isAdminOrOps ? 'Business Overview' : 'Production Overview'}
+                    {isAgencyOwner ? (orgName || 'Agency Overview') : isAdminOrOps ? 'Business Overview' : 'Production Overview'}
                 </h1>
                 <div className="flex items-center gap-3">
-                    {isAdminOrOps && (
+                    {showPeriodToggle && (
                         <div className="flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5" data-testid="period-toggle">
                             {PERIOD_OPTIONS.map((opt) => (
                                 <button
@@ -155,8 +159,9 @@ export default function DashboardPage() {
                 </div>
             </div>
 
-            {user.role === 'AGENT' && <AgentDashboard user={user} data={kpis} />}
-            {user.role === 'MANAGER' && <ManagerDashboard user={user} data={kpis} />}
+            {isAgencyOwner && <AgencyOwnerDashboard user={user} data={kpis} />}
+            {user.role === 'AGENT' && !isAgencyOwner && <AgentDashboard user={user} data={kpis} />}
+            {user.role === 'MANAGER' && !isAgencyOwner && <ManagerDashboard user={user} data={kpis} />}
             {user.role === 'OPS' && <OpsDashboard user={user} data={kpis} />}
             {user.role === 'ADMIN' && <AdminDashboard user={user} data={kpis} />}
         </div>

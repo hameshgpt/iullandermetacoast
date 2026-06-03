@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
                 `, [hashedPassword, userId]);
             } else {
                 // Create brand new user (original behavior)
-                const globalRole = invite.invited_role === 'ORG_MANAGER' ? 'MANAGER' : 'AGENT';
+                const globalRole = ['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(invite.invited_role) ? 'MANAGER' : 'AGENT';
                 const userRes = await client.query(`
                     INSERT INTO users (first_name, last_name, email, password_hash, role, organization_id, login_status)
                     VALUES ($1, $2, lower($3), $4, $5, $6, 'ACTIVE')
