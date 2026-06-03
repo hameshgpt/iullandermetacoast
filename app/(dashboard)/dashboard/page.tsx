@@ -53,7 +53,9 @@ function getDateRange(period: PeriodKey): { dateFrom?: string; dateTo?: string }
 export default function DashboardPage() {
     const { data: user, isLoading: isUserLoading } = useUser();
     const searchParams = useSearchParams();
-    const organizationId = searchParams.get('organizationId') || undefined;
+    const isAgencyOwner = user?.membership_role === 'ORG_OWNER' || user?.membership_role === 'ORG_ADMIN';
+    // Agency owners MUST NOT use URL-based org selection — their org is server-forced
+    const organizationId = isAgencyOwner ? undefined : (searchParams.get('organizationId') || undefined);
     const [period, setPeriod] = React.useState<PeriodKey>('month');
 
     const dateRange = getDateRange(period);
@@ -125,7 +127,6 @@ export default function DashboardPage() {
     }
 
     const isAdminOrOps = ['ADMIN', 'OPS'].includes(user.role);
-    const isAgencyOwner = user.membership_role === 'ORG_OWNER' || user.membership_role === 'ORG_ADMIN';
     const showPeriodToggle = isAdminOrOps || isAgencyOwner;
     const orgName = kpis?.admin_metrics?.active_organization_name;
 
@@ -155,6 +156,11 @@ export default function DashboardPage() {
                     )}
                     {isAdminOrOps && (
                         <OrganizationSelector />
+                    )}
+                    {isAgencyOwner && orgName && (
+                        <span className="inline-flex items-center px-3 py-1 text-[11px] font-semibold tracking-wider uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
+                            Scoped to {orgName}
+                        </span>
                     )}
                 </div>
             </div>
