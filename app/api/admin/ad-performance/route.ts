@@ -76,11 +76,22 @@ export async function GET(request: NextRequest) {
                 )
             `;
 
-            // Get total Google Ads spend from source-of-truth table (always)
-            const { rows: [spendTotals] } = await client.query(
-                'SELECT COALESCE(SUM(spend_amount), 0)::float as total_google_ads_spend FROM paid_media_spend_rows'
-            );
-            const totalGoogleAdsSpend = spendTotals.total_google_ads_spend;
+            // Get total Google Ads spend — scoped for agency owners
+            let totalGoogleAdsSpend: number;
+            if (organizationId && (user.membership_role === 'ORG_OWNER' || user.membership_role === 'ORG_ADMIN' || user.membership_role === 'ORG_MANAGER')) {
+                // Agency owners see their org-allocated spend (from call_spend_allocations which has organization_id)
+                const { rows: [orgSpend] } = await client.query(
+                    'SELECT COALESCE(SUM(allocated_spend), 0)::float as total FROM call_spend_allocations WHERE organization_id = $1',
+                    [organizationId]
+                );
+                totalGoogleAdsSpend = orgSpend.total;
+            } else {
+                // Global admins see total Google Ads spend from source-of-truth
+                const { rows: [spendTotals] } = await client.query(
+                    'SELECT COALESCE(SUM(spend_amount), 0)::float as total_google_ads_spend FROM paid_media_spend_rows'
+                );
+                totalGoogleAdsSpend = spendTotals.total_google_ads_spend;
+            }
 
             // Get last Google Ads spend sync time from the actual webhook import batches
             const { rows: syncRows } = await client.query(

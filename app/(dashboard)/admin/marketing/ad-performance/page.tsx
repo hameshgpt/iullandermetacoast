@@ -233,11 +233,11 @@ export default function AdPerformancePage() {
             p.set('groupBy', groupBy);
             return apiClient<AdPerformanceResponseDto>(`/api/admin/ad-performance?${p.toString()}`);
         },
-        enabled: hasCapability(user, ['ADMIN', 'OPS']),
+        enabled: hasCapability(user, ['ADMIN', 'OPS']) || ['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(user?.membership_role || ''),
         refetchInterval: 5 * 60 * 1000, // Auto-refresh every 5 minutes
     });
 
-    const isAuthorized = hasCapability(user, ['ADMIN', 'OPS']);
+    const isAuthorized = hasCapability(user, ['ADMIN', 'OPS']) || ['ORG_OWNER', 'ORG_ADMIN', 'ORG_MANAGER'].includes(user?.membership_role || '');
 
     const handleExport = () => {
         if (!res?.data?.rows) return;

@@ -44,6 +44,9 @@ export function Sidebar() {
         // Agency owner compensation view
         { label: 'Agency Compensation', href: '/agency/compensation', icon: Wallet, show: isAgencyOwner },
 
+        // Agency owner marketing view — uses same route, scoped by API
+        { label: 'Marketing Analytics', href: '/admin/marketing/ad-performance', icon: Activity, show: isAgencyLevel && !isOps },
+
         // Admins & Ops exclusive — hidden from agency owners
         { label: 'Payroll', href: '/admin/payroll', icon: Wallet, show: isOps && !isAgencyLevel },
         { label: 'Marketing Analytics', href: '/admin/marketing/ad-performance', icon: Activity, show: isOps && !isAgencyLevel },
