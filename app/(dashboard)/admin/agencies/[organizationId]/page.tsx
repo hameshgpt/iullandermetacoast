@@ -1,8 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { CheckCircle2, Circle, Clock, Mail, AlertCircle, RefreshCw } from 'lucide-react';
+import { CheckCircle2, Circle, Clock, Mail, AlertCircle, RefreshCw, Copy, ExternalLink, AlertTriangle, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+
+type Toast = { id: number; type: 'success' | 'error'; message: string };
+let toastCounter = 0;
 
 export default function AgencyOverviewPage({ params }: { params: { organizationId: string } }) {
     const [data, setData] = useState<any>(null);
@@ -14,10 +17,20 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
     const [inviteLName, setInviteLName] = useState('');
     const [inviteEmail, setInviteEmail] = useState('');
     const [inviting, setInviting] = useState(false);
-    const [inviteError, setInviteError] = useState('');
-    const [inviteSuccess, setInviteSuccess] = useState('');
+
+    // Invite link (returned by API after invite is created)
+    const [inviteUrl, setInviteUrl] = useState('');
+
+    // Toasts
+    const [toasts, setToasts] = useState<Toast[]>([]);
 
     const router = useRouter();
+
+    function showToast(type: 'success' | 'error', message: string) {
+        const id = ++toastCounter;
+        setToasts(prev => [...prev, { id, type, message }]);
+        setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 5000);
+    }
 
     useEffect(() => {
         fetchData();
@@ -40,8 +53,7 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
         e.preventDefault();
         if (inviting) return;
         setInviting(true);
-        setInviteError('');
-        setInviteSuccess('');
+        setInviteUrl('');
         try {
             const res = await fetch(`/api/agency/team/invites`, {
                 method: 'POST',
@@ -56,13 +68,19 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
             });
             const json = await res.json();
             if (!res.ok) throw new Error(json.error?.message || 'Failed to send invite');
-            setInviteSuccess('Invite sent successfully!');
+
+            // Capture invite URL for Copy Link fallback
+            if (json.inviteUrl) {
+                setInviteUrl(json.inviteUrl);
+            }
+
+            showToast('success', `Invite sent to ${inviteEmail}. Email queued for delivery.`);
             setInviteFName('');
             setInviteLName('');
             setInviteEmail('');
             fetchData(); // Refresh checklist & invite status
         } catch (err: any) {
-            setInviteError(err.message);
+            showToast('error', err.message);
         } finally {
             setInviting(false);
         }
@@ -72,31 +90,43 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
         if (!data?.invite?.email) return;
         if (inviting) return;
         setInviting(true);
-        setInviteError('');
-        setInviteSuccess('');
+        setInviteUrl('');
         try {
-            // Need to get the invite ID first if we want to resend, or just POST a new invite which overwrites
-            // The route /api/agency/team/invites POST actually handles upsert/resend if it's the same email
-            // So we'll just re-trigger it.
             const res = await fetch(`/api/agency/team/invites`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     organization_id: params.organizationId,
-                    first_name: invite.first_name || 'Agency',
-                    last_name: invite.last_name || 'Owner',
+                    first_name: data.invite.first_name || 'Agency',
+                    last_name: data.invite.last_name || 'Owner',
                     email: data.invite.email,
                     invited_role: 'ORG_OWNER'
                 })
             });
             const json = await res.json();
             if (!res.ok) throw new Error(json.error?.message || 'Failed to resend invite');
-            setInviteSuccess('Invite resent successfully!');
+
+            if (json.inviteUrl) {
+                setInviteUrl(json.inviteUrl);
+            }
+
+            showToast('success', `Invite resent to ${data.invite.email}. Email queued for delivery.`);
             fetchData();
         } catch (err: any) {
-            setInviteError(err.message);
+            showToast('error', err.message);
         } finally {
             setInviting(false);
+        }
+    }
+
+    async function copyInviteLink() {
+        if (!inviteUrl) return;
+        try {
+            await navigator.clipboard.writeText(inviteUrl);
+            showToast('success', 'Invite link copied to clipboard. Send it manually if email was not received.');
+        } catch {
+            // Fallback for clipboard API failure
+            showToast('error', 'Failed to copy. Select and copy the link manually.');
         }
     }
 
@@ -118,13 +148,36 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
 
     return (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start" data-testid="agency-overview-page">
+            {/* Toast container */}
+            <div className="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm">
+                {toasts.map(toast => (
+                    <div
+                        key={toast.id}
+                        className={`flex items-center gap-3 px-4 py-3 rounded-xl shadow-2xl border animate-in slide-in-from-top-2 duration-300 ${
+                            toast.type === 'success'
+                                ? 'bg-emerald-950/90 border-emerald-800/50 text-emerald-200'
+                                : 'bg-rose-950/90 border-rose-800/50 text-rose-200'
+                        }`}
+                    >
+                        {toast.type === 'success'
+                            ? <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                            : <AlertTriangle className="w-4 h-4 text-rose-400 flex-shrink-0" />
+                        }
+                        <span className="text-[13px] font-medium flex-1">{toast.message}</span>
+                        <button onClick={() => setToasts(prev => prev.filter(t => t.id !== toast.id))} className="text-slate-500 hover:text-slate-300">
+                            <X className="w-3.5 h-3.5" />
+                        </button>
+                    </div>
+                ))}
+            </div>
+
             {/* Setup Checklist */}
             <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl p-6">
                 <h3 className="text-base font-semibold text-slate-100 mb-1">Agency Setup Checklist</h3>
                 <p className="text-sm text-slate-500 mb-6">Complete these steps to fully activate the agency for production.</p>
 
                 <div className="space-y-4">
-                    {checklistItems.map((item, i) => (
+                    {checklistItems.map((item) => (
                         <div key={item.key} className="flex items-center gap-3">
                             {item.active ? (
                                 <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
@@ -147,14 +200,43 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
                 </div>
 
                 <div className="p-6">
-                    {inviteError && <div className="mb-4 p-3 bg-red-500/10 text-red-400 rounded-md border border-red-500/30 text-sm font-medium">{inviteError}</div>}
-                    {inviteSuccess && <div className="mb-4 p-3 bg-emerald-500/10 text-emerald-400 rounded-md border border-emerald-500/30 text-sm font-medium">{inviteSuccess}</div>}
+                    {/* Invite URL banner — shown after invite is sent/resent */}
+                    {inviteUrl && (
+                        <div className="mb-5 p-4 bg-blue-500/10 border border-blue-500/30 rounded-xl space-y-3">
+                            <div className="flex items-center gap-2">
+                                <ExternalLink className="w-4 h-4 text-blue-400 flex-shrink-0" />
+                                <span className="text-sm font-semibold text-blue-300">Invite Link</span>
+                            </div>
+                            <p className="text-[12px] text-slate-400">
+                                If the recipient did not receive the email, copy this link and send it manually. This link expires in 7 days.
+                            </p>
+                            <div className="flex items-center gap-2">
+                                <input
+                                    readOnly
+                                    value={inviteUrl}
+                                    className="flex-1 bg-slate-800 border border-slate-700 rounded-lg p-2 text-[12px] text-slate-300 font-mono outline-none select-all"
+                                    onClick={e => (e.target as HTMLInputElement).select()}
+                                />
+                                <button
+                                    onClick={copyInviteLink}
+                                    className="inline-flex items-center gap-1.5 px-3 py-2 text-[12px] font-semibold bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition-colors shadow-sm"
+                                >
+                                    <Copy className="w-3.5 h-3.5" /> Copy Link
+                                </button>
+                            </div>
+                        </div>
+                    )}
 
                     {invite ? (
                         <div className="space-y-4">
                             <div className="flex items-center justify-between p-4 bg-slate-800 border border-slate-700 rounded-lg">
                                 <div>
                                     <div className="text-sm font-medium text-slate-100">{invite.email}</div>
+                                    {invite.first_name && (
+                                        <div className="text-[12px] text-slate-400 mt-0.5">
+                                            {invite.first_name} {invite.last_name}
+                                        </div>
+                                    )}
                                     <div className="text-[12px] text-slate-500 mt-1 flex items-center gap-2">
                                         <Clock className="w-3 h-3" />
                                         Sent: {new Date(invite.sent_at).toLocaleString()}
@@ -177,14 +259,27 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
                             </div>
 
                             {invite.status !== 'ACCEPTED' && (
-                                <button 
-                                    onClick={handleResendInvite}
-                                    disabled={inviting}
-                                    className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-slate-800 border border-slate-700 text-slate-300 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors disabled:opacity-50"
-                                >
-                                    {inviting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />}
-                                    Resend Invite
-                                </button>
+                                <div className="flex gap-2">
+                                    <button 
+                                        onClick={handleResendInvite}
+                                        disabled={inviting}
+                                        className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-slate-800 border border-slate-700 text-slate-300 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors disabled:opacity-50"
+                                    >
+                                        {inviting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />}
+                                        Resend Invite
+                                    </button>
+                                </div>
+                            )}
+
+                            {invite.status !== 'ACCEPTED' && !inviteUrl && (
+                                <div className="p-3 bg-amber-500/5 border border-amber-500/20 rounded-lg">
+                                    <div className="flex items-start gap-2">
+                                        <AlertCircle className="w-4 h-4 text-amber-500/70 mt-0.5 flex-shrink-0" />
+                                        <p className="text-[12px] text-slate-400">
+                                            If the recipient did not receive the email, click <strong className="text-slate-300">Resend Invite</strong> and then use <strong className="text-slate-300">Copy Link</strong> to send the invite link manually.
+                                        </p>
+                                    </div>
+                                </div>
                             )}
                         </div>
                     ) : (
@@ -192,16 +287,16 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-[12px] font-medium text-slate-500 mb-1.5">First Name</label>
-                                    <input required value={inviteFName} onChange={e => setInviteFName(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-sm bg-slate-800 text-slate-200 placeholder-slate-500 outline-none focus:border-brand-navy" />
+                                    <input required value={inviteFName} onChange={e => setInviteFName(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-sm bg-slate-800 text-slate-200 placeholder-slate-500 outline-none focus:border-blue-500" />
                                 </div>
                                 <div>
                                     <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Last Name</label>
-                                    <input required value={inviteLName} onChange={e => setInviteLName(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-sm bg-slate-800 text-slate-200 placeholder-slate-500 outline-none focus:border-brand-navy" />
+                                    <input required value={inviteLName} onChange={e => setInviteLName(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-sm bg-slate-800 text-slate-200 placeholder-slate-500 outline-none focus:border-blue-500" />
                                 </div>
                             </div>
                             <div>
                                 <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Email Address</label>
-                                <input required type="email" value={inviteEmail} onChange={e => setInviteEmail(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-sm bg-slate-800 text-slate-200 placeholder-slate-500 outline-none focus:border-brand-navy" />
+                                <input required type="email" value={inviteEmail} onChange={e => setInviteEmail(e.target.value)} className="w-full border border-slate-700 rounded-lg p-2.5 text-sm bg-slate-800 text-slate-200 placeholder-slate-500 outline-none focus:border-blue-500" />
                             </div>
                             <div>
                                 <label className="block text-[12px] font-medium text-slate-500 mb-1.5">Role</label>
@@ -210,7 +305,7 @@ export default function AgencyOverviewPage({ params }: { params: { organizationI
                             <button 
                                 type="submit" 
                                 disabled={inviting}
-                                className="w-full mt-2 px-4 py-2.5 bg-brand-navy text-white text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors disabled:opacity-50 shadow-sm flex items-center justify-center gap-2"
+                                className="w-full mt-2 px-4 py-2.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-500 transition-colors disabled:opacity-50 shadow-sm flex items-center justify-center gap-2"
                             >
                                 {inviting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />}
                                 {inviting ? 'Sending...' : 'Send Invite'}
