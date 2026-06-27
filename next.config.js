@@ -11,7 +11,9 @@ const nextConfig = {
             { source: '/apply-now', destination: '/apply', permanent: true },
             { source: '/join', destination: '/apply', permanent: true },
             { source: '/career', destination: '/apply', permanent: true },
-            { source: '/careers', destination: '/', permanent: true }
+            { source: '/careers', destination: '/', permanent: true },
+            { source: '/earnings', destination: '/commissions', permanent: false },
+            { source: '/leaderboard', destination: '/leaderboards', permanent: false }
         ];
     },
     async headers() {
