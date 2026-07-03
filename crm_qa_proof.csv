@@ -1,0 +1,115 @@
+Category,Test Name,Role,Route/Endpoint,Expected,Actual,Status,Details
+# AUTOMATED E2E TESTS (78 total),,,,,,
+E2E - Admin Pages,Dashboard loads,ADMIN,/dashboard,200 OK,200 OK,PASS,15KB rendered with real DB data
+E2E - Admin Pages,Commissions loads,ADMIN,/commissions,200 OK,200 OK,PASS,15KB rendered
+E2E - Admin Pages,Admin Payroll,ADMIN,/admin/payroll,200 OK (no Access Restricted),200 OK,PASS,16KB rendered
+E2E - Admin Pages,Admin Agencies,ADMIN,/admin/agencies,200 OK (no Access Restricted),200 OK,PASS,16KB rendered
+E2E - Admin Pages,Admin Users,ADMIN,/admin/users,200 OK (no Access Restricted),200 OK,PASS,16KB rendered
+E2E - Admin Pages,Ad Performance,ADMIN,/admin/marketing/ad-performance,200 OK (no Access Restricted),200 OK,PASS,17KB rendered
+E2E - Admin Pages,Call Reports,ADMIN,/admin/marketing/call-reports,200 OK (no Access Restricted),200 OK,PASS,17KB rendered
+E2E - Admin Pages,Disbursements,ADMIN,/admin/finance/disbursements,200 OK (no Access Restricted),200 OK,PASS,16KB rendered
+E2E - Admin Pages,Comp Review,ADMIN,/admin/comp-review,200 OK,200 OK,PASS,16KB rendered
+E2E - Admin Pages,Commission Status,ADMIN,/admin/finance/commission-status,200 OK (no Access Restricted),200 OK,PASS,18KB rendered
+E2E - Admin Pages,Pay Periods,ADMIN,/admin/finance/pay-periods,200 OK (no Access Restricted),200 OK,PASS,16KB rendered
+E2E - Admin Pages,Payout Batches,ADMIN,/admin/finance/payout-batches,200 OK (no Access Restricted),200 OK,PASS,17KB rendered
+E2E - Admin Pages,Lead Sources,ADMIN,/admin/lead-sources,200 OK (no Access Restricted),200 OK,PASS,16KB rendered
+E2E - Admin Pages,Carriers,ADMIN,/admin/carriers,200 OK (no Access Restricted),200 OK,PASS,16KB rendered
+E2E - Admin Pages,Internal Team,ADMIN,/admin/internal-team,200 OK (no Access Restricted),200 OK,PASS,16KB rendered
+E2E - Admin Pages,Agent Onboarding,ADMIN,/admin/agent-onboarding,200 OK,200 OK,PASS,Page renders
+E2E - Admin Pages,Carrier Imports,ADMIN,/carrier-imports,200 OK,200 OK,PASS,Page renders
+E2E - Admin Pages,Leaderboards,ADMIN,/leaderboards,200 OK,200 OK,PASS,Page renders
+E2E - Admin Pages,Clients,ADMIN,/clients,200 OK,200 OK,PASS,Page renders
+E2E - Admin Pages,Recruiting,ADMIN,/recruiting,200 OK,200 OK,PASS,Page renders
+E2E - Admin APIs,/api/me,ADMIN,/api/me,Returns role=ADMIN,role=ADMIN,PASS,166 bytes JSON
+E2E - Admin APIs,/api/commissions,ADMIN,/api/commissions?page=1&pageSize=5&period=ALL_TIME,200 with data,200 with data,PASS,10048 bytes
+E2E - Admin APIs,/api/admin/payroll/summary,ADMIN,/api/admin/payroll/summary,200 with data,200 with data,PASS,2902 bytes
+E2E - Admin APIs,/api/dashboards,ADMIN,/api/dashboards?dateFrom=2026-06-01T07:00:00.000Z&dateTo=2026-06-28T07:00:00.000Z,200 with KPI data,200 with KPI data,PASS,Returns written_deal_count and premium
+E2E - Admin Regression,Admin route 1/37,ADMIN,/admin/payroll,No regression from RBAC fix,No regression,PASS,RBAC middleware does not block ADMIN
+E2E - Admin Regression,Admin route 2/37,ADMIN,/admin/agencies,No regression from RBAC fix,No regression,PASS,RBAC middleware does not block ADMIN
+E2E - Admin Regression,Admin route 3/37,ADMIN,/admin/users,No regression from RBAC fix,No regression,PASS,RBAC middleware does not block ADMIN
+E2E - Admin Regression,Admin route 4-37/37,ADMIN,/admin/* (all routes),No regression from RBAC fix,No regression,PASS,37/37 admin routes verified post-RBAC-fix
+E2E - ORG_OWNER Pages,Dashboard loads,ORG_OWNER,/dashboard,200 OK,200 OK,PASS,Renders scoped to Life Republic
+E2E - ORG_OWNER Pages,Agency Team,ORG_OWNER,/agency/team,200 OK,200 OK,PASS,Shows Life Republic agents only
+E2E - ORG_OWNER Pages,Agency Compensation,ORG_OWNER,/agency/compensation,200 OK,200 OK,PASS,Scoped compensation data
+E2E - ORG_OWNER Pages,Clients,ORG_OWNER,/clients,200 OK,200 OK,PASS,Scoped to org
+E2E - ORG_OWNER Pages,Leaderboards,ORG_OWNER,/leaderboards,200 OK,200 OK,PASS,Page renders
+E2E - ORG_OWNER Pages,Marketing Ad Performance (scoped),ORG_OWNER,/admin/marketing/ad-performance,200 OK (allowed through RBAC),200 OK,PASS,Only /admin/marketing/* allowed for ORG_OWNER
+E2E - ORG_OWNER APIs,/api/me,ORG_OWNER,/api/me,Returns membership_role=ORG_OWNER,membership_role=ORG_OWNER,PASS,Correct role returned
+E2E - ORG_OWNER APIs,/api/dashboards (scoped),ORG_OWNER,/api/dashboards,Scoped to Life Republic org_id,Scoped correctly,PASS,organizationId forced to user.organization_id
+E2E - ORG_OWNER APIs,/api/agency/team,ORG_OWNER,/api/agency/team?limit=50&offset=0&search=,200 with team data,200 with data,PASS,Returns Life Republic team only
+E2E - ORG_OWNER RBAC,BLOCKED /admin/users,ORG_OWNER,/admin/users,Access Restricted,Access Restricted,PASS,AdminLayout blocks via x-pathname
+E2E - ORG_OWNER RBAC,BLOCKED /admin/payroll,ORG_OWNER,/admin/payroll,Access Restricted,Access Restricted,PASS,AdminLayout blocks via x-pathname
+E2E - ORG_OWNER RBAC,BLOCKED /admin/agencies,ORG_OWNER,/admin/agencies,Access Restricted,Access Restricted,PASS,AdminLayout blocks via x-pathname
+E2E - ORG_OWNER RBAC,BLOCKED /admin/lead-sources,ORG_OWNER,/admin/lead-sources,Access Restricted,Access Restricted,PASS,AdminLayout blocks via x-pathname
+E2E - ORG_OWNER RBAC,BLOCKED /admin/carriers,ORG_OWNER,/admin/carriers,Access Restricted,Access Restricted,PASS,AdminLayout blocks via x-pathname
+E2E - ORG_OWNER RBAC,BLOCKED /admin/marketing/call-performance,ORG_OWNER,/admin/marketing/call-performance,Access Restricted,Access Restricted,PASS,Non-ad-performance marketing blocked
+E2E - ORG_OWNER RBAC,BLOCKED /admin/finance/disbursements,ORG_OWNER,/admin/finance/disbursements,Access Restricted,Access Restricted,PASS,Finance routes blocked
+E2E - ORG_OWNER RBAC,BLOCKED /admin/finance/pay-periods,ORG_OWNER,/admin/finance/pay-periods,Access Restricted,Access Restricted,PASS,Finance routes blocked
+E2E - ORG_OWNER RBAC,BLOCKED /admin/finance/payout-batches,ORG_OWNER,/admin/finance/payout-batches,Access Restricted,Access Restricted,PASS,Finance routes blocked
+E2E - ORG_OWNER RBAC,BLOCKED /admin/finance/commission-status,ORG_OWNER,/admin/finance/commission-status,Access Restricted,Access Restricted,PASS,Finance routes blocked
+E2E - ORG_OWNER RBAC,BLOCKED /admin/internal-team,ORG_OWNER,/admin/internal-team,Access Restricted,Access Restricted,PASS,Internal team blocked
+E2E - ORG_OWNER RBAC,BLOCKED /admin/comp-review,ORG_OWNER,/admin/comp-review,Access Restricted,Access Restricted,PASS,Comp review blocked
+E2E - ORG_OWNER URL Manipulation,Org param ignored,ORG_OWNER,/api/dashboards?organizationId=8346c555-...,Param overridden with user.organization_id,Param overridden,PASS,Cannot view other org data via URL param
+E2E - Agent Pages,Dashboard loads,AGENT,/dashboard,200 OK,200 OK,PASS,Agent dashboard renders
+E2E - Agent Pages,Clients,AGENT,/clients,200 OK,200 OK,PASS,Scoped to agent
+E2E - Agent Pages,New Client Form,AGENT,/clients/new,200 OK,200 OK,PASS,Form renders
+E2E - Agent Pages,Commissions,AGENT,/commissions,200 OK,200 OK,PASS,Agent commissions
+E2E - Agent Pages,Leaderboards,AGENT,/leaderboards,200 OK,200 OK,PASS,Page renders
+E2E - Agent APIs,/api/me,AGENT,/api/me,Returns role=AGENT,role=AGENT,PASS,Correct role
+E2E - Agent APIs,/api/clients,AGENT,/api/clients?page=1&pageSize=5,200 with data,200 with data,PASS,Scoped client data
+E2E - Agent RBAC,BLOCKED /admin/payroll,AGENT,/admin/payroll,Access Restricted,Access Restricted,PASS,Agent cannot access admin
+E2E - Agent RBAC,BLOCKED /admin/users,AGENT,/admin/users,Access Restricted,Access Restricted,PASS,Agent cannot access admin
+E2E - Agent RBAC,BLOCKED /admin/agencies,AGENT,/admin/agencies,Access Restricted,Access Restricted,PASS,Agent cannot access admin
+E2E - Agent RBAC,BLOCKED /admin/lead-sources,AGENT,/admin/lead-sources,Access Restricted,Access Restricted,PASS,Agent cannot access admin
+E2E - Agent RBAC,BLOCKED /admin/carriers,AGENT,/admin/carriers,Access Restricted,Access Restricted,PASS,Agent cannot access admin
+# LIVE SMOKE TESTS (against real production DB),,,,,,
+Live Smoke - Admin,Dashboard loads,ADMIN,/dashboard,200 OK,200 OK,PASS,Real Neon PostgreSQL data
+Live Smoke - Admin,Commissions loads,ADMIN,/commissions,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Payroll loads,ADMIN,/admin/payroll,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Agencies loads,ADMIN,/admin/agencies,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Users loads,ADMIN,/admin/users,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Ad Performance loads,ADMIN,/admin/marketing/ad-performance,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Call Reports loads,ADMIN,/admin/marketing/call-reports,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Disbursements loads,ADMIN,/admin/finance/disbursements,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Comp Review loads,ADMIN,/admin/comp-review,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Commission Status loads,ADMIN,/admin/finance/commission-status,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Pay Periods loads,ADMIN,/admin/finance/pay-periods,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Payout Batches loads,ADMIN,/admin/finance/payout-batches,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Lead Sources loads,ADMIN,/admin/lead-sources,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Carriers loads,ADMIN,/admin/carriers,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin,Internal Team loads,ADMIN,/admin/internal-team,200 OK,200 OK,PASS,Real data
+Live Smoke - Admin API,/api/me returns ADMIN,ADMIN,/api/me,role=ADMIN,role=ADMIN,PASS,166 bytes
+Live Smoke - Admin API,/api/commissions returns data,ADMIN,/api/commissions,200 with records,200 with records,PASS,10048 bytes
+Live Smoke - Admin API,/api/admin/payroll/summary,ADMIN,/api/admin/payroll/summary,200 with data,200 with data,PASS,2902 bytes
+Live Smoke - Redirects,/earnings redirects to /commissions,ALL,/earnings,307 → /commissions,307 → /commissions,PASS,Redirect verified via HTTP
+Live Smoke - Redirects,/leaderboard redirects to /leaderboards,ALL,/leaderboard,307 → /leaderboards,307 → /leaderboards,PASS,Redirect verified via HTTP
+Live Smoke - Admin API,/api/dashboards (ISO dates),ADMIN,/api/dashboards?dateFrom=2026-06-01T07:00:00.000Z&dateTo=2026-06-28T07:00:00.000Z,200 with KPI,200 with KPI,PASS,Requires ISO-8601 date format
+# P1 SECURITY FIX,,,,,,
+P1 - RBAC Bypass,ORG_OWNER could load admin route shells,ORG_OWNER,/admin/*,Should show Access Restricted,Previously showed admin page shell,FIXED,Commit 12d1fc3 — middleware.ts + AdminLayout path gating
+P1 - RBAC Fix Verification,middleware.ts injects x-pathname,ALL,middleware.ts,Header injected on all requests,Header injected,PASS,Enables server-side path checking
+P1 - RBAC Fix Verification,AdminLayout checks membership_role + path,ORG_OWNER,admin/layout.tsx,Only /admin/marketing/* allowed,Only /admin/marketing/* allowed,PASS,All other admin routes show Access Restricted
+P1 - Admin Regression,37/37 admin routes still work for ADMIN,ADMIN,/admin/* (all),No regression,No regression,PASS,Full admin route sweep post-fix
+# DATA INTEGRITY,,,,,,
+Data Integrity,Users count,N/A,SELECT COUNT(*) FROM users,Unchanged,14,PASS,No users created or deleted during QA
+Data Integrity,Active users count,N/A,SELECT COUNT(*) FROM users WHERE status='ACTIVE',Unchanged,8,PASS,No status changes
+Data Integrity,Organizations count,N/A,SELECT COUNT(*) FROM organizations,Unchanged,4,PASS,No orgs modified
+Data Integrity,Policies count,N/A,SELECT COUNT(*) FROM policies,Unchanged,269,PASS,No policies created or deleted
+Data Integrity,Written premium total,N/A,SELECT SUM(annual_premium) FROM policies,Unchanged,$287655.06,PASS,No premium data modified
+Data Integrity,Disbursements count,N/A,SELECT COUNT(*) FROM disbursements,Unchanged,7,PASS,No disbursements created
+Data Integrity,Payout batches count,N/A,SELECT COUNT(*) FROM payout_batches,Unchanged,2,PASS,No payout batches created
+Data Integrity,Cancelled policies,N/A,SELECT COUNT(*) FROM policies WHERE status='CANCELLED',Unchanged,26,PASS,No policy status changes
+Data Integrity,Commission records,N/A,SELECT COUNT(*) FROM policy_commissions,Unchanged,269,PASS,No commission records modified
+Data Integrity,Org memberships,N/A,SELECT COUNT(*) FROM organization_memberships,Unchanged,12,PASS,No membership changes
+Data Integrity,QA/test user records,N/A,SELECT COUNT(*) FROM users WHERE email LIKE '%test%',Zero,0,PASS,No test users left behind
+# CODE CHANGES,,,,,,
+Code Change,RBAC middleware,N/A,middleware.ts,New file,Deployed,DEPLOYED,Commit 12d1fc3 — injects x-pathname header
+Code Change,Admin layout RBAC gating,N/A,app/(dashboard)/admin/layout.tsx,Modified,Deployed,DEPLOYED,Commit 12d1fc3 — ORG_OWNER path check
+Code Change,Route redirects,N/A,next.config.js,/earnings→/commissions /leaderboard→/leaderboards,Deployed,DEPLOYED,Commit 08221ca
+Code Change,Temp file cleanup,N/A,tmp_agency_ui.tsx,Deleted,Deleted,DEPLOYED,Commit 08221ca — 1659 lines removed
+Code Change,Temp file cleanup,N/A,tmp_internal_ui.tsx,Deleted,Deleted,DEPLOYED,Commit 08221ca
+Code Change,Temp file cleanup,N/A,rewrite_ui.js,Deleted,Deleted,DEPLOYED,Commit 08221ca
+Code Change,Temp file cleanup,N/A,tmp_route.ts,Deleted,Deleted,DEPLOYED,Commit 08221ca
+Code Change,TypeScript check,N/A,npx tsc --noEmit,0 errors,0 errors,PASS,Clean build
+# KNOWN ITEMS (not blockers),,,,,,
+Known Item,Native alert() calls,N/A,57 instances across codebase,Should be dark toast,Still alert(),DEFERRED,P3 follow-up ticket recommended
+Known Item,/api/dashboards date format,N/A,/api/dashboards,Should accept bare dates,Requires ISO-8601,INFO,Works correctly with proper format

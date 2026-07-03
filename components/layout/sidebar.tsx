@@ -20,13 +20,16 @@ export function Sidebar() {
     const isRecruiter = user?.role === 'RECRUITER';
     const isNotRecruiter = user?.role !== 'RECRUITER';
 
-    // Membership-role-aware detection for agency owners/admins/managers
-    const isAgencyOwner = user?.membership_role === 'ORG_OWNER' || user?.membership_role === 'ORG_ADMIN';
-    const isAgencyManager = user?.membership_role === 'ORG_MANAGER';
+    // Global admins/ops are NEVER treated as agency owners, even if they have an ORG_OWNER membership
+    const isGlobalAdmin = user?.role === 'ADMIN' || user?.role === 'OPS';
+
+    // Membership-role-aware detection — only for non-global users
+    const isAgencyOwner = !isGlobalAdmin && (user?.membership_role === 'ORG_OWNER' || user?.membership_role === 'ORG_ADMIN');
+    const isAgencyManager = !isGlobalAdmin && user?.membership_role === 'ORG_MANAGER';
     const isAgencyLevel = isAgencyOwner || isAgencyManager;
 
-    // Display label: show membership context for agency owners
-    const displayRole = isAgencyOwner ? 'Agency Owner' : isAgencyManager ? 'Agency Manager' : user?.role;
+    // Display label: ADMIN/OPS always shows their role; agency owners show membership context
+    const displayRole = isGlobalAdmin ? user?.role : isAgencyOwner ? 'Agency Owner' : isAgencyManager ? 'Agency Manager' : user?.role;
 
     const routes = [
         { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, show: true },

@@ -53,7 +53,9 @@ function getDateRange(period: PeriodKey): { dateFrom?: string; dateTo?: string }
 export default function DashboardPage() {
     const { data: user, isLoading: isUserLoading } = useUser();
     const searchParams = useSearchParams();
-    const isAgencyOwner = user?.membership_role === 'ORG_OWNER' || user?.membership_role === 'ORG_ADMIN';
+    // Global admins/ops are NEVER treated as agency owners, even if they have an ORG_OWNER membership
+    const isGlobalAdmin = ['ADMIN', 'OPS'].includes(user?.role || '');
+    const isAgencyOwner = !isGlobalAdmin && (user?.membership_role === 'ORG_OWNER' || user?.membership_role === 'ORG_ADMIN');
     // Agency owners MUST NOT use URL-based org selection — their org is server-forced
     const organizationId = isAgencyOwner ? undefined : (searchParams.get('organizationId') || undefined);
     const [period, setPeriod] = React.useState<PeriodKey>('month');
@@ -134,7 +136,11 @@ export default function DashboardPage() {
         <div className="py-6 max-w-6xl" data-testid="dashboard-page">
             <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-b border-slate-800 pb-4">
                 <h1 className="text-3xl font-bold tracking-tight text-slate-100 border-b-4 border-emerald-500 inline-block pb-1" data-testid="dashboard-heading">
-                    {isAgencyOwner ? (orgName || 'Agency Overview') : isAdminOrOps ? 'Business Overview' : 'Production Overview'}
+                    {isAgencyOwner
+                        ? (orgName || 'Agency Overview')
+                        : isAdminOrOps
+                            ? (orgName || 'Business Overview')
+                            : 'Production Overview'}
                 </h1>
                 <div className="flex items-center gap-3">
                     {showPeriodToggle && (
@@ -157,6 +163,16 @@ export default function DashboardPage() {
                     {isAdminOrOps && (
                         <OrganizationSelector />
                     )}
+                    {isAdminOrOps && orgName && (
+                        <span className="inline-flex items-center px-3 py-1 text-[11px] font-semibold tracking-wider uppercase text-blue-400 bg-blue-500/10 border border-blue-500/20 rounded-full">
+                            Viewing {orgName}
+                        </span>
+                    )}
+                    {isAdminOrOps && !orgName && (
+                        <span className="inline-flex items-center px-3 py-1 text-[11px] font-semibold tracking-wider uppercase text-slate-400 bg-slate-500/10 border border-slate-500/20 rounded-full">
+                            Portfolio View
+                        </span>
+                    )}
                     {isAgencyOwner && orgName && (
                         <span className="inline-flex items-center px-3 py-1 text-[11px] font-semibold tracking-wider uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
                             Scoped to {orgName}
@@ -168,8 +184,8 @@ export default function DashboardPage() {
             {isAgencyOwner && <AgencyOwnerDashboard user={user} data={kpis} />}
             {user.role === 'AGENT' && !isAgencyOwner && <AgentDashboard user={user} data={kpis} />}
             {user.role === 'MANAGER' && !isAgencyOwner && <ManagerDashboard user={user} data={kpis} />}
-            {user.role === 'OPS' && <OpsDashboard user={user} data={kpis} />}
-            {user.role === 'ADMIN' && <AdminDashboard user={user} data={kpis} />}
+            {user.role === 'OPS' && !isAgencyOwner && <OpsDashboard user={user} data={kpis} />}
+            {user.role === 'ADMIN' && !isAgencyOwner && <AdminDashboard user={user} data={kpis} />}
         </div>
     );
 }
